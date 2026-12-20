@@ -1,0 +1,926 @@
+{
+  "paperId": "P01",
+  "code": "P01",
+  "order": 1,
+  "title": "Reinforcement Learning-Based Predefined-Performance Control for Nonlinear Switched Interconnected Systems",
+  "titleZh": "基于强化学习的非线性切换互联系统预设性能控制",
+  "authors": "Qi Duan, Zhi Liu, Guanyu Lai, and C. L. Philip Chen",
+  "year": 2026,
+  "venue": "IEEE Transactions on Cybernetics",
+  "venueShort": "TCYB",
+  "volIssuePages": "Vol. 56, No. 7, pp. 3872-3883, July 2026",
+  "doi": "10.1109/TCYB.2026.3660478",
+  "url": "https://ieeexplore.ieee.org/document/11397074/",
+  "pdfFilename": "01 Duan et al. - 2026 - TCYB - Predefined-Performance Control for Nonlinear Switched Interconnected Systems.pdf",
+  "pageCount": 12,
+  "tags": [
+    "非线性切换互联系统",
+    "强化学习最优控制",
+    "预设性能控制",
+    "群体平均驻留时间",
+    "神经切换状态观测器",
+    "辨识器-执行器-评判器"
+  ],
+  "summaryZh": "该论文面向存在不可测状态、未知非线性项与双向输出互联耦合的非线性切换互联系统，在群体平均驻留时间切换机制下构建了基于强化学习的神经自适应预设性能控制框架。论文通过系统方程重构将未知非线性函数与互联耦合项合并，并采用径向基函数神经网络与神经切换状态观测器实现在线逼近与状态估计。在反步合成框架中，作者引入可手动配置正初值的性能缩放函数与正切型性能变换函数，将其嵌入模态依赖代价函数与 Hamilton-Jacobi-Bellman 方程，并利用辨识器-执行器-评判器架构求解近似最优分布式控制律。论文将群体平均驻留时间稳定性分析推广至含非负残差项的自适应反步情形，证明了闭环所有信号有界且跟踪误差在预设时间内严格进入预设精度区间，并通过数值系统与双耦合倒立摆仿真验证了所提方案的有效性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "集中式、分散式与分布式控制在互联系统中的局限与演进",
+        "任意切换、ADT、MDADT 与 GADT 的对比及残差项 W 带来的分析难题",
+        "RL 与滑模控制、反步控制结合的可扩展性差异及输出反馈研究空白",
+        "有限时间、固定时间与预设时间/预设性能控制的差异及免分数次幂 Lyapunov 导数需求",
+        "引言明确归纳的四项主要贡献"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P3",
+      "keyPoints": [
+        "含 N 个子系统、m 个切换模态与双向输出耦合的严格反馈模型式 1",
+        "Assumption 1 参考轨迹连续有界与 Assumption 2 Lipschitz 连续性假设",
+        "GADT 满射分组映射式 2、Definition 1 不等式 3 与 Remark 1 五种等价分组",
+        "可配置正初值性能缩放函数 $B_i(t)$ 式 4 与正切性能变换函数式 5-6 及 Remarks 2、3、5",
+        "Lemma 1 高斯径向基函数神经网络逼近性质与误差上界式 7"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P6",
+      "keyPoints": [
+        "未知非线性项与互联项合并重构式 8-9 与 RBFNN 切换状态观测器式 10-12",
+        "模态依赖反步误差坐标式 15-17、代价函数式 18-19、HJB 方程式 20 与理想最优律式 21",
+        "最优指标梯度三项结构分解式 22 与辨识器-评判器-执行器逼近式 23-26",
+        "带严格正定修正项 g_{i,l}I 的评判器与执行器学习律式 27-28 及 Remark 7",
+        "图 1 闭环信号流、自适应律式 31-34、Remark 8 与每步迭代计算复杂度分析"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4, P6-P7",
+      "keyPoints": [
+        "观测器 Lyapunov 方程式 11 与导数上界不等式 14 的 Young 不等式完整证明",
+        "Bellman 残差极值条件式 29 与正定函数 U_{i,l} 负定导数收敛证明",
+        "全系统递推 Lyapunov 函数式 30、学习律交叉放缩式 35-37 与不等式 38 推导",
+        "Theorem 1 微分不等式 39、模态跳变倍率式 40 与 GADT 切换驻留时间条件",
+        "分段辅助函数 $O(t)$ 递推式 41-46、全信号有界与预设性能达标证明及 Remark 9"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P8-P10",
+      "keyPoints": [
+        "算例 1 数值互联切换系统式 47、表 I 五种分组驻留时间计算与设计结果",
+        "算例 1 与 Wang 等 [30]、Yan 等 [43] 的公平对比设置及图 2-6 定量结果分析",
+        "算例 2 双耦合倒立摆物理方程式 48 变换至标准形式式 49 的系数推导",
+        "算例 2 表 II 驻留时间计算及图 7-11 误差包络、权重、代价与切换曲线分析"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P11",
+      "keyPoints": [
+        "全文五段式神经自适应近似最优预设性能控制闭环流程总结",
+        "理论假设与工程实现中的现有约束条件梳理",
+        "向多智能体系统等复杂系统拓展的研究展望",
+        "引入执行器故障与传感器故障等实际故障类型的容错控制展望"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P01-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于切换系统驻留时间机制 ADT、MDADT 与 GADT 的局限性对比，以及将 GADT 引入自适应反步控制时面临的核心分析障碍，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "ADT 对所有子系统施加统一约束而忽略动态差异，MDADT 为各子系统分配独立驻留时间却未考虑子系统间的补偿效应；现有文献 [17] 的 GADT 分析仅针对严格指数衰减 $\\dot{V}^r \\le -\\nu^\\iota V^r$，而在反步自适应控制中普遍出现含非负常数残差项的 $\\dot{V}^r \\le -\\nu^\\iota V^r + W$，严格处理该残差项大幅增加了分析难度。"
+        },
+        {
+          "key": "B",
+          "text": "ADT 仅适用于线性切换系统而无法用于非线性系统，MDADT 要求所有模态共享同一公共 Lyapunov 函数；GADT 通过消除公共 Lyapunov 函数需求，可直接沿用文献 [17] 的纯指数衰减结论而不必额外处理自适应残差项 $W$。"
+        },
+        {
+          "key": "C",
+          "text": "MDADT 对全部模态施加相同平均驻留时间下界从而过于保守，ADT 则忽视模态之间的补偿作用；将 GADT 引入反步控制的主要障碍在于必须构造分数次幂 Lyapunov 导数 $\\dot{V} \\le -c_1 V^{1-p/2} - c_2 V^{1+p/2}$。"
+        },
+        {
+          "key": "D",
+          "text": "GADT 是任意切换机制的特例，不需要对切换频率施加任何平均驻留时间约束；其引入自适应控制时的主要困难在于状态观测器矩阵无法满足 Hurwitz 稳定性。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "在论文第 1 页引言中，作者系统梳理了切换信号设计机制的演进：早期任意切换要求全部模态存在公共 Lyapunov 函数，条件过于苛刻；平均驻留时间即 ADT 对所有子系统施加统一约束，忽略了不同子系统的动态特性差异；模态依赖平均驻留时间即 MDADT 为每个子系统分配不同的驻留时间，但没有计入子系统之间的补偿效应。为此文献 [17] 与 [18] 提出了 $\\Phi$-依赖平均驻留时间方法，论文将其称为群体平均驻留时间即 GADT，以在 ADT 与 MDADT 之间取得平衡。进一步地，论文明确指出核心分析难点在于文献 [17] 的稳定性判据仅能用于严格指数衰减型 Lyapunov 导数不等式 $\\dot{V}^r \\le -\\nu^\\iota V^r$，而反步自适应控制框架下通常只能得到含非负常数残差项 $W$ 的形式 $\\dot{V}^r \\le -\\nu^\\iota V^r + W$，在 GADT 机制下严格处理残差项 $W$ 显著提升了理论分析的复杂度。因此选项 A 准确无误，选项 B、C、D 均混淆了 ADT、MDADT、任意切换及固定时间/预设时间控制各自的特点。",
+      "keyTakeaway": "GADT 兼顾子系统动态差异与组内补偿效应，在反步自适应控制中引入 GADT 的关键理论突破在于严格处理含非负残差项 $W$ 的微分不等式 $\\dot{V}^r \\le -\\nu^\\iota V^r + W$。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "However, both approaches exhibit inherent limitations: ADT enforces uniform constraints across all subsystems, ignoring dynamic differences, whereas MDADT allocates distinct dwell times to individual subsystems but fails to account for inter-subsystem compensation effects. To address these limitations, Yu and Yuan [17] and Yu and Zhai [18] proposed a Φ-dependent average dwell time method that achieves a balance between ADT and MDADT, enabling more flexible control strategies. To better highlight the characteristics of this method, this article refers to it as the group average dwell time (GADT).",
+        "highlightAnchors": [
+          "ADT enforces uniform constraints across all subsystems",
+          "fails to account for inter-subsystem compensation effects",
+          "Rigorously handling this residual term"
+        ],
+        "highlightKeywords": [
+          "ADT enforces uniform constraints across all subsystems",
+          "inter-subsystem compensation effects",
+          "group average dwell time (GADT)"
+        ],
+        "image": "evidence/P01/P01-Q01.webp",
+        "fullPageImage": "pages/P01/p01.webp",
+        "highlightLines": 21
+      }
+    },
+    {
+      "id": "P01-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文在引言部分针对现有非线性切换互联系统、强化学习最优控制与预设性能控制的研究空白，归纳了四项核心贡献。请完整阐述这四项贡献的具体内容，并逐一说明每一项所克服的既有文献瓶颈以及采用的技术手段。",
+      "answer": "四项核心贡献依次为：第一，将具备可配置正初值的预设瞬态性能公式嵌入最优控制器构造，消除文献 [38] 状态缩放算子初始值为 0 引起的控制奇异，并将文献 [30] 严格的分数次幂 Lyapunov 导数条件放宽为一般自适应反步形式 $\\dot{V}^r \\le -\\nu^\\iota V^r + W$；第二，在文献 [17] 基础上将 GADT 切换机制推广至非线性切换互联系统，把稳定性分析由严格指数衰减拓展至显式容纳残差项 $W$ 的自适应反步情形；第三，区别于文献 [39] 与 [40] 的固定时间 RL 方案以及文献 [30] 的全状态可测假设，构建初值无关且可独立预设收敛时间与精度的 RL 预设性能输出反馈框架，集成神经网络切换状态观测器；第四，借鉴文献 [7] 构建基于辨识器-执行器-评判器架构的分布式控制器，仅借助有限外部输出信息并用神经网络逼近互联耦合项，突破文献 [41] 与 [42] 对互联项上界施加严格数学假设的限制。",
+      "explanation": "第一步梳理引言中对既有研究瓶颈的总体定位：在互联控制层面，集中式方案难以适应大规模互联结构，分散式方案虽减少通信量但依赖苛刻的互联假设；在切换分析层面，ADT 与 MDADT 分别忽略子系统动态差异和组间补偿效应，而文献 [17] 与 [18] 的 GADT 理论仅支持无残差项的指数衰减；在 RL 与最优控制层面，RL 与滑模控制结合难以推广至高阶强耦合受约束轨迹跟踪，且多数 RL 成果如文献 [30] 与 [31] 依赖全状态可测；在瞬态性能层面，有限时间控制依赖初始状态，固定时间控制难以给出用户直接指定的精确收敛时间，而现有 RL 与 PPC 结合方法如文献 [30] 对 Lyapunov 导数施加苛刻的分数次幂形式约束。\n\n第二步逐项展开论文的四项核心贡献：\n1. 新型预设瞬态性能构造与最优控制器融合：在最优控制器设计流程中系统集成新构造的预设性能函数 $B_i(t)$ 与性能变换函数 $\\mho_{i,1}$。其技术改进包含两方面：一是允许灵活配置不为 0 的正初始值 $B_{i,0}$，从而避免文献 [38] 中状态缩放算子以 0 初始化导致的 $t=0$ 控制奇异现象；二是将文献 [30] 所要求的严格分数次幂 Lyapunov 导数条件\n$$\\dot{V} \\le -\\frac{s}{pT}V^{1-p/2} - \\frac{s}{pT}V^{1+p/2} + o$$\n放宽为一般自适应控制形式\n$$\\dot{V}^r \\le -\\nu^\\iota V^r + W,$$\n从而能够顺利拓展至多模态切换与互联系统。\n2. 含残差项的 GADT 稳定性分析推广：在文献 [17] 的 $\\Phi$-依赖平均驻留时间基础上，将 GADT 切换机制拓展到非线性切换互联系统。相比既有结果仅能处理无残差的严格指数衰减 $\\dot{V}^r \\le -\\nu^\\iota V^r$，该文显式推导了反步自适应控制固有残差项 $W$ 在跨切换区间累积时的统一上界，实现了子系统间补偿效应与动态差异的灵活权衡。\n3. 面向不可测状态的 RL 驱动预设性能输出反馈控制：区别于文献 [39] 与 [40] 中依赖固定时间框架、难以精确独立配置收敛时间与稳态精度的 RL 方案，所提框架可通过参数 $T_{i,e}$ 与 $\\alpha_i$ 同步且独立地预设收敛时长与精度阈值，且严格不依赖系统初始状态；同时突破文献 [30] 对全部状态直接可测的假设，设计神经网络切换状态观测器在线重构不可测状态，实现输出反馈控制。\n4. 基于辨识器-执行器-评判器架构的分布式互联逼近设计：借鉴文献 [7] 的分布式思想，利用有限外部输出信息 $\\bar{y}$ 并通过径向基函数神经网络直接逼近未知非线性项与互联耦合项的合成函数 $H_{i,l}^r(\\bar{X}_{i,l})$，进而经由辨识器-执行器-评判器求解近似最优控制律，摆脱了文献 [41] 与 [42] 必须提前对互联项上界提出严格数学增长条件假设的限制。",
+      "keyTakeaway": "引言四项贡献环环相扣：正初值 PPC 放宽 Lyapunov 导数形式，GADT 容纳残差项 $W$，神经观测器打通输出反馈，辨识器-执行器-评判器消除互联项严格上界假设。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Main Contributions",
+        "verbatimQuote": "Motivated by these observations, this article focuses on developing an RL-based neural adaptive PPC framework for nonlinear switched interconnected systems with unmeasurable states, specifically under GADT switching mechanisms. This article contributes primarily in the following four aspects. 1) A newly developed predefined transient performance formulation is systematically integrated within the construction process of the optimal controller. This design allows for a flexible nonzero initialization to effectively prevent control singularities often observed in state scaling operators such as those in [38].",
+        "highlightAnchors": [
+          "Motivated by these observations, this article focuses",
+          "This article contributes primarily in the following four aspects",
+          "allows for a flexible nonzero initialization to effectively prevent"
+        ],
+        "highlightKeywords": [
+          "four aspects",
+          "flexible nonzero initialization",
+          "prevent control singularities"
+        ],
+        "image": "evidence/P01/P01-Q02.webp",
+        "fullPageImage": "pages/P01/p02.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P01-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "考虑论文式 1 给出的非线性切换互联系统模型，下列关于该系统动力学结构、不确定项与互联项的描述，准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统包含 $N$ 个严格反馈型子系统，切换信号 $\\omega(t): \\mathbb{R}_+ \\to M=\\{1,\\dots,m\\}$ 为分段常数；第 $i$ 个子系统仅输出 $y_i=\\chi_{i,1}$ 可测，不确定光滑互联项 $\\Omega_{i,l}^r(\\bar{y})$ 依赖于全部子系统的输出向量 $\\bar{y}=[y_1,\\dots,y_N]^{\\mathrm{T}} \\in \\mathbb{R}^N$，且外部扰动满足 $|\\delta_{i,l}^r(t)| \\le \\bar{\\delta}_{i,l}^r$。"
+        },
+        {
+          "key": "B",
+          "text": "系统包含 $m$ 个子系统与 $N$ 个切换模态，每个子系统的全维状态向量 $\\bar{\\chi}_{i,z_i}$ 均可直接测量，且互联项 $\\Omega_{i,l}^r$ 仅依赖各子系统的控制输入 $\\nu_j^r$ 而与输出无关。"
+        },
+        {
+          "key": "C",
+          "text": "控制输入 $\\nu_i^{\\omega(t)}$ 同时出现在第 $i$ 个子系统的每一阶状态方程 $\\dot{\\chi}_{i,1}, \\dots, \\dot{\\chi}_{i,z_i}$ 中，且外部扰动 $\\delta_{i,l}^r(t)$ 被假定为已知周期函数。"
+        },
+        {
+          "key": "D",
+          "text": "不确定非线性函数 $\\Xi_{i,l}^r$ 依赖全系统所有子系统的不可测高阶状态，而互联耦合项 $\\Omega_{i,l}^r(\\bar{y})$ 必须满足已知线性多项式增长上界。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由论文第 2 页式 1 可知，所研究的非线性切换互联系统由 $N$ 个子系统组成，每个子系统在由分段常数切换信号 $\\omega(t): \\mathbb{R}_+ \\to M=\\{1,\\dots,m\\}$ 决定的 $m$ 个模态下运行，动力学呈严格反馈形式：当 $l=1,\\dots,z_i-1$ 时，$\\dot{\\chi}_{i,l}(t) = \\Xi_{i,l}^{\\omega(t)}(\\bar{\\chi}_{i,l}) + \\chi_{i,l+1} + \\delta_{i,l}^{\\omega(t)}(t) + \\Omega_{i,l}^{\\omega(t)}(\\bar{y})$；当 $l=z_i$ 时，控制输入 $\\nu_i^{\\omega(t)}$ 进入末阶方程 $\\dot{\\chi}_{i,z_i}(t) = \\Xi_{i,z_i}^{\\omega(t)}(\\bar{\\chi}_{i,z_i}) + \\nu_i^{\\omega(t)} + \\delta_{i,z_i}^{\\omega(t)}(t) + \\Omega_{i,z_i}^{\\omega(t)}(\\bar{y})$，可测输出为 $y_i = \\chi_{i,1}$。其中当 $\\omega(t)=r$ 时，$\\Xi_{i,l}^r(\\bar{\\chi}_{i,l})$ 是仅依赖局部前 $l$ 阶状态 $\\bar{\\chi}_{i,l}=[\\chi_{i,1},\\dots,\\chi_{i,l}]^{\\mathrm{T}}$ 的不确定连续非线性函数，扰动 $\\delta_{i,l}^r(t)$ 满足 $|\\delta_{i,l}^r| \\le \\bar{\\delta}_{i,l}^r$ 且 $\\bar{\\delta}_{i,l}^r > 0$ 为常数，而 $\\Omega_{i,l}^r(\\bar{y})$ 刻画由第 $i$ 个子系统与相邻子系统双向连接产生的不确定光滑耦合动态，其自变量为全部子系统的输出向量 $\\bar{y}=[y_1,\\dots,y_N]^{\\mathrm{T}} \\in \\mathbb{R}^N$，且未施加已知多项式增长上界假设。故选项 A 正确。",
+      "keyTakeaway": "式 1 模型的核心结构是严格反馈局部状态 $\\bar{\\chi}_{i,l}$、有界时变扰动 $\\delta_{i,l}^r(t)$、仅 $y_i=\\chi_{i,1}$ 可测，以及依赖全局可测输出向量 $\\bar{y}$ 的未知光滑双向互联项 $\\Omega_{i,l}^r(\\bar{y})$。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II-A · System Formulation",
+        "verbatimQuote": "When the switched system switches to the rth subsystem, that is, ω(t) = r. The terms Ξr i,l and disturbance δr i,l(t) are defined as uncertain continuously nonlinear functions dependent on the state vectors ̄χi,l and t, respectively, |δr i,l| ≤ ̄δr i,l and ̄δr i,l is defined as a constant with positive value. The relationship ̄χi,l = [χi,1, χi,2, . . . , χi,l]T ∈Rl holds. The function Ωr i,l( ̄y) characterizes the uncertain coupling interactions induced by the ith subsystem’s bidirectional connections with adjacent subsystems and represents partially or fully unmodeled smooth dynamics within the subsystem,",
+        "highlightAnchors": [
+          "When the switched system switches to the",
+          "characterizes the uncertain coupling interactions induced by",
+          "partially or fully unmodeled smooth dynamics within"
+        ],
+        "highlightKeywords": [
+          "uncertain continuously nonlinear functions",
+          "uncertain coupling interactions",
+          "bidirectional connections with adjacent subsystems"
+        ],
+        "image": "evidence/P01/P01-Q03.webp",
+        "fullPageImage": "pages/P01/p02.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P01-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文在第 II 节给出了系统建模与分析所依赖的两条核心假设 Assumption 1 与 Assumption 2。下列哪一项准确概括了这两条假设的内容？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Assumption 1 要求参考轨迹 $y_{i,d}$ 及其直到 $z_i$ 阶的时间导数 $\\dot{y}_{i,d}, \\dots, y_{i,d}^{(z_i)}$ 同时满足连续性与有界性；Assumption 2 要求未知非线性映射 $\\Xi_{i,l}^{\\omega(t)}(\\bar{\\chi}_{i,l})$ 与互联耦合项 $\\Omega_{i,l}^{\\omega(t)}(\\bar{y})$ 满足 Lipschitz 连续性。"
+        },
+        {
+          "key": "B",
+          "text": "Assumption 1 要求参考轨迹 $y_{i,d}$ 仅需一阶连续且趋近于常数；Assumption 2 要求互联耦合项 $\\Omega_{i,l}^{\\omega(t)}(\\bar{y})$ 满足已知二次型上界 $|\\Omega_{i,l}^r(\\bar{y})| \\le c_i \\|\\bar{y}\\|^2$。"
+        },
+        {
+          "key": "C",
+          "text": "Assumption 1 要求系统初始状态满足 $y_i(0) = y_{i,d}(0)$；Assumption 2 要求所有子系统的非线性映射 $\\Xi_{i,l}^{\\omega(t)}$ 在不同模态下保持一致。"
+        },
+        {
+          "key": "D",
+          "text": "Assumption 1 要求外部扰动 $\\delta_{i,l}^{\\omega(t)}(t)$ 可导且其导数有界；Assumption 2 要求神经逼近基函数 $\\eta_{i,l}$ 满足持续激励条件。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 3 页顶部明确列出了仅有的两条系统假设：Assumption 1 规定参考轨迹 $y_{i,d}$ 以及其各阶时间导数 $\\dot{y}_{i,d}, \\dots, y_{i,d}^{(z_i)}$ 均满足连续且有界的双重准则，这为后续 $z_i$ 步反步设计中各步虚拟控制律求导及闭环信号有界性提供了前提；Assumption 2 规定非线性映射 $\\Xi_{i,l}^{\\omega(t)}(\\bar{\\chi}_{i,l})$ 和互联耦合项 $\\Omega_{i,l}^{\\omega(t)}(\\bar{y})$ 满足 Lipschitz 连续性质，从而确保系统解的存在唯一性与光滑逼近可行性，同时无需像传统分散控制那样对互联项强加已知函数形式的上界。选项 B、C、D 均与原文假设不符。",
+      "keyTakeaway": "全文系统层面仅依赖两条标准假设：参考轨迹 $y_{i,d}$ 直到 $z_i$ 阶导数连续有界，以及 $\\Xi_{i,l}^{\\omega(t)}$ 与 $\\Omega_{i,l}^{\\omega(t)}$ 满足 Lipschitz 连续性。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-A · Assumptions 1–2",
+        "verbatimQuote": "Assumption 1: Both the reference trajectory yi,d and its time derivative ̇yi,d, . . . , y(zi) i,d satisfy dual continuity and boundedness criteria. Assumption 2: The Lipschitz continuity property holds for the nonlinear mappings Ξω(t) i,l ( ̄χi,l) and the coupling term Ωω(t) i,l ( ̄y).",
+        "highlightAnchors": [
+          "Both the reference trajectory",
+          "satisfy dual continuity and boundedness criteria",
+          "The Lipschitz continuity property holds for"
+        ],
+        "highlightKeywords": [
+          "dual continuity and boundedness criteria",
+          "Lipschitz continuity property"
+        ],
+        "image": "evidence/P01/P01-Q04.webp",
+        "fullPageImage": "pages/P01/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P01-Q05",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文第 II-B 节的群体平均驻留时间 GADT 理论中，给定满射分组算子 $E: M \\to \\eth = \\{1, 2, \\dots, g\\}$ 且 $g \\le m$，组内子系统集合为 $E^\\iota = \\{r \\in M \\mid E(r) = \\iota\\}$。结合 Definition 1 与 Remark 1，下列说法错误的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "对于任意时间区间 $[\\bot, \\top]$ 且 $\\top \\ge \\bot \\ge 0$，分组 $E^\\iota$ 的累计切换次数 $S^\\iota(\\top, \\bot)$ 与累计激活时长 $T^\\iota(\\top, \\bot)$ 满足 $S^\\iota(\\top, \\bot) \\le S_0^\\iota + \\frac{T^\\iota(\\top, \\bot)}{t_{ga}^\\iota}$，组内所有模态共享相同的 $t_{ga}^\\iota$。"
+        },
+        {
+          "key": "B",
+          "text": "当模态集合 $M = \\{1, 2, 3\\}$ 时，满射映射 $E$ 的有序分组共有 13 种形式，剔除分组标号互换等等价情形后，实质上只有 5 种不同分组形式。"
+        },
+        {
+          "key": "C",
+          "text": "当 $\\eth = \\{1\\}$ 即 $E^1 = \\{1, 2, 3\\}$ 时，Definition 1 退化为经典的 ADT；当 $\\eth = M$ 即 $E^1 = \\{1\\}, E^2 = \\{2\\}, E^3 = \\{3\\}$ 时，Definition 1 与 MDADT 一致。"
+        },
+        {
+          "key": "D",
+          "text": "在 GADT 框架下，处于同一分组 $E^\\iota$ 内的各个模态分别拥有互不相同的平均驻留时间参数，且组数 $g$ 必须严格满足 $1 < g < m$，因此无法包含 ADT 与 MDADT 作为特例。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "根据论文第 3 页第 II-B 节式 2、Definition 1 式 3 以及 Remark 1：\n1. 满射算子 $E: M \\to \\eth = \\{1, 2, \\dots, g\\}$ 满足正整数 $1 \\le g \\le m$，将模态集 $M$ 划分为 $g$ 个非空子集 $E^\\iota = \\{r \\in M \\mid E(r) = \\iota\\}$。\n2. Definition 1 明确规定，同一分组 $E^\\iota$ 内的所有子系统模态共享同一个群体平均驻留时间 $t_{ga}^\\iota$，并满足 $S^\\iota(\\top, \\bot) \\le S_0^\\iota + T^\\iota(\\top, \\bot)/t_{ga}^\\iota$，其中 $S_0^\\iota$ 为颤振上界，故选项 A 正确。\n3. Remark 1 以 $M=\\{1,2,3\\}$ 为例详细列举：$\\eth$ 有 $\\{1\\}$、$\\{1,2\\}$、$\\{1,2,3\\}$ 三种取值，有序满射数分别为 $1 + (2^3-2) + 3! = 1 + 6 + 6 = 13$ 种；识别诸如 $E^1=\\{1\\}, E^2=\\{2,3\\}$ 与 $E^1=\\{2,3\\}, E^2=\\{1\\}$ 的标号等价关系后，剩余 5 种无序划分即 Bell 数 $B_3 = 5$：单组 $\\{1,2,3\\}$ 退化为 ADT，三组 $\\{1\\},\\{2\\},\\{3\\}$ 重合于 MDADT，双组包含 3 种划分，故选项 B 与 C 均正确。\n4. 选项 D 违背了同组共享同一 $t_{ga}^\\iota$ 及 $g$ 可取 $1$ 或 $m$ 的定义，因此选项 D 错误。",
+      "keyTakeaway": "GADT 通过满射分组 $E: M \\to \\eth$ 统一了切换分析框架：$g=1$ 退化为 ADT，$g=m$ 退化为 MDADT，中间划分则在组间体现动态差异、在组内利用补偿效应。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Definition 1 & Remark 1",
+        "verbatimQuote": "For example, let M = {1, 2, 3}, then ð has three forms: ð = {1}, ð = {1, 2}, and ð = {1, 2, 3}, implying that the ordered grouping E can, in principle, take 13 forms. However, there are equivalences such as E1 = {1}, E2 = {2, 3} and E1 = {2, 3}, E2 = {1}. After identifying such equivalences, E ultimately has only five forms: (i) if ð = {1}, then E1 = {1, 2, 3}, and Definition 1 reduces to the definition of ADT",
+        "highlightAnchors": [
+          "ordered grouping E can, in principle, take 13 forms",
+          "reduces to the definition of ADT",
+          "coincides with that of MDADT"
+        ],
+        "highlightKeywords": [
+          "13 forms",
+          "only five forms",
+          "reduces to the definition of ADT"
+        ],
+        "image": "evidence/P01/P01-Q05.webp",
+        "fullPageImage": "pages/P01/p03.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P01-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文第 II-C 节构造了分段性能缩放函数 $B_i(t)$ 与正切型性能变换函数 $\\mho_{i,1}$：\n$$B_i(t) = \\begin{cases} B_{i,0} + \\left(\\frac{1}{\\alpha_i} - B_{i,0}\\right)\\diamondsuit(t), & 0 \\le t \\le T_{i,e} \\\\ \\frac{1}{\\alpha_i}, & t > T_{i,e} \\end{cases}$$\n其中 $\\diamondsuit(t) = \\frac{(\\wp^2+5\\wp+6)t^{\\wp+4}}{2T_{i,e}^{\\wp+4}} - \\frac{(\\wp^2+6\\wp+8)t^{\\wp+3}}{T_{i,e}^{\\wp+3}} + \\frac{(\\wp^2+7\\wp+12)t^{\\wp+2}}{2T_{i,e}^{\\wp+2}}$，$\\wp > 0$，$0 < B_{i,0} \\le \\frac{1}{\\alpha_i}$，且 $\\mho_{i,1} = \\tan\\left(\\frac{\\pi}{2} B_i \\xi_{i,1}^r\\right)$。\n1. 请严格计算 $\\diamondsuit(t)$ 及其一阶、二阶时间导数在 $t=0$ 与 $t=T_{i,e}$ 处的取值，由此证明 $B_i(t)$ 在 $[0,\\infty)$ 上满足二阶连续可微性、端点值与稳态平衡点三条性质；\n2. 推导 $\\dot{\\mho}_{i,1}$ 的解析表达式，并结合 Remark 2、Remark 3 与 Remark 5 说明正初值 $B_{i,0}$ 的选取条件及其避免初始控制奇异性的数学机理。",
+      "answer": "1. 令无量纲变量 $s = t/T_{i,e} \\in [0,1]$，可因式分解系数得到 $\\diamondsuit(0)=\\dot{\\diamondsuit}(0)=\\ddot{\\diamondsuit}(0)=0$ 以及 $\\diamondsuit(T_{i,e})=1$、$\\dot{\\diamondsuit}(T_{i,e})=\\ddot{\\diamondsuit}(T_{i,e})=0$，与 $t > T_{i,e}$ 段的常值 $1/\\alpha_i$ 及其各阶导数 0 在 $t=T_{i,e}$ 处左右极限完全吻合，从而严格证明 $B_i(t) \\in C^2[0,\\infty)$，且满足 $B_i(0)=B_{i,0}$、$B_i(T_{i,e})=1/\\alpha_i$、$\\dot{B}_i(0)=\\dot{B}_i(T_{i,e})=0$ 与 $t > T_{i,e}$ 时 $\\frac{\\mathrm{d}}{\\mathrm{d}t}B_i^{ss}\\equiv 0$。\n2. 变换导数为 $\\dot{\\mho}_{i,1} = \\frac{\\pi}{2}\\sec^2\\left(\\frac{\\pi}{2}B_i\\xi_{i,1}^r\\right)\\left(\\dot{B}_i\\xi_{i,1}^r + B_i\\dot{\\xi}_{i,1}^r\\right)$。选取正初值 $B_{i,0}$ 满足 $0 < B_{i,0} \\le 1/\\alpha_i$ 且 $1/B_{i,0} > |y_i(0)-y_{i,d}(0)|$，既保证初始时刻 $|B_i(0)\\xi_{i,1}^r(0)| < 1$ 从而使 $\\mho_{i,1}(0)$ 有界，又确保虚拟控制律中系数 $-1/(b_{i,1}B_i)$ 的分母 $b_{i,1}B_i \\ge \\frac{\\pi}{2}B_{i,0} > 0$ 在 $t=0$ 处严格远离 0，避免了文献 [38] 中 $B_i(0)=0$ 引发的分母为 0 的奇异；一旦闭环保证 $\\mho_{i,1} \\in \\mathcal{L}_\\infty$，则全程满足 $|\\xi_{i,1}^r(t)| < 1/B_i(t)$，进而在 $t > T_{i,e}$ 后严格保持 $|y_i(t)-y_{i,d}(t)| < \\alpha_i$。",
+      "explanation": "第一步引入无量纲时间变量 $s = t/T_{i,e} \\in [0, 1]$，将 $\\diamondsuit(t)$ 改写并对其三项多项式系数做因式分解：\n$$\\wp^2 + 5\\wp + 6 = (\\wp+2)(\\wp+3), \\quad \\wp^2 + 6\\wp + 8 = (\\wp+2)(\\wp+4), \\quad \\wp^2 + 7\\wp + 12 = (\\wp+3)(\\wp+4).$$\n于是\n$$\\diamondsuit(t) = \\psi(s) = \\frac{(\\wp+2)(\\wp+3)}{2}s^{\\wp+4} - (\\wp+2)(\\wp+4)s^{\\wp+3} + \\frac{(\\wp+3)(\\wp+4)}{2}s^{\\wp+2}.$$\n对 $s$ 求一阶与二阶导数，由链式法则 $\\dot{\\diamondsuit}(t) = \\frac{1}{T_{i,e}}\\psi'(s)$ 且 $\\ddot{\\diamondsuit}(t) = \\frac{1}{T_{i,e}^2}\\psi''(s)$，其中\n$$\\psi'(s) = \\frac{(\\wp+2)(\\wp+3)(\\wp+4)}{2}s^{\\wp+3} - (\\wp+2)(\\wp+3)(\\wp+4)s^{\\wp+2} + \\frac{(\\wp+2)(\\wp+3)(\\wp+4)}{2}s^{\\wp+1} = \\frac{(\\wp+2)(\\wp+3)(\\wp+4)}{2}s^{\\wp+1}(s-1)^2,$$\n$$\\psi''(s) = \\frac{(\\wp+2)(\\wp+3)(\\wp+4)}{2}\\left[(\\wp+3)s^{\\wp+2} - 2(\\wp+2)s^{\\wp+1} + (\\wp+1)s^{\\wp}\\right].$$\n\n第二步逐一验证端点值与 $C^2$ 光滑性：\n1. 在 $t = 0$ 即 $s = 0$ 处，因 $\\wp > 0$，各项幂次满足 $\\wp+2 > 2$、$\\wp+1 > 1$、$\\wp > 0$，故 $\\psi(0) = 0$、$\\psi'(0) = 0$、$\\psi''(0) = 0$。代入式 4 可得 $B_i(0) = B_{i,0}$、$\\dot{B}_i(0) = 0$、$\\ddot{B}_i(0) = 0$。\n2. 在 $t = T_{i,e}^-$ 即 $s = 1$ 处：\n$$\\psi(1) = \\frac{(\\wp^2+5\\wp+6) - 2(\\wp^2+6\\wp+8) + (\\wp^2+7\\wp+12)}{2} = \\frac{2}{2} = 1,$$\n$$\\psi'(1) = \\frac{(\\wp+2)(\\wp+3)(\\wp+4)}{2}(1-1)^2 = 0,$$\n$$\\psi''(1) = \\frac{(\\wp+2)(\\wp+3)(\\wp+4)}{2}\\left[(\\wp+3) - 2(\\wp+2) + (\\wp+1)\\right] = 0.$$\n此外，由 $\\psi'(s) = \\frac{(\\wp+2)(\\wp+3)(\\wp+4)}{2}s^{\\wp+1}(s-1)^2 \\ge 0$ 可知，在 $[0, T_{i,e}]$ 上 $\\diamondsuit(t)$ 单调不减，因此当 $0 < B_{i,0} \\le 1/\\alpha_i$ 时，$B_i(t)$ 从 $B_{i,0}$ 单调平滑递增至 $1/\\alpha_i$。\n3. 在 $t > T_{i,e}$ 段，$B_i(t) = B_i^{ss} = 1/\\alpha_i$ 为常数，其右极限值与各阶右导数满足 $B_i(T_{i,e}^+) = 1/\\alpha_i$、$\\dot{B}_i(T_{i,e}^+) = 0$、$\\ddot{B}_i(T_{i,e}^+) = 0$，与左极限完全重合。由此证明 $B_i(t)$ 在 $[0, \\infty)$ 上二阶连续可微且绝对连续，同时满足 $B_i(0)=B_{i,0}$、$B_i(T_{i,e})=1/\\alpha_i$、$\\dot{B}_i(0)=\\dot{B}_i(T_{i,e})=0$ 以及 $t > T_{i,e}$ 时 $\\frac{\\mathrm{d}}{\\mathrm{d}t}B_i^{ss} \\equiv 0$。\n\n第三步推导 $\\dot{\\mho}_{i,1}$ 并分析防奇异机理：对式 5 即 $\\mho_{i,1} = \\tan\\left(\\frac{\\pi}{2} B_i \\xi_{i,1}^r\\right)$ 求时间导数，利用 $\\frac{\\mathrm{d}}{\\mathrm{d}u}\\tan u = \\sec^2 u$ 与乘积求导法则可得式 6：\n$$\\dot{\\mho}_{i,1} = \\frac{\\pi}{2}\\sec^2\\left(\\frac{\\pi}{2}B_i\\xi_{i,1}^r\\right)\\left(\\dot{B}_i\\xi_{i,1}^r + B_i\\dot{\\xi}_{i,1}^r\\right) = b_{i,1}c_{i,1} + b_{i,1}B_i\\dot{\\xi}_{i,1}^r,$$\n其中 $b_{i,1} = \\frac{\\pi}{2}\\sec^2\\left(\\frac{\\pi}{2}B_i\\xi_{i,1}^r\\right) \\ge \\frac{\\pi}{2} > 0$，$c_{i,1} = \\dot{B}_i\\xi_{i,1}^r$。在后续第一步反步最优控制律式 26 中，缩放系数为 $\\jmath_{i,1} = -\\frac{1}{b_{i,1}B_i}$。若采用文献 [38] 的状态缩放算子使初值 $B_i(0)=0$，则 $t=0$ 时分母 $b_{i,1}B_i = 0$，必然诱发控制奇异。该文改用手动配置的正初值 $B_{i,0} > 0$ 并满足 $1/B_{i,0} > |y_i(0)-y_{i,d}(0)|$，一方面使 $B_i(t) \\ge B_{i,0} > 0$ 对一切 $t \\ge 0$ 成立，彻底消除 $t=0$ 处的分母为 0 的奇异；另一方面使初始时刻 $|B_i(0)\\xi_{i,1}^r(0)| < 1$，从而 $\\mho_{i,1}(0)$ 有限。由于正切函数在 $\\pm \\frac{\\pi}{2}$ 处趋于无穷，只要闭环稳定性保证了 $\\mho_{i,1}(t) \\in \\mathcal{L}_\\infty$，由连续性即可确保 $|B_i(t)\\xi_{i,1}^r(t)| < 1$ 对全部 $t \\ge 0$ 严格成立，即 $|\\xi_{i,1}^r(t)| < 1/B_i(t)$。当 $t > T_{i,e}$ 时 $1/B_i(t) = \\alpha_i$，故跟踪误差在预设时间 $T_{i,e}$ 内收敛并永久保持在预设精度区间 $(-\\alpha_i, \\alpha_i)$ 内。",
+      "keyTakeaway": "因式分解 $\\psi'(s) \\propto s^{\\wp+1}(s-1)^2$ 直接揭示了 $B_i(t)$ 的单调性与 $C^2$ 光滑性；正初值 $B_{i,0} > 0$ 且 $1/B_{i,0} > |\\xi_{i,1}^r(0)|$ 同时保证了无初始奇异与全程误差包络约束。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-C · Performance-Transformation Function",
+        "verbatimQuote": "The function Bi(t) satisfies the following essential properties: 1) It exhibits persistent differentiability up to second-order ∀t ∈[0, ∞). 2) It is absolutely continuous with boundary constraints: Bi(0) = Bi,0 and Bi(Ti,e) = 1/αi. 3) During transient periods t ≤Ti,e, the null derivatives ̇Bi(0) = ̇Bi(Ti,e) = 0 indicate equilibrium points. Post-transition t > Ti,e, the function reaches steady-state with Bss i = 1/αi, naturally yielding (d)/(dt)Bss i ≡0. Remark 2: It is worth noting that the performance function in [38] initializes at zero, which may induce control singularities at t = 0.",
+        "highlightAnchors": [
+          "exhibits persistent differentiability up to second-order",
+          "which may induce control singularities at",
+          "effectively circumvents the singularity issue"
+        ],
+        "highlightKeywords": [
+          "persistent differentiability up to second-order",
+          "null derivatives",
+          "induce control singularities"
+        ],
+        "image": "evidence/P01/P01-Q06.webp",
+        "fullPageImage": "pages/P01/p03.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P01-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在第 III-A 与第 III-B 节的系统重构与神经网络切换状态观测器设计中，下列关于合成函数 $H_{i,l}^r(\\bar{X}_{i,l})$、观测器式 10 以及误差动态式 12 的表述，正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "将局域未知非线性项 $\\Xi_{i,l}^r(\\bar{\\chi}_{i,l})$ 与互联耦合项 $\\Omega_{i,l}^r(\\bar{y})$ 合并为 $H_{i,l}^r(\\bar{X}_{i,l})$，观测器式 10 以估计状态向量 $\\hat{\\bar{X}}_{i,l}$ 为输入生成逼近项 $\\hat{H}_{i,l}^r(\\hat{\\bar{X}}_{i,l} \\mid \\hat{\\Delta}_{i,l}^r)$，并配置模态依赖观测增益 $\\gamma_{i,l}^r$ 使矩阵 $\\Lambda_i^r$ 为 Hurwitz 矩阵，满足 Lyapunov 方程 $(\\Lambda_i^r)^{\\mathrm{T}}P_i^r + P_i^r\\Lambda_i^r + \\varrho_i^r I = 0$。"
+        },
+        {
+          "key": "B",
+          "text": "观测器式 10 直接采用真实不可测状态向量 $\\bar{X}_{i,l}$ 作为 RBFNN 输入以消除观测误差对基函数的影响，且全部切换模态共享同一个常值正定矩阵 $P_i$。"
+        },
+        {
+          "key": "C",
+          "text": "定义状态估计误差 $\\epsilon_{i,l}(t) = \\hat{\\chi}_{i,l}(t) - \\chi_{i,l}(t)$ 后，外部扰动 $\\delta_i^r$ 与神经网络逼近残差 $\\zeta_i^r$ 在误差方程式 12 中彼此抵消，因而误差动态仅剩线性项 $\\Lambda_i^r\\epsilon_i$。"
+        },
+        {
+          "key": "D",
+          "text": "合并向量 $\\bar{X}_{i,l}$ 仅包含第 $i$ 个子系统自身的局部状态 $\\chi_{i,1},\\dots,\\chi_{i,l}$，不包含其他子系统的可测输出 $y_j$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 3 页式 8 将系统未知非线性项与互联项合并定义为 $H_{i,l}^r(\\bar{X}_{i,l}) = \\Xi_{i,l}^r(\\bar{\\chi}_{i,l}) + \\Omega_{i,l}^r(\\bar{y})$，其中复合输入向量 $\\bar{X}_{i,l} = [y_1, y_2, \\dots, y_N, \\chi_{i,2}, \\dots, \\chi_{i,l}]^{\\mathrm{T}}$ 包含全部子系统的可测输出与第 $i$ 个子系统的局部状态。由于 $\\chi_{i,2}, \\dots, \\chi_{i,l}$ 不可测，第 4 页式 9 与式 10 采用估计向量 $\\hat{\\bar{X}}_{i,l} = [y_1, \\dots, y_N, \\hat{\\chi}_{i,2}, \\dots, \\hat{\\chi}_{i,l}]^{\\mathrm{T}}$ 构造 RBFNN 估计 $\\hat{H}_{i,l}^r(\\hat{\\bar{X}}_{i,l} \\mid \\hat{\\Delta}_{i,l}^r) = (\\hat{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l})$ 并建立模态依赖切换状态观测器。通过设计各模态增益 $\\gamma_{i,l}^r$ 使伴随阵 $\\Lambda_i^r$ 严格 Hurwitz 稳定，从而对任意预设正标量 $\\varrho_i^r > 0$ 存在模态依赖对称正定解 $P_i^r > 0$ 满足 Lyapunov 方程 $(\\Lambda_i^r)^{\\mathrm{T}}P_i^r + P_i^r\\Lambda_i^r + \\varrho_i^r I = 0$。状态估计误差定义为 $\\epsilon_{i,l} = \\chi_{i,l} - \\hat{\\chi}_{i,l}$，其动态方程式 12 保留了权值误差项 $(\\tilde{\\Delta}_i^r)^{\\mathrm{T}}\\eta_i(\\hat{\\bar{X}}_i)$、逼近残差 $\\zeta_i^r$ 与外部扰动 $\\delta_i^r$。因此选项 A 完全正确。",
+      "keyTakeaway": "合并 $H_{i,l}^r = \\Xi_{i,l}^r + \\Omega_{i,l}^r$ 并以含全局可测输出与局部估计状态的 $\\hat{\\bar{X}}_{i,l}$ 驱动 RBFNN 切换观测器，是实现分布式输出反馈与免互联项上界假设的关键一步。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · NNs Switching State Observer Design",
+        "verbatimQuote": "is rendered Hurwitz-stable. Consequently, for any predefined scalar ρr i > 0, a symmetric positive-definite matrix Pr i = (Pr i)T > 0 exists as a solution to the Lyapunov equation Λr i T Pr i + Pr iΛr i + ρr i I = 0. (11) The state estimation error is defined as εi,l(t) = χi,l(t)−ˆχi,l(t). Combining (8) and (10) yields the error propagation dynamics",
+        "highlightAnchors": [
+          "is rendered Hurwitz-stable",
+          "exists as a solution to the Lyapunov equation",
+          "yields the error propagation dynamics"
+        ],
+        "highlightKeywords": [
+          "Hurwitz-stable",
+          "Lyapunov equation",
+          "error propagation dynamics"
+        ],
+        "image": "evidence/P01/P01-Q07.webp",
+        "fullPageImage": "pages/P01/p04.webp",
+        "highlightLines": 19
+      }
+    },
+    {
+      "id": "P01-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 III-D 节在评判器学习律式 27 与执行器学习律式 28 中引入了修正矩阵项 $g_{i,l}I$ 并给出了图 1 所示的闭环控制框图。结合 Remark 7，下列关于学习律中 $g_{i,l}I$ 的作用与控制架构的描述，正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "引入严格正定修正项 $g_{i,l}I$ 且 $g_{i,l}>0$ 可以避免半正定矩阵出现特征值为 0 的退化情形，使学习收敛率不再依赖外部条件而通过矩阵正定性在内部自保证，防止权值更新过程发散或无法稳定。"
+        },
+        {
+          "key": "B",
+          "text": "修正项 $g_{i,l}I$ 的主要作用是将近似最优控制问题转化为传统梯度下降法，必须配合持续激励噪声信号才能保证评判器与执行器权值收敛。"
+        },
+        {
+          "key": "C",
+          "text": "在图 1 的闭环结构中，性能变换函数式 5 的输出 $\\mho_{i,1}$ 仅送入神经网络切换状态观测器，而不参与辨识器自适应律或执行器学习律的更新。"
+        },
+        {
+          "key": "D",
+          "text": "辨识器、评判器与执行器分别逼近三个完全独立的未知函数，其中评判器与执行器各自逼近互不相同的目标权值向量。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 5 页 Remark 7 明确阐述了学习律式 27 与式 28 相比传统梯度下降策略的两点优势：一是受文献 [30] 启发能够简化数学计算并实现近似最优控制；二是通过引入严格正定修正项 $g_{i,l}I$ 避免了单纯由基函数构成的半正定矩阵存在特征值为 0 的情形，使学习速率从依赖外部激励条件转变为通过矩阵严格正定性在内部自我保证，从而防止权值更新过程中出现不稳定的风险。对照图 1 与式 23-26 可见，性能变换函数式 5 直接驱动辨识器自适应律式 33 与执行器学习律式 28；同时，辨识器权值 $\\hat{Z}_{G_{i,l}}^r$ 逼近已知耦合项 $G_{i,l}^r$ 的理想权值 $Z_{G_{i,l}}^{r*}$，而评判器权值 $\\hat{Z}_{k_{i,l}}^r$ 与执行器权值 $\\hat{Z}_{\\tau_{i,l}}^r$ 共同逼近同一个未知残差项 $K_{i,l}^r$ 的理想权值 $Z_{K_{i,l}}^{r*}$。故选项 A 正确。",
+      "keyTakeaway": "在评判器与执行器学习律中加入严格正定项 $g_{i,l}I$，能消除半正定基函数矩阵特征值为 0 的隐患，使学习收敛性由矩阵正定性内部自保证。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-D · Remark 7",
+        "verbatimQuote": "Remark 7: It is worth noting that compared to gradient descent-based learning strategies. Inspired by [30], the proposed learning laws (27) and (28) can simplify mathematical calculations while achieving approximated optimal control. Meanwhile, by introducing a strictly positive definite correction term gi,lI to avoid situations where semi-positive definite matrices have zero eigenvalues, the learning rate transitions from relying on external conditions to being internally self-guaranteed through matrix positive definiteness, thereby avoiding potential issues such as the weights fail to stabilize during updates.",
+        "highlightAnchors": [
+          "compared to gradient descent-based learning strategies",
+          "strictly positive definite correction term",
+          "being internally self-guaranteed through matrix positive definiteness"
+        ],
+        "highlightKeywords": [
+          "strictly positive definite correction term",
+          "internally self-guaranteed",
+          "matrix positive definiteness"
+        ],
+        "image": "evidence/P01/P01-Q08.webp",
+        "fullPageImage": "pages/P01/p05.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P01-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 2,
+      "stem": "结合第 III-D 节末尾的 Remark 8、自适应律式 31 至式 34 以及复杂度分析，下列关于所提分布式神经自适应 RL 预设性能控制算法的说法，错误的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "与传统固定时间控制器如文献 [39] 不同，所提架构完全不引入分数次幂控制分量，从而规避了控制器自身引起的奇异性，并免除了验证 PPC 或 PTC 时必须构造特定分数次幂 Lyapunov 导数形式的限制。"
+        },
+        {
+          "key": "B",
+          "text": "观测器权值自适应律式 31 在 $l=1$ 时仅含阻尼衰减项 $\\dot{\\hat{\\Delta}}_{i,1}^q = -\\mu_{i,1}\\hat{\\Delta}_{i,1}^q$，而在 $l = 2, \\dots, z_i$ 时额外包含误差驱动项 $-\\natural_{i,l}\\xi_{i,l}^r\\eta_{i,l}(\\hat{\\bar{X}}_{i,l})$。"
+        },
+        {
+          "key": "C",
+          "text": "辨识器权值自适应律式 33 与式 34 在第 1 步由性能变换量 $\\mho_{i,1}$ 驱动，在第 $l \\ge 2$ 步由反步误差 $\\xi_{i,l}^q$ 驱动，且均带有带正系数 $\\aleph_{i,l}$ 的线性泄漏阻尼项 $-\\aleph_{i,l}\\hat{Z}_{G_{i,l}}^q$。"
+        },
+        {
+          "key": "D",
+          "text": "由于算法包含观测器、辨识器、执行器与评判器四套网络，其每步迭代的整体计算复杂度相对于神经元数 $x_{i,l}$ 为立方阶 $O\\left(\\sum_{i=1}^N \\sum_{l=1}^{z_i} x_{i,l}^3\\right)$，显著高于常规反步神经自适应控制。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "核对论文第 6 页内容：\n1. Remark 8 明确指出，与文献 [39] 的常规固定时间控制器不同，该文控制架构摒弃了分数次幂分量，依托文献 [38] 的变换思想构建反馈驱动的近似最优控制机制，天然防止控制器诱导的奇异性，且简化了稳定性验证，不再要求如文献 [30] 那样构造 $\\dot{V} \\le -\\frac{s}{pT}V^{1-p/2} - \\frac{s}{pT}V^{1+p/2} + o$，故选项 A 正确。\n2. 式 31 与式 32 分别为 $\\dot{\\hat{\\Delta}}_{i,1}^q = -\\mu_{i,1}\\hat{\\Delta}_{i,1}^q$ 和 $\\dot{\\hat{\\Delta}}_{i,l}^q = -\\natural_{i,l}\\xi_{i,l}^r\\eta_{i,l}(\\hat{\\bar{X}}_{i,l}) - \\mu_{i,l}\\hat{\\Delta}_{i,l}^q$，选项 B 正确。\n3. 式 33 与式 34 分别为 $\\dot{\\hat{Z}}_{G_{i,1}}^q = \\mho_{i,1}L_{G_{i,1}}(\\Xi_{i,1}^r) - \\aleph_{i,1}\\hat{Z}_{G_{i,1}}^q$ 和 $\\dot{\\hat{Z}}_{G_{i,l}}^q = \\xi_{i,l}^q L_{G_{i,l}}(\\Xi_{i,l}^r) - \\aleph_{i,l}\\hat{Z}_{G_{i,l}}^q$，选项 C 正确。\n4. 第 6 页右栏明确给出复杂度结论：对具有反步深度 $z_i$ 且第 $l$ 层含 $x_{i,l}$ 个神经元的子系统 $i$，单步计算代价主要由执行器与评判器更新决定，所有子系统汇总后的单步计算复杂度与多数反步神经自适应控制如文献 [6] 相同，均为平方阶 $O\\left(\\sum_{i=1}^N \\sum_{l=1}^{z_i} x_{i,l}^2\\right)$，而不是立方阶。故选项 D 错误。",
+      "keyTakeaway": "该框架摒弃分数次幂项以避免奇异，且单步在线计算复杂度保持在平方阶 $O\\left(\\sum_{i=1}^N \\sum_{l=1}^{z_i} x_{i,l}^2\\right)$，与常规反步神经自适应控制同阶。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-D · Remark 8",
+        "verbatimQuote": "Remark 8: In contrast to conventional fixed-time controllers [39], the proposed methodology eschews fractional-order components in its control architecture while fulfilling regulation requirements. Drawing upon principles from [38], our framework implements a feedback-driven approximated optimal control mechanism that inherently prevents potential controller-induced singularities. This design innovation concurrently streamlines stability verification processes by removing the necessity for predefined formulations of Lyapunov functions (such as ̇V ≤−(s)/(pT)V1−p/2 −(s)/(pT)V1+p/2 + o proposed in [30]) when validating the efficacy of PPC/PTC.",
+        "highlightAnchors": [
+          "In contrast to conventional fixed-time controllers",
+          "implements a feedback-driven approximated optimal control mechanism",
+          "streamlines stability verification processes by removing"
+        ],
+        "highlightKeywords": [
+          "eschews fractional-order components",
+          "feedback-driven approximated optimal control mechanism",
+          "streamlines stability verification processes"
+        ],
+        "image": "evidence/P01/P01-Q09.webp",
+        "fullPageImage": "pages/P01/p06.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P01-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "基于重构后的系统方程式 8 与神经网络切换状态观测器式 10，请完整推导第 III-C 节的模态依赖反步分布式最优控制设计过程：\n1. 写出反步误差坐标变换式 15、统一误差变量 $\\Im_{i,l}^r$，并严格推导 $\\dot{\\xi}_{i,1}^r$、$\\dot{\\xi}_{i,l}^r$ 与 $\\dot{\\Im}_{i,l}^r$ 的动力学方程；\n2. 构造融合性能变换函数的局部代价函数 $\\Gamma_{i,l}^r$ 与无穷时域最优性能指标 $P_{i,l}^{r*}$，由此写出模态依赖 Hamilton-Jacobi-Bellman 方程式 20，并通过驻点条件推导理想最优虚拟控制律与实际控制律式 21；\n3. 结合 Remarks 3、4、6，阐述在第一步引入 $\\mho_{i,1}$ 构造代价函数的双重优化含义，以及该设计与传统非切换非线性最优控制的核心差异。",
+      "answer": "1. 反步误差定义为 $\\xi_{i,1}^r = y_i - y_{i,d}$ 与 $\\xi_{i,l}^r = \\hat{\\chi}_{i,l} - \\sigma_{i,l-1}^r$，统一变量 $\\Im_{i,1}^r = \\mho_{i,1}$、$\\Im_{i,l}^r = \\xi_{i,l}^r$ 对 $l \\ge 2$，且实际控制输入记作 $\\sigma_{i,z_i}^r = \\nu_i^r$。由此可得 $\\dot{\\xi}_{i,1}^r = \\xi_{i,2}^r + \\sigma_{i,1}^r + \\epsilon_{i,2} + \\delta_{i,1}^r + H_{i,1}^r(\\bar{X}_{i,1}) - \\dot{y}_{i,d}$ 以及 $\\dot{\\xi}_{i,l}^r = \\diamond_{i,l}^r + \\gamma_{i,l}^r\\epsilon_{i,1} + (\\hat{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l}) - \\dot{\\sigma}_{i,l-1}^r$。\n2. 取局部代价 $\\Gamma_{i,l}^r = (\\Im_{i,l}^r)^2 + (\\sigma_{i,l}^r)^2$ 与最优指标 $P_{i,l}^{r*}(\\Im_{i,l}^r) = \\min_{\\sigma_{i,l}^r \\in \\Omega(\\Psi)} \\int_t^\\infty \\Gamma_{i,l}^r \\,\\mathrm{d}a$，对应的模态依赖 HJB 方程为 $J_{i,l}^r = (\\Im_{i,l}^r)^2 + (\\sigma_{i,l}^{r*})^2 + \\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\Im_{i,l}^r}\\dot{\\Im}_{i,l}^r = 0$。由 $\\frac{\\partial J_{i,l}^r}{\\partial \\sigma_{i,l}^{r*}} = 0$ 解得理想最优律 $\\sigma_{i,l}^{r*} = -\\frac{\\nabla_{i,l}}{2}\\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\Im_{i,l}^r}$，其中 $\\nabla_{i,1} = b_{i,1}B_i$，而当 $l = 2,\\dots,z_i$ 时 $\\nabla_{i,l} = 1$。\n3. 在 $l=1$ 步将 $\\mho_{i,1}$ 与 $\\sigma_{i,1}^r$ 同时纳入代价函数，使最小化指标兼顾预设跟踪性能与控制能量最优化；相比传统单模态非切换最优控制，该设计建立了全套模态依赖的最优控制器、HJB 方程与性能指标以适配多模态切换动态。",
+      "explanation": "第一步推导反步误差动态方程：\n定义第 $i$ 个子系统在模态 $r \\in M$ 下的反步误差坐标式 15：\n$$\\xi_{i,1}^r = y_i - y_{i,d}, \\qquad \\xi_{i,l}^r = \\hat{\\chi}_{i,l} - \\sigma_{i,l-1}^r, \\quad l = 2, 3, \\dots, z_i,$$\n并引入统一变量 $\\Im_{i,1}^r = \\mho_{i,1} = \\tan\\left(\\frac{\\pi}{2} B_i \\xi_{i,1}^r\\right)$ 及 $\\Im_{i,l}^r = \\xi_{i,l}^r$ 对 $l = 2,\\dots,z_i$，同时令 $\\sigma_{i,z_i}^r = \\nu_i^r$。\n对 $\\xi_{i,1}^r$ 求导，将重构动力学式 8 中的 $\\dot{\\chi}_{i,1} = \\chi_{i,2} + \\delta_{i,1}^r + H_{i,1}^r(\\bar{X}_{i,1})$ 以及恒等式 $\\chi_{i,2} = \\hat{\\chi}_{i,2} + \\epsilon_{i,2} = \\xi_{i,2}^r + \\sigma_{i,1}^r + \\epsilon_{i,2}$ 代入，得到式 16：\n$$\\dot{\\xi}_{i,1}^r = \\xi_{i,2}^r + \\sigma_{i,1}^r + \\epsilon_{i,2} + \\delta_{i,1}^r + H_{i,1}^r(\\bar{X}_{i,1}) - \\dot{y}_{i,d}.$$\n将式 16 代入性能变换导数式 6，立得第 1 步统一误差动态：\n$$\\dot{\\Im}_{i,1}^r = b_{i,1}c_{i,1} + b_{i,1}B_i\\left(\\xi_{i,2}^r + \\sigma_{i,1}^r + \\epsilon_{i,2} + \\delta_{i,1}^r + H_{i,1}^r(\\bar{X}_{i,1}) - \\dot{y}_{i,d}\\right),$$\n其中 $b_{i,1} = \\frac{\\pi}{2}\\sec^2\\left(\\frac{\\pi}{2}B_i\\xi_{i,1}^r\\right)$，$c_{i,1} = \\dot{B}_i\\xi_{i,1}^r$。\n对 $l = 2, 3, \\dots, z_i$，将切换状态观测器式 10 代入 $\\dot{\\xi}_{i,l}^r = \\dot{\\hat{\\chi}}_{i,l} - \\dot{\\sigma}_{i,l-1}^r$，并注意到 $y_i - \\hat{\\chi}_{i,1} = \\chi_{i,1} - \\hat{\\chi}_{i,1} = \\epsilon_{i,1}$ 以及当 $l < z_i$ 时 $\\hat{\\chi}_{i,l+1} = \\xi_{i,l+1}^r + \\sigma_{i,l}^r$，得到式 17：\n$$\\dot{\\Im}_{i,l}^r = \\dot{\\xi}_{i,l}^r = \\diamond_{i,l}^r + \\gamma_{i,l}^r\\epsilon_{i,1} + (\\hat{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l}) - \\dot{\\sigma}_{i,l-1}^r,$$\n其中当 $l = 2, \\dots, z_i-1$ 时 $\\diamond_{i,l}^r = \\xi_{i,l+1}^r + \\sigma_{i,l}^r$，当 $l = z_i$ 时 $\\diamond_{i,z_i}^r = \\sigma_{i,z_i}^r = \\nu_i^r$。\n\n第二步构造模态依赖 HJB 方程并求解理想最优控制律：\n为第 $i$ 个子系统的第 $l$ 步选取二次型局部代价函数 $\\Gamma_{i,l}^r(\\Im_{i,l}^r, \\sigma_{i,l}^r) = (\\Im_{i,l}^r)^2 + (\\sigma_{i,l}^r)^2$，定义无穷时域性能指标式 18 与最优性能指标式 19：\n$$P_{i,l}^r(\\Im_{i,l}^r) = \\int_t^\\infty \\Gamma_{i,l}^r\\left(\\Im_{i,l}^r(a), \\sigma_{i,l}^r(\\Im_{i,l}^r)\\right)\\mathrm{d}a, \\qquad P_{i,l}^{r*}(\\Im_{i,l}^r) = \\min_{\\sigma_{i,l}^r \\in \\Omega(\\Psi)} \\int_t^\\infty \\Gamma_{i,l}^r\\left(\\Im_{i,l}^r(a), \\sigma_{i,l}^r(\\Im_{i,l}^r)\\right)\\mathrm{d}a.$$\n对式 19 沿最优轨迹关于时间 $t$ 求导，利用微积分变限积分求导法则 $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\int_t^\\infty \\Gamma \\,\\mathrm{d}a = -\\Gamma$ 与链式法则 $\\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}t} = \\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\Im_{i,l}^r}\\dot{\\Im}_{i,l}^r$，直接导出模态依赖 HJB 方程式 20：\n$$J_{i,l}^r\\left(\\Im_{i,l}^r, \\sigma_{i,l}^{r*}, \\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\Im_{i,l}^r}\\right) = (\\Im_{i,l}^r)^2 + (\\sigma_{i,l}^{r*})^2 + \\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\Im_{i,l}^r}\\dot{\\Im}_{i,l}^r = 0.$$\n观察 $\\dot{\\Im}_{i,l}^r$ 关于控制量 $\\sigma_{i,l}^{r*}$ 的线性系数：当 $l=1$ 时系数为 $b_{i,1}B_i$，当 $l=2,\\dots,z_i$ 时系数为 $1$。统一记为 $\\nabla_{i,1} = b_{i,1}B_i$ 且 $\\nabla_{i,l} = 1$ 对 $l \\ge 2$，则对 HJB 方程取一阶驻点条件 $\\frac{\\partial J_{i,l}^r}{\\partial \\sigma_{i,l}^{r*}} = 0$ 得：\n$$2\\sigma_{i,l}^{r*} + \\nabla_{i,l}\\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\Im_{i,l}^r} = 0,$$\n由此解出理想最优虚拟与实际控制律式 21：\n$$\\sigma_{i,l}^{r*} = -\\frac{\\nabla_{i,l}}{2}\\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\Im_{i,l}^r}.$$\n\n第三步结合 Remarks 3、4、6 阐明物理与理论意义：\n1. 由 Remark 3 与 Remark 4，在反步第 1 步将正切性能变换量 $\\mho_{i,1}$ 替代原始误差 $\\xi_{i,1}^r$ 写入性能指标式 19，使得代价函数同时惩罚性能变换误差与控制量幅值，从而在确保 $|\\xi_{i,1}^r| < 1/B_i$ 即在时间 $T_{i,e}$ 内达到精度 $\\alpha_i$ 的前提下，平衡预设跟踪性能与控制能耗。\n2. 由 Remark 6，传统非切换非线性互联系统如文献 [1] 与 [7] 始终在单一模态运行，性能指标无需考虑多模态耦合；而该文针对切换系统的多模态特性，系统性地构造了模态依赖的性能指标式 18、模态依赖 HJB 方程式 20 与模态依赖最优控制器式 21，使各切换子模态均具备局部最优调节能力。",
+      "keyTakeaway": "通过将 $\\mho_{i,1}$ 融入反步第 1 步二次型代价函数并构建全套模态依赖 HJB 方程，最优控制驻点条件自然导出了含系数 $\\nabla_{i,1} = b_{i,1}B_i$ 的理想最优律式 21。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-C · Optimal Distributed Controller Design",
+        "verbatimQuote": "Remark 3: In this article, the performance transformation function ℧i,1 (5) is introduced in the first step of the backstepping method for designing the optimal controller σr i,1 ∗, ensuring |Biξr i,1| < 1. This further guarantees |ξr i,1| < 1/Bi. As demonstrated by the properties of the functions Bi in Section II-C, the tracking error yi −yi,d will be confined to the predefined accuracy αi within the specified time Ti,e.",
+        "highlightAnchors": [
+          "yields the ideal optimal controller",
+          "introduced in the first step of the backstepping",
+          "confined to the predefined accuracy"
+        ],
+        "highlightKeywords": [
+          "performance transformation function",
+          "first step of the backstepping method",
+          "predefined accuracy"
+        ],
+        "image": "evidence/P01/P01-Q10.webp",
+        "fullPageImage": "pages/P01/p04.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P01-Q11",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "由于理想最优控制律式 21 中的最优指标梯度 $\\partial_{i,l}^r = \\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\Im_{i,l}^r}$ 具有强非线性而难以直接解析求解，论文第 III-D 节采用了辨识器-执行器-评判器强化学习架构。请完整写出：\n1. 梯度项 $\\partial_{i,l}^r$ 的三项结构分解式 22，分别列出 $l=1$ 与 $l=2,\\dots,z_i$ 时缩放因子 $\\Finv_{i,l}$、耦合项 $G_{i,l}^r(\\Xi_{i,l}^r)$、残差项 $K_{i,l}^r(\\Xi_{i,l}^r)$ 及网络输入向量 $\\Xi_{i,l}^r$ 的准确定义，并阐明如此分解对闭环 Lyapunov 稳定性分析的作用；\n2. 基于 RBFNN 的辨识器、评判器与执行器逼近表达式式 23 至式 26，明确说明缩放系数 $\\jmath_{i,l}$ 的推导来源；\n3. 评判器与执行器权重学习律式 27 与式 28 及其设计参数约束条件。",
+      "answer": "1. 梯度三项分解为 $\\partial_{i,l}^r = \\Finv_{i,l}\\left(2\\kappa_{i,l}\\Im_{i,l}^r + 2G_{i,l}^r(\\Xi_{i,l}^r) + K_{i,l}^r(\\Xi_{i,l}^r)\\right)$，三部分分别对应稳定项、已知耦合项与未知残差项。当 $l=1$ 时 $\\Finv_{i,1} = \\frac{1}{(b_{i,1}B_i)^2}$；当 $l \\ge 2$ 时 $\\Finv_{i,l} = 1$。该分解代入理想控制律后可在 Lyapunov 导数中精确提取负定二次项 $-\\kappa_{i,l}(\\Im_{i,l}^r)^2$ 并抵消反步动态中的耦合与交叉项。\n2. 采用 RBFNN 逼近 $G_{i,l}^r = (Z_{G_{i,l}}^r)^{\\mathrm{T}}L_{G_{i,l}} + \\varsigma_{G_{i,l}}^r$ 与 $K_{i,l}^r = (Z_{K_{i,l}}^r)^{\\mathrm{T}}L_{K_{i,l}} + \\varsigma_{K_{i,l}}^r$，用辨识器权值 $\\hat{Z}_{G_{i,l}}^r$、评判器权值 $\\hat{Z}_{k_{i,l}}^r$ 与执行器权值 $\\hat{Z}_{\\tau_{i,l}}^r$ 分别构造梯度估计 $\\hat{\\partial}_{i,l}^r$ 与可实现近似最优控制器 $\\sigma_{i,l}^r = \\jmath_{i,l}\\left[(\\hat{Z}_{G_{i,l}}^r)^{\\mathrm{T}}L_{G_{i,l}} + \\frac{1}{2}(\\hat{Z}_{\\tau_{i,l}}^r)^{\\mathrm{T}}L_{K_{i,l}} + \\kappa_{i,l}\\Im_{i,l}^r\\right]$，其中 $\\jmath_{i,l} = -\\nabla_{i,l}\\Finv_{i,l}$，故 $\\jmath_{i,1} = -\\frac{1}{b_{i,1}B_i}$ 且 $\\jmath_{i,l} = -1$ 对 $l \\ge 2$。\n3. 评判器与执行器学习律如式 27 与式 28 所示，含严格正定修正项 $g_{i,l}I$，设计参数需满足 $g_{i,l}>0$、$\\varpi_{\\tau_{i,l}}>1/2$、$\\varpi_{\\tau_{i,l}}>\\varpi_{k_{i,l}}/2$ 与 $\\varpi_{k_{i,l}}>\\varpi_{\\tau_{i,l}}$。",
+      "explanation": "第一步详细写出梯度分解式 22 及其结构设计逻辑：\n记最优指标梯度为 $\\partial_{i,l}^r = \\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\Im_{i,l}^r}$。为在后续 Lyapunov 稳定性分析中保证误差导数自然呈现负定二次项 $-\\kappa_{i,l}(\\Im_{i,l}^r)^2$，论文将梯度等价分解为式 22：\n$$\\partial_{i,l}^r = \\Finv_{i,l}\\left(2\\kappa_{i,l}\\Im_{i,l}^r + 2G_{i,l}^r(\\Xi_{i,l}^r) + K_{i,l}^r(\\Xi_{i,l}^r)\\right),$$\n其中 $\\kappa_{i,l} > 0$ 为设计增益，括号内三项依次对应稳定项、耦合补偿项与最优残差项。\n具体分两种情形给出精确表达式：\n1. 当 $l = 1$ 时：$\\Finv_{i,1} = \\frac{1}{(b_{i,1}B_i)^2}$，输入向量 $\\Xi_{i,1}^r = [\\bar{X}_{i,1}^{\\mathrm{T}}, y_{i,d}]^{\\mathrm{T}}$，\n$$G_{i,1}^r(\\Xi_{i,1}^r) = b_{i,1}c_{i,1} + b_{i,1}B_i\\left(H_{i,1}^r(\\bar{X}_{i,1}) - \\dot{y}_{i,d} + b_{i,1}B_i\\mho_{i,1}\\right) + \\frac{3}{4}\\mho_{i,1},$$\n$$K_{i,1}^r(\\Xi_{i,1}^r) = -2\\kappa_{i,1}\\mho_{i,1} - 2G_{i,1}^r(\\Xi_{i,1}^r) + (b_{i,1}B_i)^2\\frac{\\mathrm{d}P_{i,1}^{r*}}{\\mathrm{d}\\mho_{i,1}}.$$\n容易验算，将 $K_{i,1}^r$ 代回式 22 右端，稳定项与耦合项恰好恒等抵消，严格还原 $\\partial_{i,1}^r = \\frac{\\mathrm{d}P_{i,1}^{r*}}{\\mathrm{d}\\mho_{i,1}}$。\n2. 当 $l = 2, \\dots, z_i$ 时：$\\Finv_{i,l} = 1$，输入向量 $\\Xi_{i,l}^r = [\\hat{\\bar{X}}_{i,l}^{\\mathrm{T}}, y_{i,d}, \\hat{Z}_{G_{i,1}}^r, \\dots, \\hat{Z}_{G_{i,l-1}}^r, \\hat{Z}_{\\tau_{i,1}}^r, \\dots, \\hat{Z}_{\\tau_{i,l-1}}^r]^{\\mathrm{T}}$，\n$$G_{i,l}^r(\\Xi_{i,l}^r) = \\gamma_{i,l}^r\\epsilon_{i,1} + (\\Delta_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l}) + \\varphi_{i,l}\\Im_{i,l-1}^r + \\frac{3}{4}\\xi_{i,l}^r - \\dot{\\sigma}_{i,l-1}^r,$$\n$$K_{i,l}^r(\\Xi_{i,l}^r) = -2\\kappa_{i,l}\\xi_{i,l}^r - 2G_{i,l}^r(\\Xi_{i,l}^r) + \\frac{\\mathrm{d}P_{i,l}^{r*}}{\\mathrm{d}\\xi_{i,l}^r},$$\n其中步间耦合传递系数满足 $\\varphi_{i,2} = b_{i,1}B_i$，而当 $l = 3, \\dots, z_i$ 时 $\\varphi_{i,l} = 1$。可见 $G_{i,l}^r$ 打包了当前反步方程中需要抵消的所有非线性项、上一步传递来的耦合项 $\\varphi_{i,l}\\Im_{i,l-1}^r$ 以及 Young 不等式产生的正二次项 $\\frac{3}{4}\\Im_{i,l}^r$，而 $K_{i,l}^r$ 则容纳求解 HJB 方程产生的最优性能残差。\n\n第二步构造辨识器-评判器-执行器 RBFNN 逼近与近似最优控制器：\n因 $G_{i,l}^r$ 与 $K_{i,l}^r$ 含未知非线性项与未知最优梯度，利用 RBFNN 展开为式 23 与式 24：\n$$G_{i,l}^r(\\Xi_{i,l}^r) = (Z_{G_{i,l}}^r)^{\\mathrm{T}}L_{G_{i,l}}(\\Xi_{i,l}^r) + \\varsigma_{G_{i,l}}^r(\\Xi_{i,l}^r), \\qquad K_{i,l}^r(\\Xi_{i,l}^r) = (Z_{K_{i,l}}^r)^{\\mathrm{T}}L_{K_{i,l}}(\\Xi_{i,l}^r) + \\varsigma_{K_{i,l}}^r(\\Xi_{i,l}^r),$$\n其中 $|\\varsigma_{G_{i,l}}^r| < \\bar{\\varsigma}_{G_{i,l}}^r$、$|\\varsigma_{K_{i,l}}^r| < \\bar{\\varsigma}_{K_{i,l}}^r$ 为有界最小逼近误差。以辨识器权值 $\\hat{Z}_{G_{i,l}}^r$ 估计 $Z_{G_{i,l}}^r$，以评判器权值 $\\hat{Z}_{k_{i,l}}^r$ 与执行器权值 $\\hat{Z}_{\\tau_{i,l}}^r$ 分别估计 $Z_{K_{i,l}}^r$，得到梯度估计式 25：\n$$\\hat{\\partial}_{i,l}^r = \\Finv_{i,l}\\left[2(\\hat{Z}_{G_{i,l}}^r)^{\\mathrm{T}}L_{G_{i,l}}(\\Xi_{i,l}^r) + (\\hat{Z}_{k_{i,l}}^r)^{\\mathrm{T}}L_{K_{i,l}}(\\Xi_{i,l}^r) + 2\\kappa_{i,l}\\Im_{i,l}^r\\right].$$\n将其结构代入理想最优律式 21 即 $\\sigma_{i,l}^{r*} = -\\frac{\\nabla_{i,l}}{2}\\partial_{i,l}^r$，并将评判器权值替换为执行器权值 $\\hat{Z}_{\\tau_{i,l}}^r$，注意到 $-\\frac{\\nabla_{i,l}}{2} \\cdot 2\\Finv_{i,l} = -\\nabla_{i,l}\\Finv_{i,l} \\triangleq \\jmath_{i,l}$：当 $l=1$ 时 $\\jmath_{i,1} = -(b_{i,1}B_i)\\frac{1}{(b_{i,1}B_i)^2} = -\\frac{1}{b_{i,1}B_i}$；当 $l \\ge 2$ 时 $\\jmath_{i,l} = -1 \\cdot 1 = -1$。由此直接导出可实现的近似最优控制器式 26：\n$$\\sigma_{i,l}^r = \\jmath_{i,l}\\left[(\\hat{Z}_{G_{i,l}}^r)^{\\mathrm{T}}L_{G_{i,l}}(\\Xi_{i,l}^r) + \\frac{1}{2}(\\hat{Z}_{\\tau_{i,l}}^r)^{\\mathrm{T}}L_{K_{i,l}}(\\Xi_{i,l}^r) + \\kappa_{i,l}\\Im_{i,l}^r\\right].$$\n\n第三步写出学习律与参数条件：\n评判器与执行器权重更新律分别设计为式 27 与式 28：\n$$\\dot{\\hat{Z}}_{k_{i,l}}^r = -\\varpi_{k_{i,l}}\\left(L_{K_{i,l}}(\\Xi_{i,l}^r)L_{K_{i,l}}^{\\mathrm{T}}(\\Xi_{i,l}^r) + g_{i,l}I\\right)\\hat{Z}_{k_{i,l}}^r,$$\n$$\\dot{\\hat{Z}}_{\\tau_{i,l}}^r = -\\varpi_{\\tau_{i,l}}\\left(L_{K_{i,l}}(\\Xi_{i,l}^r)L_{K_{i,l}}^{\\mathrm{T}}(\\Xi_{i,l}^r) + g_{i,l}I\\right)\\left[\\left(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right) + \\frac{\\varpi_{k_{i,l}}}{\\varpi_{\\tau_{i,l}}}\\hat{Z}_{k_{i,l}}^r\\right].$$\n需要指出，论文在式 27 与式 28 印刷版中将外积矩阵写为 $L_{K_{i,l}}^{\\mathrm{T}}L_{K_{i,l}}$，而在式 29 与式 35 至式 37 的推导中按矩阵维数一致写作 $L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}}$，两者均与 $g_{i,l}I$ 构成严格正定对称矩阵。设计参数满足 $g_{i,l} > 0$、$\\varpi_{\\tau_{i,l}} > 1/2$、$\\varpi_{\\tau_{i,l}} > \\varpi_{k_{i,l}}/2$ 以及 $\\varpi_{k_{i,l}} > \\varpi_{\\tau_{i,l}}$，既驱动执行器向评判器逼近，又保障后续闭环 Lyapunov 导数中交叉项严格负定。",
+      "keyTakeaway": "梯度三项分解将稳定增益 $\\kappa_{i,l}$、反步耦合补偿 $G_{i,l}^r$ 与 HJB 最优残差 $K_{i,l}^r$ 解耦，使辨识器负责抵消动态耦合、评判器与执行器协同逼近最优控制律。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-D · Gradient Decomposition & IAC Architecture",
+        "verbatimQuote": "To facilitate stability analysis and ensure the Lyapunov derivative admits a negative quadratic term −κi,l(Ir i,l)2, the gradient term is structurally decomposed as follows: ⅁r i,l = Ⅎi,l 2κi,lIr i,l + 2Gr i,l(Ξi,l) + Kr i,l(Ξi,l) . (22) Here, the three inner terms correspond to the stabilizing, known-coupling, and unknown-residual parts, respectively.",
+        "highlightAnchors": [
+          "To facilitate stability analysis and ensure the Lyapunov",
+          "the gradient term is structurally decomposed as follows",
+          "correspond to the stabilizing, known-coupling, and unknown-residual parts"
+        ],
+        "highlightKeywords": [
+          "negative quadratic term",
+          "structurally decomposed",
+          "stabilizing, known-coupling, and unknown-residual parts"
+        ],
+        "image": "evidence/P01/P01-Q11.webp",
+        "fullPageImage": "pages/P01/p05.webp",
+        "highlightLines": 35
+      }
+    },
+    {
+      "id": "P01-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在第 III-D 节利用评判器与执行器放缩不等式 35、36、37 推导全系统 Lyapunov 导数上界式 38 时，论文对学习率参数施加了 $\\varpi_{\\tau_{i,l}} > \\frac{1}{2}$、$\\varpi_{\\tau_{i,l}} > \\frac{\\varpi_{k_{i,l}}}{2}$ 与 $\\varpi_{k_{i,l}} > \\varpi_{\\tau_{i,l}}$ 等约束。下列关于这些约束在代数组合中起到的作用，解释准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "不等式 37 产生正交叉项 $\\frac{(\\varpi_{k_{i,l}}-\\varpi_{\\tau_{i,l}})\\phi_{i,l}}{2}\\left(\\|\\hat{Z}_{k_{i,l}}^r\\|^2 + \\|\\tilde{Z}_{\\tau_{i,l}}^r\\|^2\\right)$：其中 $\\|\\hat{Z}_{k_{i,l}}^r\\|^2$ 与不等式 35 中的 $-\\frac{\\varpi_{k_{i,l}}\\phi_{i,l}}{2}\\|\\hat{Z}_{k_{i,l}}^r\\|^2$ 合并后系数为 $-\\frac{\\varpi_{\\tau_{i,l}}\\phi_{i,l}}{2} < 0$；而 $\\|\\tilde{Z}_{\\tau_{i,l}}^r\\|^2$ 与不等式 36 中的 $-\\frac{\\varpi_{\\tau_{i,l}}\\phi_{i,l}}{2}\\|\\tilde{Z}_{\\tau_{i,l}}^r\\|^2$ 合并后系数为 $-\\frac{(2\\varpi_{\\tau_{i,l}}-\\varpi_{k_{i,l}})\\phi_{i,l}}{2}$，正是 $\\varpi_{\\tau_{i,l}} > \\frac{\\varpi_{k_{i,l}}}{2}$ 保证了该衰减项严格为负。"
+        },
+        {
+          "key": "B",
+          "text": "条件 $\\varpi_{\\tau_{i,l}} > \\frac{\\varpi_{k_{i,l}}}{2}$ 仅用于确保观测器矩阵 $\\Lambda_i^r$ 的所有特征值实部为负，与执行器权值误差 $\\tilde{Z}_{\\tau_{i,l}}^r$ 的 Lyapunov 衰减系数无关。"
+        },
+        {
+          "key": "C",
+          "text": "条件 $\\varpi_{k_{i,l}} > \\varpi_{\\tau_{i,l}}$ 旨在使不等式 37 右端的交叉项系数为负，从而无需利用不等式 35 中的 $-\\|\\hat{Z}_{k_{i,l}}^r\\|^2$ 即可直接消去正交叉项。"
+        },
+        {
+          "key": "D",
+          "text": "由于不等式 35 与 36 中出现矩阵范数上界 $\\phi_{i,l}$，参数约束要求 $\\phi_{i,l}$ 必须满足 $0 < \\phi_{i,l} < 1$，否则评判器权值误差项将变为正定。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "将式 27 与式 28 代入 Lyapunov 导数中的 $-\\tilde{Z}_{k_{i,l}}^{\\mathrm{T}}\\dot{\\hat{Z}}_{k_{i,l}} - \\tilde{Z}_{\\tau_{i,l}}^{\\mathrm{T}}\\dot{\\hat{Z}}_{\\tau_{i,l}}$ 后，应用不等式 35、36 与 37 可得三组二次项组合：\n1. 针对评判器估计权值平方项 $\\|\\hat{Z}_{k_{i,l}}^r\\|^2$：不等式 35 贡献 $-\\frac{\\varpi_{k_{i,l}}\\phi_{i,l}}{2}$，不等式 37 贡献 $+\\frac{(\\varpi_{k_{i,l}}-\\varpi_{\\tau_{i,l}})\\phi_{i,l}}{2}$，二者相加恰好得到 $-\\frac{\\varpi_{\\tau_{i,l}}\\phi_{i,l}}{2}\\|\\hat{Z}_{k_{i,l}}^r\\|^2 \\le 0$，可安全放缩舍去；而不等式 36 中的 $-\\frac{\\varpi_{\\tau_{i,l}}\\phi_{i,l}}{2}\\|\\hat{Z}_{\\tau_{i,l}}^r\\|^2 \\le 0$ 同样直接舍去。\n2. 针对执行器权值误差平方项 $\\|\\tilde{Z}_{\\tau_{i,l}}^r\\|^2$：不等式 36 贡献 $-\\frac{\\varpi_{\\tau_{i,l}}\\phi_{i,l}}{2}$，不等式 37 贡献 $+\\frac{(\\varpi_{k_{i,l}}-\\varpi_{\\tau_{i,l}})\\phi_{i,l}}{2}$，合并后系数为\n$$-\\frac{\\varpi_{\\tau_{i,l}}\\phi_{i,l}}{2} + \\frac{(\\varpi_{k_{i,l}}-\\varpi_{\\tau_{i,l}})\\phi_{i,l}}{2} = -\\frac{(2\\varpi_{\\tau_{i,l}} - \\varpi_{k_{i,l}})\\phi_{i,l}}{2},$$\n该系数与式 38 及 Theorem 1 中 $\\nu^\\iota$ 的定义项 $(2\\varpi_{\\tau_{i,\\vartheta}} - \\varpi_{k_{i,\\vartheta}})\\phi_{i,\\vartheta}$ 完全对应。只有当 $\\varpi_{\\tau_{i,l}} > \\frac{\\varpi_{k_{i,l}}}{2}$ 且 $\\phi_{i,l} > 0$ 时，该项才严格为负；同时 $\\varpi_{k_{i,l}} > \\varpi_{\\tau_{i,l}}$ 确保式 37 两边乘以非负因子 $\\varpi_{k_{i,l}}-\\varpi_{\\tau_{i,l}}$ 不改变 Young 不等式方向。无需限制 $\\phi_{i,l} < 1$。因此选项 A 正确。",
+      "keyTakeaway": "评判器与执行器学习率满足 $\\varpi_{\\tau_{i,l}} < \\varpi_{k_{i,l}} < 2\\varpi_{\\tau_{i,l}}$ 的双侧约束，是消去交叉估计项 $\\|\\hat{Z}_{k_{i,l}}^r\\|^2$ 并维持执行器误差衰减率 $(2\\varpi_{\\tau_{i,l}}-\\varpi_{k_{i,l}})\\phi_{i,l} > 0$ 的代数核心。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-D · Learning Law Parameter Conditions",
+        "verbatimQuote": "where gi,l, ϖτi,l, and ϖki,l are design parameters, satisfying gi,l > 0, ϖτi,l > 1/2 and ϖτi,l > ϖki,l/2, ϖki,l > ϖτi,l, and I stands for the identity matrix. Remark 7: It is worth noting that compared to gradient descent-based learning strategies. Inspired by [30], the proposed learning laws (27) and (28) can simplify mathematical calculations while achieving approximated optimal control.",
+        "highlightAnchors": [
+          "are design parameters, satisfying",
+          "stands for the identity matrix",
+          "simplify mathematical calculations while achieving approximated optimal"
+        ],
+        "highlightKeywords": [
+          "design parameters",
+          "identity matrix",
+          "approximated optimal control"
+        ],
+        "image": "evidence/P01/P01-Q12.webp",
+        "fullPageImage": "pages/P01/p05.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P01-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 2,
+      "stem": "在论文第 IV 节 Theorem 1 与 Remark 9 中，闭环系统在群体平均驻留时间条件 $t_{ga}^\\iota > \\frac{\\ln \\beta^\\iota}{\\nu^\\iota}$ 下实现全局有界与预设性能跟踪。关于切换跳变倍率 $\\beta^\\iota$ 的决定因素及 Remark 9 总结的理论突破，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "由于递推 Lyapunov 函数式 30 中误差变量与全部网络权值误差均对所有模态 $q = 1, \\dots, m$ 求和，唯有观测器项 $V_\\epsilon^r = \\sum_{i=1}^N \\frac{1}{2}\\epsilon_i^{\\mathrm{T}}P_i^r\\epsilon_i$ 显式依赖当前模态 $r$，因此跳变倍率 $\\beta^\\iota = \\max\\left\\{\\frac{\\lambda_{\\max}(P_i^u)}{\\lambda_{\\min}(P_i^a)}, a \\in E^\\iota, u \\in M\\right\\} \\ge 1$ 完全由各模态观测器矩阵 $P_i^r$ 的极值特征值比决定；Remark 9 指出该文将文献 [18] 仅限于严格指数衰减 $\\dot{V}^r \\le -\\nu^\\iota V^r$ 的 GADT 判据拓展到了含残差项 $W$ 的自适应反步形式。"
+        },
+        {
+          "key": "B",
+          "text": "切换跳变倍率 $\\beta^\\iota$ 与观测器矩阵 $P_i^r$ 无关，完全由性能缩放函数初值 $B_{i,0}$ 与预设精度 $\\alpha_i$ 的比值决定；且 Remark 9 证明只要采用 GADT，就可完全消除反步自适应控制中的残差项 $W$ 使其严格等于 0。"
+        },
+        {
+          "key": "C",
+          "text": "当分组 $E^\\iota$ 内各模态矩阵 $P_i^r$ 特征值差异增大导致 $\\beta^\\iota$ 增大时，所需群体平均驻留时间下界 $\\frac{\\ln \\beta^\\iota}{\\nu^\\iota}$ 会相应减小，从而允许更频繁的切换。"
+        },
+        {
+          "key": "D",
+          "text": "Theorem 1 要求残差项上界 $W = \\max_{w \\in M}\\{A_{i,z_i}^w\\}$ 必须小于 1 且满足 $t_{ga}^\\iota > \\frac{W \\ln \\beta^\\iota}{\\nu^\\iota}$，否则无法构造分段辅助函数 $O(t)$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "对照第 6 页式 30 与第 7 页 Theorem 1 证明过程及 Remark 9：\n1. 在式 30 中，第 $l = 1, \\dots, z_i$ 层的五组二次项 $\\tilde{\\Delta}_{i,l}^q$、$\\Im_{i,l}^q$、$\\tilde{Z}_{G_{i,l}}^q$、$\\tilde{Z}_{k_{i,l}}^q$、$\\tilde{Z}_{\\tau_{i,l}}^q$ 全部对所有模态 $q = 1, \\dots, m$ 求和，因此在模态 $r$ 切换至模态 $j$ 时这些项保持不变；只有 $V_0^r = V_\\epsilon^r = \\sum_{i=1}^N \\frac{1}{2}\\epsilon_i^{\\mathrm{T}}P_i^r\\epsilon_i$ 随活动模态改变而发生跳变。利用瑞利商界 $\\lambda_{\\min}(P_i^r)\\|\\epsilon_i\\|^2 \\le \\epsilon_i^{\\mathrm{T}}P_i^r\\epsilon_i \\le \\lambda_{\\max}(P_i^r)\\|\\epsilon_i\\|^2$ 以及 $\\beta^\\iota \\ge 1$，立刻得到 $V^j \\le \\beta^\\iota V^r$ 对一切 $r \\neq j$ 成立，其中 $\\beta^\\iota = \\max\\{\\lambda_{\\max}(P_i^u)/\\lambda_{\\min}(P_i^a) \\mid a \\in M, E(a)=\\iota \\in \\eth, u \\in M\\} \\ge 1$。\n2. 驻留时间条件为 $t_{ga}^\\iota > \\frac{\\ln \\beta^\\iota}{\\nu^\\iota}$，显然 $\\beta^\\iota$ 越大，分子 $\\ln \\beta^\\iota$ 越大，要求的最短平均驻留时间越长，且该条件不依赖 $W < 1$ 或把 $W$ 乘入分子。\n3. Remark 9 明确指出，文献 [18] 面向 GADT 切换系统的稳定判据局限于严格指数衰减条件 $\\dot{V}^r \\le -\\nu^\\iota V^r$，而该文将其推广到含表征逼近误差与外部扰动的残差项 $W$ 的自适应反步 Lyapunov 导数形式，极大增强了 GADT 在复杂不确定工程系统中的适用性。故选项 A 正确。",
+      "keyTakeaway": "因权重与误差项对全模态求和，唯有观测器 Lyapunov 矩阵 $P_i^r$ 引起切换跳变 $\\beta^\\iota$；Remark 9 概括了该文突破文献 [18] 纯指数衰减限制、显式容纳反步残差项 $W$ 的核心理论贡献。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV · Remark 9",
+        "verbatimQuote": "Remark 9: The stability criteria proposed in [18] for GADT-based switched systems are constrained to Lyapunov functions satisfying the strict exponential decay condition ̇Vr ≤−νıVr. This article extends the GADT framework to nonlinear switched interconnected systems where the Lyapunov derivative admits a residual term W. This form is inherent to adaptive control designs based on backstepping, where W represents approximation errors and disturbances. By generalizing the stability proof to accommodate this residual term, the proposed method significantly enhances the applicability of GADT mechanisms in complex, uncertain engineering systems.",
+        "highlightAnchors": [
+          "The stability criteria proposed in",
+          "where the Lyapunov derivative admits a residual term",
+          "significantly enhances the applicability of GADT mechanisms"
+        ],
+        "highlightKeywords": [
+          "strict exponential decay condition",
+          "admits a residual term W",
+          "approximation errors and disturbances"
+        ],
+        "image": "evidence/P01/P01-Q13.webp",
+        "fullPageImage": "pages/P01/p07.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P01-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "已知径向基函数神经网络的通用逼近性质由 Lemma 1 式 7 给出，即在紧集 $\\Omega$ 上 $H(K) = \\Delta^{*\\mathrm{T}}\\eta(K) + \\zeta(K)$，高斯径向基向量满足 $0 \\le \\eta^{\\mathrm{T}}(K)\\eta(K) \\le x$ 且 $|\\zeta(K)| \\le \\bar{\\zeta}$。请结合系统重构方程式 8、神经网络切换状态观测器式 10 以及观测器 Lyapunov 方程式 11，完成以下完整数学证明：\n1. 推导状态估计误差 $\\epsilon_i = \\chi_i - \\hat{\\chi}_i$ 的动态方程式 12；\n2. 选取观测器 Lyapunov 函数 $V_\\epsilon^r(t) = \\sum_{i=1}^N \\frac{1}{2}\\epsilon_i^{\\mathrm{T}}P_i^r\\epsilon_i$，详尽运用 Lyapunov 方程式 11、带正参数 $\\iota$ 的 Young 不等式、Cauchy-Schwarz 不等式与 Lemma 1 的高斯基向量范数上界，严格证明导数上界不等式 14。",
+      "answer": "1. 将重构系统式 8 与切换状态观测器式 10 逐阶相减，并利用式 9 的理想逼近展开 $H_{i,l}^r(\\bar{X}_{i,l}) = (\\Delta_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l}) + \\zeta_{i,l}^r$ 与权值误差 $\\tilde{\\Delta}_{i,l}^r = \\Delta_{i,l}^r - \\hat{\\Delta}_{i,l}^r$，写成向量形式即得 $\\dot{\\epsilon}_i = \\Lambda_i^r\\epsilon_i + (\\tilde{\\Delta}_i^r)^{\\mathrm{T}}\\eta_i(\\hat{\\bar{X}}_i) + \\zeta_i^r + \\delta_i^r$。\n2. 对 $V_\\epsilon^r(t)$ 求时间导数，代入式 11 消去矩阵二次项得到 $-\\frac{\\varrho_i^r}{2}\\|\\epsilon_i\\|^2$；对由权值误差项、逼近残差项与外部扰动项构成的三个内积交叉项分别施加带参数 $\\iota > 0$ 的 Young 不等式，并结合 Lemma 1 的 $\\|\\eta_{i,l}(\\hat{\\bar{X}}_{i,l})\\|^2 \\le x_{i,l}$ 与有界性 $|\\zeta_{i,l}^r| \\le \\bar{\\zeta}_{i,l}^r$、$|\\delta_{i,l}^r| \\le \\bar{\\delta}_{i,l}^r$，合并同类项即严格证得：\n$$\\dot{V}_\\epsilon^r(t) \\le \\sum_{i=1}^N \\left\\{\\frac{1}{2\\iota}\\|P_i^r\\|^2 \\sum_{l=1}^{z_i}\\left((\\bar{\\zeta}_{i,l}^r)^2 + (\\bar{\\delta}_{i,l}^r)^2 + x_{i,l}(\\tilde{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\tilde{\\Delta}_{i,l}^r\\right) - \\frac{\\varrho_i^r - 3\\iota}{2}\\|\\epsilon_i\\|^2\\right\\}.$$",
+      "explanation": "第一步推导状态估计误差动态方程式 12：\n定义各阶状态估计误差 $\\epsilon_{i,l}(t) = \\chi_{i,l}(t) - \\hat{\\chi}_{i,l}(t)$，$l = 1, 2, \\dots, z_i$，记误差向量 $\\epsilon_i = [\\epsilon_{i,1}, \\epsilon_{i,2}, \\dots, \\epsilon_{i,z_i}]^{\\mathrm{T}}$。由于 $y_i = \\chi_{i,1}$，有 $y_i - \\hat{\\chi}_{i,1} = \\epsilon_{i,1}$。将重构系统式 8 与切换状态观测器式 10 对应相减：\n对于 $l = 1, \\dots, z_i - 1$：\n$$\\dot{\\epsilon}_{i,l} = \\epsilon_{i,l+1} - \\gamma_{i,l}^r\\epsilon_{i,1} + H_{i,l}^r(\\bar{X}_{i,l}) - \\hat{H}_{i,l}^r(\\hat{\\bar{X}}_{i,l} \\mid \\hat{\\Delta}_{i,l}^r) + \\delta_{i,l}^r(t).$$\n对于 $l = z_i$，控制输入 $\\nu_i^r$ 精确相消：\n$$\\dot{\\epsilon}_{i,z_i} = -\\gamma_{i,z_i}^r\\epsilon_{i,1} + H_{i,z_i}^r(\\bar{X}_{i,z_i}) - \\hat{H}_{i,z_i}^r(\\hat{\\bar{X}}_{i,z_i} \\mid \\hat{\\Delta}_{i,z_i}^r) + \\delta_{i,z_i}^r(t).$$\n由 Lemma 1 与式 9，$H_{i,l}^r(\\bar{X}_{i,l}) = (\\Delta_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l}) + \\zeta_{i,l}^r$，而 $\\hat{H}_{i,l}^r(\\hat{\\bar{X}}_{i,l} \\mid \\hat{\\Delta}_{i,l}^r) = (\\hat{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l})$。记权值估计误差 $\\tilde{\\Delta}_{i,l}^r = \\Delta_{i,l}^r - \\hat{\\Delta}_{i,l}^r$，两者相减得\n$$H_{i,l}^r(\\bar{X}_{i,l}) - \\hat{H}_{i,l}^r(\\hat{\\bar{X}}_{i,l} \\mid \\hat{\\Delta}_{i,l}^r) = (\\tilde{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l}) + \\zeta_{i,l}^r.$$\n令伴随阵\n$$\\Lambda_i^r = \\begin{bmatrix} -\\gamma_{i,1}^r & 1 & 0 & \\cdots & 0 \\\\ -\\gamma_{i,2}^r & 0 & 1 & \\cdots & 0 \\\\ \\vdots & \\vdots & \\vdots & \\ddots & \\vdots \\\\ -\\gamma_{i,z_i-1}^r & 0 & 0 & \\cdots & 1 \\\\ -\\gamma_{i,z_i}^r & 0 & 0 & \\cdots & 0 \\end{bmatrix},$$\n并将各阶向量堆叠记为 $(\\tilde{\\Delta}_i^r)^{\\mathrm{T}}\\eta_i(\\hat{\\bar{X}}_i) = [(\\tilde{\\Delta}_{i,1}^r)^{\\mathrm{T}}\\eta_{i,1}(\\hat{\\bar{X}}_{i,1}), \\dots, (\\tilde{\\Delta}_{i,z_i}^r)^{\\mathrm{T}}\\eta_{i,z_i}(\\hat{\\bar{X}}_{i,z_i})]^{\\mathrm{T}}$、$\\zeta_i^r = [\\zeta_{i,1}^r, \\dots, \\zeta_{i,z_i}^r]^{\\mathrm{T}}$ 及 $\\delta_i^r = [\\delta_{i,1}^r, \\dots, \\delta_{i,z_i}^r]^{\\mathrm{T}}$，即得式 12：\n$$\\dot{\\epsilon}_i = \\Lambda_i^r\\epsilon_i + (\\tilde{\\Delta}_i^r)^{\\mathrm{T}}\\eta_i(\\hat{\\bar{X}}_i) + \\zeta_i^r + \\delta_i^r.$$\n\n第二步计算观测器 Lyapunov 函数式 13 的时间导数并逐项放缩：\n选取式 13：$V_\\epsilon^r(t) = \\sum_{i=1}^N V_{i,\\epsilon}^r(t) = \\sum_{i=1}^N \\frac{1}{2}\\epsilon_i^{\\mathrm{T}}P_i^r\\epsilon_i$。因 $P_i^r = (P_i^r)^{\\mathrm{T}} > 0$，沿式 12 求导得\n$$\\dot{V}_{i,\\epsilon}^r(t) = \\frac{1}{2}\\epsilon_i^{\\mathrm{T}}\\left((\\Lambda_i^r)^{\\mathrm{T}}P_i^r + P_i^r\\Lambda_i^r\\right)\\epsilon_i + \\epsilon_i^{\\mathrm{T}}P_i^r(\\tilde{\\Delta}_i^r)^{\\mathrm{T}}\\eta_i(\\hat{\\bar{X}}_i) + \\epsilon_i^{\\mathrm{T}}P_i^r\\zeta_i^r + \\epsilon_i^{\\mathrm{T}}P_i^r\\delta_i^r.$$\n代入观测器 Lyapunov 方程式 11，即 $(\\Lambda_i^r)^{\\mathrm{T}}P_i^r + P_i^r\\Lambda_i^r = -\\varrho_i^r I$，首项化简为\n$$\\frac{1}{2}\\epsilon_i^{\\mathrm{T}}\\left(-\\varrho_i^r I\\right)\\epsilon_i = -\\frac{\\varrho_i^r}{2}\\|\\epsilon_i\\|^2.$$\n随后对余下三个内积交叉项依次应用带任意正标量 $\\iota > 0$ 的 Young 不等式 $u^{\\mathrm{T}}v \\le \\frac{\\iota}{2}\\|u\\|^2 + \\frac{1}{2\\iota}\\|v\\|^2$：\n1. 对权值误差交叉项：\n$$\\epsilon_i^{\\mathrm{T}}P_i^r(\\tilde{\\Delta}_i^r)^{\\mathrm{T}}\\eta_i(\\hat{\\bar{X}}_i) \\le \\frac{\\iota}{2}\\|\\epsilon_i\\|^2 + \\frac{1}{2\\iota}\\|P_i^r\\|^2 \\left\\|(\\tilde{\\Delta}_i^r)^{\\mathrm{T}}\\eta_i(\\hat{\\bar{X}}_i)\\right\\|^2 = \\frac{\\iota}{2}\\|\\epsilon_i\\|^2 + \\frac{1}{2\\iota}\\|P_i^r\\|^2 \\sum_{l=1}^{z_i} \\left((\\tilde{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l})\\right)^2.$$\n根据 Cauchy-Schwarz 不等式与 Lemma 1 给出的高斯径向基函数性质 $0 \\le \\eta_{i,l}^{\\mathrm{T}}\\eta_{i,l} \\le x_{i,l}$，其中 $x_{i,l}$ 为 $\\eta_{i,l}$ 的维数，可得\n$$\\left((\\tilde{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}(\\hat{\\bar{X}}_{i,l})\\right)^2 \\le \\|\\tilde{\\Delta}_{i,l}^r\\|^2 \\|\\eta_{i,l}(\\hat{\\bar{X}}_{i,l})\\|^2 \\le x_{i,l}(\\tilde{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\tilde{\\Delta}_{i,l}^r.$$\n2. 对神经网络逼近误差交叉项，结合 $|\\zeta_{i,l}^r| \\le \\bar{\\zeta}_{i,l}^r$：\n$$\\epsilon_i^{\\mathrm{T}}P_i^r\\zeta_i^r \\le \\frac{\\iota}{2}\\|\\epsilon_i\\|^2 + \\frac{1}{2\\iota}\\|P_i^r\\|^2\\|\\zeta_i^r\\|^2 \\le \\frac{\\iota}{2}\\|\\epsilon_i\\|^2 + \\frac{1}{2\\iota}\\|P_i^r\\|^2 \\sum_{l=1}^{z_i}(\\bar{\\zeta}_{i,l}^r)^2.$$\n3. 对外部有界扰动交叉项，结合 $|\\delta_{i,l}^r| \\le \\bar{\\delta}_{i,l}^r$：\n$$\\epsilon_i^{\\mathrm{T}}P_i^r\\delta_i^r \\le \\frac{\\iota}{2}\\|\\epsilon_i\\|^2 + \\frac{1}{2\\iota}\\|P_i^r\\|^2\\|\\delta_i^r\\|^2 \\le \\frac{\\iota}{2}\\|\\epsilon_i\\|^2 + \\frac{1}{2\\iota}\\|P_i^r\\|^2 \\sum_{l=1}^{z_i}(\\bar{\\delta}_{i,l}^r)^2.$$\n\n第三步将上述三项放缩结果与 $-\\frac{\\varrho_i^r}{2}\\|\\epsilon_i\\|^2$ 合并并对 $i = 1, \\dots, N$ 求和，得到三个 $\\frac{\\iota}{2}\\|\\epsilon_i\\|^2$ 汇总为 $+\\frac{3\\iota}{2}\\|\\epsilon_i\\|^2$，最终证得式 14：\n$$\\dot{V}_\\epsilon^r(t) \\le \\sum_{i=1}^N \\left\\{\\frac{1}{2\\iota}\\|P_i^r\\|^2 \\sum_{l=1}^{z_i}\\left((\\bar{\\zeta}_{i,l}^r)^2 + (\\bar{\\delta}_{i,l}^r)^2 + x_{i,l}(\\tilde{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\tilde{\\Delta}_{i,l}^r\\right) - \\frac{\\varrho_i^r - 3\\iota}{2}\\|\\epsilon_i\\|^2\\right\\}.$$\n需留意原论文式 14 排版中把 $x_{i,l}(\\tilde{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\tilde{\\Delta}_{i,l}^r$ 的右括号误写在 $\\sum_{l=1}^{z_i}$ 之前，而在第 6 页式 38 中已按上述严格形式 $+\\sum_{\\vartheta=1}^{z_i}\\frac{\\|P_i^r\\|^2 x_{i,\\vartheta}}{2\\iota}(\\tilde{\\Delta}_{i,\\vartheta}^r)^{\\mathrm{T}}\\tilde{\\Delta}_{i,\\vartheta}^r$ 完整代入。",
+      "keyTakeaway": "观测器 Lyapunov 导数中系数 $-\\frac{\\varrho_i^r - 3\\iota}{2}$ 源自三项 Young 不等式放缩，而权重误差正项 $\\frac{\\|P_i^r\\|^2 x_{i,l}}{2\\iota}\\|\\tilde{\\Delta}_{i,l}^r\\|^2$ 借助 Lemma 1 的高斯基维数上界 $x_{i,l}$ 获得，后续将由自适应阻尼项 $-\\frac{\\mu_{i,l}}{2\\natural_{i,l}}\\|\\tilde{\\Delta}_{i,l}^r\\|^2$ 压制。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-D · Lemma 1",
+        "verbatimQuote": "Due to its powerful approximation capability, radial basis function NNs (RBFNNs) are frequently employed to estimate unknown terms. Lemma 1 ([3]): The continuous unknown function H(·) is estimated on the compact set Ωas H(K) = ∆∗Tη(K) + ζ(K) (7) where ∆∗= arg min∆∈Rx{supK∈Ω|H(K) −∆Tη(K)} constitutes the weight vector minimizing worst-case approximation error,",
+        "highlightAnchors": [
+          "Due to its powerful approximation capability",
+          "estimated on the compact set",
+          "constitutes the weight vector minimizing worst-case approximation error"
+        ],
+        "highlightKeywords": [
+          "radial basis function NNs",
+          "Lemma 1",
+          "minimizing worst-case approximation error"
+        ],
+        "image": "evidence/P01/P01-Q14.webp",
+        "fullPageImage": "pages/P01/p03.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P01-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文第 6 页从 Bellman 残差出发论证了近似最优控制器的存在性与收敛性。请完整完成以下推导与证明：\n1. 根据 HJB 方程式 20 与梯度、控制近似式 25 与式 26，写出 Bellman 残差 $\\Pi_{i,l}^r$ 的定义，并推导极值条件式 29，即 $\\frac{\\partial \\Pi_{i,l}}{\\partial \\hat{Z}_{\\tau_{i,l}}^r} = \\frac{\\Finv_{i,l}}{2}L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}}(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r) = 0$；\n2. 构造与式 29 等价的正定函数 $U_{i,l} = \\frac{1}{2}(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r)^{\\mathrm{T}}(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r)$，结合评判器学习律式 27 与执行器学习律式 28，严格计算时间导数 $\\dot{U}_{i,l}$，证明 $\\dot{U}_{i,l} < 0$ 以及 $\\hat{J}_{i,l}^r \\to 0$。",
+      "answer": "1. 由理想 HJB 方程 $J_{i,l}^r(\\Im_{i,l}^r, \\sigma_{i,l}^{r*}, \\partial_{i,l}^r) = 0$，Bellman 残差退化为近似 HJB 表达式 $\\Pi_{i,l}^r = \\hat{J}_{i,l}^r(\\Im_{i,l}^r, \\sigma_{i,l}^r, \\hat{\\partial}_{i,l}^r) = (\\Im_{i,l}^r)^2 + (\\sigma_{i,l}^r)^2 + \\hat{\\partial}_{i,l}^r \\dot{\\Im}_{i,l}^r$。将 $\\sigma_{i,l}^r$ 与 $\\hat{\\partial}_{i,l}^r$ 代入并对执行器权值 $\\hat{Z}_{\\tau_{i,l}}^r$ 求偏导，借助 $\\jmath_{i,l}^2 = \\Finv_{i,l}$ 与 $\\nabla_{i,l}\\jmath_{i,l} = -1$ 化简即得极值条件 $\\frac{\\partial \\Pi_{i,l}}{\\partial \\hat{Z}_{\\tau_{i,l}}^r} = \\frac{\\Finv_{i,l}}{2}L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}}(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r) = 0$。\n2. 将式 28 与式 27 相减，其中含 $\\varpi_{k_{i,l}}\\hat{Z}_{k_{i,l}}^r$ 的项精确相消，得到差值动态 $\\dot{\\hat{Z}}_{\\tau_{i,l}}^r - \\dot{\\hat{Z}}_{k_{i,l}}^r = -\\varpi_{\\tau_{i,l}}(L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}} + g_{i,l}I)(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r)$。代入 $\\dot{U}_{i,l}$ 可得 $\\dot{U}_{i,l} = -\\varpi_{\\tau_{i,l}}(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r)^{\\mathrm{T}}(L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}} + g_{i,l}I)(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r) < 0$ 对一切 $\\hat{Z}_{\\tau_{i,l}}^r \\neq \\hat{Z}_{k_{i,l}}^r$ 严格成立，故 $\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r \\to 0$，满足式 29 并驱动 $\\hat{J}_{i,l}^r \\to 0$。",
+      "explanation": "第一步定义 Bellman 残差并推导极值条件式 29：\n因理想最优虚拟控制律 $\\sigma_{i,l}^{r*}$ 严格满足 HJB 方程式 20，即 $J_{i,l}^r(\\Im_{i,l}^r, \\sigma_{i,l}^{r*}, \\partial_{i,l}^r) = 0$，将理想控制器与理想梯度替换为近似值 $\\sigma_{i,l}^r$ 与 $\\hat{\\partial}_{i,l}^r$ 后，Bellman 残差为\n$$\\Pi_{i,l}^r = \\hat{J}_{i,l}^r(\\Im_{i,l}^r, \\sigma_{i,l}^r, \\hat{\\partial}_{i,l}^r) - J_{i,l}^r(\\Im_{i,l}^r, \\sigma_{i,l}^{r*}, \\partial_{i,l}^r) = \\hat{J}_{i,l}^r(\\Im_{i,l}^r, \\sigma_{i,l}^r, \\hat{\\partial}_{i,l}^r) = (\\Im_{i,l}^r)^2 + (\\sigma_{i,l}^r)^2 + \\hat{\\partial}_{i,l}^r \\dot{\\Im}_{i,l}^r.$$\n注意 $\\dot{\\Im}_{i,l}^r$ 中显式依赖 $\\sigma_{i,l}^r$ 的项为 $\\nabla_{i,l}\\sigma_{i,l}^r$，而 $\\hat{\\partial}_{i,l}^r$ 仅依赖辨识器权值 $\\hat{Z}_{G_{i,l}}^r$ 与评判器权值 $\\hat{Z}_{k_{i,l}}^r$，不显式依赖执行器权值 $\\hat{Z}_{\\tau_{i,l}}^r$。于是按链式法则对 $\\hat{Z}_{\\tau_{i,l}}^r$ 求偏导：\n$$\\frac{\\partial \\Pi_{i,l}^r}{\\partial \\hat{Z}_{\\tau_{i,l}}^r} = \\left(2\\sigma_{i,l}^r + \\nabla_{i,l}\\hat{\\partial}_{i,l}^r\\right)\\frac{\\partial \\sigma_{i,l}^r}{\\partial \\hat{Z}_{\\tau_{i,l}}^r}.$$\n由式 26 可得 $\\frac{\\partial \\sigma_{i,l}^r}{\\partial \\hat{Z}_{\\tau_{i,l}}^r} = \\frac{\\jmath_{i,l}}{2}L_{K_{i,l}}$。同时验证系数恒等式：当 $l=1$ 时，$\\nabla_{i,1} = b_{i,1}B_i$、$\\Finv_{i,1} = \\frac{1}{(b_{i,1}B_i)^2}$、$\\jmath_{i,1} = -\\frac{1}{b_{i,1}B_i}$，满足 $\\nabla_{i,1}\\Finv_{i,1} = -\\jmath_{i,1}$ 且 $\\jmath_{i,1}^2 = \\Finv_{i,1}$；当 $l \\ge 2$ 时，$\\nabla_{i,l}=1$、$\\Finv_{i,l}=1$、$\\jmath_{i,l}=-1$，同样满足 $\\nabla_{i,l}\\Finv_{i,l} = -\\jmath_{i,l}$ 且 $\\jmath_{i,l}^2 = \\Finv_{i,l}$。将式 25 与式 26 代入括号内计算：\n$$\\begin{aligned} 2\\sigma_{i,l}^r + \\nabla_{i,l}\\hat{\\partial}_{i,l}^r &= \\jmath_{i,l}\\left[2(\\hat{Z}_{G_{i,l}}^r)^{\\mathrm{T}}L_{G_{i,l}} + (\\hat{Z}_{\\tau_{i,l}}^r)^{\\mathrm{T}}L_{K_{i,l}} + 2\\kappa_{i,l}\\Im_{i,l}^r\\right] \\\\ &\\quad - \\jmath_{i,l}\\left[2(\\hat{Z}_{G_{i,l}}^r)^{\\mathrm{T}}L_{G_{i,l}} + (\\hat{Z}_{k_{i,l}}^r)^{\\mathrm{T}}L_{K_{i,l}} + 2\\kappa_{i,l}\\Im_{i,l}^r\\right] \\\\ &= \\jmath_{i,l}(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r)^{\\mathrm{T}}L_{K_{i,l}}. \\end{aligned}$$\n辨识器项与稳定项恰好完全抵消，再乘以 $\\frac{\\jmath_{i,l}}{2}L_{K_{i,l}}$ 并利用标量转置恒等式 $L_{K_{i,l}}\\left[(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r)^{\\mathrm{T}}L_{K_{i,l}}\\right] = L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}}(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r)$ 以及 $\\jmath_{i,l}^2 = \\Finv_{i,l}$，立得极值条件式 29：\n$$\\frac{\\partial \\Pi_{i,l}^r}{\\partial \\hat{Z}_{\\tau_{i,l}}^r} = \\frac{\\Finv_{i,l}}{2}L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}}\\left(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right) = 0.$$\n\n第二步通过正定函数 $U_{i,l}$ 严格证明极值条件成立与 Bellman 残差收敛：\n构造正定二次函数\n$$U_{i,l} = \\frac{1}{2}\\left(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right)^{\\mathrm{T}}\\left(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right).$$\n显然当 $U_{i,l} = 0$ 时 $\\hat{Z}_{\\tau_{i,l}}^r = \\hat{Z}_{k_{i,l}}^r$，从而充分保证式 29 成立。记正定对称矩阵 $M_{K_{i,l}} = L_{K_{i,l}}(\\Xi_{i,l}^r)L_{K_{i,l}}^{\\mathrm{T}}(\\Xi_{i,l}^r) + g_{i,l}I$。由执行器学习律式 28 展开：\n$$\\dot{\\hat{Z}}_{\\tau_{i,l}}^r = -\\varpi_{\\tau_{i,l}}M_{K_{i,l}}\\left(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right) - \\varpi_{k_{i,l}}M_{K_{i,l}}\\hat{Z}_{k_{i,l}}^r.$$\n将其减去评判器学习律式 27，即 $\\dot{\\hat{Z}}_{k_{i,l}}^r = -\\varpi_{k_{i,l}}M_{K_{i,l}}\\hat{Z}_{k_{i,l}}^r$，右端第二项 $-\\varpi_{k_{i,l}}M_{K_{i,l}}\\hat{Z}_{k_{i,l}}^r$ 精确抵消，留下纯误差自治动态：\n$$\\dot{\\hat{Z}}_{\\tau_{i,l}}^r - \\dot{\\hat{Z}}_{k_{i,l}}^r = -\\varpi_{\\tau_{i,l}}M_{K_{i,l}}\\left(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right).$$\n对 $U_{i,l}$ 求时间导数并代入上述差值动态：\n$$\\dot{U}_{i,l} = \\left(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right)^{\\mathrm{T}}\\left(\\dot{\\hat{Z}}_{\\tau_{i,l}}^r - \\dot{\\hat{Z}}_{k_{i,l}}^r\\right) = -\\varpi_{\\tau_{i,l}}\\left(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right)^{\\mathrm{T}}\\left(L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}} + g_{i,l}I\\right)\\left(\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right).$$\n因设计参数满足 $\\varpi_{\\tau_{i,l}} > \\frac{1}{2} > 0$ 且 $g_{i,l} > 0$，矩阵 $L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}} + g_{i,l}I \\succeq g_{i,l}I \\succ 0$ 严格正定，故对所有 $\\hat{Z}_{\\tau_{i,l}}^r \\neq \\hat{Z}_{k_{i,l}}^r$ 均有\n$$\\dot{U}_{i,l} \\le -\\varpi_{\\tau_{i,l}}g_{i,l}\\left\\|\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r\\right\\|^2 = -2\\varpi_{\\tau_{i,l}}g_{i,l}U_{i,l} < 0.$$\n由此证得 $\\hat{Z}_{\\tau_{i,l}}^r - \\hat{Z}_{k_{i,l}}^r$ 指数收敛至 0，满足极值条件式 29 并使 $\\hat{J}_{i,l}^r(\\Im_{i,l}^r, \\sigma_{i,l}^r, \\hat{\\partial}_{i,l}^r) \\to 0$，从而确立了近似最优控制器的存在性。",
+      "keyTakeaway": "执行器学习律式 28 中耦合项 $(\\varpi_{k_{i,l}}/\\varpi_{\\tau_{i,l}})\\hat{Z}_{k_{i,l}}^r$ 的巧妙配置使得 $\\dot{\\hat{Z}}_{\\tau_{i,l}}^r - \\dot{\\hat{Z}}_{k_{i,l}}^r$ 精确消去评判器漂移项，再借助严格正定矩阵 $L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}} + g_{i,l}I$ 直接保证 $U_{i,l}$ 指数收敛至 0。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-D · Bellman Residual Convergence Proof",
+        "verbatimQuote": "Define a positive definite equation Ui,l = (1)/(2)( ˆZr τi,l − ˆZr ki,l)T( ˆZr τi,l −ˆZr ki,l) equivalent to (29). Differentiating this equation and applying (27) and (28) yields ̇Ui,l = −πτi,l( ˆZr τi,l − ˆZr ki,l)T(LT Ki,l(Ξi,l)LKi,l(Ξi,l) + gr i,lI)( ˆZr τi,l −ˆZr ki,l) < 0, which subsequently leads to ˆJr i,l(Ir i,l, σr i,l, ˆ⅁r i,l) →0. Thus, it can be concluded that there exists an approximated optimal controller ensuring the validity of (29).",
+        "highlightAnchors": [
+          "Define a positive definite equation",
+          "Differentiating this equation and applying",
+          "there exists an approximated optimal controller ensuring the validity"
+        ],
+        "highlightKeywords": [
+          "positive definite equation",
+          "approximated optimal controller",
+          "ensuring the validity of (29)"
+        ],
+        "image": "evidence/P01/P01-Q15.webp",
+        "fullPageImage": "pages/P01/p06.webp",
+        "highlightLines": 25
+      }
+    },
+    {
+      "id": "P01-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "论文第 6 至第 7 页通过递推构造全系统 Lyapunov 函数 $V_l^r(t)$ 式 30，最终在 Theorem 1 证明开端导出全局微分不等式 39 与切换跳变关系式 40。请给出完整的逐步数学推导：\n1. 写出递推 Lyapunov 函数 $V_l^r(t)$ 式 30 的精确组成，以及权值误差定义与自适应律式 31 至式 34；\n2. 推导并验证评判器-执行器学习律的三个核心放缩不等式 35、36、37，说明其中涉及的恒等式 $2\\tilde{Z}^{\\mathrm{T}}\\hat{Z} = \\|Z\\|^2 - \\|\\hat{Z}\\|^2 - \\|\\tilde{Z}\\|^2$ 与范数上界 $\\phi_{i,l}$ 的用法；\n3. 综合观测器导数上界式 14、各步反步误差动态、自适应律式 31 至式 34 与放缩式 35 至式 37，导出全局 Lyapunov 导数不等式 38，并进一步归纳出微分不等式 $\\dot{V}^r \\le -\\nu^\\iota V^r + W$ 式 39 及模态切换跳变不等式 $V^j \\le \\beta^\\iota V^r$ 式 40，完整写出 $\\rho_{i,1}^r$、$\\nu^\\iota$、$W$ 与 $\\beta^\\iota$ 的表达式。",
+      "answer": "1. 令 $V_0^r = V_\\epsilon^r$，按 $l = 1, \\dots, z_i$ 递推定义 $V_l^r(t) = V_{l-1}^r(t) + \\sum_{i=1}^N \\sum_{q=1}^m \\left[\\frac{1}{2\\natural_{i,l}}\\|\\tilde{\\Delta}_{i,l}^q\\|^2 + \\frac{1}{2}(\\Im_{i,l}^q)^2 + \\frac{1}{2}\\|\\tilde{Z}_{G_{i,l}}^q\\|^2 + \\frac{1}{2}\\|\\tilde{Z}_{k_{i,l}}^q\\|^2 + \\frac{1}{2}\\|\\tilde{Z}_{\\tau_{i,l}}^q\\|^2\\right]$，并配合自适应律式 31 至式 34 更新 $\\hat{\\Delta}_{i,l}^q$ 与 $\\hat{Z}_{G_{i,l}}^q$。\n2. 借助矩阵范数界 $\\|L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}} + g_{i,l}I\\| \\le \\phi_{i,l}$、配方法恒等式 $\\tilde{Z}^{\\mathrm{T}}\\hat{Z} = \\frac{1}{2}(\\|Z\\|^2 - \\|\\hat{Z}\\|^2 - \\|\\tilde{Z}\\|^2)$ 以及 Young 不等式 $\\tilde{Z}_{\\tau}^{\\mathrm{T}}\\hat{Z}_k \\le \\frac{1}{2}(\\|\\tilde{Z}_\\tau\\|^2 + \\|\\hat{Z}_k\\|^2)$，导出不等式 35、36、37。\n3. 合并各步反步误差动态与自适应律，所有辨识器耦合项与步间交叉项 $\\varphi_{i,l}\\Im_{i,l-1}^r\\xi_{i,l}^r$ 精确相消，观测误差项 $\\frac{1}{2}\\epsilon_{i,2}^2$ 融入观测器阻尼得到 $\\rho_{i,1}^r = \\frac{\\varrho_i^r - 3\\iota - 1}{2}$，最终导出式 38 并压缩为 $\\dot{V}^r \\le -\\nu^\\iota V^r + W$ 式 39；因唯有 $V_\\epsilon^r$ 显式依赖当前模态 $r$，定义 $\\beta^\\iota = \\max\\{\\lambda_{\\max}(P_i^u)/\\lambda_{\\min}(P_i^a) \\mid a \\in E^\\iota, u \\in M\\} \\ge 1$ 即证得模态跳变关系 $V^j \\le \\beta^\\iota V^r$ 式 40。",
+      "explanation": "第一步构建全系统递推 Lyapunov 函数与自适应律：\n以观测器 Lyapunov 函数为起点 $V_0^r = V_\\epsilon^r$，按反步阶次 $l = 1, 2, \\dots, z_i$ 逐层叠加式 30：\n$$V_l^r(t) = V_{l-1}^r(t) + \\sum_{i=1}^N \\left[\\sum_{q=1}^m \\frac{1}{2\\natural_{i,l}}(\\tilde{\\Delta}_{i,l}^q)^{\\mathrm{T}}\\tilde{\\Delta}_{i,l}^q + \\sum_{q=1}^m \\frac{1}{2}(\\Im_{i,l}^q)^2 + \\sum_{q=1}^m \\frac{1}{2}(\\tilde{Z}_{G_{i,l}}^q)^{\\mathrm{T}}\\tilde{Z}_{G_{i,l}}^q + \\sum_{q=1}^m \\frac{1}{2}(\\tilde{Z}_{k_{i,l}}^q)^{\\mathrm{T}}\\tilde{Z}_{k_{i,l}}^q + \\sum_{q=1}^m \\frac{1}{2}(\\tilde{Z}_{\\tau_{i,l}}^q)^{\\mathrm{T}}\\tilde{Z}_{\\tau_{i,l}}^q\\right],$$\n其中 $\\natural_{i,l} > 0$，各权值估计误差定义为 $\\tilde{\\Delta}_{i,l}^q = \\Delta_{i,l}^q - \\hat{\\Delta}_{i,l}^q$、$\\tilde{Z}_{G_{i,l}}^q = Z_{G_{i,l}}^q - \\hat{Z}_{G_{i,l}}^q$、$\\tilde{Z}_{k_{i,l}}^q = Z_{K_{i,l}}^q - \\hat{Z}_{k_{i,l}}^q$、$\\tilde{Z}_{\\tau_{i,l}}^q = Z_{K_{i,l}}^q - \\hat{Z}_{\\tau_{i,l}}^q$。相应地，观测器与辨识器自适应律式 31 至式 34 为：\n$$\\dot{\\hat{\\Delta}}_{i,1}^q = -\\mu_{i,1}\\hat{\\Delta}_{i,1}^q, \\qquad \\dot{\\hat{\\Delta}}_{i,l}^q = -\\natural_{i,l}\\xi_{i,l}^r\\eta_{i,l}(\\hat{\\bar{X}}_{i,l}) - \\mu_{i,l}\\hat{\\Delta}_{i,l}^q \\quad (l \\ge 2),$$\n$$\\dot{\\hat{Z}}_{G_{i,1}}^q = \\mho_{i,1}L_{G_{i,1}}(\\Xi_{i,1}^r) - \\aleph_{i,1}\\hat{Z}_{G_{i,1}}^q, \\qquad \\dot{\\hat{Z}}_{G_{i,l}}^q = \\xi_{i,l}^q L_{G_{i,l}}(\\Xi_{i,l}^r) - \\aleph_{i,l}\\hat{Z}_{G_{i,l}}^q \\quad (l \\ge 2).$$\n\n第二步推导学习律交叉放缩不等式 35 至式 37：\n令正定矩阵 $M_{K_{i,l}} = L_{K_{i,l}}L_{K_{i,l}}^{\\mathrm{T}} + g_{i,l}I$ 并取常数上界 $\\phi_{i,l} > 0$ 使 $\\|M_{K_{i,l}}\\| \\le \\phi_{i,l}$。由 $\\tilde{Z} = Z - \\hat{Z}$ 得恒等式 $\\|Z\\|^2 = \\|\\tilde{Z} + \\hat{Z}\\|^2 = \\|\\tilde{Z}\\|^2 + \\|\\hat{Z}\\|^2 + 2\\tilde{Z}^{\\mathrm{T}}\\hat{Z}$，故 $\\tilde{Z}^{\\mathrm{T}}\\hat{Z} = \\frac{1}{2}(\\|Z\\|^2 - \\|\\hat{Z}\\|^2 - \\|\\tilde{Z}\\|^2)$。在求导 $-\\tilde{Z}_{k_{i,l}}^{\\mathrm{T}}\\dot{\\hat{Z}}_{k_{i,l}}$ 与 $-\\tilde{Z}_{\\tau_{i,l}}^{\\mathrm{T}}\\dot{\\hat{Z}}_{\\tau_{i,l}}$ 时，代入式 27 与式 28 得三项：\n1. 评判器项式 35：\n$$\\varpi_{k_{i,l}}(\\tilde{Z}_{k_{i,l}}^r)^{\\mathrm{T}}M_{K_{i,l}}\\hat{Z}_{k_{i,l}}^r \\le \\frac{\\varpi_{k_{i,l}}\\phi_{i,l}}{2}\\left[(Z_{k_{i,l}}^r)^{\\mathrm{T}}Z_{k_{i,l}}^r - (\\hat{Z}_{k_{i,l}}^r)^{\\mathrm{T}}\\hat{Z}_{k_{i,l}}^r - (\\tilde{Z}_{k_{i,l}}^r)^{\\mathrm{T}}\\tilde{Z}_{k_{i,l}}^r\\right].$$\n2. 执行器自项式 36：\n$$\\varpi_{\\tau_{i,l}}(\\tilde{Z}_{\\tau_{i,l}}^r)^{\\mathrm{T}}M_{K_{i,l}}\\hat{Z}_{\\tau_{i,l}}^r \\le \\frac{\\varpi_{\\tau_{i,l}}\\phi_{i,l}}{2}\\left[(Z_{\\tau_{i,l}}^r)^{\\mathrm{T}}Z_{\\tau_{i,l}}^r - (\\hat{Z}_{\\tau_{i,l}}^r)^{\\mathrm{T}}\\hat{Z}_{\\tau_{i,l}}^r - (\\tilde{Z}_{\\tau_{i,l}}^r)^{\\mathrm{T}}\\tilde{Z}_{\\tau_{i,l}}^r\\right].$$\n3. 执行器-评判器交叉项式 37，因 $\\varpi_{k_{i,l}} > \\varpi_{\\tau_{i,l}}$ 可直接对向量内积施加 Young 不等式：\n$$(\\varpi_{k_{i,l}} - \\varpi_{\\tau_{i,l}})(\\tilde{Z}_{\\tau_{i,l}}^r)^{\\mathrm{T}}M_{K_{i,l}}\\hat{Z}_{k_{i,l}}^r \\le \\frac{(\\varpi_{k_{i,l}} - \\varpi_{\\tau_{i,l}})\\phi_{i,l}}{2}\\left[(\\hat{Z}_{k_{i,l}}^r)^{\\mathrm{T}}\\hat{Z}_{k_{i,l}}^r + (\\tilde{Z}_{\\tau_{i,l}}^r)^{\\mathrm{T}}\\tilde{Z}_{\\tau_{i,l}}^r\\right].$$\n三式相加后，$\\|\\hat{Z}_{k_{i,l}}^r\\|^2$ 系数合成 $-\\frac{\\varpi_{\\tau_{i,l}}\\phi_{i,l}}{2} \\le 0$，$\\|\\hat{Z}_{\\tau_{i,l}}^r\\|^2$ 系数为 $-\\frac{\\varpi_{\\tau_{i,l}}\\phi_{i,l}}{2} \\le 0$，两项均可舍去；而 $\\|\\tilde{Z}_{\\tau_{i,l}}^r\\|^2$ 系数合成 $-\\frac{(2\\varpi_{\\tau_{i,l}} - \\varpi_{k_{i,l}})\\phi_{i,l}}{2} < 0$。\n\n第三步合并各反步层导数导出式 38、式 39 与式 40：\n1. 在 $l = 1$ 层，将近似最优律式 26 代入 $\\mho_{i,1}\\dot{\\mho}_{i,1}$，缩放因子 $b_{i,1}B_i$ 与 $\\jmath_{i,1} = -\\frac{1}{b_{i,1}B_i}$ 相消，得到 $-\\kappa_{i,1}\\mho_{i,1}^2$、辨识器误差项 $\\mho_{i,1}(\\tilde{Z}_{G_{i,1}}^r)^{\\mathrm{T}}L_{G_{i,1}}$、逼近残差项 $\\mho_{i,1}\\varsigma_{G_{i,1}}^r$、执行器交叉项 $-\\frac{1}{2}\\mho_{i,1}(\\hat{Z}_{\\tau_{i,1}}^r)^{\\mathrm{T}}L_{K_{i,1}}$、耦合传递项 $b_{i,1}B_i\\mho_{i,1}\\xi_{i,2}^r$ 以及观测误差与扰动项 $b_{i,1}B_i\\mho_{i,1}(\\epsilon_{i,2} + \\delta_{i,1}^r)$。利用 Young 不等式：\n$$b_{i,1}B_i\\mho_{i,1}\\epsilon_{i,2} \\le \\frac{1}{2}(b_{i,1}B_i)^2\\mho_{i,1}^2 + \\frac{1}{2}\\epsilon_{i,2}^2, \\qquad b_{i,1}B_i\\mho_{i,1}\\delta_{i,1}^r \\le \\frac{1}{2}(b_{i,1}B_i)^2\\mho_{i,1}^2 + \\frac{1}{2}(\\bar{\\delta}_{i,1}^r)^2.$$\n其中 $(b_{i,1}B_i)^2\\mho_{i,1}^2$ 已被吸收进 $G_{i,1}^r$ 的定义；$\\frac{1}{2}\\epsilon_{i,2}^2 \\le \\frac{1}{2}\\|\\epsilon_i\\|^2$ 与式 14 中的 $-\\frac{\\varrho_i^r - 3\\iota}{2}\\|\\epsilon_i\\|^2$ 合并为 $-\\rho_{i,1}^r\\|\\epsilon_i\\|^2$，其中 $\\rho_{i,1}^r = \\frac{\\varrho_i^r - 3\\iota - 1}{2}$；$\\mho_{i,1}(\\tilde{Z}_{G_{i,1}}^r)^{\\mathrm{T}}L_{G_{i,1}}$ 与 $-\\tilde{Z}_{G_{i,1}}^{\\mathrm{T}}\\dot{\\hat{Z}}_{G_{i,1}}$ 中的驱动项抵消，留出泄漏项 $\\aleph_{i,1}\\tilde{Z}_{G_{i,1}}^{\\mathrm{T}}\\hat{Z}_{G_{i,1}} \\le -\\frac{\\aleph_{i,1}}{2}\\|\\tilde{Z}_{G_{i,1}}\\|^2 + \\frac{\\aleph_{i,1}}{2}\\|Z_{G_{i,1}}\\|^2$；同样，式 31 与式 32 的阻尼项产生 $-\\frac{\\mu_{i,\\vartheta}}{2\\natural_{i,\\vartheta}}\\|\\tilde{\\Delta}_{i,\\vartheta}^q\\|^2 + \\frac{\\mu_{i,\\vartheta}}{2\\natural_{i,\\vartheta}}\\|\\Delta_{i,\\vartheta}^q\\|^2$。\n2. 在 $l = 2, \\dots, z_i$ 层，上一步残留的交叉项 $\\varphi_{i,l}\\Im_{i,l-1}^r\\xi_{i,l}^r$ 被吸收进 $G_{i,l}^r$，而 $-\\xi_{i,l}^r(\\tilde{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\eta_{i,l}$ 与自适应律式 32 的 $-\\natural_{i,l}\\xi_{i,l}^r\\eta_{i,l}$ 经 $-\\frac{1}{\\natural_{i,l}}(\\tilde{\\Delta}_{i,l}^r)^{\\mathrm{T}}\\dot{\\hat{\\Delta}}_{i,l}^r$ 精确相消。汇总所有 $z_i$ 层后即得全局导数不等式 38：\n$$\\begin{aligned} \\dot{V}_{z_i}^r(t) \\le \\sum_{i=1}^N \\Bigg\\{ &-\\rho_{i,1}^r\\|\\epsilon_i\\|^2 - \\sum_{\\vartheta=1}^{z_i}\\sum_{q=1}^m \\frac{\\aleph_{i,\\vartheta}}{2}\\|\\tilde{Z}_{G_{i,\\vartheta}}^q\\|^2 - \\sum_{\\vartheta=1}^{z_i}\\sum_{q=1}^m \\frac{\\mu_{i,\\vartheta}}{2\\natural_{i,\\vartheta}}\\|\\tilde{\\Delta}_{i,\\vartheta}^q\\|^2 + \\sum_{\\vartheta=1}^{z_i}\\frac{\\|P_i^r\\|^2 x_{i,\\vartheta}}{2\\iota}\\|\\tilde{\\Delta}_{i,\\vartheta}^r\\|^2 \\\\ &- \\sum_{\\vartheta=1}^{z_i}\\sum_{q=1}^m \\frac{\\varpi_{k_{i,\\vartheta}}\\phi_{i,\\vartheta}}{2}\\|\\tilde{Z}_{k_{i,\\vartheta}}^q\\|^2 - \\sum_{\\vartheta=1}^{z_i}\\sum_{q=1}^m \\kappa_{i,\\vartheta}(\\Im_{i,\\vartheta}^q)^2 - \\sum_{\\vartheta=1}^{z_i}\\sum_{q=1}^m \\frac{(2\\varpi_{\\tau_{i,\\vartheta}}-\\varpi_{k_{i,\\vartheta}})\\phi_{i,\\vartheta}}{2}\\|\\tilde{Z}_{\\tau_{i,\\vartheta}}^q\\|^2 + A_{i,z_i}^r \\Bigg\\}. \\end{aligned}$$\n注：原论文印刷版在式 38 中漏印了 $(\\Im_{i,\\vartheta}^q)^2$ 的平方指数及个别上标下标，严格按二次 Lyapunov 结构对应如上。\n3. 令全局函数 $V^r = V_{z_i}^r$，并利用 $\\frac{1}{2}\\epsilon_i^{\\mathrm{T}}P_i^r\\epsilon_i \\le \\frac{1}{2}\\lambda_{\\max}(P_i^r)\\|\\epsilon_i\\|^2$ 得 $-\\rho_{i,1}^r\\|\\epsilon_i\\|^2 \\le -\\frac{2\\rho_{i,1}^r}{\\lambda_{\\max}(P_i^r)}V_{i,\\epsilon}^r$。在分组 $E(r)=\\iota \\in \\eth$ 内取各状态与权值误差衰减速率的最小值，即论文第 7 页给出的\n$$\\nu^\\iota = \\min_{a \\in M, E(a)=\\iota \\in \\eth}\\left\\{\\frac{2\\rho_{i,1}^a}{\\lambda_{\\max}(P_i^a)},\\; \\frac{\\mu_{i,\\vartheta}}{\\natural_{i,\\vartheta}} - \\frac{\\|P_i^a\\|^2 x_i}{\\iota},\\; \\aleph_{i,\\vartheta},\\; 2\\kappa_{i,\\vartheta},\\; \\varpi_{k_{i,\\vartheta}}\\phi_{i,\\vartheta},\\; (2\\varpi_{\\tau_{i,\\vartheta}}-\\varpi_{k_{i,\\vartheta}})\\phi_{i,\\vartheta},\\; \\vartheta=1,\\dots,z_i\\right\\} > 0,$$\n以及非负常数残差上界 $W = \\max_{w \\in M}\\{A_{i,z_i}^w\\} \\ge 0$，即归结为式 39：$\\dot{V}^r \\le -\\nu^\\iota V^r + W$。\n最后，比较任意两个不同模态 $j \\neq r$ 且 $E(r) = \\iota$ 对应的 $V^j$ 与 $V^r$：式 30 中对 $q = 1, \\dots, m$ 求和的五组二次项在模态切换瞬间完全一致，仅 $V_\\epsilon^r$ 随 $P_i^r$ 变化。定义 $\\beta^\\iota = \\max\\left\\{\\frac{\\lambda_{\\max}(P_i^u)}{\\lambda_{\\min}(P_i^a)},\\; a \\in M,\\; E(a)=\\iota \\in \\eth,\\; u \\in M\\right\\} \\ge 1$，由于 $V_{i,\\epsilon}^j = \\frac{1}{2}\\epsilon_i^{\\mathrm{T}}P_i^j\\epsilon_i \\le \\frac{\\lambda_{\\max}(P_i^j)}{\\lambda_{\\min}(P_i^r)}V_{i,\\epsilon}^r \\le \\beta^\\iota V_{i,\\epsilon}^r$ 且其余正项乘以 $\\beta^\\iota \\ge 1$ 不减小，遂严格证得式 40：$V^j \\le \\beta^\\iota V^r$。",
+      "keyTakeaway": "从递推 Lyapunov 函数式 30 出发，通过学习律放缩式 35 至式 37 与反步逐层消元可将全系统导数统一压缩为 $\\dot{V}^r \\le -\\nu^\\iota V^r + W$，且仅观测器能量矩阵 $P_i^r$ 决定切换跳变倍率 $\\beta^\\iota$。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV · Theorem 1 Proof (Differential Inequality)",
+        "verbatimQuote": "Proof: In the time interval [⊥, ⊤], there exists a sequence of switching times t1, t2, . . . , tS (⊤,⊥) where S (⊤, ⊥) = Pg ı=1 S ı(⊤, ⊥). Without loss of generality, assume ⊥= 0 and ⊤= T > 0. For the rth switching subsystem, E(r) = ı ∈ð. Consider the global Lyapunov function candidate Vr = Vr zi, i = 1, 2, 3, . . . , N, as defined in (38). Differentiating Vr along the system trajectories yields the following differential inequality:",
+        "highlightAnchors": [
+          "there exists a sequence of switching times",
+          "Consider the global Lyapunov function candidate",
+          "along the system trajectories yields the following differential"
+        ],
+        "highlightKeywords": [
+          "global Lyapunov function candidate",
+          "as defined in (38)",
+          "following differential inequality"
+        ],
+        "image": "evidence/P01/P01-Q16.webp",
+        "fullPageImage": "pages/P01/p07.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P01-Q17",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "基于微分不等式 39 即 $\\dot{V}^r \\le -\\nu^\\iota V^r + W$、模态跳变不等式 40 即 $V^j \\le \\beta^\\iota V^r$ 以及群体平均驻留时间条件 $t_{ga}^\\iota > \\frac{\\ln \\beta^\\iota}{\\nu^\\iota}$，请给出 Theorem 1 的完整数学证明：\n1. 在时间区间 $[0, T]$ 上针对切换时刻序列 $t_1, t_2, \\dots, t_{S(T,0)}$ 定义分段辅助函数 $O(t) = e^{\\nu^{E(\\omega(t))}t}V^{\\omega(t)}(t)$，完成单区间积分式 41 与跨切换时刻递推式 42、式 43；\n2. 引入松弛衰减率 $\\flat \\in \\left(0, \\min_{\\iota}\\left\\{\\nu^\\iota - \\frac{\\ln \\beta^\\iota}{t_{ga}^\\iota}\\right\\}\\right)$ 与 GADT 切换次数上界式 45，完成跨区间积分合并，严格推导出全局有界估计式 46：\n$$V^{\\omega(T^-)}(T) \\le \\Upsilon_{5,0}V^{\\omega(0)}(0) + \\frac{W}{\\flat}\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota};$$\n3. 由 $V^{\\omega(T^-)}(T) \\in \\mathcal{L}_\\infty$ 逐层论证闭环所有信号有界，并严格证明对全部 $t > T_{i,e}$ 均满足 $|\\xi_{i,1}^r(t)| < \\alpha_i$。",
+      "answer": "1. 在每个非切换子区间 $[t_\\varepsilon, t_{\\varepsilon+1})$ 上计算 $\\dot{O}(t) \\le W e^{\\nu^{E(\\omega(t_\\varepsilon))}t}$ 并积分得式 41；在切换点 $t_{\\varepsilon+1}$ 处利用跳变关系 $V^{\\omega(t_{\\varepsilon+1})} \\le \\beta^{E(\\omega(t_\\varepsilon))}V^{\\omega(t_{\\varepsilon+1}^-)}$ 向前递推至 $t=0$，得到式 42 与 $V^{\\omega(T^-)}(T)$ 的显式上界式 43。\n2. 选取松弛常数 $\\flat > 0$ 使 $\\nu^\\iota > \\flat$ 且 $t_{ga}^\\iota > \\frac{\\ln \\beta^\\iota}{\\nu^\\iota - \\flat}$，由 Definition 1 得 $S^\\iota(\\top, \\bot) \\le S_0^\\iota + \\frac{(\\nu^\\iota - \\flat)T^\\iota(\\top, \\bot)}{\\ln \\beta^\\iota}$ 式 45。将各子区间指数项放缩至统一衰减率 $\\flat$，各切换倍率乘积经式 45 化为 $\\prod_{\\iota=1}^g(\\beta^\\iota)^{S_0^\\iota} e^{(\\nu^\\iota - \\flat)T^\\iota(T, t_{q+1})}$，其与 $-\\nu^\\iota T^\\iota(T, t_{q+1})$ 精确相消后把全部子区间积分拼接为 $[0, T]$ 上的单一积分 $e^{-\\flat T}\\int_0^T W e^{\\flat t}\\,\\mathrm{d}t \\le \\frac{W}{\\flat}$，从而导出全局有界上界式 46。\n3. 因 $\\frac{\\ln \\beta^\\iota}{t_{ga}^\\iota} - \\nu^\\iota < 0$，系数 $\\Upsilon_{5,0}$ 一致有界且指数衰减，故 $V^{\\omega(T^-)}(T) \\in \\mathcal{L}_\\infty$。由此依次推出误差变量 $\\Im_{i,l}^r, \\epsilon_{i,l}$、权值误差与权值估计、虚拟及实际控制律 $\\sigma_{i,l}^r$、系统状态 $\\hat{\\chi}_{i,l}, \\chi_{i,l}$ 全部有界；由 $\\mho_{i,1} = \\tan(\\frac{\\pi}{2}B_i\\xi_{i,1}^r) \\in \\mathcal{L}_\\infty$ 且初值满足 $|B_i(0)\\xi_{i,1}^r(0)| < 1$，全程保持 $|\\xi_{i,1}^r(t)| < 1/B_i(t)$，进而在 $t > T_{i,e}$ 后严格满足 $|\\xi_{i,1}^r(t)| < \\alpha_i$。",
+      "explanation": "第一步建立区间积分与跨切换时刻递推关系式 41 至式 43：\n不失一般性令时间区间 $[\\bot, \\top] = [0, T]$，其中 $T > 0$，记区间内切换时刻依次为 $0 = t_0 < t_1 < t_2 < \\dots < t_{S(T,0)} < T$，总切换次数 $S(T,0) = \\sum_{\\iota=1}^g S^\\iota(T,0)$。在每个无切换子区间 $[t_\\varepsilon, t_{\\varepsilon+1})$ 上，模态 $\\omega(t) = \\omega(t_\\varepsilon)$ 保持不变，定义分段可微函数\n$$O(t) = e^{\\nu^{E(\\omega(t))}t}V^{\\omega(t)}(t).$$\n对 $t \\in [t_\\varepsilon, t_{\\varepsilon+1})$ 求时间导数并代入式 39：\n$$\\dot{O}(t) = e^{\\nu^{E(\\omega(t_\\varepsilon))}t}\\left(\\nu^{E(\\omega(t_\\varepsilon))}V^{\\omega(t_\\varepsilon)}(t) + \\dot{V}^{\\omega(t_\\varepsilon)}(t)\\right) \\le W e^{\\nu^{E(\\omega(t_\\varepsilon))}t}.$$\n在 $[t_\\varepsilon, t_{\\varepsilon+1})$ 上积分即得式 41：\n$$O(t_{\\varepsilon+1}^-) - O(t_\\varepsilon) \\le \\int_{t_\\varepsilon}^{t_{\\varepsilon+1}} W e^{\\nu^{E(\\omega(t_\\varepsilon))}t}\\,\\mathrm{d}t.$$\n在切换时刻 $t_{\\varepsilon+1}$ 处，利用跳变不等式 40 即 $V^{\\omega(t_{\\varepsilon+1})}(t_{\\varepsilon+1}) \\le \\beta^{E(\\omega(t_\\varepsilon))}V^{\\omega(t_{\\varepsilon+1}^-)}(t_{\\varepsilon+1}^-)$，换算为 $O(t_{\\varepsilon+1})$ 与 $O(t_{\\varepsilon+1}^-)$ 的关系：\n$$O(t_{\\varepsilon+1}) = e^{\\nu^{E(\\omega(t_{\\varepsilon+1}))}t_{\\varepsilon+1}}V^{\\omega(t_{\\varepsilon+1})}(t_{\\varepsilon+1}) \\le \\beta^{E(\\omega(t_\\varepsilon))} e^{\\left(\\nu^{E(\\omega(t_{\\varepsilon+1}))} - \\nu^{E(\\omega(t_\\varepsilon))}\\right)t_{\\varepsilon+1}} O(t_{\\varepsilon+1}^-).$$\n将式 41 代入上式并逐次向前回代至 $t_0 = 0$，即得递推不等式 42：\n$$O(t_{\\varepsilon+1}) \\le \\Upsilon_{1,0}O(0) + \\sum_{q=0}^\\varepsilon \\Upsilon_{2,q}\\int_{t_q}^{t_{q+1}} W e^{\\nu^{E(\\omega(t_q))}t}\\,\\mathrm{d}t,$$\n其中\n$$\\Upsilon_{1,0} = \\left[\\prod_{f=0}^\\varepsilon \\beta^{E(\\omega(t_f))}\\right] e^{\\sum_{f=0}^\\varepsilon \\left(\\nu^{E(\\omega(t_{f+1}))} - \\nu^{E(\\omega(t_f))}\\right)t_{f+1}}, \\qquad \\Upsilon_{2,q} = \\left[\\prod_{f=q}^\\varepsilon \\beta^{E(\\omega(t_f))}\\right] e^{\\sum_{f=q}^\\varepsilon \\left(\\nu^{E(\\omega(t_{f+1}))} - \\nu^{E(\\omega(t_f))}\\right)t_{f+1}}.$$\n再对最后一段无切换区间 $[t_{S(T,0)}, T)$ 应用式 41 并两边同乘 $e^{-\\nu^{E(\\omega(t_{S(T,0)}))}T}$，得到式 43：\n$$V^{\\omega(T^-)}(T) \\le e^{-\\nu^{E(\\omega(t_{S(T,0)}))}T}\\int_{t_{S(T,0)}}^T W e^{\\nu^{E(\\omega(t_{S(T,0)}))}t}\\,\\mathrm{d}t + \\sum_{q=0}^{S(T,0)-1} \\Upsilon_{4,q}\\int_{t_q}^{t_{q+1}} W e^{\\nu^{E(\\omega(t_q))}t}\\,\\mathrm{d}t + \\Upsilon_{3,0}O(0),$$\n其中 $\\Upsilon_{3,0} = \\left[\\prod_{f=0}^{S(T,0)-1} \\beta^{E(\\omega(t_f))}\\right] e^{\\sum_{f=0}^{S(T,0)-1} (\\nu^{E(\\omega(t_{f+1}))} - \\nu^{E(\\omega(t_f))})t_{f+1} - \\nu^{E(\\omega(t_{S(T,0)}))}T}$，$\\Upsilon_{4,q}$ 具有相同指数结构且乘积与求和下限改为 $f=q$。\n\n第二步利用 GADT 切换条件与松弛衰减率 $\\flat$ 导出全局上界式 46：\n1. 注意指数部分按分组累计激活时长恒等重排：\n$$\\sum_{f=0}^{S(T,0)-1} \\left(\\nu^{E(\\omega(t_{f+1}))} - \\nu^{E(\\omega(t_f))}\\right)t_{f+1} - \\nu^{E(\\omega(t_{S(T,0)}))}T = -\\sum_{\\iota=1}^g \\nu^\\iota T^\\iota(T, 0),$$\n同理从 $f=q$ 到末段重排得 $\\sum_{f=q}^{S(T,0)-1}(\\nu^{E(\\omega(t_{f+1}))}-\\nu^{E(\\omega(t_f))})t_{f+1} - \\nu^{E(\\omega(t_{S(T,0)}))}T + \\nu^{E(\\omega(t_q))}t_{q+1} = -\\sum_{\\iota=1}^g \\nu^\\iota T^\\iota(T, t_{q+1})$。\n2. 因每个分组满足 $t_{ga}^\\iota > \\frac{\\ln \\beta^\\iota}{\\nu^\\iota}$，故 $\\nu^\\iota - \\frac{\\ln \\beta^\\iota}{t_{ga}^\\iota} > 0$。对每一分组取 $\\flat^\\iota \\in \\left(0, \\nu^\\iota - \\frac{\\ln \\beta^\\iota}{t_{ga}^\\iota}\\right)$ 并令 $\\flat = \\min_{\\iota \\in \\eth}\\{\\flat^\\iota\\} > 0$，则对一切 $\\iota \\in \\eth$ 同时成立 $\\nu^\\iota > \\flat$ 与 $t_{ga}^\\iota > \\frac{\\ln \\beta^\\iota}{\\nu^\\iota - \\flat}$。代入 Definition 1 式 3 立即导出式 45：\n$$S^\\iota(\\top, \\bot) \\le S_0^\\iota + \\frac{T^\\iota(\\top, \\bot)}{t_{ga}^\\iota} \\le S_0^\\iota + \\frac{(\\nu^\\iota - \\flat)T^\\iota(\\top, \\bot)}{\\ln \\beta^\\iota}.$$\n3. 在子区间 $[t_q, t_{q+1})$ 上，因 $t \\le t_{q+1}$ 且 $\\nu^{E(\\omega(t_q))} - \\flat > 0$，有 $e^{\\nu^{E(\\omega(t_q))}t} \\le e^{(\\nu^{E(\\omega(t_q))}-\\flat)t_{q+1}}e^{\\flat t}$；在末段 $[t_{S(T,0)}, T]$ 上同理有 $e^{-\\nu^{E(\\omega(t_{S(T,0)}))}(T-t)} \\le e^{-\\flat(T-t)}$。由此得到与式 44 对应的统一 $\\flat$-指数上界，同时需说明原论文印刷版式 44 与式 46 中误将 $W e^{\\flat t}$ 印作 $W e^{\\nu^{\\flat t}}$ 并略去积分下限 $t_{S(T,0)}$ 的字母 $t$。\n4. 对初值项 $\\Upsilon_{3,0}O(0)$ 直接代入 Definition 1 式 3，且 $O(0) = V^{\\omega(0)}(0)$：\n$$\\Upsilon_{3,0}O(0) = \\left[\\prod_{\\iota=1}^g (\\beta^\\iota)^{S^\\iota(T,0)}\\right] e^{-\\sum_{\\iota=1}^g \\nu^\\iota T^\\iota(T,0)} V^{\\omega(0)}(0) \\le \\left[\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota}\\right] \\left[\\prod_{\\iota=1}^g e^{T^\\iota(T,0)\\left(\\frac{\\ln \\beta^\\iota}{t_{ga}^\\iota} - \\nu^\\iota\\right)}\\right] V^{\\omega(0)}(0) = \\Upsilon_{5,0}V^{\\omega(0)}(0).$$\n5. 对残差积分求和项中第 $q$ 项，应用式 45 把倍率乘积放缩为\n$$\\prod_{f=q}^{S(T,0)-1} \\beta^{E(\\omega(t_f))} \\le \\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota} \\prod_{\\iota=1}^g e^{T^\\iota(T, t_{q+1})(\\nu^\\iota - \\flat)}.$$\n与重排后的衰减指数 $e^{-\\sum_{\\iota=1}^g \\nu^\\iota T^\\iota(T, t_{q+1})}e^{-\\flat t_{q+1}}$ 相乘，所有 $\\nu^\\iota T^\\iota(T, t_{q+1})$ 精确相消，仅剩\n$$\\left[\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota}\\right] e^{-\\flat \\sum_{\\iota=1}^g T^\\iota(T, t_{q+1})} e^{-\\flat t_{q+1}} = \\left[\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota}\\right] e^{-\\flat(T - t_{q+1})} e^{-\\flat t_{q+1}} = \\left[\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota}\\right] e^{-\\flat T}.$$\n由于 $\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota} \\ge 1$，将末段 $[t_{S(T,0)}, T]$ 与所有前段 $q = 0, \\dots, S(T,0)-1$ 的积分无缝拼接成整个区间 $[0, T]$ 上的单一积分：\n$$\\left[\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota}\\right] e^{-\\flat T}\\int_0^T W e^{\\flat t}\\,\\mathrm{d}t = \\left[\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota}\\right] \\frac{W}{\\flat}\\left(1 - e^{-\\flat T}\\right) \\le \\frac{W}{\\flat}\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota}.$$\n合并初值项与残差项，严格证得式 46：\n$$V^{\\omega(T^-)}(T) \\le \\Upsilon_{5,0}V^{\\omega(0)}(0) + \\frac{W}{\\flat}\\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota}.$$\n\n第三步论证全信号有界与预设性能达标：\n由于每个分组均满足 $\\frac{\\ln \\beta^\\iota}{t_{ga}^\\iota} - \\nu^\\iota < 0$，故对一切 $T > 0$ 有 $0 < \\Upsilon_{5,0} \\le \\prod_{\\iota=1}^g (\\beta^\\iota)^{S_0^\\iota}$，于是 $V^{\\omega(T^-)}(T) \\in \\mathcal{L}_\\infty$。由式 30 正定结构立得 $\\Im_{i,l}^r, \\epsilon_{i,l}, \\tilde{\\Delta}_{i,l}^r, \\tilde{Z}_{G_{i,l}}^r, \\tilde{Z}_{k_{i,l}}^r, \\tilde{Z}_{\\tau_{i,l}}^r \\in \\mathcal{L}_\\infty$。因理想权值 $\\Delta_{i,l}^r, Z_{G_{i,l}}^r, Z_{K_{i,l}}^r$ 均为常向量，故在线估计值 $\\hat{\\Delta}_{i,l}^r, \\hat{Z}_{G_{i,l}}^r, \\hat{Z}_{k_{i,l}}^r, \\hat{Z}_{\\tau_{i,l}}^r \\in \\mathcal{L}_\\infty$。结合 Assumption 1 参考信号 $y_{i,d}$ 有界与 $B_i(t)$ 的性质，由式 5 与式 15 推得 $\\chi_{i,1} = y_i$ 与 $\\hat{\\chi}_{i,1} = \\chi_{i,1} - \\epsilon_{i,1}$ 均有界；进而近似最优虚拟及实际控制律 $\\sigma_{i,l}^r$ 式 26 有界，按反步阶次递推由 $\\hat{\\chi}_{i,l} = \\xi_{i,l}^r + \\sigma_{i,l-1}^r$ 及 $\\chi_{i,l} = \\hat{\\chi}_{i,l} + \\epsilon_{i,l}$ 依次推知全部状态估计与真实状态有界，闭环全部信号有界。\n最后，因 $\\mho_{i,1}(t) = \\tan\\left(\\frac{\\pi}{2}B_i(t)\\xi_{i,1}^r(t)\\right) \\in \\mathcal{L}_\\infty$，且初值满足 $1/B_{i,0} > |y_i(0)-y_{i,d}(0)|$ 即 $|B_i(0)\\xi_{i,1}^r(0)| < 1$，由轨迹连续性与正切函数在 $\\pm \\frac{\\pi}{2}$ 处的无穷渐近性，$|B_i(t)\\xi_{i,1}^r(t)|$ 不可能触及或越过 $1$，从而对所有 $t > 0$ 恒有 $|\\xi_{i,1}^r(t)| < 1/B_i(t)$。当 $t > T_{i,e}$ 时，$B_i(t) = 1/\\alpha_i$，故 $|\\xi_{i,1}^r(t)| < \\alpha_i$ 对一切 $t > T_{i,e}$ 严格成立，预设收敛时间 $T_{i,e}$ 与预设精度 $\\alpha_i$ 同步实现。",
+      "keyTakeaway": "通过引入松弛衰减率 $\\flat$ 把各子区间衰减统一至 $e^{\\flat t}$，再借助 GADT 不等式 45 抵消组内 $\\nu^\\iota T^\\iota$ 项并将分段积分无缝拼接为 $\\int_0^T W e^{\\flat t}\\,\\mathrm{d}t$，是 GADT 稳定性理论首次严格驯服反步残差项 $W$ 的关键技巧。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV · Theorem 1 Boundedness & PPC Proof",
+        "verbatimQuote": "According to (46), under the group average dwell time mechanism, we have Vω(T −)(T) ∈L∞. This further implies Ir i,l, εi,l, ̃∆r i,l, ̃Zr Gi,l, ̃Zr ki,l, ̃Zr τi,l ∈ L∞, which are bounded as ∆r i,l, Zr Gi,l, Zr ki,l, Zr τi,l are constants. Consequently, it follows that ˆ∆r i,l, ˆZr Gi,l, ˆZr ki,l, ˆZr τi,l ∈L∞. Based on the properties of the functions provided in Section II-C and (15), we deduce that χi,1 and ˆχi,1 are bounded. Since the approximated optimal controller σr i,l is evidently bounded, it follows that ˆχi,l and χi,l are also bounded. Therefore, all signals are proven to be bounded.",
+        "highlightAnchors": [
+          "under the group average dwell time mechanism",
+          "Therefore, all signals are proven to be bounded",
+          "the convergence time"
+        ],
+        "highlightKeywords": [
+          "group average dwell time mechanism",
+          "all signals are proven to be bounded",
+          "evidently bounded"
+        ],
+        "image": "evidence/P01/P01-Q17.webp",
+        "fullPageImage": "pages/P01/p07.webp",
+        "highlightLines": 31
+      }
+    },
+    {
+      "id": "P01-Q18",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 V 节仿真算例 1 中，系统含 2 个二阶子系统与 3 个切换模态，预设收敛时间 $T_{i,e} = 1\\,\\mathrm{s}$、精度 $\\alpha_i = 0.1$，并在表 I 与图 2 至图 6 中与 Wang 等 [30] 及 Yan 等 [43] 进行了对比。关于该算例的分组驻留时间规律与对比仿真结果，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "表 I 验证了 $\\eth=\\{1\\}$ 对应 ADT 且 $t_{ga}^1=2.98$、$\\eth=\\{1,2,3\\}$ 对应 MDADT 且 $t_{ga}^1=2.64, t_{ga}^2=1.63, t_{ga}^3=1.73$，而图 2 至图 6 采用分组 $E^1=\\{1,2\\}, E^2=\\{3\\}$ 并设计驻留时间 $t^1=3, t^2=3, t^3=2$；为保证对比公平，仿真中对 Wang 等 [30] 放宽了互联项、不可测状态与切换限制，对 Yan 等 [43] 移除了互联约束，结果图 3 仍表明 Yan 等 [43] 无法独立预设收敛时间与误差而在 $t \\approx 11\\,\\mathrm{s}$ 附近突破 $\\pm 0.1$ 限值。"
+        },
+        {
+          "key": "B",
+          "text": "在图 2 至图 6 的对比仿真中，Wang 等 [30] 与 Yan 等 [43] 均在完全保留不可测状态、双向互联耦合与 GADT 切换的相同严苛环境下直接运行，且三者均在 $1\\,\\mathrm{s}$ 内保持误差严格位于 $\\pm 0.1$ 之内。"
+        },
+        {
+          "key": "C",
+          "text": "算例 1 中表 I 的五种分组下计算得到的群体平均驻留时间下界完全相同，均为 $2.98\\,\\mathrm{s}$，表明分组方式不影响切换信号驻留时间的设计自由度。"
+        },
+        {
+          "key": "D",
+          "text": "算例 1 所有神经网络均仅设置 6 个神经元，且图 6 中的切换信号采用随机无周期切换序列，在 $30\\,\\mathrm{s}$ 仿真内仅切换两次。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "核对论文第 8 至第 9 页算例 1 全部数据与图表：\n1. 表 I 列举了全部 5 种不等价分组下的计算与设计驻留时间：ADT 即 $\\eth=\\{1\\}$ 时 $t_{ga}^1=2.98$，设计 $t^1=t^2=t^3=3$；三种双组划分 $\\eth=\\{1,2\\}$ 分别为 $E^1=\\{1,2\\},E^2=\\{3\\}$ 得 $t_{ga}^1=2.75, t_{ga}^2=1.73$ 并设计 $3,3,2$，$E^1=\\{1,3\\},E^2=\\{2\\}$ 得 $2.98,1.63$ 并设计 $3,2,3$，$E^1=\\{2,3\\},E^2=\\{1\\}$ 得 $1.77,2.64$ 并设计 $3,2,2$；MDADT 即 $\\eth=\\{1,2,3\\}$ 得 $2.64,1.63,1.73$ 并设计 $3,2,2$。图 2 至图 6 选取 $E^1=\\{1,2\\}, E^2=\\{3\\}$，对应图 6 的周期 8 s 切换序列即模态 1 持续 3 s、模态 2 持续 3 s、模态 3 持续 2 s。\n2. 每个神经网络统一配置 36 个高斯神经元，中心分布于 $[-4, 4]$，宽度为 1。\n3. 对比仿真设置中，由于 Wang 等 [30] 未考虑互联项、不可测状态与切换机制，仿真环境对其放宽了这三类约束；由于 Yan 等 [43] 未考虑互联项，移除了其互联约束。即便在放宽条件下，图 3 仍显示 Wang 等 [30] 初始超调较大，而 Yan 等 [43] 不能独立设定收敛时间与收敛精度，在 $t \\approx 11\\,\\mathrm{s}$ 处误差下冲至约 $-0.12$，突破 $\\pm 0.1$ 预设区间；论文所提方法在完整包含切换、互联与不可测状态的条件下，误差始终严格位于收缩包络 $\\pm 1/B_i$ 内并于 $T_{i,e}=1\\,\\mathrm{s}$ 内稳定收敛于 $\\pm 0.1$。故选项 A 正确。",
+      "keyTakeaway": "算例 1 通过表 I 量化展示了 GADT 统摄 ADT 与 MDADT 的灵活性，并通过与放宽约束后的文献 [30] 与 [43] 对比，直观验证了所提方案在独立预设时间与精度及工程适用性上的优势。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Example 1 Simulation Result Analysis",
+        "verbatimQuote": "Fig. 2 shows that the proposed method achieves tracking performance comparable to the methods proposed by Wang et al. [30] and Yan et al. [43] However, Wang et al. [30] did not account for the effects of unmeasurable states, switching events, and interconnected terms, while Yan et al. [43] failed to incorporate interconnected terms into their considerations. Therefore, it can be concluded that the proposed method offers better engineering applicability. Additionally, as seen in Fig. 3, the method proposed by Yan et al. cannot independently set the convergence time and convergence error, whereas the proposed method can achieve convergence to a specified precision αi within a given time Ti,e.",
+        "highlightAnchors": [
+          "did not account for the effects of unmeasurable states",
+          "failed to incorporate interconnected terms into their considerations",
+          "cannot independently set the convergence time and convergence error"
+        ],
+        "highlightKeywords": [
+          "unmeasurable states, switching events, and interconnected terms",
+          "better engineering applicability",
+          "cannot independently set the convergence time and convergence error"
+        ],
+        "image": "evidence/P01/P01-Q18.webp",
+        "fullPageImage": "pages/P01/p09.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P01-Q19",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文第 V 节仿真算例 2 考察由弹簧耦合的两个切换倒立摆物理系统，其动力学方程如式 48 所示：\n$$\\ddot{\\Theta}_1 = \\left(\\frac{4m_1 g o - \\bar{l}o^2}{4\\nabla_1}\\right)\\hslash_1^{\\omega(t)} + \\frac{\\Psi_1^{\\omega(t)}}{\\nabla_1} + \\frac{2\\bar{l}o(\\phi - b) + \\bar{l}o^2\\hbar_1^{\\omega(t)}}{4\\nabla_1},$$\n$$\\ddot{\\Theta}_2 = \\left(\\frac{4m_2 g o - \\bar{l}o^2}{4\\nabla_2}\\right)\\hslash_2^{\\omega(t)} + \\frac{\\Psi_2^{\\omega(t)}}{\\nabla_2} + \\frac{2\\bar{l}o(\\phi - b) + \\bar{l}o^2\\hbar_2^{\\omega(t)}}{4\\nabla_2},$$\n物理参数取 $g=9.66\\,\\mathrm{m/s^2}$、$m_1=1.5\\,\\mathrm{kg}$、$m_2=3\\,\\mathrm{kg}$、$\\nabla_1=1.2\\,\\mathrm{kg}$、$\\nabla_2=2\\,\\mathrm{kg}$、$\\phi=2\\,\\mathrm{m}$、$b=1.5\\,\\mathrm{m}$、$o=1\\,\\mathrm{m}$、$\\bar{l}=0.8\\,\\mathrm{N/m}$，预设性能参数为 $\\alpha_i=0.08$、$T_{i,e}=0.5\\,\\mathrm{s}$、$B_{i,0}=0.5$、$\\wp=2$。\n1. 通过状态与输入代换 $\\chi_{i,1}=\\Theta_i$、$\\chi_{i,2}=\\dot{\\Theta}_i$、$\\nu_i^{\\omega(t)}=\\Psi_i^{\\omega(t)}/\\nabla_i$，严格推导出标准形式式 49 中全部六个非线性项、常扰动项与互联项系数数值，并辨析自非线性函数 $\\hslash_i^{\\omega(t)}$ 与交叉互联函数 $\\hbar_i^{\\omega(t)}$ 的区别；\n2. 结合初始状态与性能函数初值 $B_{i,0}=0.5$ 检验无初始奇异条件 $1/B_{i,0} > |y_i(0)-y_{i,d}(0)|$，并结合表 II 与图 7 至图 11 说明该物理算例的驻留时间配置与闭环仿真特征。",
+      "answer": "1. 代入物理参数严格算得：子系统 1 的自非线性项 $\\Xi_{1,2}^{\\omega(t)} = \\frac{57.16}{4.8}\\hslash_1^{\\omega(t)} \\approx 11.91\\hslash_1^{\\omega(t)}$，常扰动项 $\\delta_{1,2}^{\\omega(t)} = \\frac{0.8}{4.8} \\approx 0.17$，互联项 $\\Omega_{1,2}^{\\omega(t)} = \\frac{0.8}{4.8}\\hbar_1^{\\omega(t)} \\approx 0.17\\hbar_1^{\\omega(t)}$；子系统 2 的自非线性项 $\\Xi_{2,2}^{\\omega(t)} = \\frac{115.12}{8}\\hslash_2^{\\omega(t)} = 14.39\\hslash_2^{\\omega(t)}$，常扰动项 $\\delta_{2,2}^{\\omega(t)} = \\frac{0.8}{8} = 0.1$，互联项 $\\Omega_{2,2}^{\\omega(t)} = \\frac{0.8}{8}\\hbar_2^{\\omega(t)} = 0.1\\hbar_2^{\\omega(t)}$。其中 $\\hslash_i^r$ 仅含单个倒立摆自身的角度与角速度，而 $\\hbar_i^r$ 体现两摆角度之间的双向弹簧耦合。\n2. 初始跟踪误差满足 $|y_1(0)-y_{1,d}(0)| = |0 - 0.6\\sin(-2.1)| \\approx 0.518 < 1/B_{1,0} = 2$ 及 $|y_2(0)-y_{2,d}(0)| = |0.2 - 0| = 0.2 < 1/B_{2,0} = 2$，严格满足无奇异初值条件。表 II 在分组 $\\eth=\\{1,2\\}, E^1=\\{1,2\\}, E^2=\\{3\\}$ 下算得 $t_{ga}^1=1.83\\,\\mathrm{s}, t_{ga}^2=1.50\\,\\mathrm{s}$ 并设计 $t^1=2\\,\\mathrm{s}, t^2=2\\,\\mathrm{s}, t^3=1.6\\,\\mathrm{s}$。图 7 至图 11 显示误差包络从 $\\pm 2.0$ 平滑收缩至 $T_{i,e}=0.5\\,\\mathrm{s}$ 后的 $\\pm 0.08$，双摆输出在 $0.5\\,\\mathrm{s}$ 前即精准收敛于目标轨迹，所有权值范数、代价函数与控制输入均在约 $0.5\\,\\mathrm{s}$ 至 $2\\,\\mathrm{s}$ 内衰减趋稳且在周期 $5.6\\,\\mathrm{s}$ 的切换过程中保持有界。",
+      "explanation": "第一步完成由物理方程式 48 到标准严格反馈形式式 49 的逐项数值推导：\n令状态变量 $\\chi_{i,1} = \\Theta_i$、$\\chi_{i,2} = \\dot{\\Theta}_i$，归一化控制输入 $\\nu_i^{\\omega(t)} = \\Psi_i^{\\omega(t)}/\\nabla_i$，输出 $y_i = \\chi_{i,1}$，则式 48 改写为式 49：\n$$\\dot{\\chi}_{i,1} = \\chi_{i,2}, \\qquad \\dot{\\chi}_{i,2} = \\Xi_{i,2}^{\\omega(t)}(\\bar{\\chi}_{i,2}) + \\nu_i^{\\omega(t)} + \\delta_{i,2}^{\\omega(t)} + \\Omega_{i,2}^{\\omega(t)}(\\bar{y}), \\qquad y_i = \\chi_{i,1}, \\quad i = 1, 2.$$\n逐一代入给定物理常数 $g=9.66$、$m_1=1.5$、$m_2=3$、$\\nabla_1=1.2$、$\\nabla_2=2$、$\\phi=2$、$b=1.5$、$o=1$、$\\bar{l}=0.8$ 计算各项系数：\n1. 对第一个倒立摆 $i = 1$：\n$$\\frac{4m_1 g o - \\bar{l}o^2}{4\\nabla_1} = \\frac{4 \\times 1.5 \\times 9.66 \\times 1 - 0.8 \\times 1^2}{4 \\times 1.2} = \\frac{57.96 - 0.8}{4.8} = \\frac{57.16}{4.8} \\approx 11.9083 \\approx 11.91,$$\n$$\\frac{2\\bar{l}o(\\phi - b)}{4\\nabla_1} = \\frac{2 \\times 0.8 \\times 1 \\times (2 - 1.5)}{4 \\times 1.2} = \\frac{0.8}{4.8} \\approx 0.1667 \\approx 0.17,$$\n$$\\frac{\\bar{l}o^2}{4\\nabla_1} = \\frac{0.8 \\times 1^2}{4 \\times 1.2} = \\frac{0.8}{4.8} \\approx 0.1667 \\approx 0.17.$$\n由此得到 $\\Xi_{1,2}^{\\omega(t)} = 11.91\\hslash_1^{\\omega(t)}$、$\\delta_{1,2}^{\\omega(t)} = 0.17$ 与 $\\Omega_{1,2}^{\\omega(t)} = 0.17\\hbar_1^{\\omega(t)}$。\n2. 对第二个倒立摆 $i = 2$：\n$$\\frac{4m_2 g o - \\bar{l}o^2}{4\\nabla_2} = \\frac{4 \\times 3 \\times 9.66 \\times 1 - 0.8 \\times 1^2}{4 \\times 2} = \\frac{115.92 - 0.8}{8} = \\frac{115.12}{8} = 14.39,$$\n$$\\frac{2\\bar{l}o(\\phi - b)}{4\\nabla_2} = \\frac{2 \\times 0.8 \\times 1 \\times 0.5}{8} = \\frac{0.8}{8} = 0.1, \\qquad \\frac{\\bar{l}o^2}{4\\nabla_2} = \\frac{0.8}{8} = 0.1.$$\n由此得到 $\\Xi_{2,2}^{\\omega(t)} = 14.39\\hslash_2^{\\omega(t)}$、$\\delta_{2,2}^{\\omega(t)} = 0.1$ 与 $\\Omega_{2,2}^{\\omega(t)} = 0.1\\hbar_2^{\\omega(t)}$，其中论文第 9 页正文中最后一项下标误印作 $\\Omega_{1,2}^{\\omega(t)} = 0.1\\hbar_1^{\\omega(t)}$，按物理对应实为子系统 2 的耦合项。\n3. 辨析两类模态依赖函数：斜杠符号 $\\hslash_i^{\\omega(t)}$ 代表单摆自身动力学非线性，在三种模态下分别为 $\\hslash_i^1 = \\sin(\\Theta_i)$、$\\hslash_i^2 = \\sin(\\Theta_i\\dot{\\Theta}_i)$、$\\hslash_i^3 = \\sin(\\Theta_i^2\\dot{\\Theta}_i)$，依赖局部不可测角速度 $\\dot{\\Theta}_i$；横杠符号 $\\hbar_i^{\\omega(t)}$ 代表弹簧连接引起的双摆交叉互联，三种模态下分别为 $\\hbar_1^1 = \\sin(\\Theta_2)$、$\\hbar_2^1 = \\sin(\\Theta_1)$、$\\hbar_1^2 = \\hbar_2^2 = \\sin(\\Theta_1\\Theta_2)$ 以及 $\\hbar_1^3 = \\hbar_2^3 = \\sin(0.8\\Theta_1\\Theta_2)$，仅依赖两摆可测输出 $\\bar{y}=[\\Theta_1, \\Theta_2]^{\\mathrm{T}}$。\n\n第二步检验初始无奇异条件并结合表 II 与图 7 至图 11 分析仿真结果：\n1. 参考轨迹为 $y_{1,d} = 0.6\\sin(t - 2.1)$ 与 $y_{2,d} = 0.5\\sin(2t)$，初始真实输出 $\\chi_{1,1}(0) = 0$、$\\chi_{2,1}(0) = 0.2$。计算 $t=0$ 时刻跟踪误差：\n$$|\\xi_{1,1}(0)| = |0 - 0.6\\sin(-2.1)| \\approx 0.6 \\times 0.8632 \\approx 0.518, \\qquad |\\xi_{2,1}(0)| = |0.2 - 0.5\\sin(0)| = 0.2.$$\n由 $B_{i,0} = 0.5$ 得初始允许误差包络半宽 $1/B_{i,0} = 2.0$，显然 $0.518 < 2.0$ 且 $0.2 < 2.0$，完全满足 Remark 5 的无奇异初值条件。\n2. 参数与表 II 驻留时间配置：所有 RBFNN 含 36 个神经元，中心覆盖 $[-3, 3]$，宽度为 1；控制器参数取 $\\wp=2, B_{i,0}=0.5, \\kappa_{i,1}=300, \\kappa_{i,2}=20, \\mu_{i,l}=3, \\natural_{i,2}=3, \\aleph_{i,l}=2, \\varpi_{k_{i,l}}=\\varpi_{\\tau_{i,l}}=6, g_{i,l}=5$。表 II 给定对称观测增益 $\\gamma_{i,l}^1=2, \\gamma_{i,l}^2=3, \\gamma_{i,l}^3=4$ 与 $\\varrho_i^1=6, \\varrho_i^2=7, \\varrho_i^3=8$，解 Lyapunov 方程得 $P_i^1, P_i^2, P_i^3$，并在分组 $\\eth=\\{1,2\\}$、$E^1=\\{1,2\\}$、$E^2=\\{3\\}$ 下算得 $t_{ga}^1 = 1.83\\,\\mathrm{s}$ 与 $t_{ga}^2 = 1.50\\,\\mathrm{s}$，表中第二项上标误印为 $t_{ga}^1$，据此设计各模态持续时间 $t^1 = 2\\,\\mathrm{s}$、$t^2 = 2\\,\\mathrm{s}$、$t^3 = 1.6\\,\\mathrm{s}$，构成周期 $5.6\\,\\mathrm{s}$ 的切换序列。\n3. 图 7 至图 11 结果特征：图 7 表明双摆角位移在 $0.5\\,\\mathrm{s}$ 之前即紧密跟踪目标正弦曲线并在 $30\\,\\mathrm{s}$ 全程保持贴合；图 8 直观显示红色虚线约束包络 $\\pm 1/B_i$ 从 $t=0$ 处的 $\\pm 2.0$ 平滑收缩至 $T_{i,e}=0.5\\,\\mathrm{s}$ 处的 $\\pm 0.08$ 并保持恒定，两条误差曲线均远在 $0.5\\,\\mathrm{s}$ 前进入并在 $t \\in [0.5, 30]\\,\\mathrm{s}$ 内严格停留在 $\\pm 0.08$ 区间中；图 9 显示四类自适应与学习权值范数分别在约 $0.2\\,\\mathrm{s}$ 至 $2\\,\\mathrm{s}$ 内快速衰减收敛；图 10 显示局部代价函数 $\\Gamma_{1,2}$ 与 $\\Gamma_{2,2}$ 经初始峰值后在约 $0.4\\,\\mathrm{s}$ 至 $0.5\\,\\mathrm{s}$ 内衰减趋近于 0；图 11 显示控制输入 $\\nu_1, \\nu_2$ 仅在初始瞬态存在较大峰值并在约 $0.5\\,\\mathrm{s}$ 内迅速平缓，在 $5.6\\,\\mathrm{s}$ 周期的 1-2-3 切换信号作用下全程保持有界平滑。",
+      "keyTakeaway": "算例 2 将弹簧耦合双倒立摆转化为标准严格反馈切换互联模型，借助 $B_{i,0}=0.5$ 对应初始半宽 $\\pm 2.0$ 与表 II 的双组驻留时间设计，验证了 $T_{i,e}=0.5\\,\\mathrm{s}$、$\\alpha_i=0.08$ 的高精度物理跟踪能力。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Example 2 Coupled Inverted Pendulums",
+        "verbatimQuote": "The parameters of the system are given as follows: gravitational acceleration g = 9.66 m/s2; the mass of the pendulum m1 = 1.5 kg and m2 = 3 kg; the inertia moments ▽1 = 1.2 kg and ▽2 = 2 kg. The natural spring length, distance between pendulum hinges, pendulum height, and spring constant are denoted as φ = 2 m, b = 1.5 m, o = 1 m, and ̄l = 0.8 N/m, respectively.",
+        "highlightAnchors": [
+          "The parameters of the system are given as follows",
+          "the mass of the pendulum",
+          "The natural spring length, distance between pendulum hinges"
+        ],
+        "highlightKeywords": [
+          "gravitational acceleration",
+          "inertia moments",
+          "natural spring length"
+        ],
+        "image": "evidence/P01/P01-Q19.webp",
+        "fullPageImage": "pages/P01/p09.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P01-Q20",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 VI 节结论部分在总结所建立控制框架的基础上，明确指出了哪两类具有现实意义的未来研究拓展方向？",
+      "options": [
+        {
+          "key": "A",
+          "text": "将所提控制框架进一步推广至多智能体系统等更复杂系统，同时在实际工程场景中引入执行器故障与传感器故障等常见故障类型开展容错控制研究。"
+        },
+        {
+          "key": "B",
+          "text": "取消径向基函数神经网络逼近器而改用纯线性状态反馈控制器，并仅在单模态无切换线性系统中验证收敛精度。"
+        },
+        {
+          "key": "C",
+          "text": "放弃群体平均驻留时间机制而退回公共 Lyapunov 函数方法，并要求系统所有内部高阶状态均通过高精度传感器直接测量。"
+        },
+        {
+          "key": "D",
+          "text": "将离线强化学习替换全部在线自适应律，仅针对离散时间无扰动标量系统开展硬件在环实验。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 11 页第 VI 节结论末尾一段原文明确指出：一方面，所提控制框架在未来可以推广至多智能体系统即 multiagent systems 等更为复杂的网络化系统；另一方面，针对现实工程场景中普遍存在的实际故障类型，即执行器故障 actuator faults 与传感器故障 sensor faults，将其纳入框架设计具有重要的实用价值。选项 B、C、D 均与结论原文相悖，故选项 A 正确。",
+      "keyTakeaway": "论文结论明确锚定了两大后续拓展方向：向多智能体系统拓扑延伸，以及面向实际工程中的执行器故障与传感器故障构建容错控制能力。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section VI · Conclusion",
+        "verbatimQuote": "In fact, the proposed control framework can also be extended to complex systems such as multiagent systems in the future. Simultaneously, considering practical fault types commonly encountered in real-world scenarios, such as actuator faults and sensor faults, is of significant practical importance.",
+        "highlightAnchors": [
+          "extended to complex systems such as multiagent systems",
+          "considering practical fault types commonly encountered in",
+          "such as actuator faults and sensor faults"
+        ],
+        "highlightKeywords": [
+          "multiagent systems",
+          "actuator faults and sensor faults",
+          "significant practical importance"
+        ],
+        "image": "evidence/P01/P01-Q20.webp",
+        "fullPageImage": "pages/P01/p11.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P01-Q21",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合论文第 VI 节结论及全文各章节的理论前提与算法设计，请完成以下系统性总结与评析：\n1. 完整梳理该文建立的非线性切换互联系统 RL 预设性能控制框架的五段式技术闭环；\n2. 客观分析当前理论建模与实现条件中仍存在的四项主要限制；\n3. 紧扣结论提出的两个未来方向，即多智能体系统拓展与执行器/传感器故障容错，分别给出具体的技术改造思路。",
+      "answer": "1. 五段式技术闭环依次为：第一步重构系统方程，用 RBFNN 合并逼近未知非线性项与互联项并构造神经切换状态观测器估计不可测状态；第二步提出可配正初值的性能缩放与正切变换函数，将反步法与最优控制融合设计模态依赖分布式最优控制器；第三步引入辨识器-执行器-评判器 RL 架构在线逼近最优控制器中的强非线性梯度项；第四步将 GADT 稳定性证明拓展至含残差项 $W$ 的神经自适应最优切换互联系统并确立全信号有界与预设性能达标；第五步通过数值互联算例与双耦合倒立摆算例完成验证。\n2. 现有框架在四方面存在限制：式 1 假定执行器与传感器无故障且无输入饱和；观测器与控制器需获取全部互联子系统的可测输出向量 $\\bar{y}$ 并采用连续时间通信，尚未引入事件触发机制降低通信开销；控制器与观测器依赖实时同步获取当前切换模态 $\\omega(t)=r$，尚未涵盖异步切换或模态检测延迟；每步迭代计算复杂度为 $O\\left(\\sum_{i=1}^N \\sum_{l=1}^{z_i} x_{i,l}^2\\right)$，在大规模高阶网络中对在线算力提出挑战。\n3. 面向多智能体系统时，可将全局跟踪误差 $\\xi_{i,1}^r = y_i - y_{i,d}$ 替换为仅依赖有向或无向通信图邻居信息的分布式一致性误差 $e_i = \\sum_{j \\in \\mathcal{N}_i} a_{ij}(y_i - y_j) + b_i(y_i - y_d)$，并借助图拉普拉斯矩阵结合 GADT 处理切换通信拓扑；面向执行器与传感器故障时，可在动力学模型中显式引入乘性效能损失与加性偏置故障项，设计联合状态-故障估计观测器或在性能变换误差中融入传感器补偿项，并将故障残差纳入反步补偿与 GADT 残差上界 $W$ 中。",
+      "explanation": "第一步梳理第 VI 节结论概括的五段式技术闭环：\n1. 系统重构与神经切换观测：将局部未知非线性函数 $\\Xi_{i,l}^r(\\bar{\\chi}_{i,l})$ 与互联耦合项 $\\Omega_{i,l}^r(\\bar{y})$ 合并为复合未知函数 $H_{i,l}^r(\\bar{X}_{i,l})$，通过 RBFNN 进行在线逼近，并构造模态依赖的神经网络切换状态观测器式 10 解决状态不可测问题。\n2. 预设性能与反步最优融合：构造二阶连续可微且具正初值 $B_{i,0}$ 的缩放函数 $B_i(t)$ 与正切性能变换 $\\mho_{i,1}$，将其直接嵌入反步第 1 步二次型代价函数与模态依赖 HJB 方程，统一导出模态依赖分布式理想最优控制律。\n3. 辨识器-执行器-评判器在线 RL 求解：对最优性能指标梯度执行稳定项、耦合项与最优残差项三项分解，以辨识器逼近耦合项 $G_{i,l}^r$、以评判器与执行器协同逼近最优残差项 $K_{i,l}^r$，并通过带严格正定修正项 $g_{i,l}I$ 的学习律确保 Bellman 残差收敛。\n4. 含残差项的 GADT 稳定与收敛证明：构造对全模态权值求和的递推 Lyapunov 函数，把导数约束为 $\\dot{V}^r \\le -\\nu^\\iota V^r + W$ 与切换跳变 $V^j \\le \\beta^\\iota V^r$，利用分段辅助函数 $O(t)$ 与松弛衰减率 $\\flat$ 在 $t_{ga}^\\iota > \\frac{\\ln \\beta^\\iota}{\\nu^\\iota}$ 下严格证明全信号有界及 $t > T_{i,e}$ 时 $|\\xi_{i,1}^r(t)| < \\alpha_i$。\n5. 双算例仿真验证：在 2 子系统 3 模态数值系统中通过表 I 对比 5 种分组并与文献 [30]、[43] 对比跟踪性能，在弹簧耦合双倒立摆物理系统中验证了高速高精度预设收敛。\n\n第二步客观剖析现有框架的四项理论与工程限制：\n1. 理想执行与传感假设：系统模型式 1 未包含执行器部分失效、卡死、输入饱和或传感器漂移/偏置故障，且仿真图 6 与图 11 显示初始瞬态控制幅值可达数百至两千以上，在实际受限执行器场景下需做幅值约束。\n2. 通信与信息依赖：复合向量 $\\hat{\\bar{X}}_{i,l} = [y_1, \\dots, y_N, \\hat{\\chi}_{i,2}, \\dots, \\hat{\\chi}_{i,l}]^{\\mathrm{T}}$ 需连续实时获取相邻乃至全部互联子系统的输出向量 $\\bar{y}$，尚未结合事件触发或自触发采样机制来降低网络通信负担。\n3. 同步切换前提：控制器式 26 与观测器式 10 均假定与被控对象模态 $\\omega(t)=r$ 严格同步切换，而在实际工程中模态辨识与通信传输延迟常引发异步切换，致使模态失配区间内 Lyapunov 函数可能短暂增长。\n4. 计算与维度扩张：单步在线复杂度为 $O\\left(\\sum_{i=1}^N \\sum_{l=1}^{z_i} x_{i,l}^2\\right)$，并且随着反步阶次 $l$ 递增，辨识器与评判器输入向量 $\\Xi_{i,l}^r$ 包含前 $l-1$ 层的全部网络权值向量，当子系统阶次 $z_i$ 与神经元数 $x_{i,l}$ 增大时，高维 RBFNN 节点配置与计算负荷将迅速上升。\n\n第三步针对结论明确指出的两大未来研究方向提出具体技术路径：\n1. 拓展至多智能体系统：在多智能体协同跟踪与一致性问题中，仅有部分领导者邻接智能体可直接获取参考信号 $y_d$。可将反步第 1 步误差改写为邻域一致性误差 $e_{i,1} = \\sum_{j \\in \\mathcal{N}_i} a_{ij}^{\\omega(t)}(y_i - y_j) + b_i^{\\omega(t)}(y_i - y_d)$，利用性能缩放函数 $B_i(t)$ 对 $e_{i,1}$ 实施正切变换；结合图论拉普拉斯矩阵与切换通信拓扑，利用 GADT 对不同通信连通度对应的拓扑子图进行分组驻留时间约束，并将复合输入 $\\hat{\\bar{X}}_{i,l}$ 严格限制为局部邻居集 $\\mathcal{N}_i$ 的输出，实现纯局部通信分布式协同预设性能控制。\n2. 引入执行器故障与传感器故障的容错设计：针对执行器乘性效能损失与加性偏置故障 $\\nu_{i,f}^r = \\rho_i^r \\nu_i^r + \\bar{u}_i^r(t)$，可在反步末阶动态中将未知效能系数 $\\rho_i^r$ 与偏置 $\\bar{u}_i^r$ 并入自适应参数或借助 Nussbaum 函数与 RBFNN 补偿；针对传感器输出故障 $y_{i,m} = \\theta_i^r y_i + f_{s,i}^r(t)$，由于 $y_{i,m}$ 直接影响状态观测器式 10 与性能变换 $\\mho_{i,1}$ 中的跟踪误差，可构建增广故障估计切换观测器或采用带时变放宽通道的弹性预设性能函数，同时把故障估计误差上界纳入全局残差常数 $W$ 中，沿用含残差项的 GADT 稳定性定理确保故障发生后闭环依然有界稳定。",
+      "keyTakeaway": "全文构建了观测、变换、RL 逼近与含残差 GADT 稳定证明的完整闭环，后续将其推向更贴近实际工程的重点在于局部通信多智能体协同、异步切换与执行器/传感器容错控制。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section VI · Conclusion",
+        "verbatimQuote": "This article establishes a neural adaptive approximated optimal control framework for nonlinear switched interconnected systems, explicitly addressing the challenges of predefined performance constraints and GADT switching mechanisms. Specifically, the proposed method first reconstructs the system equations, approximates unknown terms and interconnected terms through RBFNNs, and designs an NNs switching state observer to estimate unknown states. Then, a novel performance transformation function is developed, integrating the backstepping method with optimal control strategies to ensure PPC, thereby designing mode-dependent distributed optimal controllers. Subsequently, a NNs-based RL algorithm, the identifier–actor–critic architecture, is employed to approximate nonlinear terms in the distributed optimal controllers.",
+        "highlightAnchors": [
+          "establishes a neural adaptive approximated optimal control framework",
+          "novel performance transformation function is developed",
+          "employed to approximate nonlinear terms in the distributed optimal"
+        ],
+        "highlightKeywords": [
+          "predefined performance constraints and GADT switching mechanisms",
+          "NNs switching state observer",
+          "identifier–actor–critic architecture"
+        ],
+        "image": "evidence/P01/P01-Q21.webp",
+        "fullPageImage": "pages/P01/p11.webp",
+        "highlightLines": 14
+      }
+    }
+  ]
+}

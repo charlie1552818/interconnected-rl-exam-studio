@@ -1,0 +1,880 @@
+{
+  "paperId": "P33",
+  "code": "P33",
+  "order": 33,
+  "title": "Control-Theoretic Analysis of Smoothness for Stability-Certified Reinforcement Learning",
+  "titleZh": "面向稳定性认证强化学习光滑性的控制理论分析",
+  "authors": "Ming Jin and Javad Lavaei",
+  "year": 2018,
+  "venue": "2018 IEEE Conference on Decision and Control (CDC)",
+  "venueShort": "CDC",
+  "volIssuePages": "pp. 6840-6847, Miami Beach, FL, USA, Dec. 2018",
+  "doi": "10.1109/CDC.2018.8618996",
+  "url": "https://ieeexplore.ieee.org/document/8618996/",
+  "pdfFilename": "33 Jin and Lavaei - 2018 - CDC - Control-Theoretic Analysis of Smoothness for Stability-Certified RL.pdf",
+  "pageCount": 8,
+  "tags": [
+    "稳定性认证强化学习",
+    "光滑性裕度",
+    "积分二次约束",
+    "半正定规划",
+    "Lipschitz连续策略",
+    "电力系统分散调频"
+  ],
+  "summaryZh": "该论文从控制理论视角研究了安全关键实际动力系统中强化学习策略的稳定性认证问题，证实了以 Lipschitz 常数衡量的策略光滑性是保障闭环有限 $\\mathcal{L}_2$ 增益稳定的核心性质。针对现有多输入多输出 Lipschitz 函数的积分二次约束库过于保守以及既有神经网络分析需提前获知精确网络参数等瓶颈，作者提出了利用输入稀疏性与输出非齐次性的新型局部偏导数二次约束，并基于耗散不等式分别针对线性时不变系统与含不确定非线性项的时变系统构造了拟凸半正定规划可行性条件，无需读取神经网络具体权重即可离线计算出稳定性认证的光滑性裕度 $L^\\circ$。结合置信域策略优化、自然梯度、光滑性惩罚与逐层权重硬阈值缩放机制，论文在 IEEE 39 节点新英格兰电力系统非线性分散调频任务上验证了该方法：利用输入稀疏性与输出非齐次性可将认证光滑性裕度由 $0.4$ 依次提升至 $0.8$ 与 $1.1$，所学习神经网络策略在探索与部署全程均维持严格稳定认证，且控制代价由标称控制器的 $50.8$ 降至 $23.9$。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "安全关键实际动力系统部署强化学习前进行严格稳定性认证的必要性与图 1 闭环交互框架",
+        "光滑性直观含义与无需读取学习控制器精确参数即可通过半正定规划求解光滑性裕度 $L^\\circ$ 的总体思路",
+        "既有安全强化学习路线如风险敏感 MDP、鲁棒 MDP、鲁棒 MPC、高概率约束优化与 Lyapunov 验证的局限",
+        "既有基于 IQC 的小规模神经网络静态与动态稳定性分析在网络规模增大时计算不可行的核心瓶颈",
+        "面向多输入多输出 Lipschitz 函数的 IQC 库匮乏难题及引入输入稀疏性与输出非齐次性二次约束的突破"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P1, P3-P5",
+      "keyPoints": [
+        "含线性时不变部分、控制矩阵与慢时变不确定非线性项的连续时间动力系统模型式 1 与稀疏观测矩阵 $C$",
+        "有限能量探索信号 $e \\in \\mathcal{L}_2$ 与 Definition 1.1 有限 $\\mathcal{L}_2$ 增益输入输出稳定性式 2 与式 15",
+        "Definition 4.1 局部与全局 Lipschitz 连续性、标准点态二次约束式 8、保守性反例式 9 及 ReLU 广义梯度推广",
+        "线性时不变反馈互联模型式 13 至式 14 以及含非线性不确定块 $g_t \\in \\mathrm{IQC}(\\Psi, M_g)$ 的滤波器式 19 与 $2n$ 维增广系统式 20",
+        "Theorem 4.3 与 Theorem 4.4 的全部结构性假设：适定性、区域 $B$ 上有界偏导数、稳定滤波器 $\\Psi$ 与 SDP 可行性"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P2-P5",
+      "keyPoints": [
+        "折扣回报式 3、探索期递减方差且部署期方差为 0 的多元正态连续控制策略表示",
+        "TRPO 代理损失式 4、基于 KL 散度与经验 Fisher 信息矩阵 $M_\\theta$ 的自然梯度更新式 5 与回溯线搜索",
+        "光滑性惩罚项 SP 式 6 的双重反向传播来源及 $1/100$ 权重设置，与逐层权重缩放硬阈值机制 HT",
+        "引入中间变量 $q$ 与线性等式 $f(x)-f(y)=Wq$ 的非标准 IQC 构造及其与 Zames-Falb IQC 和扇区 IQC 的机制对比",
+        "线性系统 $\\mathrm{SDP}(P,\\lambda,\\gamma,L)$ 式 16 的拟凸性、固定参数下退化为标准 LMI 及内点法逐步扫描求解流程"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P3-P6, P8",
+      "keyPoints": [
+        "Lemma 4.2 矩阵 $M_\\pi(\\lambda)$ 与 $\\Lambda(\\{\\lambda_{ij}, c_{ij}\\})^\\top$ 结构、等价标量和形式式 12 与退化至式 8 的条件",
+        "Appendix A 对 Lemma 4.2 的完整证明：均值增量分解式 21、$2\\times 2$ 二次约束式 22 及乘子加权聚合",
+        "Appendix B 对 Theorem 4.3 的完整证明：储能函数 $V(x_G)=x_G^\\top P x_G$、耗散不等式式 23 与有限时域积分式 24",
+        "Appendix C 对 Theorem 4.4 的完整证明：增广储能函数 $V(x)=x^\\top P x$、滤波输出二次项 $z^\\top M_g z$ 与有限增益式 25",
+        "电网非线性残差 $\\Delta\\theta_{ij}-\\sin\\Delta\\theta_{ij}$ 的单调斜率受限证明与三层约束下光滑性裕度由 $0.4$ 增至 $0.8$ 和 $1.1$ 的代数机理"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P5-P7",
+      "keyPoints": [
+        "IEEE 39 节点新英格兰电力系统星形互联通信结构、10 台发电机 G1 至 G10 与摇摆方程及交流潮流非线性建模",
+        "省略电导余弦项并保留正弦项相较于直流近似的优势，以及大初始运行区间 $[-0.5, 0.5]$ 与未知二次回报设置",
+        "图 3 三类约束下的认证 $\\mathcal{L}_2$ 增益曲线与光滑性裕度对比：$0.4$、$0.8$ 与 $1.1$",
+        "图 4 不同层数神经网络与 SP、HT 策略的 200 次迭代回报曲线及每次迭代 100 次评估对应 25 分钟数据量的效率分析",
+        "图 5 标称控制器代价 $50.8$ 与 RL 神经网络代价 $23.9$ 的动态对比及图 6 在线 Lipschitz 常数监控曲线"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P1, P6-P7",
+      "keyPoints": [
+        "以 Lipschitz 常数刻画光滑性并面向深度神经网络等广义非线性控制器建立稳定性认证方法的全文核心结论",
+        "电力系统分散调频仿真中同时实现超越标称控制器性能与探索部署全阶段稳定性认证的实证结论",
+        "理论与工程前提梳理：线性加 IQC 不确定分解、稳定标称控制器存在性、相角差区间 $[-\\pi/3,\\pi/3]$ 与早期单侧梯度观测",
+        "论文明确指出的两大未来研究方向：鲁棒 Lipschitz 连续策略学习，以及与神经网络对抗数据注入安全鲁棒性研究的并行联系"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P33-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于该论文提出的稳定性认证强化学习总体方法及其核心特征，下列陈述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "该方法必须实时读取深度神经网络每一层的精确权重矩阵与偏置参数，才能在线验证闭环系统的渐近稳定性。"
+        },
+        {
+          "key": "B",
+          "text": "该方法从控制理论角度论证了光滑性即输入微小变化引起输出微小变化对稳定性认证的关键作用，可通过求解基于半正定规划的可行性问题同时处理线性与非线性动力系统，且不需要访问所学控制器的精确参数。"
+        },
+        {
+          "key": "C",
+          "text": "该方法仅能在训练完成后的实际部署阶段认证闭环稳定性，无法在含探索激励信号的强化学习训练阶段提供稳定性保证。"
+        },
+        {
+          "key": "D",
+          "text": "该方法通过强制将所有强化学习策略投影为线性状态反馈控制器来获得半正定规划可行解，因此无法适用于多层深度神经网络策略。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 1 页摘要明确指出，在将强化学习部署于实际安全关键系统之前获得稳定性证书至关重要；该研究从控制理论角度论证了光滑性即输入微小变化导致输出微小变化是稳定性认证强化学习的重要性质。论文提出通过求解基于半正定规划的可行性问题，面向线性与非线性动力系统同时计算光滑性裕度 $L^\\circ$，并且完全不需要访问所学习控制器的精确参数。在电力系统非线性分散调频的数值评估中，光滑性裕度能够针对神经网络与深度神经网络策略，在探索阶段与部署阶段全程认证稳定性。选项 A 与无需读取精确参数的特征矛盾；选项 C 忽略了探索阶段的稳定性认证；选项 D 错把通用平滑非线性策略限制为线性控制器。因此选项 B 正确。",
+      "keyTakeaway": "论文的核心思路是将神经网络策略视为满足 Lipschitz 光滑性上界的黑箱控制器，利用半正定规划可行性求解光滑性裕度，从而在不访问精确网络参数的前提下于探索和部署两阶段均认证稳定性。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Abstract",
+        "verbatimQuote": "It is critical to obtain stability certiﬁcate before deploying reinforcement learning in real-world mission-critical systems. This study justiﬁes the intuition that smoothness (i.e., small changes in inputs lead to small changes in outputs) is an important property for stability-certiﬁed reinforcement learning from a control-theoretic perspective. The smoothness margin can be obtained by solving a feasibility problem based on semi-deﬁnite programming for both linear and nonlinear dynamical systems, and it does not need to access the exact parameters of the learned controllers.",
+        "highlightAnchors": [
+          "before deploying reinforcement learning in real-world",
+          "small changes in inputs lead to small changes in outputs",
+          "does not need to access the exact parameters of"
+        ],
+        "highlightKeywords": [
+          "small changes in inputs lead to small changes in outputs",
+          "smoothness margin",
+          "does not need to access the exact parameters"
+        ],
+        "image": "evidence/P33/P33-Q01.webp",
+        "fullPageImage": "pages/P33/p01.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P33-Q02",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 II 节系统回顾了既有安全强化学习与鲁棒控制稳定性验证文献。关于既有基于积分二次约束的神经网络强化学习稳定性分析文献 [17] 与 [18] 的核心缺陷，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "文献 [17] 与 [18] 仅适用于离散时间有限状态马尔可夫决策过程，无法描述连续时间动力系统中的非线性环节。"
+        },
+        {
+          "key": "B",
+          "text": "文献 [17] 与 [18] 采用高概率约束满足准则替代确定性稳定性条件，因而无法给出任何形式的确定性闭环稳定性保证。"
+        },
+        {
+          "key": "C",
+          "text": "文献 [17] 与 [18] 在开展静态稳定性分析时要求提前已知神经网络的精确系数，在开展动态稳定性分析时需要在每次迭代中计算安全系数区域，计算开销极大，一旦神经网络规模增大便迅速变得不可求解。"
+        },
+        {
+          "key": "D",
+          "text": "文献 [17] 与 [18] 虽然无需读取神经网络参数，但要求构造显式非保守的全局 Lyapunov 函数与吸引域，导致在高维系统中完全无法利用半正定规划求解。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 2 页第 II 节梳理了安全强化学习的多条技术路线：在离散 MDP 中通过回报风险厌恶 [9]、[10] 或鲁棒 MDP [11]、[12] 保证安全探索，在连续状态与动作空间中可采用鲁棒模型预测控制 [13]，但这类方法在策略学习阶段均依赖显式系统模型；无模型策略优化常依赖高概率约束满足 [14]；Lyapunov 函数与收敛域方法 [4]、[15] 及学习型 Lyapunov 验证 [16] 面临寻找合适非保守 Lyapunov 函数的难题。针对此前已将 IQC 用于小规模神经网络强化学习稳定性分析的文献 [17] 与 [18]，作者指出其核心局限在于：静态稳定性分析要求提前获知神经网络的精确系数，而动态稳定性分析需要在每一次策略迭代中重新计算安全系数区域，计算量极为繁重，随着神经网络规模扩大迅速变得不可行。相比之下，该论文基于控制函数光滑性的宏观刻画，不需要访问神经网络系数，并借助更具信息量的二次约束显著降低了保守性，从而拓展至非线性大规模实际系统中的大型与深度神经网络。因此选项 C 正确，选项 A、B、D 分别混淆了离散 MDP、CPO 与 Lyapunov 方法的特征。",
+      "keyTakeaway": "既有 IQC 神经网络分析 [17]、[18] 绑定于精确网络权重与逐轮安全参数域计算，随网络规模扩大迅速失效；该论文改用参数无关的光滑性表征与新型结构化二次约束，突破了深度网络规模瓶颈。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Related Work",
+        "verbatimQuote": "It has also been employed to analyze stability of small-sized neural networks in reinforcement learning [17], [18]; however, in these analyses, the exact coefﬁcients of the neural network need to be known a priori for the “static stability analysis”, and a region of safe coefﬁcients needs to be calculated at each iteration for the “dynamic stability analysis.” This is computationally intensive, and quickly becomes intractable when the neural network size increases. On the contrary, the present analysis is based on a broad characterization of smoothness of the control function, and it does not need to access the coefﬁcients of the neural network.",
+        "highlightAnchors": [
+          "analyze stability of small-sized neural networks in",
+          "becomes intractable when the neural network size increases",
+          "based on a broad characterization of smoothness of"
+        ],
+        "highlightKeywords": [
+          "static stability analysis",
+          "dynamic stability analysis",
+          "broad characterization of smoothness"
+        ],
+        "image": "evidence/P33/P33-Q02.webp",
+        "fullPageImage": "pages/P33/p02.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P33-Q03",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合论文第 I 节与第 II 节内容，系统阐述将强化学习部署于实际安全关键动力系统时面临的核心理论瓶颈，逐类对比既有安全强化学习、Lyapunov 验证与既有 IQC 方法的局限，并说明该论文提出的光滑性控制理论框架如何在不读取神经网络精确参数的情况下给出非保守的稳定性认证。",
+      "answer": "1. 既有四类方法的核心局限依次为：风险敏感 MDP、鲁棒 MDP 与鲁棒 MPC 均要求策略学习阶段具备精确或名义系统模型，且离散 MDP 难以直接应对高维连续控制；无模型约束策略优化如 [14] 仅提供高概率约束满足，缺乏确定性闭环动态稳定性保证；Lyapunov 函数与收敛域方法 [4]、[15]、[16] 需已知系统与控制器，核心难点在于难以构造合适的非保守 Lyapunov 函数；既有面向小规模神经网络的 IQC 稳定性分析 [17]、[18] 在静态分析中要求提前知晓精确网络权重，在动态分析中须于每轮迭代重算安全权重域，面对大型或深度神经网络时计算迅速失效。\n2. 既有 IQC 理论自身面对多输入多输出 Lipschitz 策略也存在重要障碍：现有面向 MIMO Lipschitz 函数的 IQC 库极其有限，单纯套用标准扇区或 $\\mathcal{L}_2$ 增益约束式 8 忽略了实际控制中的输入稀疏性与输出非齐次性，难以导出有实用价值的非平凡光滑性上界。\n3. 该论文的解决路径包含三项关键环节：第一步以有限 $\\mathcal{L}_2$ 增益输入输出稳定性刻画探索与部署全过程的闭环稳定，将任意参数持续更新的神经网络策略抽象为满足 Lipschitz 常数上界 $L(\\pi_t) \\le L^\\circ$ 的黑箱反馈模块，彻底摆脱对精确网络参数的依赖；第二步在 Lemma 4.2 中引入中间变量 $q$ 与线性等式 $f(x)-f(y)=Wq$，显式编码输入稀疏性与输出偏导数非齐次上下界，显著降低 IQC 分析保守性；第三步融合 IQC 理论与耗散理论构造拟凸半正定规划 $\\underline{\\mathrm{SDP}}(P,\\lambda,\\gamma,L^\\circ)$，只要该凸规划数值可行，便对全部光滑度不超过 $L^\\circ$ 的控制器给出统一稳定性证书，并在训练中配合光滑性惩罚 SP 与硬阈值缩放 HT 确保策略始终留在认证安全集合内。",
+      "explanation": "第一步梳理实际动力系统中部署强化学习面临的安全挑战与图 1 所示闭环架构：强化学习智能体通过与连续时间实际环境 $G$ 交互并在探索激励 $e(t)$ 作用下持续更新策略 $\\pi(y;\\theta)$，以最大化未知回报 $r(x,u)$。若学习过程或部署阶段出现闭环失稳，将直接危及电力网、机器人或交通等安全关键基础设施。因此，必须在部署前乃至探索期间建立严格的控制理论稳定性认证。\n\n第二步逐类剖析第 II 节归纳的四条既有研究路线及其局限：\n1. 基于模型的安全强化学习路线：包括在离散 MDP 回报中引入到达未知状态概率的风险厌恶方法 [9]、[10]，在离散状态空间安全探索并最大化回报的鲁棒 MDP [11]、[12]，以及面向连续状态与连续动作的鲁棒模型预测控制 MPC [13]。这类方法的共同局限是策略学习阶段依赖系统模型，难以直接兼容无模型端到端深度强化学习。\n2. 无模型概率约束路线：无模型策略优化已在机器人、智能电网与交通等任务中展现性能优势 [2]，但现有安全保障手段如约束策略优化 [14] 仅保证约束以高概率满足，并未建立连续时间动力学意义下的严格输入输出稳定证书。\n3. Lyapunov 稳定性与收敛域路线：经典鲁棒控制 [4]、Lyapunov 安全 RL [15] 以及学习型 Lyapunov 稳定性验证 [16] 均需在系统和控制器已知条件下分析收敛域，其主要理论与计算难题在于如何为复杂非线性高维系统寻找不致过于保守的 Lyapunov 函数。\n4. 既有基于 IQC 的神经网络稳定性路线：IQC 框架 [6] 以计算高效、低保守性以及统一刻画多种非线性与不确定性著称，文献 [17] 与 [18] 曾将其用于小规模神经网络与循环神经网络的强化学习稳定性分析。但这些方法存在两重瓶颈：静态稳定性分析必须提前获知神经网络的全部精确系数；动态稳定性分析则必须在每次权重更新迭代时计算出一块安全系数区域。随着网络层数与神经元数量增加，计算复杂度急剧攀升并迅速变得不可求解。\n\n第三步阐明第 I 节指出的 IQC 理论空白与该论文的完整解决机制：\n1. IQC 库在 MIMO Lipschitz 函数上的空白：尽管 IQC 与耗散理论 [7] 在鲁棒性分析中保守性很低，但既有 IQC 库对多输入多输出 Lipschitz 连续函数的刻画极为匮乏，如何推导出非平凡的光滑性上界 $L^\\circ$ 是核心障碍。\n2. 无需访问精确网络参数的黑箱光滑性认证机制：论文将连续时间系统分解为线性时不变部分与慢时变不确定非线性部分式 1，并在 Definition 1.1 中以有限 $\\mathcal{L}_2$ 增益式 2 定义闭环稳定性。控制器 $\\pi_t$ 不再按具体参数分析，而是以 Lipschitz 常数 $L(\\pi_t)$ 度量其光滑性，只要满足 $L(\\pi_t) \\le L^\\circ$ 即可统一获证，从而支持任意规模的深度神经网络以及学习过程中的在线参数更新。\n3. 面向结构特征的新型二次约束与 SDP 认证：论文在第 IV-A 节构造了基于局部偏导数上下界的新型二次约束 Lemma 4.2，通过将未连接观测通道的偏导数上下界置为 0 刻画分散控制固有的输入稀疏性，通过非对称偏导数上下界刻画源于物理规律与领域知识的输出非齐次性。随后在第 IV-B 与第 IV-C 节将其与非线性项 $g_t$ 的 IQC 滤波器结合，建立拟凸半正定规划 $\\underline{\\mathrm{SDP}}(P,\\lambda,\\gamma,L^\\circ)$。一旦该规划存在可行解，Theorem 4.4 即严格认证全部满足 $L(\\pi_t) \\le L^\\circ$ 的控制器在探索激励 $e \\in \\mathcal{L}_2$ 与实际部署中均具备有限 $\\mathcal{L}_2$ 增益稳定性。",
+      "keyTakeaway": "该论文用黑箱 Lipschitz 光滑性替代精确神经网络参数依赖，用融入输入稀疏性与输出非齐次性的新型二次约束填补 MIMO Lipschitz IQC 空白，最终通过拟凸 SDP 可行性统一认证深度强化学习策略的探索与部署稳定性。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "This theoretical result is based on the intuition that a real-life stable controlled system should be smooth, in the sense that small input changes lead to small output changes. To compute L◦, we borrow powerful ideas from the framework of integral quadratic constraint (IQC) [6] and dissipation theory [7]. Even though IQC is celebrated for its non-conservativeness in robustness analysis, existing libraries for multi-input multi-output Lipschitz functions are very limited. One major obstacle is the derivation of non-trivial bounds on smoothness.",
+        "highlightAnchors": [
+          "based on the intuition that a real-life stable",
+          "framework of integral quadratic constraint",
+          "major obstacle is the derivation of non-trivial bounds"
+        ],
+        "highlightKeywords": [
+          "integral quadratic constraint (IQC)",
+          "dissipation theory",
+          "non-trivial bounds on smoothness"
+        ],
+        "image": "evidence/P33/P33-Q03.webp",
+        "fullPageImage": "pages/P33/p01.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P33-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 I 节建立的连续时间动力系统模型式 1、观测与控制输入形式以及 Definition 1.1 给出的输入输出稳定性定义，下列描述完全准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统状态方程写作 $\\dot{x}(t) = A x(t) + B u(t) + g_t(x(t))$，其中 $A \\in \\mathbb{R}^{n\\times n}$、$B \\in \\mathbb{R}^{n\\times m}$，$g_t$ 为慢时变且允许非线性与不确定的分量；观测 $y(t) = C x(t) \\in \\mathbb{R}^n$ 允许 $C \\in \\mathbb{R}^{n\\times n}$ 具备任意提前指定的稀疏模式；控制输入为 $u(t) = \\pi_t(y(t)) + e(t)$ 且探索信号 $e$ 满足能量有界 $\\|e\\|_2^2 = \\int \\|e(t)\\|_2^2 \\,\\mathrm{d}t \\le \\infty$；当 $\\gamma(G,\\pi) = \\sup_{e \\in \\mathcal{L}_2} \\frac{\\|y\\|_2^2}{\\|e\\|_2^2} < \\infty$ 时称互联系统具有输入输出稳定性。"
+        },
+        {
+          "key": "B",
+          "text": "系统状态方程要求非线性项 $g_t(x(t))$ 必须精确已知且不随时间变化，观测矩阵 $C$ 必须等于单位阵 $I_n$ 以确保全状态可测，因此无法描述分散控制中的局部观测结构。"
+        },
+        {
+          "key": "C",
+          "text": "Definition 1.1 通过探索信号 $e(t)$ 的无穷范数上界来定义输入到状态稳定性，要求 $\\sup_{t \\ge 0}\\|y(t)\\|_\\infty / \\sup_{t \\ge 0}\\|e(t)\\|_\\infty < 1$，并假定探索信号在无限时间内具有无穷能量。"
+        },
+        {
+          "key": "D",
+          "text": "模型式 1 仅适用于天生为线性的被控对象，因为一般非线性系统无法在平衡点附近拆分为线性分量与非线性分量。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐条核对论文第 1 页内容：作者考虑确定性连续时间动力系统 $\\dot{x}(t) = f_t(x(t), u(t))$，其中 $x(t) \\in \\mathbb{R}^n$、$u(t) \\in \\mathbb{R}^m$，并聚焦于重要分解形式式 1 即 $f_t(x, u) = A x(t) + B u(t) + g_t(x(t))$，包含线性时不变分量 $A \\in \\mathbb{R}^{n\\times n}$、控制矩阵 $B \\in \\mathbb{R}^{n\\times m}$ 以及允许非线性和不确定的慢时变分量 $g_t$；脚注 1 专门说明该结构在工程中容易满足，因为任意非线性系统均可在平衡点附近线性化从而得到线性部分与非线性余项。对于反馈控制，观测方程为 $y(t) = C x(t) \\in \\mathbb{R}^n$，其中 $C \\in \\mathbb{R}^{n\\times n}$ 可以具有任意指定的稀疏结构以描述分散控制中的部分观测 [3]。控制输入由神经网络输出与探索项叠加构成 $u(t) = \\pi_t(y(t)) + e(t)$，且探索信号 $e(t)$ 在时间上具有有界能量 $\\|e\\|_2^2 = \\int \\|e(t)\\|_2^2\\,\\mathrm{d}t \\le \\infty$ 即 $e \\in \\mathcal{L}_2$。Definition 1.1 在式 2 中将受控系统 $G$ 在策略 $\\pi$ 下的 $\\mathcal{L}_2$ 增益定义为最坏情形比值 $\\gamma(G,\\pi) = \\sup_{e \\in \\mathcal{L}_2} \\frac{\\|y\\|_2^2}{\\|e\\|_2^2}$，若 $\\gamma(G,\\pi) < \\infty$ 则称互联系统具有输入输出稳定性或有限 $\\mathcal{L}_2$ 增益。选项 B、C、D 均与原文设定相反，故选项 A 正确。",
+      "keyTakeaway": "模型式 1 以线性时不变项加慢时变不确定非线性项 $g_t$ 涵盖平衡点线性化后的非线性对象，以稀疏矩阵 $C$ 涵盖分散局部观测，并以有限能量探索信号 $e \\in \\mathcal{L}_2$ 下的有限 $\\mathcal{L}_2$ 增益定义闭环输入输出稳定性。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · System Model (1) & Partial Observations",
+        "verbatimQuote": "where ft comprises of a linear time-invariant (LTI) component A ∈Rn×n, a control matrix B ∈Rn×m, and a slowly time-varying component gt that is allowed to be nonlinear and even uncertain.1 For feedback control, we also allow the controller to obtain observations of the form y(t) = Cx(t) ∈Rn that are a linear function of the state, where C ∈Rn×n can have any prescribed sparsity pattern to account for partial observations in the context of decentralized control [3].",
+        "highlightAnchors": [
+          "comprises of a linear time-invariant",
+          "allowed to be nonlinear and even uncertain",
+          "can have any prescribed sparsity pattern to account"
+        ],
+        "highlightKeywords": [
+          "linear time-invariant (LTI) component",
+          "slowly time-varying component",
+          "prescribed sparsity pattern"
+        ],
+        "image": "evidence/P33/P33-Q04.webp",
+        "fullPageImage": "pages/P33/p01.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P33-Q05",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "考虑论文第 IV-A 节的 Definition 4.1、标准点态二次约束式 8、反例函数式 9 即 $f(x_1, x_2) = [\\tanh(0.5 x_1) - a x_1, \\sin(x_2)]^\\top$ 且 $|a| \\le 0.1$，以及脚注 2 的推广说明。下列说法错误的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "若对任意 $x, y \\in B$ 存在 $L > 0$ 使 $\\|f(x)-f(y)\\| \\le L\\|x-y\\|$，则称 $f$ 在集合 $B$ 上局部 Lipschitz 连续；当 $B = \\mathbb{R}^n$ 时称为全局 Lipschitz 连续，其等价点态二次约束式 8 的分块对角矩阵为 $\\operatorname{diag}(L^2 I_n, -I_m)$。"
+        },
+        {
+          "key": "B",
+          "text": "在反例式 9 中，为使式 7 在 $\\mathbb{R}^2$ 上对全部满足 $|a| \\le 0.1$ 的参数以及全部 $(x_1, x_2)$ 均成立，必须取全局 Lipschitz 常数 $L = 1$。"
+        },
+        {
+          "key": "C",
+          "text": "反例式 9 揭示了式 8 的保守根源：$f_1$ 仅依赖于 $x_1$ 且其斜率被限定在 $[-0.1, 0.6]$，$f_2$ 仅依赖于 $x_2$ 且其斜率被限定在 $[-1, 1]$，而单一全局常数 $L=1$ 忽略了输出非齐次性与输入稀疏性。"
+        },
+        {
+          "key": "D",
+          "text": "由于 Lemma 4.2 的条件以偏导数有界形式陈述，整个理论框架仅能用于处处光滑可微的激活函数如 $\\tanh$，完全无法推广至不可微但 Lipschitz 连续的激活函数如 ReLU 函数 $\\max\\{0, x\\}$。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "核对论文第 3 页第 IV-A 节全部细节：\n1. Definition 4.1 给出函数 $f: \\mathbb{R}^n \\to \\mathbb{R}^m$ 在集合 $B$ 上局部 Lipschitz 连续式 7 与在 $\\mathbb{R}^n$ 上全局 Lipschitz 连续的定义，并指出式 7 等价于点态二次约束式 8：\n$$\\begin{bmatrix} x-y \\\\ f(x)-f(y) \\end{bmatrix}^\\top \\begin{bmatrix} L^2 I_n & 0 \\\\ 0 & -I_m \\end{bmatrix} \\begin{bmatrix} x-y \\\\ f(x)-f(y) \\end{bmatrix} \\ge 0, \\quad \\forall x, y \\in B,$$\n故选项 A 正确。\n2. 针对反例式 9 即 $f(x_1, x_2) = [\\tanh(0.5 x_1) - a x_1, \\sin(x_2)]^\\top$ 且 $|a| \\le 0.1$，计算偏导数得 $\\partial_1 f_1(x) = 0.5\\operatorname{sech}^2(0.5 x_1) - a \\in [-0.1, 0.6]$，$\\partial_2 f_1 = 0$，$\\partial_1 f_2 = 0$，$\\partial_2 f_2(x) = \\cos(x_2) \\in [-1, 1]$。要使式 7 在全空间 $\\mathbb{R}^2$ 对所有允许的 $a, x_1, x_2$ 成立，需要设定 $L = 1$；这种粗粒度刻画既忽视了 $f_1$ 与 $f_2$ 不同的斜率范围即输出非齐次性，也忽视了两个分量互不耦合即输入稀疏性，故选项 B 与 C 均正确。\n3. 第 3 页底部的脚注 2 明确指出，借助 Clarke 广义梯度概念 [24, Chap. 2]，该分析可直接推广至不可微但 Lipschitz 连续的函数例如 ReLU 激活函数 $\\max\\{0, x\\}$。因此选项 D 与脚注 2 直接相悖，选项 D 错误。",
+      "keyTakeaway": "标准各向同性约束式 8 抹平了不同通道的斜率差异与输入稀疏结构；而借助广义梯度概念，Lemma 4.2 的光滑性分析可自然覆盖 ReLU 等分段线性不可微神经网络激活函数。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section IV-A · Example (9) & Footnote 2",
+        "verbatimQuote": "However, this characterization is too general, because it ignores the non-homogeneity of f1 and f2, as well as the sparsity of the inputs x1 and x2. Indeed, f1 only depends on x1 with its slope restricted to [−0.1, 0.6] for all possible values |a| ≤0.1, and f2 only depends on x2 with its slope restricted to [−1, 1]. In the context of controller design, the non-homogeneity of control outputs often arises from physical constraints and domain knowledge, and the sparsity of the input is common in many problems such as decentralized control.",
+        "highlightAnchors": [
+          "characterization is too general, because it ignores",
+          "sparsity of the inputs",
+          "arises from physical constraints and domain knowledge"
+        ],
+        "highlightKeywords": [
+          "non-homogeneity",
+          "sparsity of the inputs",
+          "physical constraints and domain knowledge"
+        ],
+        "image": "evidence/P33/P33-Q05.webp",
+        "fullPageImage": "pages/P33/p03.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P33-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文第 IV-C 节将光滑性裕度分析从线性时不变系统推广至含不确定慢时变非线性项的系统式 1。\n1. 完整写出分离后的线性部分 $G$ 式 17、反馈互联方程组式 18 与动态 IQC 滤波器 $\\Psi$ 的状态空间模型式 19；\n2. 定义增广状态向量 $x = [x_G^\\top, \\psi^\\top]^\\top \\in \\mathbb{R}^{2n}$ 并引入内部信号 $w = Wq$，逐步消去 $y$ 与 $u$，精确推导出增广状态空间方程式 20 中五个矩阵 $\\underline{A}, \\underline{B}_e, \\underline{B}_q, \\underline{B}_v, \\underline{C}$ 的分块表达式与维数；\n3. 完整列出 Theorem 4.3 与 Theorem 4.4 各自所需的全部假设条件，并说明非线性推广相较于线性情形新增了哪些前提。",
+      "answer": "1. 分离模型为线性体 $\\dot{x}_G = A x_G + B u + v, y = x_G$，反馈块 $u = e + w, w = \\pi(C_\\pi y), v = g_t(y)$，以及 IQC 滤波器 $\\dot{\\psi} = A_\\psi \\psi + B_\\psi^v v + B_\\psi^y y, z = C_\\psi \\psi + D_\\psi^v v + D_\\psi^y y$，其中 $\\psi \\in \\mathbb{R}^n$、$z \\in \\mathbb{R}^n$。\n2. 增广系统式 20 为 $\\dot{x} = \\underline{A} x + \\underline{B}_e e + \\underline{B}_q q + \\underline{B}_v v$ 且 $z = \\underline{C} x + D_\\psi^v v$，各分块矩阵为\n$$\\underline{A} = \\begin{bmatrix} A & 0_{n,n} \\\\ B_\\psi^y & A_\\psi \\end{bmatrix} \\in \\mathbb{R}^{2n\\times 2n},\\quad \\underline{B}_e = \\begin{bmatrix} B \\\\ 0_{n,m} \\end{bmatrix} \\in \\mathbb{R}^{2n\\times m},\\quad \\underline{B}_q = \\begin{bmatrix} BW \\\\ 0_{n,mn} \\end{bmatrix} \\in \\mathbb{R}^{2n\\times mn},\\quad \\underline{B}_v = \\begin{bmatrix} I_n \\\\ B_\\psi^v \\end{bmatrix} \\in \\mathbb{R}^{2n\\times n},\\quad \\underline{C} = \\begin{bmatrix} D_\\psi^y & C_\\psi \\end{bmatrix} \\in \\mathbb{R}^{n\\times 2n}.$$\n3. Theorem 4.3 假设有界因果控制器 $\\pi: \\mathbb{R}^n \\to \\mathbb{R}^m$ 满足三条条件：互联系统 $(G, \\pi)$ 适定；$\\pi$ 在集合 $B$ 上 $L$-Lipschitz 连续且满足有界偏导数 $\\underline{b}_{ij} \\le \\partial_j \\pi_i(x) \\le \\overline{b}_{ij}$ 与 $|\\underline{b}_{ij}|, |\\overline{b}_{ij}| \\le L$；存在 $P = P^\\top \\succeq 0$、非负乘子 $\\lambda$ 与标量 $\\gamma > 0$ 使 $\\mathrm{SDP}(P,\\lambda,\\gamma,L)$ 式 16 可行。Theorem 4.4 在此基础上对三元互联 $(G, \\pi, g_t)$ 要求适定性，新增核心假设为不确定非线性项满足动态积分二次约束 $g_t \\in \\mathrm{IQC}(\\Psi, M_g)$ 且滤波器 $\\Psi$ 自身稳定，并将线性 SDP 条件升级为增广半正定规划 $\\underline{\\mathrm{SDP}}(P,\\lambda,\\gamma,L)$ 可行。",
+      "explanation": "第一步写出非线性系统的反馈分离建模过程：原系统式 1 为 $\\dot{x}(t) = A x(t) + B u(t) + g_t(x(t))$。作者把潜在时变且不确定的非线性分量 $g_t(x(t))$ 抽离为受积分二次约束刻画的反馈不确定块 $v = g_t(y)$，从而将原系统拆解为式 17 的线性时不变主体 $G$：\n$$\\begin{cases} \\dot{x}_G = A x_G + B u + v, \\\\ y = x_G, \\end{cases}$$\n其中 $x_G \\in \\mathbb{R}^n$、$y \\in \\mathbb{R}^n$，以及式 18 的三支反馈连接：\n$$\\begin{cases} u = e + w, \\\\ w = \\pi(C_\\pi y), \\\\ v = g_t(y), \\end{cases}$$\n其中 $e \\in \\mathbb{R}^m$ 为强化学习探索向量，$w \\in \\mathbb{R}^m$ 为策略动作，$C_\\pi \\in \\mathbb{R}^{n\\times n}$ 为观测矩阵且其稀疏结构可吸收进 Lemma 4.2 的偏导数上下界设定中，$g_t: \\mathbb{R}^n \\to \\mathbb{R}^n$ 为时变非线性分量。为了刻画 $g_t \\in \\mathrm{IQC}(\\Psi, M_g)$，引入由式 19 描述的线性动态滤波器 $\\Psi: \\mathbb{R}^n \\times \\mathbb{R}^n \\to \\mathbb{R}^n$：\n$$\\begin{cases} \\dot{\\psi} = A_\\psi \\psi + B_\\psi^v v + B_\\psi^y y, \\\\ z = C_\\psi \\psi + D_\\psi^v v + D_\\psi^y y, \\end{cases}$$\n其中 $\\psi \\in \\mathbb{R}^n$ 为滤波器内部状态，$z \\in \\mathbb{R}^n$ 为滤波输出。\n\n第二步推导增广状态空间方程式 20：利用关系 $y = x_G$、$u = e + w$ 以及 Lemma 4.2 的内部信号线性映射 $w = Wq$，其中 $W = I_m \\otimes \\mathbf{1}_{1\\times n} \\in \\mathbb{R}^{m \\times mn}$、$q \\in \\mathbb{R}^{mn}$，将其代入式 17 与式 19 得\n$$\\dot{x}_G = A x_G + B e + B W q + I_n v,$$\n$$\\dot{\\psi} = B_\\psi^y x_G + A_\\psi \\psi + B_\\psi^v v,$$\n$$z = D_\\psi^y x_G + C_\\psi \\psi + D_\\psi^v v.$$\n将两个状态向量拼接为增广状态 $x = \\begin{bmatrix} x_G \\\\ \\psi \\end{bmatrix} \\in \\mathbb{R}^{2n}$，即可写成紧凑分块形式式 20：\n$$\\dot{x} = \\underbrace{\\begin{bmatrix} A & 0_{n,n} \\\\ B_\\psi^y & A_\\psi \\end{bmatrix}}_{\\underline{A}} x + \\underbrace{\\begin{bmatrix} B \\\\ 0_{n,m} \\end{bmatrix}}_{\\underline{B}_e} e + \\underbrace{\\begin{bmatrix} BW \\\\ 0_{n,mn} \\end{bmatrix}}_{\\underline{B}_q} q + \\underbrace{\\begin{bmatrix} I_n \\\\ B_\\psi^v \\end{bmatrix}}_{\\underline{B}_v} v, \\qquad z = \\underbrace{\\begin{bmatrix} D_\\psi^y & C_\\psi \\end{bmatrix}}_{\\underline{C}} x + D_\\psi^v v.$$\n逐项核对维数：$\\underline{A} \\in \\mathbb{R}^{2n \\times 2n}$、$\\underline{B}_e \\in \\mathbb{R}^{2n \\times m}$、$\\underline{B}_q \\in \\mathbb{R}^{2n \\times mn}$、$\\underline{B}_v \\in \\mathbb{R}^{2n \\times n}$、$\\underline{C} \\in \\mathbb{R}^{n \\times 2n}$、$D_\\psi^v \\in \\mathbb{R}^{n \\times n}$，各项矩阵乘法维数完全匹配。\n\n第三步完整列出并对比 Theorem 4.3 与 Theorem 4.4 的全部前提假设：\n1. Theorem 4.3 面向线性系统式 13 至式 14，设 $\\pi: \\mathbb{R}^n \\to \\mathbb{R}^m$ 为有界因果控制器，假设满足三项条件：条件 i 为 $G$ 与 $\\pi$ 的反馈互联适定；条件 ii 为 $\\pi$ 在集合 $B$ 上是 $L$-Lipschitz 连续且具有界偏导数，即对一切 $x \\in B$、$i \\in [m]$、$j \\in [n]$ 满足 $\\underline{b}_{ij} \\le \\partial_j \\pi_i(x) \\le \\overline{b}_{ij}$ 且 $|\\underline{b}_{ij}|, |\\overline{b}_{ij}| \\le L$；条件 iii 为存在对称半正定矩阵 $P = P^\\top \\succeq 0$、非负乘子集合 $\\lambda = \\{\\lambda_{ij}\\}$ 与正标量 $\\gamma > 0$，使得 $\\mathrm{SDP}(P,\\lambda,\\gamma,L)$ 式 16 可行。\n2. Theorem 4.4 面向非线性时变系统式 1，设 $\\pi: \\mathbb{R}^n \\to \\mathbb{R}^m$ 为有界因果控制器，假设满足四项条件：条件 i 为 $G$、$\\pi$ 与 $g_t$ 三者构成的反馈互联适定；条件 ii 与 Theorem 4.3 的偏导数有界条件相同；条件 iii 为新增的非线性约束假设，要求 $g_t \\in \\mathrm{IQC}(\\Psi, M_g)$ 且动态滤波器 $\\Psi$ 稳定；条件 iv 为存在 $P = P^\\top \\succeq 0$ 与 $\\gamma > 0$ 及非负乘子 $\\lambda$ 使非线性增广规划 $\\underline{\\mathrm{SDP}}(P,\\lambda,\\gamma,L)$ 即式 SDP-NL 可行。可见，非线性推广的关键新增前提是以稳定动态滤波器 $\\Psi$ 和对称矩阵 $M_g$ 对不确定项 $g_t$ 施加有效 IQC 刻画，同时将储能矩阵 $P$ 的维数由 $n \\times n$ 扩充为 $2n \\times 2n$。",
+      "keyTakeaway": "非线性推广的核心建模步骤是将 $g_t(y)$ 抽离为满足 $g_t \\in \\mathrm{IQC}(\\Psi, M_g)$ 的不确定块，把滤波器状态 $\\psi$ 与对象状态 $x_G$ 拼接为 $2n$ 维增广状态 $x$，从而把动态频域或时域 IQC 转化为统一的状态空间增广 SDP 可行性问题。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-C · Theorem 4.4",
+        "verbatimQuote": "Theorem 4.4: Let π ∈Rn →Rm be a bounded causal controller. Assume that: (i) the interconnection of G, π, and gt is well-posed; (ii) π is L-Lipschitz with bounded partial derivatives on B (i.e., bij ≤∂jπi(x) ≤bij, and |bij|, |bij| ≤L for all x ∈B, i ∈[m] and j ∈[n]); (iii) gt ∈IQC(Ψ, Mg), where Ψ is stable; (iv) there exist P = P⊤⪰0 and a scalar γ > 0 such that SDP(P, λ, γ, L) is feasible.",
+        "highlightAnchors": [
+          "is well-posed",
+          "with bounded partial derivatives on",
+          "is feasible"
+        ],
+        "highlightKeywords": [
+          "bounded causal controller",
+          "well-posed",
+          "bounded partial derivatives"
+        ],
+        "image": "evidence/P33/P33-Q06.webp",
+        "fullPageImage": "pages/P33/p05.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P33-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 III 节光滑强化学习中的策略分布设定、TRPO 代理损失式 4 以及自然梯度更新式 5，下列描述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "在连续控制中，动作服从以 $\\pi_\\theta(x)$ 为均值的多元正态分布，各维标准差在探索学习期和实际部署期均保持固定非 0 常数以防止策略退化。"
+        },
+        {
+          "key": "B",
+          "text": "连续控制中动作服从以 $\\pi_\\theta(x)$ 为均值的多元正态分布，探索学习期间标准差设为递减数值而在实际部署时设为 0；TRPO 通过重要性权重 $\\frac{\\pi(u_t|x_t)}{\\pi_{\\mathrm{old}}(u_t|x_t)}$ 与优势函数 $\\hat{\\Lambda}_{\\pi_{\\mathrm{old}}}(x,u)$ 构造代理损失式 4，自然梯度 $\\theta_{t+1} \\leftarrow \\theta_t - \\lambda M_\\theta^{-1} g_t$ 利用轨迹估计的 Fisher 信息矩阵 $M_\\theta$ 近似 KL 散度二阶展开，并配合步长回溯线搜索确保更新策略停留在置信域内。"
+        },
+        {
+          "key": "C",
+          "text": "自然梯度中的矩阵 $M_\\theta$ 是系统动力学矩阵 $A$ 的逆矩阵，使策略更新步长依赖于参数坐标系的具体参数化方式，无需任何线搜索即可保证每次更新必然增大折扣回报。"
+        },
+        {
+          "key": "D",
+          "text": "式 3 中的折扣因子 $\\rho$ 取值于 $(1, \\infty)$，期望仅对神经网络参数初始化分布求取，与初始状态分布及系统动力学式 1 无关。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "对照论文第 2 页第 III 节逐项核查：\n1. 折扣回报目标式 3 为 $\\eta(\\pi_\\theta) = \\mathbb{E}\\left[\\sum_{t=0}^T \\rho^t r(x_t, u_t)\\right]$，折扣因子 $\\rho \\in (0, 1]$，期望针对策略、初始状态分布以及系统动力学式 1 共同求取，故选项 D 错误。\n2. 在连续控制任务中，动作服从多元正态分布，神经网络输出 $\\pi_\\theta(x)$ 作为均值，每个动作维度上的标准差在探索学习阶段设为逐步减小的数值，而在实际部署阶段设为 0，故选项 A 错误。\n3. 置信域策略优化 TRPO 属于端到端策略梯度方法，通过将更新步长限制在置信域内实现性能改进，其基于旧策略 $\\pi_{\\mathrm{old}}$ 采样轨迹估计的代理损失式 4 为 $\\hat{L}_{\\pi_{\\mathrm{old}}}(\\pi) = \\sum_t \\frac{\\pi(u_t|x_t)}{\\pi_{\\mathrm{old}}(u_t|x_t)} \\hat{\\Lambda}_{\\pi_{\\mathrm{old}}}(x, u)$，包含重要性权重与优势函数。\n4. 自然梯度由 KL 散度诱导的概率流形度量定义，使更新步对参数坐标的重新参数化保持不变 [20]，更新律式 5 为 $\\theta_{t+1} \\leftarrow \\theta_t - \\lambda M_\\theta^{-1} g_t$，其中 $g_t$ 为标准梯度，$\\lambda$ 为步长，$M_\\theta$ 为由轨迹数据估计的 Fisher 信息矩阵；因为 $M_\\theta$ 恰与 KL 散度的二阶近似一致，算法可对步长 $\\lambda$ 执行回溯线搜索以确保更新后的策略留在置信域中，故选项 C 错误，选项 B 完全正确。",
+      "keyTakeaway": "第 III 节采用 TRPO 结合 KL 散度自然梯度与回溯线搜索作为策略优化底座，连续动作分布以 $\\pi_\\theta(x)$ 为均值，探索期标准差逐步衰减、部署期置为 0。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section III · Smooth Reinforcement Learning",
+        "verbatimQuote": "For continuous control, the actions follow a multivariate normal distribution, where πθ(x) is the mean, and the standard deviation in each action dimension is set to be a diminishing number during exploration/learning and 0 during actual deployment. With a slight abuse of notations, we will also use πθ(u|x) to denote this normal distribution over actions. Thus, the expectation is taken over the policy, the initial state distribution and the system dynamics (1). Trust region policy optimization is an end-to-end policy gradient learning that constrains the step length to be within a “trust region” for guaranteed improvement.",
+        "highlightAnchors": [
+          "actions follow a multivariate normal distribution",
+          "diminishing number during exploration/learning and 0 during actual deployment",
+          "constrains the step length to be within"
+        ],
+        "highlightKeywords": [
+          "multivariate normal distribution",
+          "0 during actual deployment",
+          "trust region"
+        ],
+        "image": "evidence/P33/P33-Q07.webp",
+        "fullPageImage": "pages/P33/p02.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P33-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "为了在强化学习训练过程中控制策略 $\\pi_\\theta(\\cdot)$ 的 Lipschitz 常数使其满足认证光滑性裕度 $L^\\circ$，论文第 III 节引入了光滑性惩罚 SP 与硬阈值缩放 HT 两种机制。下列关于这两种机制的数学形式与特性的说法，正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "光滑性惩罚项定义为沿轨迹对输入求导的平方范数之和 $L_{\\mathrm{smooth}} = \\sum_{t=1}^T \\left\\|\\frac{\\partial}{\\partial x}\\pi_\\theta(x_t)\\right\\|_2^2$，以约占代理损失 $1/100$ 的权重加入 $\\hat{L}_{\\pi_{\\mathrm{old}}}(\\pi)$ 中，源自双重反向传播思想；硬阈值方法则在检测到 $L(\\pi_\\theta) > L^\\circ$ 时，将 $n_L$ 层神经网络每一层的权重矩阵 $W_l$ 乘以缩放因子 $(L^\\circ / L(\\pi_\\theta))^{1/n_L}$，从而严格保证策略 Lipschitz 常数不超过 $L^\\circ$。"
+        },
+        {
+          "key": "B",
+          "text": "光滑性惩罚项对神经网络权重参数 $\\theta$ 的二范数求和 $\\sum_l \\|W_l\\|_F^2$，并取与代理损失等量级即 $1:1$ 的权重；硬阈值方法在 $L(\\pi_\\theta) > L^\\circ$ 时仅将最后一层权重矩阵乘以 $(L^\\circ / L(\\pi_\\theta))^{n_L}$。"
+        },
+        {
+          "key": "C",
+          "text": "光滑性惩罚项属于硬约束方法，单独使用时即可从数学上严格保证任意迭代步的全局 Lipschitz 常数必然不超过 $L^\\circ$；硬阈值方法属于软正则化项，无法提供确定性上界。"
+        },
+        {
+          "key": "D",
+          "text": "硬阈值缩放仅在强化学习结束后的离线部署阶段执行一次，在在线探索学习期间并不对超过 $L^\\circ$ 的网络权重执行缩放。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "核对论文第 2 页末尾与第 3 页开头关于 SP 和 HT 的准确表述：\n1. 光滑性惩罚 SP 定义为式 6：\n$$L_{\\mathrm{smooth}} = \\sum_{t=1}^T \\left\\|\\frac{\\partial}{\\partial x}\\pi_\\theta(x_t)\\right\\|_2^2,$$\n它以使该项量级大致为代理损失 $\\hat{L}_{\\pi_{\\mathrm{old}}}(\\pi)$ 的 $1/100$ 的权重加入优化目标中，用于沿采样轨迹正则化策略关于输入状态的梯度。该正则项最初在双重反向传播 [21] 中提出，并在对抗训练与 Wasserstein GAN 梯度惩罚 [22]、[23] 中被重新发掘。SP 属于软正则化，不能单独硬性截断 Lipschitz 常数。\n2. 硬阈值 HT 方法在检测到 $L(\\pi_\\theta) > L^\\circ$ 时，将 $n_L$ 层神经网络每一层的权重矩阵 $W_l$ 统一按因子 $(L^\\circ / L(\\pi_\\theta))^{1/n_L}$ 缩放，由此确保策略的 Lipschitz 常数在探索学习与部署全程均严格受控于常数 $L^\\circ$，图 6 也验证了学习全程 HT 使全部智能体的 Lipschitz 常数保持在认证裕度灰带之下。因此选项 A 完全正确，选项 B、C、D 均存在明显错误。",
+      "keyTakeaway": "SP 沿轨迹惩罚输入雅可比范数平方 $L_{\\mathrm{smooth}}$ 并以约 $1/100$ 代理损失权重软正则化策略梯度；HT 在 $L(\\pi_\\theta) > L^\\circ$ 时对 $n_L$ 层权重逐层乘以 $(L^\\circ / L(\\pi_\\theta))^{1/n_L}$，硬性锁住全局光滑性上界。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Smoothness Penalty & Hard Threshold",
+        "verbatimQuote": "of the policy with respect to its inputs along the trajectories. This term was ﬁrst proposed in “double backpropagation” [21], and recently rediscovered in [22], [23]. In addition, we incorporate a hard threshold (HT) approach that rescales the weight matrices at each layer Wl by (L◦/L(πθ))1/nL if L(πθ) > L◦, where nL is the number of layers of the neural network. This ensures that the Lipschitz constant of the policy is bounded by a constant L◦.",
+        "highlightAnchors": [
+          "with respect to its inputs along the trajectories",
+          "incorporate a hard threshold",
+          "Lipschitz constant of the policy is bounded by"
+        ],
+        "highlightKeywords": [
+          "double backpropagation",
+          "hard threshold (HT)",
+          "rescales the weight matrices at each layer"
+        ],
+        "image": "evidence/P33/P33-Q08.webp",
+        "fullPageImage": "pages/P33/p03.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P33-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 IV-A 节末尾将 Lemma 4.2 提出的新型二次约束与既有积分二次约束进行了系统对比。下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lemma 4.2 给出的约束属于经典标准频域 IQC，不引入任何中间变量，且要求非线性函数 $f: \\mathbb{R}^n \\to \\mathbb{R}^n$ 必须为某一凸实值函数的梯度。"
+        },
+        {
+          "key": "B",
+          "text": "单输入单输出 Zames-Falb IQC 允许函数非单调且斜率区间 $[\\alpha, \\beta]$ 可取任意负下界 $\\alpha < 0$，但仅适用于线性函数。"
+        },
+        {
+          "key": "C",
+          "text": "Lemma 4.2 并不是标准 IQC，因为它引入了通过线性等式 $f(x)-f(y) = Wq$ 与函数输出相联系的中间变量 $q$；相比要求单调且 $0 \\le \\alpha \\le \\frac{f(x)-f(y)}{x-y} \\le \\beta$ 的单输入单输出 Zames-Falb IQC、要求非线性映射为凸函数梯度的多输入多输出 Zames-Falb 推广 [27] 以及退化为式 8 的扇区 IQC，Lemma 4.2 可直接适用于非单调、向量值的 Lipschitz 函数。"
+        },
+        {
+          "key": "D",
+          "text": "扇区 IQC 能够比 Lemma 4.2 更精细地刻画多输入多输出神经网络中的输入稀疏性与非对称偏导数区间，因此保守性低于 Lemma 4.2。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "依据论文第 3 页右下至第 4 页左上关于 Lemma 4.2 与既有 IQC 对比的原文分析：\n1. Lemma 4.2 的二次约束式 10 并非标准 IQC，因为它在二次型中引入了中间变量 $q \\in \\mathbb{R}^{mn}$，该变量经由线性等式 $f(x) - f(y) = (I_m \\otimes \\mathbf{1}_{1\\times n})q = Wq$ 即式 11 与函数输出 $f$ 关联。\n2. 对比现有 IQC：经典 Zames-Falb IQC [26] 广泛用于单输入单输出函数 $f: \\mathbb{R} \\to \\mathbb{R}$，但严格要求函数单调且斜率受限于 $[\\alpha, \\beta]$ 且 $\\alpha \\ge 0$，即对一切 $x \\neq y$ 有 $0 \\le \\alpha \\le \\frac{f(x)-f(y)}{x-y} \\le \\beta$；其多输入多输出推广 [27] 仅在方阵维数映射 $f: \\mathbb{R}^n \\to \\mathbb{R}^n$ 恰好是某个凸实值函数的梯度时才成立；而经典扇区 IQC 实质上就是标准各向同性 Lipschitz 约束式 8。\n3. 与之形成鲜明对比的是，Lemma 4.2 的二次约束完全不要求单调性或凸函数梯度结构，能够直接刻画非单调、一般维数向量值 $f: \\mathbb{R}^n \\to \\mathbb{R}^m$ 的 Lipschitz 连续函数如深度神经网络策略。因此选项 C 准确，选项 A、B、D 均错误。",
+      "keyTakeaway": "Lemma 4.2 借助中间变量 $q$ 与线性等式 $Wq$ 突破了标准 IQC 形态，既克服了 Zames-Falb IQC 对单调性及凸函数梯度的苛刻限制，又比各向同性扇区 IQC 式 8 更精准地刻画向量值非单调神经网络。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3-P4 · Section IV-A · Relation to Existing IQCs",
+        "verbatimQuote": "The constraint introduced above is not a standard IQC, since it involves an intermediate variable q that relates to the output f through a set of linear equalities. In relation to existing IQCs, it has wider applications to characterize smooth functions. The Zames-Falb IQC introduced in [26] has been widely used for single-input single-output function f : R → R, but it requires the function to be monotone with slope restricted to [α, β] and α ≥0",
+        "highlightAnchors": [
+          "constraint introduced above is not a standard IQC",
+          "relates to the output",
+          "requires the function to be monotone with slope"
+        ],
+        "highlightKeywords": [
+          "not a standard IQC",
+          "intermediate variable q",
+          "monotone with slope restricted"
+        ],
+        "image": "evidence/P33/P33-Q09.webp",
+        "fullPageImage": "pages/P33/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P33-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文第 IV-B 节面向线性时不变系统式 13 至式 14 构造了光滑性裕度计算规划 $\\mathrm{SDP}(P, \\lambda, \\gamma, L)$ 式 16，并在第 III 节结合硬阈值缩放机制维持策略满足认证上界 $L^\\circ$。\n1. 写出 $\\mathrm{SDP}(P, \\lambda, \\gamma, L)$ 式 16 的完整分块矩阵表达，并说明局部观测矩阵 $C_\\pi$ 的稀疏性与通道偏导数上下界如何编码进 $M_\\pi(\\lambda, L)$ 中；\n2. 论证 $\\mathrm{SDP}(P, \\lambda, \\gamma, L)$ 关于决策变量 $(P, \\lambda, \\gamma, L)$ 为何属于拟凸规划，并在固定 $\\gamma$ 与 $L$ 时说明其为何退化为标准线性矩阵不等式 LMI，进而完整给出论文设计的数值迭代搜索流程；\n3. 设 $n_L$ 层前馈神经网络策略的各层线性变换矩阵为 $W_1, \\dots, W_{n_L}$，激活函数为 1-Lipschitz 连续函数，证明当 $L(\\pi_\\theta) > L^\\circ$ 时将每层权重矩阵 $W_l$ 乘以 $(L^\\circ / L(\\pi_\\theta))^{1/n_L}$ 可确保缩放后网络策略的 Lipschitz 常数上界被严格压缩至 $L^\\circ$ 以内。",
+      "answer": "1. 线性系统光滑性裕度规划式 16 为\n$$\\mathrm{SDP}(P, \\lambda, \\gamma, L): \\quad \\begin{bmatrix} O(P, \\lambda, L) & S(P) \\\\ S(P)^\\top & -\\gamma I_m \\end{bmatrix} \\preceq 0, \\quad P = P^\\top \\succeq 0,$$\n其中 $O(P, \\lambda, L) = \\begin{bmatrix} A^\\top P + P A + \\frac{1}{\\gamma} I_n & P B W \\\\ W^\\top B^\\top P & 0_{mn,mn} \\end{bmatrix} + M_\\pi(\\lambda, L)$，$S(P) = \\begin{bmatrix} P B \\\\ 0_{mn,m} \\end{bmatrix}$。在构造 $M_\\pi(\\lambda, L)$ 时，对所有通道要求 $|\\underline{b}_{ij}| \\le L$ 与 $|\\overline{b}_{ij}| \\le L$，而若第 $j$ 维观测未用于生成第 $i$ 维控制动作即 $C_\\pi$ 对应位置稀疏缺失，则直接令 $\\underline{b}_{ij} = \\overline{b}_{ij} = 0$。\n2. 由于矩阵中存在 $\\frac{1}{\\gamma} I_n$ 与 $-\\gamma I_m$，且 $M_\\pi(\\lambda, L)$ 中出现乘子 $\\lambda_{ij}$ 与 $L^2$ 或 $L$ 的双线性乘积项，式 16 对 $(P, \\lambda, \\gamma, L)$ 联合非仿射，但在固定标量 $\\gamma > 0$ 与 $L > 0$ 后，矩阵各项仅线性依赖于对称矩阵 $P$ 和非负乘子向量 $\\lambda$，严格退化为标准 LMI，因此属于拟凸规划。数值求解流程为：以较小的 $L$ 启动，固定 $L$ 并逐步增大 $\\gamma$，每次利用内点法求解关于 $(P, \\lambda)$ 的标准 LMI 直至找到可行解从而确定该 $L$ 下的最小 $\\mathcal{L}_2$ 增益上界 $\\gamma$；随后逐步增大 $L$ 重复上述内层搜索，直至不再存在有限 $\\gamma$ 可行解，从而得到最大可认证光滑性裕度 $L^\\circ$。\n3. 由复合函数 Lipschitz 性质，各层激活函数满足 1-Lipschitz 时网络满足 $L(\\pi_\\theta) \\le \\prod_{l=1}^{n_L} \\|W_l\\|_2$。若将每层权重矩阵替换为 $\\tilde{W}_l = \\alpha W_l$ 且 $\\alpha = (L^\\circ / L(\\pi_\\theta))^{1/n_L} \\in (0, 1)$，对于齐次激活函数如 ReLU 有 $\\pi_{\\tilde{\\theta}}(x) = \\alpha^{n_L}\\pi_\\theta(x)$，一般 1-Lipschitz 激活函数下各层算子范数乘积及逐点链式雅可比范数均乘以因子 $\\alpha^{n_L} = L^\\circ / L(\\pi_\\theta)$，从而使缩放后策略满足 $L(\\pi_{\\tilde{\\theta}}) \\le \\alpha^{n_L} L(\\pi_\\theta) = L^\\circ$。",
+      "explanation": "第一步完整写出线性系统式 13 至式 14 的规划式 16 及其稀疏结构编码机制：考虑状态空间模型 $\\dot{x}_G = A x_G + B u$、$y = x_G$、$u = e + w$、$w = \\pi(C_\\pi y)$，采用内部信号 $w = Wq$ 表征策略动作。式 16 定义如下矩阵不等式：\n$$\\mathrm{SDP}(P, \\lambda, \\gamma, L): \\quad \\begin{bmatrix} O(P, \\lambda, L) & S(P) \\\\ S(P)^\\top & -\\gamma I_m \\end{bmatrix} \\preceq 0,$$\n要求 $P = P^\\top \\succeq 0$、$\\lambda_{ij} \\ge 0$、$\\gamma > 0$，其中\n$$O(P, \\lambda, L) = \\begin{bmatrix} A^\\top P + P A + \\frac{1}{\\gamma} I_n & P B W \\\\ W^\\top B^\\top P & 0_{mn,mn} \\end{bmatrix} + M_\\pi(\\lambda, L), \\qquad S(P) = \\begin{bmatrix} P B \\\\ 0_{mn,m} \\end{bmatrix}.$$\n矩阵 $M_\\pi(\\lambda, L)$ 由 Lemma 4.2 式 10 构造，将局部观测矩阵 $C_\\pi$ 的结构直接吸收到复合策略 $\\pi(C_\\pi y)$ 的偏导数界中：对满足第 $j$ 维状态未被第 $i$ 维控制通道观测的通道组，设定 $\\underline{b}_{ij} = \\overline{b}_{ij} = 0$，令对应 $c_{ij} = \\bar{c}_{ij} = 0$；对有效观测通道，要求 $|\\underline{b}_{ij}| \\le L$ 且 $|\\overline{b}_{ij}| \\le L$，并可按领域知识赋予非对称上下界。\n\n第二步分析拟凸性与数值搜索算法：观察式 16 各项依赖关系，决策变量包含 $(P, \\lambda, \\gamma, L)$。左上块含 $\\frac{1}{\\gamma} I_n$，右下块含 $-\\gamma I_m$，且 $M_\\pi(\\lambda, L)$ 的块元素包含 $\\lambda_{ij}(\\bar{c}_{ij}^2 - c_{ij}^2)$ 与 $\\lambda_{ij} c_{ij}$，它们随 $L^2$ 和 $L$ 与 $\\lambda_{ij}$ 呈乘积关系，因此对四个变量联合而言并非线性矩阵不等式。然而一旦固定正标量 $\\gamma$ 与 $L$，$\\frac{1}{\\gamma} I_n$、$-\\gamma I_m$ 以及全部系数 $c_{ij}$、$\\bar{c}_{ij}^2 - c_{ij}^2$ 均成为已知常数，式 16 与 $P \\succeq 0, \\lambda_{ij} \\ge 0$ 严格化为关于 $(P, \\lambda)$ 的标准线性矩阵不等式 LMI [28]。论文据此给出两层扫描的数值算法：外层从较小的 Lipschitz 常数 $L$ 起步，内层在给定 $L$ 下逐步增大 $\\gamma$，并在每一步调用内点法高效求解给定 $(\\gamma, L)$ 对应的 LMI，直至首次找到可行解 $(P, \\lambda)$，此时的最小可行 $\\gamma$ 即为该 $L$ 下系统在探索激励 $e$ 与实际部署过程中的 $\\mathcal{L}_2$ 增益认证上界；只要 $\\gamma$ 有限，互联系统即可严格证明稳定。随后外层递增 $L$ 并重复内层过程，得到随 $L$ 变化的认证 $\\mathcal{L}_2$ 增益曲线及最大光滑性裕度 $L^\\circ$。\n\n第三步证明硬阈值逐层缩放的数学有效性：设 $n_L$ 层神经网络策略为\n$$\\pi_\\theta(y) = W_{n_L} \\sigma_{n_L-1}\\big(W_{n_L-1} \\cdots \\sigma_1(W_1 y + b_1) \\cdots + b_{n_L-1}\\big) + b_{n_L},$$\n其中各激活函数 $\\sigma_l$ 均为 1-Lipschitz 连续函数如 $\\tanh$ 或 ReLU，满足 $\\|\\sigma_l(u) - \\sigma_l(v)\\|_2 \\le \\|u - v\\|_2$。逐层递推可得网络全局 Lipschitz 常数满足上界估计\n$$L(\\pi_\\theta) \\le \\prod_{l=1}^{n_L} \\|W_l\\|_2.$$\n同样地，由链式法则，在任意可微点 $y$ 处，策略雅可比矩阵满足\n$$\\left\\|\\frac{\\partial \\pi_\\theta(y)}{\\partial y}\\right\\|_2 = \\left\\| W_{n_L} D_{n_L-1} W_{n_L-1} \\cdots D_1 W_1 \\right\\|_2 \\le \\prod_{l=1}^{n_L} \\|W_l\\|_2,$$\n其中对角阵 $D_l$ 的对角元属于 $[0,1]$。当监测到 $L(\\pi_\\theta) > L^\\circ$ 时，令缩放因子 $\\alpha = (L^\\circ / L(\\pi_\\theta))^{1/n_L} < 1$，将每层权重矩阵更新为 $\\tilde{W}_l = \\alpha W_l$。若 $L(\\pi_\\theta)$ 采用层谱范数乘积上界 $\\prod_{l=1}^{n_L} \\|W_l\\|_2$ 估计，则缩放后新的上界满足\n$$\\prod_{l=1}^{n_L} \\|\\tilde{W}_l\\|_2 = \\prod_{l=1}^{n_L} (\\alpha \\|W_l\\|_2) = \\alpha^{n_L} \\prod_{l=1}^{n_L} \\|W_l\\|_2 = \\frac{L^\\circ}{L(\\pi_\\theta)} L(\\pi_\\theta) = L^\\circ;$$\n对于任意两输入 $y, y'$，缩放后网络的实际 Lipschitz 常数必然满足 $L(\\pi_{\\tilde{\\theta}}) \\le \\prod_{l=1}^{n_L} \\|\\tilde{W}_l\\|_2 = L^\\circ$。若激活函数为正齐次的 ReLU 且偏置按对应层幂次缩放或无偏置，则缩放直接满足 $\\pi_{\\tilde{\\theta}}(y) = \\alpha^{n_L} \\pi_\\theta(y)$，使精确 Lipschitz 常数严格等于 $L^\\circ$。采用每层均匀开 $n_L$ 次根号缩放，能够避免单层权重骤缩带来的数值病态与梯度消失，同时严格维持 $L(\\pi_{\\tilde{\\theta}}) \\le L^\\circ$。",
+      "keyTakeaway": "固定 $(\\gamma, L)$ 后 $\\mathrm{SDP}(P,\\lambda,\\gamma,L)$ 退化为可由内点法高效求解的标准 LMI；配合逐层均匀乘以 $(L^\\circ / L(\\pi_\\theta))^{1/n_L}$ 的硬阈值缩放，可无奇异地把多层神经网络锁定在认证光滑性裕度 $L^\\circ$ 之内。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section IV-B · Quasiconvex SDP & Numerical Solution",
+        "verbatimQuote": "If γ is ﬁnite, then the system is provably stable. We remark that SDP(P, λ, γ, L) is quasiconvex, in the sense that it reduces to a standard LMI with ﬁxed γ and L [28]. To solve it numerically, we start with a small Lipschitz constant L and gradually increase γ until a solution (P, λ) is found. Then, we increase L and repeat the process. Each iteration (i.e., LMI for a given set of γ and L) can be solved efﬁciently by interior-point methods.",
+        "highlightAnchors": [
+          "the system is provably stable",
+          "reduces to a standard LMI with",
+          "can be solved"
+        ],
+        "highlightKeywords": [
+          "quasiconvex",
+          "standard LMI",
+          "interior-point methods"
+        ],
+        "image": "evidence/P33/P33-Q10.webp",
+        "fullPageImage": "pages/P33/p04.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P33-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于 Lemma 4.2 式 10 至式 12 中各向量维数、矩阵构造、中点与半宽参数以及标量展开形式，下列哪一项陈述存在错误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "中间向量 $q = [q_{11}, \\dots, q_{1n}, \\dots, q_{m1}, \\dots, q_{mn}]^\\top \\in \\mathbb{R}^{mn}$ 与函数增量满足线性等式 $f(x) - f(y) = (I_m \\otimes \\mathbf{1}_{1\\times n}) q = Wq$，其中 $W \\in \\mathbb{R}^{m \\times mn}$。"
+        },
+        {
+          "key": "B",
+          "text": "由偏导数上下界 $\\underline{b}_{ij} \\le \\partial_j f_i(x) \\le \\overline{b}_{ij}$ 定义中点 $c_{ij} = \\frac{1}{2}(\\underline{b}_{ij} + \\overline{b}_{ij})$ 与半宽 $\\bar{c}_{ij} = \\overline{b}_{ij} - c_{ij}$，矩阵 $M_\\pi(\\lambda)$ 的右上分块为 $\\Lambda(\\{\\lambda_{ij}, c_{ij}\\})^\\top = [\\operatorname{diag}\\{\\lambda_{1j}c_{1j}\\}, \\dots, \\operatorname{diag}\\{\\lambda_{mj}c_{mj}\\}] \\in \\mathbb{R}^{n \\times mn}$。"
+        },
+        {
+          "key": "C",
+          "text": "矩阵不等式式 10 等价于对全部非负乘子 $\\lambda_{ij} \\ge 0$ 成立的标量求和式 12 即 $\\sum_{i,j} \\lambda_{ij}\\big[(\\bar{c}_{ij}^2 - c_{ij}^2)(x_j-y_j)^2 + 2 c_{ij} q_{ij}(x_j-y_j) - q_{ij}^2\\big] \\ge 0$，并等价于每个 $(i,j)$ 分量各自满足 $(\\bar{c}_{ij}^2 - c_{ij}^2)(x_j-y_j)^2 + 2 c_{ij} q_{ij}(x_j-y_j) - q_{ij}^2 \\ge 0$。"
+        },
+        {
+          "key": "D",
+          "text": "矩阵 $M_\\pi(\\lambda)$ 的左上分块对角元素为 $\\sum_i \\lambda_{ij}(c_{ij}^2 - \\bar{c}_{ij}^2)$，右下分块为 $\\operatorname{diag}\\{\\lambda_{ij}\\}$，且在反例式 9 中非 0 界参数应设为 $\\underline{b}_{11} = -1, \\overline{b}_{11} = 1, \\underline{b}_{22} = -0.1, \\overline{b}_{22} = 0.6$。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "逐项核查论文第 3 页 Lemma 4.2 式 10 至式 12：\n1. 中间信号 $q = [q_{11}, \\dots, q_{1n}, \\dots, q_{m1}, \\dots, q_{mn}]^\\top \\in \\mathbb{R}^{mn}$，矩阵 $W = I_m \\otimes \\mathbf{1}_{1\\times n} \\in \\mathbb{R}^{m\\times mn}$ 将每个分量 $i$ 对应的 $n$ 个元素 $q_{i1}, \\dots, q_{in}$ 求和，得到 $f_i(x) - f_i(y) = \\sum_{j=1}^n q_{ij}$，即 $f(x) - f(y) = Wq$，选项 A 正确。\n2. 中点与半宽定义为 $c_{ij} = \\frac{1}{2}(\\underline{b}_{ij} + \\overline{b}_{ij})$ 与 $\\bar{c}_{ij} = \\overline{b}_{ij} - c_{ij}$，非对角分块 $\\Lambda(\\{\\lambda_{ij}, c_{ij}\\})^\\top = [\\operatorname{diag}\\{\\lambda_{1j} c_{1j}\\}, \\dots, \\operatorname{diag}\\{\\lambda_{mj} c_{mj}\\}] \\in \\mathbb{R}^{n \\times mn}$，选项 B 正确。\n3. 将式 10 展开即得式 12：$\\sum_{i,j} \\lambda_{ij}[(\\bar{c}_{ij}^2 - c_{ij}^2)(x_j-y_j)^2 + 2 c_{ij} q_{ij}(x_j-y_j) - q_{ij}^2] \\ge 0$；由于该式对所有 $\\lambda_{ij} \\ge 0$ 均成立，取单位向量 $\\lambda_{ij}=1$ 且其余乘子为 0 可知其充要等价于每一项对所有 $i \\in [m], j \\in [n]$ 均非负，选项 C 正确。\n4. 矩阵 $M_\\pi(\\lambda)$ 的左上对角元应为 $\\sum_i \\lambda_{ij}(\\bar{c}_{ij}^2 - c_{ij}^2)$，右下对角块应为 $\\operatorname{diag}\\{-\\lambda_{ij}\\}$，而不是符号完全颠倒的 $c_{ij}^2 - \\bar{c}_{ij}^2$ 与 $\\operatorname{diag}\\{\\lambda_{ij}\\}$；同时反例式 9 中应为 $\\underline{b}_{11} = -0.1, \\overline{b}_{11} = 0.6, \\underline{b}_{22} = -1, \\overline{b}_{22} = 1$，选项 D 将符号与通道指标均颠倒，故选项 D 错误。",
+      "keyTakeaway": "牢记 Lemma 4.2 的符号结构：左上对角元为 $\\sum_i \\lambda_{ij}(\\bar{c}_{ij}^2 - c_{ij}^2) = \\sum_i \\lambda_{ij}(-\\underline{b}_{ij}\\overline{b}_{ij})$，右下块为 $\\operatorname{diag}\\{-\\lambda_{ij}\\}$，这是由 $(\\delta_{ij}-c_{ij})^2 \\le \\bar{c}_{ij}^2$ 移项后得到的标准非负二次型。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section IV-A · Lemma 4.2 Equivalence & Example (9)",
+        "verbatimQuote": "Since (12) holds for all λij ≥0, it is equivalent to the condition that (c2 ij −c2 ij)(xj −yj)2 + 2cijqij(xj − yj) −q2 ij ≥0 for all i ∈[m], j ∈[n], which is a direct result of the bounds imposed on the partial derivatives of fi. To illustrate its usage, let us apply it to example (9), where b11 = −0.1, b11 = 0.6, b22 = −1, b22 = 1, and all the other bounds (b12, b12, b21, b21) are zero. This yields a more informative constraint than simply relying on the Lipschitz constraint (8).",
+        "highlightAnchors": [
+          "it is equivalent to the condition that",
+          "imposed on the partial derivatives of",
+          "more informative constraint than simply relying on"
+        ],
+        "highlightKeywords": [
+          "partial derivatives",
+          "more informative constraint",
+          "Lipschitz constraint (8)"
+        ],
+        "image": "evidence/P33/P33-Q11.webp",
+        "fullPageImage": "pages/P33/p03.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P33-Q12",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "给出 Lemma 4.2 的完整数学证明，并针对反例式 9 即 $f(x_1, x_2) = [\\tanh(0.5 x_1) - a x_1, \\sin(x_2)]^\\top$ 且 $|a| \\le 0.1$ 显式构造参数 $c_{ij}, \\bar{c}_{ij}$ 与矩阵 $M_\\pi(\\lambda)$。\n1. 利用微分中值定理在凸域 $B$ 上证明存在满足 $\\underline{b}_{ij} \\le \\delta_{ij}(x,y) \\le \\overline{b}_{ij}$ 的标量函数 $\\delta_{ij}(x,y)$ 使得增量分解式 21 成立；\n2. 定义 $q_{ij} = \\delta_{ij}(x,y)(x_j - y_j)$，由 $(\\delta_{ij}(x,y) - c_{ij})^2 \\le \\bar{c}_{ij}^2$ 严格推导 $2 \\times 2$ 二次型不等式式 22，并引入非负乘子 $\\lambda_{ij} \\ge 0$ 聚合成块矩阵不等式式 10 及线性关系式 11；\n3. 针对反例式 9 精确计算出全部 $c_{ij}, \\bar{c}_{ij}, \\bar{c}_{ij}^2 - c_{ij}^2$ 以及简化后的 $M_\\pi(\\lambda)$，并与标准各向同性约束式 8 对比说明其严格更紧的原因。",
+      "answer": "1. 沿逐坐标过渡点列 $z^{(k)} = (y_1,\\dots,y_k,x_{k+1},\\dots,x_n)^\\top$ 对每个分量 $f_i$ 逐段应用一维微分中值定理，可得 $f_i(x)-f_i(y) = \\sum_{j=1}^n \\partial_j f_i(\\xi^{(i,j)})(x_j-y_j)$，记 $\\delta_{ij}(x,y) = \\partial_j f_i(\\xi^{(i,j)}) \\in [\\underline{b}_{ij}, \\overline{b}_{ij}]$ 即证式 21。\n2. 令 $c_{ij} = \\frac{1}{2}(\\underline{b}_{ij}+\\overline{b}_{ij})$、$\\bar{c}_{ij} = \\overline{b}_{ij}-c_{ij} = \\frac{1}{2}(\\overline{b}_{ij}-\\underline{b}_{ij})$，则 $(\\delta_{ij}-c_{ij})^2 \\le \\bar{c}_{ij}^2$ 两端同乘 $(x_j-y_j)^2$ 并代入 $q_{ij} = \\delta_{ij}(x_j-y_j)$ 化为 $(\\bar{c}_{ij}^2 - c_{ij}^2)(x_j-y_j)^2 + 2c_{ij}q_{ij}(x_j-y_j) - q_{ij}^2 \\ge 0$ 即式 22；乘以 $\\lambda_{ij} \\ge 0$ 并对 $i \\in [m], j \\in [n]$ 求和得到标量式 12 与分块矩阵式 10，且由定义直接满足 $f(x)-f(y) = (I_m \\otimes \\mathbf{1}_{1\\times n})q = Wq$。\n3. 对反例式 9：非 0 偏导数界为 $\\underline{b}_{11} = -0.1, \\overline{b}_{11} = 0.6$ 与 $\\underline{b}_{22} = -1, \\overline{b}_{22} = 1$，其余界全为 0，故 $c_{11}=0.25, \\bar{c}_{11}=0.35, \\bar{c}_{11}^2-c_{11}^2 = 0.06$；$c_{22}=0, \\bar{c}_{22}=1, \\bar{c}_{22}^2-c_{22}^2 = 1$；$q_{12}=q_{21}=0$，$f_1(x)-f_1(y)=q_{11}$，$f_2(x)-f_2(y)=q_{22}$。剔除恒为 0 的 $q_{12}, q_{21}$ 后，有效二次约束分解为两条独立通道不等式 $\\lambda_{11}[0.06(x_1-y_1)^2 + 0.5 q_{11}(x_1-y_1) - q_{11}^2] \\ge 0$ 与 $\\lambda_{22}[(x_2-y_2)^2 - q_{22}^2] \\ge 0$，相比式 8 强加单一全局 $L^2=1$ 且无交叉项，通道 1 的平方项系数从 $1$ 骤降至 $0.06$ 并保留了斜率符号信息 $2c_{11}=0.5$。",
+      "explanation": "第一步证明增量分解式 21：设向量值函数 $f: \\mathbb{R}^n \\to \\mathbb{R}^m$ 在凸集合 $B$ 上可微且偏导数满足 $\\underline{b}_{ij} \\le \\partial_j f_i(x) \\le \\overline{b}_{ij}$ 对一切 $x \\in B$、$i \\in [m]$、$j \\in [n]$ 成立。任取 $x, y \\in B$，构造连接 $x$ 与 $y$ 的 $n+1$ 个逐坐标过渡点：\n$$z^{(0)} = x, \\quad z^{(k)} = (y_1, \\dots, y_k, x_{k+1}, \\dots, x_n)^\\top \\; (k=1,\\dots,n-1), \\quad z^{(n)} = y.$$\n对每个输出分量 $f_i$ 作望远镜求和展开：\n$$f_i(x) - f_i(y) = \\sum_{j=1}^n \\Big(f_i\\big(z^{(j-1)}\\big) - f_i\\big(z^{(j)}\\big)\\Big).$$\n由于 $z^{(j-1)}$ 与 $z^{(j)}$ 仅在第 $j$ 个坐标上存在差异 $x_j - y_j$，对第 $j$ 个单变量函数应用一维微分中值定理，存在介于 $x_j$ 与 $y_j$ 之间的点 $\\zeta_{ij}$ 构成中间点 $\\xi^{(i,j)} = (y_1,\\dots,y_{j-1},\\zeta_{ij},x_{j+1},\\dots,x_n)^\\top$，满足\n$$f_i\\big(z^{(j-1)}\\big) - f_i\\big(z^{(j)}\\big) = \\partial_j f_i\\big(\\xi^{(i,j)}\\big)(x_j - y_j).$$\n定义标量函数 $\\delta_{ij}(x,y) = \\partial_j f_i(\\xi^{(i,j)})$，由偏导数有界假设立得 $\\underline{b}_{ij} \\le \\delta_{ij}(x,y) \\le \\overline{b}_{ij}$，写成向量形式即得 Appendix A 中的式 21：\n$$f(x) - f(y) = \\begin{bmatrix} \\sum_{j=1}^n \\delta_{1j}(x,y)(x_j - y_j) \\\\ \\vdots \\\\ \\sum_{j=1}^n \\delta_{mj}(x,y)(x_j - y_j) \\end{bmatrix}.$$\n\n第二步推导单个二次型式 22 并聚合为块矩阵式 10：对每个 $i \\in [m]$、$j \\in [n]$ 定义 $q_{ij} = \\delta_{ij}(x,y)(x_j - y_j)$，将全部 $mn$ 个元素按逐行顺序排成列向量 $q = [q_{11},\\dots,q_{1n},\\dots,q_{m1},\\dots,q_{mn}]^\\top \\in \\mathbb{R}^{mn}$。由式 21 直接有 $f_i(x) - f_i(y) = \\sum_{j=1}^n q_{ij}$，写成 Kronecker 积矩阵形式即为式 11：$f(x) - f(y) = (I_m \\otimes \\mathbf{1}_{1\\times n})q = Wq$；原文 Appendix A 末行印刷将求和上标 $n$ 误排为 $m$，正文中式 12 与式 21 均为 $\\sum_{j=1}^n q_{ij}$。\n接下来记区间中点 $c_{ij} = \\frac{1}{2}(\\underline{b}_{ij} + \\overline{b}_{ij})$，半宽 $\\bar{c}_{ij} = \\overline{b}_{ij} - c_{ij} = \\frac{1}{2}(\\overline{b}_{ij} - \\underline{b}_{ij}) \\ge 0$。条件 $\\underline{b}_{ij} \\le \\delta_{ij}(x,y) \\le \\overline{b}_{ij}$ 等价于 $|\\delta_{ij}(x,y) - c_{ij}| \\le \\bar{c}_{ij}$，即\n$$(\\delta_{ij}(x,y) - c_{ij})^2 \\le \\bar{c}_{ij}^2 \\iff \\delta_{ij}(x,y)^2 - 2 c_{ij} \\delta_{ij}(x,y) + c_{ij}^2 - \\bar{c}_{ij}^2 \\le 0.$$\n两边同乘非负量 $(x_j - y_j)^2$ 并利用 $q_{ij} = \\delta_{ij}(x,y)(x_j - y_j)$ 代换，变号整理得\n$$(\\bar{c}_{ij}^2 - c_{ij}^2)(x_j - y_j)^2 + 2 c_{ij} q_{ij}(x_j - y_j) - q_{ij}^2 \\ge 0,$$\n写成 $2\\times 2$ 矩阵二次型即为 Appendix A 中的式 22：\n$$\\begin{bmatrix} x_j - y_j \\\\ q_{ij} \\end{bmatrix}^\\top \\begin{bmatrix} \\bar{c}_{ij}^2 - c_{ij}^2 & c_{ij} \\\\ c_{ij} & -1 \\end{bmatrix} \\begin{bmatrix} x_j - y_j \\\\ q_{ij} \\end{bmatrix} \\ge 0.$$\n引入任意非负乘子 $\\lambda_{ij} \\ge 0$ 乘以对应的式 22 并对 $i \\in [m], j \\in [n]$ 全部求和，即得标量求和式 12：\n$$\\sum_{i=1}^m \\sum_{j=1}^n \\lambda_{ij}\\Big[(\\bar{c}_{ij}^2 - c_{ij}^2)(x_j - y_j)^2 + 2 c_{ij} q_{ij}(x_j - y_j) - q_{ij}^2\\Big] \\ge 0.$$\n分别归并三类二次项：$(x_j - y_j)^2$ 的系数对 $i$ 求和构成左上对角块 $\\operatorname{diag}\\left\\{\\sum_{i=1}^m \\lambda_{ij}(\\bar{c}_{ij}^2 - c_{ij}^2)\\right\\} \\in \\mathbb{R}^{n\\times n}$；交叉项 $2\\lambda_{ij} c_{ij}(x_j - y_j) q_{ij}$ 组成右上块 $\\Lambda(\\{\\lambda_{ij}, c_{ij}\\})^\\top = [\\operatorname{diag}\\{\\lambda_{1j}c_{1j}\\}, \\dots, \\operatorname{diag}\\{\\lambda_{mj}c_{mj}\\}] \\in \\mathbb{R}^{n \\times mn}$ 与左下块 $\\Lambda(\\{\\lambda_{ij}, c_{ij}\\})$；平方项 $-\\lambda_{ij} q_{ij}^2$ 组成右下对角块 $\\operatorname{diag}\\{-\\lambda_{ij}\\} \\in \\mathbb{R}^{mn \\times mn}$。由此即完整证得式 10：\n$$\\begin{bmatrix} x - y \\\\ q \\end{bmatrix}^\\top M_\\pi(\\lambda) \\begin{bmatrix} x - y \\\\ q \\end{bmatrix} \\ge 0.$$\n\n第三步针对反例式 9 进行显式数值构造：函数 $f(x_1, x_2) = [\\tanh(0.5 x_1) - a x_1, \\sin(x_2)]^\\top$ 且 $|a| \\le 0.1$，求偏导得\n$$\\partial_1 f_1 = 0.5\\operatorname{sech}^2(0.5 x_1) - a \\in [-0.1, 0.6], \\quad \\partial_2 f_1 = 0, \\quad \\partial_1 f_2 = 0, \\quad \\partial_2 f_2 = \\cos(x_2) \\in [-1, 1].$$\n据此有 $\\underline{b}_{11} = -0.1, \\overline{b}_{11} = 0.6$，$\\underline{b}_{22} = -1, \\overline{b}_{22} = 1$，以及 $\\underline{b}_{12} = \\overline{b}_{12} = \\underline{b}_{21} = \\overline{b}_{21} = 0$。逐一计算中点、半宽与对角系数：\n- 通道 $(1,1)$：$c_{11} = \\frac{-0.1 + 0.6}{2} = 0.25$，$\\bar{c}_{11} = 0.6 - 0.25 = 0.35$，$\\bar{c}_{11}^2 - c_{11}^2 = 0.1225 - 0.0625 = 0.06 = -\\underline{b}_{11}\\overline{b}_{11}$；\n- 通道 $(2,2)$：$c_{22} = 0$，$\\bar{c}_{22} = 1$，$\\bar{c}_{22}^2 - c_{22}^2 = 1$；\n- 稀疏通道 $(1,2)$ 与 $(2,1)$：$c_{12} = \\bar{c}_{12} = c_{21} = \\bar{c}_{21} = 0$，且 $q_{12} = q_{21} = 0$，于是 $f_1(x)-f_1(y)=q_{11}$，$f_2(x)-f_2(y)=q_{22}$。\n在 $(x_1-y_1, x_2-y_2, q_{11}, q_{22})^\\top$ 有效坐标下，矩阵 $M_\\pi(\\lambda)$ 简化为\n$$M_\\pi(\\lambda) = \\begin{bmatrix} 0.06\\lambda_{11} & 0 & 0.25\\lambda_{11} & 0 \\\\ 0 & \\lambda_{22} & 0 & 0 \\\\ 0.25\\lambda_{11} & 0 & -\\lambda_{11} & 0 \\\\ 0 & 0 & 0 & -\\lambda_{22} \\end{bmatrix}.$$\n与标准 Lipschitz 约束式 8 的 $\\operatorname{diag}(1, 1, -1, -1)$ 相比，Lemma 4.2 将 $x_1$ 通道对角项由 $1$ 大幅压低至 $0.06$，同时加入了反映偏导数偏向正侧的交叉项 $0.25\\lambda_{11}$，并解耦了两条独立通道的乘子 $\\lambda_{11}, \\lambda_{22} \\ge 0$，大幅降低了稳定性分析的保守性。",
+      "keyTakeaway": "Lemma 4.2 的证明链条简洁严密：逐坐标中值分解式 21 引入 $\\delta_{ij} \\in [\\underline{b}_{ij}, \\overline{b}_{ij}]$，再由 $(\\delta_{ij}-c_{ij})^2 \\le \\bar{c}_{ij}^2$ 导出式 22 并以非负乘子加权聚合，其左上对角项恒满足 $\\bar{c}_{ij}^2 - c_{ij}^2 = -\\underline{b}_{ij}\\overline{b}_{ij}$。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Appendix A · Proof of Lemma 4.2",
+        "verbatimQuote": "For a vector-valued function f : Rn →Rm that is differentiable with bounded partial derivatives on B (i.e., bij ≤∂jfi(x) ≤bij, for all x ∈B), there exist functions δij : Rn × Rn →R bounded by bij ≤δij(x, y) ≤bij for all i ∈[m], j ∈[n] such that",
+        "highlightAnchors": [
+          "For a vector-valued function",
+          "differentiable with bounded partial derivatives on",
+          "The result follows by introducing nonnegative multipliers"
+        ],
+        "highlightKeywords": [
+          "bounded partial derivatives",
+          "there exist functions",
+          "vector-valued function"
+        ],
+        "image": "evidence/P33/P33-Q12.webp",
+        "fullPageImage": "pages/P33/p08.webp",
+        "highlightLines": 42
+      }
+    },
+    {
+      "id": "P33-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "给出 Theorem 4.3 的完整数学证明，验证线性时不变系统式 13 在光滑控制器式 14 反馈互联下的有限 $\\mathcal{L}_2$ 增益稳定性。\n1. 选取二次储能函数 $V(x_G) = x_G^\\top P x_G$，沿闭环动力学 $\\dot{x}_G = A x_G + B(e + Wq)$ 精确计算时间导数 $\\dot{V}(x_G)$；\n2. 将 $\\mathrm{SDP}(P, \\lambda, \\gamma, L)$ 式 16 左乘 $[x_G^\\top, q^\\top, e^\\top]$ 并右乘其转置，逐项展开全部矩阵分块，严格推导出带光滑二次型的耗散不等式；\n3. 结合 Lemma 4.2、适定性假设与 $P = P^\\top \\succeq 0$ 在 $[0, T]$ 上积分，推导出微分不等式式 23 与有限时域 $\\mathcal{L}_2$ 增益上界式 24，并说明平衡点处应用 Lemma 4.2 的隐含对应关系。",
+      "answer": "1. 沿系统轨迹 $\\dot{x}_G = A x_G + B W q + B e$ 求导得 $\\dot{V}(x_G) = x_G^\\top (A^\\top P + P A) x_G + 2 x_G^\\top P B W q + 2 x_G^\\top P B e$。\n2. 将式 16 分别左乘 $[x_G^\\top, q^\\top, e^\\top]$、右乘 $[x_G^\\top, q^\\top, e^\\top]^\\top$ 并代入 $y = x_G$ 与 $w = Wq$，整理即得耗散不等式\n$$\\dot{V}(x_G) + \\begin{bmatrix} x_G \\\\ q \\end{bmatrix}^\\top M_\\pi(\\lambda, L) \\begin{bmatrix} x_G \\\\ q \\end{bmatrix} \\le \\gamma e^\\top e - \\frac{1}{\\gamma} y^\\top y.$$\n3. 在平衡点 $y_{\\mathrm{eq}} = 0$ 且 $\\pi(0) = 0$ 处应用 Lemma 4.2 保证 $[x_G^\\top, q^\\top] M_\\pi(\\lambda, L) [x_G^\\top, q^\\top]^\\top \\ge 0$，舍去该非负项即得式 23：$\\dot{V}(x_G) + \\frac{1}{\\gamma} y^\\top y - \\gamma e^\\top e \\le 0$。由互联适定性在 $[0, T]$ 上积分，结合初始储能为 0 即 $V(x_G(0)) = 0$ 与 $P \\succeq 0$ 保证 $V(x_G(T)) \\ge 0$，移项并同乘 $\\gamma > 0$ 即证式 24：$\\int_0^T \\|y(t)\\|_2^2\\,\\mathrm{d}t \\le \\gamma^2 \\int_0^T \\|e(t)\\|_2^2\\,\\mathrm{d}t$，从而系统具有有限 $\\mathcal{L}_2$ 增益输入输出稳定性。",
+      "explanation": "第一步构建储能函数并计算其沿闭环轨迹的时间导数：由式 13 与式 14，闭环线性时不变互联系统满足\n$$\\dot{x}_G = A x_G + B u = A x_G + B(e + w) = A x_G + B W q + B e, \\qquad y = x_G.$$\n取对称半正定矩阵 $P = P^\\top \\succeq 0$ 定义二次储能函数 $V(x_G) = x_G^\\top P x_G$。对时间 $t$ 求全导数得\n$$\\begin{aligned}\n\\dot{V}(x_G) &= \\dot{x}_G^\\top P x_G + x_G^\\top P \\dot{x}_G \\\\\n&= (A x_G + B W q + B e)^\\top P x_G + x_G^\\top P (A x_G + B W q + B e) \\\\\n&= x_G^\\top (A^\\top P + P A) x_G + 2 x_G^\\top P B W q + 2 x_G^\\top P B e.\n\\end{aligned}$$\n\n第二步对 $\\mathrm{SDP}(P, \\lambda, \\gamma, L)$ 式 16 做二次型合同展开：将式 16 的负半定分块矩阵展开写成 $(x_G, q, e)$ 对应的 $3\\times 3$ 分块结构：\n$$\\mathcal{M}_{\\mathrm{LTI}} = \\begin{bmatrix} A^\\top P + P A + \\frac{1}{\\gamma} I_n & P B W & P B \\\\ W^\\top B^\\top P & 0_{mn,mn} & 0_{mn,m} \\\\ B^\\top P & 0_{m,mn} & -\\gamma I_m \\end{bmatrix} + \\begin{bmatrix} M_\\pi(\\lambda, L) & 0_{(m+1)n, m} \\\\ 0_{m,(m+1)n} & 0_{m,m} \\end{bmatrix} \\preceq 0.$$\n左乘行向量 $[x_G^\\top, q^\\top, e^\\top]$ 并右乘列向量 $[x_G^\\top, q^\\top, e^\\top]^\\top$，由于 $\\mathcal{M}_{\\mathrm{LTI}} \\preceq 0$，所得二次型恒非正：\n$$\\begin{aligned}\n0 &\\ge \\begin{bmatrix} x_G \\\\ q \\\\ e \\end{bmatrix}^\\top \\mathcal{M}_{\\mathrm{LTI}} \\begin{bmatrix} x_G \\\\ q \\\\ e \\end{bmatrix} \\\\\n&= \\Big(x_G^\\top (A^\\top P + P A) x_G + 2 x_G^\\top P B W q + 2 x_G^\\top P B e\\Big) + \\frac{1}{\\gamma} x_G^\\top x_G - \\gamma e^\\top e + \\begin{bmatrix} x_G \\\\ q \\end{bmatrix}^\\top M_\\pi(\\lambda, L) \\begin{bmatrix} x_G \\\\ q \\end{bmatrix}.\n\\end{aligned}$$\n辨识出括号内三项之和恰为 $\\dot{V}(x_G)$，并利用输出关系 $y = x_G$ 将 $\\frac{1}{\\gamma} x_G^\\top x_G$ 写作 $\\frac{1}{\\gamma} y^\\top y$，移项后立得 Appendix B 中的耗散不等式：\n$$\\dot{V}(x_G) + \\begin{bmatrix} x_G \\\\ q \\end{bmatrix}^\\top M_\\pi(\\lambda, L) \\begin{bmatrix} x_G \\\\ q \\end{bmatrix} \\le \\gamma e^\\top e - \\frac{1}{\\gamma} y^\\top y.$$\n\n第三步调用 Lemma 4.2 并完成有限时域积分认证：在平衡点 $y_{\\mathrm{ref}} = 0$、$\\pi(0) = 0$ 处应用 Lemma 4.2，此时增量 $x - y_{\\mathrm{ref}}$ 化为 $x_G$，且 $w = \\pi(C_\\pi x_G) - \\pi(0) = Wq$，由假设 ii 可知对全部时间 $t$ 均有\n$$\\begin{bmatrix} x_G(t) \\\\ q(t) \\end{bmatrix}^\\top M_\\pi(\\lambda, L) \\begin{bmatrix} x_G(t) \\\\ q(t) \\end{bmatrix} \\ge 0.$$\n因此，只要 $\\mathrm{SDP}(P, \\lambda, \\gamma, L)$ 存在可行解 $(P, \\lambda, \\gamma, L)$，便可舍去耗散不等式左端的非负第二项，得到对任意时刻 $t$ 成立的式 23：\n$$\\dot{V}(x_G) + \\frac{1}{\\gamma} y^\\top y - \\gamma e^\\top e \\le 0.$$\n依据假设 i 给出的反馈互联适定性，系统解存在唯一且可在任意有限区间 $[0, T]$ 上积分。对式 23 两端从 $t = 0$ 积至 $t = T$ 得\n$$V(x_G(T)) - V(x_G(0)) + \\frac{1}{\\gamma} \\int_0^T \\|y(t)\\|_2^2\\,\\mathrm{d}t \\le \\gamma \\int_0^T \\|e(t)\\|_2^2\\,\\mathrm{d}t.$$\n考虑初始状态为 0 即 $x_G(0) = 0$，从而 $V(x_G(0)) = 0$，又因 $P \\succeq 0$ 保证终端储能 $V(x_G(T)) = x_G(T)^\\top P x_G(T) \\ge 0$，故有\n$$\\frac{1}{\\gamma} \\int_0^T \\|y(t)\\|_2^2\\,\\mathrm{d}t \\le \\gamma \\int_0^T \\|e(t)\\|_2^2\\,\\mathrm{d}t.$$\n因 $\\gamma > 0$，两端同乘 $\\gamma$ 即证得式 24：\n$$\\int_0^T \\|y(t)\\|_2^2\\,\\mathrm{d}t \\le \\gamma^2 \\int_0^T \\|e(t)\\|_2^2\\,\\mathrm{d}t, \\quad \\forall T \\ge 0.$$\n由此证明该 $L$-Lipschitz 强化学习策略控制下的互联线性系统具备有限 $\\mathcal{L}_2$ 增益输入输出稳定性，定理证毕。",
+      "keyTakeaway": "Theorem 4.3 的证明以 $V(x_G)=x_G^\\top P x_G$ 为储能函数，通过将 SDP 式 16 左乘 $[x_G^\\top, q^\\top, e^\\top]$ 精确还原出耗散不等式，再借由 Lemma 4.2 非负性与 $P \\succeq 0$ 积分导出式 24。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Appendix B · Proof of Theorem 4.3",
+        "verbatimQuote": "where V (xG) = x⊤ GPxG is known as the storage function, and ˙V (·) is its derivative with respect to time t. Because the second term is guaranteed to be non-negative by Lemma 4.2, if SDP(P, λ, γ, L) is feasible with a solution (P, λ, γ, L), we have: ˙V (xG) + 1 γ y⊤y −γe⊤e ≤0, (23) which is satisﬁed at all times t. From well-posedness, the above inequality can be integrated from t = 0 to t = T, and then it follows from P ⪰0 that:",
+        "highlightAnchors": [
+          "is known as the storage function",
+          "guaranteed to be non-negative by Lemma",
+          "inequality can be integrated from"
+        ],
+        "highlightKeywords": [
+          "storage function",
+          "non-negative by Lemma 4.2",
+          "well-posedness"
+        ],
+        "image": "evidence/P33/P33-Q13.webp",
+        "fullPageImage": "pages/P33/p08.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P33-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "给出 Theorem 4.4 的完整数学证明，并系统说明非线性系统认证规划式 SDP-NL 与线性系统规划式 16 之间的核心技术差异。\n1. 基于增广系统式 20 选取储能函数 $V(x) = x^\\top P x$，其中 $x = [x_G^\\top, \\psi^\\top]^\\top \\in \\mathbb{R}^{2n}$、$P = P^\\top \\succeq 0$，精确展开 $\\dot{V}(x)$ 与滤波输出二次型 $z^\\top M_g z$；\n2. 将式 SDP-NL 左乘 $[x^\\top, q^\\top, v^\\top, e^\\top]$ 并右乘其转置，逐项核对 $O(P, \\lambda, L)$、$O_v(P)$、$S(P)$ 与 $(2,2)$ 分块贡献，推导出含 $z^\\top M_g z$ 与策略光滑二次型的耗散不等式；\n3. 联合调用 $g_t \\in \\mathrm{IQC}(\\Psi, M_g)$ 与 Lemma 4.2，在 $[0, T]$ 上积分证得有限 $\\mathcal{L}_2$ 增益不等式式 25，并指出证明中从线性到非线性的核心差异与式 SDP-NL 中需注意的矩阵符号一致性。",
+      "answer": "1. 沿式 20 轨迹可得 $\\dot{V}(x) = x^\\top(\\underline{A}^\\top P + P \\underline{A})x + 2x^\\top P \\underline{B}_q q + 2x^\\top P \\underline{B}_v v + 2x^\\top P \\underline{B}_e e$，滤波输出二次型为 $z^\\top M_g z = x^\\top \\underline{C}^\\top M_g \\underline{C} x + 2 x^\\top \\underline{C}^\\top M_g D_\\psi^v v + v^\\top D_\\psi^{v\\top} M_g D_\\psi^v v$。\n2. 将式 SDP-NL 左乘 $[x^\\top, q^\\top, v^\\top, e^\\top]$ 并右乘其转置，汇总全部四组二次项即得耗散不等式\n$$\\dot{V}(x) + z^\\top M_g z + \\begin{bmatrix} x_G \\\\ q \\end{bmatrix}^\\top M_\\pi(\\lambda, L) \\begin{bmatrix} x_G \\\\ q \\end{bmatrix} \\le \\gamma e^\\top e - \\frac{1}{\\gamma} y^\\top y.$$\n3. 由 $g_t \\in \\mathrm{IQC}(\\Psi, M_g)$ 保证 $\\int_0^T z(t)^\\top M_g z(t)\\,\\mathrm{d}t \\ge 0$，由 Lemma 4.2 保证 $[x_G^\\top, q^\\top] M_\\pi [x_G^\\top, q^\\top]^\\top \\ge 0$；对耗散不等式从 $0$ 积至 $T$ 并结合初值为 0 与 $P \\succeq 0$ 即可消去储能项、滤波器二次项与策略二次项，证得式 25：$\\int_0^T \\|y(t)\\|_2^2\\,\\mathrm{d}t \\le \\gamma^2 \\int_0^T \\|e(t)\\|_2^2\\,\\mathrm{d}t$。与 Theorem 4.3 的核心技术差异在于引入了稳定滤波器状态 $\\psi$ 与滤波输出 $z$ 来对时变非线性项 $g_t(y)$ 施加 IQC 约束；此外需留意原论文第 5 页式 SDP-NL 中 $O_v(P)$ 与 $(2,2)$ 块中将 $M_g$ 误印为 $M_q$，且 $(2,3)$ 全 0 块应为维数匹配的 $0_{n,m}$，按 Appendix C 实际均以 $M_g$ 参与构造 $z^\\top M_g z$。",
+      "explanation": "第一步计算增广储能函数的时间导数与滤波输出二次型：在增广状态空间模型式 20 中，状态向量为 $x = [x_G^\\top, \\psi^\\top]^\\top \\in \\mathbb{R}^{2n}$，满足\n$$\\dot{x} = \\underline{A} x + \\underline{B}_e e + \\underline{B}_q q + \\underline{B}_v v, \\qquad z = \\underline{C} x + D_\\psi^v v.$$\n定义储能函数 $V(x) = x^\\top P x$，其中 $P = P^\\top \\succeq 0 \\in \\mathbb{R}^{2n \\times 2n}$。求导得\n$$\\dot{V}(x) = \\dot{x}^\\top P x + x^\\top P \\dot{x} = x^\\top(\\underline{A}^\\top P + P \\underline{A})x + 2 x^\\top P \\underline{B}_q q + 2 x^\\top P \\underline{B}_v v + 2 x^\\top P \\underline{B}_e e.$$\n同时展开对称矩阵 $M_g$ 诱导的滤波输出二次型 $z^\\top M_g z$：\n$$z^\\top M_g z = (\\underline{C} x + D_\\psi^v v)^\\top M_g (\\underline{C} x + D_\\psi^v v) = x^\\top \\underline{C}^\\top M_g \\underline{C} x + 2 x^\\top \\underline{C}^\\top M_g D_\\psi^v v + v^\\top D_\\psi^{v\\top} M_g D_\\psi^v v.$$\n\n第二步展开非线性规划式 SDP-NL 的二次型：式 SDP-NL 具有按变量 $[x^\\top, q^\\top]^\\top \\in \\mathbb{R}^{(2+m)n}$、$v \\in \\mathbb{R}^n$、$e \\in \\mathbb{R}^m$ 划分的 $3 \\times 3$ 块结构，其中 $(2,2)$ 与 $O_v(P)$ 均一致使用 $M_g$，且 $v$ 与 $e$ 间全 0 块维数为 $0_{n,m}$：\n$$\\mathcal{M}_{\\mathrm{NL}} = \\begin{bmatrix} O(P, \\lambda, L) & O_v(P) & S(P) \\\\ O_v(P)^\\top & D_\\psi^{v\\top} M_g D_\\psi^v & 0_{n,m} \\\\ S(P)^\\top & 0_{m,n} & -\\gamma I_m \\end{bmatrix} \\preceq 0,$$\n其中各分块分别为\n$$O(P, \\lambda, L) = \\begin{bmatrix} \\underline{A}^\\top P + P \\underline{A} + \\underline{C}^\\top M_g \\underline{C} & P \\underline{B}_q \\\\ \\underline{B}_q^\\top P & 0_{mn,mn} \\end{bmatrix} + \\widetilde{M}_\\pi(\\lambda, L) + \\frac{1}{\\gamma} \\begin{bmatrix} I_n & 0 \\\\ 0 & 0_{(m+1)n \\times (m+1)n} \\end{bmatrix},$$\n$$O_v(P) = \\begin{bmatrix} \\underline{C}^\\top M_g D_\\psi^v + P \\underline{B}_v \\\\ 0_{mn,n} \\end{bmatrix}, \\qquad S(P) = \\begin{bmatrix} P \\underline{B}_e \\\\ 0_{mn,m} \\end{bmatrix}.$$\n此处 $\\widetilde{M}_\\pi(\\lambda, L)$ 表示在 $[x_G^\\top, \\psi^\\top, q^\\top]^\\top$ 坐标中仅作用于 $(x_G, q)$ 且在 $\\psi$ 对应行列补 0 的 $M_\\pi(\\lambda, L)$，因此其二次型恒等于 $[x_G^\\top, q^\\top] M_\\pi(\\lambda, L) [x_G^\\top, q^\\top]^\\top$；又因 $y = x_G$ 恰占 $x \\in \\mathbb{R}^{2n}$ 的前 $n$ 维，其余 $\\psi$ 与 $q$ 共占 $n + mn = (m+1)n$ 维，故 $\\frac{1}{\\gamma}\\operatorname{blkdiag}(I_n, 0_{(m+1)n \\times (m+1)n})$ 的二次型恰为 $\\frac{1}{\\gamma} x_G^\\top x_G = \\frac{1}{\\gamma} y^\\top y$。\n将 $\\mathcal{M}_{\\mathrm{NL}} \\preceq 0$ 左乘 $[x^\\top, q^\\top, v^\\top, e^\\top]$ 并右乘其转置，逐项归并：\n1. 与 $P$ 相关的四项之和为 $x^\\top(\\underline{A}^\\top P + P\\underline{A})x + 2x^\\top P\\underline{B}_q q + 2x^\\top P\\underline{B}_v v + 2x^\\top P\\underline{B}_e e = \\dot{V}(x)$；\n2. 与 $M_g$ 相关的三项之和为 $x^\\top \\underline{C}^\\top M_g \\underline{C} x + 2 x^\\top \\underline{C}^\\top M_g D_\\psi^v v + v^\\top D_\\psi^{v\\top} M_g D_\\psi^v v = z^\\top M_g z$；\n3. 策略光滑项为 $[x_G^\\top, q^\\top] M_\\pi(\\lambda, L) [x_G^\\top, q^\\top]^\\top$；\n4. 供给率项为 $\\frac{1}{\\gamma} y^\\top y - \\gamma e^\\top e$。\n四部分之和非正，移项即得 Appendix C 的核心耗散不等式：\n$$\\dot{V}(x) + z^\\top M_g z + \\begin{bmatrix} x_G \\\\ q \\end{bmatrix}^\\top M_\\pi(\\lambda, L) \\begin{bmatrix} x_G \\\\ q \\end{bmatrix} \\le \\gamma e^\\top e - \\frac{1}{\\gamma} y^\\top y.$$\n\n第三步利用 IQC 非负性与积分完成证明：对耗散不等式在区间 $[0, T]$ 上关于时间 $t$ 积分，得\n$$V(x(T)) - V(x(0)) + \\int_0^T z(t)^\\top M_g z(t)\\,\\mathrm{d}t + \\int_0^T \\begin{bmatrix} x_G(t) \\\\ q(t) \\end{bmatrix}^\\top M_\\pi(\\lambda, L) \\begin{bmatrix} x_G(t) \\\\ q(t) \\end{bmatrix}\\mathrm{d}t \\le \\gamma \\int_0^T \\|e(t)\\|_2^2\\,\\mathrm{d}t - \\frac{1}{\\gamma}\\int_0^T \\|y(t)\\|_2^2\\,\\mathrm{d}t.$$\n由假设 iii 知 $g_t \\in \\mathrm{IQC}(\\Psi, M_g)$ 且滤波器 $\\Psi$ 稳定，在硬 IQC 或有限时域分解下满足 $\\int_0^T z^\\top M_g z\\,\\mathrm{d}t \\ge 0$；由假设 ii 与 Lemma 4.2 知 $[x_G^\\top, q^\\top] M_\\pi [x_G^\\top, q^\\top]^\\top \\ge 0$ 逐点成立，故其积分非负；在初始状态为 0 即 $x_G(0)=0, \\psi(0)=0$ 下 $V(x(0))=0$，且可行解 $P \\succeq 0$ 保证 $V(x(T)) = x(T)^\\top P x(T) \\ge 0$。舍去左端全部非负项后同乘 $\\gamma > 0$，即得式 25：\n$$\\int_0^T \\|y(t)\\|_2^2\\,\\mathrm{d}t \\le \\gamma^2 \\int_0^T \\|e(t)\\|_2^2\\,\\mathrm{d}t, \\quad \\forall T \\ge 0.$$\n因此非线性系统在 $L$-Lipschitz 强化学习策略互联下具有有限 $\\mathcal{L}_2$ 增益稳定性。\n与 Theorem 4.3 的核心技术差异在于：Theorem 4.4 通过增广稳定滤波器状态 $\\psi$ 与滤波输出 $z$，将非线性时变不确定性 $g_t(y)$ 纳入统一耗散框架；同时在核对式 SDP-NL 时须注意原文第 5 页两处排版下标将 $M_g$ 误写为 $M_q$、全 0 块误写为 $0_{n,n}$，实际推导均以 $M_g$ 与 $0_{n,m}$ 为准。",
+      "keyTakeaway": "Theorem 4.4 在 Theorem 4.3 基础上扩维引入滤波器状态 $\\psi$ 与滤波输出二次项 $z^\\top M_g z$，使得非线性不确定性的 IQC 与神经网络策略的光滑二次约束在同一个 $2n$ 维增广耗散不等式中协同消去。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Appendix C · Proof of Theorem 4.4",
+        "verbatimQuote": "where x and z are deﬁned in (20), and V (x) = x⊤Px is the storage function with ˙V (·) as its time derivative. The ﬁrst term is non-negative because gt ∈IQC(Ψ, Mg), and the second term is non-negative due to the smoothness quadratic costraint in Lemma 4.2. Thus, integrating the inequality from t = 0 to t = T, and if there exists a feasible solution P ⪰0 to SDP(P, λ, γ, L), it yields that:",
+        "highlightAnchors": [
+          "is the storage function with",
+          "term is non-negative because",
+          "integrating the inequality from"
+        ],
+        "highlightKeywords": [
+          "storage function",
+          "non-negative because",
+          "smoothness quadratic costraint in Lemma 4.2"
+        ],
+        "image": "evidence/P33/P33-Q14.webp",
+        "fullPageImage": "pages/P33/p08.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P33-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文第 V 节以 IEEE 39 节点新英格兰电力系统为研究对象，基于标幺值摇摆方程 $Q_i \\ddot{\\theta}_i + K_i \\dot{\\theta}_i = P_{Mi} - P_{Ei}$ 与交流有功潮流方程 $P_{Ei} = \\sum_{j=1}^n |V_i||V_j|[G_{ij}\\cos(\\theta_i - \\theta_j) + S_{ij}\\sin(\\theta_i - \\theta_j)]$ 建立非线性状态空间模型，并对非线性余项应用 Zames-Falb IQC。\n1. 写出忽略线路电导项 $G_{ij}\\cos(\\theta_i - \\theta_j)$ 后将摇摆方程转化为标准形式式 1 即 $\\dot{x} = Ax + B P_M + g(x)$ 的完整代数推导过程，明确给出矩阵 $A$、$B$、拉普拉斯阵 $L$ 与非线性向量 $g(\\theta)$ 的结构，并说明相较于传统直流近似模型的优势；\n2. 设相角差 $\\Delta\\theta_{ij} = \\theta_i - \\theta_j \\in [-\\overline{\\theta}, \\overline{\\theta}]$ 且 $0 < \\overline{\\theta} < \\pi$，严格证明标量非线性函数 $h(\\Delta\\theta_{ij}) = \\Delta\\theta_{ij} - \\sin(\\Delta\\theta_{ij})$ 在 $[-\\overline{\\theta}, \\overline{\\theta}]$ 上单调递增且斜率严格受限于 $[0, 1 - \\cos(\\overline{\\theta})]$，计算论文取 $\\overline{\\theta} = \\frac{\\pi}{3}$ 时的具体斜率区间，并论证其为何可直接套用单输入单输出 Zames-Falb IQC。",
+      "answer": "1. 在忽略电导 $G_{ij}$ 并取标幺电压幅值吸收进导纳系数后，利用恒等式 $\\sin(\\theta_i - \\theta_j) = (\\theta_i - \\theta_j) - [(\\theta_i - \\theta_j) - \\sin(\\theta_i - \\theta_j)]$ 将电功率 $P_{Ei}$ 拆分为线性拉普拉斯项 $\\sum_{j=1}^n S_{ij}(\\theta_i - \\theta_j)$ 与非线性余项 $-\\sum_{j=1}^n S_{ij}[(\\theta_i - \\theta_j) - \\sin(\\theta_i - \\theta_j)]$。定义频率状态 $\\omega_i = \\dot{\\theta}_i$、惯量阵 $Q = \\operatorname{diag}\\{Q_i\\}$、阻尼阵 $K = \\operatorname{diag}\\{K_i\\}$，即得\n$$\\begin{bmatrix} \\dot{\\theta} \\\\ \\dot{\\omega} \\end{bmatrix} = \\begin{bmatrix} 0 & I \\\\ -Q^{-1}L & -Q^{-1}K \\end{bmatrix} \\begin{bmatrix} \\theta \\\\ \\omega \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ Q^{-1} \\end{bmatrix} P_M + \\begin{bmatrix} 0 \\\\ g(\\theta) \\end{bmatrix}, \\quad g_i(\\theta) = \\sum_{j=1}^n \\frac{S_{ij}}{Q_i}\\big[(\\theta_i - \\theta_j) - \\sin(\\theta_i - \\theta_j)\\big].$$\n该模型保留了 $\\sin(\\theta_i - \\theta_j)$ 的真实非线性，比假设 $g(x) \\equiv 0$ 的直流线性近似在大相角差运行区更准确且保守性更低。\n2. 对 $h(s) = s - \\sin s$ 求导得 $h'(s) = 1 - \\cos s$。当 $s \\in [-\\overline{\\theta}, \\overline{\\theta}]$ 且 $0 < \\overline{\\theta} < \\pi$ 时，$\\cos s \\in [\\cos(\\overline{\\theta}), 1]$，故 $0 \\le h'(s) \\le 1 - \\cos(\\overline{\\theta})$；由微分中值定理，对任意不相等的 $s_1, s_2 \\in [-\\overline{\\theta}, \\overline{\\theta}]$ 有 $0 \\le \\frac{h(s_1) - h(s_2)}{s_1 - s_2} \\le 1 - \\cos(\\overline{\\theta})$，因此 $h$ 为单调不减且斜率受限于 $[\\alpha, \\beta] = [0, 1-\\cos(\\overline{\\theta})]$ 且 $\\alpha = 0 \\ge 0$ 的奇函数。取 $\\overline{\\theta} = \\frac{\\pi}{3}$ 时，$\\cos(\\frac{\\pi}{3}) = \\frac{1}{2}$，斜率区间为 $[0, 0.5]$，完全满足单输入单输出 Zames-Falb IQC 的单调与非负斜率下界条件。",
+      "explanation": "第一步推导电力系统的非线性状态空间方程：对于第 $i$ 个发电机节点，摇摆方程为\n$$Q_i \\ddot{\\theta}_i + K_i \\dot{\\theta}_i = P_{Mi} - P_{Ei},$$\n其中 $Q_i$ 为惯量系数、$K_i$ 为阻尼系数、$P_{Mi}$ 为机械功率输入、$P_{Ei}$ 为有功电功率注入。交流潮流方程为\n$$P_{Ei} = \\sum_{j=1}^n |V_i||V_j|\\big[G_{ij}\\cos(\\theta_i - \\theta_j) + S_{ij}\\sin(\\theta_i - \\theta_j)\\big].$$\n因输电线路电导 $G_{ij}$ 通常比电纳 $S_{ij}$ 小数个数量级，忽略余弦项并仅保留正弦项，在标幺化 $|V_i|=|V_j|=1$ 或将电压幅值并入有效系数 $S_{ij}$ 后，得到 $P_{Ei} = \\sum_{j=1}^n S_{ij}\\sin(\\theta_i - \\theta_j)$。为了套用系统分解形式式 1，对正弦项加减其一阶线性化项 $(\\theta_i - \\theta_j)$：\n$$P_{Ei} = \\sum_{j=1}^n S_{ij}(\\theta_i - \\theta_j) - \\sum_{j=1}^n S_{ij}\\big[(\\theta_i - \\theta_j) - \\sin(\\theta_i - \\theta_j)\\big].$$\n记加权拉普拉斯矩阵 $L$ 满足 $(L\\theta)_i = \\sum_{j=1}^n S_{ij}(\\theta_i - \\theta_j)$，将其代入摇摆方程并两边左乘 $Q_i^{-1}$：\n$$\\ddot{\\theta}_i = -\\frac{1}{Q_i}(L\\theta)_i - \\frac{K_i}{Q_i}\\dot{\\theta}_i + \\frac{1}{Q_i}P_{Mi} + \\sum_{j=1}^n \\frac{S_{ij}}{Q_i}\\big[(\\theta_i - \\theta_j) - \\sin(\\theta_i - \\theta_j)\\big].$$\n令状态向量为 $\\theta = [\\theta_1,\\dots,\\theta_n]^\\top$、$\\omega = \\dot{\\theta} = [\\omega_1,\\dots,\\omega_n]^\\top$，记 $Q = \\operatorname{diag}\\{Q_i\\}_{i=1}^n$、$K = \\operatorname{diag}\\{K_i\\}_{i=1}^n$、$P_M = [P_{M1},\\dots,P_{Mn}]^\\top$ 以及 $g_i(\\theta) = \\sum_{j=1}^n \\frac{S_{ij}}{Q_i}[(\\theta_i - \\theta_j) - \\sin(\\theta_i - \\theta_j)]$，即得论文第 6 页的状态空间模型：\n$$\\begin{bmatrix} \\dot{\\theta} \\\\ \\dot{\\omega} \\end{bmatrix} = \\underbrace{\\begin{bmatrix} 0 & I \\\\ -Q^{-1}L & -Q^{-1}K \\end{bmatrix}}_{A} \\underbrace{\\begin{bmatrix} \\theta \\\\ \\omega \\end{bmatrix}}_{x} + \\underbrace{\\begin{bmatrix} 0 \\\\ Q^{-1} \\end{bmatrix}}_{B} P_M + \\underbrace{\\begin{bmatrix} 0 \\\\ g(\\theta) \\end{bmatrix}}_{g(x)}.$$\n经典直流近似模型仅在相角差极小时令 $g(x) = 0$，忽略了全部高阶三角非线性；论文显式保留 $g(x)$ 并在光滑性裕度分析中通过 IQC 处理该项，既比直流模型更贴合真实交流物理动态，又能为大运行区间内的非线性系统生成非保守稳定证书。\n\n第二步证明残差非线性的单调性与斜率受限性质：令 $s = \\Delta\\theta_{ij} = \\theta_i - \\theta_j$，考察标量函数 $h(s) = s - \\sin s$。$h(s)$ 在 $\\mathbb{R}$ 上无限次可微，一阶导数为\n$$h'(s) = 1 - \\cos s.$$\n对于给定的最大相角差上界 $\\overline{\\theta} \\in (0, \\pi)$，当 $s \\in [-\\overline{\\theta}, \\overline{\\theta}]$ 时，余弦函数偶对称且在 $[0, \\overline{\\theta}]$ 上严格单调递减，因此\n$$\\cos(\\overline{\\theta}) \\le \\cos s \\le 1 \\implies 0 \\le 1 - \\cos s \\le 1 - \\cos(\\overline{\\theta}).$$\n任取区间 $[-\\overline{\\theta}, \\overline{\\theta}]$ 内任意两点 $s_1 \\neq s_2$，由微分中值定理，存在介于 $s_1$ 与 $s_2$ 之间的 $\\xi \\in (-\\overline{\\theta}, \\overline{\\theta})$ 使得\n$$\\frac{h(s_1) - h(s_2)}{s_1 - s_2} = h'(\\xi) = 1 - \\cos \\xi \\in \\big[0, \\, 1 - \\cos(\\overline{\\theta})\\big].$$\n这严格表明 $h(s)$ 在 $[-\\overline{\\theta}, \\overline{\\theta}]$ 上单调不减，且满足斜率受限条件 $\\alpha \\le \\frac{h(s_1)-h(s_2)}{s_1-s_2} \\le \\beta$，其中 $\\alpha = 0 \\ge 0$、$\\beta = 1 - \\cos(\\overline{\\theta})$。进一步代入论文第 6 页选定的相角差限制 $\\overline{\\theta} = \\frac{\\pi}{3}$ 即 $\\Delta\\theta_{ij} \\in [-\\frac{\\pi}{3}, \\frac{\\pi}{3}]$，算得\n$$\\beta = 1 - \\cos\\left(\\frac{\\pi}{3}\\right) = 1 - \\frac{1}{2} = 0.5,$$\n斜率受限于 $[0, 0.5]$。对照第 IV-A 节对单输入单输出 Zames-Falb IQC 的前提要求，标量函数 $h$ 不仅满足单调性和 $\\alpha \\ge 0$，而且具备奇对称性 $h(-s) = -h(s)$，因此可以直接采用单输入单输出 Zames-Falb IQC 对每个支路非线性环节进行精确、低保守性的频域与状态空间滤波刻画，并嵌入 Theorem 4.4 的 $\\underline{\\mathrm{SDP}}(P,\\lambda,\\gamma,L)$ 中。",
+      "keyTakeaway": "通过对 $\\sin(\\Delta\\theta_{ij})$ 做线性分离得到单调奇函数 $h(\\Delta\\theta_{ij}) = \\Delta\\theta_{ij} - \\sin\\Delta\\theta_{ij}$，其在 $[-\\pi/3, \\pi/3]$ 上斜率严格位于 $[0, 0.5]$，恰好满足 Zames-Falb IQC 的全部前提，使非线性交流电网可直接纳入 Theorem 4.4 认证框架。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section V · Smoothness Margin Analysis & Zames-Falb IQC",
+        "verbatimQuote": "Smoothness margin analysis: The nonlinearities in g(x) are in the form of ∆θij −sin ∆θij, where ∆θij = θi −θj represents the phase difference, which has a slope restricted to [0, 1 −cos(θ)] for ∆θij ∈[−θ, θ] and thus can be treated using the Zames-Falb IQC. In the smoothness margin analysis, we assume θ = π 3 , which requires the phase angle difference to be within [−π 3 , π 3 ].",
+        "highlightAnchors": [
+          "represents the phase difference, which has a slope",
+          "can be treated using the Zames-Falb IQC",
+          "requires the phase angle difference to be within"
+        ],
+        "highlightKeywords": [
+          "phase difference",
+          "slope restricted",
+          "Zames-Falb IQC"
+        ],
+        "image": "evidence/P33/P33-Q15.webp",
+        "fullPageImage": "pages/P33/p06.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P33-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "在电力系统分散调频案例中，论文依次采用三种策略光滑性刻画来求解式 SDP-NL，使可认证光滑性裕度 $L^\\circ$ 依次从 $0.4$ 提升至 $0.8$ 与 $1.1$。请从 Lemma 4.2 的代数结构出发完成以下分析：\n1. 证明恒等式 $\\bar{c}_{ij}^2 - c_{ij}^2 = -\\underline{b}_{ij} \\overline{b}_{ij}$；\n2. 分别针对各向同性 $\\mathcal{L}_2$ 约束式 8、引入输入稀疏性的对称界约束以及引入输出非齐次性的单侧界约束即 $[-0.1L, L]$ 或 $[-L, 0.1L]$，精确计算出各自对应的 $c_{ij}$、$\\bar{c}_{ij}$、$\\bar{c}_{ij}^2 - c_{ij}^2$ 以及单个通道 $(i,j)$ 在 $M_\\pi(\\lambda, L)$ 中的 $2 \\times 2$ 矩阵块；\n3. 结合式 SDP-NL 的负半定可行性条件，从矩阵正定项压缩与斜率符号信息注入两个维度，严格解释为何引入输入稀疏性使认证裕度翻倍至 $0.8$，进一步引入单侧偏导数带使认证裕度扩展至 $1.1$。",
+      "answer": "1. 由 $c_{ij} = \\frac{1}{2}(\\underline{b}_{ij} + \\overline{b}_{ij})$ 与 $\\bar{c}_{ij} = \\frac{1}{2}(\\overline{b}_{ij} - \\underline{b}_{ij})$，利用平方差公式直接得 $\\bar{c}_{ij}^2 - c_{ij}^2 = (\\bar{c}_{ij} - c_{ij})(\\bar{c}_{ij} + c_{ij}) = (-\\underline{b}_{ij})(\\overline{b}_{ij}) = -\\underline{b}_{ij}\\overline{b}_{ij}$。\n2. 三种约束下通道参数如下：\n- 各向同性式 8：不区分通道稀疏性与方向，全通道统一施加上界 $L$，等价对角矩阵为 $\\operatorname{diag}(L^2 I_n, -I_m)$，对输入分量施加正项 $L^2$ 且交叉项为 0；\n- 输入稀疏对称界：对未通信通道 $(i,j)$ 设 $\\underline{b}_{ij} = \\overline{b}_{ij} = 0$，得 $c_{ij} = \\bar{c}_{ij} = 0$ 且 $q_{ij} \\equiv 0$；对有效通信通道设 $\\underline{b}_{ij} = -L, \\overline{b}_{ij} = L$，得 $c_{ij} = 0, \\bar{c}_{ij} = L, \\bar{c}_{ij}^2 - c_{ij}^2 = L^2$，对应 $2\\times 2$ 块为 $\\lambda_{ij}\\begin{bmatrix} L^2 & 0 \\\\ 0 & -1 \\end{bmatrix}$；\n- 输入稀疏加输出非齐次单侧界：当有效通道表现为正偏导数趋势即区间 $[-0.1L, L]$ 时，$c_{ij} = 0.45 L, \\bar{c}_{ij} = 0.55 L, \\bar{c}_{ij}^2 - c_{ij}^2 = 0.1 L^2$，对应块为 $\\lambda_{ij}\\begin{bmatrix} 0.1 L^2 & 0.45 L \\\\ 0.45 L & -1 \\end{bmatrix}$；负偏导数趋势 $[-L, 0.1L]$ 时 $c_{ij} = -0.45 L, \\bar{c}_{ij} = 0.55 L, \\bar{c}_{ij}^2 - c_{ij}^2 = 0.1 L^2$，对应块为 $\\lambda_{ij}\\begin{bmatrix} 0.1 L^2 & -0.45 L \\\\ -0.45 L & -1 \\end{bmatrix}$。\n3. 在式 SDP-NL 的负半定可行性条件中，$M_\\pi(\\lambda, L)$ 的左上正对角项 $\\sum_i \\lambda_{ij}(\\bar{c}_{ij}^2 - c_{ij}^2)$ 与耗散项 $\\underline{A}^\\top P + P \\underline{A}$ 相互抗衡。引入输入稀疏性直接剔除了大量不存在的跨节点反馈路径，避免了在左上块中为缺失连接累加冗余正项 $\\lambda_{ij} L^2$，从而将可行裕度由 $0.4$ 翻倍至 $0.8$；进一步引入单侧梯度界后，左上正对角系数由 $L^2$ 骤降为原来的 $1/10$ 即 $0.1 L^2$，同时非 0 交叉项 $\\pm 0.45\\lambda_{ij} L$ 将有效反馈极性注入耦合块，使得 SDP 能够以更低保守性认证高达 $L^\\circ = 1.1$ 的光滑性裕度。",
+      "explanation": "第一步证明核心代数恒等式 $\\bar{c}_{ij}^2 - c_{ij}^2 = -\\underline{b}_{ij}\\overline{b}_{ij}$：依据 Lemma 4.2 的定义，区间 $[\\underline{b}_{ij}, \\overline{b}_{ij}]$ 的中点与半宽为\n$$c_{ij} = \\frac{\\underline{b}_{ij} + \\overline{b}_{ij}}{2}, \\qquad \\bar{c}_{ij} = \\overline{b}_{ij} - c_{ij} = \\frac{\\overline{b}_{ij} - \\underline{b}_{ij}}{2}.$$\n由平方差分解：\n$$\\bar{c}_{ij}^2 - c_{ij}^2 = (\\bar{c}_{ij} - c_{ij})(\\bar{c}_{ij} + c_{ij}) = \\left(\\frac{\\overline{b}_{ij} - \\underline{b}_{ij} - \\underline{b}_{ij} - \\overline{b}_{ij}}{2}\\right)\\left(\\frac{\\overline{b}_{ij} - \\underline{b}_{ij} + \\underline{b}_{ij} + \\overline{b}_{ij}}{2}\\right) = (-\\underline{b}_{ij})\\overline{b}_{ij} = -\\underline{b}_{ij}\\overline{b}_{ij}.$$\n该恒等式也可从因式分解形式 $(\\delta_{ij} - \\underline{b}_{ij})(\\overline{b}_{ij} - \\delta_{ij}) \\ge 0$ 直接印证：展开即得 $-\\underline{b}_{ij}\\overline{b}_{ij} + (\\underline{b}_{ij} + \\overline{b}_{ij})\\delta_{ij} - \\delta_{ij}^2 \\ge 0$，与式 22 完全一致。\n\n第二步逐一计算三种光滑性约束的显式矩阵块：\n1. 各向同性 $\\mathcal{L}_2$ 约束式 8：矩阵固定为 $\\begin{bmatrix} L^2 I_n & 0 \\\\ 0 & -I_m \\end{bmatrix}$，相当于用单一标量乘子约束全耦合输入输出，既允许并不存在的跨节点反馈通道以增益 $L$ 扰动系统，也无法利用各通道梯度方向。\n2. 仅引入输入稀疏性的对称界约束：在星形互联结构下，若智能体 $i$ 未接收观测分量 $j$，令 $\\underline{b}_{ij} = \\overline{b}_{ij} = 0$，于是 $c_{ij} = 0$、$\\bar{c}_{ij} = 0$、$q_{ij} = 0$，该对通道从约束和信号空间中彻底消去；若智能体 $i$ 使用了观测 $j$，令 $\\underline{b}_{ij} = -L, \\overline{b}_{ij} = L$，算得 $c_{ij} = 0$、$\\bar{c}_{ij} = L$、$\\bar{c}_{ij}^2 - c_{ij}^2 = -(-L)(L) = L^2$，对应式 22 加权后的 $2\\times 2$ 矩阵块为\n$$\\lambda_{ij} \\begin{bmatrix} L^2 & 0 \\\\ 0 & -1 \\end{bmatrix}, \\qquad \\lambda_{ij} \\ge 0.$$\n3. 同时引入输入稀疏性与输出非齐次性单侧界：论文第 6 页在学习早期，即仅经数次迭代且此时智能体 Lipschitz 常数远低于 Theorem 4.4 已认证安全值 $0.8$ 时，观测到各智能体对特定观测的偏导数主要呈单侧分布，在 $\\pm 0.1$ 容差带内始终位于 $[-0.1, 1]$ 或 $[-1, 0.1]$ 区间，按 $L$ 缩放后为 $[-0.1L, L]$ 或 $[-L, 0.1L]$；原文第 6 页右栏一处排版将上下界符号记反，实际数学下界为 $-0.1L$、上界为 $L$。\n- 当正趋势通道满足 $\\underline{b}_{ij} = -0.1 L, \\overline{b}_{ij} = L$ 时：\n$$c_{ij} = \\frac{-0.1 L + L}{2} = 0.45 L, \\quad \\bar{c}_{ij} = L - 0.45 L = 0.55 L, \\quad \\bar{c}_{ij}^2 - c_{ij}^2 = (0.55^2 - 0.45^2)L^2 = (0.3025 - 0.2025)L^2 = 0.1 L^2,$$\n对应的加权 $2\\times 2$ 块为\n$$\\lambda_{ij} \\begin{bmatrix} 0.1 L^2 & 0.45 L \\\\ 0.45 L & -1 \\end{bmatrix}.$$\n- 当负趋势通道满足 $\\underline{b}_{ij} = -L, \\overline{b}_{ij} = 0.1 L$ 时：$c_{ij} = -0.45 L$、$\\bar{c}_{ij} = 0.55 L$、$\\bar{c}_{ij}^2 - c_{ij}^2 = 0.1 L^2$，对应矩阵块非对角元变为 $-0.45 L$。\n\n第三步从式 SDP-NL 可行性机理阐释裕度由 $0.4$ 跃升至 $0.8$ 与 $1.1$ 的原因：在式 SDP-NL 中，矩阵整体要求负半定，左上块由稳定线性动态产生的负定耗散项 $\\underline{A}^\\top P + P\\underline{A}$ 必须压制 $M_\\pi(\\lambda, L)$ 注入的正对角项 $\\operatorname{diag}\\left\\{\\sum_i \\lambda_{ij}(\\bar{c}_{ij}^2 - c_{ij}^2)\\right\\}$ 以及 $\\frac{1}{\\gamma}I_n$ 与 IQC 项。第一层跃升即裕度由 $0.4$ 提升至 $0.8$，源于输入稀疏性消去了绝大部分不存在的通信链路并允许对每条有效链路独立优化乘子 $\\lambda_{ij} \\ge 0$，不再为稀疏矩阵的 0 元素虚增最坏情形扰动能量；第二层跃升即裕度由 $0.8$ 提升至 $1.1$，则源于两重代数效应：一是单侧界把左上块削弱负半定性的正对角系数从 $L^2$ 锐减十倍至 $0.1 L^2$，显著拓宽了负半定可行域；二是非 0 交叉项 $c_{ij} = \\pm 0.45 L$ 在 $(x_G, q)$ 耦合块中显式传达了控制反馈的真实增减极性，使 SDP 得以利用正确的负反馈阻尼方向，而不是防范方向相反的假想失稳控制器，从而将可认证光滑性裕度进一步推高至 $1.1$。",
+      "keyTakeaway": "代数恒等式 $\\bar{c}_{ij}^2 - c_{ij}^2 = -\\underline{b}_{ij}\\overline{b}_{ij}$ 直观揭示了降低保守性的数学机制：单侧偏导数区间 $[-0.1L, L]$ 将 SDP 左上正对角系数缩减为对称区间 $[-L, L]$ 的 $1/10$，同时借助 $c_{ij} = \\pm 0.45L$ 保留了关键的反馈极性信息。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section V · Output Non-Homogeneity Margin Extension",
+        "verbatimQuote": "With a band of ±0.1, the partial gradients remain within either [−0.1, 1] or [−1, 0.1] throughout the learning process. This information is revealed at the early stage, typically after several iterations, when the Lipschitz constants of the agents are far less than 0.8 (the certiﬁcate provided by Theorem 4.4). When we incorporate this characterization into the partial gradient bounds (e.g., bij = −0.1L and bij = L for each agent i that exhibits a positive gradient with respect to observation j), we can extend the certiﬁcate up to 1.1, as shown in Fig. 3.",
+        "highlightAnchors": [
+          "throughout the learning process",
+          "revealed at the early stage, typically after several iterations",
+          "can extend the"
+        ],
+        "highlightKeywords": [
+          "band of ±0.1",
+          "far less than 0.8",
+          "up to 1.1"
+        ],
+        "image": "evidence/P33/P33-Q16.webp",
+        "fullPageImage": "pages/P33/p06.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P33-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 V 节 IEEE 39 节点新英格兰电力系统多智能体强化学习实验的配置与回报设定，下列哪一项陈述完全符合原文？",
+      "options": [
+        {
+          "key": "A",
+          "text": "实验采用全连通通信拓扑，每台发电机均接收全部 39 个节点的相角与频率信息；未知二次回报对每个状态变量平方赋权 $0.1$，对每个控制输入平方赋权 $10$。"
+        },
+        {
+          "key": "B",
+          "text": "系统在星形互联信息结构下运行，每台发电机控制器 $P_{Mi}$ 为以观测相角和频率为输入的神经网络；未知二次回报对每个状态变量 $x$ 的平方赋权 $10$、对每个控制输入平方赋权 $0.1$；由于初始状态允许在较大运行区域 $[-0.5, 0.5]$ 内变化且不假定已知真实回报函数，因此无法采用文献 [30] 与 [31] 的线性分布式控制器设计方法。"
+        },
+        {
+          "key": "C",
+          "text": "实验假定精确已知二次代价函数矩阵且将初始状态限制在 $[-0.05, 0.05]$ 极小邻域内，直接采用文献 [30] 的凸松弛算法作为强化学习训练器。"
+        },
+        {
+          "key": "D",
+          "text": "每次策略优化迭代仅包含 $10$ 次独立策略评估，总计 $200$ 次迭代仅相当于真实电力系统 $25$ 秒运行数据，且不使用任何标称控制器作为对比基准。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "对照论文第 5 页与第 6 页第 V 节实验设定：\n1. 基准对象为图 2 所示采用星形互联信息结构的 IEEE 39 节点新英格兰电力系统，包含 G1 至 G10 共 10 台发电机，每台发电机仅能与提前指定的地理分散对应节点共享转子角和频率信息，选项 A 中全连通描述错误。\n2. 在多智能体强化学习设置中，每个机械功率控制器 $P_{Mi}$ 为神经网络，以观测到的相角与频率为输入决定节点 $i$ 的机械功率注入；未知回报为二次函数，对每个状态变量 $x$ 的平方赋予权重 $10$，对每个控制输入的平方赋予权重 $0.1$，选项 A 将两组权重颠倒。\n3. 论文明确说明，由于目标是设计允许初始状态在较大运行区域 $-0.5$ 至 $0.5$ 之间变化的通用控制器，并且不假设知晓真实回报函数，文献 [30] 与 [31] 提出的线性分布式控制器设计方法无法使用，选项 C 错误。\n4. 训练采用带自然梯度的 TRPO 作为基线并对比 SP 与 HT 方法，每次迭代包含 $100$ 次独立策略评估，部署于实际电力系统时对应约 $25$ 分钟数据量，所有方法在 $150$ 次迭代后性能显著提升，且与标称控制器做了定量代价对比，选项 D 错误。综上选项 B 正确。",
+      "keyTakeaway": "电力系统案例的核心设定为星形通信结构、状态平方权 $10$ 与控制平方权 $0.1$ 的未知二次回报、$[-0.5, 0.5]$ 大初始运行区，以及每轮 100 次评估对应 25 分钟真实电网数据的训练预算。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section V · Policy Gradient Reinforcement Learning Setup",
+        "verbatimQuote": "In this experiment, the unknown reward is a quadratic function that weighs the square of each state variable x by 10 and the square of each control input by 0.1. Since we aim at designing a generic controller that allows the initial state to vary in a large operating region (between -0.5 and 0.5), and we do not assume the knowledge of the true reward, the methods proposed in [30], [31] for linear distributed controller design cannot be employed. We employ TRPO [19] with natural gradient [20] as the baseline, in addition to smooth RL methods with SP and HT in Sec. III.",
+        "highlightAnchors": [
+          "unknown reward is a quadratic function that weighs",
+          "vary in a large operating region",
+          "linear distributed controller design cannot be employed"
+        ],
+        "highlightKeywords": [
+          "state variable x by 10",
+          "control input by 0.1",
+          "between -0.5 and 0.5"
+        ],
+        "image": "evidence/P33/P33-Q17.webp",
+        "fullPageImage": "pages/P33/p06.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P33-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合论文第 6 页与第 7 页的图 3、图 4、图 5 与图 6，全面总结并定量分析该电力系统非线性分散调频实验的四组核心结果：包括三类光滑性约束的认证 $\\mathcal{L}_2$ 增益与裕度对比、不同深度神经网络与正则化方法的学习回报轨迹、标称控制器与 RL 神经网络的动态调节性能与控制代价对比，以及训练全程 Lipschitz 常数监控结果。",
+      "answer": "1. 图 3 光滑性裕度与认证 $\\mathcal{L}_2$ 增益对比：随着策略 Lipschitz 常数增大，认证 $\\mathcal{L}_2$ 增益 $\\gamma$ 递增并在极限处发散；传统 $\\mathcal{L}_2$ 约束式 8 仅能认证至 $0.4$，结合星形输入稀疏性后式 SDP-NL 认证裕度翻倍至 $0.8$，再结合早期观测到的单侧偏导数非齐次界后认证裕度进一步扩大至 $1.1$，且在同一 $L$ 下后两者给出的认证 $\\mathcal{L}_2$ 增益更低。\n2. 图 4 学习回报轨迹对比：对比每隐藏层含 3 个神经元的 1 层神经网络基线 TRPO、5 层神经网络加 SP、1 层神经网络加 SP 以及 1 层神经网络加 HT 共 4 种方案，每 10 次迭代绘制滑动平均回报。采用光滑性惩罚 SP 的方案在初期展现出更高的学习速率，所有方案在 150 次迭代后均取得显著回报提升，其中每次迭代包含 100 次独立策略评估，对应真实电力系统约 25 分钟运行数据。\n3. 图 5 闭环动态响应与代价对比：在 0 至 18 秒时域仿真中展示 10 台发电机 G1 至 G10 的状态 $\\theta_i, \\omega_i$ 与机械功率动作 $P_{Mi}$ 曲线；相比标称控制器代价 $50.8$，强化学习神经网络控制器显著加快了电网相角与频率的镇定速度，总控制代价降至 $23.9$，降幅约 $53.0\\%$。\n4. 图 6 在线稳定性监控结果：记录了 200 次迭代过程中 G1 至 G10 全部 10 个智能体策略的 Lipschitz 常数演化轨迹；在硬阈值 HT 机制约束下，全部 10 台发电机策略的 Lipschitz 常数在探索学习与最终部署全程均严格保持在认证裕度灰带之下，实现了端到端稳定认证。",
+      "explanation": "第一步分析图 3 的光滑性裕度与认证 $\\mathcal{L}_2$ 增益特性：图 3 横轴为强化学习策略的 Lipschitz 常数，纵轴为 Definition 1.1 中对应的认证 $\\mathcal{L}_2$ 增益 $\\gamma$，共绘出三条曲线分别对应标准 $\\mathcal{L}_2$ 约束式 8、输入稀疏性约束以及输入稀疏性加输出非齐次性约束。定量结果表明：仅使用式 8 时，认证上界在 $L = 0.4$ 处迅速趋于无穷；引入分散控制固有的星形输入稀疏性后，式 SDP-NL 可认证的 Lipschitz 常数上界提升至 $0.8$，达到式 8 的两倍；进一步结合学习初期即可辨识的单侧偏导数非齐次范围 $[-0.1, 1]$ 与 $[-1, 0.1]$ 后，认证裕度拓展至 $1.1$。这验证了 Lemma 4.2 的结构化二次约束能够以显著更低的保守性为实际神经网络提供充裕的优化空间。\n\n第二步分析图 4 的多架构强化学习训练轨迹：实验以带自然梯度的 TRPO 为基础算法，在每个隐藏层包含 3 个神经元的网络规模下对比了 1 层神经网络基线、5 层神经网络结合 SP、1 层神经网络结合 SP 以及 1 层神经网络结合 HT 四条每 10 轮滑动平均回报曲线，横轴覆盖 0 至 200 次迭代，纵轴回报由约 $-55$ 升至 $-40$ 以上。实验现象显示：引入光滑性惩罚 SP 的策略，包括 1 层与 5 层深度网络，在初始阶段具有更高的学习速率；所有方法在 150 次迭代之后均显著改善了闭环性能；按每次迭代执行 100 次独立策略评估折算，每轮数据量相当于真实电网运行 25 分钟，体现出面向实际系统的实用数据效率。\n\n第三步分析图 5 的闭环瞬态响应与控制代价对比：图 5 给出 0 至 18 秒内 10 台发电机 G1 至 G10 的相角与频率状态轨迹以及机械功率输入轨迹，子图 a 与 b 对应标称控制器，子图 c 与 d 对应强化学习得到的神经网络控制器。在相同初始扰动下，神经网络策略产生了更敏捷的机械功率调节动作，使所有节点的转子角和频率比标称控制器更快回到平衡点；定量代价由标称控制器的 $50.8$ 大幅下降至神经网络控制器的 $23.9$，相对下降了 $\\frac{50.8 - 23.9}{50.8} \\approx 53.0\\%$，表明在满足光滑性约束的同时策略性能并未受损，反而大幅超越经典线性设计。\n\n第四步分析图 6 的在线 Lipschitz 常数监测与全阶段认证：图 6 追踪了 200 次训练迭代期间 G1 至 G10 全部 10 个分布式智能体策略的 Lipschitz 常数变化，图中灰色带标示出离线计算得到的认证光滑性裕度。在硬阈值 HT 作用下，当任一智能体策略光滑度逼近阈值时即被逐层权重缩放拉回，使全部 10 条曲线在探索学习期和部署期始终位于认证裕度下方，从而提供了无间断的确定性有限 $\\mathcal{L}_2$ 增益稳定性证书。",
+      "keyTakeaway": "四组实验图构成完整实证链条：图 3 验证结构化二次约束将认证裕度由 $0.4$ 拓宽至 $0.8$ 与 $1.1$，图 4 验证 SP 加速前期学习且适配 5 层深度网络，图 5 验证代价由 $50.8$ 降至 $23.9$，图 6 验证 HT 在探索与部署全周期锁住全部 10 台发电机的稳定认证。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section V · Learning Performance & Stability Certification",
+        "verbatimQuote": "The reward trajectories are shown in Fig. 4. The SP method has higher initial learning rates, and all methods signiﬁcantly improve the performance after 150 iterations (each iteration includes 100 independent policy evaluations, which amounts to 25 minutes of data if deployed in real power systems). The learned policy demonstrates faster stabilization of power grid frequencies compared to the nominal (cost 23.9 for neural network versus 50.8 for nominal controller). More importantly, we are able to certify stability of the policies throughout the exploration and deployment phases by monitoring the Lipschitz constants (Fig. 6 demonstrates the case of HT).",
+        "highlightAnchors": [
+          "The reward trajectories are shown in",
+          "each iteration includes 100 independent policy evaluations",
+          "throughout the exploration and deployment phases by monitoring"
+        ],
+        "highlightKeywords": [
+          "150 iterations",
+          "cost 23.9 for neural network versus 50.8 for nominal controller",
+          "monitoring the Lipschitz constants"
+        ],
+        "image": "evidence/P33/P33-Q18.webp",
+        "fullPageImage": "pages/P33/p06.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P33-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 VI 节结论部分，作者明确总结了所提稳定性认证方法的适用对象与实证效果，并指出该研究成果与哪一前沿神经网络研究领域存在并行对应关系？",
+      "options": [
+        {
+          "key": "A",
+          "text": "方法基于以 Lipschitz 常数衡量的通用光滑性刻画，适用于包括深度神经网络在内的一大类非线性控制器，电力系统调频评估证明其性能大幅超越标称控制器且保持强稳定证书；该研究结果与神经网络针对对抗数据注入的安全性与鲁棒性研究相互平行。"
+        },
+        {
+          "key": "B",
+          "text": "方法仅能用于单层线性感知机策略，在电力系统调频中性能略逊于标称控制器但换取了安全性；该研究结果主要与自然语言处理中的大规模无监督词向量预训练研究相互平行。"
+        },
+        {
+          "key": "C",
+          "text": "方法完全依赖实时在线更新系统拉普拉斯矩阵的精确辨识值，论文在结论中主张放弃 Lipschitz 连续性约束并全面转向离散表格型 Q 学习。"
+        },
+        {
+          "key": "D",
+          "text": "结论指出当前方法已经彻底消除了所有模型结构前提，无需任何被控对象提前线性化或 IQC 刻画即可认证任意未知黑箱物理环境的全局稳定性。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "查阅论文第 7 页第 VI 节结论原文：作者总结提出了一种针对实际动力系统中强化学习稳定性进行认证的方法，其分析基于以 Lipschitz 常数衡量的通用光滑性刻画，适用于一大类非线性控制器包括深度神经网络；分散式电力系统频率调节的数值评估证实，学习得到的策略在维持强稳定性证书的同时在性能上显著超越标称控制器；作者在结论末句明确指出，该研究结果与神经网络抵御对抗数据注入的安全性及鲁棒性研究相平行，同时摘要末句也指出该研究为鲁棒 Lipschitz 连续策略学习开辟了新方向。选项 B、C、D 均与原文结论不符，故选项 A 正确。",
+      "keyTakeaway": "论文结论概括了以 Lipschitz 光滑性认证深度神经网络策略稳定性的普适性与电力系统实证优势，并明确将其与神经网络抵御对抗数据注入的安全鲁棒性研究建立并行联系。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section VI · Conclusion",
+        "verbatimQuote": "We proposed a method to certify stability of reinforcement learning in real-world dynamical systems. The analysis is based on a general characterization of smoothness measured by Lipschitz constants, and is applicable to a large class of nonlinear controllers such as (deep) neural networks. A numerical evaluation on decentralized power grid frequency regulation demonstrated that the learned policies signiﬁcantly surpass nominal controllers in performance while maintaining strong stability certiﬁcates. The results are parallel to the study of security and robustness of neural networks to adversarial data injections.",
+        "highlightAnchors": [
+          "proposed a method to certify stability of",
+          "large class of nonlinear controllers such as",
+          "parallel to the study of security and robustness"
+        ],
+        "highlightKeywords": [
+          "smoothness measured by Lipschitz constants",
+          "strong stability certiﬁcates",
+          "adversarial data injections"
+        ],
+        "image": "evidence/P33/P33-Q19.webp",
+        "fullPageImage": "pages/P33/p07.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P33-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "综合论文第 VI 节结论、摘要以及正文各节给出的前提条件，系统回答以下三个问题：\n1. 总结该论文在理论与数值实证两方面取得的核心结论；\n2. 客观梳理该方法在理论前提与实际应用中的主要限制条件；\n3. 阐述论文明确提出的两个未来研究方向，并从 Lipschitz 光滑性与有限 $\\mathcal{L}_2$ 增益的角度分析其与神经网络对抗数据注入鲁棒性研究之间的内在控制理论联系。",
+      "answer": "1. 核心结论：理论层面建立了基于 Lipschitz 光滑性裕度与拟凸半正定规划的强化学习稳定性认证体系，无需读取深度神经网络精确权重即可覆盖线性与含 IQC 不确定性的非线性动力系统；实证层面在 IEEE 39 节点电网非线性分散调频中证明，借助输入稀疏性与输出非齐次性可将裕度提升至 $1.1$，且所学神经网络策略以 $23.9$ 对 $50.8$ 的控制代价显著超越标称控制器，同时在探索与部署全周期维持严格稳定认证。\n2. 理论与实际限制条件：第一，被控对象需能分解为已知线性时不变部分 $(A, B)$ 加可由稳定动态 IQC $(\\Psi, M_g)$ 刻画的非线性或不确定部分 $g_t$，并且假定存在能镇定系统的分布式标称控制器；第二，稳定性证书建立在局部运行区域 $B$ 如电网相角差 $[-\\pi/3, \\pi/3]$、反馈互联适定性以及有限能量探索激励 $e \\in \\mathcal{L}_2$ 的前提下；第三，最高裕度 $1.1$ 所依赖的单侧偏导数非齐次区间 $[-0.1, 1]$ 或 $[-1, 0.1]$ 源自训练初期的经验观测，而不是事前完全不依赖训练过程的纯解析上界；第四，策略在执行硬阈值逐层缩放时需要在线估计或上界化多层神经网络的 Lipschitz 常数，而精确计算深度网络 Lipschitz 常数自身存在保守度与计算权衡。\n3. 未来方向与内在联系：论文在摘要与结论中明确提出两条展望，一是推进鲁棒 Lipschitz 连续策略学习，二是将稳定性认证结果与神经网络抵御对抗数据注入的安全鲁棒性研究相衔接。二者在数学上共享同一核心机制：输入输出 Lipschitz 常数限制了微小观测扰动或对抗数据注入经神经网络放大到控制动作的幅度，而闭环有限 $\\mathcal{L}_2$ 增益进一步保证此类有界能量扰动在经由物理动力系统反馈循环后不会诱发状态发散，从而将静态机器学习中的对抗鲁棒性自然延伸为动态闭环控制系统的安全稳定性。",
+      "explanation": "第一步系统归纳全文的理论与实证结论：\n1. 理论结论：论文证明了策略光滑性即 Lipschitz 常数上界是认证实际动力系统中强化学习稳定性的关键控制理论性质。通过引入带中间变量 $q$ 的局部偏导数二次约束 Lemma 4.2，并在耗散理论框架下分别建立线性规划式 16 与非线性增广规划式 SDP-NL，作者给出了无需访问学习控制器具体参数的通用认证工具，适用于包括深度神经网络在内的一大类非线性控制器。\n2. 实证结论：在 NP 难的非线性分散电力系统调频任务中，所提结构化二次约束将认证光滑性裕度由标准 $\\mathcal{L}_2$ 约束的 $0.4$ 依次提高至 $0.8$ 与 $1.1$；配合 SP 与 HT 的 TRPO 策略在探索和部署两阶段均保持在认证安全裕度内，且将稳态与瞬态综合代价由标称控制器的 $50.8$ 降低到 $23.9$。\n\n第二步客观梳理全文显式或隐式依赖的限制条件：\n1. 系统分解与 IQC 建模前提：尽管策略学习自身是无模型的，但离线计算光滑性裕度 $L^\\circ$ 仍需要被控对象的线性部分 $(A, B)$ 以及对非线性不确定项 $g_t$ 的有效 IQC 描述 $(\\Psi, M_g)$；在电网案例中，论文第 6 页明确假定了可由 $\\mathcal{H}_\\infty$ 综合设计的稳定分布式标称控制器的存在，且将其设计置于研究工作之外。\n2. 运行区域与信号前提：Theorem 4.3 与 Theorem 4.4 均要求反馈互联适定、局部偏导数界在状态区域 $B$ 上成立，例如电网案例须限定支路相角差 $\\Delta\\theta_{ij} \\in [-\\pi/3, \\pi/3]$ 以保证 Zames-Falb 斜率限制有效；同时探索激励 $e(t)$ 须满足有限能量条件 $e \\in \\mathcal{L}_2$。\n3. 输出非齐次性的经验依赖：将认证裕度从 $0.8$ 推高至 $1.1$ 依赖在学习早期数轮迭代后观测到单侧偏导数落入 $[-0.1, 1]$ 或 $[-1, 0.1]$ 容差带，这需要在线监测确认并在违背时回退或重算证书。\n4. 深度网络 Lipschitz 常数估计精度：在线应用硬阈值 HT 缩放与实时稳定性监控时，需要持续计算或紧致上界化深度神经网络的 Lipschitz 常数 $L(\\pi_\\theta)$，若上界估计过于宽松则可能过早触发权重缩放并限制策略表达能力。\n\n第三步阐述两大未来展望及其与对抗鲁棒性的深层联系：\n1. 鲁棒 Lipschitz 连续策略学习，源自摘要末句：将显式 Lipschitz 上界约束更紧密地融入策略网络结构设计、梯度优化与多智能体协同学习中，在兼顾高回报与严格稳定证书的前提下减少硬阈值缩放带来的策略失真，并推广至更广泛的物理控制任务与更一般的不确定 IQC 类。\n2. 与神经网络抵御对抗数据注入安全鲁棒性研究的并行联系，源自第 VI 节末句：在对抗机器学习如文献 [5] 与 [22] 中，神经网络的局部或全局 Lipschitz 常数直接决定了输入端微小对抗扰动 $\\delta y$ 导致输出预测偏差 $\\|\\pi(y+\\delta y)-\\pi(y)\\| \\le L\\|\\delta y\\|$ 的最坏放大倍数；将该机制放入连续时间反馈闭环后，传感器对抗数据注入或探索激励 $e(t)$ 会经控制器与物理对象 $G$ 反复循环放大。该论文给出的光滑性裕度 $L^\\circ$ 与有限 $\\mathcal{L}_2$ 增益上界 $\\gamma$ 恰好刻画了闭环系统承受能量有界对抗输入或探索激励的能力，把开环静态神经网络的对抗鲁棒性度量升级为动态物理闭环的输入输出稳定性认证，为面向安全关键基础设施的对抗鲁棒深度强化学习奠定了统一的控制理论基础。",
+      "keyTakeaway": "论文不仅以光滑性裕度连接了深度强化学习与经典 IQC 耗散理论，还指出了鲁棒 Lipschitz 策略学习以及与神经网络对抗数据注入鲁棒性深度融合的后续研究路径，同时也需正视系统 IQC 建模、局部运行域与在线 Lipschitz 估计精度等实际限制。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Abstract · Outlook on Robust Lipschitz Policy Learning",
+        "verbatimQuote": "Numerical evaluation on nonlinear and decentralized frequency control for large-scale power grids demonstrates that the smoothness margin can certify stability during both exploration and deployment for (deep) neural-network policies, which substantially surpass nominal controllers in performance. The study opens up new opportunities for robust Lipschitz continuous policy learning.",
+        "highlightAnchors": [
+          "Numerical evaluation on nonlinear and decentralized",
+          "during both exploration and deployment for",
+          "opens up new opportunities for robust Lipschitz"
+        ],
+        "highlightKeywords": [
+          "exploration and deployment",
+          "substantially surpass nominal controllers",
+          "robust Lipschitz continuous policy learning"
+        ],
+        "image": "evidence/P33/P33-Q20.webp",
+        "fullPageImage": "pages/P33/p01.webp",
+        "highlightLines": 7
+      }
+    }
+  ]
+}

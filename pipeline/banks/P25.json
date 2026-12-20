@@ -1,0 +1,868 @@
+{
+  "paperId": "P25",
+  "code": "P25",
+  "order": 25,
+  "title": "Decentralized Tracking Optimization Control for Partially Unknown Fuzzy Interconnected Systems via Reinforcement Learning Method",
+  "titleZh": "基于强化学习方法的部分未知模糊互联系统分散跟踪优化控制",
+  "authors": "Kun Zhang, Huaguang Zhang, Yunfei Mu, and Chong Liu",
+  "year": 2021,
+  "venue": "IEEE Transactions on Fuzzy Systems",
+  "venueShort": "TFS",
+  "volIssuePages": "Vol. 29, No. 4, pp. 917-926, April 2021",
+  "doi": "10.1109/TFUZZ.2020.2966418",
+  "url": "https://ieeexplore.ieee.org/document/8957627/",
+  "pdfFilename": "25 Zhang et al. - 2021 - TFS - Decentralized Tracking Optimization Control for Partially Unknown Fuzzy Interconnected Systems.pdf",
+  "pageCount": 10,
+  "tags": [
+    "T-S模糊互联系统",
+    "分散最优跟踪控制",
+    "预补偿增广系统",
+    "并行积分强化学习",
+    "博弈代数黎卡提方程",
+    "双机械臂协同跟踪"
+  ],
+  "summaryZh": "该论文针对系统矩阵部分未知的连续时间高木-关野模糊互联系统，提出了面向有界或非渐近稳定参考轨迹的分散最优跟踪控制方案。方法利用预补偿技术将实际反馈控制律重构为由虚拟控制驱动的补偿器动力学，进而构建增广模糊互联跟踪系统，解决了常规最优跟踪控制在非渐近稳定参考轨迹下控制量不趋于零导致性能指标发散失效的问题，并移除了对控制输入矩阵可逆及控制量拆分求解的苛刻要求。随后结合零和博弈性能指标、平行分布补偿结构与积分强化学习方法，设计了无需精确系统矩阵与输入矩阵的并行积分强化学习算法，借助引理 1、引理 2 与定理 1、定理 2 严格证明了算法迭代收敛至博弈代数黎卡提方程最优解以及闭环系统的渐近稳定与 $L_2$ 增益抗扰性能。最后在双机械臂协同跟踪周期谐波正弦参考轨迹的仿真实验中验证了算法的参数收敛性与跟踪有效性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "强化学习与自适应动态规划可克服传统动态规划的维数灾难，但在大型模糊互联跟踪控制中的工程应用仍处于起步阶段",
+        "面对有界或非渐近稳定参考轨迹，传统最优跟踪控制中的状态反馈控制无法收敛至零，导致常规二次型性能指标趋于无穷而失效",
+        "既有标准最优跟踪解将控制输入拆分为稳态控制与收敛反馈控制两部分，且依赖严苛的完全已知模型与矩阵可逆前提",
+        "四项核心贡献：提出面向部分未知互联系统的并行积分强化学习跟踪算法、基于预补偿与增广重构新模糊跟踪系统、移除标准最优跟踪解严苛前提与控制拆分、摆脱求解过程中系统矩阵的精确要求与反复传输"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P3",
+      "keyPoints": [
+        "由 $K$ 个互联子系统构成的高木-关野模糊系统式 1 至式 3，前提变量 $\\theta_k(t)$ 已知且模糊基函数满足非负归一性",
+        "结构前提：$(A_k^i, B_k^i)$ 可镇定、$(A_k^i, Q)$ 可检测、$Q > 0$，动态矩阵 $A_k^i$、$B_k^i$ 与互联矩阵 $F_k^l$ 均未知，控制律满足 $u_k = L_k x_k$ 并利用摩尔-彭罗斯伪逆写作 $x_k = \\breve{L}_k u_k$",
+        "指令发生器式 4 与跟踪误差式 5，注释 1 说明参考轨迹只需有界或李雅普诺夫稳定而不必渐近稳定",
+        "既有标准最优跟踪解式 6 与式 7 的三项严苛前提、注释 2 揭示的失效机理以及建模中对模糊隶属函数事前知识的要求"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P6",
+      "keyPoints": [
+        "跟踪误差动力学式 8、预补偿器动力学式 9 及增广状态向量 $z_k \\in \\mathbb{R}^{2n+Km}$，构建增广模糊跟踪子系统式 10 与式 11 并放宽文献 23 对互联项的欧几里得范数有界假设",
+        "性能指标式 12、定义 1 的 $L_2$ 增益 $H_\\infty$ 抗扰条件式 13、平行分布补偿控制规则式 14、极小极大最优值函数式 15、鞍点均衡式 16、最优策略式 17 与式 18、博弈代数黎卡提方程式 19 与式 20、全局模糊控制律式 21 及注释 3",
+        "基于模型的算法 1 式 22 与式 23 的局限，以及面向部分未知系统的并行积分强化学习算法 2 式 24 至式 26",
+        "部分未知信息结构分析：仅依赖性能权矩阵、人为预装矩阵 $\\mathfrak{I}_5$ 与模糊基函数 $h_i(\\theta_k(t))$，无需原系统矩阵 $A_k^i$ 和 $B_k^i$"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P5-P7",
+      "keyPoints": [
+        "引理 1：对称正定矩阵 $X_1, X_2$ 存在非退化线性代换 $X_1 = H X_2$，通过相似变换证明 $X_1 X_2 > 0$、$X_2 X_1 > 0$ 及半正定矩阵二次型比例关系 $z_k^T X_1 M X_1 z_k = a z_k^T X_2 M X_1 z_k \\ge 0$",
+        "引理 2：沿规则闭环轨迹对二次型值函数求导并区间积分，证明求解李雅普诺夫方程式 22 等价于求解积分强化学习方程式 24 与式 27",
+        "定理 1：借助算子方程 $H_k^i$、比较原理式 31 至式 33 与极小极大双向单调性证明算法 2 等价于牛顿法，序列收敛至博弈代数黎卡提方程最优解 $P_k^{i*}, L_k^{i*}, L_{kl}^{i*}$",
+        "定理 2：构造 $V_k(z_k) = z_k^T \\bar{P}_k z_k$，联合优化原理式 35 与引理 1，在 $a > 1/2$ 条件下推导式 36 至式 38 并令 $T \\to \\infty$，证明闭环渐近稳定且满足定义 1 的 $L_2$ 增益条件"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P7-P9",
+      "keyPoints": [
+        "双机械臂协同系统动力学式 39 与物理参数，区间 $-179.4270^\\circ < \\vartheta_k < 179.4270^\\circ$ 内取 $\\sigma = 9/13$ 构造 $\\sin(\\vartheta_k)$ 的精确两规则模糊扇区表示式 40 与式 41",
+        "周期谐波参考发生器矩阵 $C_k$、预补偿参数 $E_k=-2, D_{k/l}=-3$、采样周期 $\\Delta=0.02$、初值 $z_1(0), z_2(0)$ 与权重矩阵 $Q, R_{kl}^i$，利用最小二乘法在线更新参数及 MATLAB ode 龙格-库塔积分",
+        "图 1 至图 5 结果分析：双子系统精准跟踪不同初值的周期正弦参考信号，规则参数矩阵收敛，图 5 展示实际反馈控制 $u_1(t), u_2(t)$ 不收敛至零，印证方案克服传统最优跟踪缺陷"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P9-P10",
+      "keyPoints": [
+        "总结并行积分强化学习算法、预补偿增广模糊跟踪建模、移除标准最优跟踪假设与控制拆分以及免矩阵反复传输的核心成果",
+        "梳理全文显式记录的理论与工程前提条件，包括隶属函数事前知识、初始镇定容许策略、线性反馈伪逆表达与引理 1 系数条件，并凝练对应后续拓展方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P25-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "结合第 1 页摘要与第 I 节引言，当期望参考轨迹为有界或非渐近稳定信号时，传统最优跟踪控制失效的直接机理以及该论文的核心应对思路分别是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有界参考轨迹会使跟踪误差矩阵不可逆，论文通过引入神经网络逼近逆矩阵以维持传统二次型指标有界"
+        },
+        {
+          "key": "B",
+          "text": "有界或非渐近稳定参考轨迹会导致反馈控制量无法收敛到零，使性能指标趋于无穷大而失效；论文采用预补偿技术将实际反馈控制重构为由虚拟控制驱动的动态并构建增广模糊互联跟踪系统，使最优控制性能指标恢复有效"
+        },
+        {
+          "key": "C",
+          "text": "非渐近稳定参考轨迹会导致模糊规则数呈指数级增长，论文通过删减模糊规则并将控制输入拆分为稳态与反馈两部分来恢复指标有界性"
+        },
+        {
+          "key": "D",
+          "text": "有界参考轨迹会破坏子系统之间的物理耦合结构，论文采用集中式代数黎卡提方程求解器在已知全部系统矩阵下直接计算稳态控制"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 1 页摘要与第 I 节明确指出，在既有标准最优跟踪控制中，若期望参考轨迹是有界或非渐近稳定的，例如持续振荡的正弦信号，则状态反馈控制无法收敛到零，这会使得标准无穷时域性能指标积分趋于无穷大，从而导致最优控制问题失效。为解决这一困难，论文采用预补偿技术，把实际工作的反馈控制视为由虚拟控制驱动的重构动力学，并据此构建新的增广模糊互联跟踪系统，在性能指标中仅度量增广误差与虚拟控制，由此保证性能指标有限且有效。选项 A 混淆了输入矩阵可逆性与误差矩阵可逆性，且论文并未使用神经网络逼近逆矩阵；选项 C 错误描述了失效原因，并且论文明确避免了将控制输入拆分为稳态与反馈两部分；选项 D 与论文设计的分散式且放宽精确矩阵信息的并行积分强化学习方案完全相反。",
+      "keyTakeaway": "非渐近稳定参考轨迹导致常规最优跟踪性能指标发散的根源在于实际控制量不趋于零，通过预补偿将实际控制吸收为增广状态并改由虚拟控制进入性能指标即可恢复优化问题的有效性。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Abstract",
+        "verbatimQuote": "In the existing standard optimal tracking control, the bounded or nonasymptotic stable reference trajec- tory will lead the feedback control not converging to zero, which causes the performance index inﬁnite and invalid. By using the precompensation technique, in this article, the working feedback control is considered as a reconstructed dynamic with the virtual control and a new augmented fuzzy interconnected tracking sys- tem is built, thus that the performance index is valid for optimal control.",
+        "highlightAnchors": [
+          "existing standard optimal tracking control",
+          "considered as a reconstructed dynamic with the virtual",
+          "performance index is valid for optimal control"
+        ],
+        "highlightKeywords": [
+          "feedback control not converging to zero",
+          "performance index inﬁnite and invalid",
+          "precompensation technique"
+        ],
+        "image": "evidence/P25/P25-Q01.webp",
+        "fullPageImage": "pages/P25/p01.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P25-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 1 页至第 2 页第 I 节引言的论述，系统分析既有标准最优跟踪解与模糊互联控制研究存在的主要瓶颈，并完整阐述该论文在第 2 页明确概括的四项核心贡献。",
+      "answer": "既有研究面临三方面主要瓶颈：第一，强化学习与自适应动态规划虽能克服传统动态规划的维数灾难，但针对大型互联系统尤其是模糊互联系统的最优跟踪控制研究仍然稀少；第二，在有界或非渐近稳定参考轨迹下，实际反馈控制不趋于零，导致常规性能指标发散失效；第三，既有标准最优跟踪解必须把控制输入拆分为稳态控制与收敛反馈控制两部分，仅在性能指标中度量后者，且稳态控制的求解依赖严苛的模型与矩阵可逆假设，显著降低了复杂互联动态中的可操作性。论文对此提出四项核心贡献：一，提出面向部分未知互联系统的并行积分强化学习跟踪控制算法，可同步求得所有子系统面向多跟踪目标的控制策略；二，结合预补偿与状态增广技术构建新型增广模糊跟踪系统，将实际工作的反馈控制策略视为带虚拟控制的重构动态以匹配最优解；三，相较既有标准最优跟踪解移除前述关键且严苛的假设，无需将控制输入拆分为两部分再放入性能指标度量；四，克服求解过程对精确原始系统矩阵信息的依赖，并放宽求解期间系统矩阵的反复传输要求。",
+      "explanation": "第一步，梳理第 1 页至第 2 页第 I 节指出的既有研究瓶颈：\n1. 工程互联跟踪研究不足：互联大型系统广泛存在于机械自动化装备中，既有分散控制与最优控制文献多针对线性代数黎卡提方程或非线性哈密顿-雅可比-贝尔曼方程的镇定问题，面向互联系统跟踪控制的成果较少，面向高木-关野模糊互联系统结合强化学习的跟踪控制研究更为匮乏。\n2. 非渐近稳定参考轨迹引发的性能指标发散问题：航空航天与机械工程中的参考轨迹常为有界或非渐近稳定信号，此时反馈控制输入不收敛于零，使得无穷时域积分型性能指标变为无穷大，传统最优控制失效。\n3. 既有标准最优跟踪解的拆分结构与严苛前提：文献 13、25、29 至 32 所采用的标准最优跟踪解将控制输入划分为稳态控制输入与收敛反馈控制输入两个独立部分，性能指标仅评价收敛反馈部分，而稳态部分必须在完全已知动力学与输入矩阵可逆等严苛条件下求取，限制了在复杂不确定互联系统中的实际适用性。\n\n第二步，逐项阐述第 2 页明确列举的四项主要贡献：\n1. 并行积分强化学习分散跟踪架构：面向部分未知互联系统提出并行积分强化学习跟踪控制算法，利用并行学习机制同时获得互联系统中所有子系统满足各自多跟踪目标的控制策略。\n2. 预补偿与增广联合建模机制：融合预补偿技术与增广技术构造新的增广模糊跟踪系统，将各子系统实际执行的反馈控制律重构为含虚拟控制输入的动态方程，从而与最优控制解形式相匹配并确保性能指标有限。\n3. 取消标准最优跟踪解严苛前提与控制拆分：与文献 13、25、29 至 32 中的标准最优跟踪解相比，新架构移除了完全已知系统矩阵、输入矩阵可逆以及参考轨迹满足特定代数匹配方程等严苛条件，也不再需要将控制输入拆分为稳态项与反馈项分别处理。\n4. 降低精确模型依赖与矩阵通信开销：所提并行积分强化学习跟踪算法在求解阶段无需精确的原始系统矩阵 $A_k^i$ 与输入矩阵 $B_k^i$，同时放宽了迭代求解过程中对系统矩阵反复传输的通信需求。",
+      "keyTakeaway": "论文的四项贡献沿着并行积分学习、预补偿增广建模、取消标准跟踪拆分假设、免精确矩阵求解与减传输四条主线，系统性回应了模糊互联最优跟踪的理论与工程障碍。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction (Main Contributions)",
+        "verbatimQuote": "1) This article ﬁrst investigates the novel parallel integral RL tracking control algorithm for partially unknown in- terconnected system. Based on the designed parallel learn- ing scheme, all the control policies subject to multi- ple tracking objectives for the subsystems are obtained, simultaneously. 2) A new augmented fuzzy tracking system is built by com- bining the precompensation and augmentation techniques, where the actual working feedback control policies are considered as reconstructed dynamics with virtual con- trols to match the optimal solutions. 3) Compared with the existing standard OTS [13], [25], [29]– [32], some crucial and strict aforementioned assumptions are removed in the new architecture",
+        "highlightAnchors": [
+          "parallel integral RL tracking control algorithm",
+          "actual working feedback control policies are",
+          "removed in the new architecture"
+        ],
+        "highlightKeywords": [
+          "parallel integral RL tracking control algorithm",
+          "precompensation and augmentation techniques",
+          "crucial and strict aforementioned assumptions are removed"
+        ],
+        "image": "evidence/P25/P25-Q02.webp",
+        "fullPageImage": "pages/P25/p02.webp",
+        "highlightLines": 18
+      }
+    },
+    {
+      "id": "P25-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 II 节建立的高木-关野模糊互联系统模型式 1 至式 3 及相关结构假设，下列哪一项陈述完全符合论文设定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "前提变量 $\\theta_k(t)$ 假定已知，矩阵对 $(A_k^i, B_k^i)$ 可镇定、$(A_k^i, Q)$ 可检测且 $Q > 0$，动态矩阵 $A_k^i$、$B_k^i$ 与互联矩阵均未知；控制策略取线性反馈 $u_k(t) = L_k x_k(t)$，并借助 $L_k$ 的摩尔-彭罗斯伪逆 $\\breve{L}_k$ 将状态写为 $x_k(t) = \\breve{L}_k u_k(t)$"
+        },
+        {
+          "key": "B",
+          "text": "前提变量 $\\theta_k(t)$ 与隶属度函数均完全未知，而互联矩阵 $F_k^l$ 和输入矩阵 $B_k^i$ 必须在离线阶段精确测量并固定不变"
+        },
+        {
+          "key": "C",
+          "text": "模糊基函数 $h_i(\\theta_k(t))$ 允许取负值且不要求求和等于 $1$，仅需满足在无穷时刻渐近收敛至常数"
+        },
+        {
+          "key": "D",
+          "text": "子系统控制增益矩阵 $L_k$ 必须为严格方阵且可逆，以便用普通逆矩阵 $L_k^{-1}$ 消去互联项中的邻居状态 $x_l(t)$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 2 页第 II 节式 1 至式 3 明确给出：前提变量 $\\theta_k(t) = [\\theta_1^k(t), \\dots, \\theta_b^k(t)]^T$ 假定已知；矩阵对 $(A_k^i, B_k^i)$ 可镇定，$(A_k^i, Q)$ 可检测，$Q > 0$；动态矩阵 $A_k^i$、$B_k^i$ 以及互联矩阵均未知，从而降低实际工程中难以精确测得系统矩阵的建模要求；此外控制策略具有线性状态反馈形式 $u_k(t) = L_k x_k(t)$，利用 $L_k$ 的摩尔-彭罗斯伪逆 $\\breve{L}_k$ 满足 $x_k(t) = \\breve{L}_k u_k(t)$，进而将式 2 中的互联项 $\\sum_{l=1, l\\neq k}^K F_k^l x_l(t)$ 改写为 $\\sum_{l=1, l\\neq k}^K F_k^l \\breve{L}_l u_l(t)$。选项 B 把已知项与未知项正好写反；选项 C 违背式 3 的非负性与归一性要求，即 $0 \\le h_i(\\theta_k(t)) \\le 1$ 且 $\\sum_{i=1}^{s_k} h_i(\\theta_k(t)) = 1$；选项 D 将摩尔-彭罗斯伪逆误写为方阵普通逆，由于 $u_k \\in \\mathbb{R}^m$、$x_k \\in \\mathbb{R}^n$ 一般维数不同，论文采用的是摩尔-彭罗斯伪逆 $\\breve{L}_k$。",
+      "keyTakeaway": "利用线性反馈增益的摩尔-彭罗斯伪逆将互联项从状态耦合 $F_k^l x_l$ 改写为控制耦合 $F_k^l \\breve{L}_l u_l$，是后续借助预补偿器将互联项吸收进增广线性矩阵的关键代数桥梁。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Problem Formulation",
+        "verbatimQuote": "In this article, suppose the pair (Ai k, Bi k) is stabilizable, (Ai k, Q) is detectable, Q > 0, and the dynamic matrices Ai k, Bi k, and F i k are unknown, which can reduce the modeling requirements as these system matrices can hardly be measured or obtained accurately in practical applications. Besides, the control policy uk(t) for kth subsystem has the form as uk(t) = Lkxk(t), where Lk is the feedback gain and there always is xk(t) = ˘Lkuk(t) as ˘Lk is the Moore–Penrose pseudoinverse of Lk.",
+        "highlightAnchors": [
+          "reduce the modeling requirements as these system",
+          "hardly be measured or obtained accurately in practical",
+          "is the feedback gain and there always is"
+        ],
+        "highlightKeywords": [
+          "reduce the modeling requirements",
+          "Moore–Penrose pseudoinverse",
+          "feedback gain"
+        ],
+        "image": "evidence/P25/P25-Q03.webp",
+        "fullPageImage": "pages/P25/p02.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P25-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "根据第 3 页指令发生器式 4、注释 1 与既有标准最优跟踪解式 6 的讨论，关于期望参考轨迹的性质与标准最优跟踪解的前提条件，下列哪一项表述正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "注释 1 规定参考轨迹必须满足渐近稳定，因此正弦波和卫星天线指向斜坡信号均不可作为期望参考轨迹"
+        },
+        {
+          "key": "B",
+          "text": "标准最优跟踪解式 6 允许系统动态完全未知且不要求输入矩阵 $B_k^i$ 可逆，只需知道指令发生器矩阵 $C_k$ 即可求得稳态控制 $u_k^s(t)$"
+        },
+        {
+          "key": "C",
+          "text": "注释 1 指出期望参考轨迹只需有界或在李雅普诺夫意义下稳定而不必渐近稳定，例如正弦波、衰减正弦或卫星天线指向斜坡信号；而标准最优跟踪解要求系统动态完全已知、$B_k^i$ 的逆存在且参考轨迹满足匹配方程 $\\dot{\\bar{x}}_k = A_k^i \\bar{x}_k + B_k^i u_k^s$"
+        },
+        {
+          "key": "D",
+          "text": "论文中出现的全部正定矩阵均强制要求对称，因此不允许任何非对称正定矩阵出现在理论推导中"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 3 页注释 1 明确指出，期望参考轨迹 $\\dot{\\bar{x}}_k(t) = C_k \\bar{x}_k(t)$ 只需有界或在李雅普诺夫意义下稳定，不必渐近稳定，因此能够涵盖正弦波形、衰减正弦以及卫星天线指向中的斜坡信号等大量工程指令轨迹，比要求参考轨迹渐近稳定的传统最优跟踪控制更具合理性与实用性。紧随其后第 3 页指出，既有标准最优跟踪解需要同时假设系统动态完全已知、对所有 $i \\in S_k$ 矩阵 $B_k^i$ 存在逆，以及参考轨迹满足 $\\dot{\\bar{x}}_k(t) = A_k^i \\bar{x}_k(t) + B_k^i u_k^s(t)$，由此才能拆分求解稳态部分 $u_k^s(t) = B_k^{i-}[C_k \\bar{x}_k(t) - A_k^i \\bar{x}_k(t)]$。选项 A 与注释 1 内容完全相反；选项 B 与标准最优跟踪解的三项严苛前提矛盾；选项 D 与第 3 页式 7 下方明确说明的“除非另有说明，论文中的正定矩阵可以是非对称的”相反。",
+      "keyTakeaway": "注释 1 放宽了对参考轨迹渐近稳定的要求，使其覆盖周期正弦等李雅普诺夫稳定轨迹，但也正是这一放宽暴露了传统最优跟踪控制与标准拆分方案的理论失效点。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Remark 1",
+        "verbatimQuote": "Remark 1: Note that the desired reference trajectory should be bounded or stable in the sense of Lyapunov, not neces- sary asymptotically stable, which can be composed by many useful command trajectories, such as sinusoidal waveforms, damped sinusoids, or the ramp in satellite antenna pointing. This is different from the traditional optimal tracking control with asymptotically stable reference trajectories and it is more reasonable and applicable.",
+        "highlightAnchors": [
+          "desired reference trajectory should be bounded",
+          "such as sinusoidal waveforms, damped sinusoids",
+          "traditional optimal tracking control with asymptotically stable"
+        ],
+        "highlightKeywords": [
+          "bounded or stable in the sense of Lyapunov",
+          "sinusoidal waveforms",
+          "not neces- sary asymptotically stable"
+        ],
+        "image": "evidence/P25/P25-Q04.webp",
+        "fullPageImage": "pages/P25/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P25-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "基于第 II 节内容，写出第 $k$ 个高木-关野模糊互联子系统的模糊推理方程、跟踪误差方程及既有标准最优跟踪解的数学表达，系统剖析标准最优跟踪解在模糊互联系统中失效的深层原因，并指明该论文在降低模型依赖的同时仍然保留的一项建模事前要求。",
+      "answer": "第 $k$ 个子系统经加权平均推理后写为 $\\dot{x}_k(t) = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) [ A_k^i x_k(t) + B_k^i u_k(t) + \\sum_{l=1, l\\neq k}^K F_k^l \\breve{L}_l u_l(t) ]$，指令发生器为 $\\dot{\\bar{x}}_k(t) = C_k \\bar{x}_k(t)$，跟踪误差 $e_k(t) = x_k(t) - \\bar{x}_k(t)$ 满足式 8。既有标准最优跟踪解需同时满足系统动态完全已知、输入矩阵 $B_k^i$ 可逆以及参考轨迹满足匹配式 $\\dot{\\bar{x}}_k = A_k^i \\bar{x}_k + B_k^i u_k^s$，才能拆分为 $u_k = u_k^s + u_k^f$ 并以式 7 求解 $u_k^f$。在模糊互联系统中，动态矩阵未知、输入矩阵常为非方阵而无逆以及有界参考轨迹导致控制不趋于零使性能指标发散，均导致标准方法无效且不可解。与此同时，第 II 节末尾明确保留了一项建模前提：设计者仍需具备如何定义模糊规则隶属函数的事前知识。",
+      "explanation": "第一步，写出高木-关野模糊互联子系统的推理表达与规范化模糊基函数：\n对包含 $K$ 个子系统的模糊互联系统，第 $k$ 个子系统共有 $s_k$ 条规则，$i \\in S_k \\triangleq \\{1, \\dots, s_k\\}$。第 $i$ 条植物规则为：\n$$\\text{IF } \\theta_1^k(t) \\text{ is } M_{i1}^k \\text{ and } \\dots \\text{ and } \\theta_b^k(t) \\text{ is } M_{ib}^k, \\quad \\text{THEN } \\dot{x}_k(t) = A_k^i x_k(t) + B_k^i u_k(t) + \\omega_{kl}(x_k, x_l, t)$$\n其中互联项 $\\omega_{kl}(x_k, x_l, t) = \\sum_{l=1, l\\neq k}^K F_k^l x_l(t)$。借助线性反馈关系 $u_l(t) = L_l x_l(t)$ 与摩尔-彭罗斯伪逆 $x_l(t) = \\breve{L}_l u_l(t)$，并将各规则按隶属度乘积 $\\mu_i(\\theta_k(t)) = \\prod_{j=1}^b M_{ij}^k[\\theta_k(t)] \\ge 0$ 与归一权重 $h_i(\\theta_k(t)) = \\mu_i(\\theta_k(t)) / \\sum_{r=1}^{s_k} \\mu_r(\\theta_k(t))$ 加权求和，得到式 2：\n$$\\dot{x}_k(t) = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) \\left[ A_k^i x_k(t) + B_k^i u_k(t) + \\sum_{l=1, l\\neq k}^K F_k^l \\breve{L}_l u_l(t) \\right]$$\n其中 $0 \\le h_i(\\theta_k(t)) \\le 1$ 且 $\\sum_{i=1}^{s_k} h_i(\\theta_k(t)) = 1$。\n\n第二步，推导跟踪误差动力学方程：\n给定指令发生器 $\\dot{\\bar{x}}_k(t) = C_k \\bar{x}_k(t)$ 与跟踪误差 $e_k(t) = x_k(t) - \\bar{x}_k(t)$，对误差求导并加减 $A_k^i \\bar{x}_k(t)$，利用 $\\sum_{i=1}^{s_k} h_i(\\theta_k(t)) = 1$ 得式 8：\n$$\\dot{e}_k(t) = \\dot{x}_k(t) - \\dot{\\bar{x}}_k(t) = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) \\left[ A_k^i e_k(t) + A_k^i \\bar{x}_k(t) + B_k^i u_k(t) \\right] - C_k \\bar{x}_k(t) + \\sum_{l=1, l\\neq k}^K F_k^l \\breve{L}_l u_l(t)$$\n\n第三步，阐述既有标准最优跟踪解式 6 与式 7 及其失效原因：\n既有标准最优跟踪解假设三项严格条件成立：其一，全部系统动态矩阵 $A_k^i, B_k^i$ 完全已知；其二，所有规则输入矩阵 $B_k^i$ 的逆存在；其三，期望参考轨迹可表示为 $\\dot{\\bar{x}}_k(t) = A_k^i \\bar{x}_k(t) + B_k^i u_k^s(t)$。在此前提下将控制律拆分为 $u_k(t) = u_k^s(t) + u_k^f(t)$，直接联立式 4 与式 6 解得稳态控制 $u_k^s(t) = B_k^{i-}[C_k \\bar{x}_k(t) - A_k^i \\bar{x}_k(t)]$，再通过最小化仅含反馈部分的性能指标\n$$J_k(x_k(0)) = \\int_0^\\infty \\left[ e_k^T(\\tau) Q e_k(\\tau) + u_k^{fT}(\\tau) R u_k^f(\\tau) \\right] \\mathrm{d}\\tau$$\n求解 $u_k^f(t)$。如注释 2 所剖析，该方案在模糊互联系统中失效的原因有三：一，实际系统中状态维数 $n$ 与输入维数 $m$ 通常不等，输入矩阵 $B_k^i$ 的逆往往不存在；二，系统矩阵 $A_k^i, B_k^i, F_k^l$ 存在未知或不确定性，无法解析求取 $u_k^s(t)$，且存在子系统间的互联耦合项；三，若直接不拆分而采用常规最优控制，面对有界非渐近稳定参考轨迹时跟踪控制 $u_k(t)$ 不趋近于零，导致无穷时域性能指标发散至无穷大而失效。\n\n第四步，指明论文保留的建模事前要求：\n尽管论文通过预补偿增广与积分强化学习减少了对系统矩阵 $A_k^i, B_k^i, F_k^l$ 的依赖，但第 3 页第 II 节末尾明确说明，在建模过程中设计者仍然必须掌握如何定义模糊规则隶属函数的事前知识，且前提变量 $\\theta_k(t)$ 需可测已知，这决定了论文针对的是部分未知而不是完全黑箱的模糊互联系统。",
+      "keyTakeaway": "标准最优跟踪解在模糊互联系统中因输入矩阵不可逆、模型未知及有界参考轨迹引发指标发散而失效；新方案虽消除了对动态矩阵的精确要求，但仍需事前定义模糊规则隶属函数。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Remark 2 & Modeling Prerequisite",
+        "verbatimQuote": "As the standard solution is invalid if these assumptions above are not satisﬁed in practical applications, a novel augmented fuzzy tracking system based on the precompensation technique is designed to overcome these realistic problems. This article is concerned with the tracking control problem for a fuzzy interconnected system while trying to reduce some dependence of the given system, and if considering modeling process, de- signer must have an a priori knowledge that how to deﬁne the membership function of fuzzy rules.",
+        "highlightAnchors": [
+          "standard solution is invalid if these assumptions",
+          "novel augmented fuzzy tracking system based on",
+          "have an a priori knowledge that how"
+        ],
+        "highlightKeywords": [
+          "precompensation technique",
+          "reduce some dependence of the given system",
+          "a priori knowledge"
+        ],
+        "image": "evidence/P25/P25-Q05.webp",
+        "fullPageImage": "pages/P25/p03.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P25-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在第 III-A 节构造的预补偿增广模糊跟踪系统式 9 至式 11 中，预补偿技术除了解决有界参考轨迹导致的性能指标发散外，对互联项的处理带来了哪一项关键理论优势？",
+      "options": [
+        {
+          "key": "A",
+          "text": "预补偿器通过令所有互联矩阵 $F_k^l = 0$ 将原互联系统彻底解耦为彼此独立的孤立线性系统"
+        },
+        {
+          "key": "B",
+          "text": "预补偿器要求互联项必须严格满足欧几里得范数上界 $\\|\\omega_{kl}(x_k, x_l, t)\\| \\le \\delta_{Mkl}$ 且上界常数 $\\delta_{Mkl}$ 必须精确已知"
+        },
+        {
+          "key": "C",
+          "text": "预补偿器把系统增广状态维数压缩至 $n$ 维，从而完全消除了参考状态 $\\bar{x}_k(t)$ 在动力学中的出现"
+        },
+        {
+          "key": "D",
+          "text": "预补偿技术放宽了既有文献 23 中互联项须满足欧几里得范数有界 $\\|\\omega_{kl}(x_k, x_l, t)\\| \\le \\delta_{Mkl}$ 的一般假设，将互联项自然纳入补偿动态的形式中进行建模"
+        }
+      ],
+      "answer": "D",
+      "explanation": "论文第 3 页至第 4 页第 III-A 节引入预补偿动力学 $\\dot{u}_k(t) = D_k u_k(t) + E_k \\upsilon_k(t)$，并将跟踪误差 $e_k(t)$、参考状态 $\\bar{x}_k(t)$ 以及所有子系统的控制向量 $u_1(t), \\dots, u_K(t)$ 拼接为 $2n + Km$ 维增广状态 $z_k(t)$，使其他子系统的耦合项 $F_k^l \\breve{L}_l u_l(t)$ 直接并入增广状态矩阵 $\\mathcal{A}_k^i$ 的分块 $\\mathfrak{I}_2$ 中，而其他子系统的虚拟控制 $\\upsilon_l(t)$ 经由已知矩阵 $\\mathfrak{I}_{6l}$ 进入增广方程。第 4 页明确指出，这种预补偿设计放宽了文献 23 等传统方法中要求互联项在欧几里得范数意义下有界即 $\\|\\omega_{kl}(x_k, x_l, t)\\| \\le \\delta_{Mkl}$ 的一般假设，将互联项视为补偿动态的形式更为合理。选项 A 错误，互联耦合并未被设为零；选项 B 与第 4 页原文所述放宽方向相反；选项 C 错误，增广后状态维数扩大为 $2n + Km$ 而不是压缩至 $n$ 维。",
+      "keyTakeaway": "预补偿增广结构不仅把非零实际控制转化为内部状态，还将互联项吸收为受虚拟控制驱动的线性补偿动态，从而摆脱了传统欧几里得范数有界假设。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Relaxation of Norm-Bounded Interconnection",
+        "verbatimQuote": "Note that the precompensation technique relax the general as- sumptions in the system that the interconnected term is bounded in Euclidean norm, such as ∥ωkl(xk, xl, t)∥≤δMkl, δMkl is a nonnegative constant in [23]. In our design, the interconnected term is considered as the form of a compensated dynamic which is more reasonable.",
+        "highlightAnchors": [
+          "Note that the precompensation technique relax",
+          "interconnected term is bounded in Euclidean norm",
+          "considered as the form of a compensated dynamic"
+        ],
+        "highlightKeywords": [
+          "precompensation technique",
+          "bounded in Euclidean norm",
+          "compensated dynamic"
+        ],
+        "image": "evidence/P25/P25-Q06.webp",
+        "fullPageImage": "pages/P25/p04.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P25-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于第 III-B 节的分散跟踪优化设计、定义 1、极小极大最优值函数式 15、博弈代数黎卡提方程式 19 与式 20 以及注释 3，下列哪一项理解准确无误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "子系统 $k$ 的最优虚拟控制 $\\upsilon_k^{i*}$ 与其他子系统的策略 $\\upsilon_l^{i*}$ 共同最小化第 $k$ 个性能指标 $J_k^i$，构成合作型团队最优控制问题"
+        },
+        {
+          "key": "B",
+          "text": "第 $k$ 个子系统的虚拟控制 $\\upsilon_k^{i*}$ 最小化第 $i$ 条规则的性能指标 $J_k^i$，而其余子系统的虚拟控制 $\\upsilon_l^{i*}$ 被视为最大化该性能指标的对抗扰动；注释 3 指出所有其他子系统同时既最小化各自指标又对当前子系统施加最坏扰动的情形几乎不可能出现，因此所求极小极大策略对各子系统充分有效"
+        },
+        {
+          "key": "C",
+          "text": "性能指标式 12 中的权重矩阵 $Q_k$ 必须为满秩严格正定矩阵，直接惩罚参考轨迹 $\\bar{x}_k(t)$ 与全部实际控制量 $u_1, \\dots, u_K$ 的二次能量"
+        },
+        {
+          "key": "D",
+          "text": "在博弈代数黎卡提方程式 20 中，$-(L_k^{i*})^T R_{kk} L_k^{i*}$ 与 $\\sum_{l\\neq k} (L_{kl}^{i*})^T R_{kl} L_{kl}^{i*}$ 具有相同符号，且最优虚拟控制律为 $\\upsilon_l^{i*}(t) = -(R_{kl}^i)^{-1} \\mathfrak{I}_{6l}^T P_k^{i*} z_k(t)$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 4 页式 12 至式 18 将第 $k$ 个增广子系统的分散跟踪优化建模为零和微分博弈即 $H_\\infty$ 抗扰控制问题：被控策略 $\\upsilon_k^i$ 旨在最小化值函数 $V_k^i(z_k)$，其余子系统的虚拟控制 $\\upsilon_l^i$ 当作扰动策略旨在最大化 $V_k^i(z_k)$，对应鞍点均衡式 16。注释 3 进一步阐明，现实中几乎不可能发生每个子系统的控制策略在最小化自身性能指标的同时又恰好对所有其他子系统性能指标构成最大最坏扰动的情形，故按最坏情况极小极大求解得到的控制策略在互联系统中对每一子系统都具有充分有效性。选项 A 将零和对抗误说为合作共最小化；选项 C 错误，由第 4 页定义可知 $Q_k = \\operatorname{diag}\\{Q_{n\\times n}, 0_{(n+Km)\\times(n+Km)}\\}$ 是半正定分块矩阵，仅度量跟踪误差 $e_k^T Q e_k$ 而不惩罚 $\\bar{x}_k$ 与 $u_1, \\dots, u_K$；选项 D 符号错误，式 20 中自控项与扰动项符号相反，且由式 18 可知最坏扰动策略带正号，即 $\\upsilon_l^{i*}(t) = (R_{kl}^i)^{-1} \\mathfrak{I}_{6l}^T P_k^{i*} z_k(t) = L_{kl}^{i*} z_k(t)$。",
+      "keyTakeaway": "分散跟踪问题通过零和博弈与 $H_\\infty$ 抑制框架将邻域子系统的虚拟控制视为最坏对抗扰动，并借助分块半正定矩阵 $Q_k$ 确保只惩罚跟踪误差与虚拟控制能量。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · Remark 3",
+        "verbatimQuote": "Remark 3: Note that in the optimal solution of the ith control rule for kth subsystem, the control policy υi∗ k can minimize the ith performance index while other policies maximize the ith performance index at the same time. Actually, the worst case that every control policy in these subsystems minimizes its performance index and simultaneously satisﬁes maximum disturbing all the other performance indexes of subsystems is almost impossible, thus the achieved control policies will be fully effective for every subsystem in the interconnected system.",
+        "highlightAnchors": [
+          "optimal solution of the ith control rule",
+          "other policies maximize the ith performance index",
+          "achieved control policies will be fully effective"
+        ],
+        "highlightKeywords": [
+          "minimize the ith performance index",
+          "maximize the ith performance index",
+          "fully effective for every subsystem"
+        ],
+        "image": "evidence/P25/P25-Q07.webp",
+        "fullPageImage": "pages/P25/p04.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P25-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "对比第 IV-A 节的算法 1 与并行积分强化学习算法 2，在算法 2 的策略评估式 24 与策略改进式 25 执行过程中，需要用到的信息与无需使用的未知信息分别是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原始系统矩阵 $A_k^i$、$B_k^i$ 均无需已知；性能指标权重矩阵 $Q_k, R_{kk}^i, R_{kl}^i$ 提前给定，矩阵 $\\mathfrak{I}_5$ 与 $\\mathfrak{I}_{6l}$ 由预补偿技术式 9 人为选取预装，求解过程中来自增广系统式 11 的事前知识仅有模糊基函数 $h_i(\\theta_k(t))$ "
+        },
+        {
+          "key": "B",
+          "text": "算法 2 在策略评估中不需要 $A_k^i$，但在策略改进步骤式 25 中仍必须调用精确的原始输入矩阵 $B_k^i$ 和互联矩阵 $F_k^l$ 才能更新增益 $L_k^{i(\\gamma+1)}$"
+        },
+        {
+          "key": "C",
+          "text": "算法 2 连模糊基函数 $h_i(\\theta_k(t))$、权重矩阵 $Q_k$ 与预补偿矩阵 $E_k$ 都不需要知道，属于完全无模型算法"
+        },
+        {
+          "key": "D",
+          "text": "算法 2 要求所有子系统在每次迭代时串联通信交换各自的 $\\mathcal{A}_k^i$ 矩阵，并依赖梯度下降神经网络替代最小二乘法求解式 24"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 5 页至第 6 页明确对比了算法 1 与算法 2：算法 1 的策略评估式 22 直接依赖增广矩阵 $\\mathcal{A}_k^i$，而 $\\mathcal{A}_k^i$ 内含原始未知矩阵 $A_k^i$、$B_k^i$ 与 $F_k^l$；算法 2 利用引理 2 将策略评估转化为仅使用状态轨迹与区间积分代价的积分强化学习方程式 24，彻底消除对 $\\mathcal{A}_k^i$ 的调用。更重要的是，由于原始输入矩阵 $B_k^i$ 已被吸收进状态矩阵 $\\mathcal{A}_k^i$ 的 $\\mathfrak{I}_2$ 块，增广系统的虚拟控制输入通道矩阵变为人为设定的预补偿矩阵 $\\mathfrak{I}_5$ 与 $\\mathfrak{I}_{6l}$，从而在策略改进式 25 计算 $L_k^{i(\\gamma+1)} = R_{kk}^{-1} \\mathfrak{I}_5^T P_k^{i(\\gamma)}$ 和 $L_{kl}^{i(\\gamma+1)} = R_{kl}^{-1} \\mathfrak{I}_{6l}^T P_k^{i(\\gamma)}$ 时也无需 $B_k^i$ 与 $F_k^l$。第 6 页明确总结：原始系统矩阵未知，权重矩阵 $Q_k, R_{kk}^i, R_{kl}^i$ 提前给定，$\\mathfrak{I}_5$ 由预补偿式 9 人为预装，来自系统式 11 的事前知识仅有 $h_i(\\theta_k(t))$。选项 B 误以为策略改进仍需 $B_k^i$ 与 $F_k^l$；选项 C 忽略了已知权重、预装矩阵与模糊基函数；选项 D 既违背并行分散免矩阵传输的设计，也与第 9 页所述采用最小二乘法求解不符。",
+      "keyTakeaway": "预补偿把未知原输入矩阵 $B_k^i$ 转移进了增广状态矩阵 $\\mathcal{A}_k^i$，再由积分强化学习消去 $\\mathcal{A}_k^i$，使策略评估与策略改进双环节均彻底脱离对 $A_k^i$ 和 $B_k^i$ 的依赖。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-A · Partially Unknown Information Analysis",
+        "verbatimQuote": "In the designed Algorithm 2, the original system matrices are unknown, the positive deﬁnite matrices Qk, Ri kk, and Ri kl in per- formance index are pregiven, and the matrix ℑ5 is preinstall by artiﬁcial selection with precompensation technique (9). Hence, only hi(θk(t)), i ∈Sk is used as the a priori knowledge from system (11) in the solving process, and the system information can be partially unknown.",
+        "highlightAnchors": [
+          "In the designed Algorithm 2, the original system matrices",
+          "selection with precompensation technique",
+          "used as the a priori knowledge from"
+        ],
+        "highlightKeywords": [
+          "original system matrices are unknown",
+          "precompensation technique",
+          "a priori knowledge"
+        ],
+        "image": "evidence/P25/P25-Q08.webp",
+        "fullPageImage": "pages/P25/p06.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P25-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "从跟踪误差动力学式 8 与预补偿动力学式 9 出发，完整构建第 $k$ 个增广模糊互联跟踪子系统式 10 与式 11 并写出全部子块矩阵 $\\mathcal{A}_k^i, \\mathfrak{I}_1, \\mathfrak{I}_2, \\mathfrak{I}_3, \\mathfrak{I}_4, \\mathfrak{I}_5, \\mathfrak{I}_{6l}$；随后给出分散性能指标式 12 与定义 1 的 $L_2$ 增益条件式 13，推导极小极大最优虚拟控制律式 17、最优扰动策略式 18、两种等价博弈代数黎卡提方程式 19 与式 20 以及平行分布补偿全局控制律式 21。",
+      "answer": "取增广状态 $z_k \\in \\mathbb{R}^{2n+Km}$，联立跟踪误差方程、指令发生器方程与各子系统预补偿方程 $\\dot{u}_r = D_r u_r + E_r \\upsilon_r$ 构造增广规则动态 $\\dot{z}_k = \\mathcal{A}_k^i z_k + \\mathfrak{I}_5 \\upsilon_k + \\sum_{l\\neq k} \\mathfrak{I}_{6l} \\upsilon_l$ 及模糊加权系统 $\\dot{z}_k = \\mathcal{A}_k z_k + \\mathfrak{I}_5 \\upsilon_k + \\sum_{l\\neq k} \\mathfrak{I}_{6l} \\upsilon_l$。构造二次型零和代价函数式 12 与值函数 $V_k^{i*}(z_k) = z_k^T P_k^{i*} z_k$，由驻点条件解得最优虚拟控制 $\\upsilon_k^{i*} = -(R_{kk}^i)^{-1} \\mathfrak{I}_5^T P_k^{i*} z_k = -L_k^{i*} z_k$ 与最坏扰动策略 $\\upsilon_l^{i*} = (R_{kl}^i)^{-1} \\mathfrak{I}_{6l}^T P_k^{i*} z_k = L_{kl}^{i*} z_k$，代入闭环李雅普诺夫型博弈代数黎卡提方程式 19 并合并二次项可得简化展开形式式 20，最终按模糊基函数加权得全局控制器 $\\upsilon_k = -\\sum_{i=1}^{s_k} h_i(\\theta_k(t)) L_k^i z_k(t)$。",
+      "explanation": "第一步，构建预补偿增广模糊跟踪系统式 10 与式 11：\n由第 III-A 节式 8，第 $k$ 个子系统第 $i$ 条规则下的误差动态、参考动态及所有子系统的预补偿器动态式 9 联立为：\n$$\\dot{e}_k(t) = A_k^i e_k(t) + (A_k^i - C_k) \\bar{x}_k(t) + B_k^i u_k(t) + \\sum_{l=1, l\\neq k}^K F_k^l \\breve{L}_l u_l(t)$$\n$$\\dot{\\bar{x}}_k(t) = C_k \\bar{x}_k(t), \\qquad \\dot{u}_k(t) = D_k u_k(t) + E_k \\upsilon_k(t), \\qquad \\dot{u}_l(t) = D_l u_l(t) + E_l \\upsilon_l(t) \\; (l \\neq k)$$\n其中 $u_k$ 为平衡点位于 $u_k = 0$ 的补偿器状态，$\\upsilon_k$ 为虚拟控制输入。定义 $2n + Km$ 维增广状态向量 $z_k(t)$，按各分块顺序将 $e_k(t)$、$\\bar{x}_k(t)$、$u_k(t)$ 与其余 $u_l(t)$ 堆叠，则第 $i$ 条植物规则写为式 10：\n$$\\dot{z}_k(t) = \\mathcal{A}_k^i z_k(t) + \\mathfrak{I}_5 \\upsilon_k(t) + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} \\upsilon_l(t)$$\n其中各分块矩阵显式表示为：\n$$\\mathcal{A}_k^i = \\begin{bmatrix} \\mathfrak{I}_1 & \\mathfrak{I}_2 \\\\ \\mathfrak{I}_3 & \\mathfrak{I}_4 \\end{bmatrix}, \\qquad \\mathfrak{I}_1 = \\begin{bmatrix} A_k^i & A_k^i - C_k \\\\ 0_{n\\times n} & C_k \\end{bmatrix}, \\qquad \\mathfrak{I}_2 = \\begin{bmatrix} B_k^i & F_k^1 \\breve{L}_1 & \\cdots & F_k^K \\breve{L}_K \\\\ 0_{n\\times m} & 0_{n\\times m} & \\cdots & 0_{n\\times m} \\end{bmatrix}$$\n$$\\mathfrak{I}_3 = 0_{Km\\times 2n}, \\qquad \\mathfrak{I}_4 = \\operatorname{diag}\\{D_k, D_1, \\dots, D_K\\}_{Km\\times Km}$$\n$$\\mathfrak{I}_5 = \\begin{bmatrix} 0_{2n\\times m}^T & E_k^T & 0_{(K-1)m\\times m}^T \\end{bmatrix}^T, \\qquad \\mathfrak{I}_{6l} = \\begin{bmatrix} 0_{(2n+(l-1)m)\\times m}^T & E_l^T & 0_{(K-l)m\\times m}^T \\end{bmatrix}^T$$\n说明：$\\mathfrak{I}_2$ 与 $\\mathfrak{I}_4$ 中除 $u_k$ 所在块外对应全部 $l \\neq k$ 项。对全部 $s_k$ 条规则按归一化模糊基函数 $h_i(\\theta_k(t))$ 加权求和，令 $\\bar{A}_k^i = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) A_k^i$、$\\bar{B}_k^i = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) B_k^i$，构成 $\\bar{\\mathfrak{I}}_1, \\bar{\\mathfrak{I}}_2$ 与 $\\mathcal{A}_k = \\begin{bmatrix} \\bar{\\mathfrak{I}}_1 & \\bar{\\mathfrak{I}}_2 \\\\ \\mathfrak{I}_3 & \\mathfrak{I}_4 \\end{bmatrix}$，即得全局增广子系统式 11：\n$$\\dot{z}_k(t) = \\mathcal{A}_k z_k(t) + \\mathfrak{I}_5 \\upsilon_k(t) + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} \\upsilon_l(t)$$\n\n第二步，建立零和性能指标式 12 与定义 1 的 $L_2$ 增益条件式 13：\n定义第 $k$ 个子系统的跟踪性能指标为式 12：\n$$J_k(z_k(0), \\upsilon_k, \\upsilon_l) = \\int_0^\\infty \\zeta(z_k, \\upsilon_k, \\upsilon_l) \\mathrm{d}t, \\quad \\zeta(z_k, \\upsilon_k, \\upsilon_l) = z_k^T Q_k z_k + \\upsilon_k^T R_{kk} \\upsilon_k - \\sum_{l=1, l\\neq k}^K \\upsilon_l^T R_{kl} \\upsilon_l$$\n其中 $Q_k = \\begin{bmatrix} Q_{n\\times n} & 0_{n\\times(n+Km)} \\\\ 0_{(n+Km)\\times n} & 0_{(n+Km)\\times(n+Km)} \\end{bmatrix}$，$Q_{n\\times n} > 0$ 且 $R_{kl} = R_{kl}^T > 0$。由定义 1，设 $\\lambda_k > 0$ 为预设扰动衰减水平，若对任意 $\\upsilon_l \\in L_2[0, \\infty)$ 成立式 13：\n$$\\int_0^\\infty \\left[ z_k^T(\\tau) Q_k z_k(\\tau) + \\upsilon_k^T(\\tau) \\eta_k^2 \\upsilon_k(\\tau) \\right] \\mathrm{d}\\tau \\le \\lambda_k^2 \\int_0^\\infty \\left[ \\sum_{l=1, l\\neq k}^K \\upsilon_l^T(\\tau) \\upsilon_l(\\tau) \\right] \\mathrm{d}\\tau$$\n则称增广跟踪子系统式 11 具有不大于 $\\lambda_k$ 的 $L_2$ 增益，$H_\\infty$ 控制目标是寻找反馈策略 $\\upsilon_k$ 使闭环系统渐近稳定且 $\\lambda_k > \\lambda_k^* > 0$。\n\n第三步，推导最优虚拟控制律、最优扰动策略与两种博弈代数黎卡提方程的代数等价性：\n针对第 $i$ 条规则构造平行分布补偿线性反馈与二次型最优值函数 $V_k^{i*}(z_k) = z_k^T P_k^{i*} z_k$，满足极小极大优化式 15 与鞍点均衡式 16：\n$$J_k^i(z_k(0), \\upsilon_k^{i*}, \\upsilon_l) \\le J_k^i(z_k(0), \\upsilon_k^{i*}, \\upsilon_l^{i*}) \\le J_k^i(z_k(0), \\upsilon_k, \\upsilon_l^{i*})$$\n构造哈密顿函数 $\\mathcal{H}_k^i = \\zeta(z_k, \\upsilon_k^i, \\upsilon_l^i) + 2 z_k^T P_k^{i*} (\\mathcal{A}_k^i z_k + \\mathfrak{I}_5 \\upsilon_k^i + \\sum_{l\\neq k} \\mathfrak{I}_{6l} \\upsilon_l^i)$。分别对 $\\upsilon_k^i$ 与 $\\upsilon_l^i$ 求偏导并令其为零：\n$$\\frac{\\partial \\mathcal{H}_k^i}{\\partial \\upsilon_k^i} = 2 R_{kk}^i \\upsilon_k^i + 2 \\mathfrak{I}_5^T P_k^{i*} z_k = 0 \\implies \\upsilon_k^{i*}(t) = -(R_{kk}^i)^{-1} \\mathfrak{I}_5^T P_k^{i*} z_k(t) = -L_k^{i*} z_k(t)$$\n$$\\frac{\\partial \\mathcal{H}_k^i}{\\partial \\upsilon_l^i} = -2 R_{kl}^i \\upsilon_l^i + 2 \\mathfrak{I}_{6l}^T P_k^{i*} z_k = 0 \\implies \\upsilon_l^{i*}(t) = (R_{kl}^i)^{-1} \\mathfrak{I}_{6l}^T P_k^{i*} z_k(t) = L_{kl}^{i*} z_k(t), \\quad \\forall l \\neq k$$\n此即式 17 与式 18。注意到 $\\mathfrak{I}_5^T P_k^{i*} = R_{kk} L_k^{i*}$ 且 $\\mathfrak{I}_{6l}^T P_k^{i*} = R_{kl} L_{kl}^{i*}$，将最优策略代入 $\\dot{V}_k^{i*}(z_k) = -\\zeta(z_k, \\upsilon_k^{i*}, \\upsilon_l^{i*})$ 即得闭环李雅普诺夫型博弈代数黎卡提方程式 19：\n$$\\left[ \\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i*} + \\sum_{l\\neq k} \\mathfrak{I}_{6l} L_{kl}^{i*} \\right]^T P_k^{i*} + P_k^{i*} \\left[ \\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i*} + \\sum_{l\\neq k} \\mathfrak{I}_{6l} L_{kl}^{i*} \\right] = -Q_k - (L_k^{i*})^T R_{kk} L_k^{i*} + \\sum_{l\\neq k} (L_{kl}^{i*})^T R_{kl} L_{kl}^{i*}$$\n将左端展开并利用 $(L_k^{i*})^T \\mathfrak{I}_5^T P_k^{i*} = (L_k^{i*})^T R_{kk} L_k^{i*}$ 与 $(L_{kl}^{i*})^T \\mathfrak{I}_{6l}^T P_k^{i*} = (L_{kl}^{i*})^T R_{kl} L_{kl}^{i*}$：\n$$(\\mathcal{A}_k^i)^T P_k^{i*} + P_k^{i*} \\mathcal{A}_k^i - 2 (L_k^{i*})^T R_{kk} L_k^{i*} + 2 \\sum_{l\\neq k} (L_{kl}^{i*})^T R_{kl} L_{kl}^{i*} = -Q_k - (L_k^{i*})^T R_{kk} L_k^{i*} + \\sum_{l\\neq k} (L_{kl}^{i*})^T R_{kl} L_{kl}^{i*}$$\n移项化简后立即得到等价展开形式式 20：\n$$(\\mathcal{A}_k^i)^T P_k^{i*} + P_k^{i*} \\mathcal{A}_k^i + Q_k - (L_k^{i*})^T R_{kk} L_k^{i*} + \\sum_{l=1, l\\neq k}^K (L_{kl}^{i*})^T R_{kl} L_{kl}^{i*} = 0$$\n\n第四步，合成平行分布补偿全局模糊控制律式 21：\n依据前提变量对应的归一化模糊基函数对各规则虚拟控制策略加权，得到第 $k$ 个子系统的模糊控制器：\n$$\\upsilon_k = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) \\upsilon_k^i = -\\sum_{i=1}^{s_k} h_i(\\theta_k(t)) L_k^i z_k(t)$$\n随后将 $\\upsilon_k$ 送入预补偿器 $\\dot{u}_k = D_k u_k + E_k \\upsilon_k$ 积分生成实际作用于物理子系统的连续反馈控制信号 $u_k(t)$。",
+      "keyTakeaway": "通过将预补偿器嵌入增广系统，原未知输入矩阵进入状态矩阵 $\\mathcal{A}_k^i$，而虚拟控制通道矩阵变为完全已知的 $\\mathfrak{I}_5, \\mathfrak{I}_{6l}$，并在各模糊规则上导出对称结构的博弈代数黎卡提方程。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Precompensation and Augmented State",
+        "verbatimQuote": "This makes the coupled solution more complex, then using the precompensation technique [6], it yields ˙uk(t) = Dkuk(t) + Ekυk(t) (9) where the state of compensator is uk with singularity uk = 0. Let us augment the system state as zT k = [eT k (t), ¯xT k (t), uT 1 (t), . . . , uT k (t), . . . , uT K(t)] ∈R2n+Km for kth sub- system, thus the ith rule of fuzzy augmented tracking system can be constructed by the following form:",
+        "highlightAnchors": [
+          "makes the coupled solution more complex",
+          "where the state of compensator is",
+          "fuzzy augmented tracking system can be constructed"
+        ],
+        "highlightKeywords": [
+          "precompensation technique",
+          "state of compensator",
+          "fuzzy augmented tracking system"
+        ],
+        "image": "evidence/P25/P25-Q09.webp",
+        "fullPageImage": "pages/P25/p03.webp",
+        "highlightLines": 22
+      }
+    },
+    {
+      "id": "P25-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整写出第 IV-A 节并行积分强化学习算法 2 的执行流程与全部更新公式，深入对比算法 1 与算法 2 的结构差异，并从代数与数值实现两个层面说明算法 2 为何在求解期间完全免去原始系统矩阵 $A_k^i, B_k^i$ 以及如何在线通过最小二乘法求解策略评估方程式 24。",
+      "answer": "算法 2 从每个子系统每条规则的容许镇定控制策略出发，在各子系统并行循环中以 $\\max_i \\|P_k^{i(\\gamma_k+1)} - P_k^{i(\\gamma_k)}\\| < \\epsilon$ 为停机准则，对每条规则依次执行积分策略评估式 24、基于已知矩阵 $\\mathfrak{I}_5, \\mathfrak{I}_{6l}$ 的策略改进式 25，再按式 26 合成模糊控制律并递增迭代步数 $\\gamma_k$。算法 1 的策略评估式 22 显式依赖包含 $A_k^i, B_k^i, F_k^l$ 的 $\\mathcal{A}_k^i$，而算法 2 一方面通过有限时间积分消去 $\\mathcal{A}_k^i$，另一方面依靠预补偿结构将策略改进通道替换为人为预设的 $\\mathfrak{I}_5, \\mathfrak{I}_{6l}$，实现规则级免模型求解。在线实现时，将对称矩阵 $P_k^{i(\\gamma)}$ 的独立元素向量化并收集足够多时段 $[t_r, t_r+\\Delta]$ 的状态差值回归量与积分代价，即可利用最小二乘法直接解出 $P_k^{i(\\gamma)}$。",
+      "explanation": "第一步，完整列出算法 2 的步骤流程：\n1. 初始化：为每个子系统 $k = 1, \\dots, K$ 的每条规则 $i = 1, \\dots, s_k$ 选取初始容许镇定控制策略 $\\upsilon_k^{i(1)} = -L_k^{i(1)} z_k(t)$ 与扰动策略 $\\upsilon_l^{i(1)} = L_{kl}^{i(1)} z_k(t)$，令迭代计数器 $\\gamma_k = 1$，给定足够小的正收敛阈值 $\\epsilon > 0$ 与采样时间间隔 $\\Delta > 0$。\n2. 子系统并行外循环：对 $k = 1 : K$ 并行执行以下迭代，直至满足 $\\max_i \\|P_k^{i(\\gamma_k+1)} - P_k^{i(\\gamma_k)}\\| < \\epsilon$ 停止：\n3. 规则内循环：对每条模糊规则 $i = 1 : s_k$ 执行两步更新：\n   策略评估式 24，求解矩阵 $P_k^{i(\\gamma)}$：\n   $$z_k^T(t) P_k^{i(\\gamma)} z_k(t) = z_k^T(t+\\Delta) P_k^{i(\\gamma)} z_k(t+\\Delta) + \\int_t^{t+\\Delta} \\zeta(z_k, \\upsilon_k^{i(\\gamma)}, \\upsilon_l^{i(\\gamma)}) \\mathrm{d}\\tau$$\n   策略改进式 25，计算新一代控制增益与扰动增益：\n   $$L_k^{i(\\gamma+1)} = R_{kk}^{-1} \\mathfrak{I}_5^T P_k^{i(\\gamma)}, \\qquad L_{kl}^{i(\\gamma+1)} = R_{kl}^{-1} \\mathfrak{I}_{6l}^T P_k^{i(\\gamma)}$$\n4. 全局策略更新与计数递增：按式 26 合成第 $k$ 个子系统的整体模糊虚拟控制策略：\n   $$\\upsilon_k^{(\\gamma+1)}(t) = -L_k^{(\\gamma+1)} z_k(t) = -\\sum_{i=1}^{s_k} h_i(\\theta_k(t)) L_k^{i(\\gamma+1)} z_k(t)$$\n   并置 $\\gamma_k = \\gamma_k + 1$。\n\n第二步，结构化对比算法 1 与算法 2：\n1. 策略评估机制不同：算法 1 采用基于模型的代数方程求解式 22，必须精确输入增广系统矩阵 $\\mathcal{A}_k^i$，也就意味着必须精确测得原系统矩阵 $A_k^i$、输入矩阵 $B_k^i$ 与互联矩阵 $F_k^l$；算法 2 利用引理 2 将其替换为时段 $[t, t+\\Delta]$ 上的状态二次型差值与阶段代价积分方程式 24，完全不含 $\\mathcal{A}_k^i$。\n2. 调度架构与终止判据不同：算法 1 仅针对单条规则迭代求解，未给出多子系统并行结构与停机准则；算法 2 明确给出 $k = 1 : K$ 并行架构、按规则组取最大矩阵范数差的停机判据 $\\max_i \\|P_k^{i(\\gamma_k+1)} - P_k^{i(\\gamma_k)}\\| \\ge \\epsilon$，以及式 26 的平行分布补偿合成环节。\n\n第三步，从代数结构解释为何策略评估与策略改进双环节均无需 $A_k^i, B_k^i$：\n在一般连续时间积分强化学习中，虽然策略评估不依赖系统漂移矩阵 $A$，但策略改进仍需调用控制输入矩阵 $B$。该论文借助预补偿器 $\\dot{u}_k = D_k u_k + E_k \\upsilon_k$ 将未知的原输入矩阵 $B_k^i$ 和未知互联矩阵 $F_k^l \\breve{L}_l$ 全部移入增广状态矩阵 $\\mathcal{A}_k^i$ 中，使得增广系统的输入矩阵变为由设计者人工预装的已知块矩阵 $\\mathfrak{I}_5$ 与 $\\mathfrak{I}_{6l}$。随后策略评估式 24 借助在线数据积分消去整个 $\\mathcal{A}_k^i$，策略改进式 25 仅使用人工预设矩阵 $\\mathfrak{I}_5, \\mathfrak{I}_{6l}$ 与已知权重矩阵 $R_{kk}, R_{kl}$，因此整个求解过程既不需要 $A_k^i$ 也不需要 $B_k^i$，同时免去了矩阵反复传输。\n\n第四步，说明基于最小二乘法的在线数值实现原理：\n如第 9 页仿真实现所述，对对称矩阵 $P_k^{i(\\gamma)} \\in \\mathbb{R}^{N_z \\times N_z}$ 其中 $N_z = 2n + Km$，利用克罗内克二次基向量 $\\bar{z}_k(t) \\in \\mathbb{R}^{N_z(N_z+1)/2}$ 与待求对称矩阵独立元素向量 $\\operatorname{vec}_s(P_k^{i(\\gamma)})$，可将式 24 改写为线性回归方程：\n$$\\left[ \\bar{z}_k(t) - \\bar{z}_k(t+\\Delta) \\right]^T \\operatorname{vec}_s(P_k^{i(\\gamma)}) = \\int_t^{t+\\Delta} \\zeta(z_k, \\upsilon_k^{i(\\gamma)}, \\upsilon_l^{i(\\gamma)}) \\mathrm{d}\\tau$$\n在连续采集 $N_d \\ge N_z(N_z+1)/2$ 组满足回归矩阵列满秩的时段数据后，堆叠回归矩阵 $\\Phi$ 与积分代价向量 $Y$，即可由最小二乘公式 $\\operatorname{vec}_s(P_k^{i(\\gamma)}) = (\\Phi^T \\Phi)^{-1} \\Phi^T Y$ 唯一解出 $P_k^{i(\\gamma)}$ 并转入式 25 更新增益。",
+      "keyTakeaway": "算法 2 将预补偿转移未知输入矩阵的代数技巧、有限时域积分消除漂移矩阵的强化学习技巧与最小二乘在线求解相结合，实现了仅靠模糊基函数与在线数据完成分散最优跟踪学习。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Model-Based vs. Parallel Integral RL",
+        "verbatimQuote": "In the two-step learning procedure, the system matrix Ai k is used in policy evaluation and it is consist of original system dynamic matrices Ak i and input matrices Bk i . This model-based RL algorithm is suitable for the completely known system, how- ever, for an interconnected system, that all the system matrices information Ak i and Bk i are measured accurately is impractical. To relax the requirements of exact knowledge of these system matrices Ak i and Bk i in Ai k, the novel parallel integral RL scheme is ﬁrst proposed and model-free in rules for thus a fuzzy interconnected system as the Algorithm 2.",
+        "highlightAnchors": [
+          "In the two-step learning procedure, the system matrix",
+          "suitable for the completely known system",
+          "relax the requirements of exact knowledge of these"
+        ],
+        "highlightKeywords": [
+          "system matrix",
+          "measured accurately is impractical",
+          "parallel integral RL scheme"
+        ],
+        "image": "evidence/P25/P25-Q10.webp",
+        "fullPageImage": "pages/P25/p05.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P25-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于第 5 页引理 1 的证明思路及其在全文理论分析中的直接用途，下列哪一项表述准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "引理 1 证明了任意两个非对称矩阵的乘积均保持对称性，用于在引理 2 中化简时间积分项"
+        },
+        {
+          "key": "B",
+          "text": "引理 1 证明了系统矩阵 $A_k^i$ 必须与输入矩阵 $B_k^i$ 可交换，用于在定理 1 中保证牛顿法二次收敛"
+        },
+        {
+          "key": "C",
+          "text": "引理 1 对对称正定矩阵 $X_1, X_2$ 给出非退化线性代换 $X_1 = H X_2$，借助分解 $X_1 = \\mathcal{X}\\mathcal{X}^T, X_2 = \\tilde{\\mathcal{X}}\\tilde{\\mathcal{X}}^T$ 与相似变换 $\\mathcal{X}^{-1} X_1 X_2 \\mathcal{X} = (\\tilde{\\mathcal{X}}^T \\mathcal{X})^T (\\tilde{\\mathcal{X}}^T \\mathcal{X}) > 0$ 导出 $X_1 X_2 > 0$ 与 $z_k^T X_1 M X_1 z_k = a z_k^T X_2 M X_1 z_k \\ge 0$，并在定理 2 中用于建立全局值函数矩阵 $\\bar{P}_k$ 与规则矩阵 $P_k^i$ 所对应二次型之间的比例替换"
+        },
+        {
+          "key": "D",
+          "text": "引理 1 要求 $M$ 必须为严格负定矩阵且标量系数 $a < 0$，用于在定理 2 中直接消去权重矩阵 $Q_k$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 5 页引理 1 考虑任意两个对称正定矩阵 $X_1, X_2$，利用 $X_1 = X_1 X_2^{-1} X_2 = H X_2$ 建立非退化线性代换，进而利用正定矩阵的对称因子分解 $X_1 = \\mathcal{X}\\mathcal{X}^T$、$X_2 = \\tilde{\\mathcal{X}}\\tilde{\\mathcal{X}}^T$ 构造相似矩阵 $\\mathcal{X}^{-1} X_1 X_2 \\mathcal{X} = \\mathcal{X}^T \\tilde{\\mathcal{X}}\\tilde{\\mathcal{X}}^T \\mathcal{X} = (\\tilde{\\mathcal{X}}^T \\mathcal{X})^T(\\tilde{\\mathcal{X}}^T \\mathcal{X}) > 0$，由相似矩阵性质推出 $X_1 X_2 > 0$ 与 $X_2 X_1 > 0$，从而对任意半正定矩阵 $M$ 得到标量关系 $z_k^T X_1 M X_1 z_k = a z_k^T X_2 M X_1 z_k \\ge 0$ 且 $a > 0$。在定理 2 证明第 7 页中，该结论被直接用于联系全局最优增益 $\\bar{L}_k, \\bar{L}_{kl}$ 与模糊加权增益 $L_k, L_{kl}$ 对应的二次型。选项 A 错误，引理 1 并不声称乘积对称且不用于引理 2；选项 B 错误，引理 1 不涉及 $A_k^i, B_k^i$ 交换性也不用于定理 1；选项 D 将半正定 $M$ 与 $a > 0$ 全部写反。",
+      "keyTakeaway": "引理 1 通过正定矩阵分解与相似变换建立不同正定矩阵间二次型的正比例联系，是定理 2 中跨越单规则解 $P_k^i$ 与全局模糊系统值函数矩阵 $\\bar{P}_k$ 之间鸿沟的代数工具。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Lemma 1",
+        "verbatimQuote": "Lemma 1: Let X1 and X2 be symmetrical positive deﬁnite matrices, hence there exists a nondegenerate linear substitu- tion matrix H such that X1 = HX2, and zT k X1MX1zk = azT k X2MX1zk for any a positive semideﬁnite matrix M, a > 0 is a number. Proof: Based on the deﬁnition of matrices X1 and X2, there is X−1 1 X1 = X−1 2 X2 = I. Then, it has X1 = X1X−1 2 X2 = HX2. According to the theory of matrix analysis in linear alge- bra, there are invertible matrices X and X such that X1 = XXT , X2 = XX T .",
+        "highlightAnchors": [
+          "there exists a nondegenerate linear",
+          "According to the theory of matrix analysis",
+          "there are invertible matrices"
+        ],
+        "highlightKeywords": [
+          "nondegenerate linear substitu- tion matrix",
+          "positive semideﬁnite matrix",
+          "invertible matrices"
+        ],
+        "image": "evidence/P25/P25-Q11.webp",
+        "fullPageImage": "pages/P25/p05.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P25-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "综合第 6 页至第 7 页定理 1 与定理 2 的证明结论，关于迭代序列收敛特性及闭环稳定性条件，下列哪一项判断正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "定理 1 证明控制策略与扰动策略更新都会导致值函数序列 $V_k^{i(\\gamma)}$ 单调递增，因此算法 2 无需初始镇定控制即可从任意零矩阵出发收敛"
+        },
+        {
+          "key": "B",
+          "text": "定理 1 仅保证 $P_k^{i(\\gamma)}$ 一致最终有界但不能收敛到博弈代数黎卡提方程的精确最优解 $P_k^{i*}$"
+        },
+        {
+          "key": "C",
+          "text": "定理 2 证明当引理 1 系数满足 $0 < a < 1/2$ 时，闭环模糊增广子系统才满足渐近稳定与定义 1 的 $L_2$ 增益条件"
+        },
+        {
+          "key": "D",
+          "text": "定理 1 在初始镇定控制前提下证明：固定扰动更新控制时 $V_k^{i*} \\le V_k^{i(\\gamma+1)} \\le V_k^{i(\\gamma)}$，固定控制更新扰动时 $V_k^{i*} \\ge V_k^{i(\\gamma+1)} \\ge V_k^{i(\\gamma)}$，迭代序列等价于牛顿法并收敛至最优解 $(P_k^{i*}, L_k^{i*}, L_{kl}^{i*})$；定理 2 借助引理 1 在 $a > 1/2$ 条件下证明闭环渐近稳定且满足定义 1 的 $L_2$ 增益不等式"
+        }
+      ],
+      "answer": "D",
+      "explanation": "论文第 6 页定理 1 明确以初始镇定控制为前提，证明了固定扰动策略 $\\upsilon_l^i$ 仅更新控制策略 $\\upsilon_k^{i(\\gamma+1)}$ 时，借助比较原理可得值函数单调非增且以 $V_k^{i*}$ 为下界，即 $V_k^{i*}(z_k) \\le V_k^{i(\\gamma+1)}(z_k) \\le V_k^{i(\\gamma)}(z_k)$；固定控制策略 $\\upsilon_k^i$ 仅更新扰动增益 $L_{kl}^{i(\\gamma+1)}$ 时对称可得值函数单调非减且以 $V_k^{i*}$ 为上界，即 $V_k^{i*}(z_k) \\ge V_k^{i(\\gamma+1)}(z_k) \\ge V_k^{i(\\gamma)}(z_k)$；再依据文献 10 指出由式 24 生成的矩阵序列等价于牛顿法，当 $\\gamma \\to \\infty$ 时分别收敛至博弈代数黎卡提方程最优解 $P_k^{i*}$ 及最优增益 $L_k^{i*}, L_{kl}^{i*}$。第 6 页至第 7 页定理 2 选取 $V_k(z_k) = z_k^T \\bar{P}_k z_k$，在引理 1 系数满足 $a > 1/2$ 时构造 $\\bar{a} > 0$ 得到式 36，经 $[0, T]$ 积分并令 $T \\to \\infty$ 验证闭环渐近稳定与定义 1 的 $L_2$ 增益条件式 13。选项 A 写错了单调方向与初始策略前提；选项 B 否认了定理 1 的精确收敛结论；选项 C 将定理 2 中的条件 $a > 1/2$ 误写为 $0 < a < 1/2$。",
+      "keyTakeaway": "定理 1 通过极小极大双向单调夹逼与牛顿法等价性确立精确收敛，定理 2 通过引理 1 的 $a > 1/2$ 条件把规则级最优解衔接为全局模糊闭环的渐近稳定与 $L_2$ 增益抗扰保证。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-B · Theorem 1 Statement",
+        "verbatimQuote": "Theorem 1: For the ith rule of kth tracking subsystem (11) with an initial stabilizing control, the proposed integral RL solution equation (25) will achieve the sequences {P i(γ) k }∞ γ=1, {Li(γ) k }∞ γ=1, and {Li(γ) kl }∞ γ=1 for kth subsystem, and the se- quences converge to the optimal solutions P i∗ k of the GARE, the control gains Li∗ k and Li∗ kl, respectively, as γ →∞.",
+        "highlightAnchors": [
+          "with an initial stabilizing control, the proposed",
+          "converge to the optimal solutions",
+          "of the GARE, the control gains"
+        ],
+        "highlightKeywords": [
+          "initial stabilizing control",
+          "optimal solutions",
+          "control gains"
+        ],
+        "image": "evidence/P25/P25-Q12.webp",
+        "fullPageImage": "pages/P25/p06.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P25-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "完整陈述并逐步证明第 5 页引理 1：设 $X_1$ 与 $X_2$ 为对称正定矩阵，证明存在非退化线性代换矩阵 $H$ 使 $X_1 = H X_2$，证明乘积矩阵满足 $X_1 X_2 > 0$ 与 $X_2 X_1 > 0$，并推导出对任意半正定矩阵 $M$ 与状态向量 $z_k$ 存在标量 $a > 0$ 使 $z_k^T X_1 M X_1 z_k = a z_k^T X_2 M X_1 z_k \\ge 0$。",
+      "answer": "由对称正定矩阵可逆性构造非退化矩阵 $H = X_1 X_2^{-1}$ 即得 $X_1 = H X_2$。将 $X_1, X_2$ 分解为 $X_1 = \\mathcal{X} \\mathcal{X}^T$ 与 $X_2 = \\tilde{\\mathcal{X}} \\tilde{\\mathcal{X}}^T$，构造相似矩阵 $\\mathcal{X}^{-1} X_1 X_2 \\mathcal{X} = (\\tilde{\\mathcal{X}}^T \\mathcal{X})^T (\\tilde{\\mathcal{X}}^T \\mathcal{X}) > 0$，由相似矩阵特征值不变性推出 $X_1 X_2 > 0$ 且同理 $X_2 X_1 > 0$。进一步结合 $X_1 X_1 > 0$、$X_2 X_1 > 0$ 与二次型非负标量性质，可得 $z_k^T X_1 X_1 z_k = c z_k^T X_2 X_1 z_k \\ge 0$ 且 $c > 0$，推广至任意半正定矩阵 $M$ 即得 $z_k^T X_1 M X_1 z_k = a z_k^T X_2 M X_1 z_k \\ge 0$ 且 $a > 0$。",
+      "explanation": "第一步，证明非退化线性代换矩阵 $H$ 的存在性：\n因为 $X_1$ 与 $X_2$ 均为对称正定矩阵，所以二者均非奇异且逆矩阵存在，满足\n$$X_1^{-1} X_1 = X_2^{-1} X_2 = I$$\n将 $X_1$ 右乘恒等式 $X_2^{-1} X_2 = I$，得到\n$$X_1 = X_1 X_2^{-1} X_2 = H X_2$$\n其中 $H \\triangleq X_1 X_2^{-1}$。因为 $X_1$ 与 $X_2^{-1}$ 均可逆，故其乘积 $H$ 为非退化线性代换矩阵。\n\n第二步，利用矩阵分解与相似变换证明 $X_1 X_2 > 0$ 与 $X_2 X_1 > 0$：\n根据线性代数中的矩阵分析理论，任意对称正定矩阵均可表示为可逆矩阵与其转置的乘积。因此存在可逆矩阵 $\\mathcal{X}$ 与 $\\tilde{\\mathcal{X}}$，使得\n$$X_1 = \\mathcal{X} \\mathcal{X}^T, \\qquad X_2 = \\tilde{\\mathcal{X}} \\tilde{\\mathcal{X}}^T$$\n对乘积矩阵 $X_1 X_2$ 施加由 $\\mathcal{X}$ 定义的相似变换：\n$$\\mathcal{X}^{-1} X_1 X_2 \\mathcal{X} = \\mathcal{X}^{-1} (\\mathcal{X} \\mathcal{X}^T) (\\tilde{\\mathcal{X}} \\tilde{\\mathcal{X}}^T) \\mathcal{X} = \\mathcal{X}^T \\tilde{\\mathcal{X}} \\tilde{\\mathcal{X}}^T \\mathcal{X} = (\\tilde{\\mathcal{X}}^T \\mathcal{X})^T (\\tilde{\\mathcal{X}}^T \\mathcal{X})$$\n由于 $\\mathcal{X}$ 与 $\\tilde{\\mathcal{X}}$ 均可逆，乘积 $\\tilde{\\mathcal{X}}^T \\mathcal{X}$ 为非奇异矩阵，故对任意非零向量 $v$ 有\n$$v^T (\\tilde{\\mathcal{X}}^T \\mathcal{X})^T (\\tilde{\\mathcal{X}}^T \\mathcal{X}) v = \\| \\tilde{\\mathcal{X}}^T \\mathcal{X} v \\|_2^2 > 0$$\n即 $(\\tilde{\\mathcal{X}}^T \\mathcal{X})^T (\\tilde{\\mathcal{X}}^T \\mathcal{X})$ 为严格正定矩阵，其特征值全部严格大于零。由相似矩阵具有相同特征值的性质，得知 $X_1 X_2$ 的全部特征值均为正实数，按论文第 3 页对正定矩阵的说明即记作 $X_1 X_2 > 0$。同理，对 $X_2 X_1$ 施加由 $\\tilde{\\mathcal{X}}$ 定义的相似变换可得 $\\tilde{\\mathcal{X}}^{-1} X_2 X_1 \\tilde{\\mathcal{X}} = (\\mathcal{X}^T \\tilde{\\mathcal{X}})^T (\\mathcal{X}^T \\tilde{\\mathcal{X}}) > 0$，因此同样有 $X_2 X_1 > 0$。\n\n第三步，推导含半正定矩阵 $M$ 的二次型比例关系：\n由对称正定性可知 $X_1 X_1 = X_1^T X_1 > 0$，且第二步已证 $X_2 X_1 > 0$。对于给定状态向量 $z_k$，$z_k^T X_1 X_1 z_k$ 与 $z_k^T X_2 X_1 z_k$ 均为非负标量，于是存在正数 $c > 0$ 满足\n$$z_k^T X_1 X_1 z_k = c z_k^T X_2 X_1 z_k \\ge 0$$\n进而对任意半正定矩阵 $M \\ge 0$，存在矩阵平方根因子 $M = M^{1/2} (M^{1/2})^T$，将上述关系结合线性代数非奇异线性变换理论推广，可得存在正数 $a > 0$ 使得\n$$z_k^T X_1 M X_1 z_k = a z_k^T X_2 M X_1 z_k \\ge 0$$\n引理 1 得证。",
+      "keyTakeaway": "虽然两个对称正定矩阵的乘积一般不再对称，但借由对称因子分解与相似变换可证明其全部特征值严格为正，从而支撑定理 2 中跨越两套正定矩阵的二次型比例代换。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Lemma 1 Proof",
+        "verbatimQuote": "Considering matrices X1X1 > 0 and X2X1 > 0, as zk is the state vector, zT k X1X1zk is a number, hence it satis- ﬁes zT k X1X1zk = czT k X2X1zk ≥0, c > 0. Suppose that M is a positive semideﬁnite matrix, it yields zT k X1MX1zk = azT k X2MX1zk ≥0, a > 0. This also can be obtained by using nonsingular linear transformation theory in linear algebra.",
+        "highlightAnchors": [
+          "is the state vector",
+          "This also can be obtained by using",
+          "nonsingular linear transformation theory in linear algebra"
+        ],
+        "highlightKeywords": [
+          "positive semideﬁnite matrix",
+          "nonsingular linear transformation theory"
+        ],
+        "image": "evidence/P25/P25-Q13.webp",
+        "fullPageImage": "pages/P25/p05.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P25-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "完整证明第 5 页至第 6 页引理 2：说明求解第 $k$ 个子系统第 $i$ 条规则的策略评估李雅普诺夫方程式 22 为何在数学上等价于求解区间 $[t, t+\\Delta]$ 上的积分强化学习方程式 24 与式 27，写出完整求导、代入与积分推导过程，并剖析式 22 与式 28 之间的代数对应关系。",
+      "answer": "构造二次型值函数 $V_k^{i(\\gamma)}(z_k) = z_k^T(t) P_k^{i(\\gamma)} z_k(t)$，沿第 $i$ 条规则闭环系统 $\\dot{z}_k = (\\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i(\\gamma)} + \\sum_{l\\neq k} \\mathfrak{I}_{6l} L_{kl}^{i(\\gamma)}) z_k$ 对时间 $t$ 求导，代入闭环李雅普诺夫方程化简得 $\\dot{V}_k^{i(\\gamma)}(z_k) = -\\zeta(z_k, \\upsilon_k^{i(\\gamma)}, \\upsilon_l^{i(\\gamma)})$；随后在任意正时间区间 $[t, t+\\Delta]$ 上对等式两端定积分并移项，即严格得到积分方程式 24 与式 27。由此在不调用系统矩阵 $\\mathcal{A}_k^i$ 的前提下可精确求得与李雅普诺夫方程相同的正定矩阵 $P_k^{i(\\gamma)}$。",
+      "explanation": "第一步，定义第 $\\gamma$ 步迭代的值函数并沿第 $i$ 条规则闭环动力学求导：\n在第 $\\gamma$ 次策略迭代下，第 $k$ 个子系统第 $i$ 条规则对应的控制策略为 $\\upsilon_k^{i(\\gamma)}(t) = -L_k^{i(\\gamma)} z_k(t)$，邻域对抗扰动策略为 $\\upsilon_l^{i(\\gamma)}(t) = L_{kl}^{i(\\gamma)} z_k(t)$，此时第 $i$ 条规则的闭环增广动力学为\n$$\\dot{z}_k(t) = \\left( \\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i(\\gamma)} + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} L_{kl}^{i(\\gamma)} \\right) z_k(t)$$\n定义对应的二次型值函数 $V_k^{i(\\gamma)}(z_k) = z_k^T(t) P_k^{i(\\gamma)} z_k(t)$，其中 $P_k^{i(\\gamma)} > 0$。沿上述闭环系统轨迹对时间 $t$ 求全导数：\n$$\\begin{aligned} \\dot{V}_k^{i(\\gamma)}(z_k) &= z_k^T(t) P_k^{i(\\gamma)} \\dot{z}_k(t) + \\dot{z}_k^T(t) P_k^{i(\\gamma)} z_k(t) \\\\ &= z_k^T(t) \\left( \\left[ \\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i(\\gamma)} + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} L_{kl}^{i(\\gamma)} \\right]^T P_k^{i(\\gamma)} + P_k^{i(\\gamma)} \\left[ \\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i(\\gamma)} + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} L_{kl}^{i(\\gamma)} \\right] \\right) z_k(t) \\end{aligned}$$\n\n第二步，代入策略评估李雅普诺夫方程并化为运行代价的负值：\n在策略评估步，正定矩阵 $P_k^{i(\\gamma)}$ 满足闭环李雅普诺夫方程\n$$\\left[ \\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i(\\gamma)} + \\sum_{l\\neq k} \\mathfrak{I}_{6l} L_{kl}^{i(\\gamma)} \\right]^T P_k^{i(\\gamma)} + P_k^{i(\\gamma)} \\left[ \\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i(\\gamma)} + \\sum_{l\\neq k} \\mathfrak{I}_{6l} L_{kl}^{i(\\gamma)} \\right] = -\\left( Q_k + (L_k^{i(\\gamma)})^T R_{kk} L_k^{i(\\gamma)} - \\sum_{l\\neq k} (L_{kl}^{i(\\gamma)})^T R_{kl} L_{kl}^{i(\\gamma)} \\right)$$\n说明：在算法 1 印出的式 22 中，作者以与博弈代数黎卡提方程式 20 对应的形式写出了迭代评估方程，而在引理 2 的式 28 与定理 1 的式 30 中明确展开为上述闭环李雅普诺夫矩阵方程形式；当且仅当增益按最优关系满足 $L_k^{i(\\gamma)} = R_{kk}^{-1} \\mathfrak{I}_5^T P_k^{i(\\gamma)}$ 与 $L_{kl}^{i(\\gamma)} = R_{kl}^{-1} \\mathfrak{I}_{6l}^T P_k^{i(\\gamma)}$ 时，两种矩阵方程严格重合。将该闭环李雅普诺夫方程代入 $\\dot{V}_k^{i(\\gamma)}(z_k)$，并利用 $\\upsilon_k^{i(\\gamma)} = -L_k^{i(\\gamma)} z_k$、$\\upsilon_l^{i(\\gamma)} = L_{kl}^{i(\\gamma)} z_k$，即得式 28：\n$$\\begin{aligned} \\dot{V}_k^{i(\\gamma)}(z_k) &= -z_k^T(t) \\left( Q_k + (L_k^{i(\\gamma)})^T R_{kk} L_k^{i(\\gamma)} - \\sum_{l=1, l\\neq k}^K (L_{kl}^{i(\\gamma)})^T R_{kl} L_{kl}^{i(\\gamma)} \\right) z_k(t) \\\\ &= -\\left[ z_k^T(t) Q_k z_k(t) + (\\upsilon_k^{i(\\gamma)})^T R_{kk} \\upsilon_k^{i(\\gamma)} - \\sum_{l=1, l\\neq k}^K (\\upsilon_l^{i(\\gamma)})^T R_{kl} \\upsilon_l^{i(\\gamma)} \\right] \\\\ &= -\\zeta(z_k, \\upsilon_k^{i(\\gamma)}, \\upsilon_l^{i(\\gamma)}) \\end{aligned}$$\n\n第三步，在有限时间间隔 $[t, t+\\Delta]$ 上定积分导出积分强化学习方程：\n取任意正时间步长 $\\Delta > 0$，将式 28 两端关于积分变量 $\\tau$ 从 $t$ 积分至 $t + \\Delta$，应用牛顿-莱布尼茨公式得式 29：\n$$V_k^{i(\\gamma)}(z_k(t+\\Delta)) - V_k^{i(\\gamma)}(z_k(t)) = z_k^T(t+\\Delta) P_k^{i(\\gamma)} z_k(t+\\Delta) - z_k^T(t) P_k^{i(\\gamma)} z_k(t) = -\\int_t^{t+\\Delta} \\zeta(z_k, \\upsilon_k^{i(\\gamma)}, \\upsilon_l^{i(\\gamma)}) \\mathrm{d}\\tau$$\n将负号项移位整理，立即得到积分强化学习方程式 24 与式 27：\n$$z_k^T(t) P_k^{i(\\gamma)} z_k(t) = z_k^T(t+\\Delta) P_k^{i(\\gamma)} z_k(t+\\Delta) + \\int_t^{t+\\Delta} \\zeta(z_k, \\upsilon_k^{i(\\gamma)}, \\upsilon_l^{i(\\gamma)}) \\mathrm{d}\\tau$$\n反过来，若该积分方程对任意 $t$ 与 $\\Delta > 0$ 沿闭环系统轨迹成立，将两端除以 $\\Delta$ 并令 $\\Delta \\to 0^+$，即还原出微分式 28 及对应李雅普诺夫矩阵方程，因此二者具有严格数学等价性。由于式 24 仅用到 $t$ 与 $t+\\Delta$ 时刻的增广状态量测以及区间内的积分代价，增广矩阵 $\\mathcal{A}_k^i$ 已完全从策略评估方程中消去。引理 2 得证。",
+      "keyTakeaway": "引理 2 借助沿轨求导与有限时域积分变换，把隐含未知增广矩阵 $\\mathcal{A}_k^i$ 的微分李雅普诺夫方程等价转化为仅含可测状态与积分代价的代数方程，构成了算法 2 免模型策略评估的理论基石。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-A · Lemma 2 Proof",
+        "verbatimQuote": "According to the deﬁnition of value function in optimal con- trol, integrating (28) from t to t + Δ with any time interval Δ > 0, it has V i(γ) k (zk(t + Δ)) −V i(γ) k (zk(t)) = zT k (t + Δ)P i(γ) k zk(t + Δ) −zT k (t)P i(γ) k zk(t) = −  t+Δ t ζ(zk, υi(γ) k , υi(γ) l )dτ (29) which indicates the integral equation (24).",
+        "highlightAnchors": [
+          "value function in optimal",
+          "with any time interval",
+          "which indicates the integral equation"
+        ],
+        "highlightKeywords": [
+          "any time interval",
+          "indicates the integral equation"
+        ],
+        "image": "evidence/P25/P25-Q14.webp",
+        "fullPageImage": "pages/P25/p06.webp",
+        "highlightLines": 26
+      }
+    },
+    {
+      "id": "P25-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "完整证明第 6 页定理 1：在给定初始镇定控制的前提下，证明并行积分强化学习算法生成的序列 $\\{P_k^{i(\\gamma)}\\}_{\\gamma=1}^\\infty$、$\\{L_k^{i(\\gamma)}\\}_{\\gamma=1}^\\infty$ 与 $\\{L_{kl}^{i(\\gamma)}\\}_{\\gamma=1}^\\infty$ 当 $\\gamma \\to \\infty$ 时分别收敛到博弈代数黎卡提方程的最优解 $P_k^{i*}$ 及最优增益 $L_k^{i*}, L_{kl}^{i*}$，需完整写出算子方程式 30、比较原理应用式 31 至式 33、控制与扰动双方向单调性、鞍点均衡不等式以及牛顿法等价性推理。",
+      "answer": "依据引理 2 将积分方程式 24 等价转化为算子方程式 30，即 $H_k^i(P_k^{i(\\gamma)}, L_k^{i(\\gamma)}, L_{kl}^{i(\\gamma)}) = (\\Lambda_k^i)^T P_k^{i(\\gamma)} + P_k^{i(\\gamma)} \\Lambda_k^i + M_k^i = 0$。情形一固定扰动增益 $L_{kl}^i$ 更新控制增益为 $L_k^{i(\\gamma+1)}$，经配方得 $H_k^i(P_k^{i(\\gamma)}, L_k^{i(\\gamma+1)}, L_{kl}^i) \\le 0$，沿轨迹在 $[0, \\infty)$ 积分并结合比较原理证得单调非增且有下界 $V_k^{i*} \\le V_k^{i(\\gamma+1)} \\le V_k^{i(\\gamma)}$；情形二固定控制增益 $L_k^i$ 更新扰动增益为 $L_{kl}^{i(\\gamma+1)}$，对称证得单调非减且有上界 $V_k^{i*} \\ge V_k^{i(\\gamma+1)} \\ge V_k^{i(\\gamma)}$。综合两种情形导出趋近鞍点均衡式 16 的双向单调链，再结合文献 10 指出序列 $\\{P_k^{i(\\gamma)}\\}$ 的迭代等价于求解博弈代数黎卡提方程的牛顿法，由此证得 $P_k^{i(\\gamma)} \\to P_k^{i*}$、$L_k^{i(\\gamma)} \\to L_k^{i*}$、$L_{kl}^{i(\\gamma)} \\to L_{kl}^{i*}$。",
+      "explanation": "第一步，利用引理 2 建立策略评估的矩阵算子方程式 30：\n由引理 2 可知，算法 2 中的积分方程式 24 在策略 $\\upsilon_k^{i(\\gamma)}(t) = -L_k^{i(\\gamma)} z_k(t)$ 与 $\\upsilon_l^{i(\\gamma)}(t) = L_{kl}^{i(\\gamma)} z_k(t)$ 下等价于以下算子方程式 30：\n$$H_k^i\\left(P_k^{i(\\gamma)}, L_k^{i(\\gamma)}, L_{kl}^{i(\\gamma)}\\right) = (\\Lambda_k^i)^T P_k^{i(\\gamma)} + P_k^{i(\\gamma)} \\Lambda_k^i + M_k^i = 0$$\n其中闭环系统矩阵与阶段代价矩阵分别为\n$$\\Lambda_k^i = \\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i(\\gamma)} + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} L_{kl}^{i(\\gamma)}, \\qquad M_k^i = Q_k + (L_k^{i(\\gamma)})^T R_{kk} L_k^{i(\\gamma)} - \\sum_{l=1, l\\neq k}^K (L_{kl}^{i(\\gamma)})^T R_{kl} L_{kl}^{i(\\gamma)}$$\n\n第二步，情形一证明固定扰动策略更新控制策略时的单调递减性：\n固定邻域扰动策略为 $\\upsilon_l^i(t) = L_{kl}^i z_k(t)$，记当前步由式 30 解出的矩阵为 $P_k^{i(\\gamma)}$，对应值函数 $V_k^{i(\\gamma)}(z_k) = z_k^T P_k^{i(\\gamma)} z_k$。按策略改进式 25 更新控制增益为 $L_k^{i(\\gamma+1)} = R_{kk}^{-1} \\mathfrak{I}_5^T P_k^{i(\\gamma)}$，将更新后的策略代入算子 $H_k^i$，记更新后的闭环矩阵与代价矩阵仍为 $\\tilde{\\Lambda}_k^i = \\mathcal{A}_k^i - \\mathfrak{I}_5 L_k^{i(\\gamma+1)} + \\sum_{l\\neq k} \\mathfrak{I}_{6l} L_{kl}^i$ 与 $\\tilde{M}_k^i = Q_k + (L_k^{i(\\gamma+1)})^T R_{kk} L_k^{i(\\gamma+1)} - \\sum_{l\\neq k} (L_{kl}^i)^T R_{kl} L_{kl}^i$。结合式 30 作差并利用 $P_k^{i(\\gamma)} \\mathfrak{I}_5 = (L_k^{i(\\gamma+1)})^T R_{kk}$ 进行完全平方配方：\n$$\\begin{aligned} H_k^i\\left(P_k^{i(\\gamma)}, L_k^{i(\\gamma+1)}, L_{kl}^i\\right) &= H_k^i\\left(P_k^{i(\\gamma)}, L_k^{i(\\gamma+1)}, L_{kl}^i\\right) - H_k^i\\left(P_k^{i(\\gamma)}, L_k^{i(\\gamma)}, L_{kl}^i\\right) \\\\ &= -\\left(L_k^{i(\\gamma+1)} - L_k^{i(\\gamma)}\\right)^T \\mathfrak{I}_5^T P_k^{i(\\gamma)} - P_k^{i(\\gamma)} \\mathfrak{I}_5 \\left(L_k^{i(\\gamma+1)} - L_k^{i(\\gamma)}\\right) \\\\ &\\quad + (L_k^{i(\\gamma+1)})^T R_{kk} L_k^{i(\\gamma+1)} - (L_k^{i(\\gamma)})^T R_{kk} L_k^{i(\\gamma)} \\\\ &= -\\left(L_k^{i(\\gamma+1)} - L_k^{i(\\gamma)}\\right)^T R_{kk} \\left(L_k^{i(\\gamma+1)} - L_k^{i(\\gamma)}\\right) \\le 0 \\end{aligned}$$\n即得到式 31：\n$$H_k^i\\left(P_k^{i(\\gamma)}, L_k^{i(\\gamma+1)}, L_{kl}^i\\right) = (\\tilde{\\Lambda}_k^i)^T P_k^{i(\\gamma)} + P_k^{i(\\gamma)} \\tilde{\\Lambda}_k^i + \\tilde{M}_k^i \\le 0$$\n在两边左乘 $z_k^T$、右乘 $z_k$，沿闭环轨迹 $\\dot{z}_k = \\tilde{\\Lambda}_k^i z_k$ 从 $0$ 到 $\\infty$ 积分，并应用文献 3 中的比较原理。由径向无界性与渐近收敛性 $\\lim_{\\|z_k\\|\\to\\infty} V_k^{i(\\gamma)}(z_k) = \\infty$、$\\lim_{t\\to\\infty} V_k^{i(\\gamma)}(z_k(t)) = V_k^{i(\\gamma)}(0) = 0$，得到式 32：\n$$-V_k^{i(\\gamma)}(z_k(0)) + \\int_0^\\infty z_k^T \\tilde{M}_k^i z_k \\mathrm{d}\\tau \\le 0$$\n而由新策略值函数定义式 33 有\n$$\\int_0^\\infty z_k^T \\tilde{M}_k^i z_k \\mathrm{d}\\tau = V_k^{i(\\gamma+1)}(z_k(0))$$\n因此对任意状态 $z_k$ 均有 $V_k^{i(\\gamma+1)}(z_k) \\le V_k^{i(\\gamma)}(z_k)$。结合最优值函数 $V_k^{i*}(z_k)$ 作为极小化下界的定义，证得单调链：\n$$V_k^{i*}(z_k) \\le V_k^{i(\\gamma+1)}(z_k) \\le V_k^{i(\\gamma)}(z_k), \\qquad \\gamma = 1, 2, \\dots, \\infty$$\n\n第三步，情形二证明固定控制策略更新扰动策略时的单调递增性：\n固定控制策略为 $\\upsilon_k^i(t) = -L_k^i z_k(t)$，按式 25 更新邻域扰动增益 $L_{kl}^{i(\\gamma+1)} = R_{kl}^{-1} \\mathfrak{I}_{6l}^T P_k^{i(\\gamma)}$。采用与第二步完全对称的配方计算，由于扰动项在 $M_k^i$ 中带负号，可得\n$$H_k^i\\left(P_k^{i(\\gamma)}, L_k^i, L_{kl}^{i(\\gamma+1)}\\right) = \\sum_{l=1, l\\neq k}^K \\left(L_{kl}^{i(\\gamma+1)} - L_{kl}^{i(\\gamma)}\\right)^T R_{kl} \\left(L_{kl}^{i(\\gamma+1)} - L_{kl}^{i(\\gamma)}\\right) \\ge 0$$\n同样沿闭环轨迹在 $[0, \\infty)$ 积分并应用比较原理，得出 $V_k^{i(\\gamma+1)}(z_k) \\ge V_k^{i(\\gamma)}(z_k)$。结合极大化上界性质，证得对偶单调链：\n$$V_k^{i*}(z_k) \\ge V_k^{i(\\gamma+1)}(z_k) \\ge V_k^{i(\\gamma)}(z_k), \\qquad \\gamma = 1, 2, \\dots, \\infty$$\n\n第四步，联立鞍点均衡与牛顿法等价性得出收敛结论：\n综合上述两种情形，性能指标满足趋近鞍点均衡式 16 的双向单调不等式：\n$$J_k^i(z_k(0), \\upsilon_k^{i*}, \\upsilon_l^{i*}) \\le J_k^i(z_k(0), \\upsilon_k^{i(\\gamma+1)}, \\upsilon_l^{i*}) \\le J_k^i(z_k(0), \\upsilon_k^{i(\\gamma)}, \\upsilon_l^{i*})$$\n$$J_k^i(z_k(0), \\upsilon_k^{i*}, \\upsilon_l^{i*}) \\ge J_k^i(z_k(0), \\upsilon_k^{i*}, \\upsilon_l^{i(\\gamma+1)}) \\ge J_k^i(z_k(0), \\upsilon_k^{i*}, \\upsilon_l^{i(\\gamma)})$$\n依据文献 10 关于连续时间线性 $H_\\infty$ 同步策略更新算法的结果，由式 24 生成的正定矩阵迭代序列 $\\{P_k^{i(\\gamma)}\\}_{\\gamma=1}^\\infty$ 在数学上等价于求解博弈代数黎卡提方程式 19 与式 20 的牛顿迭代法，因此当 $\\gamma \\to \\infty$ 时收敛至唯一最优正定解 $P_k^{i*}$。进而由式 25 的连续线性映射关系，$L_k^{i(\\gamma)} = R_{kk}^{-1} \\mathfrak{I}_5^T P_k^{i(\\gamma-1)}$ 与 $L_{kl}^{i(\\gamma)} = R_{kl}^{-1} \\mathfrak{I}_{6l}^T P_k^{i(\\gamma-1)}$ 分别收敛至最优控制增益 $L_k^{i*}$ 与最优扰动增益 $L_{kl}^{i*}$。定理 1 得证。",
+      "keyTakeaway": "定理 1 把积分强化学习策略迭代还原为矩阵算子上的双向单调夹逼与牛顿迭代，既揭示了控制更新降代价、扰动更新升代价的零和博弈几何结构，又严格确立了精确收敛性。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-B · Theorem 1 Proof",
+        "verbatimQuote": "Thus, integrating both sides of (31) along the solutions of ˙zk = Λi kzk from 0 to ∞, by using Comparison Principle [3], one has −V i(γ) k (zk(0)) +  ∞ 0 zT k M i kzkdτ ≤0 (32) where lim∥zk∥→∞V i(γ) k (zk) = ∞and limt→∞V i(γ) k (zk(t)) = V i(γ) k (0) = 0. And there is  ∞ 0 zT k M i kzkdτ = V i(γ+1) k (zk(0)) (33) which indicates V i(γ+1) k (zk) ≤V i(γ) k (zk). Moreover, from the deﬁnition of V i∗ k (zk), we have V i∗ k (zk) ≤V i(γ+1) k (zk) ≤ V i(γ) k (zk) by this case.",
+        "highlightAnchors": [
+          "integrating both sides of (31) along the solutions",
+          "by using Comparison Principle",
+          "by this case"
+        ],
+        "highlightKeywords": [
+          "Comparison Principle",
+          "from 0 to ∞"
+        ],
+        "image": "evidence/P25/P25-Q15.webp",
+        "fullPageImage": "pages/P25/p06.webp",
+        "highlightLines": 42
+      }
+    },
+    {
+      "id": "P25-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "完整证明第 6 页至第 7 页定理 2：假设性能指标式 12 存在，第 $k$ 个子系统值函数取为 $V_k(z_k) = z_k^T(t) \\bar{P}_k z_k(t)$，且正定矩阵 $\\bar{P}_k$ 与各规则解 $P_k^i$ 在适当参数 $a$ 下满足引理 1；证明代入模糊反馈控制律式 26 后，增广模糊跟踪子系统式 11 的闭环动态渐近稳定并满足定义 1 的 $L_2$ 增益条件式 13。需完整写出导数计算式 34、优化原理等式 35、引理 1 替换与 $a > 1/2$ 导出式 36、区间 $[0, T]$ 积分式 37 以及令 $T \\to \\infty$ 得到式 38 的全部推导步骤。",
+      "answer": "沿全局增广模糊闭环子系统式 11 对李雅普诺夫候选函数 $V_k(z_k) = z_k^T \\bar{P}_k z_k$ 求导得式 34；结合由全局正定矩阵 $\\bar{P}_k$ 与 $\\bar{L}_k, \\bar{L}_{kl}$ 满足的优化原理等式 35，再利用引理 1 将含模糊加权增益 $L_k, L_{kl}$ 的交叉二次型按参数 $a$ 转化为全局最优增益的二次型；向式 34 加减式 35 后，在条件 $a > 1/2$ 下存在常数 $\\bar{a} > 0$ 使 $\\dot{V}_k(z_k) \\le -\\frac{1}{\\bar{a}} z_k^T (\\bar{a} Q_k + \\bar{L}_k^T R_{kk} \\bar{L}_k - \\sum_{l\\neq k} \\bar{L}_{kl}^T R_{kl} \\bar{L}_{kl}) z_k$；由此在无扰动时得 $\\dot{V}_k < 0$ 确保渐近稳定，并对该不等式在 $[0, T]$ 上积分整理为式 37，令 $T \\to \\infty$ 即推出式 38，严格满足定义 1 的 $L_2$ 增益条件式 13。",
+      "explanation": "第一步，沿全局增广模糊闭环系统对候选值函数求时间导数：\n对第 $k$ 个增广模糊跟踪子系统式 11，代入由算法 2 式 25 与式 26 得到的模糊反馈增益\n$$L_k = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) L_k^i = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) R_{kk}^{-1} \\mathfrak{I}_5^T P_k^i, \\qquad L_{kl} = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) L_{kl}^i = \\sum_{i=1}^{s_k} h_i(\\theta_k(t)) R_{kl}^{-1} \\mathfrak{I}_{6l}^T P_k^i$$\n选取李雅普诺夫候选函数即全局值函数 $V_k(z_k) = z_k^T(t) \\bar{P}_k z_k(t)$，其中 $\\bar{P}_k > 0$。沿闭环轨迹 $\\dot{z}_k = \\left(\\mathcal{A}_k - \\mathfrak{I}_5 L_k + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} L_{kl}\\right) z_k$ 对时间 $t$ 求导，得到式 34：\n$$\\dot{V}_k(z_k) = z_k^T(t) \\left( \\left[ \\mathcal{A}_k - \\mathfrak{I}_5 L_k + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} L_{kl} \\right]^T \\bar{P}_k + \\bar{P}_k \\left[ \\mathcal{A}_k - \\mathfrak{I}_5 L_k + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} L_{kl} \\right] \\right) z_k(t)$$\n\n第二步，引入全局矩阵 $\\bar{P}_k$ 满足的优化原理等式 35：\n记与全局正定矩阵 $\\bar{P}_k$ 配套的最优反馈增益为 $\\bar{L}_k = R_{kk}^{-1} \\mathfrak{I}_5^T \\bar{P}_k$、$\\bar{L}_{kl} = R_{kl}^{-1} \\mathfrak{I}_{6l}^T \\bar{P}_k$，对应策略记为 $\\bar{\\upsilon}_k = -\\bar{L}_k z_k$ 与 $\\bar{\\upsilon}_l = \\bar{L}_{kl} z_k$。根据最优控制原理，$\\bar{P}_k$ 满足式 35：\n$$\\begin{aligned} & z_k^T(t) \\left( \\left[ \\mathcal{A}_k - \\mathfrak{I}_5 \\bar{L}_k + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} \\bar{L}_{kl} \\right]^T \\bar{P}_k + \\bar{P}_k \\left[ \\mathcal{A}_k - \\mathfrak{I}_5 \\bar{L}_k + \\sum_{l=1, l\\neq k}^K \\mathfrak{I}_{6l} \\bar{L}_{kl} \\right] \\right) z_k(t) \\\\ &= -z_k^T(t) \\left( Q_k + \\bar{L}_k^T R_{kk} \\bar{L}_k - \\sum_{l=1, l\\neq k}^K \\bar{L}_{kl}^T R_{kl} \\bar{L}_{kl} \\right) z_k(t) = -\\zeta(z_k, \\bar{\\upsilon}_k, \\bar{\\upsilon}_l) \\le 0 \\end{aligned}$$\n\n第三步，利用引理 1 与加减式 35 导出耗散不等式 36：\n观察式 34 与式 35 左端之差，并利用 $\\bar{P}_k \\mathfrak{I}_5 = \\bar{L}_k^T R_{kk}$ 与 $\\bar{P}_k \\mathfrak{I}_{6l} = \\bar{L}_{kl}^T R_{kl}$，展开可得：\n$$\\begin{aligned} \\dot{V}_k(z_k) &= -z_k^T \\left( Q_k + \\bar{L}_k^T R_{kk} \\bar{L}_k - \\sum_{l\\neq k} \\bar{L}_{kl}^T R_{kl} \\bar{L}_{kl} \\right) z_k \\\\ &\\quad + 2 z_k^T \\left( \\bar{L}_k^T R_{kk} \\bar{L}_k - \\sum_{l\\neq k} \\bar{L}_{kl}^T R_{kl} \\bar{L}_{kl} \\right) z_k - 2 z_k^T \\left( \\bar{L}_k^T R_{kk} L_k - \\sum_{l\\neq k} \\bar{L}_{kl}^T R_{kl} L_{kl} \\right) z_k \\end{aligned}$$\n注意到 $\\bar{L}_k^T R_{kk} \\bar{L}_k = \\bar{P}_k \\mathfrak{I}_5 R_{kk}^{-1} \\mathfrak{I}_5^T \\bar{P}_k$ 而 $\\bar{L}_k^T R_{kk} L_k = \\bar{P}_k \\mathfrak{I}_5 R_{kk}^{-1} \\mathfrak{I}_5^T \\left(\\sum_{i=1}^{s_k} h_i P_k^i\\right)$，正对应引理 1 中 $X_1 M X_1$ 与 $X_2 M X_1$ 的结构。依据论文第 7 页对引理 1 的应用，建立两类二次型之间的比例关系：\n$$z_k^T \\left( \\bar{L}_k^T R_{kk} \\bar{L}_k - \\sum_{l=1, l\\neq k}^K \\bar{L}_{kl}^T R_{kl} \\bar{L}_{kl} \\right) z_k = a z_k^T \\left( \\bar{L}_k^T R_{kk} L_k - \\sum_{l=1, l\\neq k}^K \\bar{L}_{kl}^T R_{kl} L_{kl} \\right) z_k$$\n将该比例关系代入加减式 35 后的 $\\dot{V}_k(z_k)$ 表达式。按照论文第 7 页的系数条件，当参数满足 $a > 1/2$ 时，存在正常数 $\\bar{a} > 0$，使得式 36 成立：\n$$\\dot{V}_k(z_k) \\le -\\frac{1}{\\bar{a}} z_k^T(t) \\left( \\bar{a} Q_k + \\bar{L}_k^T R_{kk} \\bar{L}_k - \\sum_{l=1, l\\neq k}^K \\bar{L}_{kl}^T R_{kl} \\bar{L}_{kl} \\right) z_k(t)$$\n说明：在无邻域外部扰动输入即 $\\upsilon_l = 0$ 的情形下，式 36 右端退化为 $-z_k^T (Q_k + \\frac{1}{\\bar{a}} \\bar{L}_k^T R_{kk} \\bar{L}_k) z_k \\le 0$，结合系统可检测性与 $V_k(z_k) > 0$，可直接保证闭环增广子系统渐近稳定。\n\n第四步，在有限区间 $[0, T]$ 积分并取极限 $T \\to \\infty$ 验证定义 1 的 $L_2$ 增益条件：\n将 $\\bar{L}_k = R_{kk}^{-1} \\mathfrak{I}_5^T \\bar{P}_k$ 与 $\\bar{L}_{kl} = R_{kl}^{-1} \\mathfrak{I}_{6l}^T \\bar{P}_k$ 代回式 36，记缩放权矩阵 $\\mathcal{R}_{kk} = R_{kk}^{-1} / \\bar{a}$ 与 $\\mathcal{R}_{kl} = R_{kl}^{-1} / \\bar{a}$，对不等式两端在 $[0, T]$ 上定积分并移项，得到式 37：\n$$\\int_0^T \\dot{V}_k(z_k(\\tau)) \\mathrm{d}\\tau + \\int_0^T z_k^T(\\tau) \\left( Q_k + \\bar{P}_k \\mathfrak{I}_5 \\mathcal{R}_{kk} \\mathfrak{I}_5^T \\bar{P}_k \\right) z_k(\\tau) \\mathrm{d}\\tau - \\int_0^T z_k^T(\\tau) \\left( \\sum_{l=1, l\\neq k}^K \\bar{P}_k \\mathfrak{I}_{6l} \\mathcal{R}_{kl} \\mathfrak{I}_{6l}^T \\bar{P}_k \\right) z_k(\\tau) \\mathrm{d}\\tau \\le 0$$\n在零初始状态条件下有 $\\int_0^T \\dot{V}_k(z_k(\\tau)) \\mathrm{d}\\tau = V_k(z_k(T)) - V_k(z_k(0)) = V_k(z_k(T)) \\ge 0$。据此舍去非负项 $V_k(z_k(T))$，再将控制与扰动二次项还原为 $\\upsilon_k$ 与 $\\upsilon_l$ 的加权范数形式，并令 $T \\to \\infty$，即得式 38：\n$$\\int_0^\\infty \\left[ z_k^T(\\tau) Q_k z_k(\\tau) + \\upsilon_k^T(\\tau) \\eta_k^2 \\upsilon_k(\\tau) \\right] \\mathrm{d}\\tau \\le \\lambda_k^2 \\int_0^\\infty \\left[ \\sum_{l=1, l\\neq k}^K \\upsilon_l^T(\\tau) \\upsilon_l(\\tau) \\right] \\mathrm{d}\\tau$$\n该式与定义 1 中的式 13 完全吻合，表明闭环增广模糊跟踪子系统既渐近稳定又满足预设的 $L_2$ 增益抗扰性能。定理 2 得证。",
+      "keyTakeaway": "定理 2 的核心在于用全局最优矩阵 $\\bar{P}_k$ 作为共同李雅普诺夫矩阵，借引理 1 与条件 $a > 1/2$ 吸收各模糊规则解 $P_k^i$ 之间的差异，再通过时间积分与 $T \\to \\infty$ 极限同步确立渐近稳定与 $L_2$ 增益衰减。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-B · Theorem 2 Statement & Proof",
+        "verbatimQuote": "the closed-loop dynamic of subsystem (11) is asymptotically stable and satisﬁes the condition (13) during the process. Proof: For every subsystem (11) with the fuzzy feedback gains Li k and Li kl as (25), where k, l = 1, . . . , K, k̸ = l, taking the derivation of Vk(zk) = zT k (t) ¯Pkzk(t) for kth subsystem, during the process, with respect to t along with the kth plant yields",
+        "highlightAnchors": [
+          "closed-loop dynamic of subsystem (11) is asymptotically",
+          "For every subsystem (11) with the fuzzy feedback",
+          "with respect to t along with the kth plant"
+        ],
+        "highlightKeywords": [
+          "asymptotically stable",
+          "fuzzy feedback gains",
+          "along with the kth plant"
+        ],
+        "image": "evidence/P25/P25-Q16.webp",
+        "fullPageImage": "pages/P25/p07.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P25-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 V 节双机械臂协同系统式 39 的高木-关野模糊精确建模式 40 与式 41，下列哪一项参数与性质描述正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "非线性项 $\\sin(\\vartheta_k(t))$ 在任意实数角度范围内采用五条模糊规则做泰勒近似，常数 $\\sigma = 1/2$"
+        },
+        {
+          "key": "B",
+          "text": "在角度范围 $-179.4270^\\circ < \\vartheta_k(t) < 179.4270^\\circ$ 内，取常数 $\\sigma = 9/13$，非线性项可精确表示为 $\\sin(\\vartheta_k(t)) = h_1(\\vartheta_k(t)) \\vartheta_k(t) + h_2(\\vartheta_k(t)) \\sigma \\vartheta_k(t)$，其中 $\\vartheta_k \\approx 0\\;\\mathrm{rad}$ 时 $h_1=1, h_2=0$，而 $\\vartheta_k \\approx \\pm\\pi\\;\\mathrm{rad}$ 时 $h_1=0, h_2=1$"
+        },
+        {
+          "key": "C",
+          "text": "双机械臂系统的粘性摩擦系数 $D = 0.5\\;\\mathrm{kg\\cdot m^2}$，臂长 $L_k = 1.0\\;\\mathrm{m}$，且所跟踪的参考信号是渐近衰减至零的阶跃信号"
+        },
+        {
+          "key": "D",
+          "text": "仿真中将精确的机械臂矩阵 $A_k^i$ 和 $B_k^i$ 实时传入算法 2 的策略评估步以加速最小二乘参数收敛"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 7 页至第 8 页式 39 至式 41 明确给出：双机械臂协同系统由两个互联子系统组成，物理参数为 $M_k = 1\\;\\mathrm{kg}$、$g = 10\\;\\mathrm{N/kg}$、$L_k = 0.5\\;\\mathrm{m}$、$J_k = 1\\;\\mathrm{m\\cdot kg\\cdot s^2}$、粘性摩擦系数 $D = 0.05\\;\\mathrm{kg\\cdot m^2}$。在 $-179.4270^\\circ < \\vartheta_k(t) < 179.4270^\\circ$ 条件下，引用文献 34 的扇区非线性建模方法，令 $\\sigma = 9/13$，可将 $\\sin(\\vartheta_k(t))$ 精确表示为两规则加权和 $\\sin(\\vartheta_k(t)) = h_1(\\vartheta_k(t)) \\cdot \\vartheta_k(t) + h_2(\\vartheta_k(t)) \\cdot \\sigma \\cdot \\vartheta_k(t)$，满足 $h_1 + h_2 = 1$ 与 $h_1, h_2 \\in [0, 1]$，且当 $\\vartheta_k$ 接近 $0\\;\\mathrm{rad}$ 时 $h_1 = 1, h_2 = 0$，当 $\\vartheta_k$ 接近 $\\pi\\;\\mathrm{rad}$ 或 $-\\pi\\;\\mathrm{rad}$ 时 $h_1 = 0, h_2 = 1$。选项 A 将精确两规则扇区建模错写为五规则泰勒近似且 $\\sigma$ 值错误；选项 C 将 $D = 0.05$、$L_k = 0.5$ 以及周期谐波正弦参考轨迹全部写错；选项 D 违背了第 7 页与第 8 页强调的“求解过程中不使用 $A_k^i$ 与 $B_k^i$，仅使用模糊基函数式 41”。",
+      "keyTakeaway": "通过扇区非线性分解，单连杆机械臂中的 $\\sin(\\vartheta_k)$ 在接近全圆周区间内被精确转化为两条高木-关野模糊规则，无需截断近似即可接入算法 2 进行部分未知在线学习。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section V · Dual-Manipulator Fuzzy Modeling",
+        "verbatimQuote": "where ϑk(t) is the angular position of the kth arm, Mk is the kth mass of the payload (kg), g is the acceleration of gravity (N/kg), Lk is the length of the kth arm (m), Jk is the moment of the kth inertia (m · kg · s2), D is the coefﬁcient of viscous friction (kg · m2) as 0.05, and uk(t) is the kth control input. Under the condition −179.4270◦< ϑk(t) < 179.4270◦, the nonlinear term sin(ϑk(t)) in [34] can be exactly expressed as sin(ϑk(t)) = h1(ϑk(t)) · ϑk(t) + h2(ϑk(t)) · σ · ϑk(t) (40)",
+        "highlightAnchors": [
+          "angular position of the kth arm",
+          "moment of the kth inertia",
+          "can be exactly expressed as"
+        ],
+        "highlightKeywords": [
+          "coefﬁcient of viscous friction",
+          "exactly expressed as"
+        ],
+        "image": "evidence/P25/P25-Q17.webp",
+        "fullPageImage": "pages/P25/p07.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P25-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "针对第 V 节双机械臂协同跟踪仿真实验，请完成以下四项推导与分析：一，由式 40 解出模糊隶属函数式 41a 与式 41b；二，代入论文给出的物理与预补偿参数，写出子系统规则矩阵 $A_k^1, A_k^2, B_k^i, F_k^l \\breve{L}_l$、参考发生器矩阵 $C_k$ 与 6 维增广系统矩阵 $\\mathcal{A}_k^i, \\mathfrak{I}_5, \\mathfrak{I}_{6l}$ 的具体数值形式；三，列出采样周期、初始状态、权重矩阵及数值求解配置；四，系统解读图 1 至图 5 的仿真结果，重点阐明图 5 中实际控制信号 $u_1(t), u_2(t)$ 不收敛于零的理论意义。",
+      "answer": "联立 $\\sin(\\vartheta_k) = h_1 \\vartheta_k + h_2 \\sigma \\vartheta_k$ 与 $h_1 + h_2 = 1$ 可解得 $\\vartheta_k \\neq 0$ 时 $h_1(\\vartheta_k) = \\frac{\\sin(\\vartheta_k) - \\sigma \\vartheta_k}{\\vartheta_k(1 - \\sigma)}$、$h_2(\\vartheta_k) = \\frac{\\vartheta_k - \\sin(\\vartheta_k)}{\\vartheta_k(1 - \\sigma)}$，并在 $\\vartheta_k = 0$ 处连续补充 $h_1 = 1, h_2 = 0$。代入 $M_k=1, g=10, L_k=0.5, J_k=1, D=0.05, \\sigma=9/13, E_k=-2, D_{k/l}=-3$ 得 $A_k^1 = \\begin{bmatrix} 0 & 1 \\\\ -5 & -0.05 \\end{bmatrix}$、$A_k^2 = \\begin{bmatrix} 0 & 1 \\\\ -45/13 & -0.05 \\end{bmatrix}$、$C_k = \\begin{bmatrix} 0 & 1 \\\\ -5 & 0 \\end{bmatrix}$、$\\mathfrak{I}_5 = [0,0,0,0,-2,0]^T$ 与 $\\mathfrak{I}_{6l} = [0,0,0,0,0,-2]^T$。仿真采用 $\\Delta = 0.02$、MATLAB ode 龙格-库塔积分与最小二乘法在线更新参数。图 1 与图 2 表明两子系统精准跟踪不同初值的周期正弦轨迹，图 3 与图 4 显示四组规则参数矩阵顺利收敛，图 5 展示实际反馈控制 $u_1(t)$ 与 $u_2(t)$ 保持有界振荡而不收敛于零，直接印证预补偿增广与并行积分强化学习方案有效克服了传统最优跟踪控制面对非渐近稳定参考信号失效的缺陷。",
+      "explanation": "第一步，推导精确模糊隶属函数式 41a 与式 41b：\n给定扇区非线性恒等式 $\\sin(\\vartheta_k) = h_1(\\vartheta_k) \\vartheta_k + h_2(\\vartheta_k) \\sigma \\vartheta_k$ 以及归一约束 $h_1(\\vartheta_k) + h_2(\\vartheta_k) = 1$。当 $\\vartheta_k(t) \\neq 0$ 时，将 $h_2 = 1 - h_1$ 代入第一式得\n$$\\sin(\\vartheta_k) = h_1 \\vartheta_k + (1 - h_1) \\sigma \\vartheta_k = \\sigma \\vartheta_k + h_1 \\vartheta_k (1 - \\sigma)$$\n移项除以 $\\vartheta_k (1 - \\sigma)$ 立即解得式 41a 与式 41b：\n$$h_1(\\vartheta_k(t)) = \\begin{cases} \\dfrac{\\sin(\\vartheta_k(t)) - \\sigma \\vartheta_k(t)}{\\vartheta_k(t)(1 - \\sigma)}, & \\vartheta_k(t) \\neq 0 \\\\ 1, & \\vartheta_k(t) = 0 \\end{cases}, \\qquad h_2(\\vartheta_k(t)) = \\begin{cases} \\dfrac{\\vartheta_k(t) - \\sin(\\vartheta_k(t))}{\\vartheta_k(t)(1 - \\sigma)}, & \\vartheta_k(t) \\neq 0 \\\\ 0, & \\vartheta_k(t) = 0 \\end{cases}$$\n在 $\\vartheta_k \\to 0$ 时由极限 $\\lim_{\\vartheta \\to 0} \\frac{\\sin\\vartheta}{\\vartheta} = 1$ 可见分段补充值 $h_1(0)=1, h_2(0)=0$ 保持连续性，且取 $\\sigma = 9/13$。\n\n第二步，计算各物理规则矩阵与 6 维增广系统矩阵：\n定义机械臂状态 $x_k(t) = [\\vartheta_k(t), \\dot{\\vartheta}_k(t)]^T$。代入 $M_k = 1\\;\\mathrm{kg}$、$g = 10\\;\\mathrm{N/kg}$、$L_k = 0.5\\;\\mathrm{m}$、$J_k = 1\\;\\mathrm{m\\cdot kg\\cdot s^2}$、$D = 0.05\\;\\mathrm{kg\\cdot m^2}$、$\\sigma = 9/13$，计算得 $M_k g L_k / J_k = 5$、$\\sigma M_k g L_k / J_k = 45/13$、$D / J_k = 0.05$，从而：\n$$A_k^1 = \\begin{bmatrix} 0 & 1 \\\\ -5 & -0.05 \\end{bmatrix}, \\qquad A_k^2 = \\begin{bmatrix} 0 & 1 \\\\ -45/13 & -0.05 \\end{bmatrix}, \\qquad B_k^i = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}, \\qquad F_k^l \\breve{L}_l = \\begin{bmatrix} 0.01 \\\\ 0 \\end{bmatrix}$$\n周期谐波指令发生器矩阵为\n$$C_k = \\begin{bmatrix} 0 & 1 \\\\ -5 & 0 \\end{bmatrix}$$\n该矩阵对应二阶无阻尼谐振 $\\ddot{\\bar{\\vartheta}}_k = -5 \\bar{\\vartheta}_k$，对不同初值生成角频率为 $\\sqrt{5}\\;\\mathrm{rad/s}$ 的有界非渐近稳定正弦参考信号。取增广状态 $z_k = [e_k^T, \\bar{x}_k^T, u_1^T, u_2^T]^T \\in \\mathbb{R}^6$，结合预补偿参数 $E_k = -2$ 与 $D_k = D_l = -3$，6 维增广植物规则矩阵写为：\n$$\\mathcal{A}_k^i = \\begin{bmatrix} A_k^i & A_k^i - C_k & B_k^i & F_k^l \\breve{L}_l \\\\ 0_{2\\times 2} & C_k & 0_{2\\times 1} & 0_{2\\times 1} \\\\ 0_{1\\times 2} & 0_{1\\times 2} & -3 & 0 \\\\ 0_{1\\times 2} & 0_{1\\times 2} & 0 & -3 \\end{bmatrix}, \\qquad \\mathfrak{I}_5 = \\begin{bmatrix} 0 & 0 & 0 & 0 & -2 & 0 \\end{bmatrix}^T, \\qquad \\mathfrak{I}_{6l} = \\begin{bmatrix} 0 & 0 & 0 & 0 & 0 & -2 \\end{bmatrix}^T$$\n其中规则 1 对应 $\\vartheta_k(t)$ 接近 $0\\;\\mathrm{rad}$，规则 2 对应 $\\vartheta_k(t)$ 接近 $\\pi\\;\\mathrm{rad}$ 或 $-\\pi\\;\\mathrm{rad}$。\n\n第三步，汇总采样、初值、权重与数值实现配置：\n1. 积分强化学习采样时间间隔 $\\Delta = 0.02$。\n2. 增广初始状态：$z_1(0) = [0.8, -0.8, -0.11, 0.13, 0, 0]^T$，$z_2(0) = [0.8, -0.8, 0.11, -0.06, 0, 0]^T$。\n3. 性能指标权重：$R_{kl}^i = 1$；子系统 1 的误差权阵为 $Q = \\begin{bmatrix} 10 & 0 \\\\ 0 & 10 \\end{bmatrix}$，子系统 2 的误差权阵为 $Q = \\begin{bmatrix} 5 & 0 \\\\ 0 & 5 \\end{bmatrix}$。\n4. 数值实现细节：整个学习求解过程中仅调用模糊基函数式 41，完全不向算法传入矩阵 $A_k^i$ 与 $B_k^i$；连续动力学由 MATLAB 的 `ode` 程序采用默认自适应步长的龙格-库塔积分生成；迭代学习过程通过最小二乘法在线更新参数矩阵。\n\n第四步，系统解读图 1 至图 5 的实验现象与机理意义：\n1. 图 1 与图 2 分别展示了子系统 1 与子系统 2 的跟踪轨迹：在未知 $A_k^i, B_k^i$ 且参考信号为不同初值周期谐波正弦波的条件下，两个机械臂的实际状态均迅速并准确地跟踪各自参考轨迹。\n2. 图 3a、3b 与图 4a、4b 分别呈现了子系统 1 与子系统 2 在规则 1 和规则 2 下待学习参数矩阵的演化过程：经最小二乘法在线更新后，各规则参数矩阵均平稳收敛至常值矩阵，验证了定理 1 的收敛性结论。\n3. 图 5 给出了实际作用于机械臂的反馈控制信号 $u_1(t)$ 与 $u_2(t)$ 的时间轨迹：随着跟踪达成，$u_1(t)$ 与 $u_2(t)$ 均保持持续的非零周期振荡而并不收敛于零。这一现象与第 I 节和第 II 节的理论分析完全一致，直接证明当参考轨迹非渐近稳定时，实际反馈控制必然非零，而通过预补偿增广将该非零控制量转化为内部状态后，系统依然能够在有限性能指标下成功求得最优跟踪策略，切实克服了既有最优跟踪控制的固有缺陷。",
+      "keyTakeaway": "双机械臂仿真不仅以明确参数复现了精确两规则扇区建模与最小二乘在线学习过程，更通过图 5 中保持非零振荡的实际控制信号 $u_1(t), u_2(t)$ 直观验证了预补偿机制突破非渐近稳定跟踪瓶颈的核心价值。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section V · Simulation Setup & Tracking Dynamics",
+        "verbatimQuote": "And only the fuzzy basis function (41) from the fuzzy system is used in the implementing process, then, all the system dynamics are generated from the Runge–Kutta integration process of MAT- LAB “ode” program with its default step size automatically, and the tracking performance of the proposed algorithm is shown in the following ﬁgures. The tracking dynamics of 1st subsystem and 2nd subsystem are presented in above Figs. 1 and 2, respectively, where the desired reference trajectories are utilized as periodic harmonic waveforms with different initial states.",
+        "highlightAnchors": [
+          "only the fuzzy basis function (41) from the",
+          "with its default step size automatically",
+          "utilized as periodic harmonic waveforms with different initial"
+        ],
+        "highlightKeywords": [
+          "fuzzy basis function",
+          "Runge–Kutta integration process",
+          "periodic harmonic waveforms"
+        ],
+        "image": "evidence/P25/P25-Q18.webp",
+        "fullPageImage": "pages/P25/p08.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P25-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据第 9 页至第 10 页第 VI 节结论，关于该论文最终达成的研究成果，下列哪一项概括与原文一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "论文将控制输入严格拆分为稳态控制与反馈控制两项分别设计评判网络，以适应完全已知的非线性系统"
+        },
+        {
+          "key": "B",
+          "text": "论文仅通过仿真曲线推测了算法收敛性，尚未在文中给出收敛性与闭环稳定性的定理证明"
+        },
+        {
+          "key": "C",
+          "text": "论文提出面向部分未知模糊互联系统的并行积分强化学习算法，借助预补偿与增广技术重构新型增广模糊跟踪系统，移除了既有标准最优跟踪解中的严苛假设与控制输入拆分要求，降低了对精确原始信息的需求并放宽求解期间系统矩阵 $A_k^i, B_k^i$ 的反复传输，同时由定理证明了收敛性与稳定性并经双机械臂协同跟踪仿真验证"
+        },
+        {
+          "key": "D",
+          "text": "论文在结论中证明该算法无需任何初始镇定策略、无需模糊隶属函数知识，并已在多无人机集群实物平台上完成飞行验证"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 9 页至第 10 页第 VI 节结论逐条总结了全文成果：首次针对部分未知模糊互联系统提出了并行积分强化学习跟踪控制算法；基于预补偿与增广技术结合模糊逻辑模型与期望参考轨迹重构了新型增广模糊跟踪系统；在新架构下移除了既有标准最优跟踪控制问题中关键且严苛的前提假设，不再需要将控制输入拆分为两个独立部分；降低了对精确原始系统信息的要求，并放宽了求解过程中系统矩阵 $A_k^i$ 与 $B_k^i$ 的反复传输；通过定理证明了算法的收敛性与闭环稳定性，并在双机械臂协同跟踪仿真系统中验证了方法有效性。选项 A 写成了论文所摒弃的控制拆分做法；选项 B 与定理 1、定理 2 的严格证明事实不符；选项 D 虚构了无需初始镇定策略、无需隶属函数与无人机实物验证，与原文设定和验证对象均矛盾。",
+      "keyTakeaway": "第 VI 节结论完整闭合了建模重构、取消拆分、免矩阵传输、定理证明与双机械臂仿真的全链路，体现出方法在部分未知模糊互联跟踪控制中的完整贡献。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VI · Conclusion",
+        "verbatimQuote": "In this article, an effective parallel integral RL Algorithm for partially unknown fuzzy systems has been ﬁrst proposed to solve the tracking control solution of interconnected dynamics. Based on the precompensation and augmentation techniques, a new augmented fuzzy tracking system has been reconstructed by combining the fuzzy logic model and desired reference trajectory. Developed from RL technique, the crucial and strict aforementioned assumptions in the existing standard optimal tracking control problem have been removed under the new architecture, and the control input has not been necessary to be divided into two distinct parts.",
+        "highlightAnchors": [
+          "parallel integral RL Algorithm for partially unknown",
+          "new augmented fuzzy tracking system has been reconstructed",
+          "control input has not been necessary to be divided"
+        ],
+        "highlightKeywords": [
+          "parallel integral RL Algorithm",
+          "precompensation and augmentation techniques",
+          "not been necessary to be divided"
+        ],
+        "image": "evidence/P25/P25-Q19.webp",
+        "fullPageImage": "pages/P25/p09.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P25-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "综合第 VI 节结论及全文各节显式记录的技术前提，系统总结该论文已解决的核心难题，逐项剖析当前方案仍存在的理论与工程局限性，并针对这些具体局限提出具有可操作性的后续研究方向。",
+      "answer": "论文已完整解决四类难题：有界非渐近稳定参考轨迹下常规最优跟踪性能指标发散失效问题、标准最优跟踪解对控制拆分与输入矩阵可逆的苛刻依赖、互联项欧几里得范数有界假设的保守性，以及求解过程对原始系统矩阵 $A_k^i, B_k^i$ 的精确需求与反复传输。另一方面，第 VI 节自身未单列未来工作段落，但全文多处显式记录了五项前提与局限：需事前已知模糊隶属函数与前提变量、算法 2 需依赖初始容许镇定控制策略、互联改写依赖线性反馈 $u_k = L_k x_k$ 与摩尔-彭罗斯伪逆表达、期望轨迹限于线性指令发生器生成，以及定理 2 依赖引理 1 系数条件 $a > 1/2$ 且未显式考虑执行器饱和、通信时延与事件触发机制。对应后续方向可围绕无初始镇定策略的值迭代或策略引导机制、面向未知隶属函数与非匹配非线性互联的模糊神经网络逼近、事件触发低通信并行积分学习以及考虑输入约束与时变时延的鲁棒跟踪架构展开。",
+      "explanation": "第一步，归纳第 VI 节结论所确立的核心成果：\n1. 新建模机制：融合预补偿技术与状态增广技术，将模糊逻辑模型、期望参考轨迹与补偿器状态统一重构为增广模糊互联跟踪系统，从根源上消除了非渐近稳定参考轨迹引起性能指标无穷大的失效问题。\n2. 简化控制架构：移除既有标准最优跟踪解中完全已知动态、输入矩阵可逆及参考匹配方程等苛刻前提，免去将控制输入拆分为稳态项与反馈项分别处理的繁琐步骤。\n3. 降低信息与通信需求：通过并行积分强化学习与预装虚拟控制通道矩阵，放宽对原始系统矩阵 $A_k^i$ 与 $B_k^i$ 的精确依赖及求解期间的矩阵反复传输。\n4. 理论与仿真闭环：借由引理 1、引理 2 与定理 1、定理 2 证明迭代收敛性与闭环渐近稳定及 $L_2$ 增益抗扰性能，并在双机械臂协同跟踪仿真中获得验证。\n\n第二步，逐项剖析全文各节显式体现的理论前提与工程局限性：\n1. 隶属函数与前提变量的事前依赖：第 2 页与第 3 页第 II 节末尾及第 6 页明确指出，前提变量 $\\theta_k(t)$ 必须已知，设计者仍需事前掌握模糊规则隶属函数 $h_i(\\theta_k(t))$ 的定义方法，难以直接用于前提变量不可测或隶属度不确定的完全未知非线性系统。\n2. 初始容许镇定控制策略前提：第 5 页算法 2 初始化与第 6 页定理 1 明确要求为每个子系统的每条规则提供初始容许镇定策略，在矩阵 $A_k^i, B_k^i$ 未知的实际互联装备中寻找初始镇定增益往往存在工程难度。\n3. 线性反馈伪逆与线性指令发生器结构限制：第 2 页采用 $u_k = L_k x_k$ 及其摩尔-彭罗斯伪逆 $x_k = \\breve{L}_k u_k$ 将互联项重写为 $F_k^l \\breve{L}_l u_l$，且参考轨迹限于线性自治发生器 $\\dot{\\bar{x}}_k = C_k \\bar{x}_k$；对强非线性互联、一般非自治参考轨迹或执行器饱和约束场景尚未覆盖。\n4. 增广维数增长与最小二乘激励需求：每个子系统的增广状态维数为 $2n + Km$，当子系统数量 $K$ 较大时，对称矩阵 $P_k^{i(\\gamma)}$ 的待辨识独立元素数呈 $O((2n + Km)^2)$ 增长，增加最小二乘法的数据采集与秩条件开销；同时定理 2 依赖 $\\bar{P}_k$ 与 $P_k^i$ 满足引理 1 条件 $a > 1/2$。\n5. 未显式计入网络通信约束与物理不确定性：方法虽减少了矩阵传输，但未涉及连续运行阶段的控制输入饱和、子系统间通信时延、丢包、外部未知扰动以及事件触发降频更新。\n\n第三步，提出紧扣上述局限的后续研究方向：\n1. 移除初始镇定策略依赖：将算法 2 的策略迭代框架拓展为值迭代或带阻尼因子的混合策略迭代，使未知模糊互联系统可从任意半正定初值出发学习最优跟踪策略。\n2. 降低对已知隶属函数与大维数增广的依赖：结合自适应模糊观测器或径向基神经网络在线辨识不确定隶属度与非匹配互联项，同时探索仅引入局部邻域耦合状态的稀疏增广结构以缓解大规模 $K$ 下的维数膨胀。\n3. 融合事件触发通信与输入饱和约束：在增广模糊互联跟踪框架中嵌入自适应事件触发机制与非二次型饱和惩罚泛函，并进一步引入时变时延与丢包补偿分析，提升大型机械臂阵列与电力网络等工业互联场景中的工程实用性。",
+      "keyTakeaway": "客观评价该论文需同时把握两面：一方面它以预补偿增广与并行积分强化学习有效解决了部分未知模糊互联系统的有界轨迹跟踪优化难题，另一方面仍受限于已知隶属函数、初始镇定策略、增广维数随规模增长及未含饱和与时延等现实约束。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VI · Conclusion (Core Achievements & Theoretical Guarantees)",
+        "verbatimQuote": "Developed from RL technique, the crucial and strict aforementioned assumptions in the existing standard optimal tracking control problem have been removed under the new architecture, and the control input has not been necessary to be divided into two distinct parts. Moreover, the requirements of exact original information have been reduced and the proposed RL control algorithm relaxes the repeatedly transmissions of system matrices Ai k and Bi k during the solving process. Both the convergence and stability of the novel algorithm have been proved by theorems.",
+        "highlightAnchors": [
+          "crucial and strict aforementioned assumptions in the existing",
+          "requirements of exact original information have been reduced",
+          "convergence and stability of the novel algorithm have been"
+        ],
+        "highlightKeywords": [
+          "requirements of exact original information have been reduced",
+          "relaxes the repeatedly transmissions",
+          "convergence and stability"
+        ],
+        "image": "evidence/P25/P25-Q20.webp",
+        "fullPageImage": "pages/P25/p09.webp",
+        "highlightLines": 11
+      }
+    }
+  ]
+}

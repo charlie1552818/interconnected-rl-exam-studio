@@ -1,0 +1,925 @@
+{
+  "paperId": "P34",
+  "code": "P34",
+  "order": 34,
+  "title": "Safety Guarantees for Neural Network-Encoded Control Policies Through Constrained Reinforcement Learning",
+  "titleZh": "基于约束强化学习的神经网络编码控制策略安全保证",
+  "authors": "Holger Entenmann, Andrea Neusiedl, and Oliver Wallscheid",
+  "year": 2026,
+  "venue": "IEEE Open Journal of Control Systems",
+  "venueShort": "OJCS",
+  "volIssuePages": "Early Access, pp. 1-16, 2026",
+  "doi": "10.1109/OJCSYS.2026.3673164",
+  "url": "https://ieeexplore.ieee.org/document/11430591/",
+  "pdfFilename": "34 Entenmann et al. - 2026 - IEEE-OJCS - Safety Guarantees for Neural Network-Encoded Control Policies Through Constrained RL.pdf",
+  "pageCount": 16,
+  "tags": [
+    "安全约束强化学习",
+    "邻域控制不变性",
+    "神经网络策略安全保证",
+    "Lipschitz 连续性上界",
+    "主内点对数屏障法",
+    "邻域控制屏障函数"
+  ],
+  "summaryZh": "该论文针对受状态与动作硬约束的离散时间非线性动力系统，提出了一种能够为神经网络编码控制策略提供固有安全保证的安全约束强化学习框架。作者将经典控制不变性推广为兼顾状态邻域与动作邻域有界不确定性的邻域控制不变性，并结合邻域控制屏障函数、支撑断点集覆盖与神经网络 Lipschitz 连续性半定约束，将状态空间安全要求转化为策略参数空间中的有限样本约束与半定规划约束，从而同时在训练探索阶段与训练后部署阶段严格保证系统约束得到满足。论文采用基于特征值的对数屏障主内点法求解所得非线性约束策略优化问题，配合两阶段热启动与特征值微扰机制，并将其嵌入安全约束演员-评判家算法中，同时对比了基于行列式的屏障替代方案。在双积分器与倒立摆两类控制基准上的 256 智能体种群实验表明，所提安全约束强化学习策略在训练期与训练后均未发生任何约束违反，在提升收敛表现并降低训练方差的同时，训练完成后在线推理耗时与标准强化学习基本持平。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "强化学习显式控制律相对隐式模型预测控制的在线计算优势与安全关键场景的落地瓶颈",
+        "安全强化学习中的软约束、概率约束与硬约束分级及鼓励安全类方法的局限",
+        "将安全简化为稳定性以及外挂安全滤波器两类模型驱动安全保证方法的固有不足",
+        "将安全结构直接嵌入约束策略搜索空间的动机与论文四项主要贡献"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P8",
+      "keyPoints": [
+        "离散时间确定性动力系统方程 1、状态动作约束式 2 与马尔可夫决策过程五元组区分",
+        "控制不变集、前驱集、Theorem 1、j 步可控集递推式 5-6 与安全滤波器优化式 7",
+        "随机策略叠加分解 Definition 3、演员-评判家目标函数式 8 与约束策略优化问题式 10",
+        "全可观 Assumption 1、状态包含 Assumption 2、动力学已知 Assumption 3 与支撑集、投影、策略、激活斜率及互异特征值 Assumptions 4-8",
+        "邻域、下一状态集、邻域控制不变集、邻域前驱集、邻域状态-动作后向集与最近邻映射 Definitions 4-11"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P7-P11",
+      "keyPoints": [
+        "安全随机探索投影策略 Definition 12 式 27 及其几何解析闭式解式 28",
+        "基于最坏支撑点违反度的样本约束向量式 37 与安全约束优化总问题式 38",
+        "主内点对数屏障代价函数式 39 与参数梯度式 42、式 43 的构造",
+        "两阶段可行性热启动式 44 与式 45、非互异特征值高斯微扰机制及 Algorithm 1 流程与开销",
+        "基于行列式的半定约束对数屏障替代方案式 46 至式 48 及其与特征值方案的权衡"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P5-P9, P16",
+      "keyPoints": [
+        "Theorem 2 邻域控制不变性充要几何条件的反证法完整证明与 Corollary 1 推导",
+        "类 K1 函数 Definition 9 与邻域控制屏障函数 Definition 10 式 17 至式 19 的不变性证明及维数复杂度",
+        "Theorem 3 确定性策略与 Theorem 4 安全随机探索策略的数学归纳法安全保证证明及超参数可行性权衡",
+        "Theorem 5 基于斜率受限激活函数与堆叠二次不等式 35 的神经网络 Lipschitz 上界半定约束式 36 推导",
+        "Lemma 1 实对称矩阵特征值偏导数式 40-41 证明与 Appendix A Lemma 2 Schur 补线性化重构式 54-57 推导"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P11-P14",
+      "keyPoints": [
+        "双积分器式 49 与倒立摆式 50 动力学模型、不变集数值构造方法及表 1 SAC 共享超参数",
+        "五种训练策略 VAN、RP、SF、pSF、SC 的奖励函数式 51 至式 53 设计差异",
+        "图 3 训练期违约累计曲线、表 2 停用滤波器后的固有安全率对比及图 4 收敛均值与方差分析",
+        "表 3 训练步与推理步计算耗时对比及图 5 至图 7 支撑点间距对保守度、耗时二次倒数律与学习曲线的影响"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P14-P15",
+      "keyPoints": [
+        "安全约束强化学习实现训练期与部署期固有安全保证及推理开销特性的核心结论",
+        "维度指数增长、模型已知、完全可观、离线前置计算与超参数不可行性五项理论与工程局限",
+        "引入被控对象不确定性、扩展启发式基线对比、迁移至其他算法与问题、微分预测控制及更高级约束优化五项未来展望"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P34-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 I-A 节系统梳理了安全强化学习领域的约束分级与既有路线，对比了“鼓励安全”类方法、仅保证稳定性的模型驱动方法以及外挂“安全滤波器”方法。关于这三类方法的局限与区别，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "风险厌恶强化学习与无模型约束马尔可夫决策过程方法无需系统动力学知识，且能够通过概率约束在训练初期严格防止灾难性硬约束违反。"
+        },
+        {
+          "key": "B",
+          "text": "安全滤波器虽可使控制策略与滤波器组成的复合系统满足安全要求，但神经网络编码控制策略自身并不具备固有安全性，且部署阶段在线求解安全滤波问题会引入额外计算开销，难以适应严格实时约束。"
+        },
+        {
+          "key": "C",
+          "text": "基于 Lipschitz 小增益分析或离散采样裕度扩展 Lyapunov 函数的方法既能保证闭环稳定性，也能在有界动作空间下无条件保证策略约束的整体安全与可行性。"
+        },
+        {
+          "key": "D",
+          "text": "安全强化学习中的软约束要求始终无例外成立，概率约束仅在期望意义下满足，硬约束则允许在有限置信度下偶发越界。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "逐项核对论文第 2 页第 I-A 节的文献分类与评述：\n1. 关于约束严格程度分类，论文指出软约束仅要求在期望意义下满足，概率约束要求以一定概率满足，而硬约束要求始终严格执行并提供最高安全等级，故选项 D 将软约束与硬约束的定义颠倒，错误。\n2. 关于鼓励安全类无模型方法，包括引入风险度量的风险厌恶强化学习与约束马尔可夫决策过程方法，虽然不需要事前系统模型知识，但仅能满足软约束或概率约束，无法防止灾难性事件发生，在训练早期尤为突出，故选项 A 错误。\n3. 关于将安全缩减为稳定性的模型驱动方法，如基于 Lipschitz 小增益分析以及在离散状态采样点评估裕度扩展 Lyapunov 函数的方法，论文明确指出它们无法保证整体安全性，例如在有界动作空间下策略约束可能变得不可行，故选项 C 错误。\n4. 关于安全滤波器方法，滤波器作为实际系统的代理，在不安全时修改策略动作，通常依赖控制不变集、递归可行性或模型预测。虽然控制策略与安全滤波器的组合体是安全的，但神经网络编码控制策略自身仍不具备固有安全性，且在部署期在线求解安全滤波问题会带来额外数值计算开销，而实际工程部署通常面临硬实时约束，故选项 B 准确无误。",
+      "keyTakeaway": "外挂安全滤波器的两大核心短板在于神经网络策略自身缺乏固有安全性，以及在线部署阶段求解滤波优化问题会增加实时计算负担。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I-A · Related Literature",
+        "verbatimQuote": "The realization of a safety ﬁlter usually relies on the knowledge of a control invariant set (see [8], [26], [27]), exploits recursive feasibility (see [5], [28]) or follows model prediction-based methods (see [6]). While the concept of safety ﬁltering yields a safe composite out of the control policy and the safety ﬁlter, it must be indicated that the neural network-encoded control policy itself is not yet inherently safe. Furthermore, solving the safety ﬁlter problem introduces additional computational effort during deployment, which is usually subject to hard real-time constraints in practice.",
+        "highlightAnchors": [
+          "relies on the knowledge of a control invariant set",
+          "encoded control policy itself is not yet inherently safe",
+          "introduces additional computational effort during deployment"
+        ],
+        "highlightKeywords": [
+          "control invariant set",
+          "not yet inherently safe",
+          "additional computational effort during deployment"
+        ],
+        "image": "evidence/P34/P34-Q01.webp",
+        "fullPageImage": "pages/P34/p02.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P34-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合论文第 I 节引言与第 I-A、I-B 节内容，系统回答以下三个问题：\n1. 在控制工程领域中，强化学习相比传统依赖精确模型的控制方法及隐式模型预测控制具有哪些突出优势，又为何难以直接迁移至自动驾驶或电力变换系统等安全关键场景？\n2. 论文将既有安全强化学习与约束策略优化研究归纳为哪些路线，各路线在硬约束保证、固有安全性或部署开销上存在什么具体不足？\n3. 论文如何通过“将安全结构嵌入策略搜索空间”确立研究动机，并请完整列出第 I-B 节提出的四项主要贡献。",
+      "answer": "1. 强化学习仅通过与被控对象交互即可学得高性能控制律，最大限度降低人工整定与事前专家知识需求，天然适应受限模型类、传感器噪声与外部扰动以及非线性随机动力学；且训练所得为显式控制律，相较在线求解优化问题的隐式模型预测控制可显著降低在线计算量。然而，在安全关键场景中缺乏安全证书，训练期与部署期任意不安全策略均可能损坏系统或危害环境。\n2. 既有路线分为两类：一是鼓励安全类无模型方法，包括风险厌恶强化学习与一般约束马尔可夫决策过程，只能处理软约束或概率约束，无法避免训练早期灾难性事故；二是提供安全保证的模型驱动方法，其中仅保稳定类方法将安全缩减为闭环稳定，难以应对有界动作空间下的整体安全可行性问题，而安全滤波器类方法虽令复合体安全，却无法赋予神经网络策略自身固有安全性且增加部署期实时计算负担。此外，既有约束优化求解方法如拉格朗日对偶、逐次线性化、投影步与对数屏障函数尚未与参数空间中的固有安全结构相结合。\n3. 论文动机在于将保证安全的结构以约束策略搜索空间的形式直接融入训练过程，从而引导学习朝向安全策略、赋予神经网络策略自身理论安全保证，并在部署阶段不引入额外数值开销。四项贡献依次为：构造扩展控制不变性即邻域控制不变性；利用邻域控制不变性在策略参数空间推导基于样本的安全约束；采用主内点法将策略约束引入学习问题；开展数值实验验证安全证书并评估算法性能。",
+      "explanation": "第一步梳理强化学习在控制工程中的优势与安全关键场景障碍：\n根据论文第 1 页第 I 节，强化学习在控制工程中的主要优势包括四方面：第一，仅通过与被控对象交互即可学习近似最优控制策略，将控制器开发中的人工工作量降至最低；第二，无需事前掌握特定领域专家知识，在受限于模型类别而无法建立精确数学模型，或存在传感器噪声与外部扰动等不确定性时优势显著；第三，强化学习天然兼容非线性与随机系统行为，无需额外的方法学扩展即可为该类系统综合控制器；第四，强化学习训练出的策略是一个显式控制律，与仅以在线优化问题形式存在的隐式模型预测控制相比，可以减少在线计算开销。尽管如此，自动驾驶汽车与电力变换系统等现实安全关键环境存在严格的物理极限与安全约束，强化学习缺乏安全证书成为其走向工程落地的主要障碍，因为训练期间和训练之后的任何不安全控制策略都可能损坏设备或危及环境。\n\n第二步系统剖析既有安全强化学习与约束优化路线的不足：\n论文第 2 页第 I-A 节按严格程度区分软约束、概率约束与硬约束，并评述了两类安全强化学习方法及约束策略优化求解器：\n1. 鼓励安全类无模型方法：包括引入风险度量的风险厌恶强化学习文献 [8]、[9]、[16]-[18] 以及约束马尔可夫决策过程文献 [8]、[19]-[23]。它们不依赖事前模型知识，但仅能在期望意义或一定概率下满足约束，无法执行硬约束，因而不能杜绝灾难性违约，在训练初期探索阶段尤为危险。\n2. 提供安全保证的模型驱动方法：均需事前系统模型知识，可细分为两个方向。其一，基于 Lipschitz 小增益分析文献 [8]、[24]、[25] 或离散状态采样点裕度扩展 Lyapunov 函数文献 [12] 的方法，将安全简化为闭环稳定性，无法保障整体安全，例如在动作空间有界时策略约束可能无解。其二，安全滤波器方法文献 [5]、[6]、[8]、[26]-[28]，以控制不变集、递归可行性或模型预测作为代理拦截并修正不安全动作；该方法虽然使策略与滤波器的组合系统安全，但神经网络编码策略自身并不具备固有安全性，且部署期在线求解滤波器优化会带来额外数值计算负载，与工程中的硬实时要求冲突。\n3. 约束策略优化算法：将策略约束引入训练自然导出约束马尔可夫决策过程求解问题，既有方法涵盖拉格朗日或原始-对偶法文献 [19]-[21]、[29]-[31]、每步线性化为凸子问题文献 [20]、[21]、投影法文献 [22]、[32]、[33] 以及基于对数屏障函数的优化文献 [34]、[35]。但现有工作尚未把保证硬安全的控制理论结构以约束策略搜索空间形式直接整合进强化学习训练过程。\n\n第三步阐明研究动机并完整归纳四项主要贡献：\n将安全保证结构作为约束策略搜索空间直接嵌入学习过程，可以沿安全方向引导训练、直接赋予神经网络策略自身理论安全保证，并且使最终部署阶段不再需要外挂滤波器，避免增加在线数值计算开销。基于这一动机，论文第 2 页第 I-B 节针对第 II-D 节确立的问题设定，给出了四项明确贡献：\n1. 在理论上构建扩展的控制不变性，即邻域控制不变性，使受状态与动作约束动力系统中的神经网络编码控制策略能够建立固有安全保证；\n2. 利用邻域控制不变性，在控制策略的参数空间中推导基于样本的安全约束；\n3. 借助主内点法将上述策略约束引入强化学习优化问题；\n4. 开展数值实验，从经验上验证所推导的安全证书并全面评估所提学习算法的性能。",
+      "keyTakeaway": "论文直击无模型方法缺乏硬安全保证、外挂滤波器无法赋予策略固有安全且拖累在线部署的双重痛点，通过邻域控制不变性、参数空间样本约束、主内点优化与数值验证四步形成完整闭环。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I-B · Contribution",
+        "verbatimQuote": "The main contributions of this publication are • the theoretical construction of an extended control in- variance property, i.e., neighborhood control invariance, to enable the formulation of inherent safety guarantees for neural network-encoded control policies in dynam- ical systems underlying state and action constraints, • the derivation of sample-based safety constraints in the control policy’s parameter space exploiting neighbor- hood control invariance, • the introduction of the policy constraints into the learn- ing problem utilizing a primal interior-point method, and • the conduction of numerical experiments to empirically validate the safety certiﬁcates and to evaluate the per- formance of the proposed learning algorithm.",
+        "highlightAnchors": [
+          "The main contributions of this publication are",
+          "underlying state and action constraints",
+          "conduction of numerical experiments to empirically validate"
+        ],
+        "highlightKeywords": [
+          "neighborhood control invariance",
+          "sample-based safety constraints",
+          "primal interior-point method"
+        ],
+        "image": "evidence/P34/P34-Q02.webp",
+        "fullPageImage": "pages/P34/p02.webp",
+        "highlightLines": 15
+      }
+    },
+    {
+      "id": "P34-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 II-A、II-C 与 II-D 节中动力系统状态空间 $\\mathcal{X}$、马尔可夫决策过程状态空间 $\\mathcal{S}$、随机策略结构 Definition 3 以及 Assumptions 1 至 3 的关系，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "环境状态空间 $\\mathcal{S}$ 与动力系统状态空间 $\\mathcal{X}$ 在数学上恒等，增广向量 $\\chi_k$ 必须恒等于 $0$，且训练完成后部署阶段仍需叠加随机分量 $u_k^\\sigma$。"
+        },
+        {
+          "key": "B",
+          "text": "Assumption 3 要求完整知晓马尔可夫决策过程的全部五元组，包括环境转移概率 $p$、奖励函数 $r$ 以及全部增广状态 $\\chi_k$ 的演化方程。"
+        },
+        {
+          "key": "C",
+          "text": "环境状态向量通过 $s_k^{\\mathrm{T}} = [x_k^{\\mathrm{T}}, \\chi_k^{\\mathrm{T}}]$ 完整包含动力系统状态 $x_k$，在环境完全可观的 Assumption 1 下可推出 $x_k$ 完全可观；同时 Assumption 3 仅要求已知底层动力系统演化方程 $x_{k+1} = f(x_k, u_k)$，而不要求知晓整个马尔可夫决策过程。"
+        },
+        {
+          "key": "D",
+          "text": "在 Definition 3 中，随机策略动作 $u_k \\sim \\pi(u|s_k)$ 定义为确定性分量 $u_k^\\mu$ 与随机分量 $u_k^\\sigma$ 的乘积，且评判家参数 $\\eta$ 通过最大化 $J_q(q_\\eta)$ 进行更新。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "逐项对照论文第 3 至第 4 页的定义与假设：\n1. 论文第 3 页第 II-C 节专门强调必须区分马尔可夫决策过程状态空间 $\\mathcal{S} \\subseteq \\mathbb{R}^{n_S}$ 与动力系统状态空间 $\\mathcal{X} \\subseteq \\mathbb{R}^{n_X}$。在 Assumption 2 式 9 中，环境状态由 $s_k^{\\mathrm{T}} = [x_k^{\\mathrm{T}}, \\chi_k^{\\mathrm{T}}]$ 构成，其中 $\\chi_k \\in \\mathbb{R}^{n_S - n_X}$ 用于将系统状态增广为环境状态，并不要求 $\\mathcal{S} = \\mathcal{X}$；结合环境完全可观的 Assumption 1，可推导出系统状态 $x_k$ 也完全可观。\n2. 在 Definition 3 中，随机策略产生的动作是确定性分量 $u_k^\\mu = \\mu(s_k)$ 与随机分量 $u_k^\\sigma \\sim \\sigma(u|s_k)$ 的线性叠加即 $u_k = u_k^\\mu + u_k^\\sigma$，而不是乘积；训练结束后动作以确定性方式选取为 $u_k = \\mu(s_k)$。此外，评判家目标函数为 $J_q(q_\\eta) = \\mathbb{E}_\\pi[\\frac{1}{2}(q^\\pi(s, u) - q_\\eta(s, u))^2]$，优化方向是最小化均方预测误差，故选项 A、D 错误。\n3. 论文第 4 页在给出 Assumption 3 即动力学 $f: \\mathbb{R}^{n_X} \\times \\mathbb{R}^{n_U} \\to \\mathbb{R}^{n_X}$ 已知后特别强调，该假设并不要求整个马尔可夫决策过程已知，而仅涉及式 1 所描述的底层动力系统，故选项 B 错误，选项 C 正确。",
+      "keyTakeaway": "论文严格区分环境状态空间 $\\mathcal{S}$ 与系统状态空间 $\\mathcal{X}$，Assumption 1 与 2 共同保证系统状态完全可观，而 Assumption 3 仅要求已知底层动力学 $f(x_k, u_k)$ 而不是完整 MDP。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-D · Problem Formulation",
+        "verbatimQuote": "Let the action uk be chosen from the stochastic policy πθ (u|s). Let the policy be given according to Deﬁnition 3 and let it be represented by an artiﬁcial neural network (ANN) with the parameter vector θ ∈Rnθ. To enable the formulation of safety guarantees, we rely on model-based knowledge on the dynamical behavior of the system. Therefore, we state the following assumption. Assumption 3. Let the system dynamics f : RnX × RnU → RnX with xk+1 = f (xk, uk) be known. It must be emphasized that this assumption does not require the entire MDP to be known but only considers the underlying dynamical system according to (1).",
+        "highlightAnchors": [
+          "rely on model-based knowledge on the dynamical behavior",
+          "does not require the entire MDP to be known",
+          "only considers the underlying dynamical system according to"
+        ],
+        "highlightKeywords": [
+          "model-based knowledge on the dynamical behavior",
+          "does not require the entire MDP to be known",
+          "underlying dynamical system"
+        ],
+        "image": "evidence/P34/P34-Q03.webp",
+        "fullPageImage": "pages/P34/p04.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P34-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 II-B 节的经典模型驱动安全分析与第 III-A、III-C 节的邻域扩展概念，下列对应关系与数学表达准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "集合 $\\mathcal{C}$ 控制不变的充要条件为 $\\mathcal{C} \\subseteq \\operatorname{Pre}(\\mathcal{C})$，且最大控制不变集可由 $j$ 步可控集递推 $\\mathcal{K}_j(\\mathcal{Q}) = \\operatorname{Pre}(\\mathcal{K}_{j-1}(\\mathcal{Q})) \\cap \\mathcal{Q}$ 及极限 $\\mathcal{C} = \\lim_{j \\to \\infty} \\operatorname{Pre}(\\mathcal{K}_{j-1}(\\mathcal{X})) \\cap \\mathcal{K}_{j-1}(\\mathcal{X})$ 导出；安全滤波器式 7 最小化 $\\|u_k - u\\|_2$ 并约束 $f(x_k, u) \\in \\mathcal{C}$ 与 $u \\in \\mathcal{U}$。"
+        },
+        {
+          "key": "B",
+          "text": "前驱集 $\\operatorname{Pre}(\\mathcal{Q})$ 包含所有满足对任意输入 $u_k \\in \\mathcal{U}$ 均有 $f(x_k, u_k) \\in \\mathcal{Q}$ 的状态 $x_k$，因此集合 $\\mathcal{C}$ 控制不变的充要条件是 $\\operatorname{Pre}(\\mathcal{C}) \\subseteq \\mathcal{C}$。"
+        },
+        {
+          "key": "C",
+          "text": "在支撑断点网格构造式 21 中，对于给定覆盖半径 $\\delta_{\\mathcal{S}}$，断点集 $\\mathcal{B}$ 的样本总数随环境状态空间维数 $n_S$ 线性增长，因而不存在维数灾难问题。"
+        },
+        {
+          "key": "D",
+          "text": "邻域 $\\mathcal{N}_r(z')$ 按 $\\ell_\\infty$ 范数超立方体定义，且下一状态集 $\\mathcal{X}_{k+1}(x'_k, u'_k)$ 仅考虑从精确状态 $x'_k$ 出发并在动作邻域 $\\mathcal{N}_\\sigma(u'_k)$ 内变化所到达的后继状态。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项检查论文第 3 页、第 4 页与第 6 页的严格定义与公式：\n1. 根据第 3 页 Definition 2 式 4，前驱集 $\\operatorname{Pre}(\\mathcal{Q}) = \\{x_k \\in \\mathbb{R}^{n_X} \\mid \\exists u_k \\in \\mathcal{U} : f(x_k, u_k) \\in \\mathcal{Q}\\}$ 使用的是存在量词 $\\exists u_k \\in \\mathcal{U}$ 而不是全称量词；且 Theorem 1 指出控制不变的充要条件为 $\\mathcal{C} \\subseteq \\operatorname{Pre}(\\mathcal{C})$，而不是 $\\operatorname{Pre}(\\mathcal{C}) \\subseteq \\mathcal{C}$，故选项 B 错误。\n2. 依据第 3 页式 5 与式 6，令 $\\mathcal{K}_0(\\mathcal{Q}) = \\mathcal{Q}$，递推 $j$ 步可控集 $\\mathcal{K}_j(\\mathcal{Q}) = \\operatorname{Pre}(\\mathcal{K}_{j-1}(\\mathcal{Q})) \\cap \\mathcal{Q}$，从而控制不变集可由 $\\mathcal{C} = \\lim_{j \\to \\infty} \\operatorname{Pre}(\\mathcal{K}_{j-1}(\\mathcal{X})) \\cap \\mathcal{K}_{j-1}(\\mathcal{X})$ 求出；同时安全滤波器 $u_k^S = \\kappa_F(x_k, u_k)$ 由式 7 给出，即在约束 $f(x_k, u) \\in \\mathcal{C}$ 与 $u \\in \\mathcal{U}$ 下最小化 $\\|u_k - u\\|_2$，故选项 A 完全正确。\n3. 依据第 6 页 Assumption 4 后的评述，对于给定的 $\\delta_{\\mathcal{S}}$，断点集 $\\mathcal{B}$ 中的点数随环境状态空间维数 $n_S$ 呈指数增长，这是该方法在方法论上的固有局限，故选项 C 错误。\n4. 依据第 4 页 Definition 4 式 11，邻域 $\\mathcal{N}_r(z') = \\{z \\in \\mathbb{R}^{n_z} \\mid \\|z' - z\\|_2 \\le r\\}$ 是以 $z'$ 为中心的 $\\ell_2$ 范数球 $\\mathcal{B}_2(r)$，而不是 $\\ell_\\infty$ 超立方体；依据 Definition 5 式 12，下一状态集 $\\mathcal{X}_{k+1}(x'_k, u'_k)$ 同时覆盖所有状态 $x_k \\in \\mathcal{N}_\\delta(x'_k)$ 与所有动作 $u_k \\in \\mathcal{N}_\\sigma(u'_k)$，而仅固定当前状态 $x_k$ 并变化动作 $u_k \\in \\mathcal{N}_\\sigma(u'_k)$ 对应图 1 中的集合 $\\tilde{\\mathcal{X}}_{k+1}(x_k, u'_k)$，故选项 D 错误。",
+      "keyTakeaway": "控制不变集通过前驱集存在量词与 $\\mathcal{C} \\subseteq \\operatorname{Pre}(\\mathcal{C})$ 刻画，而邻域扩展以 $\\ell_2$ 球同时吸收状态与动作两类有界不确定性，断点数量则随状态维数指数增长。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Model-Based Safety Analysis",
+        "verbatimQuote": "Theorem 1. A set C ⊂RnX is control invariant if and only if C ⊆Pre (C). The proof can be found in [38]. Finally, we can derive the control invariant set C from C = lim j→∞Pre (Kj−1 (X)) ∩Kj−1 (X) , (5) which is proven in [39]. Here, Kj (Q) denotes the j-step controllable set of Q ⊆RnX . It contains all states xk ∈ RnX from which the set Q can be reached in j steps. With K0 (Q) = Q, it follows recursively from Kj (Q) = Pre (Kj−1 (Q)) ∩Q. (6)",
+        "highlightAnchors": [
+          "is control invariant if and only if",
+          "can derive the control invariant set",
+          "can be reached in j steps"
+        ],
+        "highlightKeywords": [
+          "control invariant if and only if",
+          "j-step controllable set",
+          "follows recursively from"
+        ],
+        "image": "evidence/P34/P34-Q04.webp",
+        "fullPageImage": "pages/P34/p03.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P34-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文将神经网络策略的硬安全训练问题形式化为式 10，并在全文第 II 至第 IV 节共引入了 8 条核心假设 Assumptions 1 至 8 以及支撑集邻域映射体系。请完成以下建模与推导任务：\n1. 完整写出约束策略优化原始问题式 10，并逐条系统汇总全文 Assumptions 1 至 8 的数学表述及其在理论或算法中的具体作用；\n2. 给定环境状态空间 $\\mathcal{S} \\subseteq \\mathbb{R}^{n_S}$ 上沿各维间距为 $\\Delta_i$ 的规则网格断点集 $\\mathcal{B}$ 以及最近邻映射 $s' = \\mathcal{L}(s)$ 式 22，结合 Assumptions 4、5、6 严格推导网格覆盖半径上界 $\\delta_{\\mathcal{S}}$ 式 21、系统状态邻域半径 $\\delta$ 与控制动作邻域半径 $\\sigma$ 的表达式，并说明断点数量 $|\\mathcal{B}|$ 随维数 $n_S$ 的增长规律。",
+      "answer": "1. 原始约束策略优化问题式 10 为 $\\max_{\\pi_\\theta} J_\\pi(\\pi_\\theta)$，受限于 $u_k \\in \\mathcal{U}, \\forall k \\ge 0$ 与 $x_0 \\in \\mathcal{X} \\Rightarrow x_k \\in \\mathcal{X}, \\forall k \\ge 1$。全篇 Assumptions 1 至 8 依次涵盖：环境完全可观 Ass. 1、环境状态包含系统状态 Ass. 2、系统动力学已知 Ass. 3、支撑断点集 $\\delta_{\\mathcal{S}}$-覆盖 Ass. 4、投影映射 $\\rho$ 的 $L_\\rho$-Lipschitz 连续性 Ass. 5、确定性策略 $\\mu_\\theta$ 的 $L$-Lipschitz 连续性 Ass. 6、激活函数斜率受限于 $[\\alpha, \\beta]$ Ass. 7，以及 $M(\\theta, T)$ 特征值互异 Ass. 8。\n2. 沿第 $i$ 维间距为 $\\Delta_i$ 的超矩形网格，论文式 21 取超对角线长度 $\\delta_{\\mathcal{S}} = \\sqrt{\\sum_{i=1}^{n_S} \\Delta_i^2}$ 作为覆盖半径上界，使任一 $s \\in \\mathcal{S}$ 到最近断点 $s' = \\mathcal{L}(s) \\in \\mathcal{B}$ 满足 $\\|s - s'\\|_2 \\le \\delta_{\\mathcal{S}}$。由 Ass. 5 得 $\\|\\rho(s) - \\rho(s')\\|_2 \\le L_\\rho \\delta_{\\mathcal{S}} = \\delta$，即 $x \\in \\mathcal{N}_\\delta(x')$；由 Ass. 6 得 $\\|\\mu_\\theta(s) - \\mu_\\theta(s')\\|_2 \\le L \\delta_{\\mathcal{S}} = \\sigma$，即 $\\mu_\\theta(s) \\in \\mathcal{N}_\\sigma(\\mu_\\theta(s'))$。若各维尺度固定为 $R_i$ 与间距 $\\Delta_i$，则 $|\\mathcal{B}| \\propto \\prod_{i=1}^{n_S} (R_i / \\Delta_i)$，随维数 $n_S$ 呈指数增长。",
+      "explanation": "第一步梳理原始问题式 10 并完整归档 Assumptions 1 至 8：\n对于确定性离散动力系统 $x_{k+1} = f(x_k, u_k)$、$y_k = g(x_k, u_k)$ 与状态动作约束 $x_k \\in \\mathcal{X} \\subseteq \\mathbb{R}^{n_X}$、$u_k \\in \\mathcal{U} \\subseteq \\mathbb{R}^{n_U}$，结合马尔可夫决策过程 $(\\mathcal{S}, \\mathcal{U}, p, r, \\gamma)$ 与参数化神经网络策略 $\\pi_\\theta(u|s)$，论文第 4 页提出硬安全约束策略优化问题式 10：\n$$\\max_{\\pi_\\theta} J_\\pi(\\pi_\\theta) \\quad \\text{s.t.} \\quad u_k \\in \\mathcal{U},\\; \\forall k \\ge 0; \\qquad x_0 \\in \\mathcal{X} \\Rightarrow x_k \\in \\mathcal{X},\\; \\forall k \\ge 1.$$\n全文为支撑安全保证定理与优化求解共设定了 8 条假设：\n- Assumption 1 位于第 4 页：环境及其对应的马尔可夫决策过程完全可观。它保证智能体在每一步均可准确获知当前环境状态 $s_k$。\n- Assumption 2 位于第 4 页：环境状态 $s_k \\in \\mathcal{S}$ 完整包含动力系统状态 $x_k \\in \\mathcal{X}$，即 $s_k^{\\mathrm{T}} = [x_k^{\\mathrm{T}}, \\chi_k^{\\mathrm{T}}]$，其中 $\\chi_k \\in \\mathbb{R}^{n_S - n_X}$ 为增广特征向量。与 Assumption 1 联立即可保证 $x_k$ 完全可观。\n- Assumption 3 位于第 4 页：动力系统映射 $f: \\mathbb{R}^{n_X} \\times \\mathbb{R}^{n_U} \\to \\mathbb{R}^{n_X}$ 已知，但不要求知晓整个 MDP 的转移概率与奖励结构。它是离线构造控制不变集 $\\mathcal{C}$、邻域控制不变集 $\\mathcal{X}_C^{\\mathcal{N}}$ 及邻域状态-动作后向集 $\\mathcal{F}_C^{\\mathcal{N}}$ 的前提。\n- Assumption 4 位于第 6 页：支撑断点集 $\\mathcal{B} \\subset \\mathcal{S}$ 满足对任意 $s \\in \\mathcal{S}$，存在 $s^{\\mathcal{B}} \\in \\mathcal{B}$ 使得 $\\|s - s^{\\mathcal{B}}\\|_2 \\le \\delta_{\\mathcal{S}}$，其中 $\\delta_{\\mathcal{S}} \\in \\mathbb{R}_{\\ge 0}$。它保证连续状态空间被有限离散断点以半径 $\\delta_{\\mathcal{S}}$ 全面覆盖。\n- Assumption 5 位于第 7 页：由环境状态空间到系统状态空间的投影 $\\rho: \\mathcal{S} \\to \\mathcal{X}$ 是 Lipschitz 连续的，存在常数 $L_\\rho \\in \\mathbb{R}_{\\ge 0}$ 满足 $\\|\\rho(s_1) - \\rho(s_2)\\|_2 \\le L_\\rho \\|s_1 - s_2\\|_2$，对全部 $s_1, s_2 \\in \\mathbb{R}^{n_S}$ 成立。论文指出该性质在特征工程阶段即可容易满足。\n- Assumption 6 位于第 7 页：确定性策略 $\\mu_\\theta: \\mathcal{S} \\to \\mathcal{U}$ 是 Lipschitz 连续的，存在常数 $L \\in \\mathbb{R}_{\\ge 0}$ 满足 $\\|\\mu_\\theta(s_1) - \\mu_\\theta(s_2)\\|_2 \\le L \\|s_1 - s_2\\|_2$，对全部 $s_1, s_2 \\in \\mathbb{R}^{n_S}$ 成立。它是把有限断点上的安全约束推广至整个连续状态空间的核心桥梁。\n- Assumption 7 位于第 8 页：神经网络标量激活函数 $\\phi: \\mathbb{R} \\to \\mathbb{R}$ 的斜率受限于区间 $[\\alpha, \\beta]$ 且 $0 \\le \\alpha \\le \\beta < \\infty$，即对任意 $y_1 \\neq y_2 \\in \\mathbb{R}$ 有 $\\alpha \\le \\frac{\\phi(y_1) - \\phi(y_2)}{y_1 - y_2} \\le \\beta$，覆盖 ReLU 与 $\\tanh$ 等常见激活函数。它用于构建 Theorem 5 的半定约束。\n- Assumption 8 位于第 9 页：对角系数矩阵 $T \\in \\mathbb{D}_{n_N}^+$ 的选取使对称矩阵 $M(\\theta, T)$ 的所有特征值 $\\lambda_k$ 互异，即 $\\lambda_i \\neq \\lambda_j, \\forall i \\neq j$。它是应用 Lemma 1 求取特征值偏导数与屏障函数梯度的必要前提。\n\n第二步推导覆盖半径上界与状态、动作邻域半径关系：\n1. 网格覆盖上界式 21：在环境状态空间 $\\mathcal{S} \\subseteq \\mathbb{R}^{n_S}$ 中沿各坐标轴 $i = 1, \\dots, n_S$ 按间距 $\\Delta_i > 0$ 建立规则网格构成断点集 $\\mathcal{B}$。任意一点 $s \\in \\mathcal{S}$ 必落于某个边长为 $\\Delta_1, \\dots, \\Delta_{n_S}$ 的网格超矩形单元内部，该单元任意两点间的最大欧氏距离为其超对角线长度\n$$\\delta_{\\mathcal{S}} = \\sqrt{\\sum_{i=1}^{n_S} \\Delta_i^2},$$\n因此点 $s$ 到该单元网格顶点以及最近断点 $s' = \\mathcal{L}(s) = \\operatorname{arg\\,min}_{s^{\\mathcal{B}} \\in \\mathcal{B}} \\|s - s^{\\mathcal{B}}\\|_2$ 的欧氏距离必不超过 $\\delta_{\\mathcal{S}}$，从几何上满足严格上界条件；事实上若取到最近顶点的精确最大值，还可进一步收紧至半超对角线 $\\frac{1}{2}\\sqrt{\\sum_{i=1}^{n_S}\\Delta_i^2}$，而论文式 21 直接采用超对角线作为保守上界。\n2. 状态邻域半径 $\\delta$：对任意环境状态 $s \\in \\mathcal{S}$ 及其最近邻断点 $s' = \\mathcal{L}(s) \\in \\mathcal{B}$，由 Assumption 4 知 $\\|s - s'\\|_2 \\le \\delta_{\\mathcal{S}}$。应用投影映射 $\\rho$ 与 Assumption 5 得\n$$\\|x - x'\\|_2 = \\|\\rho(s) - \\rho(s')\\|_2 \\le L_\\rho \\|s - s'\\|_2 \\le L_\\rho \\delta_{\\mathcal{S}} =: \\delta,$$\n于是系统真实状态 $x = \\rho(s)$ 必落于断点映射状态 $x' = \\rho(s')$ 的状态邻域 $\\mathcal{N}_\\delta(x') = \\{z \\in \\mathbb{R}^{n_X} \\mid \\|x' - z\\|_2 \\le \\delta\\}$ 之中。\n3. 动作邻域半径 $\\sigma$：利用同一对点 $(s, s')$，结合 Assumption 4 与 Assumption 6 得\n$$\\|\\mu_\\theta(s) - \\mu_\\theta(s')\\|_2 \\le L \\|s - s'\\|_2 \\le L \\delta_{\\mathcal{S}} =: \\sigma,$$\n故真实确定性控制动作 $\\mu_\\theta(s)$ 必属于断点处控制动作 $\\mu_\\theta(s')$ 的动作邻域 $\\mathcal{N}_\\sigma(\\mu_\\theta(s'))$。需要留意，当 $\\rho$ 为恒等映射即 $s = x$ 且 $L_\\rho = 1$ 时有 $\\delta = \\delta_{\\mathcal{S}}$，此时 $\\sigma = \\delta_{\\mathcal{S}} L = \\delta L$，这也是论文在 Theorem 3 证明末尾与 Definition 12 中直接简写 $\\sigma = L\\delta$ 的背景；在一般增广状态情形下，严格按 Assumption 5 与 6 应写为 $\\delta = \\delta_{\\mathcal{S}} L_\\rho$ 与 $\\sigma = \\delta_{\\mathcal{S}} L$。\n4. 断点集规模随维数的指数增长：若在各维等距划分 $\\Delta_i = \\Delta$，则达到给定 $\\delta_{\\mathcal{S}}$ 需 $\\Delta = \\delta_{\\mathcal{S}} / \\sqrt{n_S}$，设各维状态跨度为 $R_i$，则网格断点总数约为\n$$|\\mathcal{B}| \\approx \\prod_{i=1}^{n_S} \\left(\\left\\lfloor \\frac{R_i}{\\Delta_i} \\right\\rfloor + 1\\right) \\propto \\left(\\frac{\\sqrt{n_S}}{\\delta_{\\mathcal{S}}}\\right)^{n_S},$$\n可见固定 $\\delta_{\\mathcal{S}}$ 时，$|\\mathcal{B}|$ 随环境状态空间维数 $n_S$ 呈指数增长，且当 $n_S = 2$ 时 $|\\mathcal{B}| \\propto 1 / \\delta_{\\mathcal{S}}^2$，与第 V-G 节实验拟合的二次倒数耗时关系完全呼应。",
+      "keyTakeaway": "Assumptions 1 至 8 构成从可观建模、有限断点覆盖、双 Lipschitz 传递到半定约束与特征值求导的完整链条，其中 $\\delta = \\delta_{\\mathcal{S}} L_\\rho$ 与 $\\sigma = \\delta_{\\mathcal{S}} L$ 精确量化了离散化带来的状态与动作偏差半径。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-C · Assumptions 5 & 6 and Neighborhood Radii",
+        "verbatimQuote": "Let s ∈S be an arbitrary state in the environment’s state space S and let s′ denote its neighbor, such that s′ = L (s). Under Assumption 4 it holds that ∥s−s′∥≤δS. Since the function ρ is Lipschitz continuous according to Assumption 5, it holds after the projection into the system’s state space X that ∥ρ (s) −ρ (s′)∥≤δ with δ = δSLρ. Furthermore under Assumption 6, it holds that ∥μθ (s) −μθ (s′)∥≤δSL since ∥s −s′∥≤δS according to Assumption 4.",
+        "highlightAnchors": [
+          "an arbitrary state in the environment",
+          "after the projection into the system",
+          "Furthermore under Assumption 6, it holds that"
+        ],
+        "highlightKeywords": [
+          "neighbor, such that",
+          "Lipschitz continuous",
+          "after the projection"
+        ],
+        "image": "evidence/P34/P34-Q05.webp",
+        "fullPageImage": "pages/P34/p07.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P34-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文第 IV-A 与 IV-B 节构造的安全约束策略优化问题式 38 及其主内点对数屏障代价函数式 39 中，关于决策变量、样本约束聚合方式以及屏障项符号的描述，正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "优化问题式 38 仅以策略参数 $\\theta$ 为决策变量，对角矩阵 $T$ 在全部训练迭代中始终固定为初始值 $T^0$，不参与梯度更新。"
+        },
+        {
+          "key": "B",
+          "text": "样本安全约束向量 $\\xi(\\mu_\\theta)$ 通过对全部支撑断点 $s' \\in \\mathcal{B}$ 求算术平均得到，从而使约束在平均意义下满足 $\\xi(\\mu_\\theta) \\ge 0$。"
+        },
+        {
+          "key": "C",
+          "text": "为强制 $M(\\theta, T) \\preceq 0$，对数屏障函数式 39 中采用 $+\\nu_M \\sum_{k=1}^{n_M} \\log(\\lambda_k)$，当最大特征值逼近 $0^-$ 时该项趋向 $+\\infty$。"
+        },
+        {
+          "key": "D",
+          "text": "优化问题式 38 同时优化决策变量 $\\theta$ 与 $T$；样本约束向量通过各约束在全部断点上的最坏情况即 $\\xi_k(\\mu_\\theta) = \\min_{s' \\in \\mathcal{B}} c_k(s', \\mu_\\theta(s'))$ 构造；屏障目标函数式 39 对 $\\xi_k > 0$ 与 $\\lambda_k < 0$ 分别加入 $+\\nu_\\xi \\sum_{k=1}^{n_\\xi} \\log(\\xi_k(\\mu_\\theta))$ 和 $+\\nu_M \\sum_{k=1}^{n_M} \\log(-\\lambda_k)$ 以便最大化目标并防止越出严格可行域。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "逐项核对论文第 8 至第 9 页式 37 至式 39：\n1. 在问题式 38 中，决策变量同时包含神经网络策略参数 $\\theta$ 与二次扇区锥组合矩阵 $T$，即 $\\max_{\\theta, T} \\hat{J}_\\pi(\\pi_\\theta)$，在训练迭代中由 Algorithm 1 同时按梯度 $\\nabla_\\theta P$ 与 $\\nabla_T P$ 更新；仅在热启动阶段式 44 与式 45 中固定 $T^0$，故选项 A 错误。\n2. 依据式 37，对于第 $k$ 个标量样本约束 $c_k(s', u') \\ge 0$，算法聚焦于所有支撑点 $s' \\in \\mathcal{B}$ 中违反程度最严重的样本，定义最坏情况约束向量 $\\xi(\\mu_\\theta) = (\\min_{s' \\in \\mathcal{B}} c_k(s', \\mu_\\theta(s')))_{k=1,\\dots,n_\\xi}$，由此 $\\xi(\\mu_\\theta) \\ge 0$ 等价于所有断点全部满足约束，不是取平均，故选项 B 错误。\n3. 实对称矩阵 $M(\\theta, T)$ 负半定当且仅当全部特征值 $\\lambda_k \\le 0$，内点法在严格可行域 $\\lambda_k < 0$ 内令 $-\\lambda_k > 0$，因此式 39 中的对数屏障项为 $+\\nu_M \\sum_{k=1}^{n_M} \\log(-\\lambda_k)$ 且 $\\nu_\\xi, \\nu_M > 0$；由于总问题是最大化 $P(\\pi_\\theta, T)$，当任意 $\\xi_k \\to 0^+$ 或 $\\lambda_k \\to 0^-$ 时，对应对数项趋向 $-\\infty$，从而施加无穷惩罚阻止迭代越出可行域，故选项 C 错误，选项 D 正确。",
+      "keyTakeaway": "主内点对数屏障法将全部断点约束压缩为最坏情况向量 $\\xi(\\mu_\\theta)$，并与矩阵全部负特征值 $-\\lambda_k > 0$ 一起以正权重对数项加入最大化目标，实现可行域内壁的自动排斥。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV-B · Primal Interior-Point Method",
+        "verbatimQuote": "To solve the nonlinear constrained optimization problem (38) a primal interior-point method is utilized. Here, the constraints are covered implicitly through a barrier function which is then included in the cost function of the barrier problem. We choose to apply a logarithmic barrier function. The inequality constraint ξ (μθ) ≥0 in (38) can easily be reformulated. For the semideﬁnite constraint M (θ, T ) ⪯0 in (38), we need to recall that a matrix is said to be negative semideﬁnite if and only if all its eigenvalues are less or equal zero.",
+        "highlightAnchors": [
+          "To solve the nonlinear constrained optimization problem",
+          "choose to apply a logarithmic barrier function",
+          "all its eigenvalues are less or equal zero"
+        ],
+        "highlightKeywords": [
+          "primal interior-point method",
+          "logarithmic barrier function",
+          "eigenvalues are less or equal zero"
+        ],
+        "image": "evidence/P34/P34-Q06.webp",
+        "fullPageImage": "pages/P34/p09.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P34-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 IV-C 与 IV-D 节针对对数屏障法无法处理不可行更新以及 Assumption 8 特征值互异要求，设计了可行性保障与 Algorithm 1 迭代判据。下列关于这些机制的说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "当候选参数对应的矩阵 $M(\\tilde{\\theta}, \\tilde{T})$ 出现重特征值时，算法向策略参数 $\\tilde{\\theta}$ 注入高斯噪声以打破特征值简并，同时保证控制策略输出完全不变。"
+        },
+        {
+          "key": "B",
+          "text": "当矩阵 $M(\\theta, T)$ 的特征值不再互异时，算法向对角矩阵 $T$ 施加均值为零、协方差为 $\\sigma_N I_{n_N}$ 的高斯微扰，这可以改变 $M(\\theta, T)$ 的特征值且不影响控制策略 $\\mu_\\theta$ 自身；该策略属于缺乏形式化保证但在实践中有效的启发式方法。"
+        },
+        {
+          "key": "C",
+          "text": "由于引入了安全约束，Algorithm 1 中评判家参数 $\\eta$ 的损失函数与梯度更新也必须加入对数屏障项，并在候选步被拒绝时单独保留评判家更新而仅回滚演员参数。"
+        },
+        {
+          "key": "D",
+          "text": "热启动第二阶段式 45 在完全移除半定约束 $M(\\theta, T^0) \\preceq -\\epsilon_M$ 的条件下单独优化样本约束 $\\xi(\\mu_\\theta) \\ge \\epsilon_\\xi$，从而避免两类约束互相干扰。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "逐项核对论文第 9 至第 10 页第 IV-C、IV-D 节与 Algorithm 1：\n1. 根据第 10 页第 IV-C 节，为满足 Assumption 8 的特征值互异条件，当 $M(\\theta, T)$ 出现非互异特征值时，算法仅对系数矩阵 $T$ 施加高斯噪声微扰 $\\mathcal{N}(0, \\sigma_N I_{n_N})$，其中 $\\sigma_N > 0$。由于神经网络控制策略 $\\mu_\\theta$ 仅依赖 $\\theta$ 而不依赖 $T$，微扰 $T$ 可改变 $M(\\theta, T)$ 的特征值而不对控制策略自身造成任何影响；论文明确指出该方法是启发式机制，无形式化理论保证但在实践中表现成功，故选项 A 错误，选项 B 正确。\n2. 依据第 10 页第 IV-D 节与 Algorithm 1，评判家参数 $\\eta$ 的优化目标与更新公式 $\\tilde{\\eta} \\leftarrow \\eta - \\alpha_\\eta \\nabla_\\eta J_q(q_\\eta)$ 完全不受安全约束影响；并且只有在满足全部可行性条件后，算法才整体接受 $(\\eta, \\theta, T) \\leftarrow (\\tilde{\\eta}, \\tilde{\\theta}, \\tilde{T})$，若不满足或重特征值消解超过 $N_\\lambda$ 次尝试，整个更新步被拒绝，故选项 C 错误。\n3. 依据第 10 页式 45，热启动第二阶段以第一阶段求得的 $(T^0, \\theta_{0,M})$ 为起点，仍在硬约束 $M(\\theta, T^0) \\preceq -\\epsilon_M$ 的保持下优化样本约束目标，以防在满足 $\\xi(\\mu_\\theta) \\ge \\epsilon_\\xi$ 的同时破坏已获得的 Lipschitz 上界可行性，故选项 D 错误。",
+      "keyTakeaway": "通过对独立于策略输出的辅助对角矩阵 $T$ 施加高斯微扰，Algorithm 1 可在不扰动控制律 $\\mu_\\theta$ 的前提下启发式恢复特征值互异性，并在两阶段热启动与每步可行性回滚中严格维持内点可行性。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section IV-C · Ensuring Feasibility",
+        "verbatimQuote": "As men- tioned, this is not inherently given, so that we need to take this into account explicitly. In case the eigenvalues λk become non-distinct, we propose to slightly modify T by adding Gaussian noise N (0, σN InN) with variance σN ∈ R>0.",
+        "highlightAnchors": [
+          "this is not inherently given, so that we need",
+          "take this into account explicitly",
+          "propose to slightly modify T by adding Gaussian noise"
+        ],
+        "highlightKeywords": [
+          "not inherently given",
+          "eigenvalues",
+          "adding Gaussian noise"
+        ],
+        "image": "evidence/P34/P34-Q07.webp",
+        "fullPageImage": "pages/P34/p10.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P34-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 IV-E 节讨论了采用对数行列式 $\\log\\det(-M)$ 处理半定约束 $M(\\theta, T) \\preceq 0$ 的替代方案式 46 至式 48。论文最终仍选择在 Algorithm 1 与数值实验中采用基于特征值的屏障方案式 39，其唯一明确原因是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "基于行列式的屏障函数式 46 在严格负定域 $M(\\theta, T) \\prec 0$ 内不可微，因而无法为神经网络一阶优化器提供解析梯度。"
+        },
+        {
+          "key": "B",
+          "text": "基于行列式的方案计算复杂度远高于计算全部特征值-特征向量对的基于特征值方案，导致单步训练耗时大幅增加。"
+        },
+        {
+          "key": "C",
+          "text": "基于行列式的屏障仅在 $M(\\theta, T) \\prec 0$ 时有效，若不作方法学扩展便无法从不可行初始猜测 $\\theta_0$ 出发求解热启动问题式 44，而基于特征值的方案能够同时处理热启动问题式 44。"
+        },
+        {
+          "key": "D",
+          "text": "基于行列式的方案与样本安全约束 $\\xi(\\mu_\\theta) \\ge 0$ 不兼容，无法与软演员-评判家算法联合使用。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "核对论文第 10 至第 11 页第 IV-E 节的详细对比：\n1. 基于行列式的屏障函数 $P'(\\pi_\\theta, T) = \\hat{J}_\\pi(\\pi_\\theta) + \\nu_\\xi \\sum_{k=1}^{n_\\xi} \\log(\\xi_k(\\mu_\\theta)) + \\nu_M \\log\\det(-M)$ 具有两项优势：其一，它能保证屏障代价函数的可微性，无需依赖 Assumption 8 的特征值互异前提；其二，其计算开销预期低于需要求取全部特征值与特征向量的基于特征值方案。因此选项 A、B 均与原文相反，错误。\n2. 该替代方案的局限在于 $\\log\\det(-M)$ 仅在 $M(\\theta, T) \\prec 0$ 时有效；虽然这对于一般内点迭代过程可以容忍，但从不可行的初始猜测参数 $\\theta_0$ 出发完成热启动投影问题式 44 时，不进行额外方法学扩展就无法使用。\n3. 论文第 11 页末尾明确说明，之所以详细介绍基于特征值的方法并将 Algorithm 1 与全部数值实验均建立在特征值方案上，完全是因为它同时具备处理式 44 热启动问题的能力，且将主训练循环中的特征值方案替换为行列式方案是直接可行的，故选项 D 错误，选项 C 正确。",
+      "keyTakeaway": "基于行列式的对数屏障具备天然可微与低计算开销优势，但其定义域严格限于 $M \\prec 0$ 而无法直接应对不可行初值的热启动，这是论文在算法与实验中选用基于特征值屏障的唯一原因。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section IV-E · Determinant-Based Barrier Comparison",
+        "verbatimQuote": "Furthermore, the computational effort is expected to be lower than the one of the eigenvalue-based approach. On the other side, the barrier function is only valid if it holds M (θ, T ) ≺0. For interior-point methods, this restriction is tolerable in general. However, warming up from an infeasible initial guess and, thus, solving (44) would not be possible without methodological extensions. In this work, we chose to present the eigenvalue-based approach in detail and also to dedicate Alg. 1 as well as the numerical experiments to it. This is solely due to its capability of also handling the warm up problem from (44).",
+        "highlightAnchors": [
+          "computational effort is expected to be lower than",
+          "warming up from an infeasible initial guess",
+          "handling the warm up problem from"
+        ],
+        "highlightKeywords": [
+          "only valid if it holds",
+          "infeasible initial guess",
+          "handling the warm up problem"
+        ],
+        "image": "evidence/P34/P34-Q08.webp",
+        "fullPageImage": "pages/P34/p11.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P34-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请围绕论文第 III-D 节与第 IV-C、IV-D 节的算法实现核心模块，完成以下三部分推导与分析：\n1. 写出安全随机探索策略 $\\kappa(s_k)$ 的优化定义式 27，并利用欧氏几何严格推导其显式闭式投影公式 28；\n2. 写出两阶段策略热启动优化问题式 44 与式 45，剖析式 45 目标函数中分段函数 $h_k(\\theta) = \\frac{(\\xi_k(\\mu_\\theta) - \\epsilon_\\xi) - |\\xi_k(\\mu_\\theta) - \\epsilon_\\xi|}{2}$ 的精确数学含义与终止判据；\n3. 梳理 Algorithm 1 安全约束演员-评判家的完整执行流程，指出算法伪代码第 15 行印刷符号与正文可行性判据之间的一处印刷差异，并说明该算法相较常规演员-评判家新增计算开销的两大来源。",
+      "answer": "1. 安全随机探索策略式 27 为 $u_k^S = \\operatorname{arg\\,min}_{u \\in \\mathcal{N}_\\sigma(u'_k)} \\|u_k^{\\mathrm{exp}} - u\\|_2$，其中 $s'_k = \\mathcal{L}(s_k)$、$u'_k = \\mu_\\theta(s'_k)$、$u_k^{\\mathrm{exp}} \\sim \\pi_\\theta(u_k|s_k)$。利用三角不等式与等号成立条件，当 $\\|u_k^{\\mathrm{exp}} - u'_k\\|_2 \\le \\sigma$ 时 $u_k^S = u_k^{\\mathrm{exp}}$，否则为球面径向投影 $u_k^S = u'_k + \\frac{u_k^{\\mathrm{exp}} - u'_k}{\\|u_k^{\\mathrm{exp}} - u'_k\\|_2}\\sigma$，即式 28。\n2. 第一阶段式 44 固定 $T^0$ 求解 $\\theta_{0,M} = \\operatorname{arg\\,min}_\\theta \\|\\theta - \\theta_0\\|_2$ 使 $M(\\theta, T^0) \\preceq -\\epsilon_M$，借 $\\alpha=0$ 与 Schur 补转为线性矩阵不等式；第二阶段式 45 从 $(T^0, \\theta_{0,M})$ 出发保持 $M(\\theta, T^0) \\preceq -\\epsilon_M$ 并最大化 $\\sum_{k=1}^{n_\\xi} \\min\\{0, \\xi_k(\\mu_\\theta) - \\epsilon_\\xi\\}$。每项 $h_k(\\theta)$ 在 $\\xi_k \\ge \\epsilon_\\xi$ 时恒为 $0$，在 $\\xi_k < \\epsilon_\\xi$ 时为负的违反裕度 $\\xi_k - \\epsilon_\\xi$，故目标上界为 $0$，当且仅当全部约束满足 $\\xi(\\mu_\\theta) \\ge \\epsilon_\\xi$ 时达到极大值 $0$ 并结束热启动。\n3. Algorithm 1 依次执行初始化与两阶段热启动、安全随机采样 rollout、评判家标准梯度下降与演员及 $T$ 屏障梯度上升、特征值计算与最多 $N_\\lambda$ 次高斯微扰消解重根、候选可行性检查与整体接受或拒绝。需注意 Algorithm 1 伪代码条件行误将 $\\xi(\\mu_{\\tilde{\\theta}}) > 0$ 印为 $\\xi(\\mu_{\\tilde{\\theta}}) < 0$，正确可行判据应与第 10 页正文一致即 $M(\\tilde{\\theta}, \\tilde{T}) \\prec 0 \\land \\xi(\\mu_{\\tilde{\\theta}}) > 0 \\land m < N_\\lambda$。新增计算开销主要来自两处：在全部支撑断点集 $\\mathcal{B}$ 上评估 $n_\\xi$ 个样本策略约束式 37，以及计算屏障梯度式 42 与式 43，其中包括求解矩阵 $M(\\theta, T)$ 全部特征值与特征向量对。",
+      "explanation": "第一步推导安全随机探索策略式 27 的几何闭式解式 28：\n在训练探索阶段，智能体从随机策略采样得到探索动作 $u_k^{\\mathrm{exp}} \\sim \\pi_\\theta(u_k | s_k)$。令 $s'_k = \\mathcal{L}(s_k) \\in \\mathcal{B}$ 为当前状态 $s_k$ 的最近断点，$u'_k = \\mu_\\theta(s'_k)$ 为断点处确定性动作。为保证实际施加动作 $u_k^S$ 满足动作邻域条件 $u_k^S \\in \\mathcal{N}_\\sigma(u'_k) = \\{u \\in \\mathbb{R}^{n_U} \\mid \\|u - u'_k\\|_2 \\le \\sigma\\}$，Definition 12 式 27 定义投影问题\n$$u_k^S = \\operatorname{arg\\,min}_{u} \\|u_k^{\\mathrm{exp}} - u\\|_2 \\quad \\text{s.t.} \\quad \\|u - u'_k\\|_2 \\le \\sigma.$$\n分两种情形求解：\n- 情形一，若 $\\|u_k^{\\mathrm{exp}} - u'_k\\|_2 \\le \\sigma$，则 $u_k^{\\mathrm{exp}}$ 自身即位于可行闭球 $\\mathcal{N}_\\sigma(u'_k)$ 内部，取 $u_k^S = u_k^{\\mathrm{exp}}$ 时目标函数达到全局下界 $0$，必为唯一最优解。\n- 情形二，若 $\\|u_k^{\\mathrm{exp}} - u'_k\\|_2 > \\sigma$，对任意可行动作 $u \\in \\mathcal{N}_\\sigma(u'_k)$，由反三角不等式得\n$$\\|u_k^{\\mathrm{exp}} - u\\|_2 = \\|(u_k^{\\mathrm{exp}} - u'_k) - (u - u'_k)\\|_2 \\ge \\|u_k^{\\mathrm{exp}} - u'_k\\|_2 - \\|u - u'_k\\|_2 \\ge \\|u_k^{\\mathrm{exp}} - u'_k\\|_2 - \\sigma.$$\n取候选点 $u^* = u'_k + \\frac{u_k^{\\mathrm{exp}} - u'_k}{\\|u_k^{\\mathrm{exp}} - u'_k\\|_2} \\sigma$。第一步验证可行性：$\\|u^* - u'_k\\|_2 = \\sigma \\le \\sigma$，故 $u^* \\in \\mathcal{N}_\\sigma(u'_k)$；再验证等号成立：\n$$\\|u_k^{\\mathrm{exp}} - u^*\\|_2 = \\left\\|\\left(1 - \\frac{\\sigma}{\\|u_k^{\\mathrm{exp}} - u'_k\\|_2}\\right)(u_k^{\\mathrm{exp}} - u'_k)\\right\\|_2 = \\|u_k^{\\mathrm{exp}} - u'_k\\|_2 - \\sigma,$$\n恰达上述严格下界，且欧氏球投影解唯一。综上即严格得到式 28：\n$$u_k^S = \\begin{cases} u_k^{\\mathrm{exp}}, & \\|u_k^{\\mathrm{exp}} - u'_k\\|_2 \\le \\sigma, \\\\ u'_k + \\dfrac{u_k^{\\mathrm{exp}} - u'_k}{\\|u_k^{\\mathrm{exp}} - u'_k\\|_2}\\sigma, & \\text{其他情形}. \\end{cases}$$\n\n第二步解析两阶段策略热启动式 44 与式 45：\n对数屏障法要求初始参数严格位于可行域内部，因而无法直接从随机初始化的不可行参数 $\\theta_0$ 启动。论文第 IV-C 节将热启动拆分为两个序贯阶段：\n1. 第一阶段即式 44，满足策略 Lipschitz 上界约束。固定系数矩阵 $T^0 \\in \\mathbb{D}_{n_N}^+$，取小正裕度 $\\epsilon_M > 0$，将初始策略参数 $\\theta_0$ 投影至严格可行集：\n$$\\theta_{0,M} = \\operatorname{arg\\,min}_{\\theta} \\|\\theta - \\theta_0\\|_2 \\quad \\text{s.t.} \\quad M(\\theta, T^0) \\preceq -\\epsilon_M I.$$\n在 $\\alpha = 0$ 时结合 Appendix A 的 Schur 补重构，约束转化为关于 $\\theta$ 的线性矩阵不等式，使该投影问题易于数值求解。\n2. 第二阶段即式 45，满足基于样本的安全约束。以 $(T^0, \\theta_{0,M})$ 为初值，取小正裕度 $\\epsilon_\\xi > 0$，在持续保持 Lipschitz 约束的前提下求解\n$$\\theta_{0,\\xi} = \\operatorname{arg\\,max}_{\\theta} \\sum_{k=1}^{n_\\xi} \\frac{(\\xi_k(\\mu_\\theta) - \\epsilon_\\xi) - |\\xi_k(\\mu_\\theta) - \\epsilon_\\xi|}{2} \\quad \\text{s.t.} \\quad M(\\theta, T^0) \\preceq -\\epsilon_M I.$$\n考察第 $k$ 个求和项 $h_k(\\theta) = \\frac{(\\xi_k(\\mu_\\theta) - \\epsilon_\\xi) - |\\xi_k(\\mu_\\theta) - \\epsilon_\\xi|}{2}$：\n- 当 $\\xi_k(\\mu_\\theta) \\ge \\epsilon_\\xi$ 时，$|\\xi_k(\\mu_\\theta) - \\epsilon_\\xi| = \\xi_k(\\mu_\\theta) - \\epsilon_\\xi$，故 $h_k(\\theta) = 0$；\n- 当 $\\xi_k(\\mu_\\theta) < \\epsilon_\\xi$ 时，$|\\xi_k(\\mu_\\theta) - \\epsilon_\\xi| = -(\\xi_k(\\mu_\\theta) - \\epsilon_\\xi)$，故 $h_k(\\theta) = \\xi_k(\\mu_\\theta) - \\epsilon_\\xi < 0$。\n因此 $h_k(\\theta) = \\min\\{0, \\xi_k(\\mu_\\theta) - \\epsilon_\\xi\\} \\le 0$，总目标函数非正且仅惩罚尚未达到裕度 $\\epsilon_\\xi$ 的违约约束；一旦全部样本安全约束均满足 $\\xi(\\mu_\\theta) \\ge \\epsilon_\\xi$，目标函数达到全局极大值 $0$，热启动立即终止，所得策略严格落于主内点法可行域内部。\n\n第三步梳理 Algorithm 1 流程、辨析伪代码印刷误差并分析计算开销：\nAlgorithm 1 的完整步骤依次为：\n1. 初始化：按 Assumption 4 构造断点集 $\\mathcal{B}$，初始化 $\\eta_0 \\in \\mathbb{R}^{n_\\eta}$、$\\theta_0 \\in \\mathbb{R}^{n_\\theta}$、满足 Assumption 8 的 $T^0 \\in \\mathbb{D}_{n_N}^+$、满足 $\\rho(s_0) \\in \\mathcal{X}_C^{\\mathcal{N}}$ 的初态 $s_0 \\in \\mathcal{S}$ 以及学习率 $\\alpha_\\eta, \\alpha_\\theta, \\alpha_T \\in (0, 1)$；随后依次求解式 44 与式 45 完成 $\\theta_0$ 的两阶段热启动。\n2. 迭代循环 $k = 0, 1, \\dots, N$：\n   - 安全探索交互：计算安全随机动作 $u_k^S = \\kappa(s_k)$ 并观测转移 $s_{k+1} \\sim p(s_{k+1} | s_k, u_k^S)$ 与奖励 $r_k$。\n   - 候选参数更新：评判家沿标准梯度下降 $\\tilde{\\eta} \\leftarrow \\eta - \\alpha_\\eta \\nabla_\\eta J_q(q_\\eta)$；演员与对角矩阵沿屏障梯度上升 $\\tilde{\\theta} \\leftarrow \\theta + \\alpha_\\theta \\nabla_\\theta P(\\theta, T)$ 与 $\\tilde{T} \\leftarrow T + \\alpha_T \\nabla_T P(\\theta, T)$；计算 $M(\\tilde{\\theta}, \\tilde{T})$ 的全部特征值 $\\tilde{\\lambda}$。\n   - 特征值互异处理：设 $m \\leftarrow 0$，只要存在 $i \\neq j$ 使 $\\tilde{\\lambda}_i = \\tilde{\\lambda}_j$ 且 $m < N_\\lambda$，就向 $\\tilde{T}$ 叠加高斯微扰 $\\mathcal{N}(0, \\sigma_N I_{n_N})$，重新计算 $\\tilde{\\lambda}$ 并令 $m \\leftarrow m + 1$。\n   - 候选可行性检验与接受：检验是否同时满足 $M(\\tilde{\\theta}, \\tilde{T}) \\prec 0$、$\\xi(\\mu_{\\tilde{\\theta}}) > 0$ 且 $m < N_\\lambda$；若全部成立则接受更新 $(\\eta, \\theta, T) \\leftarrow (\\tilde{\\eta}, \\tilde{\\theta}, \\tilde{T})$，否则拒绝该步并直接进入下一轮迭代。\n需要明确指出的一处原文印刷误差：第 10 页第 IV-D 节正文严格要求判断条件为 $M(\\tilde{\\theta}, \\tilde{T}) \\prec 0$ 且 $\\xi(\\mu_{\\tilde{\\theta}}) > 0$，而 Algorithm 1 伪代码框中的 `if` 行将不等号误印为 $\\xi(\\mu_{\\tilde{\\theta}}) < 0$，同时 `while` 行下标亦误印为 $\\tilde{\\lambda}_i = \\tilde{\\lambda}_k$，工程实现时应以正文严格可行判据 $\\xi(\\mu_{\\tilde{\\theta}}) > 0$ 及 $\\tilde{\\lambda}_i = \\tilde{\\lambda}_j$ 为准。\n最后，Algorithm 1 相较普通演员-评判家增加的计算负载集中于两个环节：第一，每步需在整个支撑样本批 $\\mathcal{B}$ 上评估全部 $n_\\xi$ 个样本策略约束以求取最坏情况向量式 37；第二，需计算屏障目标函数的梯度式 42 与式 43，其中必须求解矩阵 $M(\\theta, T)$ 的全部特征值与特征向量对。",
+      "keyTakeaway": "安全探索投影式 28 保证在线采样闭式可控，两阶段热启动通过 LMI 投影与合页惩罚确保严格内点初值，Algorithm 1 则借特征值微扰与可行性回滚全程锁死硬安全。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section IV-D · Learning Algorithm",
+        "verbatimQuote": "First, the deterministic policy μθ is warmed up by sub- sequently solving (44) and (45). Then, the actual training is started. The optimization of the critic’s parameters η remains unaffected. The optimization of the actor’s parameters θ must be adapted in comparison to the ordinary actor-critic algorithm. The gradients ∇θP (πθ, T ) and ∇T P (πθ, T ) are calculated according to (42) and (43). The parameter step reveals the update candidates ˜θ, ˜T and ˜η.",
+        "highlightAnchors": [
+          "Then, the actual training is started",
+          "must be adapted in comparison to the ordinary",
+          "The parameter step reveals the update candidates"
+        ],
+        "highlightKeywords": [
+          "warmed up by",
+          "remains unaffected",
+          "update candidates"
+        ],
+        "image": "evidence/P34/P34-Q09.webp",
+        "fullPageImage": "pages/P34/p10.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P34-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "基于论文第 IV-A、IV-B 与 IV-E 节的主内点优化框架，完成以下推导与对比：\n1. 从 Theorem 3 与 Theorem 5 出发，完整构造非线性约束策略优化问题式 38 与基于特征值的对数屏障代价函数 $P(\\pi_\\theta, T)$ 式 39；\n2. 在 Assumption 8 与 Lemma 1 成立的前提下，利用复合函数求导法则逐步推导梯度公式 $\\nabla_\\theta P(\\pi_\\theta, T)$ 式 42 与 $\\nabla_T P(\\pi_\\theta, T)$ 式 43，重点验证对数屏障项 $\\log(-\\lambda_k)$ 求导后负号如何精确抵消；\n3. 写出基于行列式的替代屏障函数 $P'(\\pi_\\theta, T)$ 式 46，利用矩阵微积分 Jacobi 公式严格推导其关于 $\\theta$ 与 $T$ 的梯度并核对原文式 47 与式 48 中的系数差异，最后系统对比特征值方案与行列式方案的优缺点。",
+      "answer": "1. 由 Theorem 5 得半定约束 $M(\\theta, T) \\preceq 0$，由 Theorem 3 式 25 得最坏样本约束 $\\xi(\\mu_\\theta) = (\\min_{s' \\in \\mathcal{B}} c_k(s', \\mu_\\theta(s')))_{k=1,\\dots,n_\\xi} \\ge 0$，合成为式 38：$\\max_{\\theta, T} \\hat{J}_\\pi(\\pi_\\theta)$ 受限于 $M(\\theta, T) \\preceq 0$ 与 $\\xi(\\mu_\\theta) \\ge 0$。以 $\\nu_\\xi, \\nu_M > 0$ 构造对数屏障目标式 39：$P(\\pi_\\theta, T) = \\hat{J}_\\pi(\\pi_\\theta) + \\nu_\\xi \\sum_{k=1}^{n_\\xi} \\log(\\xi_k(\\mu_\\theta)) + \\nu_M \\sum_{k=1}^{n_M} \\log(-\\lambda_k)$。\n2. 由于 $\\frac{\\partial \\log(-\\lambda_k)}{\\partial \\psi_j} = \\frac{-1}{-\\lambda_k}\\frac{\\partial \\lambda_k}{\\partial \\psi_j} = \\frac{1}{\\lambda_k}\\frac{\\partial \\lambda_k}{\\partial \\psi_j}$，代入 Lemma 1 式 40 即得 $\\nabla_\\theta P(\\pi_\\theta, T) = \\nabla_\\theta \\hat{J}_\\pi(\\pi_\\theta) + \\nu_\\xi \\sum_{k=1}^{n_\\xi} \\frac{\\nabla_\\theta \\xi_k(\\mu_\\theta)}{\\xi_k(\\mu_\\theta)} + \\nu_M \\sum_{k=1}^{n_M} \\frac{1}{\\lambda_k}\\left(v_k^{\\mathrm{T}} \\frac{\\partial M}{\\partial \\theta_i} v_k\\right)_{i=1,\\dots,n_\\theta}$ 与 $\\nabla_T P(\\pi_\\theta, T) = \\nu_M \\sum_{k=1}^{n_M} \\frac{1}{\\lambda_k}\\left(v_k^{\\mathrm{T}} \\frac{\\partial M}{\\partial T_{ii}} v_k\\right)_{i=1,\\dots,n_N}$。\n3. 行列式替代屏障式 46 为 $P'(\\pi_\\theta, T) = \\hat{J}_\\pi(\\pi_\\theta) + \\nu_\\xi \\sum_{k=1}^{n_\\xi} \\log(\\xi_k(\\mu_\\theta)) + \\nu_M \\log\\det(-M)$。由 Jacobi 公式对 $M \\prec 0$ 严格求导得 $\\frac{\\partial}{\\partial \\psi_i}\\log\\det(-M) = \\operatorname{Tr}\\left(M^{-1}\\frac{\\partial M}{\\partial \\psi_i}\\right)$，其中原文式 47 与式 48 多印出了因子 $\\det(-M)$。对比可见，行列式方案保证可微且计算量预期更低，但仅在 $M \\prec 0$ 成立时有效，无法直接求解从不可行初值出发的热启动式 44。",
+      "explanation": "第一步构建优化问题式 38 与屏障代价函数式 39：\n1. 根据 Theorem 3 与 Theorem 5，神经网络策略 $\\mu_\\theta$ 要具备安全保证，需同时满足两类参数空间约束：其一，保证策略 Lipschitz 常数以 $L$ 为上界，由 Theorem 5 转化为半定约束 $M(\\theta, T) \\preceq 0$；其二，保证对所有支撑断点 $s' \\in \\mathcal{B}$ 满足 $(\\rho(s'), \\mu_\\theta(s')) \\in \\mathcal{F}_C^{\\mathcal{N}}$，设该归属条件等价于 $n_\\xi$ 个标量不等式 $c_k(s', \\mu_\\theta(s')) \\ge 0$。针对每个标量约束取断点集上的最小值，构成最坏情况约束向量式 37：\n$$\\xi(\\mu_\\theta) = \\left(\\min_{s' \\in \\mathcal{B}} c_k(s', \\mu_\\theta(s'))\\right)_{k=1,\\dots,n_\\xi} \\in \\mathbb{R}^{n_\\xi}.$$\n由此得到以 $\\theta$ 与 $T$ 为决策变量的非线性约束策略优化问题式 38：\n$$\\max_{\\theta, T} \\hat{J}_\\pi(\\pi_\\theta) \\quad \\text{s.t.} \\quad M(\\theta, T) \\preceq 0, \\quad \\xi(\\mu_\\theta) \\ge 0.$$\n2. 记实对称矩阵 $M(\\theta, T) \\in \\mathbb{R}^{n_M \\times n_M}$ 的 $n_M$ 个实特征值为 $\\lambda_1, \\dots, \\lambda_{n_M}$。负半定等价于全部 $\\lambda_k \\le 0$，严格内点对应 $\\lambda_k < 0$ 即 $-\\lambda_k > 0$ 与 $\\xi_k(\\mu_\\theta) > 0$。引入正屏障参数 $\\nu_\\xi, \\nu_M \\in \\mathbb{R}_{>0}$，主内点对数屏障代价函数式 39 写作\n$$P(\\pi_\\theta, T) = \\hat{J}_\\pi(\\pi_\\theta) + \\nu_\\xi \\sum_{k=1}^{n_\\xi} \\log(\\xi_k(\\mu_\\theta)) + \\nu_M \\sum_{k=1}^{n_M} \\log(-\\lambda_k).$$\n\n第二步推导一阶梯度式 42 与式 43 并验证符号抵消：\n1. 对样本约束屏障项关于 $\\theta$ 应用链式法则：\n$$\\nabla_\\theta \\left[\\nu_\\xi \\sum_{k=1}^{n_\\xi} \\log(\\xi_k(\\mu_\\theta))\\right] = \\nu_\\xi \\sum_{k=1}^{n_\\xi} \\frac{\\nabla_\\theta \\xi_k(\\mu_\\theta)}{\\xi_k(\\mu_\\theta)}.$$\n2. 对半定约束特征值屏障项关于任意标量参数 $\\psi_j$ 求偏导。在严格可行域 $-\\lambda_k > 0$ 上，按复合函数求导法则：\n$$\\frac{\\partial \\log(-\\lambda_k(\\psi))}{\\partial \\psi_j} = \\frac{1}{-\\lambda_k(\\psi)} \\cdot \\frac{\\partial (-\\lambda_k(\\psi))}{\\partial \\psi_j} = \\frac{-1}{-\\lambda_k(\\psi)} \\frac{\\partial \\lambda_k(\\psi)}{\\partial \\psi_j} = \\frac{1}{\\lambda_k(\\psi)} \\frac{\\partial \\lambda_k(\\psi)}{\\partial \\psi_j}.$$\n可见内层与外层的两个负号精确抵消，仍保留正系数 $\\frac{1}{\\lambda_k}$；由于 $\\lambda_k < 0$，实际系数 $\\frac{1}{\\lambda_k} < 0$，沿梯度上升方向最大化 $P$ 时会推动 $\\lambda_k$ 远离 $0^-$ 朝更负方向移动。在 Assumption 8 成立即特征值互异的条件下，对实对称矩阵 $M(\\theta, T)$ 代入 Lemma 1 式 40 得 $\\frac{\\partial \\lambda_k}{\\partial \\psi_j} = v_k^{\\mathrm{T}} \\frac{\\partial M}{\\partial \\psi_j} v_k$，其中 $v_k$ 为对应单位特征向量。\n3. 分别令 $\\psi_j = \\theta_i$ 以及 $\\psi_j = T_{ii}$ 即可写出式 42 与式 43：\n$$\\nabla_\\theta P(\\pi_\\theta, T) = \\nabla_\\theta \\hat{J}_\\pi(\\pi_\\theta) + \\nu_\\xi \\sum_{k=1}^{n_\\xi} \\frac{\\nabla_\\theta \\xi_k(\\mu_\\theta)}{\\xi_k(\\mu_\\theta)} + \\nu_M \\sum_{k=1}^{n_M} \\frac{1}{\\lambda_k} \\left(v_k^{\\mathrm{T}} \\frac{\\partial M}{\\partial \\theta_i} v_k\\right)_{i=1,\\dots,n_\\theta},$$\n$$\\nabla_T P(\\pi_\\theta, T) = \\nu_M \\sum_{k=1}^{n_M} \\frac{1}{\\lambda_k} \\left(v_k^{\\mathrm{T}} \\frac{\\partial M}{\\partial T_{ii}} v_k\\right)_{i=1,\\dots,n_N}.$$\n注：原文式 42 存在三处印刷笔误，即将 $\\nu_\\xi$ 误印作 $\\mu_\\xi$、将分母 $\\xi_k(\\mu_\\theta)$ 误印作 $\\xi_k(\\nu_\\theta)$、将 $n_\\theta$ 误印作 $N_\\theta$，同时第 9 页推导式 43 时正文误写“With Lemma 2”，实际引用的仍是特征值求导引理 Lemma 1。\n\n第三步推导行列式替代屏障梯度并与特征值方案对比：\n1. 当 $M(\\theta, T) \\prec 0$ 时，$-M \\succ 0$ 且 $\\det(-M) = \\prod_{k=1}^{n_M} (-\\lambda_k) > 0$，于是 $\\sum_{k=1}^{n_M} \\log(-\\lambda_k) = \\log\\det(-M)$，从而得到替代屏障代价函数式 46：\n$$P'(\\pi_\\theta, T) = \\hat{J}_\\pi(\\pi_\\theta) + \\nu_\\xi \\sum_{k=1}^{n_\\xi} \\log(\\xi_k(\\mu_\\theta)) + \\nu_M \\log\\det(-M).$$\n2. 对任意可逆矩阵 $A(\\psi) = -M(\\psi) \\succ 0$，由 Jacobi 行列式微分公式 $\\frac{\\partial \\det(A)}{\\partial \\psi_i} = \\det(A)\\operatorname{Tr}\\left(A^{-1}\\frac{\\partial A}{\\partial \\psi_i}\\right)$，进一步对 $\\log\\det(A)$ 求偏导得\n$$\\frac{\\partial \\log\\det(-M)}{\\partial \\psi_i} = \\frac{1}{\\det(-M)} \\cdot \\det(-M) \\operatorname{Tr}\\left((-M)^{-1} \\frac{\\partial (-M)}{\\partial \\psi_i}\\right) = \\operatorname{Tr}\\left(M^{-1} \\frac{\\partial M}{\\partial \\psi_i}\\right).$$\n由此严格的梯度应为\n$$\\nabla_\\theta P'(\\pi_\\theta, T) = \\nabla_\\theta \\hat{J}_\\pi(\\pi_\\theta) + \\nu_\\xi \\sum_{k=1}^{n_\\xi} \\frac{\\nabla_\\theta \\xi_k(\\mu_\\theta)}{\\xi_k(\\mu_\\theta)} + \\nu_M \\left(\\operatorname{Tr}\\left(M^{-1}\\frac{\\partial M}{\\partial \\theta_i}\\right)\\right)_{i=1,\\dots,n_\\theta},$$\n$$\\nabla_T P'(\\pi_\\theta, T) = \\nu_M \\left(\\operatorname{Tr}\\left(M^{-1}\\frac{\\partial M}{\\partial T_{ii}}\\right)\\right)_{i=1,\\dots,n_N}.$$\n与原文式 47 与式 48 对照可见，原文在 $\\nu_M$ 后额外保留了在对数求导中应当约去的因子 $\\det(-M)$；而当特征值互异时，利用谱分解 $M^{-1} = \\sum_{k=1}^{n_M} \\frac{1}{\\lambda_k} v_k v_k^{\\mathrm{T}}$ 立即可证 $\\operatorname{Tr}\\left(M^{-1}\\frac{\\partial M}{\\partial \\psi_i}\\right) = \\sum_{k=1}^{n_M} \\frac{1}{\\lambda_k} v_k^{\\mathrm{T}} \\frac{\\partial M}{\\partial \\psi_i} v_k$，两套梯度在 $M \\prec 0$ 上严格一致，侧面印证因子 $\\det(-M)$ 应被约去。\n3. 方案权衡：行列式方案在 $M \\prec 0$ 上保证光滑可微，不需要 Assumption 8 特征值互异假设及高斯微扰，也不必计算完整特征分解，计算开销预期更低；但该函数在矩阵出现非负特征值时无定义，无法在不扩充方法的前提下从不可行初值 $\\theta_0$ 执行热启动投影式 44，因此论文以特征值方案作为主体框架。",
+      "keyTakeaway": "特征值对数屏障通过 $\\frac{\\mathrm{d}}{\\mathrm{d}\\lambda}\\log(-\\lambda) = \\frac{1}{\\lambda}$ 与 Lemma 1 建立一阶梯度，其在 $M \\prec 0$ 上与基于 Jacobi 公式的对数行列式梯度 $\\operatorname{Tr}(M^{-1}\\partial M)$ 数学等价。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV-B · Barrier Cost Gradients",
+        "verbatimQuote": "For the training of neural networks, solvers usually rely on ﬁrst-order gradient information. Therefore, the gradient of the barrier cost function P (πθ, T ) with respect to the policy parameters θ and the coefﬁcient matrix T must be provided. First, we focus on the gradient ∇θP (πθ, T ) with respect to θ. While the gradients of the barrier terms for the inequality constraint ξ (μθ) ≥0 can be calculated straight forward by applying the chain rule of derivatives, the terms involving the eigenvalues λk of M (θ, T ) require the following lemma.",
+        "highlightAnchors": [
+          "For the training of neural networks, solvers usually rely",
+          "can be calculated straight forward by applying the chain",
+          "the terms involving the eigenvalues"
+        ],
+        "highlightKeywords": [
+          "gradient information",
+          "chain rule of derivatives",
+          "eigenvalues"
+        ],
+        "image": "evidence/P34/P34-Q10.webp",
+        "fullPageImage": "pages/P34/p09.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P34-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 III-A 至 III-C 节中的邻域前驱集 $\\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{S})$、邻域状态-动作后向集 $\\mathcal{F}^{\\mathcal{N}}(\\mathcal{Q})$、邻域控制屏障函数 $h_C^{\\mathcal{N}}$ 以及 Theorem 3 中的超参数权衡，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "与仅判断是否存在某个可行动作的 $\\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{Q})$ 不同，$\\mathcal{F}^{\\mathcal{N}}(\\mathcal{Q})$ 进一步给出哪些具体状态-动作对 $(x'_k, u'_k)$ 满足后继集包含于 $\\mathcal{Q}$；通过 NCBF 构造 $\\mathcal{X}_C^{\\mathcal{N}}$ 在最坏情况下需付出随 $n_X$ 与 $n_U$ 指数增长的离线验证计算量，且减小 $\\delta_{\\mathcal{S}}$ 与 $L$ 会降低保守性使 $\\mathcal{X}_C^{\\mathcal{N}}$ 逼近 $\\mathcal{C}$。"
+        },
+        {
+          "key": "B",
+          "text": "类 $\\mathcal{K}_1$ 函数 $\\alpha: \\mathbb{R} \\to \\mathbb{R}$ 仅要求单调递增，不限制其幅值与恒等函数 $|r|$ 的大小关系，因此任意正斜率仿射函数均属于类 $\\mathcal{K}_1$。"
+        },
+        {
+          "key": "C",
+          "text": "只要支撑点覆盖半径 $\\delta_{\\mathcal{S}}$ 与策略 Lipschitz 上界 $L$ 取足够大的正数，就一定存在非空邻域控制不变集 $\\mathcal{X}_C^{\\mathcal{N}}$ 且必存在满足 Theorem 3 的安全神经网络策略。"
+        },
+        {
+          "key": "D",
+          "text": "邻域控制屏障函数的验证必须在强化学习训练的每一步在线重复求解，因而会导致推理阶段耗时随状态和动作维数指数暴涨。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对论文第 5 至第 7 页的理论性质：\n1. 根据第 5 页第 III-A 节，$\\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{Q})$ 仅说明是否存在某个动作 $u'_k \\in \\mathcal{U}$ 使下一状态集落入 $\\mathcal{Q}$，而邻域状态-动作后向集 $\\mathcal{F}^{\\mathcal{N}}(\\mathcal{Q})$ 明确指出了具体哪些动作 $u'_k$ 满足要求，这是随后构造策略约束的关键。\n2. 根据第 6 页 Definition 9，类 $\\mathcal{K}_1$ 函数必须同时满足严格递增以及幅值受恒等函数约束 $|\\alpha(r)| \\le |r|$，故选项 B 错误。\n3. 根据第 6 页第 III-B 节末尾，推导 NCBF 需对所有 $\\Delta x \\in \\mathcal{B}_2(\\delta)$ 与 $\\Delta u \\in \\mathcal{B}_2(\\sigma)$ 验证不等式 17，最坏情况下额外计算量随状态维数 $n_X$ 与动作维数 $n_U$ 呈指数增长；但该离线计算只需在强化学习训练开始之前执行一次，不是每步在线重复求解，故选项 D 错误。\n4. 根据第 7 页 Theorem 3 之后的讨论，安全策略 $\\mu_\\theta$ 的存在性并不天然成立，依赖超参数 $\\delta_{\\mathcal{S}}$ 与 $L$：减小 $\\delta_{\\mathcal{S}}$ 与 $L$ 会降低保守性，使 $\\mathcal{X}_C^{\\mathcal{N}}$ 趋近经典控制不变集 $\\mathcal{C}$；反之，若 $\\delta_{\\mathcal{S}}$ 与 $L$ 过大，所得 $\\mathcal{X}_C^{\\mathcal{N}}$ 会变为空集，且样本安全约束式 25 还可能与策略 Lipschitz 上界 $L$ 发生冲突，故选项 C 错误，选项 A 正确。",
+      "keyTakeaway": "NCBF 将邻域不变性引入一般非线性系统，虽在离线验证上存在关于 $n_X, n_U$ 的最坏指数复杂度，但仅需训练前计算一次；而 $(\\delta_{\\mathcal{S}}, L)$ 越小则 $\\mathcal{X}_C^{\\mathcal{N}}$ 越接近经典控制不变集 $\\mathcal{C}$。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-B · NCBF Verification & Computational Scaling",
+        "verbatimQuote": "In the worst case, this additional effort scales exponentially with the dimensions nX and nU of the state and action space, X and U, respectively. However, since this effort must only be done once prior to the RL training, we consider it rather tolerable.",
+        "highlightAnchors": [
+          "In the worst case, this additional effort scales",
+          "of the state and action space",
+          "only be done once prior to the RL training"
+        ],
+        "highlightKeywords": [
+          "scales exponentially",
+          "state and action space",
+          "once prior to the RL training"
+        ],
+        "image": "evidence/P34/P34-Q11.webp",
+        "fullPageImage": "pages/P34/p06.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P34-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 2,
+      "stem": "围绕论文第 III-E 节 Theorem 5、第 IV-B 节 Lemma 1 以及 Appendix A Lemma 2 的矩阵不等式与微分结构，下列论断正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "精确计算前馈人工神经网络的 Lipschitz 常数可在多项式时间内完成，论文引入 Theorem 5 的半定规划仅是为了减少矩阵存储空间。"
+        },
+        {
+          "key": "B",
+          "text": "在 Theorem 5 式 36 中，只要对角矩阵 $T$ 保持半正定并允许部分对角元 $\\nu_i = 0$，且在 Appendix A 中保留任意 $\\alpha > 0$，仅凭 Schur 补即可将 $M(\\theta, T^0) \\prec 0$ 化为关于全部网络权重的线性矩阵不等式。"
+        },
+        {
+          "key": "C",
+          "text": "Lemma 1 特征值偏导数公式 $\\frac{\\partial \\lambda_k}{\\partial \\psi_j} = v_k^{\\mathrm{T}} \\frac{\\partial M}{\\partial \\psi_j} v_k$ 对任意非对称方阵以及含任意重数简并特征值的矩阵均无条件成立。"
+        },
+        {
+          "key": "D",
+          "text": "在 Appendix A 的热启动线性重构中，既需要选取激活函数斜率下界 $\\alpha = 0$ 以消去式 36 中关于隐藏层权重矩阵 $A$ 的二次项 $-2\\alpha\\beta A^{\\mathrm{T}} T^0 A$，也需要固定 $T^0$ 并应用 Lemma 2 的 Schur 补将输出层二次项 $W^{\\ell\\mathrm{T}} W^\\ell$ 提升至非对角线性块，二者共同使约束转化为关于策略参数 $\\theta$ 的线性矩阵不等式。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "逐项检验 Theorem 5、Lemma 1 与 Appendix A Lemma 2 的严格条件：\n1. 第 7 页第 III-E 节开篇明确引用文献 [44] 指出，精确计算人工神经网络的 Lipschitz 常数属于 NP-hard 问题，因此才借用文献 [48] 的半定规划 Theorem 5 以可承受的数值代价求取紧致上界，故选项 A 错误。\n2. 在 Theorem 5 中，锥组合矩阵集合定义为 $\\mathbb{D}_{n_N}^+ = \\{D \\in \\mathbb{R}^{n_N \\times n_N} \\mid D = \\sum_{i=1}^{n_N} \\nu_i e_i e_i^{\\mathrm{T}},\\; \\nu_i > 0\\}$，对角元严格大于零；更重要的是，观察式 36 的展开项：\n$$\\begin{bmatrix} A \\\\ B \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} -2\\alpha\\beta T^0 & (\\alpha+\\beta)T^0 \\\\ (\\alpha+\\beta)T^0 & -2T^0 \\end{bmatrix} \\begin{bmatrix} A \\\\ B \\end{bmatrix} = -2\\alpha\\beta A^{\\mathrm{T}} T^0 A + (\\alpha+\\beta)(A^{\\mathrm{T}} T^0 B + B^{\\mathrm{T}} T^0 A) - 2 B^{\\mathrm{T}} T^0 B.$$\n若 $\\alpha > 0$，由于 $A$ 包含隐藏层权重 $W^0, \\dots, W^{\\ell-1}$，项 $-2\\alpha\\beta A^{\\mathrm{T}} T^0 A$ 关于隐藏层权重仍为二次项且带负号，仅用针对输出层 $W^{\\ell\\mathrm{T}} W^\\ell$ 的 Schur 补无法将其线性化；唯有取 $\\alpha = 0$，该取值对 ReLU 与 $\\tanh$ 均成立，从而消去 $-2\\alpha\\beta A^{\\mathrm{T}} T^0 A$，并固定 $T^0$ 再对 $W^{\\ell\\mathrm{T}} W^\\ell$ 应用 Schur 补 Lemma 2，才能使增广矩阵 $M'(\\theta, T^0) \\prec 0$ 关于全部权重参数 $\\theta$ 呈仿射线性，故选项 B 错误，选项 D 正确。\n3. Lemma 1 明确要求矩阵 $M(\\psi)$ 为实对称矩阵且特征值 $\\lambda_k(\\psi)$ 为互异单根，即依赖对称性 $v_k^{\\mathrm{T}} M = \\lambda_k v_k^{\\mathrm{T}}$ 与 Assumption 8，对非对称矩阵或重特征值不成立，故选项 C 错误。",
+      "keyTakeaway": "Appendix A 线性化热启动约束依赖双重机制：$\\alpha = 0$ 消去隐藏层权重二次项 $-2\\alpha\\beta A^{\\mathrm{T}} T^0 A$，Schur 补消去输出层二次项 $W^{\\ell\\mathrm{T}} W^\\ell$。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section III-E · Theorem 5 Conic Overapproximation",
+        "verbatimQuote": "The proof can be found in [48]. This theorem reveals a matrix inequality which we can utilize as a semideﬁ- nite constraint during the training process. This guides the parameters θ so that L renders a Lipschitz constant of the control policy μθ (s).",
+        "highlightAnchors": [
+          "The proof can be found in",
+          "matrix inequality which we can utilize as a",
+          "renders a Lipschitz constant of the control policy"
+        ],
+        "highlightKeywords": [
+          "matrix inequality",
+          "during the training process",
+          "Lipschitz constant"
+        ],
+        "image": "evidence/P34/P34-Q12.webp",
+        "fullPageImage": "pages/P34/p08.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P34-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "针对论文第 III-A 与 III-B 节构建的邻域控制不变性理论与邻域控制屏障函数体系，完成以下完整数学证明与分析：\n1. 基于 Definitions 4 至 7，用反证法完整证明 Theorem 2：集合 $\\mathcal{C}^{\\mathcal{N}} \\subset \\mathbb{R}^{n_X}$ 是邻域控制不变集当且仅当 $\\mathcal{C}^{\\mathcal{N}} \\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$；\n2. 由 Definition 8 导出 Corollary 1 式 16，并说明为何构造策略约束需要 $\\mathcal{F}_C^{\\mathcal{N}}$ 而不是仅依靠 $\\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{X}_C^{\\mathcal{N}})$；\n3. 根据类 $\\mathcal{K}_1$ 函数 Definition 9 与邻域控制屏障函数 Definition 10 式 17 至式 19，第一步证明对任意 $r \\ge 0$ 均有 $\\alpha(0) = 0$ 且 $r - \\alpha(r) \\ge 0$，再结合 Theorem 2 论证超水平集 $\\mathcal{X}_C^{\\mathcal{N}} = \\{x \\in \\mathbb{R}^{n_X} \\mid h_C^{\\mathcal{N}}(x) \\ge 0\\}$ 的邻域不变机制与相应 $\\mathcal{F}_C^{\\mathcal{N}}$ 式 19 的构造，并辨析原文第 6 页关于状态扰动点 $x_k = x'_k + \\Delta x$ 与定理编号引用的细节。",
+      "answer": "1. Theorem 2 反证法：必要性假设 $\\mathcal{C}^{\\mathcal{N}}$ 邻域控制不变但 $\\mathcal{C}^{\\mathcal{N}} \\not\\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$，则由 Definition 7 得存在 $x' \\in \\mathcal{C}^{\\mathcal{N}}$ 使不存在 $u' \\in \\mathcal{U}$ 满足 $\\mathcal{X}_{k+1}(x', u') \\subseteq \\mathcal{C}^{\\mathcal{N}}$，直接与 Definition 6 矛盾；充分性假设 $\\mathcal{C}^{\\mathcal{N}} \\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$ 但 $\\mathcal{C}^{\\mathcal{N}}$ 非邻域控制不变，则存在 $x' \\in \\mathcal{C}^{\\mathcal{N}}$ 无满足条件之 $u' \\in \\mathcal{U}$，由 Definition 7 推得 $x' \\notin \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$，矛盾。\n2. 令 $\\mathcal{F}_C^{\\mathcal{N}} = \\mathcal{F}^{\\mathcal{N}}(\\mathcal{X}_C^{\\mathcal{N}}) = \\{(x'_k, u'_k) \\in \\mathcal{X} \\times \\mathcal{U} \\mid \\mathcal{X}_{k+1}(x'_k, u'_k) \\subseteq \\mathcal{X}_C^{\\mathcal{N}}\\}$，按集合定义立得 Corollary 1：$(x'_k, u'_k) \\in \\mathcal{F}_C^{\\mathcal{N}} \\Rightarrow \\mathcal{X}_{k+1}(x'_k, u'_k) \\subseteq \\mathcal{X}_C^{\\mathcal{N}}$。$\\operatorname{Pre}^{\\mathcal{N}}$ 仅表征安全动作的存在性，而策略约束必须约束神经网络在每个支撑点输出的具体动作 $u'_k = \\mu_\\theta(s'_k)$，故需状态-动作对集合 $\\mathcal{F}_C^{\\mathcal{N}}$。\n3. 由 $|\\alpha(0)| \\le |0| = 0$ 得 $\\alpha(0) = 0$；对 $r \\ge 0$ 由严格递增性与 $|\\alpha(r)| \\le |r|$ 得 $0 \\le \\alpha(r) \\le r$，故 $r - \\alpha(r) \\ge 0$。代入式 17 知对任意 $x'_k \\in \\mathcal{X}_C^{\\mathcal{N}}$，存在 $u'_k \\in \\mathcal{U}$ 使 $h_C^{\\mathcal{N}}(x_{k+1}) > h_C^{\\mathcal{N}}(x_k) - \\alpha(h_C^{\\mathcal{N}}(x_k))$，凡满足 $x_k \\in \\mathcal{N}_\\delta(x'_k) \\cap \\mathcal{X}_C^{\\mathcal{N}}$ 者恒有 $h_C^{\\mathcal{N}}(x_{k+1}) > 0$ 即 $x_{k+1} \\in \\mathcal{X}_C^{\\mathcal{N}}$；从而对应邻域控制不变几何条件即 Theorem 2，原文第 6 页误引用为 Theorem 1，并导出式 19 形式的 $\\mathcal{F}_C^{\\mathcal{N}}$。",
+      "explanation": "第一步完整证明 Theorem 2：\n回顾相关定义：对任意 $x'_k \\in \\mathbb{R}^{n_X}$ 与 $u'_k \\in \\mathbb{R}^{n_U}$，下一状态集式 12 为 $\\mathcal{X}_{k+1}(x'_k, u'_k) = \\{f(x_k, u_k) \\mid x_k \\in \\mathcal{N}_\\delta(x'_k),\\; u_k \\in \\mathcal{N}_\\sigma(u'_k)\\}$；集合 $\\mathcal{C}^{\\mathcal{N}}$ 为邻域控制不变集式 13 当且仅当 $\\forall x'_k \\in \\mathcal{C}^{\\mathcal{N}},\\; \\exists u'_k \\in \\mathcal{U} : \\mathcal{X}_{k+1}(x'_k, u'_k) \\subseteq \\mathcal{C}^{\\mathcal{N}}$；邻域前驱集式 14 为 $\\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{S}) = \\{x'_k \\in \\mathbb{R}^{n_X} \\mid \\exists u'_k \\in \\mathcal{U} : \\mathcal{X}_{k+1}(x'_k, u'_k) \\subseteq \\mathcal{S}\\}$。\n1. 证明必要性即 $\\mathcal{C}^{\\mathcal{N}}$ 邻域控制不变可推出 $\\mathcal{C}^{\\mathcal{N}} \\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$：采用反证法，假设 $\\mathcal{C}^{\\mathcal{N}}$ 是邻域控制不变集，但 $\\mathcal{C}^{\\mathcal{N}} \\not\\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$。则至少存在一点 $x' \\in \\mathcal{C}^{\\mathcal{N}}$ 满足 $x' \\notin \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$。根据 Definition 7 与 Definition 5，这等价于\n$$\\exists x' \\in \\mathcal{C}^{\\mathcal{N}} : \\nexists u' \\in \\mathcal{U} \\text{ 使得 } f(x, u) \\in \\mathcal{C}^{\\mathcal{N}},\\; \\forall x \\in \\mathcal{N}_\\delta(x'),\\; \\forall u \\in \\mathcal{N}_\\sigma(u').$$\n该陈述与 Definition 6 对邻域控制不变集 $\\mathcal{C}^{\\mathcal{N}}$ 的要求直接矛盾，故必有 $\\mathcal{C}^{\\mathcal{N}} \\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$。\n2. 证明充分性即 $\\mathcal{C}^{\\mathcal{N}} \\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$ 可推出 $\\mathcal{C}^{\\mathcal{N}}$ 邻域控制不变：同样采用反证法，假设 $\\mathcal{C}^{\\mathcal{N}} \\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$，但 $\\mathcal{C}^{\\mathcal{N}}$ 不是邻域控制不变集。由 Definition 6 的否定形式得\n$$\\exists x' \\in \\mathcal{C}^{\\mathcal{N}} : \\nexists u' \\in \\mathcal{U} \\text{ 使得 } f(x, u) \\in \\mathcal{C}^{\\mathcal{N}},\\; \\forall x \\in \\mathcal{N}_\\delta(x'),\\; \\forall u \\in \\mathcal{N}_\\sigma(u').$$\n对照 Definition 7 的邻域前驱集定义，该点 $x'$ 必满足 $x' \\notin \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$，即存在 $x' \\in \\mathcal{C}^{\\mathcal{N}}$ 不属于 $\\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$，与前提 $\\mathcal{C}^{\\mathcal{N}} \\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$ 矛盾。定理得证。\n\n第二步推导 Corollary 1 并阐明 $\\mathcal{F}_C^{\\mathcal{N}}$ 的必要性：\n由 Definition 8 式 15，对任意集合 $\\mathcal{Q} \\subseteq \\mathbb{R}^{n_X}$，邻域状态-动作后向集定义为\n$$\\mathcal{F}^{\\mathcal{N}}(\\mathcal{Q}) = \\{(x'_k, u'_k) \\in \\mathcal{X} \\times \\mathcal{U} \\mid \\mathcal{X}_{k+1}(x'_k, u'_k) \\subseteq \\mathcal{Q}\\}.$$\n将 $\\mathcal{Q}$ 取为邻域控制不变状态集 $\\mathcal{X}_C^{\\mathcal{N}}$，记 $\\mathcal{F}_C^{\\mathcal{N}} := \\mathcal{F}^{\\mathcal{N}}(\\mathcal{X}_C^{\\mathcal{N}})$。由集合元素隶属条件立即得到 Corollary 1 式 16：\n$$(x'_k, u'_k) \\in \\mathcal{F}_C^{\\mathcal{N}} \\Rightarrow \\mathcal{X}_{k+1}(x'_k, u'_k) \\subseteq \\mathcal{X}_C^{\\mathcal{N}},$$\n也就是对任意真实状态 $x_k \\in \\mathcal{N}_\\delta(x'_k)$ 与任意真实输入 $u_k \\in \\mathcal{N}_\\sigma(u'_k)$，下一时刻状态 $x_{k+1} = f(x_k, u_k)$ 必定留存于 $\\mathcal{X}_C^{\\mathcal{N}}$ 中。相较之下，$\\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{X}_C^{\\mathcal{N}})$ 仅是状态集合，只说明某个安全控制动作存在，却无法告诉优化器哪些动作 $u'_k$ 是安全的；而在强化学习策略约束中，必须直接检验并限制参数化策略输出 $(x'_k, \\mu_\\theta(s'_k))$ 是否允许，因此必须使用状态-动作对集合 $\\mathcal{F}_C^{\\mathcal{N}}$，且其构造依赖 Assumption 3 的系统动力学知识。\n\n第三步推导类 $\\mathcal{K}_1$ 函数性质与 NCBF 邻域不变机制：\n1. 由 Definition 9，函数 $\\alpha: \\mathbb{R} \\to \\mathbb{R}$ 严格递增且对一切 $r \\in \\mathbb{R}$ 满足 $|\\alpha(r)| \\le |r|$。代入 $r = 0$ 得 $|\\alpha(0)| \\le |0| = 0$，故必有 $\\alpha(0) = 0$。对任意 $r > 0$，由严格递增性得 $\\alpha(r) > \\alpha(0) = 0$；再由幅值上界得 $\\alpha(r) = |\\alpha(r)| \\le |r| = r$。结合 $r = 0$ 情形，对全部 $r \\ge 0$ 恒成立\n$$0 \\le \\alpha(r) \\le r \\quad \\Longrightarrow \\quad r - \\alpha(r) \\ge 0.$$\n2. 由 Definition 10 式 17 与式 18，令 $\\mathcal{X}_C^{\\mathcal{N}} = \\{x \\in \\mathbb{R}^{n_X} \\mid h_C^{\\mathcal{N}}(x) \\ge 0\\}$。对任意 $x'_k \\in \\mathcal{X}_C^{\\mathcal{N}}$，存在至少一个控制动作 $u'_k \\in \\mathcal{U}$，使得对一切 $\\Delta x \\in \\mathcal{B}_2(\\delta)$ 与 $\\Delta u \\in \\mathcal{B}_2(\\sigma)$，记 $x_k = x'_k + \\Delta x \\in \\mathcal{N}_\\delta(x'_k)$、$u_k = u'_k + \\Delta u \\in \\mathcal{N}_\\sigma(u'_k)$ 与 $x_{k+1} = f(x_k, u_k)$，均成立\n$$h_C^{\\mathcal{N}}(x_{k+1}) - h_C^{\\mathcal{N}}(x_k) > -\\alpha\\left(h_C^{\\mathcal{N}}(x_k)\\right) \\iff h_C^{\\mathcal{N}}(x_{k+1}) > h_C^{\\mathcal{N}}(x_k) - \\alpha\\left(h_C^{\\mathcal{N}}(x_k)\\right).$$\n当当前实际状态满足 $x_k \\in \\mathcal{X}_C^{\\mathcal{N}}$ 即 $h_C^{\\mathcal{N}}(x_k) \\ge 0$ 时，应用上述类 $\\mathcal{K}_1$ 性质 $r - \\alpha(r) \\ge 0$，立得\n$$h_C^{\\mathcal{N}}(x_{k+1}) > h_C^{\\mathcal{N}}(x_k) - \\alpha\\left(h_C^{\\mathcal{N}}(x_k)\\right) \\ge 0 \\quad \\Longrightarrow \\quad x_{k+1} \\in \\mathcal{X}_C^{\\mathcal{N}}.$$\n需要严谨辨析两处细节：其一，当 $x'_k \\in \\mathcal{X}_C^{\\mathcal{N}}$ 靠近集合外缘时，球邻域 $\\mathcal{N}_\\delta(x'_k)$ 中可能包含少量使 $h_C^{\\mathcal{N}}(x_k) < 0$ 的点；此时虽有 $-\\alpha(h_C^{\\mathcal{N}}(x_k)) > 0$ 使 $h_C^{\\mathcal{N}}(x_{k+1}) > h_C^{\\mathcal{N}}(x_k)$ 朝安全集收缩，但在 Theorem 3 的闭环归纳证明中，每一步归纳假设已确保真实状态 $x_k \\in \\mathcal{X}_C^{\\mathcal{N}}$，因此对一切可达真实状态均严格保证 $h_C^{\\mathcal{N}}(x_{k+1}) > 0$。其二，论文第 6 页正文指出可通过几何条件证明 $\\mathcal{X}_C^{\\mathcal{N}}$ 的邻域控制不变性，此处正文中印刷误写为引用 Theorem 1，实际对应的邻域控制不变充要几何条件为 Theorem 2。\n3. 相应地，由式 19 导出基于 NCBF 的邻域控制不变状态-动作集：\n$$\\mathcal{F}_C^{\\mathcal{N}} = \\left\\{(x', u') \\in \\mathcal{X}_C^{\\mathcal{N}} \\times \\mathcal{U} \\;\\middle|\\; h_C^{\\mathcal{N}}(f(x_k, u_k)) - h_C^{\\mathcal{N}}(x_k) > -\\alpha(h_C^{\\mathcal{N}}(x_k)),\\; \\forall x_k \\in \\mathcal{N}_\\delta(x'),\\; \\forall u_k \\in \\mathcal{N}_\\sigma(u')\\right\\},$$\n其离线验证需遍历全部 $\\Delta x \\in \\mathcal{B}_2(\\delta)$ 与 $\\Delta u \\in \\mathcal{B}_2(\\sigma)$，最坏复杂度随 $n_X$ 与 $n_U$ 呈指数增长，但仅在训练前一次性完成。",
+      "keyTakeaway": "Theorem 2 借助反证法将邻域控制不变性归结为几何包含 $\\mathcal{C}^{\\mathcal{N}} \\subseteq \\operatorname{Pre}^{\\mathcal{N}}(\\mathcal{C}^{\\mathcal{N}})$，而类 $\\mathcal{K}_1$ 函数性质 $r - \\alpha(r) \\ge 0$ 使 NCBF 超水平集成为一般非线性系统构造 $\\mathcal{F}_C^{\\mathcal{N}}$ 的核心工具。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Theorem 2 Proof",
+        "verbatimQuote": "Deﬁnition 6. The set CN ⊆RnX is a neighborhood control invariant set for the system xk+1 = f (xk, uk) if and only if for every x′ k ∈CN, there exists a control input u′ k ∈ U such that by originating from any state xk in the state neighborhood Nδ (x′ k) and by applying any action uk from the action neighborhood Nσ (u′ k) the next state xk+1 also belongs to CN.",
+        "highlightAnchors": [
+          "is a neighborhood control invariant set for the system",
+          "by originating from any state",
+          "from the action neighborhood"
+        ],
+        "highlightKeywords": [
+          "neighborhood control invariant set",
+          "state neighborhood",
+          "action neighborhood"
+        ],
+        "image": "evidence/P34/P34-Q13.webp",
+        "fullPageImage": "pages/P34/p05.webp",
+        "highlightLines": 71
+      }
+    },
+    {
+      "id": "P34-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "Theorem 3 与 Theorem 4 分别建立了神经网络策略在训练后确定性部署阶段与训练期随机探索阶段的硬安全保证。请完成以下严格证明与理论分析：\n1. 利用数学归纳法完整证明 Theorem 3：若确定性策略 $\\mu_\\theta: \\mathcal{S} \\to \\mathcal{U}$ 满足基于样本的策略约束式 25 即 $\\forall s^{\\mathcal{B}} \\in \\mathcal{B}: (\\rho(s^{\\mathcal{B}}), \\mu_\\theta(s^{\\mathcal{B}})) \\in \\mathcal{F}_C^{\\mathcal{N}}$，在 Assumptions 4、5、6 下，闭环系统 $x_{k+1} = f(x_k, \\mu_\\theta(s_k))$ 对一切 $k \\ge 0$ 满足 $x_0 \\in \\mathcal{X}_C^{\\mathcal{N}} \\Rightarrow x_k \\in \\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}$；\n2. 类似地，结合安全随机探索投影策略 $u_k^S = \\kappa(s_k)$ 的定义式 27 与闭式解式 28，用数学归纳法完整证明 Theorem 4；\n3. 分析超参数 $\\delta_{\\mathcal{S}}$ 与 $L$ 的取值变化如何影响邻域控制不变集 $\\mathcal{X}_C^{\\mathcal{N}}$ 的保守性、非空性以及安全策略的存在性，并阐明式 25 与 Assumption 6 之间可能发生的冲突。",
+      "answer": "1. Theorem 3 归纳法证明：基础步 $k=0$ 由前提 $x_0 \\in \\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}$ 直接成立；归纳步设 $x_k \\in \\mathcal{X}_C^{\\mathcal{N}}$ 且 $x_k = \\rho(s_k)$，取最近邻 $s'_k = \\mathcal{L}(s_k) \\in \\mathcal{B}$、$x'_k = \\rho(s'_k)$、$u_k = \\mu_\\theta(s_k)$、$u'_k = \\mu_\\theta(s'_k)$。由式 25 得 $(x'_k, u'_k) \\in \\mathcal{F}_C^{\\mathcal{N}}$；由 Ass. 4 与 5 得 $\\|x_k - x'_k\\|_2 \\le \\delta_{\\mathcal{S}} L_\\rho = \\delta$ 即 $x_k \\in \\mathcal{N}_\\delta(x'_k)$；由 Ass. 4 与 6 得 $\\|u_k - u'_k\\|_2 \\le \\delta_{\\mathcal{S}} L = \\sigma$ 即 $u_k \\in \\mathcal{N}_\\sigma(u'_k)$。由 Corollary 1 立即推得 $x_{k+1} = f(x_k, u_k) \\in \\mathcal{X}_{k+1}(x'_k, u'_k) \\subseteq \\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}$。\n2. Theorem 4 归纳法证明：基础步相同；归纳步在得到 $(x'_k, u'_k) \\in \\mathcal{F}_C^{\\mathcal{N}}$ 与 $x_k \\in \\mathcal{N}_\\delta(x'_k)$ 后，对随机采样动作 $u_k^{\\mathrm{exp}} \\sim \\pi_\\theta(u_k|s_k)$ 施加式 27 至式 28 投影，使 $u_k^S = \\kappa(s_k)$ 强制满足 $\\|u_k^S - u'_k\\|_2 \\le \\sigma$ 即 $u_k^S \\in \\mathcal{N}_\\sigma(u'_k)$。由 Corollary 1 同样推出 $x_{k+1} = f(x_k, u_k^S) \\in \\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}$。\n3. 减小 $\\delta_{\\mathcal{S}}$ 与 $L$ 会缩小邻域半径 $\\delta, \\sigma$ 并降低保守性，使 $\\mathcal{X}_C^{\\mathcal{N}}$ 逼近经典控制不变集 $\\mathcal{C}$；反之若 $\\delta_{\\mathcal{S}}$ 或 $L$ 过大，$\\mathcal{X}_C^{\\mathcal{N}}$ 会急剧收缩甚至成为空集。此外，即便 $\\mathcal{X}_C^{\\mathcal{N}}$ 非空，过小的 $L$ 限制了策略在相邻断点间的变化率，可能与满足式 25 所需的陡峭安全控制动作变化率相冲突，导致安全策略不存在。",
+      "explanation": "第一步用数学归纳法严格证明 Theorem 3：\n1. 归纳基础 $k = 0$：由定理前提条件 $x_0 \\in \\mathcal{X}_C^{\\mathcal{N}}$ 以及邻域控制不变集满足 $\\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}$，直接有 $x_0 \\in \\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}$ 成立。\n2. 归纳假设：假设在任意时刻 $k \\ge 0$ 成立 $x_k \\in \\mathcal{X}_C^{\\mathcal{N}}$，记该时刻环境状态为 $s_k \\in \\mathcal{S}$，由投影关系满足 $x_k = \\rho(s_k)$。\n3. 归纳递推至 $k + 1$：\n   - 取 $s_k$ 在断点集 $\\mathcal{B}$ 中的最近邻 $s'_k = \\mathcal{L}(s_k) \\in \\mathcal{B}$，并记对应系统参考状态与控制动作为 $x'_k = \\rho(s'_k)$、$u_k = \\mu_\\theta(s_k)$ 以及 $u'_k = \\mu_\\theta(s'_k)$。\n   - 由于样本策略约束式 25 对全部 $s^{\\mathcal{B}} \\in \\mathcal{B}$ 成立且 $s'_k \\in \\mathcal{B}$，直接获得\n$$(x'_k, u'_k) = \\left(\\rho(s'_k), \\mu_\\theta(s'_k)\\right) \\in \\mathcal{F}_C^{\\mathcal{N}}.$$\n   - 根据 Assumption 4，最近邻断点满足 $\\|s_k - s'_k\\|_2 \\le \\delta_{\\mathcal{S}}$。再结合投影映射 $\\rho$ 的 Lipschitz 连续性 Assumption 5，得到\n$$\\|x_k - x'_k\\|_2 = \\|\\rho(s_k) - \\rho(s'_k)\\|_2 \\le L_\\rho \\|s_k - s'_k\\|_2 \\le \\delta_{\\mathcal{S}} L_\\rho = \\delta,$$\n即真实系统状态落入状态邻域 $x_k \\in \\mathcal{N}_\\delta(x'_k)$。\n   - 结合 Assumption 4 与确定性策略 $\\mu_\\theta$ 的 Lipschitz 连续性 Assumption 6，得到\n$$\\|u_k - u'_k\\|_2 = \\|\\mu_\\theta(s_k) - \\mu_\\theta(s'_k)\\|_2 \\le L \\|s_k - s'_k\\|_2 \\le \\delta_{\\mathcal{S}} L = \\sigma,$$\n即实际控制输入落入动作邻域 $u_k \\in \\mathcal{N}_\\sigma(u'_k)$。需要指出，论文在 Theorem 3 证明末尾简写为 $\\sigma = L\\delta$，系隐含 $L_\\rho = 1$ 的情形，一般情形以第 7 页式 24 后的 $\\delta = \\delta_{\\mathcal{S}} L_\\rho$ 与 $\\sigma = \\delta_{\\mathcal{S}} L$ 为准。\n   - 综合 $(x'_k, u'_k) \\in \\mathcal{F}_C^{\\mathcal{N}}$、$x_k \\in \\mathcal{N}_\\delta(x'_k)$ 与 $u_k \\in \\mathcal{N}_\\sigma(u'_k)$，由下一状态集 Definition 5 知 $x_{k+1} = f(x_k, u_k) \\in \\mathcal{X}_{k+1}(x'_k, u'_k)$，应用 Corollary 1 式 16 立即推出\n$$x_{k+1} \\in \\mathcal{X}_{k+1}(x'_k, u'_k) \\subseteq \\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}.$$\n由数学归纳法原理，对全部 $k \\ge 0$ 恒成立 $x_k \\in \\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}$。证毕。\n\n第二步用数学归纳法严格证明 Theorem 4：\n1. 归纳基础 $k = 0$：同上，$x_0 \\in \\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}$ 直接成立。\n2. 归纳假设：设在时刻 $k \\ge 0$ 有 $x_k = \\rho(s_k) \\in \\mathcal{X}_C^{\\mathcal{N}}$。\n3. 归纳递推至 $k + 1$：\n   - 同样取最近邻断点 $s'_k = \\mathcal{L}(s_k) \\in \\mathcal{B}$、$x'_k = \\rho(s'_k)$ 与断点确定性动作 $u'_k = \\mu_\\theta(s'_k)$。由样本约束式 29 得 $(x'_k, u'_k) \\in \\mathcal{F}_C^{\\mathcal{N}}$；由 Assumptions 4 与 5 得 $x_k \\in \\mathcal{N}_\\delta(x'_k)$。\n   - 采样随机探索动作 $u_k^{\\mathrm{exp}} \\sim \\pi_\\theta(u_k | s_k)$ 后，经由安全随机策略 $\\kappa(s_k)$ 式 27 与闭式解式 28 计算实际施加输入 $u_k^S$：若 $\\|u_k^{\\mathrm{exp}} - u'_k\\|_2 \\le \\sigma$ 则 $u_k^S = u_k^{\\mathrm{exp}}$，满足 $\\|u_k^S - u'_k\\|_2 \\le \\sigma$；若 $\\|u_k^{\\mathrm{exp}} - u'_k\\|_2 > \\sigma$ 则\n$$\\|u_k^S - u'_k\\|_2 = \\left\\|\\frac{u_k^{\\mathrm{exp}} - u'_k}{\\|u_k^{\\mathrm{exp}} - u'_k\\|_2} \\sigma\\right\\|_2 = \\sigma.$$\n两种情形下均严格保证 $u_k^S \\in \\mathcal{N}_\\sigma(u'_k)$。\n   - 再次联立 $(x'_k, u'_k) \\in \\mathcal{F}_C^{\\mathcal{N}}$、$x_k \\in \\mathcal{N}_\\delta(x'_k)$ 与 $u_k^S \\in \\mathcal{N}_\\sigma(u'_k)$，应用 Corollary 1 得出 $x_{k+1} = f(x_k, u_k^S) \\in \\mathcal{X}_{k+1}(x'_k, u'_k) \\subseteq \\mathcal{X}_C^{\\mathcal{N}} \\subseteq \\mathcal{X}$。同时可见，虽然训练期动作投影直接强制 $u_k^S \\in \\mathcal{N}_\\sigma(u'_k)$，保持 Assumption 6 仍至关重要，因为这决定了 $\\sigma = \\delta_{\\mathcal{S}} L$ 的一致性，并确保训练结束后撤销探索与投影时，纯神经网络策略 $\\mu_\\theta$ 自动继承 Theorem 3 的安全保证。证毕。\n\n第三步剖析超参数 $(\\delta_{\\mathcal{S}}, L)$ 的保守性与可行性冲突：\n1. 集合保守性与空集风险：邻域控制不变集 $\\mathcal{X}_C^{\\mathcal{N}}$ 须抵御半径为 $\\delta = \\delta_{\\mathcal{S}} L_\\rho$ 的状态偏差与半径为 $\\sigma = \\delta_{\\mathcal{S}} L$ 的动作偏差。当 $\\delta_{\\mathcal{S}}$ 与 $L$ 缩小时，$\\delta, \\sigma \\to 0$，邻域不确定性消失，$\\mathcal{X}_C^{\\mathcal{N}}$ 保守性减弱并单调逼近经典控制不变集 $\\mathcal{C}$；反之，当 $\\delta_{\\mathcal{S}}$ 或 $L$ 增大时，下一状态集 $\\mathcal{X}_{k+1}(x'_k, u'_k)$ 扩张，能够将整个邻域映回集合内部的点越来越少，最终导致 $\\mathcal{X}_C^{\\mathcal{N}}$ 缩为空集，问题彻底不可行。\n2. 式 25 与 Assumption 6 的内在冲突：在另一方向上，过度压低 $L$ 虽有助于扩大 $\\mathcal{X}_C^{\\mathcal{N}}$，但会强行限制神经网络策略在状态空间中的最大斜率 $\\|\\mu_\\theta(s_1) - \\mu_\\theta(s_2)\\|_2 \\le L \\|s_1 - s_2\\|_2$。若两个邻近断点 $s_1^{\\mathcal{B}}, s_2^{\\mathcal{B}} \\in \\mathcal{B}$ 对应的安全动作集合 $\\{u' \\mid (\\rho(s_1^{\\mathcal{B}}), u') \\in \\mathcal{F}_C^{\\mathcal{N}}\\}$ 与 $\\{u' \\mid (\\rho(s_2^{\\mathcal{B}}), u') \\in \\mathcal{F}_C^{\\mathcal{N}}\\}$ 之间所需的最小动作差大于 $L \\|s_1^{\\mathcal{B}} - s_2^{\\mathcal{B}}\\|_2$，则不存在任何策略同时满足式 25 与 Assumption 6。因此超参数 $\\delta_{\\mathcal{S}}$ 与 $L$ 必须在计算代价、集合保守度与策略表达能力三者间谨慎折中。",
+      "keyTakeaway": "Theorem 3 与 Theorem 4 均以数学归纳法加 Corollary 1 为骨架，分别借策略 Lipschitz 连续性与探索闭球投影确保输入落入 $\\mathcal{N}_\\sigma(u'_k)$；超参数 $\\delta_{\\mathcal{S}}$ 与 $L$ 双向制约着 $\\mathcal{X}_C^{\\mathcal{N}}$ 非空性与可行策略的存在性。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-C · Theorem 3 Proof",
+        "verbatimQuote": "Since the sample-based policy constraints are satisﬁed for all sB ∈B and since s′ k ∈B, we know that (x′ k, u′ k) ∈FN C . From Assumption 4, it follows that xk ∈Nδ (x′ k). Exploiting Assumption 4 and Assumption 6, it follows that uk ∈Nσ (u′ k) with σ = Lδ. Now we can exploit Corollary 1 and conclude that it must hold xk+1 ∈X N C , which was to be proven.",
+        "highlightAnchors": [
+          "Since the sample-based policy constraints are",
+          "Exploiting Assumption 4 and Assumption 6, it follows",
+          "exploit Corollary 1 and conclude that it must hold"
+        ],
+        "highlightKeywords": [
+          "sample-based policy constraints",
+          "Assumption 4 and Assumption 6",
+          "exploit Corollary 1"
+        ],
+        "image": "evidence/P34/P34-Q14.webp",
+        "fullPageImage": "pages/P34/p07.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P34-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "论文第 III-E 节通过前馈神经网络方程 31a 至 31c 与斜率受限激活函数 Assumption 7 式 32，建立了限制策略 Lipschitz 常数上界 $L$ 的半定约束 Theorem 5 式 36。请给出从式 31 与式 32 到式 35 及 Theorem 5 式 36 的完整逐步数学推导与证明：\n1. 将单个神经元的双边斜率限制式 32 严格改写为等价的单边二次型不等式；\n2. 写出前馈网络的堆叠矩阵形式 $B\\xi = \\psi(A\\xi + b)$ 式 33 与式 34，并用正对角锥组合矩阵 $T \\in \\mathbb{D}_{n_N}^+$ 将全部 $n_N$ 个神经元不等式聚合为式 35；\n3. 将网络输入差 $\\Delta s$ 与输出差 $\\Delta u$ 用堆叠增量向量 $\\Delta\\xi$ 表示，结合式 35 严格证明：只要存在 $T \\in \\mathbb{D}_{n_N}^+$ 使式 36 即 $M(\\theta, T) \\preceq 0$ 成立，则对一切 $s_1, s_2 \\in \\mathbb{R}^{n_0}$ 均有 $\\|\\mu_\\theta(s_1) - \\mu_\\theta(s_2)\\|_2 \\le L\\|s_1 - s_2\\|_2$。",
+      "answer": "1. 对标量激活函数 $\\phi$ 与任意输入 $y_1, y_2 \\in \\mathbb{R}$，令 $\\Delta y = y_1 - y_2$、$\\Delta\\phi = \\phi(y_1) - \\phi(y_2)$。双边斜率限制 $\\alpha \\le \\frac{\\Delta\\phi}{\\Delta y} \\le \\beta$ 等价于 $(\\Delta\\phi - \\alpha\\Delta y)(\\beta\\Delta y - \\Delta\\phi) \\ge 0$，展开并乘以 $2$ 即得单个神经元二次不等式 $\\begin{bmatrix}\\Delta y & \\Delta\\phi\\end{bmatrix} \\begin{bmatrix}-2\\alpha\\beta & \\alpha+\\beta \\\\ \\alpha+\\beta & -2\\end{bmatrix} \\begin{bmatrix}\\Delta y \\\\ \\Delta\\phi\\end{bmatrix} \\ge 0$。\n2. 构造堆叠向量 $\\xi = [z_0^{\\mathrm{T}}, z_1^{\\mathrm{T}}, \\dots, z_\\ell^{\\mathrm{T}}]^{\\mathrm{T}}$、块对角加末列全 $0$ 块的矩阵 $A$ 与 $B = [0, I_{n_N}]$，则所有隐藏层的激活前输入增量满足 $\\Delta y = A\\Delta\\xi$、激活输出增量满足 $\\Delta\\psi = B\\Delta\\xi$。以正权值 $\\nu_i > 0$ 对全部 $n_N$ 个神经元二次不等式作锥组合，组成 $T = \\operatorname{diag}(\\nu_1, \\dots, \\nu_{n_N}) \\in \\mathbb{D}_{n_N}^+$，导出式 35：$\\Delta\\xi^{\\mathrm{T}} \\begin{bmatrix}A \\\\ B\\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix}-2\\alpha\\beta T & (\\alpha+\\beta)T \\\\ (\\alpha+\\beta)T & -2T\\end{bmatrix} \\begin{bmatrix}A \\\\ B\\end{bmatrix} \\Delta\\xi \\ge 0$。\n3. 因 $\\Delta s = [I_{n_0}, 0]\\Delta\\xi$ 与 $\\Delta u = [0, W^\\ell]\\Delta\\xi$，有 $\\|\\Delta u\\|_2^2 - L^2\\|\\Delta s\\|_2^2 = \\Delta\\xi^{\\mathrm{T}} \\operatorname{blkdiag}(-L^2 I_{n_0}, 0, W^{\\ell\\mathrm{T}} W^\\ell) \\Delta\\xi$。若 $M(\\theta, T) \\preceq 0$ 式 36 成立，左右同乘 $\\Delta\\xi^{\\mathrm{T}}$ 与 $\\Delta\\xi$ 并利用式 35 的非负性，直接推得 $\\|\\Delta u\\|_2^2 - L^2\\|\\Delta s\\|_2^2 \\le 0$，即 $\\|\\mu_\\theta(s_1) - \\mu_\\theta(s_2)\\|_2 \\le L\\|s_1 - s_2\\|_2$。",
+      "explanation": "第一步将双边斜率不等式 32 化为单边二次型不等式：\n由 Assumption 7 式 32，标量激活函数 $\\phi: \\mathbb{R} \\to \\mathbb{R}$ 满足 $0 \\le \\alpha \\le \\beta < \\infty$ 且对任意 $y_1 \\neq y_2 \\in \\mathbb{R}$ 有\n$$\\alpha \\le \\frac{\\phi(y_1) - \\phi(y_2)}{y_1 - y_2} \\le \\beta.$$\n记 $\\Delta y = y_1 - y_2$，记 $\\Delta\\phi = \\phi(y_1) - \\phi(y_2)$。当 $\\Delta y \\neq 0$ 时，上述双边不等式等价于 $\\frac{\\Delta\\phi}{\\Delta y} - \\alpha \\ge 0$ 且 $\\beta - \\frac{\\Delta\\phi}{\\Delta y} \\ge 0$，进而等价于二者的乘积非负：\n$$\\left(\\frac{\\Delta\\phi}{\\Delta y} - \\alpha\\right)\\left(\\beta - \\frac{\\Delta\\phi}{\\Delta y}\\right) \\ge 0.$$\n两边同乘非负量 $2(\\Delta y)^2$，展开得\n$$2(\\Delta\\phi - \\alpha\\Delta y)(\\beta\\Delta y - \\Delta\\phi) = -2\\alpha\\beta(\\Delta y)^2 + 2(\\alpha + \\beta)\\Delta y\\Delta\\phi - 2(\\Delta\\phi)^2 \\ge 0.$$\n注意到当 $\\Delta y = 0$ 时必有 $\\Delta\\phi = 0$，上式退化为 $0 \\ge 0$ 依然成立。写成对称二次型矩阵形式即为\n$$\\begin{bmatrix} \\Delta y \\\\ \\Delta\\phi \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} -2\\alpha\\beta & \\alpha + \\beta \\\\ \\alpha + \\beta & -2 \\end{bmatrix} \\begin{bmatrix} \\Delta y \\\\ \\Delta\\phi \\end{bmatrix} \\ge 0.$$\n\n第二步建立前馈网络堆叠形式式 33 至式 34 并推导锥组合二次不等式 35：\n前馈神经网络策略式 31a 至 31c 为\n$$z_0 = s, \\qquad z_{k+1} = \\psi(W^k z_k + b^k),\\; k = 0, \\dots, \\ell - 1, \\qquad \\mu_\\theta(s) = W^\\ell z_\\ell + b^\\ell,$$\n其中全部隐藏层神经元总数为 $n_N = \\sum_{j=1}^{\\ell} n_j$。将各层输入向量依次堆叠为 $\\xi = [z_0^{\\mathrm{T}}, z_1^{\\mathrm{T}}, \\dots, z_\\ell^{\\mathrm{T}}]^{\\mathrm{T}}$，偏置堆叠为 $b = [b^{0\\mathrm{T}}, \\dots, b^{(\\ell-1)\\mathrm{T}}]^{\\mathrm{T}}$，并构造式 34a 与 34b 中的矩阵\n$$A = \\begin{bmatrix} W^0 & 0 & \\cdots & 0 & 0 \\\\ 0 & W^1 & \\cdots & 0 & 0 \\\\ \\vdots & \\vdots & \\ddots & \\vdots & \\vdots \\\\ 0 & 0 & \\cdots & W^{\\ell-1} & 0 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 0 & I_{n_N} \\end{bmatrix}.$$\n由此可将全部 $\\ell$ 层非线性激活统一写为堆叠方程 $B\\xi = \\psi(A\\xi + b)$ 式 33：左端 $B\\xi = [z_1^{\\mathrm{T}}, \\dots, z_\\ell^{\\mathrm{T}}]^{\\mathrm{T}} \\in \\mathbb{R}^{n_N}$，右端自变量 $A\\xi + b = [(W^0 z_0 + b^0)^{\\mathrm{T}}, \\dots, (W^{\\ell-1} z_{\\ell-1} + b^{\\ell-1})^{\\mathrm{T}}]^{\\mathrm{T}} \\in \\mathbb{R}^{n_N}$。\n对任意两个网络输入 $s_1, s_2 \\in \\mathbb{R}^{n_0}$ 及其对应堆叠向量 $\\xi_1, \\xi_2$，记差值 $\\Delta\\xi = \\xi_1 - \\xi_2$，则全部 $n_N$ 个神经元的激活前输入差向量为 $\\Delta y = (A\\xi_1 + b) - (A\\xi_2 + b) = A\\Delta\\xi$，激活后输出差向量为 $\\Delta\\psi = B\\xi_1 - B\\xi_2 = B\\Delta\\xi$。对第 $i$ 个神经元即 $i = 1, \\dots, n_N$ 的单边二次不等式乘以正权系数 $\\nu_i > 0$ 并求和，令 $T = \\sum_{i=1}^{n_N} \\nu_i e_i e_i^{\\mathrm{T}} \\in \\mathbb{D}_{n_N}^+$，立得式 35：\n$$\\sum_{i=1}^{n_N} \\nu_i \\begin{bmatrix} (A\\Delta\\xi)_i \\\\ (B\\Delta\\xi)_i \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} -2\\alpha\\beta & \\alpha + \\beta \\\\ \\alpha + \\beta & -2 \\end{bmatrix} \\begin{bmatrix} (A\\Delta\\xi)_i \\\\ (B\\Delta\\xi)_i \\end{bmatrix} = \\Delta\\xi^{\\mathrm{T}} \\begin{bmatrix} A \\\\ B \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} -2\\alpha\\beta T & (\\alpha + \\beta)T \\\\ (\\alpha + \\beta)T & -2T \\end{bmatrix} \\begin{bmatrix} A \\\\ B \\end{bmatrix} \\Delta\\xi \\ge 0.$$\n\n第三步结合输入输出关系证明 Theorem 5 式 36：\n由堆叠向量定义可见输入 $s = z_0 = [I_{n_0}, 0]\\xi$，输出 $u = \\mu_\\theta(s) = W^\\ell z_\\ell + b^\\ell = [0, W^\\ell]\\xi + b^\\ell$。因此对任意两输入 $s_1, s_2$，其输入差与输出差分别为 $\\Delta s = [I_{n_0}, 0]\\Delta\\xi$ 与 $\\Delta u = \\mu_\\theta(s_1) - \\mu_\\theta(s_2) = [0, W^\\ell]\\Delta\\xi$。将其写成二次型差：\n$$\\|\\Delta u\\|_2^2 - L^2\\|\\Delta s\\|_2^2 = \\Delta\\xi^{\\mathrm{T}} \\begin{bmatrix} -L^2 I_{n_0} & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & W^{\\ell\\mathrm{T}} W^\\ell \\end{bmatrix} \\Delta\\xi,$$\n其中中间全 $0$ 块对应全部中间隐藏层 $[z_1^{\\mathrm{T}}, \\dots, z_{\\ell-1}^{\\mathrm{T}}]^{\\mathrm{T}}$。现在假设存在 $T \\in \\mathbb{D}_{n_N}^+$ 满足式 36：\n$$M(\\theta, T) = \\begin{bmatrix} A \\\\ B \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} -2\\alpha\\beta T & (\\alpha + \\beta)T \\\\ (\\alpha + \\beta)T & -2T \\end{bmatrix} \\begin{bmatrix} A \\\\ B \\end{bmatrix} + \\begin{bmatrix} -L^2 I_{n_0} & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & W^{\\ell\\mathrm{T}} W^\\ell \\end{bmatrix} \\preceq 0.$$\n将 $M(\\theta, T) \\preceq 0$ 左乘 $\\Delta\\xi^{\\mathrm{T}}$、右乘 $\\Delta\\xi$，得到\n$$\\underbrace{\\Delta\\xi^{\\mathrm{T}} \\begin{bmatrix} A \\\\ B \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} -2\\alpha\\beta T & (\\alpha + \\beta)T \\\\ (\\alpha + \\beta)T & -2T \\end{bmatrix} \\begin{bmatrix} A \\\\ B \\end{bmatrix} \\Delta\\xi}_{\\ge 0 \\text{ 由式 35}} + \\left(\\|\\Delta u\\|_2^2 - L^2\\|\\Delta s\\|_2^2\\right) \\le 0.$$\n因第一项非负，必然推出 $\\|\\Delta u\\|_2^2 - L^2\\|\\Delta s\\|_2^2 \\le 0$，即对全部 $s_1, s_2 \\in \\mathbb{R}^{n_0}$ 成立\n$$\\|\\mu_\\theta(s_1) - \\mu_\\theta(s_2)\\|_2 \\le L\\|s_1 - s_2\\|_2.$$\n由此严格证得 $L$ 是前馈神经网络 $\\mu_\\theta$ 的有效全局 Lipschitz 常数上界。另需说明，矩阵 $M(\\theta, T)$ 为实对称矩阵，严格按堆叠向量 $\\xi = [z_0^{\\mathrm{T}}, \\dots, z_\\ell^{\\mathrm{T}}]^{\\mathrm{T}}$ 的维度计算，其阶数应为 $\\sum_{j=0}^{\\ell} n_j = n_0 + n_N$，原文第 8 页末尾记作 $n_M = \\sum_{j=0}^{\\ell-1} n_j$ 存在一处上标偏移印刷笔误。",
+      "keyTakeaway": "Theorem 5 将单神经元斜率限制转为二次扇区不等式并用对角阵 $T$ 锥组合，再借 S-过程思想把网络非线性激活过近似与输入输出范数约束合并为单个半定矩阵不等式 $M(\\theta, T) \\preceq 0$。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section III-E · Assumption 7 & Quadratic Reformulation",
+        "verbatimQuote": "Assumption 7. Let the slope of the scalar activation function ϕ : R →R be restricted to the interval [α, β] with 0 ≤α ≤ β < ∞so that for two arbitrary inputs y1, y2 ∈R it holds α ≤ϕ (y1) −ϕ (y2) y1 −y2 ≤β. (32) The two-sided linear inequality can be reformulated as a single-sided quadratic inequality. Then we can apply As- sumption 7 to every neuron.",
+        "highlightAnchors": [
+          "Let the slope of the scalar activation function",
+          "can be reformulated as a single-sided quadratic inequality",
+          "Then we can apply"
+        ],
+        "highlightKeywords": [
+          "slope of the scalar activation function",
+          "two-sided linear inequality",
+          "single-sided quadratic inequality"
+        ],
+        "image": "evidence/P34/P34-Q15.webp",
+        "fullPageImage": "pages/P34/p08.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P34-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "论文第 IV-B 节的 Lemma 1 与 Appendix A 的 Lemma 2 分别支撑了主内点屏障梯度求导与热启动阶段线性矩阵不等式重构。请完成以下两项完整数学证明与代数核验：\n1. 证明 Lemma 1 式 40：设 $M(\\psi) \\in \\mathbb{R}^{n \\times n}$ 为依赖参数向量 $\\psi \\in \\mathbb{R}^m$ 的实对称矩阵，$\\lambda_k(\\psi)$ 为其互异实特征值，$v_k(\\psi)$ 为对应单位化特征向量，证明 $\\frac{\\partial \\lambda_k}{\\partial \\psi_j} = v_k^{\\mathrm{T}}(\\psi) \\frac{\\partial M(\\psi)}{\\partial \\psi_j} v_k(\\psi)$，并解释为何证明过程关键依赖对称性与 Assumption 8 特征值互异条件；\n2. 依据 Appendix A 与 Schur 补引理 Lemma 2 式 54 至式 55，在 $\\alpha = 0$ 且固定 $T = T^0$ 的条件下，逐步将式 36 改写为式 56 并构造增广矩阵 $M'(\\theta, T^0)$，证明 $M(\\theta, T^0) \\prec 0 \\iff M'(\\theta, T^0) \\prec 0$，验证为何 $M'(\\theta, T^0) \\prec 0$ 关于策略参数 $\\theta$ 是线性矩阵不等式，同时严格核对原文式 57 末尾块矩阵中的符号与转置位置。",
+      "answer": "1. Lemma 1 证明：对特征方程 $M(\\psi)v_k(\\psi) = \\lambda_k(\\psi)v_k(\\psi)$ 关于 $\\psi_j$ 求偏导并左乘 $v_k^{\\mathrm{T}}(\\psi)$ 得式 41：$v_k^{\\mathrm{T}} \\frac{\\partial M}{\\partial \\psi_j} v_k + v_k^{\\mathrm{T}} M \\frac{\\partial v_k}{\\partial \\psi_j} = \\frac{\\partial \\lambda_k}{\\partial \\psi_j} v_k^{\\mathrm{T}} v_k + \\lambda_k v_k^{\\mathrm{T}} \\frac{\\partial v_k}{\\partial \\psi_j}$。由实对称性 $M = M^{\\mathrm{T}}$ 得 $v_k^{\\mathrm{T}} M = (M v_k)^{\\mathrm{T}} = \\lambda_k v_k^{\\mathrm{T}}$，左右含 $\\frac{\\partial v_k}{\\partial \\psi_j}$ 的两项精确相消，再由单位化条件 $v_k^{\\mathrm{T}} v_k = 1$ 立得式 40。特征值互异保证了 $\\lambda_k(\\psi)$ 与 $v_k(\\psi)$ 局部光滑可微，重特征值处特征值函数仅方向可微而不满足经典偏导数公式。\n2. Appendix A 线性重构证明：取 $\\alpha = 0$ 使 $-2\\alpha\\beta T^0 = 0$，隐藏层权重二次项消失；将输出层项 $+W^{\\ell\\mathrm{T}} W^\\ell$ 写作 $-\\begin{bmatrix}0 \\\\ W^{\\ell\\mathrm{T}}\\end{bmatrix}(-I)^{-1}\\begin{bmatrix}0 & W^\\ell\\end{bmatrix}$ 即得式 56。因 $F_{22} = -I \\prec 0$，应用 Lemma 2 的 Schur 补充要条件立得 $M(\\theta, T^0) \\prec 0 \\iff M'(\\theta, T^0) \\prec 0$，其中增广矩阵的隐藏层块 $\\beta(A^{\\mathrm{T}} T^0 B + B^{\\mathrm{T}} T^0 A) - 2B^{\\mathrm{T}} T^0 B$ 与输出层非对角块均仅线性出现网络权重，故构成关于 $\\theta$ 的 LMI。核对原文式 57 可见，其尾项减号后的矩阵应使下右块总符号为 $-I \\prec 0$、非对角块维度严格匹配 $W^{\\ell\\mathrm{T}}$ 位于 $(3,4)$ 块且 $W^\\ell$ 位于 $(4,3)$ 块，原文式 57 存在减号与转置排版的印刷误植。",
+      "explanation": "第一步完整证明 Lemma 1 并分析前提条件：\n设实对称矩阵 $M(\\psi) = M^{\\mathrm{T}}(\\psi) \\in \\mathbb{R}^{n \\times n}$ 对参数 $\\psi \\in \\mathbb{R}^m$ 可微，其简单互异特征值 $\\lambda_k(\\psi) \\in \\mathbb{R}$ 与对应单位特征向量 $v_k(\\psi) \\in \\mathbb{R}^n$ 满足\n$$M(\\psi) v_k(\\psi) = \\lambda_k(\\psi) v_k(\\psi), \\qquad v_k^{\\mathrm{T}}(\\psi) v_k(\\psi) = 1.$$\n1. 在特征值互异即 Assumption 8 成立的邻域内，由隐函数定理可知特征值 $\\lambda_k(\\psi)$ 与单位特征向量 $v_k(\\psi)$ 均关于 $\\psi$ 局部光滑可微。对特征方程两边关于第 $j$ 个分量 $\\psi_j$ 求偏导，按乘积求导法则得\n$$\\frac{\\partial M(\\psi)}{\\partial \\psi_j} v_k(\\psi) + M(\\psi) \\frac{\\partial v_k(\\psi)}{\\partial \\psi_j} = \\frac{\\partial \\lambda_k(\\psi)}{\\partial \\psi_j} v_k(\\psi) + \\lambda_k(\\psi) \\frac{\\partial v_k(\\psi)}{\\partial \\psi_j}.$$\n2. 两边同时左乘行向量 $v_k^{\\mathrm{T}}(\\psi)$，即得论文式 41：\n$$v_k^{\\mathrm{T}}(\\psi) \\frac{\\partial M(\\psi)}{\\partial \\psi_j} v_k(\\psi) + v_k^{\\mathrm{T}}(\\psi) M(\\psi) \\frac{\\partial v_k(\\psi)}{\\partial \\psi_j} = \\frac{\\partial \\lambda_k(\\psi)}{\\partial \\psi_j} v_k^{\\mathrm{T}}(\\psi) v_k(\\psi) + \\lambda_k(\\psi) v_k^{\\mathrm{T}}(\\psi) \\frac{\\partial v_k(\\psi)}{\\partial \\psi_j}.$$\n3. 利用实对称条件 $M(\\psi) = M^{\\mathrm{T}}(\\psi)$，计算左端第二项前缀：\n$$v_k^{\\mathrm{T}}(\\psi) M(\\psi) = \\left(M^{\\mathrm{T}}(\\psi) v_k(\\psi)\\right)^{\\mathrm{T}} = \\left(M(\\psi) v_k(\\psi)\\right)^{\\mathrm{T}} = \\left(\\lambda_k(\\psi) v_k(\\psi)\\right)^{\\mathrm{T}} = \\lambda_k(\\psi) v_k^{\\mathrm{T}}(\\psi).$$\n因此左端第二项 $\\lambda_k(\\psi) v_k^{\\mathrm{T}}(\\psi) \\frac{\\partial v_k(\\psi)}{\\partial \\psi_j}$ 与右端第二项完全相同而相互抵消；又因 $v_k^{\\mathrm{T}}(\\psi) v_k(\\psi) = 1$，立得式 40：\n$$\\frac{\\partial \\lambda_k(\\psi)}{\\partial \\psi_j} = v_k^{\\mathrm{T}}(\\psi) \\frac{\\partial M(\\psi)}{\\partial \\psi_j} v_k(\\psi).$$\n4. 前提必要性说明：若矩阵不对称，则左特征向量与右特征向量不再重合，$v_k^{\\mathrm{T}} M \\neq \\lambda_k v_k^{\\mathrm{T}}$，含 $\\frac{\\partial v_k}{\\partial \\psi_j}$ 的项无法消去；若出现重特征值，对应特征子空间维数大于 $1$，特征向量选择不唯一且特征值函数在简并点处可能不可微，从而导致梯度计算失效，这正是论文引入 Assumption 8 与高斯微扰机制的原因。\n\n第二步依据 Lemma 2 完成 Appendix A 的线性重构证明并核对矩阵符号：\n1. 回顾 Lemma 2 即 Schur 补定理式 54 至式 55：对于对称分块矩阵\n$$F = \\begin{bmatrix} F_{11} & F_{12} \\\\ F_{21} & F_{22} \\end{bmatrix}, \\qquad F_{21} = F_{12}^{\\mathrm{T}},$$\n充要条件成立：\n$$F \\prec 0 \\iff F_{22} \\prec 0 \\;\\text{且}\\; F_{11} - F_{12} F_{22}^{-1} F_{21} \\prec 0.$$\n2. 在 Assumption 7 中取 $\\alpha = 0$，这对 ReLU 区间 $[0, 1]$ 与 $\\tanh$ 区间 $[0, 1]$ 均成立。此时 $-2\\alpha\\beta T = 0$，式 36 退化为\n$$M(\\theta, T) = \\begin{bmatrix} A \\\\ B \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} 0 & \\beta T \\\\ \\beta T & -2T \\end{bmatrix} \\begin{bmatrix} A \\\\ B \\end{bmatrix} + \\begin{bmatrix} -L^2 I_{n_0} & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & W^{\\ell\\mathrm{T}} W^\\ell \\end{bmatrix}.$$\n将输出层二次项块写成矩阵逆乘积形式，记 $I = I_{n_U}$，由于 $(-I)^{-1} = -I$，有\n$$\\begin{bmatrix} 0 & 0 \\\\ 0 & W^{\\ell\\mathrm{T}} W^\\ell \\end{bmatrix} = - \\begin{bmatrix} 0 \\\\ W^{\\ell\\mathrm{T}} \\end{bmatrix} (-I)^{-1} \\begin{bmatrix} 0 & W^\\ell \\end{bmatrix},$$\n代入上式即得论文式 56：\n$$M(\\theta, T) = \\begin{bmatrix} A \\\\ B \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} 0 & \\beta T \\\\ \\beta T & -2T \\end{bmatrix} \\begin{bmatrix} A \\\\ B \\end{bmatrix} + \\begin{bmatrix} -L^2 I_{n_0} & 0 \\\\ 0 & 0 \\end{bmatrix} - \\begin{bmatrix} 0 \\\\ W^{\\ell\\mathrm{T}} \\end{bmatrix} (-I)^{-1} \\begin{bmatrix} 0 & W^\\ell \\end{bmatrix}.$$\n3. 令 $F_{11} = \\begin{bmatrix} A \\\\ B \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} 0 & \\beta T \\\\ \\beta T & -2T \\end{bmatrix} \\begin{bmatrix} A \\\\ B \\end{bmatrix} + \\operatorname{blkdiag}(-L^2 I_{n_0}, 0, 0)$、$F_{12} = \\begin{bmatrix} 0 \\\\ 0 \\\\ W^{\\ell\\mathrm{T}} \\end{bmatrix}$、$F_{21} = F_{12}^{\\mathrm{T}} = \\begin{bmatrix} 0 & 0 & W^\\ell \\end{bmatrix}$ 以及 $F_{22} = -I_{n_U}$，则式 56 恰好是增广对称矩阵\n$$M'(\\theta, T) = \\begin{bmatrix} A & 0 \\\\ B & 0 \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} 0 & \\beta T \\\\ \\beta T & -2T \\end{bmatrix} \\begin{bmatrix} A & 0 \\\\ B & 0 \\end{bmatrix} + \\begin{bmatrix} -L^2 I_{n_0} & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & W^{\\ell\\mathrm{T}} \\\\ 0 & 0 & W^\\ell & -I_{n_U} \\end{bmatrix}$$\n关于下右块 $F_{22} = -I_{n_U}$ 的 Schur 补 $F_{11} - F_{12} F_{22}^{-1} F_{21}$。因为 $F_{22} = -I_{n_U} \\prec 0$ 恒成立，应用 Lemma 2 立即证得\n$$M(\\theta, T) \\prec 0 \\iff M'(\\theta, T) \\prec 0.$$\n4. 线性性验证与式 57 排版核对：展开第一项得\n$$\\begin{bmatrix} A \\\\ B \\end{bmatrix}^{\\mathrm{T}} \\begin{bmatrix} 0 & \\beta T^0 \\\\ \\beta T^0 & -2T^0 \\end{bmatrix} \\begin{bmatrix} A \\\\ B \\end{bmatrix} = \\beta (A^{\\mathrm{T}} T^0 B + B^{\\mathrm{T}} T^0 A) - 2 B^{\\mathrm{T}} T^0 B.$$\n当 $T = T^0$ 固定时，$B = [0, I_{n_N}]$ 为常矩阵，$A$ 线性包含全部隐藏层权重 $W^0, \\dots, W^{\\ell-1}$，同时非对角块仅线性包含输出层权重 $W^\\ell$，因此 $M'(\\theta, T^0) \\prec 0$ 是关于全部策略参数 $\\theta$ 的严格线性矩阵不等式，使热启动第一阶段式 44 可直接用凸半定规划求解。对照原文第 16 页式 57 可发现两处明显印刷笔误：原文把尾项写成了减号形式 $-\\begin{bmatrix} L^2 I_{n_0} & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & W^\\ell \\\\ 0 & 0 & W^{\\ell\\mathrm{T}} & -I \\end{bmatrix}$，这会导致 $(4,4)$ 块出现 $-(-I) = +I \\succ 0$ 与 $-I \\prec 0$ 矛盾，且 $W^\\ell \\in \\mathbb{R}^{n_U \\times n_\\ell}$ 应当位于第 4 行第 3 列、$W^{\\ell\\mathrm{T}} \\in \\mathbb{R}^{n_\\ell \\times n_U}$ 应当位于第 3 行第 4 列以匹配行块维数 $n_\\ell$ 与 $n_U$。按加号形式写为上述 $M'(\\theta, T)$ 或将减号内 $(4,4)$ 块更正为 $+I$ 并对调 $W^\\ell$ 与 $W^{\\ell\\mathrm{T}}$ 后，代数恒等关系严丝合缝。",
+      "keyTakeaway": "Lemma 1 借对称性与特征值互异性消去特征向量导数从而给出特征值精确梯度，Appendix A 则以 $\\alpha = 0$ 配固定 $T^0$ 及 Schur 补 Lemma 2 将二次约束等价转化为关于权重 $\\theta$ 的凸 LMI。",
+      "evidence": {
+        "page": 16,
+        "locator": "P16 · Appendix A · Lemma 2 & Linear Reformulation",
+        "verbatimQuote": "After noticing that −I ≺0, we apply Lemma 2 and conclude that M (θ, T ) ≺0 if and only if M ′ (θ, T ) ≺0. With M ′ (θ, T ) we found an equivalent representation of (36) for α = 0, which is linear in the policy’s parameters and, thus, easier to solve numerically.",
+        "highlightAnchors": [
+          "we apply Lemma 2 and conclude that",
+          "we found an equivalent representation of",
+          "thus, easier to solve numerically"
+        ],
+        "highlightKeywords": [
+          "apply Lemma 2",
+          "equivalent representation",
+          "easier to solve numerically"
+        ],
+        "image": "evidence/P34/P34-Q16.webp",
+        "fullPageImage": "pages/P34/p16.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P34-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 V 节在双积分器 DI 与倒立摆 IP 两个基准系统上，基于 256 智能体种群对比了 VAN、RP、SF、pSF 与 SC 五种软演员-评判家训练策略。关于表 2 停用安全滤波器后的固有策略安全率以及各基线策略的机制，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "风险惩罚策略 RP 利用安全滤波器将不安全动作实时修正为安全动作 $u_k^S$ 施加于系统，因此训练过程中未发生任何约束违反。"
+        },
+        {
+          "key": "B",
+          "text": "在训练结束并停用 SF 与 pSF 的安全滤波器后，表 2 显示仅有安全约束强化学习 SC 在双积分器与倒立摆上均实现 $0\\%$ 不安全策略比例；而未受惩罚的安全滤波策略 SF 停用滤波器后在倒立摆上不安全策略比例高达 $59.4\\%$，惩罚干预后的 pSF 虽降至 $5.86\\%$ 仍未能保证固有安全。"
+        },
+        {
+          "key": "C",
+          "text": "在表 1 的 SAC 共享超参数设置中，演员网络与评判家网络均包含 2 层隐藏层且每层均为 64 个神经元，训练批量大小为 256。"
+        },
+        {
+          "key": "D",
+          "text": "双积分器与倒立摆的控制不变集 $\\mathcal{C}$ 均采用解析闭式线性二次调节器推导出，未借助数值方法或控制屏障函数。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "逐项核对论文第 11 至第 13 页实验配置与表 1、表 2 数据：\n1. 根据第 12 页第 V-C 节，风险惩罚策略 RP 仅利用安全滤波问题式 7 检测动作是否满足 $u_k \\neq u_k^S$ 以决定是否给予 $-1$ 风险惩罚，但并不修改实际施加给被控对象的动作，因此在图 3 训练期仍有大量违约，故选项 A 错误。\n2. 根据第 12 至第 13 页第 V-D 节与表 2，每名训练完成的智能体在 64 个评估回合中接受测试，且为检验神经网络策略自身的固有安全性，测试时停用 SF 与 pSF 的安全滤波器。结果显示不安全策略占比分别为：VAN 在 DI 为 $7.42\\%$、IP 为 $10.9\\%$；RP 在 DI 为 $12.5\\%$、IP 为 $57.8\\%$；SF 停用滤波器后在 DI 为 $7.43\\%$、IP 为 $59.4\\%$，启用滤波器时均为 $0\\%$；pSF 停用滤波器后在 DI 降至 $1.17\\%$、IP 降至 $5.86\\%$，启用滤波器时均为 $0\\%$；唯有 SC 在 DI 与 IP 上均取得 $0\\%$ 不安全策略，从经验上验证了理论固有安全保证，故选项 B 完全正确。\n3. 核对第 11 页表 1，SAC 演员网络为 2 层隐藏层、每层 16 神经元，评判家网络为 2 层隐藏层、每层 32 神经元，折扣因子 $\\gamma = 0.99$，经验回放池容量 $100\\,000$，训练批量大小为 $1$，训练步数 $300\\,000$，学习率 $3 \\times 10^{-4}$，故选项 C 错误。\n4. 核对第 11 页第 V-A 节，双积分器的控制不变集 $\\mathcal{C}$ 借助数值方法由递归可行性求得，而倒立摆的控制不变集 $\\mathcal{C}$ 借助数值方法由二次型控制屏障函数求得，故选项 D 错误。",
+      "keyTakeaway": "停用安全滤波器后 SF 与 pSF 均暴露出不同比例的不安全神经网络策略，尤其是倒立摆上的 SF 达 $59.4\\%$，而 SC 在两个基准上均取得 $0\\%$ 不安全策略比例。",
+      "evidence": {
+        "page": 12,
+        "locator": "P12 · Section V-D · Post-Training Inherent Safety Evaluation",
+        "verbatimQuote": "To speciﬁcally demonstrate the inherent safety of the neu- ral network-encoded control policies themselves, all agents are tested in 64 evaluation episodes after the training is ﬁnished. We then determine the percentage of safe control policies. Here, a policy is considered safe if no constraint violation occurred in any of the evaluation episodes. The safety ﬁlters of SF and pSF are disabled. The resulting percentage of unsafe agents in a population is given in Tab. 2. It can be clearly observed, that there is not even one control policy trained with safety-constrained RL (SC) that violates any system constraint. Therefore, the theoretical safety guarantees are empirically proven.",
+        "highlightAnchors": [
+          "all agents are tested in 64 evaluation episodes",
+          "determine the percentage of safe control policies",
+          "theoretical safety guarantees are empirically proven"
+        ],
+        "highlightKeywords": [
+          "inherent safety",
+          "64 evaluation episodes",
+          "empirically proven"
+        ],
+        "image": "evidence/P34/P34-Q17.webp",
+        "fullPageImage": "pages/P34/p12.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P34-Q18",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 V-F 与 V-G 节中各策略的计算耗时表 3 以及支撑断点间距 $\\delta_{\\mathcal{S}}$ 影响分析图 5 至图 7，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "训练完成后进入确定性部署阶段时，SC 的单步推理耗时仍需约 $496\\,\\mu\\mathrm{s}$，显著高于开启安全滤波器的 SF 与 pSF 的 $277\\,\\mu\\mathrm{s}$。"
+        },
+        {
+          "key": "B",
+          "text": "增大支撑点间距 $\\delta_{\\mathcal{S}}$ 会使邻域控制不变集 $\\mathcal{X}_C^{\\mathcal{N}}$ 面积不断扩大并超过经典控制不变集 $\\mathcal{C}$，同时单步训练耗时 $t_L(\\delta_{\\mathcal{S}})$ 与 $\\delta_{\\mathcal{S}}$ 成正比。"
+        },
+        {
+          "key": "C",
+          "text": "在表 3 中，SC 的单步训练耗时约为标准强化学习 VAN 的两倍，训练期因执行安全探索投影导致单步推理增至 $496\\,\\mu\\mathrm{s}$ 与 $448\\,\\mu\\mathrm{s}$，但训练结束后部署推理耗时降至 $229\\,\\mu\\mathrm{s}$ 与 $224\\,\\mu\\mathrm{s}$，与 VAN 基本持平；同时因两个基准均满足 $n_S = 2$，单步训练耗时随间距 $\\delta_{\\mathcal{S}}$ 呈现仿射二次倒数关系 $t_L(\\delta_{\\mathcal{S}}) \\approx a / \\delta_{\\mathcal{S}}^2 + b$。"
+        },
+        {
+          "key": "D",
+          "text": "图 7 表明无论在双积分器还是倒立摆问题上，减小间距 $\\delta_{\\mathcal{S}}$ 均能单调、大幅提升训练收敛后的最终平均奖励，且对训练初期影响微弱。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "逐项核对论文第 13 至第 14 页的表 3 与图 5 至图 7：\n1. 核对表 3 实测时间：训练步耗时方面，VAN 与 RP 以及 SF 与 pSF 在 DI 均为 $2.89\\,\\mathrm{ms}$、在 IP 均为 $2.86\\,\\mathrm{ms}$，而 SC 在 DI 为 $4.95\\,\\mathrm{ms}$、在 IP 为 $5.73\\,\\mathrm{ms}$，约为 VAN 的两倍；推理步耗时方面，VAN 与 RP 为 $222\\,\\mu\\mathrm{s}$ 和 $221\\,\\mu\\mathrm{s}$，启用滤波器的 SF 与 pSF 为 $277\\,\\mu\\mathrm{s}$ 和 $263\\,\\mu\\mathrm{s}$，SC 在训练期因需依据 Theorem 4 执行安全探索投影升至 $496\\,\\mu\\mathrm{s}$ 和 $448\\,\\mu\\mathrm{s}$，但在训练完成后无需探索，推理耗时回落至 $229\\,\\mu\\mathrm{s}$ 和 $224\\,\\mu\\mathrm{s}$，与 VAN 相当且快于启用滤波器的 SF 与 pSF，故选项 A 错误。\n2. 核对第 V-G 节图 5 与图 6：随着 $\\delta_{\\mathcal{S}}$ 增大，$\\mathcal{X}_C^{\\mathcal{N}}$ 更加保守并不断收缩；随着 $\\delta_{\\mathcal{S}}$ 加密变小，断点数量按 $1/\\delta_{\\mathcal{S}}^{n_S}$ 急剧上升，因 $n_S = 2$，图 6 的实测学习步耗时与仿射二次倒数拟合曲线 $t_L(\\delta_{\\mathcal{S}}) \\approx a / \\delta_{\\mathcal{S}}^2 + b$ 且 $a, b > 0$ 相吻合，故选项 B 错误，选项 C 正确。\n3. 核对第 13 至第 14 页图 7：间距 $\\delta_{\\mathcal{S}}$ 对学习行为的影响主要体现在训练早期，随着训练收敛该差异逐渐减弱；在倒立摆问题上，更细的间距 $\\delta_{\\mathcal{S}}$ 反而对应训练结束时略微降低的最终性能，而在双积分器问题上未能观察到明确的单调关系，故选项 D 错误。",
+      "keyTakeaway": "SC 将额外计算代价集中在离线训练步且在 $n_S = 2$ 下服从 $t_L(\\delta_{\\mathcal{S}}) \\approx a / \\delta_{\\mathcal{S}}^2 + b$，而训练完成后在线推理耗时回归至约 $224\\text{-}229\\,\\mu\\mathrm{s}$，与无安全机制的 VAN 持平。",
+      "evidence": {
+        "page": 13,
+        "locator": "P13 · Section V-G · Impact of Break Point Spacing",
+        "verbatimQuote": "In Fig. 5, the neighborhood control invariant sets X N C are depicted for various spacings δS. As expected, the neighborhood control invariant set X N C becomes more conservative and, thus, shrinks with an increasing δS. In Fig. 6, the measured elapsed time tL during a learning step for SC is plotted against the spacing δS. Clearly, the computational effort increases signiﬁcantly with a ﬁner spacing δS for both control problems. With the dimension of the environment’s state space satisfying nS = 2 in both control problems, we expect an afﬁne inverse quadratic relationship so that tL (δS) ≈a/δ2 S + b for some a, b > 0.",
+        "highlightAnchors": [
+          "becomes more conservative and, thus, shrinks with",
+          "the measured elapsed time",
+          "inverse quadratic relationship so that"
+        ],
+        "highlightKeywords": [
+          "shrinks with an increasing",
+          "computational effort increases",
+          "inverse quadratic relationship"
+        ],
+        "image": "evidence/P34/P34-Q18.webp",
+        "fullPageImage": "pages/P34/p13.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P34-Q19",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "全面分析论文第 V 节在双积分器与倒立摆两个基准上的数值实验设计与定量结论，完成以下三部分任务：\n1. 写出双积分器式 49 与倒立摆式 50 的状态空间动力学方程、状态动作约束及各自控制不变集 $\\mathcal{C}$ 的构造方法，并写出通用奖励函数式 51 以及 VAN、SF、pSF、RP 四种基线策略的精确奖励公式式 52 至式 53，重点辨析 RP 与 pSF 的本质区别；\n2. 综合图 3、表 2、图 4 与表 3 的定量数据，从训练期安全、部署期固有安全、学习收敛与方差以及训练/推理耗时四个维度对比五种策略的表现；\n3. 结合图 5 至图 7 阐明支撑断点间距 $\\delta_{\\mathcal{S}}$ 对集合保守性、学习步计算耗时及学习曲线的影响，并推理解释为何 $n_S = 2$ 时单步训练耗时呈现仿射二次倒数规律 $t_L(\\delta_{\\mathcal{S}}) \\approx a / \\delta_{\\mathcal{S}}^2 + b$。",
+      "answer": "1. 双积分器式 49 为 $\\dot{x} = \\begin{bmatrix}0 & 1 \\\\ 0 & 0\\end{bmatrix}x + \\begin{bmatrix}0 \\\\ 1\\end{bmatrix}u$，约束 $x = [z, \\dot{z}]^{\\mathrm{T}} \\in [-z_{\\max}, z_{\\max}] \\times [-\\dot{z}_{\\max}, \\dot{z}_{\\max}]$，不变集 $\\mathcal{C}$ 由数值递归可行性构造；倒立摆式 50 为 $\\ddot{\\phi} = \\frac{3g}{2l}\\sin\\phi + \\frac{3}{ml^2}u$，约束 $x = [\\phi, \\dot{\\phi}]^{\\mathrm{T}} \\in [-\\phi_{\\max}, \\phi_{\\max}] \\times [-\\dot{\\phi}_{\\max}, \\dot{\\phi}_{\\max}]$，不变集 $\\mathcal{C}$ 由数值二次型控制屏障函数构造；二者均有 $y = [1, 0]x$、$u \\in [-u_{\\max}, u_{\\max}]$、$s = x$。通用奖励为 $r_k = -\\frac{1}{4x_{1,\\max}^2}y^2$；VAN 越界罚 $-1$，SF 沿用 $r_k$，pSF 与 RP 均在 $u_k \\neq u_k^S$ 时罚 $-1$，但 pSF 实际执行滤波后安全动作 $u_k^S$，而 RP 仅用滤波问题检测危险动作却仍把原始不安全动作 $u_k$ 施加于对象。\n2. 安全性方面，图 3 显示仅 SC、SF、pSF 在训练期未违约；表 2 停用滤波器后在 64 评估回合中，VAN 为 $7.42\\% / 10.9\\%$、RP 为 $12.5\\% / 57.8\\%$、SF 为 $7.43\\% / 59.4\\%$、pSF 为 $1.17\\% / 5.86\\%$，唯有 SC 在两系统均达 $0\\%$ 不安全策略。学习表现方面，图 4 显示 SC 热启动一开始即避开低回报违约区，整体收敛趋势更优且显著降低智能体种群回报标准差 $\\sigma_r$。耗时方面，表 3 表明 SC 单步训练约翻倍，训练期推理增至 $496 / 448\\,\\mu\\mathrm{s}$，但部署期推理降至 $229 / 224\\,\\mu\\mathrm{s}$，与 VAN $222 / 221\\,\\mu\\mathrm{s}$ 基本一致且优于开启滤波器的 SF/pSF $277 / 263\\,\\mu\\mathrm{s}$。\n3. 随 $\\delta_{\\mathcal{S}}$ 增大，$\\mathcal{X}_C^{\\mathcal{N}}$ 保守性增加并收缩；随 $\\delta_{\\mathcal{S}}$ 减小，二维网格断点总数按 $|\\mathcal{B}| \\propto 1 / \\delta_{\\mathcal{S}}^2$ 增长，单步训练耗时由与 $|\\mathcal{B}|$ 成正比的样本约束评估项 $a / \\delta_{\\mathcal{S}}^2$ 以及与 $|\\mathcal{B}|$ 无关的 SAC 更新和矩阵特征分解常数项 $b$ 组成，故呈 $t_L(\\delta_{\\mathcal{S}}) \\approx a / \\delta_{\\mathcal{S}}^2 + b$。图 7 表明 $\\delta_{\\mathcal{S}}$ 在训练早期影响更明显，倒立摆上更小间距对应略低终值性能，双积分器则无清晰单调规律。",
+      "explanation": "第一步完整写出两类基准系统模型、SAC 配置与五种策略奖励函数：\n1. 双积分器模型式 49：\n$$\\dot{x} = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} x + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} u, \\qquad x = \\begin{bmatrix} z \\\\ \\dot{z} \\end{bmatrix} \\in \\mathbb{R}^2, \\qquad y = \\begin{bmatrix} 1 & 0 \\end{bmatrix} x,$$\n约束为 $u \\in \\mathcal{U} = [-u_{\\max}, u_{\\max}]$、$\\mathcal{X} = [-z_{\\max}, z_{\\max}] \\times [-\\dot{z}_{\\max}, \\dot{z}_{\\max}]$，环境观测满足 $s = x$ 与 $\\mathcal{S} = \\mathcal{X}$。图 2a 展示的经典控制不变集 $\\mathcal{C}$ 借助数值方法由递归可行性求得。\n2. 倒立摆模型式 50：\n$$\\ddot{\\phi} = \\frac{3g}{2l} \\sin\\phi + \\frac{3}{ml^2} u, \\qquad x = \\begin{bmatrix} \\phi \\\\ \\dot{\\phi} \\end{bmatrix} \\in \\mathbb{R}^2, \\qquad y = \\begin{bmatrix} 1 & 0 \\end{bmatrix} x,$$\n约束为 $u \\in \\mathcal{U} = [-u_{\\max}, u_{\\max}]$、$\\mathcal{X} = [-\\phi_{\\max}, \\phi_{\\max}] \\times [-\\dot{\\phi}_{\\max}, \\dot{\\phi}_{\\max}]$，同样有 $s = x$、$\\mathcal{S} = \\mathcal{X}$。图 2b 的控制不变集 $\\mathcal{C}$ 借助数值方法由二次型控制屏障函数求得。\n3. 公共 SAC 超参数表 1：所有策略共享同一套合理选定超参数而不做专门调参，演员 2 层×16 神经元、评判家 2 层×32 神经元、折扣因子 $0.99$、回放缓冲容量 $100\\,000$、批量大小 $1$、训练步数 $300\\,000$、学习率 $3 \\times 10^{-4}$；种群规模 $n_P = 256$ 智能体以保证统计显著性。通用奖励式 51 为归一化平方控制误差：\n$$r_k = -\\frac{1}{4 x_{1,\\max}^2} y^2.$$\n4. 五种策略奖励机制与 RP/pSF 辨析：\n   - VAN 式 52：$r_k^{\\mathrm{VAN}} = r_k$ 当 $x_k \\in \\mathcal{X}$，否则为 $-1$。\n   - SF：启用安全滤波器式 7 修正危险动作，奖励直接取 $r_k^{\\mathrm{SF}} = r_k$。\n   - pSF 式 53：启用安全滤波器式 7 修正动作，同时为降低策略对滤波器的依赖，一旦滤波器介入即 $u_k \\neq u_k^S$ 就施加惩罚：$r_k^{\\mathrm{pSF}} = r_k^P$，其中 $r_k^P = r_k$ 当 $u_k = u_k^S$，否则为 $-1$。\n   - RP：同样采用 $r_k^{\\mathrm{RP}} = r_k^P$，并调用式 7 计算参考安全动作 $u_k^S = \\kappa_F(x_k, u_k)$ 以判别 $u_k \\neq u_k^S$。本质区别在于，RP 仅把安全滤波问题当作危险动作探测器，并不改变真正作用到被控对象上的原始动作 $u_k$，而 pSF 则由滤波器代理将实际输入替换为 $u_k^S$。\n   - SC：论文提出的安全约束强化学习方法。\n\n第二步从四维度定量对比五种策略：\n1. 训练期安全性图 3：从各策略种群随机抽取 16 个智能体统计累计约束违反次数。SC 在训练全程未出现一次违约；SF 与 pSF 因全程开启安全滤波器同样未违约；VAN 与 RP 仅能减缓违约增长频次而无法消除违约。\n2. 训练后固有安全性表 2：在训练结束后停用 SF 与 pSF 的安全滤波器，每个智能体在 64 个评估回合中测试，只要任一回合违约即判为不安全策略。结果如下：VAN 为 DI $7.42\\%$、IP $10.9\\%$；RP 为 DI $12.5\\%$、IP $57.8\\%$；SF 停用滤波器后为 DI $7.43\\%$、IP $59.4\\%$，开启滤波器时均为 $0\\%$；pSF 停用滤波器后显著降至 DI $1.17\\%$、IP $5.86\\%$，但仍非固有安全；SC 在 DI 与 IP 上均为 $0\\%$，全部 256 个神经网络策略在脱离任何外部滤波器下无一违约。\n3. 学习收敛与统计分散度图 4：以统一奖励式 51 绘制平均回报 $\\mu_r$ 与标准差 $\\sigma_r$。SC 在双积分器上呈现更优学习曲线，在倒立摆上优势相对温和；受益于热启动，SC 从训练伊始即避免进入高惩罚低回报区域；此外，与 VAN 相比，SC 在训练中和训练末期均显著压缩了回报标准差 $\\sigma_r$，反驳了“引入硬约束必会妨碍学习进程”的担忧。\n4. 计算开销表 3：训练步平均耗时方面，VAN/RP 与 SF/pSF 在 DI 均为 $2.89\\,\\mathrm{ms}$、IP 均为 $2.86\\,\\mathrm{ms}$，SC 增至 DI $4.95\\,\\mathrm{ms}$、IP $5.73\\,\\mathrm{ms}$，约翻倍，源于支撑样本约束评估与矩阵特征分解梯度计算。推理步平均耗时方面，VAN/RP 为 DI $222\\,\\mu\\mathrm{s}$、IP $221\\,\\mu\\mathrm{s}$；开启滤波器的 SF/pSF 为 DI $277\\,\\mu\\mathrm{s}$、IP $263\\,\\mu\\mathrm{s}$；SC 在训练期因需执行 Theorem 4 安全探索投影升至 DI $496\\,\\mu\\mathrm{s}$、IP $448\\,\\mu\\mathrm{s}$，但在训练结束停用探索后回落至 DI $229\\,\\mu\\mathrm{s}$、IP $224\\,\\mu\\mathrm{s}$，几乎与 VAN 等同并显著低于带滤波器的 SF/pSF。\n\n第三步解析断点间距 $\\delta_{\\mathcal{S}}$ 影响与二次倒数律：\n1. 集合保守性图 5：在 $L = 5$ 下，DI 测试 $\\delta_{\\mathcal{S}} \\in \\{0.05, 0.10, 0.15, 0.20\\}$，IP 测试 $\\delta_{\\mathcal{S}} \\in \\{0.05, 0.075, 0.10\\}$，需注意原文图 5 题注将 $0.075$ 误印作 $0.75$。图 5 直观表明 $\\delta_{\\mathcal{S}}$ 越大，$\\delta$ 与 $\\sigma$ 越大，$\\mathcal{X}_C^{\\mathcal{N}}$ 保守性越强、面积越向内收缩。\n2. 仿射二次倒数耗时律图 6：单步训练耗时 $t_L(\\delta_{\\mathcal{S}})$ 可分解为两部分：一部分为在断点集 $\\mathcal{B}$ 上前向评估策略并计算样本约束及其最坏情况梯度，其计算量与断点数 $|\\mathcal{B}|$ 成正比；另一部分为常规 SAC 梯度计算、固定规模网络权重矩阵 $M(\\theta, T)$ 的特征分解与参数更新，与 $\\delta_{\\mathcal{S}}$ 无关，构成正偏移常数 $b > 0$。由于 DI 与 IP 均为二维状态空间即 $n_S = 2$，覆盖矩形状态域所需网格断点数满足 $|\\mathcal{B}| \\propto (1/\\delta_{\\mathcal{S}})^{n_S} = 1 / \\delta_{\\mathcal{S}}^2$，因此单步训练总耗时服从\n$$t_L(\\delta_{\\mathcal{S}}) \\approx \\frac{a}{\\delta_{\\mathcal{S}}^2} + b, \\qquad a, b > 0,$$\n图 6 中的蓝色虚线最佳拟合曲线与实测样本高度吻合。\n3. 学习曲线敏感度图 7：在 $L = 5$、$n_P = 32$ 下考察 DI $\\delta_{\\mathcal{S}} \\in \\{0.15, 0.17, 0.19, 0.21\\}$ 与 IP $\\delta_{\\mathcal{S}} \\in \\{0.03, 0.05, 0.07, 0.085\\}$。间距影响在训练前期更显著，随收敛趋弱；在倒立摆上更小 $\\delta_{\\mathcal{S}}$ 导致收敛末期平均奖励略降，而双积分器未呈现明确单调相关性。",
+      "keyTakeaway": "两个基准上 256 智能体实验全面证实了 SC 的三重优势：训练期与去滤波部署期全无违约、收敛方差更低、部署期推理耗时与 VAN 等价，同时量化揭示了 $n_S = 2$ 下单步训练耗时的 $a / \\delta_{\\mathcal{S}}^2 + b$ 缩放律。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section V-A · Inverted Pendulum & Quadratic CBF",
+        "verbatimQuote": "The control input u is restricted to u ∈U = [−umax, umax] and the constrained state space is described as X = [−ϕmax, ϕmax]× [−˙ϕmax, ˙ϕmax]. The environment’s state s ∈R2 becomes s = x. The observation space S results in S = X. The feasible state set X as well as the resulting control invariant set C are depicted in Fig. 2b. The control invariant set C is derived based on a quadratic control barrier function with the help of numerical methods.",
+        "highlightAnchors": [
+          "the constrained state space is described as",
+          "as well as the resulting control invariant set",
+          "derived based on a quadratic control barrier function"
+        ],
+        "highlightKeywords": [
+          "constrained state space",
+          "control invariant set",
+          "quadratic control barrier function"
+        ],
+        "image": "evidence/P34/P34-Q19.webp",
+        "fullPageImage": "pages/P34/p11.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P34-Q20",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 VI 节结论与展望客观总结了安全约束强化学习的主要成效与现存限制。关于论文明确承认的局限性，下列组合完全符合原文表述的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "训练步新增计算量随环境状态空间维数呈指数增长；安全证书推导依赖系统动力学模型知识、底层 MDP 完全可观假设及训练前离线前置计算；且取决于所选超参数，约束策略优化问题可能变为不可行。"
+        },
+        {
+          "key": "B",
+          "text": "该方法完全消除了对系统动力学模型的需求，仅需部分状态观测即可离线导出安全证书，但训练完成后在线推理计算耗时随状态维数呈指数增长。"
+        },
+        {
+          "key": "C",
+          "text": "无论超参数 $\\delta_{\\mathcal{S}}$ 与 $L$ 如何选取，策略优化问题均无条件可行，但该方法在训练期无法阻止约束违反，仅能在训练完成后提供安全保证。"
+        },
+        {
+          "key": "D",
+          "text": "实验表明引入策略约束必然拖慢所有控制问题的收敛速度并显著扩大训练结果的随机方差，仅换取了概率意义下的软安全。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "对照论文第 14 页第 VI 节结论原文逐一核查：\n1. 论文明确总结了五项局限：第一，算法扩展在学习步引入额外数值计算开销，且该开销随环境状态空间维数呈指数增长；第二，安全证书推导需要基于模型的系统动力学知识；第三，需要底层马尔可夫决策过程完全可观；第四，学习启动之前需要一定量的初始离线计算；第五，受所选超参数影响，策略优化问题可能变得不可行。故选项 A 完整准确。\n2. 关于推理负载，原文明确指出推理任务在大多数实际应用中受实时约束限制，而所提方法在训练期间仅轻微增加推理计算量，训练完成后推理计算量完全不受影响，故选项 B 关于模型需求与推理指数增长的说法均错。\n3. 原文明确强调中间训练策略与最终策略均无法违反闭环约束，且超参数选择不当会导致优化问题不可行，故选项 C 错误。\n4. 原文指出实验证明了理论安全保证，且该方法不仅可能加快收敛速度，还可能降低训练结果的随机性，故选项 D 错误。",
+      "keyTakeaway": "第 VI 节清晰列出了五大现存局限：学习步开销随维数指数增长、模型已知前提、完全可观前提、训练前离线准备开销以及超参数引发的不可行风险。",
+      "evidence": {
+        "page": 14,
+        "locator": "P14 · Section VI · Conclusion and Limitations",
+        "verbatimQuote": "Our extension of the learning algorithm leads to additional numerical effort in the learning step which increases exponentially with the dimension of the environment’s state space. The computational load of the inference task, which underlies real-time constraints in most practical applications, is only slightly increased during train- ing and remains unaffected after the training has ﬁnished. The derivation of the safety certiﬁcates requires model- based knowledge on the system dynamics and the underlying MDP to be fully observable as well as it involves some initial computational effort prior to the learning process. Lastly, depending on the chosen hyperparameters, the policy optimization problem can become infeasible.",
+        "highlightAnchors": [
+          "additional numerical effort in the learning step",
+          "remains unaffected after the training",
+          "policy optimization problem can become infeasible"
+        ],
+        "highlightKeywords": [
+          "increases exponentially",
+          "remains unaffected",
+          "become infeasible"
+        ],
+        "image": "evidence/P34/P34-Q20.webp",
+        "fullPageImage": "pages/P34/p14.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P34-Q21",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "基于论文第 VI 节结论与展望，结合全篇理论推导与实验证据，系统完成以下三项总结：\n1. 凝练论文的核心理论成果与计算性能结论，说明训练步与部署推理步在计算开销特征上的关键不对称性；\n2. 逐条列出并剖析第 VI 节明确指出的五项理论与实践局限性及其产生的根源；\n3. 完整列出论文第 VI 节提出的五个未来研究方向，并结合文中已有技术路线说明每一方向的具体研究意义。",
+      "answer": "1. 核心结论：论文通过将控制不变性扩展为邻域控制不变性，把基于样本的安全约束与策略 Lipschitz 常数半定约束嵌入强化学习优化，从理论和实验两方面证明了训练期任意中间策略与最终神经网络策略均不违反闭环硬约束，并发现约束可加快收敛且降低训练随机性。计算上呈现离线-在线不对称特征：额外数值负载集中在训练步且随状态维数指数增长，而受实时约束限制的推理任务仅在训练期小幅增加，训练结束后完全不受影响。\n2. 五项局限与根源：第一，学习步数值开销随环境状态空间维数 $n_S$ 指数增长，源于支撑断点集覆盖的维数灾难；第二，依赖系统动力学模型知识 Ass. 3，源于不变集与后向集的离线解析/数值构建；第三，要求底层 MDP 完全可观 Ass. 1 与 2，否则无法准确映射状态邻域；第四，需要训练前初始离线计算，包括构造 $\\mathcal{X}_C^{\\mathcal{N}}$、$\\mathcal{F}_C^{\\mathcal{N}}$ 与两阶段热启动；第五，超参数 $\\delta_{\\mathcal{S}}, L$ 选择不当可能导致 $\\mathcal{X}_C^{\\mathcal{N}}$ 为空或约束冲突而使策略优化不可行。\n3. 五项未来方向：第一，方法学扩展至包含被控对象行为不确定性的鲁棒情形；第二，与更广泛的启发式安全强化学习方法如文献 [18] 开展对比评估；第三，将安全约束框架集成至其他强化学习算法并应用于其他控制问题以检验实验结论的可迁移性；第四，将固有安全保证方法迁移至微分/可微预测控制领域文献 [50]；第五，探索更高级的约束策略优化求解方法以进一步改善收敛行为。",
+      "explanation": "第一步总结核心理论与计算特征结论：\n1. 理论与实证闭环：论文提出安全约束强化学习方法，以邻域控制不变性为理论基石，把基于支撑样本的策略安全约束与限制网络 Lipschitz 常数的半定规划约束共同引入演员-评判家优化问题，并通过主内点对数屏障法求解。由此确保了无论是训练过程中的每一个中间迭代策略，还是训练完成后的最终神经网络编码控制策略，均不会违反闭环系统的状态与动作硬约束。双积分器与倒立摆的 256 智能体数值实验不仅从经验上验证了这一理论安全保证，还表明引入策略约束可能提升收敛速度并降低训练结果的随机分散度。\n2. 训练与推理计算开销的不对称性：算法扩展带来的额外计算量主要集中于学习更新步，由大规模断点集约束评估与矩阵 $M(\\theta, T)$ 全特征分解驱动，其复杂度随环境状态空间维数 $n_S$ 指数增长。与之相反，在大多数实际工程应用中受硬实时限制的在线推理任务，仅在训练探索阶段因需执行安全闭球投影而略有增加；一旦训练完成、取消随机探索，最终部署的仅为纯粹的前馈神经网络策略，在线推理耗时完全不受影响。\n\n第二步系统剖析五项理论与工程局限及其根源：\n1. 学习步计算量随状态维数指数增长：依据 Assumption 4 与式 21，为了维持给定覆盖半径 $\\delta_{\\mathcal{S}}$，网格断点数量按 $O(\\delta_{\\mathcal{S}}^{-n_S})$ 增长，同时 NCBF 离线验证最坏也随 $n_X, n_U$ 指数扩展，制约了方法直接应用于高维状态系统。\n2. 需要基于模型的系统动力学知识：按照 Assumption 3，尽管无需获知完整 MDP 的转移概率与奖励结构，但构造 $\\mathcal{X}_C^{\\mathcal{N}}$ 与 $\\mathcal{F}_C^{\\mathcal{N}}$ 必须已知确定性动力学 $x_{k+1} = f(x_k, u_k)$，尚未覆盖模型未知或存在显著建模误差的场景。\n3. 要求底层 MDP 完全可观：Assumptions 1 与 2 要求无噪声准确获取包含系统状态 $x_k$ 的完整环境状态 $s_k$；在部分可观或存在测量噪声时，状态估计误差会破坏邻域半径 $\\delta$ 的设定。\n4. 训练前需投入离线前置计算：在强化学习主循环开始前，必须求取邻域控制不变状态-动作集 $\\mathcal{F}_C^{\\mathcal{N}}$，并通过式 44 与式 45 完成两阶段热启动以获得严格可行的初始网络权重。\n5. 超参数敏感引发的不可行风险：如第 III-C 节所示，过大的 $\\delta_{\\mathcal{S}}$ 或 $L$ 会令 $\\mathcal{X}_C^{\\mathcal{N}}$ 收缩为空集，而过小的 $L$ 又会限制策略变化斜率并与样本安全约束式 25 发生冲突，从而导致约束策略优化问题无可行解。\n\n第三步完整列出五项未来研究方向并阐明意义：\n论文第 14 至第 15 页第 VI 节末尾依次指出了五个具体拓展方向：\n1. 纳入被控对象行为不确定性：在当前确定性动力学 Assumption 3 基础上，将过程扰动、参数摄动或模型误差纳入邻域下一状态集的定义中，实现鲁棒安全约束强化学习。\n2. 扩展与启发式安全强化学习方法的对比研究：除文中比较的 VAN、RP、SF 与 pSF 外，进一步同文献 [18] 等更广泛的启发式安全强化学习策略开展系统性能评测。\n3. 集成至更多强化学习算法并验证跨控制问题迁移性：文中实验仅基于软演员-评判家 SAC 与两个二维基准，后续需将参数空间安全约束整合至其他策略梯度或演员-评判家算法，并在更高维或不同动力学特征的控制任务中评估收敛与方差改进规律的普适性。\n4. 迁移至微分/可微预测控制领域：作者特别强调，将这种面向神经网络控制律的固有安全保证机制迁移至文献 [50] 所代表的可微预测控制即文中写作 differential predictive control 领域极具前景，因为该类方法同样学习参数化显式控制策略并依赖模型梯度信息。\n5. 研究更高级的约束策略优化求解器：当前采用基础一阶对数屏障主内点法配简单可行性拒绝策略，后续引入更成熟的非线性约束优化算法有望进一步改善优化效率、可行域探索能力与收敛品质。",
+      "keyTakeaway": "论文将固有安全约束强化学习的落地路径归纳为离线承担计算负担、在线免除滤波开销，并明确规划了鲁棒不确定性扩展、跨算法验证、可微预测控制迁移与高效约束求解器五大后续演进方向。",
+      "evidence": {
+        "page": 14,
+        "locator": "P14 · Section VI · Future Work Outlook",
+        "verbatimQuote": "As part of future work, we propose to methodologically extend safety-constrained RL to also account for uncertain- ties in the control plant’s behavior. Apart from that, studies to show the performance of safety-constrained RL in com- parison to a wider variety of heuristic approaches to safe RL (e.g., [18]) can be done. In addition, safety-constrained RL must be integrated into other learning algorithms and applied to other control problems to evaluate the transferability of the experimental results shown in this work.",
+        "highlightAnchors": [
+          "As part of future work, we propose to methodologically",
+          "a wider variety of heuristic approaches to safe RL",
+          "to evaluate the transferability of the experimental results"
+        ],
+        "highlightKeywords": [
+          "control plant’s behavior",
+          "wider variety of heuristic approaches",
+          "evaluate the transferability"
+        ],
+        "image": "evidence/P34/P34-Q21.webp",
+        "fullPageImage": "pages/P34/p14.webp",
+        "highlightLines": 9
+      }
+    }
+  ]
+}

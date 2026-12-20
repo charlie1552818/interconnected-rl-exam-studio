@@ -1,0 +1,925 @@
+{
+  "paperId": "P32",
+  "code": "P32",
+  "order": 32,
+  "title": "Learning-Observer-Guided Decentralized Control of State-Unknown Interconnected Systems: Enabling Estimation-Aware Self-Triggered Transmission",
+  "titleZh": "学习观测器引导的状态未知互联系统分散控制：面向估计感知的自触发传输",
+  "authors": "Jiachen Ke, Jian Liu, Bing Hu, Yukang Cui, and Kangkang Sun",
+  "year": 2026,
+  "venue": "IEEE Transactions on Emerging Topics in Computational Intelligence",
+  "venueShort": "TETCI",
+  "volIssuePages": "Vol. 10, No. 3, pp. 2682-2695, June 2026",
+  "doi": "10.1109/TETCI.2026.3670945",
+  "url": "https://ieeexplore.ieee.org/document/11435651/",
+  "pdfFilename": "32 Ke et al. - 2026 - TETCI - Learning-Observer-Guided Decentralized Control of State-Unknown Interconnected Systems.pdf",
+  "pageCount": 14,
+  "tags": [
+    "分散学习观测器",
+    "单评判强化学习",
+    "动态因子自触发传输",
+    "不匹配非线性互联系统",
+    "死区操作",
+    "一致最终有界稳定"
+  ],
+  "summaryZh": "该论文针对含不匹配互联项、部分未知漂移动力学与不可测状态的非线性互联系统，提出了一种基于单评判神经网络强化学习框架的学习观测器引导分散自触发控制算法。作者通过构造标称辅助子系统并借助输出数据设计神经网络辅助分散学习观测器，在无需额外辨识器的前提下同步估计不可测状态与部分未知动力学，同时提出带死区操作的动态因子增强自触发方案 DFSTS，在免除事件触发连续硬件监测的同时扩大释放间隔以节约通信与计算资源。针对单评判网络权值更新，论文引入含指示因子的改进评判学习准则，消除了对初始容许控制策略的严格依赖并仅在自触发时刻更新权值；通过四个定理与严格下界分析证明了观测误差、评判权值逼近误差及互联系统全局状态均满足一致最终有界稳定且严格排除 Zeno 现象，并通过两子系统仿真与对比实验验证了算法的有效性与资源节约优势。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "非线性互联系统 NISs 在电力系统与城市交通系统等大尺度分布工程中的节能与优化需求",
+        "单评判神经网络强化学习简化执行评判结构，但既有工作仍受限于全状态可测假设与初始容许控制要求",
+        "传统观测器依赖精确动力学，现有神经网络学习观测器仅针对单个非线性系统而无法直接部署于多子系统互联对象",
+        "事件触发 ET 依赖硬件持续监测，现有自触发 ST 方案依赖精确状态动力学与静态参数",
+        "三项核心创新：无额外辨识器的分散学习观测器、带死区操作的动态因子增强自触发方案 DFSTS、含指示因子且仅在自触发时刻更新的改进评判学习准则"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P3",
+      "keyPoints": [
+        "连续时间 N 子系统状态未知不匹配非线性互联系统方程式 1、全部向量矩阵维度与范数上界",
+        "Assumption 1：各子系统唯一平衡点 $x_s = 0$、正交条件 $\\varphi_s^\\top(x_s)h_s(x_s) = 0$ 与输入增益列满秩条件 $\\operatorname{rank}(\\varphi_s(x_s)) = m_s < n_s$",
+        "Assumption 2：不匹配互联项 $\\varsigma_s(x)$ 的双层范数上界与统一函数 $F_\\alpha(x_\\alpha) = \\max_{s\\in\\mathcal{M}}\\{F_{s\\alpha}(x_\\alpha)\\}$ 转化式 2",
+        "未知动力学与状态同步估计策略、事件触发不等式 3 与主动预测式自触发规则式 4 的结构差异",
+        "通过 Moore-Penrose 伪逆投影矩阵 $\\bar{\\varphi}_s(x_s)$ 与 Assumption 1 将互联子系统转化为标称辅助子系统 AuS 式 5 至式 6"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P10",
+      "keyPoints": [
+        "辅助子系统局部代价函数式 7、Hamilton 函数式 8、最优实际控制与辅助控制律式 9 及 HJB 方程式 10",
+        "动态因子增强事件触发不等式 11、动态因子 $\\psi_s(t_k^s)$ 构造及不含未知状态的纯输出可执行事件触发不等式 12",
+        "基于可观对 $(C_s, A_s)$ 与 Hurwitz 矩阵 $A_{cs} = A_s - L_s C_s$ 的分散学习观测器式 24 与权值更新律式 25",
+        "单评判神经网络近似式 34 至式 38、Assumption 4、梯度下降镇定补偿项 $\\tilde{\\phi}_s$ 式 40 与带指示因子 $\\tilde{\\Theta}_s(\\hat{x}_s)$ 的改进评判学习准则式 41 至式 43 及 Remark 1",
+        "结合估计状态与比较引理推导的估计感知分散自触发预测函数 DFSTS 与死区终止操作式 59 至式 66 及 Remark 3"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4-P10",
+      "keyPoints": [
+        "Assumption 3 与 Theorem 1：选取 $L = \\sum_{s\\in\\mathcal{M}} V_s^*(x_s)$，利用平均值不等式与分块矩阵 $\\Delta > 0$ 证明事件触发最优控制下原互联系统状态 UUB 稳定",
+        "Theorem 2：构造含状态估计误差二次型与权值误差迹的 Lyapunov 函数 $L_{o,s}$，借助配方法与 $\\rho_s > K_1^s/\\|C_s\\|$ 证明 $\\tilde{x}_s$ 与 $\\tilde{W}_{o,s}$ 均 UUB 稳定",
+        "Theorem 3：构造脉冲型 Lyapunov 函数 $L_{c,s}(t)$，分连续区间 Situation I 与离散跳变 Situation II 的 $\\tilde{\\Theta}_s = 0$ 和 $\\tilde{\\Theta}_s = 1$ 两种子情形，在 $\\chi_s < 4\\omega_s$ 下证明 $x_s$ 与 $\\tilde{W}_{c,s}$ 均 UUB 稳定",
+        "Remark 2：推导自触发间隔严格正下界 $\\varpi_{s,\\min} > 0$ 并在 $\\|\\breve{x}_k^s\\| \\to \\tilde{\\Psi}_s$ 时证明下界趋于正常数，严格排除 Zeno 现象",
+        "Theorem 4：通过比较事件触发间隔严格下界式 65 与自触发间隔式 66 阐明 DFSTS 较 ET 更保守，从而直接继承 UUB 稳定性结论"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P10-P12",
+      "keyPoints": [
+        "两子系统二维不匹配非线性互联仿真对象式 67、Assumptions 1 与 2 数值核验及观测器与控制器全部参数配置",
+        "探测信号 $p_{\\mathrm{noi}}$ 作用 $t \\le 20\\,\\mathrm{s}$、评判权值收敛终值、状态估计误差达标时间 $20.35\\,\\mathrm{s}$ 与 $7.52\\,\\mathrm{s}$ 以及调节时间 $20.59\\,\\mathrm{s}$ 与 $16.84\\,\\mathrm{s}$",
+        "峰值状态幅值 $pm_1, pm_2$ 在 $t \\le 10\\,\\mathrm{s}$ 与 $t > 10\\,\\mathrm{s}$ 阶段的对比变化",
+        "零向量初始权值下改进准则式 41 镇定成功与传统准则文献 [38] 发散的对比验证 Figs. 7 与 8",
+        "Table I 对比时间触发文献 [42]、静态自触发文献 [35] 与 DFSTS 的触发状态数、控制器更新次数与权值更新次数及平均间隔 $\\bar{\\tau}_1 = 0.0277\\,\\mathrm{s}$ 与 $\\bar{\\tau}_2 = 0.0336\\,\\mathrm{s}$"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P10, P12-P13",
+      "keyPoints": [
+        "完整总结分散学习观测器、动态因子增强事件触发与纯软件死区自触发 DFSTS、改进单评判网络及闭环 UUB 稳定性成果",
+        "Remark 4 与 Section VI 明确指出的算法局限：未充分考虑外部扰动、传感器或执行器故障以及固有全状态约束的影响",
+        "明确提出的三大后续研究方向：引入障碍函数处理状态约束、结合先进抗干扰技术抑制外部扰动、引入主动容错处置方法应对传感器与执行器故障"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P32-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文 Section I 对单评判神经网络强化学习、观测器与传输机制既有文献的梳理，下列哪一项准确概括了已有方法在状态未知非线性互联系统控制中面临的核心技术障碍？",
+      "options": [
+        {
+          "key": "A",
+          "text": "现有单评判神经网络控制方案大多建立在系统状态完全已知的前提下，且要求合理选取初始评判权值以生成初始容许控制信号，否则目标系统状态可能无法按预期镇定"
+        },
+        {
+          "key": "B",
+          "text": "传统观测器能够在完全未知系统非线性动力学时直接依据输出数据构造，而现有神经网络学习观测器已能直接部署于多子系统不匹配互联对象"
+        },
+        {
+          "key": "C",
+          "text": "事件触发机制仅需纯软件预测下一次传输时刻而不需要持续监测，自触发机制则必须依赖嵌入式硬件实时监测触发不等式"
+        },
+        {
+          "key": "D",
+          "text": "现有自触发方案已经同时消除了对精确状态、精确动力学以及静态配置参数的依赖，仅存在通信延迟问题"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 1 页至第 2 页 Section I 逐项指出了既有研究的技术障碍：第一，文献 [12] 至 [14] 中的单评判神经网络强化学习控制方案均基于系统状态完全已知的前提，但实际环境存在外部扰动与异常值导致难以获取精确状态，同时单评判网络的初始权值必须合理选择以产生初始容许控制信号，若初始权值选取不当则无法稳定系统状态，因此选项 A 正确。第二，第 2 页指出传统观测器 [19] 至 [21] 直接由目标系统已知动力学构造，面对动力学未知系统失效，且现有神经网络学习观测器 [22] 至 [24] 仅针对单个非线性系统设计，无法直接用于由多个子系统构成的非线性互联系统，故选项 B 错误。第三，事件触发机制 [25] 至 [29] 恰恰需要嵌入式硬件持续监测触发不等式，而自触发机制 [33] 才是纯软件预测下一传输时刻，选项 C 把两者特征完全颠倒。第四，第 2 页明确说明现有自触发方案 [34] 至 [36] 的预测规则不仅依赖精确的系统状态与动力学，还依赖静态配置参数，故选项 D 错误。",
+      "keyTakeaway": "既有研究同时受限于全状态可测前提、初始容许控制要求、传统与单体学习观测器的模型或尺度限制、事件触发硬件监测负担以及自触发的精确状态与静态参数依赖。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "Apparently, the aforementioned reinforcement learning-enhanced control schemes were developed on basis of the completely known system state. Nevertheless, it is tough to obtain the utterly accurate knowledge of state information in real-world environment with the external disturbances and outliers [15], [16], [17]. It is noteworthy that the initial weight of critic-sole NN demands to be approximately selected so as to generate the initial admissible control signal. When the critic weight is irrationally determined, the targeted system state may not be stabilized in a desire manner.",
+        "highlightAnchors": [
+          "developed on basis of the completely known",
+          "generate the initial admissible control signal",
+          "stabilized in a desire manner"
+        ],
+        "highlightKeywords": [
+          "completely known system state",
+          "initial admissible control signal",
+          "critic weight is irrationally determined"
+        ],
+        "image": "evidence/P32/P32-Q01.webp",
+        "fullPageImage": "pages/P32/p01.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P32-Q02",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "论文第 2 页 Section I 末尾归纳了三项主要创新点。关于这些创新点相对于既有文献的明确改进，下列说法完全正确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "分散学习观测器仍需外加独立辨识器才能重构未知动力学，但不再需要任何输出测量信号"
+        },
+        {
+          "key": "B",
+          "text": "所提分散学习观测器针对不匹配互联非线性系统设计，可在不引入额外辨识器的情况下同步重构不可测状态与部分未知动力学，区别于仅面向单一系统的学习观测器 [22] 至 [24] 及 [37]"
+        },
+        {
+          "key": "C",
+          "text": "改进的评判学习准则在每个采样步持续更新权值以消除初始容许控制要求，与 [11]、[40]、[41] 保持相同的连续更新方式"
+        },
+        {
+          "key": "D",
+          "text": "动态因子增强自触发方案 DFSTS 通过静态固定阈值缩短释放间隔，从而提高通信频率与控制精度"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 2 页 Section I 列出了三项核心创新：其一，针对具有不匹配互联项的非线性互联系统提出分散学习观测器，无需额外辨识器即可依据输出数据同步重构不可测状态与部分未知动力学，既克服了文献 [19] 至 [21] 依赖精确动力学的限制，也克服了文献 [22] 至 [24] 与 [37] 仅针对单一系统的局限，因此选项 B 正确而选项 A 错误。其二，提出带死区操作的动态因子增强自触发方案 DFSTS，免除事件触发策略 [25] 至 [28] 的连续监测与精确状态动力学依赖，并借助动态因子与死区操作的联合作用获得更大的释放间隔，相比静态参数自触发方案 [34] 至 [36] 更有效节约通信与计算资源，选项 D 与之相反。其三，引入含指示因子的改进评判学习准则以消除 [10]、[38]、[39] 对初始容许控制信号的严格要求，同时依托 DFSTS 使评判权值仅在自触发时刻更新，对比 [11]、[40]、[41] 中的连续权值更新能够有效降低能耗与计算开销，因此选项 C 错误。",
+      "keyTakeaway": "三项创新分别对应无额外辨识器的分散学习观测器、带动态因子与死区的估计感知自触发 DFSTS 以及带指示因子且按自触发瞬间更新的单评判学习准则。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Distinctive Innovations",
+        "verbatimQuote": "1) The observer models in [19], [20], [21] can efficaciously estimate the actual state, while the precise system dynamics is requisite. In response to this constraint, a decentralized learning observer is proposed for NISs with mismatched interconnection. In the devised observer, the unavailable state and partially unknown dynamics are concurrently reconstructed without the extra identifier. In contrast to the learning observer for a simple system in [22], [23], [24], [37], the constructed decentralized learning observer can be deployed for large-scale practical engineering.",
+        "highlightAnchors": [
+          "observer is proposed for NISs with mismatched",
+          "unavailable state and partially unknown dynamics are",
+          "deployed for large-scale practical engineering"
+        ],
+        "highlightKeywords": [
+          "mismatched interconnection",
+          "concurrently reconstructed without the extra identifier",
+          "large-scale practical engineering"
+        ],
+        "image": "evidence/P32/P32-Q02.webp",
+        "fullPageImage": "pages/P32/p02.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P32-Q03",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "请结合论文 Section I 的论述，系统剖析既有非线性互联系统强化学习控制在状态与动力学获取、观测器扩展、网络传输资源调度以及单评判网络学习四方面存在的具体瓶颈，并说明该论文的三项创新如何形成闭环应对方案。",
+      "answer": "既有文献存在四重相互耦合的技术瓶颈：1. 单评判 RL 方案 [12] 至 [14] 依赖全状态精确已知且要求合理选取初始权值以生成初始容许控制信号；2. 传统观测器 [19] 至 [21] 依赖精确系统动力学，而现有神经网络学习观测器 [22] 至 [24] 与 [37] 仅针对单体系统，无法直接部署于多子系统不匹配互联系统；3. 事件触发 ET 方案 [25] 至 [29] 需要嵌入式硬件对事件触发不等式进行持续监测，增加硬件实现难度与经济开销；4. 现有自触发 ST 方案 [34] 至 [36] 虽然为纯软件预测，但依赖精确系统状态、精确动力学与静态配置参数。针对上述四重瓶颈，论文三项创新构成完整闭环：用无额外辨识器的分散学习观测器同步重构各子系统不可测状态与部分未知漂移动力学；用带死区操作的动态因子增强自触发方案 DFSTS 替代连续硬件监测并基于估计状态与动态因子扩大释放间隔；用含指示因子的改进单评判学习准则消除初始容许控制限制并仅在自触发时刻更新评判权值。",
+      "explanation": "步骤 1：梳理四类既有技术瓶颈及其根源。\n1. 状态可测性与初始容许控制瓶颈：在电力系统、城市交通系统等大尺度分布工程对象中，单评判神经网络架构相比执行评判双网络降低了计算复杂度并避免了重复逼近，但文献 [12] 至 [14] 仍假定系统状态完全已知。实际工程中存在外部扰动与测量异常值 [15] 至 [17]，难以直接获取完整精确状态；同时传统单评判网络学习法则 [10]、[38]、[39] 要求初始权值必须合理选择以生成初始容许控制，若初始权值选择不当则系统状态可能失稳。\n2. 观测器模型依赖与规模扩展瓶颈：常规观测器 [19] 至 [21] 直接按被控对象精确动力学方程构造，一旦系统非线性漂移动力学未知即无法构造；尽管神经网络学习观测器 [22] 至 [24]、[37] 能同时重构状态与未知动力学，但仅适用于单一非线性系统，无法直接处理由多个子系统通过不匹配互联项耦合而成的非线性互联系统 NISs。\n3. 事件触发硬件持续监测瓶颈：事件触发 ET 策略 [25] 至 [29]、[31]、[32] 虽可通过零阶保持 ZOH [30] 实现非周期传输，但必须在整个连续时间轴上持续监测信号变化是否超过阈值，这需要专用嵌入式硬件监测设备，提升了工程部署难度与资金支出。\n4. 既有自触发预测的精确模型与静态参数瓶颈：自触发 ST 方案 [33] 至 [36] 借助纯软件规则预测下一传输时刻而省去了持续监测，但其预测函数依赖精确的系统状态、精确的系统动力学模型以及静态固定参数，既无法用于状态与动力学同时未知的对象，也难以根据闭环运行状态动态放大触发间隔。\n\n步骤 2：阐明三项核心创新的闭环协同机制。\n1. 创新一：设计面向不匹配互联系统的神经网络辅助分散学习观测器，仅依据局部可测输出同步重构不可测状态 $\\hat{x}_s$ 与部分未知漂移动力学 $\\hat{\\xi}_s(\\hat{x}_s)$，省去额外辨识器模块，并将单体学习观测器拓展为适合大尺度工程部署的分散式结构。\n2. 创新二：构造带死区操作的动态因子增强自触发方案 DFSTS，以估计状态与观测器重构的动力学界取代精确状态和精确动力学，以纯软件主动预测取代 ET 硬件持续监测，同时结合动态因子 $\\psi_s(t_k^s)$ 与死区终止机制 $\\|\\hat{x}_s\\| \\le \\tilde{\\Psi}_s$ 进一步增大触发间隔、压缩通信与计算负荷。\n3. 创新三：在单评判网络中引入含指示因子的镇定补偿项 $\\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s$，放宽对初始容许控制信号的硬性前提；同时将评判权值更新与 DFSTS 绑定，使权值仅在自触发时刻非周期更新，避免 [11]、[40]、[41] 连续更新带来的高计算与高能耗负担。\n三者首尾衔接：分散学习观测器提供状态与动力学估计，DFSTS 基于估计值规划通信与控制更新时刻，改进单评判网络在自触发时刻完成免初始容许控制的在线优化，最终实现状态未知不匹配互联系统的资源高效分散镇定。",
+      "keyTakeaway": "该论文的架构逻辑是用分散学习观测器解决不可测与未知动力学，用估计感知 DFSTS 解决硬件监测与静态保守间隔，用指示因子单评判非周期更新解决初始容许控制与连续计算开销。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Distinctive Innovations (DFSTS)",
+        "verbatimQuote": "2) To alleviate the burdens of communication, computation and energy, we present a novel dynamic factor-enhanced ST scheme (DFSTS) with dead-zone operation. Different from the ET strategies in [25], [26], [27], [28], the proposed DFSTS removes the dependency on continuous monitoring for ET condition and eliminates the requirement for accurate system states and dynamics. Furthermore, the conjoint adoption of dynamic factor and dead-zone operation induces the larger triggered interval, which indicates that the computation and communication resources are economized more effectively in comparison with static parameter-based ST schemes in [34], [35], [36].",
+        "highlightAnchors": [
+          "proposed DFSTS removes the dependency on",
+          "conjoint adoption of dynamic factor and",
+          "economized more effectively in comparison with"
+        ],
+        "highlightKeywords": [
+          "dynamic factor-enhanced ST scheme (DFSTS) with dead-zone operation",
+          "removes the dependency on continuous monitoring",
+          "induces the larger triggered interval"
+        ],
+        "image": "evidence/P32/P32-Q03.webp",
+        "fullPageImage": "pages/P32/p02.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P32-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "考虑论文 Section II 中状态未知非线性互联系统式 1 与 Assumption 1，关于第 $s$ 个子系统的动力学结构、不匹配特征及 Assumption 1 所含条件，下列哪一项表述完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "第 $s$ 个子系统输入增益矩阵 $\\varphi_s(x_s) \\in \\mathbb{R}^{n_s \\times m_s}$ 与互联增益矩阵 $h_s(x_s) \\in \\mathbb{R}^{n_s \\times q_s}$ 满足 $h_s(x_s) \\neq \\varphi_s(x_s)$ 且范数有界，Assumption 1 假定唯一平衡状态为 $x_s = 0$，且满足正交条件 $\\varphi_s^\\top(x_s)h_s(x_s) = 0$ 与列满秩条件 $\\operatorname{rank}(\\varphi_s(x_s)) = m_s$，其中 $m_s < n_s$"
+        },
+        {
+          "key": "B",
+          "text": "漂移动力学 $\\xi_s(x_s)$ 完全精确已知，而输入增益矩阵 $\\varphi_s(x_s)$ 与输出矩阵 $C_s$ 未知，且 Assumption 1 要求 $\\operatorname{rank}(\\varphi_s(x_s)) = n_s$"
+        },
+        {
+          "key": "C",
+          "text": "不匹配条件定义为 $h_s(x_s) = \\varphi_s(x_s)$，Assumption 1 要求 $\\varphi_s^\\top(x_s)h_s(x_s) = I_{m_s}$ 且允许子系统存在多个非零平衡点"
+        },
+        {
+          "key": "D",
+          "text": "输出方程为 $y_s(t) = C_s x(t)$ 即每个子系统均可直接测量互联系统的全局状态向量 $x(t)$，且 $m_s > n_s$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "根据论文第 2 页至第 3 页 Section II，状态未知非线性互联系统由 $N$ 个子系统构成，第 $s \\in \\mathcal{M} \\triangleq \\{1, 2, \\dots, N\\}$ 个子系统式 1 为 $\\dot{x}_s(t) = \\xi_s(x_s(t)) + \\varphi_s(x_s(t))u_s(t) + h_s(x_s(t))\\varsigma_s(x(t))$ 与 $y_s(t) = C_s x_s(t)$，其中 $x_s \\in \\mathbb{R}^{n_s}$ 为未知状态，$u_s \\in \\mathbb{R}^{m_s}$ 为控制输入，$y_s \\in \\mathbb{R}^{l_s}$ 为局部测量输出，$\\xi_s(x_s)$ 为未知漂移动力学且 $\\xi_s(0) = 0$，$h_s(x_s) \\neq \\varphi_s(x_s)$ 表示不匹配情形，且 $\\|\\varphi_s(\\cdot)\\| \\le b_{\\varphi s}$、$\\|h_s(\\cdot)\\| \\le b_{hs}$。第 3 页 Assumption 1 明确假定：对任意 $s \\in \\mathcal{M}$，第 $s$ 个子系统的唯一平衡状态向量为 $x_s = 0$，并且 $\\varphi_s^\\top(x_s)h_s(x_s) = 0$ 以及 $\\operatorname{rank}(\\varphi_s(x_s)) = m_s$ 与 $m_s < n_s$ 成立。因此选项 A 完全正确。选项 B 颠倒了已知与未知项并写错了秩条件；选项 C 与不匹配定义、正交条件和唯一平衡点假定全部相悖；选项 D 错把局部测量输出写成全局状态测量且弄反了 $m_s$ 与 $n_s$ 的大小关系。",
+      "keyTakeaway": "系统式 1 的核心结构是漂移动力学 $\\xi_s(x_s)$ 与状态 $x_s$ 未知、互联项不匹配 $h_s \\neq \\varphi_s$，而 Assumption 1 的列满秩与正交条件 $\\varphi_s^\\top h_s = 0$ 直接服务于辅助子系统的投影化简。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Assumption 1",
+        "verbatimQuote": "In order to ease the notation, we will omit the time symbol t in the sequel. Additionally, the following basic assumptions [4], [42], [43] for NISs (1) are presented. Assumption 1: For ∀s ∈ M, the solitary equilibrium state vector of the sth subsystem is assumed as xs = 0. Moreover, φT s (xs)hs(xs) = 0 and rank(φs(xs)) = ms (ms < ns) hold.",
+        "highlightAnchors": [
+          "the following basic assumptions",
+          "solitary equilibrium state vector of the",
+          "sth subsystem is assumed as"
+        ],
+        "highlightKeywords": [
+          "solitary equilibrium state vector",
+          "Assumption 1"
+        ],
+        "image": "evidence/P32/P32-Q04.webp",
+        "fullPageImage": "pages/P32/p03.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P32-Q05",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 3 页 Section II 中 Assumption 2 的不匹配互联项有界转化式 2，以及事件触发不等式 3 与自触发预测规则式 4 的核心区别，下列哪一项表述准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Assumption 2 定义 $F_\\alpha(x_\\alpha) = \\min_{s\\in\\mathcal{M}}\\{F_{s\\alpha}(x_\\alpha)\\}$ 并要求系数 $c_{s\\alpha} \\le \\eta_{s\\alpha} F_{s\\alpha}(x_\\alpha)/F_\\alpha(x_\\alpha)$，同时自触发规则式 4 需要依赖 $t > t_k^s$ 时刻的实时状态来监测触发误差"
+        },
+        {
+          "key": "B",
+          "text": "Assumption 2 定义 $F_\\alpha(x_\\alpha) = \\max_{s\\in\\mathcal{M}}\\{F_{s\\alpha}(x_\\alpha)\\}$ 并取 $c_{s\\alpha} \\ge \\eta_{s\\alpha} F_{s\\alpha}(x_\\alpha)/F_\\alpha(x_\\alpha) \\ge 0$ 以得到统一上界 $\\|\\varsigma_s(x)\\| \\le \\sum_{\\alpha\\in\\mathcal{M}} c_{s\\alpha} F_\\alpha(x_\\alpha)$；自触发规则式 4 为 $t_{k+1}^s = t_k^s + \\varpi_s(t_k^s)$，预测函数 $\\varpi_s(t_k^s)$ 仅依赖 $t_k^s$ 时刻信息主动计算下一次触发时刻，从而解除对事件触发不等式 3 的连续监测限制"
+        },
+        {
+          "key": "C",
+          "text": "Assumption 2 要求 $\\varsigma_s(x)$ 仅与该子系统状态 $x_s$ 有关而与其余子系统状态 $x_\\alpha$ 无关，且事件触发规则式 3 在 $t_{k+1}^s$ 时刻满足 $\\|e_{s,k}(t)\\|^2 < e_{s,T}(t_k^s)$"
+        },
+        {
+          "key": "D",
+          "text": "自触发预测规则式 4 必须将 $\\varpi_s(t_k^s)$ 设为全局固定采样周期，因而与时间触发机制在通信模式上完全等价"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 3 页 Assumption 2 假定对所有 $s \\in \\mathcal{M}$，不匹配互联函数满足 $\\|\\varsigma_s(x)\\| \\le \\sum_{\\alpha \\in \\mathcal{M}} \\eta_{s\\alpha} F_{s\\alpha}(x_\\alpha)$，其中 $\\eta_{s\\alpha} \\ge 0$，$F_{s\\alpha}(x_\\alpha)$ 为正定函数且 $\\varsigma_s(0) = 0$、$F_{s\\alpha}(0) = 0$。通过定义按列取最大值的统一函数 $F_\\alpha(x_\\alpha) = \\max_{s \\in \\mathcal{M}}\\{F_{s\\alpha}(x_\\alpha)\\}$ 并选取参数 $c_{s\\alpha} \\ge \\frac{\\eta_{s\\alpha} F_{s\\alpha}(x_\\alpha)}{F_\\alpha(x_\\alpha)} \\ge 0$，可将上述上界改写为式 2：$\\|\\varsigma_s(x)\\| \\le \\sum_{\\alpha \\in \\mathcal{M}} c_{s\\alpha} F_\\alpha(x_\\alpha)$。在传输策略对比方面，事件触发规则式 3 定义为 $t_{k+1}^s = \\inf\\{t > t_k^s : \\|e_{s,k}(t)\\|^2 > e_{s,T}(t_k^s)\\}$，需嵌入式硬件持续监视；而自触发预测规则式 4 写作 $t_{k+1}^s = t_k^s + \\varpi_s(t_k^s)$，其中 $\\varpi_s(t_k^s)$ 仅依赖 $t_k^s$ 时刻信息主动算出下一触发时刻，从而解除连续监测要求。故选项 B 正确。选项 A 把最大值误为最小值且弄反了不等号与信息依赖时刻；选项 C 忽略了互联耦合且把事件触发越界方向写反；选项 D 错将依赖 $t_k^s$ 时刻动态信息的非周期预测函数等同于固定周期时间触发。",
+      "keyTakeaway": "Assumption 2 利用统一函数 $F_\\alpha(x_\\alpha)$ 将耦合上界规整为便于分块矩阵处理的系数形式，而自触发规则式 4 的核心是用仅含 $t_k^s$ 信息的预测函数 $\\varpi_s(t_k^s)$ 替代连续监测式 3。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · ST Transmission Strategy",
+        "verbatimQuote": "However, the continuous surveillance for ET condition (3) is required by the embedded hardware equipment. To conquer this obstacle, the ST prediction rule for the sth AuS is proposed as follows: ts k+1 = ts k + ϖs(ts k) (4) where ϖs(ts k) denotes the designed prediction function only related to the information at the moment ts k. In ST transmission strategy, the triggered moment can be computed in an active pattern according to the prediction rule (4), which relaxes the constraint of continuously monitoring ET condition (3).",
+        "highlightAnchors": [
+          "continuous surveillance for ET condition",
+          "computed in an active pattern according to",
+          "relaxes the constraint of continuously monitoring"
+        ],
+        "highlightKeywords": [
+          "embedded hardware equipment",
+          "only related to the information at the moment",
+          "relaxes the constraint of continuously monitoring"
+        ],
+        "image": "evidence/P32/P32-Q05.webp",
+        "fullPageImage": "pages/P32/p03.webp",
+        "highlightLines": 15
+      }
+    },
+    {
+      "id": "P32-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "针对状态未知不匹配非线性互联系统式 1，请完整推导论文 Section II 与 Section III 如何基于 Assumption 1、Assumption 2 与 Moore-Penrose 伪逆构造标称辅助子系统 AuS 式 5 并化简为式 6，说明虚拟辅助控制输入 $v_s$ 的物理与数学作用，并阐明采用间接分解方案的原因。",
+      "answer": "第一步，借助 Assumption 2 的最大值统一变换 $F_\\alpha(x_\\alpha) = \\max_{s\\in\\mathcal{M}}\\{F_{s\\alpha}(x_\\alpha)\\}$ 与 $c_{s\\alpha} \\ge \\eta_{s\\alpha} F_{s\\alpha}(x_\\alpha)/F_\\alpha(x_\\alpha) \\ge 0$，将不匹配互联上界统一为式 2：$\\|\\varsigma_s(x)\\| \\le \\sum_{\\alpha\\in\\mathcal{M}} c_{s\\alpha} F_\\alpha(x_\\alpha)$，使各子系统局部代价仅需引入自身的 $F_s^2(x_s)$。第二步，构造带投影矩阵 $\\bar{\\varphi}_s(x_s) = I_{n_s} - \\varphi_s(x_s)\\varphi_s^\\dagger(x_s)$ 与虚拟辅助控制 $v_s \\in \\mathbb{R}^{q_s}$ 的辅助子系统式 5；由 Assumption 1 的列满秩条件 $\\operatorname{rank}(\\varphi_s(x_s)) = m_s$ 得左伪逆闭式表达 $\\varphi_s^\\dagger(x_s) = (\\varphi_s^\\top(x_s)\\varphi_s(x_s))^{-1}\\varphi_s^\\top(x_s)$，再结合正交条件 $\\varphi_s^\\top(x_s)h_s(x_s) = 0$ 严格推出 $\\varphi_s^\\dagger(x_s)h_s(x_s) = 0$ 与 $\\bar{\\varphi}_s(x_s)h_s(x_s) = h_s(x_s)$，从而将式 5 化简为解耦辅助子系统式 6：$\\dot{x}_s = \\xi_s(x_s) + \\varphi_s(x_s)u_s + h_s(x_s)v_s$，$y_s = C_s x_s$。第三步，$v_s$ 不对应实际物理执行器，其在数学上承担补偿不匹配互联项 $\\varsigma_s(x)$ 影响的虚构优化变量角色，通过间接分解将全局不匹配互联控制难题转化为 $N$ 个仅依赖局部输出 $y_s$ 与互联上界信息 $F_s(x_s)$ 的独立最优控制子问题。",
+      "explanation": "步骤 1：不匹配互联系统建模与间接分解动机。\n原状态未知非线性互联系统式 1 为：\n$$\\dot{x}_s = \\xi_s(x_s) + \\varphi_s(x_s)u_s + h_s(x_s)\\varsigma_s(x), \\quad y_s = C_s x_s, \\quad s \\in \\mathcal{M} = \\{1, 2, \\dots, N\\}$$\n由于同时存在不匹配互联项 $h_s(x_s)\\varsigma_s(x)$ 且 $h_s(x_s) \\neq \\varphi_s(x_s)$、部分未知漂移动力学 $\\xi_s(x_s)$ 以及不可测状态 $x_s$，无法通过一步直接法求得分散镇定控制器。因此论文采取间接方案，构造一组解耦的辅助子系统 AuSs，将整个非线性互联系统的分散控制问题转化为为 $N$ 个辅助子系统分别设计局部最优控制器的问题；在这一框架下，各子系统输入仅依赖自身测量输出 $y_s$ 及互联上界信息 $F_s(x_s)$，避开了对全局状态互联项的直接处理。\n\n步骤 2：Assumption 2 互联上界不等式的严格转化证明。\n由 Assumption 2，互联项满足：\n$$\\|\\varsigma_s(x)\\| \\le \\sum_{\\alpha \\in \\mathcal{M}} \\eta_{s\\alpha} F_{s\\alpha}(x_\\alpha)$$\n其中 $\\eta_{s\\alpha} \\ge 0$，$F_{s\\alpha}(x_\\alpha)$ 正定且满足 $\\varsigma_s(0) = 0$、$F_{s\\alpha}(0) = 0$。令 $F_\\alpha(x_\\alpha) = \\max_{s \\in \\mathcal{M}}\\{F_{s\\alpha}(x_\\alpha)\\}$，显然对任意 $s \\in \\mathcal{M}$ 当 $x_\\alpha \\neq 0$ 时有 $0 < F_{s\\alpha}(x_\\alpha) \\le F_\\alpha(x_\\alpha)$，从而可选取给定常数 $c_{s\\alpha}$ 满足：\n$$c_{s\\alpha} \\ge \\frac{\\eta_{s\\alpha} F_{s\\alpha}(x_\\alpha)}{F_\\alpha(x_\\alpha)} \\ge 0$$\n两边同乘 $F_\\alpha(x_\\alpha) \\ge 0$ 得 $\\eta_{s\\alpha} F_{s\\alpha}(x_\\alpha) \\le c_{s\\alpha} F_\\alpha(x_\\alpha)$，对 $\\alpha \\in \\mathcal{M}$ 求和即得式 2：\n$$\\|\\varsigma_s(x)\\| \\le \\sum_{\\alpha \\in \\mathcal{M}} c_{s\\alpha} F_\\alpha(x_\\alpha)$$\n当 $x_\\alpha = 0$ 时两端均为 $0$，不等式依然成立。由此每个子系统仅对应唯一标量正定函数 $F_s(x_s)$，可直接写入局部代价函数。\n\n步骤 3：利用 Moore-Penrose 伪逆与 Assumption 1 由式 5 推导式 6。\n针对第 $s$ 个互联子系统，引入虚拟辅助控制信号 $v_s \\in \\mathbb{R}^{q_s}$ 与正交补投影矩阵 $\\bar{\\varphi}_s(x_s) = I_{n_s} - \\varphi_s(x_s)\\varphi_s^\\dagger(x_s)$，构造辅助子系统式 5：\n$$\\begin{cases} \\dot{x}_s = \\xi_s(x_s) + \\varphi_s(x_s)u_s + \\bar{\\varphi}_s(x_s)h_s(x_s)v_s \\\\ y_s = C_s x_s \\end{cases}$$\n其中 $\\varphi_s^\\dagger(x_s)$ 表示 $\\varphi_s(x_s)$ 的 Moore-Penrose 伪逆。由 Assumption 1 可知 $\\operatorname{rank}(\\varphi_s(x_s)) = m_s$ 且 $m_s < n_s$，即 $\\varphi_s(x_s) \\in \\mathbb{R}^{n_s \\times m_s}$ 列满秩，因此对称矩阵 $\\varphi_s^\\top(x_s)\\varphi_s(x_s) \\in \\mathbb{R}^{m_s \\times m_s}$ 可逆，Moore-Penrose 伪逆具有显式左逆公式：\n$$\\varphi_s^\\dagger(x_s) = \\left(\\varphi_s^\\top(x_s)\\varphi_s(x_s)\\right)^{-1}\\varphi_s^\\top(x_s)$$\n右乘 $h_s(x_s)$ 并代入 Assumption 1 的正交条件 $\\varphi_s^\\top(x_s)h_s(x_s) = 0$，可得：\n$$\\varphi_s^\\dagger(x_s)h_s(x_s) = \\left(\\varphi_s^\\top(x_s)\\varphi_s(x_s)\\right)^{-1}\\underbrace{\\varphi_s^\\top(x_s)h_s(x_s)}_{0} = 0$$\n将上式代入投影项 $\\bar{\\varphi}_s(x_s)h_s(x_s)$：\n$$\\bar{\\varphi}_s(x_s)h_s(x_s) = \\left(I_{n_s} - \\varphi_s(x_s)\\varphi_s^\\dagger(x_s)\\right)h_s(x_s) = h_s(x_s) - \\varphi_s(x_s)\\cdot 0 = h_s(x_s)$$\n因此式 5 严格化简为第 $s$ 个标称辅助子系统式 6：\n$$\\begin{cases} \\dot{x}_s = \\xi_s(x_s) + \\varphi_s(x_s)u_s + h_s(x_s)v_s \\\\ y_s = C_s x_s \\end{cases}$$\n\n步骤 4：辅助控制 $v_s$ 的作用与实现衔接。\n虽然 $v_s$ 并不对应原物理系统中的执行器，但在优化构造中与不匹配通道矩阵 $h_s(x_s)$ 相乘，使最优值函数 $V_s^*(x_s)$ 通过 HJB 方程携带对不匹配方向 $h_s(x_s)$ 的能量约束，并在后续 Theorem 1 稳定性证明中通过最优辅助控制 $v_s^*(x_s)$ 吸收互联项 $-2\\mu_s v_s^{*\\top}(x_s)\\varsigma_s(x)$ 的耦合影响。实际施加于原互联系统式 1 的物理控制律仅包含分散控制信号 $u_s$，而 $\\xi_s(x_s)$ 与 $x_s$ 在线由学习观测器的估计值 $\\hat{\\xi}_s(\\hat{x}_s)$ 与 $\\hat{x}_s$ 替代。",
+      "keyTakeaway": "列满秩与正交条件 $\\varphi_s^\\top h_s = 0$ 是使伪逆投影项 $\\bar{\\varphi}_s h_s$ 精确退化为 $h_s$ 的数学关键，而虚拟控制 $v_s$ 则将不匹配互联的稳定性补偿转化为局部最优控制问题。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Auxiliary Subsystem Construction",
+        "verbatimQuote": "where vs ∈ Rqs is an auxiliary control signal to compensate the impacts of mismatched interconnection ςs(x) even though it not corresponds to a physical actuator; ¯φs(xs) = Ins − φs(xs)φ† s(xs) with Ins and φ† s(xs) denoting the ns × ns-dimensional identity matrix and the Moore-Penrose pseudo inverse of φs(xs), respectively.",
+        "highlightAnchors": [
+          "is an auxiliary control signal to",
+          "even though it not corresponds to a physical",
+          "Moore-Penrose pseudo inverse of"
+        ],
+        "highlightKeywords": [
+          "auxiliary control signal",
+          "mismatched interconnection",
+          "Moore-Penrose pseudo inverse"
+        ],
+        "image": "evidence/P32/P32-Q06.webp",
+        "fullPageImage": "pages/P32/p03.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P32-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 4 页 Section III 提出的动态因子增强事件触发不等式 11、动态因子 $\\psi_s(t_k^s)$ 以及纯输出可执行事件触发不等式 12，下列哪一项表述正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "动态因子 $\\psi_s(t_k^s) = \\bar{\\psi}_s(1 - \\mathrm{e}^{-\\varrho_s\\|\\Upsilon_s(t_k^s)\\|})$ 取值区间为 $(0, \\bar{\\psi}_s)$，其中 $\\bar{\\psi}_s > 0$ 为抬高阈值 $e_{s,T}(t_k^s)$ 的上界常数，$\\varrho_s > 0$ 控制调节灵敏度；由于触发误差 $e_{s,k}(t) = \\breve{x}_k^s - x_s(t)$ 含未知状态 $x_s$ 而无法直接使用，论文进一步导出不含未知状态的可执行事件触发不等式 $\\|e_{s,k}^y(t)\\|^2 = \\|C_s e_{s,k}(t)\\|^2 \\le \\|C_s\\|^2 e_{s,T}(t_k^s)$"
+        },
+        {
+          "key": "B",
+          "text": "动态因子 $\\psi_s(t_k^s)$ 在触发区间 $t \\in [t_k^s, t_{k+1}^s)$ 内连续随时间衰减至负数，以强制缩小阈值 $e_{s,T}(t_k^s)$"
+        },
+        {
+          "key": "C",
+          "text": "参数 $\\tilde{\\delta}_s$ 定义为 $\\tilde{\\delta}_s = \\theta_s \\lambda_s$，且可执行不等式 12 中的输出触发误差定义为 $e_{s,k}^y(t) = y_s(t) - \\hat{x}_s(t)$"
+        },
+        {
+          "key": "D",
+          "text": "阈值 $e_{s,T}(t_k^s)$ 的分母仅包含 $\\vartheta_s K_{u^*s}^2$ 一项，与辅助控制 Lipschitz 常数 $K_{v^*s}$ 及矩阵 $Q_{cs}$ 最大特征值无关"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 4 页给出动态因子增强事件触发不等式 11：$\\|e_{s,k}(t)\\|^2 \\le \\frac{\\tilde{\\delta}_s \\lambda_{\\min}(Q_s)\\|C_s \\breve{x}_k^s\\|^2 + \\psi_s(t_k^s)}{2\\vartheta_s K_{u^*s}^2 + 2\\mu_s K_{v^*s}^2 + \\frac{\\tilde{\\delta}_s}{\\lambda_s}\\lambda_{\\max}(Q_{cs})} \\triangleq e_{s,T}(t_k^s)$，其中 $e_{s,k}(t) = \\breve{x}_k^s - x_s(t)$，$\\breve{x}_k^s = \\hat{x}_s(t_k^s)$，$\\tilde{\\delta}_s = (1 - \\theta_s)(1 - \\lambda_s)$ 且 $\\theta_s, \\lambda_s \\in (0, 1)$。动态因子为 $\\psi_s(t_k^s) = \\bar{\\psi}_s(1 - \\mathrm{e}^{-\\varrho_s\\|\\Upsilon_s(t_k^s)\\|}) \\in (0, \\bar{\\psi}_s)$，在区间 $[t_k^s, t_{k+1}^s)$ 内由零阶保持维持常值，且 $\\bar{\\psi}_s > 0$ 为上界以抬高阈值 $e_{s,T}(t_k^s)$，$\\varrho_s > 0$ 决定调节灵敏度。针对 $e_{s,k}(t)$ 包含未知状态 $x_s$ 导致式 11 无法直接在线判定的问题，论文利用输出误差 $e_{s,k}^y(t) = C_s \\breve{x}_k^s - y_s(t) = C_s e_{s,k}(t)$ 给出可执行不等式 12：$\\|e_{s,k}^y(t)\\|^2 = \\|C_s e_{s,k}(t)\\|^2 \\le \\|C_s\\|^2 e_{s,T}(t_k^s)$。故选项 A 正确。选项 B 与 $\\psi_s(t_k^s) \\in (0, \\bar{\\psi}_s)$ 且区间内零阶保持不变相违背；选项 C 写错了 $\\tilde{\\delta}_s$ 与 $e_{s,k}^y(t)$ 的定义；选项 D 遗漏了分母中 $2\\mu_s K_{v^*s}^2$、$\\frac{\\tilde{\\delta}_s}{\\lambda_s}\\lambda_{\\max}(Q_{cs})$ 以及系数 $2$。",
+      "keyTakeaway": "动态因子 $\\psi_s(t_k^s) \\in (0, \\bar{\\psi}_s)$ 主动抬高触发阈值 $e_{s,T}(t_k^s)$，而纯输出不等式 12 通过左乘输出矩阵 $C_s$ 消去了不可测状态 $x_s$ 的显式出现。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III · Dynamic Factor-Boosted ET Scheme",
+        "verbatimQuote": "¯ψs > 0 represents the upper bound of ψs(ts k) to increase the threshold es,T (ts k); ϱs > 0 is a prescribed constant, which determines the sensitivity in adjusting ψs(ts k). Resulting from the unknown state xs existed in es,k(t), the ET condition (11) cannot be immediately employed. Although ST transmission strategy is the design objective of this paper, we also deduce the following implementable ET condition without containing the unknown state xs:",
+        "highlightAnchors": [
+          "represents the upper bound of",
+          "which determines the sensitivity in adjusting",
+          "deduce the following implementable ET condition"
+        ],
+        "highlightKeywords": [
+          "increase the threshold",
+          "sensitivity in adjusting",
+          "implementable ET condition without containing the unknown state"
+        ],
+        "image": "evidence/P32/P32-Q07.webp",
+        "fullPageImage": "pages/P32/p04.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P32-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在论文 Section IV-A 设计的神经网络辅助分散学习观测器式 24 及其权值调节律式 25 中，关于矩阵 $A_s$、$L_s$、未知函数 $F_A^s(x_s)$ 与估计误差动力学式 26 至式 27，下列哪一项表述完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "选取 Hurwitz 矩阵 $A_s$ 使 $(C_s, A_s)$ 可观，定义 $F_A^s(x_s) = \\xi_s(x_s) - A_s x_s$ 并用神经网络近似为 $\\hat{W}_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s)$；观测器增益 $L_s$ 使 $A_{cs} = A_s - L_s C_s$ 为 Hurwitz 矩阵，权值更新律为 $\\dot{\\hat{W}}_{o,s} = -\\beta_s \\sigma_{o,s}(\\hat{x}_s)\\tilde{y}_s^\\top C_s A_{cs}^{-1} - \\rho_s \\|\\tilde{y}_s\\|\\hat{W}_{o,s}$"
+        },
+        {
+          "key": "B",
+          "text": "矩阵 $A_s$ 必须为正定对称阵且 $A_{cs} = A_s + L_s C_s$ 的特征值均位于右半复平面，以增强观测器对未知扰动的放大能力"
+        },
+        {
+          "key": "C",
+          "text": "观测器权值更新律式 25 显式依赖状态估计误差 $\\tilde{x}_s = x_s - \\hat{x}_s$，而不依赖输出估计误差 $\\tilde{y}_s = y_s - \\hat{y}_s$"
+        },
+        {
+          "key": "D",
+          "text": "在误差系统式 26 中，扰动聚合项 $\\pi_s$ 仅包含神经网络重构误差 $\\epsilon_{o,s}(x_s)$，不含输入矩阵或激活函数因状态估计偏差产生的差值项"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 5 页至第 6 页 Section IV-A 对每个 $s \\in \\mathcal{M}$ 选取 Hurwitz 矩阵 $A_s \\in \\mathbb{R}^{n_s \\times n_s}$ 使 $(C_s, A_s)$ 可观，将辅助子系统式 6 改写为式 22：$\\dot{x}_s = A_s x_s + F_A^s(x_s) + \\varphi_s(x_s)u_s + h_s(x_s)v_s$，其中 $F_A^s(x_s) = \\xi_s(x_s) - A_s x_s = W_{o,s}^\\top \\sigma_{o,s}(x_s) + \\epsilon_{o,s}(x_s)$。利用估计状态 $\\hat{x}_s$ 构造近似 $\\hat{F}_A^s(\\hat{x}_s) = \\hat{W}_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s)$，得到分散学习观测器式 24：$\\dot{\\hat{x}}_s = A_s \\hat{x}_s + \\hat{W}_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s) + \\varphi_s(\\hat{x}_s)u_s + h_s(\\hat{x}_s)v_s + L_s(y_s - \\hat{y}_s)$，其中观测增益 $L_s$ 保证 $A_{cs} = A_s - L_s C_s$ 为 Hurwitz 矩阵。权值调节律式 25 仅依赖可测输出估计误差 $\\tilde{y}_s = y_s - \\hat{y}_s$，写作 $\\dot{\\hat{W}}_{o,s} = -\\beta_s \\sigma_{o,s}(\\hat{x}_s)\\tilde{y}_s^\\top C_s A_{cs}^{-1} - \\rho_s \\|\\tilde{y}_s\\|\\hat{W}_{o,s}$，因此选项 A 完全正确。选项 B 错误地把 Hurwitz 稳定性要求写反；选项 C 违背了状态不可测的前提，式 25 只使用可测输出误差 $\\tilde{y}_s$；选项 D 遗漏了第 6 页式 26 中 $\\pi_s = W_{o,s}^\\top(\\sigma_{o,s}(x_s) - \\sigma_{o,s}(\\hat{x}_s)) + \\epsilon_{o,s}(x_s) + (\\varphi_s(x_s) - \\varphi_s(\\hat{x}_s))u_s + (h_s(x_s) - h_s(\\hat{x}_s))v_s$ 的其余三项。",
+      "keyTakeaway": "分散学习观测器借助 Hurwitz 拆分 $F_A^s = \\xi_s - A_s x_s$ 与仅含输出误差 $\\tilde{y}_s$ 的 $\\sigma$ 修正型权值律式 25，同步实现了未知状态与未知漂移动力学的在线重构。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Decentralized Learning Observer",
+        "verbatimQuote": "Owing to universal approximation ability of NN, the unknown function F s A(xs) can be reconstructed as F s A(xs) = WT o,sσo,s(xs) + ϵo,s(xs), in which Wo,s ∈ Rzs×ns, σo,s(xs) ∈ Rzs, ϵo,s(xs) ∈ Rns and zs denote the optimal weight, the activation function, the reconstruction error and the quantity of the hidden-layer neurons, respectively. Motivated by [37], Wo,s, σo,s(·) and ϵo,s(xs) are supposed to be bounded, i.e., ∥Wo,s∥ ≤ Wo,sM, ∥σo,s(·)∥ ≤ σo,sM and ∥ϵo,s(xs)∥ ≤ ϵo,sM, where Wo,sM, σo,sM and ϵo,sM stand for the positive constants.",
+        "highlightAnchors": [
+          "Owing to universal approximation ability of NN",
+          "quantity of the hidden-layer neurons, respectively",
+          "stand for the positive constants"
+        ],
+        "highlightKeywords": [
+          "universal approximation ability of NN",
+          "quantity of the hidden-layer neurons",
+          "supposed to be bounded"
+        ],
+        "image": "evidence/P32/P32-Q08.webp",
+        "fullPageImage": "pages/P32/p05.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P32-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "针对论文 Section IV-B 提出的带指示因子的改进单评判神经网络学习准则式 41 至式 42 及 Remark 1 的说明，下列哪一项判断完全符合原文推导？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在触发区间 $t \\in [t_k^s, t_{k+1}^s)$ 内评判权值按连续微分方程缓慢更新，仅在 $t = t_{k+1}^s$ 时刻额外叠加指示因子项"
+        },
+        {
+          "key": "B",
+          "text": "指示因子 $\\tilde{\\Theta}_s(\\hat{x}_s)$ 在 $\\Pi_s(\\hat{x}_s, \\hat{u}_s(\\breve{x}_k^s), \\hat{v}_s(\\breve{x}_k^s)) < 0$ 时取 $1$，在 $\\Pi_s \\ge 0$ 时取 $0$，从而在系统已稳定时强行注入补偿项"
+        },
+        {
+          "key": "C",
+          "text": "评判权值在 $t \\in [t_k^s, t_{k+1}^s)$ 内保持 $\\dot{\\hat{W}}_{c,s} = 0$，仅在触发时刻 $t = t_{k+1}^s$ 离散更新；当 $\\Pi_s < 0$ 时指示因子 $\\tilde{\\Theta}_s(\\hat{x}_s) = 0$，否则取 $1$ 以激活镇定补偿项 $\\tilde{\\phi}_s$；当 $\\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s \\equiv 0$ 时退化为需要初始容许控制的传统权值更新律 [38]"
+        },
+        {
+          "key": "D",
+          "text": "引入补偿项 $\\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s$ 会取消归一化分母 $(1 + \\Psi_s^\\top \\Psi_s)^2$，使评判权值演化不再依赖估计 Hamilton 误差 $e_{c,s}^H$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 7 页式 41 给出改进的评判学习准则：在触发间隔 $t \\in [t_k^s, t_{k+1}^s)$ 内 $\\dot{\\hat{W}}_{c,s} = 0$，即评判权值经零阶保持完全不变；仅在触发时刻 $t = t_{k+1}^s$ 执行离散跳变更新 $\\hat{W}_{c,s}^+ = \\hat{W}_{c,s} - \\chi_s \\frac{\\Psi_s e_{c,s}^H}{(1 + \\Psi_s^\\top \\Psi_s)^2} + \\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s$。式 42 定义指示因子 $\\tilde{\\Theta}_s(\\hat{x}_s)$：当估计 Lyapunov 导数指标 $\\Pi_s(\\hat{x}_s, \\hat{u}_s(\\breve{x}_k^s), \\hat{v}_s(\\breve{x}_k^s)) < 0$ 时，当前近似策略已具备镇定趋势，取 $\\tilde{\\Theta}_s(\\hat{x}_s) = 0$；反之取 $\\tilde{\\Theta}_s(\\hat{x}_s) = 1$，激活沿 $-\\alpha_s^a \\frac{\\partial \\Pi_s}{\\partial \\hat{W}_{c,s}}$ 构造的镇定补偿项 $\\tilde{\\phi}_s$，从而解除初始容许控制约束。Remark 1 进一步指出：该更新律在 ET 或 DFSTS 下非周期更新可大幅降低计算负荷，且当 $\\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s \\equiv 0$ 时退化为文献 [38] 中要求初始容许控制策略的传统权值调节律。故选项 C 完全正确，选项 A、B、D 均与式 41 至式 42 及 Remark 1 矛盾。",
+      "keyTakeaway": "改进评判学习准则式 41 同步具备两项功能：一是将权值更新锁死在触发时刻以节省计算，二是在 $\\Pi_s \\ge 0$ 时由指示因子 $\\tilde{\\Theta}_s = 1$ 自动激活镇定梯度项 $\\tilde{\\phi}_s$ 以免除初始容许控制要求。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-B · Remark 1",
+        "verbatimQuote": "Remark 1: For the improved critic learning criterion (41), the specific advantages can be demonstrated from the following two aspects. First of all, the weight of critic NN is aperiodically updating under dynamic factor-boosted ET scheme or the DFSTS designed in next subsection. In comparison with [11], [40], [41], the improved critic learning criterion (41) can effectively alleviate the computation workload. On the other hand, the strict condition of initial admissible control signal is conquered due to the existence of the term ˜Θs(ˆxs) ˜ϕs. When ˜Θs(ˆxs) ˜ϕs ≡ 0, the improved critic learning criterion (41) will degenerate into the traditional weight tuning rule derived in [38], in which requires the initial admissible control strategy.",
+        "highlightAnchors": [
+          "the weight of critic NN is",
+          "effectively alleviate the computation workload",
+          "degenerate into the traditional weight tuning rule"
+        ],
+        "highlightKeywords": [
+          "aperiodically updating",
+          "strict condition of initial admissible control signal is conquered",
+          "degenerate into the traditional weight tuning rule"
+        ],
+        "image": "evidence/P32/P32-Q09.webp",
+        "fullPageImage": "pages/P32/p07.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P32-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请从辅助子系统式 6 与局部代价函数式 7 出发，完整推导 Hamilton 函数式 8、最优控制律式 9、HJB 方程式 10、单评判神经网络近似与估计 Hamilton 误差式 34 至式 38、归一化梯度下降更新律式 39，以及结合 Assumption 4 通过链式求导得到镇定补偿项 $\\tilde{\\phi}_s$ 式 40 与改进评判权值误差动力学式 43 的全部步骤。",
+      "answer": "最优控制律为 $u_s^*(x_s) = -\\frac{1}{2\\vartheta_s}\\varphi_s^\\top(x_s)\\nabla V_s^*(x_s)$ 与 $v_s^*(x_s) = -\\frac{1}{2\\mu_s}h_s^\\top(x_s)\\nabla V_s^*(x_s)$；利用单评判网络 $\\hat{V}_s(\\hat{x}_s) = \\hat{W}_{c,s}^\\top \\sigma_{c,s}(\\hat{x}_s)$ 得近优非周期控制律式 37 与估计 Hamilton 误差 $e_{c,s}^H = \\hat{W}_{c,s}^\\top \\Psi_s + U_s(C_s\\hat{x}_s, \\hat{u}_s(\\breve{x}_k^s), \\hat{v}_s(\\breve{x}_k^s))$；由 Assumption 4 对 $\\Pi_s = (\\nabla L_s^a(\\hat{x}_s))^\\top(\\hat{\\xi}_s(\\hat{x}_s) + \\varphi_s(\\hat{x}_s)\\hat{u}_s(\\breve{x}_k^s) + h_s(\\hat{x}_s)\\hat{v}_s(\\breve{x}_k^s))$ 执行关于 $\\hat{W}_{c,s}$ 的链式梯度下降，推出镇定补偿项 $\\tilde{\\phi}_s = \\frac{\\alpha_s^a}{2}\\nabla\\sigma_{c,s}(\\breve{x}_k^s)\\left(\\frac{1}{\\vartheta_s}\\varphi_s(\\breve{x}_k^s)\\varphi_s^\\top(\\hat{x}_s) + \\frac{1}{\\mu_s}h_s(\\breve{x}_k^s)h_s^\\top(\\hat{x}_s)\\right)\\nabla L_s^a(\\hat{x}_s)$；最终得到在触发区间不变、在触发瞬间 $t = t_{k+1}^s$ 跳变的评判权值误差动力学式 43。",
+      "explanation": "步骤 1：局部代价函数、Hamilton 函数、最优控制律与 HJB 方程推导。\n针对第 $s$ 个辅助子系统式 6：$\\dot{x}_s = \\xi_s(x_s) + \\varphi_s(x_s)u_s + h_s(x_s)v_s$，$y_s = C_s x_s$，定义局部代价函数式 7：\n$$V_s(x_s) = \\int_t^\\infty U_s(C_s x_s(\\kappa), u_s(\\kappa), v_s(\\kappa))\\,\\mathrm{d}\\kappa$$\n其中效用函数为 $U_s(C_s x_s, u_s, v_s) = \\bar{h}_s F_s^2(x_s) + y_s^\\top Q_s y_s + \\vartheta_s\\|u_s\\|^2 + \\mu_s\\|v_s\\|^2$，$Q_s > 0$，$\\bar{h}_s, \\vartheta_s, \\mu_s > 0$，且 $y_s^\\top Q_s y_s = x_s^\\top Q_{cs} x_s$、$Q_{cs} = C_s^\\top Q_s C_s$。\n记最优代价函数 $V_s^*(x_s) = \\min_{u_s, v_s} V_s(x_s)$，构造 Hamilton 函数式 8：\n$$H(x_s, u_s, v_s, \\nabla V_s^*(x_s)) = \\nabla V_s^{*\\top}(x_s)\\left(\\xi_s(x_s) + \\varphi_s(x_s)u_s + h_s(x_s)v_s\\right) + \\bar{h}_s F_s^2(x_s) + y_s^\\top Q_s y_s + \\vartheta_s\\|u_s\\|^2 + \\mu_s\\|v_s\\|^2$$\n依据 Bellman 最优性原理的驻点条件 $\\frac{\\partial H}{\\partial u_s} = 0$ 与 $\\frac{\\partial H}{\\partial v_s} = 0$：\n$$\\varphi_s^\\top(x_s)\\nabla V_s^*(x_s) + 2\\vartheta_s u_s^*(x_s) = 0, \\qquad h_s^\\top(x_s)\\nabla V_s^*(x_s) + 2\\mu_s v_s^*(x_s) = 0$$\n解得最优控制律式 9：\n$$u_s^*(x_s) = -\\frac{1}{2\\vartheta_s}\\varphi_s^\\top(x_s)\\nabla V_s^*(x_s), \\qquad v_s^*(x_s) = -\\frac{1}{2\\mu_s}h_s^\\top(x_s)\\nabla V_s^*(x_s)$$\n代回 Hamilton 函数即得 HJB 方程式 10：\n$$\\nabla V_s^{*\\top}(x_s)\\left(\\xi_s(x_s) + \\varphi_s(x_s)u_s^*(x_s) + h_s(x_s)v_s^*(x_s)\\right) + U_s(C_s x_s, u_s^*(x_s), v_s^*(x_s)) = 0$$\n\n步骤 2：单评判神经网络逼近与估计 Hamilton 误差。\n由于 $x_s$ 未知且 HJB 方程难以解析求解，基于学习观测器输出 $\\hat{x}_s$ 用单评判神经网络表示最优代价函数式 34：\n$$V_s^*(\\hat{x}_s) = W_{c,s}^\\top \\sigma_{c,s}(\\hat{x}_s) + \\epsilon_{c,s}(\\hat{x}_s), \\qquad \\nabla V_s^*(\\hat{x}_s) = \\nabla\\sigma_{c,s}^\\top(\\hat{x}_s) W_{c,s} + \\nabla\\epsilon_{c,s}(\\hat{x}_s)$$\n用估计权值 $\\hat{W}_{c,s}$ 构造实际评判输出式 36：$\\hat{V}_s(\\hat{x}_s) = \\hat{W}_{c,s}^\\top \\sigma_{c,s}(\\hat{x}_s)$，其梯度为 $\\nabla \\hat{V}_s(\\hat{x}_s) = \\nabla\\sigma_{c,s}^\\top(\\hat{x}_s)\\hat{W}_{c,s}$。在非周期采样与零阶保持下，取触发保持状态 $\\breve{x}_k^s = \\hat{x}_s(t_k^s)$，代入式 9 得近优非周期控制律式 37：\n$$\\hat{u}_s(\\breve{x}_k^s) = -\\frac{1}{2\\vartheta_s}\\varphi_s^\\top(\\breve{x}_k^s)\\nabla\\sigma_{c,s}^\\top(\\breve{x}_k^s)\\hat{W}_{c,s}, \\qquad \\hat{v}_s(\\breve{x}_k^s) = -\\frac{1}{2\\mu_s}h_s^\\top(\\breve{x}_k^s)\\nabla\\sigma_{c,s}^\\top(\\breve{x}_k^s)\\hat{W}_{c,s}$$\n利用观测器重构漂移动力学 $\\hat{\\xi}_s(\\hat{x}_s) = A_s \\hat{x}_s + \\hat{W}_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s)$，定义回归向量 $\\Psi_s = \\nabla\\sigma_{c,s}(\\hat{x}_s)\\left(\\hat{\\xi}_s(\\hat{x}_s) + \\varphi_s(\\hat{x}_s)\\hat{u}_s(\\breve{x}_k^s) + h_s(\\hat{x}_s)\\hat{v}_s(\\breve{x}_k^s)\\right)$，得估计 Hamilton 函数即近似误差式 38：\n$$e_{c,s}^H \\triangleq \\hat{H}(\\hat{x}_s, \\hat{u}_s(\\breve{x}_k^s), \\hat{v}_s(\\breve{x}_k^s), \\nabla \\hat{V}_s(\\hat{x}_s)) = \\hat{W}_{c,s}^\\top \\Psi_s + U_s(C_s \\hat{x}_s, \\hat{u}_s(\\breve{x}_k^s), \\hat{v}_s(\\breve{x}_k^s))$$\n最小化二次目标 $E_{c,s} = \\frac{1}{2}\\|e_{c,s}^H\\|^2$ 并采用归一化梯度下降且限制仅在 $t = t_{k+1}^s$ 更新，得基础离散更新律式 39：\n$$\\begin{cases} \\dot{\\hat{W}}_{c,s} = 0, & t \\in [t_k^s, t_{k+1}^s) \\\\ \\hat{W}_{c,s}^+ = \\hat{W}_{c,s} - \\chi_s \\dfrac{\\Psi_s e_{c,s}^H}{(1 + \\Psi_s^\\top \\Psi_s)^2}, & t = t_{k+1}^s \\end{cases}$$\n\n步骤 3：基于 Assumption 4 的镇定补偿项 $\\tilde{\\phi}_s$ 链式求导。\n由 Assumption 4，存在辅助子系统 Lyapunov 函数 $L_s^a(x_s)$ 满足 $\\dot{L}_s^a(x_s) < 0$ 与 $\\|\\nabla L_s^a(\\cdot)\\| \\le b_{Las}$。构造其在线估计导数指标：\n$$\\Pi_s(\\hat{x}_s, \\hat{u}_s(\\breve{x}_k^s), \\hat{v}_s(\\breve{x}_k^s)) = (\\nabla L_s^a(\\hat{x}_s))^\\top\\left(\\hat{\\xi}_s(\\hat{x}_s) + \\varphi_s(\\hat{x}_s)\\hat{u}_s(\\breve{x}_k^s) + h_s(\\hat{x}_s)\\hat{v}_s(\\breve{x}_k^s)\\right)$$\n为在 $\\Pi_s \\ge 0$ 时沿负梯度方向驱动 $\\Pi_s$ 下降，对 $\\hat{W}_{c,s}$ 应用链式求导法则：\n$$\\frac{\\partial \\hat{u}_s(\\breve{x}_k^s)}{\\partial \\hat{W}_{c,s}} = -\\frac{1}{2\\vartheta_s}\\varphi_s^\\top(\\breve{x}_k^s)\\nabla\\sigma_{c,s}^\\top(\\breve{x}_k^s), \\qquad \\frac{\\partial \\hat{v}_s(\\breve{x}_k^s)}{\\partial \\hat{W}_{c,s}} = -\\frac{1}{2\\mu_s}h_s^\\top(\\breve{x}_k^s)\\nabla\\sigma_{c,s}^\\top(\\breve{x}_k^s)$$\n$$\\frac{\\partial \\Pi_s}{\\partial \\hat{u}_s(\\breve{x}_k^s)} = \\varphi_s^\\top(\\hat{x}_s)\\nabla L_s^a(\\hat{x}_s), \\qquad \\frac{\\partial \\Pi_s}{\\partial \\hat{v}_s(\\breve{x}_k^s)} = h_s^\\top(\\hat{x}_s)\\nabla L_s^a(\\hat{x}_s)$$\n代入 $-\\alpha_s^a \\frac{\\partial \\Pi_s}{\\partial \\hat{W}_{c,s}}$ 得式 40：\n$$\\begin{aligned} -\\alpha_s^a \\frac{\\partial \\Pi_s}{\\partial \\hat{W}_{c,s}} &= -\\alpha_s^a \\left[\\frac{\\partial \\hat{u}_s(\\breve{x}_k^s)}{\\partial \\hat{W}_{c,s}}\\right]^\\top \\frac{\\partial \\Pi_s}{\\partial \\hat{u}_s(\\breve{x}_k^s)} - \\alpha_s^a \\left[\\frac{\\partial \\hat{v}_s(\\breve{x}_k^s)}{\\partial \\hat{W}_{c,s}}\\right]^\\top \\frac{\\partial \\Pi_s}{\\partial \\hat{v}_s(\\breve{x}_k^s)} \\\\ &= \\frac{\\alpha_s^a}{2}\\nabla\\sigma_{c,s}(\\breve{x}_k^s)\\left(\\frac{1}{\\vartheta_s}\\varphi_s(\\breve{x}_k^s)\\varphi_s^\\top(\\hat{x}_s) + \\frac{1}{\\mu_s}h_s(\\breve{x}_k^s)h_s^\\top(\\hat{x}_s)\\right)\\nabla L_s^a(\\hat{x}_s) \\triangleq \\tilde{\\phi}_s \\end{aligned}$$\n由 $\\nabla\\sigma_{c,s}$、$\\varphi_s$、$h_s$ 与 $\\nabla L_s^a$ 有界知 $\\|\\tilde{\\phi}_s\\| \\le \\tilde{\\phi}_{sM}$。\n\n步骤 4：改进评判学习准则式 41 与权值误差动力学式 43。\n结合指示因子式 42，即 $\\Pi_s < 0$ 时 $\\tilde{\\Theta}_s(\\hat{x}_s) = 0$，否则 $\\tilde{\\Theta}_s(\\hat{x}_s) = 1$，得到改进更新律式 41：\n$$\\hat{W}_{c,s}^+ = \\hat{W}_{c,s} - \\chi_s\\frac{\\Psi_s e_{c,s}^H}{(1 + \\Psi_s^\\top \\Psi_s)^2} + \\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s, \\quad t = t_{k+1}^s$$\n将理想 HJB 残差关系 $W_{c,s}^\\top \\Psi_s + U_s(C_s\\hat{x}_s, \\hat{u}_s(\\breve{x}_k^s), \\hat{v}_s(\\breve{x}_k^s)) = \\pounds_s$ 与 $e_{c,s}^H = \\hat{W}_{c,s}^\\top \\Psi_s + U_s$ 相减，其中 $\\pounds_s = -\\nabla\\epsilon_{c,s}^\\top(\\hat{x}_s)(\\hat{\\xi}_s(\\hat{x}_s) + \\varphi_s(\\hat{x}_s)\\hat{u}_s(\\breve{x}_k^s) + h_s(\\hat{x}_s)\\hat{v}_s(\\breve{x}_k^s))$ 且 $\\|\\pounds_s\\| \\le \\pounds_{sM}$，可得 $e_{c,s}^H = -\\Psi_s^\\top \\tilde{W}_{c,s} + \\pounds_s$。用 $\\tilde{W}_{c,s} = W_{c,s} - \\hat{W}_{c,s}$ 替换即得评判权值误差动力学式 43：\n$$\\begin{cases} \\dot{\\tilde{W}}_{c,s} = 0, & t \\in [t_k^s, t_{k+1}^s) \\\\ \\tilde{W}_{c,s}^+ = \\tilde{W}_{c,s} - \\chi_s\\dfrac{\\Psi_s \\Psi_s^\\top}{(1 + \\Psi_s^\\top \\Psi_s)^2}\\tilde{W}_{c,s} + \\chi_s\\dfrac{\\Psi_s \\pounds_s}{(1 + \\Psi_s^\\top \\Psi_s)^2} - \\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s, & t = t_{k+1}^s \\end{cases}$$",
+      "keyTakeaway": "通过对估计 Lyapunov 导数指标 $\\Pi_s$ 关于评判权值 $\\hat{W}_{c,s}$ 应用链式求导得到闭式补偿项 $\\tilde{\\phi}_s$，并与指示因子 $\\tilde{\\Theta}_s$ 结合，使单评判网络在非容许初始权值下仍可自动产生镇定梯度。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-B · Assumption 4 & Improved Critic Learning Criterion",
+        "verbatimQuote": "In (39), the initial admissible control strategy is requisite in the learning process. To relax this restriction, we improve the critic learning criterion by virtue of an additional term with an indicator factor. Prior to proceeding, the following assumption adopted in [42], [46], [47] is introduced. Assumption 4: Denote La s(xs) as the Lyapunov function for the sth AuS (6), i.e., ˙La s(xs) = (∇La s(xs))T (ξs(xs) + φs(xs)u∗ s(xs) + hs(xs)v∗ s(xs)) < 0. In addition, ∇La s(·) is presumed to be bounded, that is ∥∇La s(·)∥ ≤ bLas with bLas representing a positive scalar.",
+        "highlightAnchors": [
+          "initial admissible control strategy is requisite",
+          "additional term with an indicator factor",
+          "presumed to be bounded, that is"
+        ],
+        "highlightKeywords": [
+          "additional term with an indicator factor",
+          "Assumption 4",
+          "presumed to be bounded"
+        ],
+        "image": "evidence/P32/P32-Q10.webp",
+        "fullPageImage": "pages/P32/p07.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P32-Q11",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请从辅助子系统式 6 与学习观测器重构关系 $\\xi_s(x_s) = A_s x_s + F_A^s(x_s)$ 出发，完整推导估计感知分散动态因子自触发方案 DFSTS 与死区操作式 59 至式 66，明确写出中间参数 $\\tau_1^s, \\tau_2^s, \\tau_3^s$ 的表达式、比较引理的应用过程、死区终止阈值 $\\tilde{\\Psi}_s$ 的作用，以及 Remark 3 总结的两方面核心优势。",
+      "answer": "利用 $\\xi_s(x_s) = A_s x_s + F_A^s(x_s)$、$\\|F_A^s(x_s)\\| \\le \\bar{F}_A^s$、Assumption 3 与 $x_s = \\breve{x}_k^s - e_{s,k}(t)$，推导出触发误差导数上界式 62：$\\|\\dot{e}_{s,k}(t)\\| = \\|\\dot{x}_s\\| \\le \\tau_1^s \\|\\breve{x}_k^s\\| + \\tau_2^s \\|e_{s,k}(t)\\| + \\tau_3^s$，其中 $\\tau_1^s = \\|A_s\\|$，$\\tau_2^s = b_{\\varphi s}K_{u^*s} + b_{hs}K_{v^*s} + \\tau_1^s$，$\\tau_3^s = \\bar{F}_A^s + b_{\\varphi s}\\bar{u}_{sM} + b_{hs}\\bar{v}_{sM}$；由比较引理得式 63，再结合事件触发越界不等式 $\\|e_{s,k}(t_{k+1}^s)\\| > \\sqrt{e_{s,T}(t_k^s)}$ 导出间隔下界式 65；加入死区终止操作 $\\|\\hat{x}_s\\| \\le \\tilde{\\Psi}_s$ 时令间隔为 $\\infty$，得到 DFSTS 预测函数式 66。Remark 3 指出的两方面核心优势为：一是预测规则基于估计值 $\\hat{\\xi}_s(\\hat{x}_s)$ 与 $\\hat{x}_s$ 构造，无需难以获取的精确模型与状态；二是阈值 $e_{s,T}(t_k^s)$ 中包含正动态因子 $\\psi_s(t_k^s)$，使释放间隔大于静态参数自触发方案 [34] 至 [36]。",
+      "explanation": "步骤 1：沿辅助子系统轨迹放缩状态导数范数式 59 至式 61。\n根据式 22，未知漂移动力学拆分为 $\\xi_s(x_s) = A_s x_s + F_A^s(x_s)$，其中 $F_A^s(x_s) = W_{o,s}^\\top \\sigma_{o,s}(x_s) + \\epsilon_{o,s}(x_s)$。由 $W_{o,s}$、$\\sigma_{o,s}(\\cdot)$ 与 $\\epsilon_{o,s}(x_s)$ 均有界，存在正常数 $\\bar{F}_A^s$ 使 $\\|F_A^s(x_s)\\| \\le \\bar{F}_A^s$。\n在采样保持区间 $t \\in [t_k^s, t_{k+1}^s)$ 内，沿第 $s$ 个辅助子系统式 6 对状态求导并取范数，记 $\\tau_1^s = \\|A_s\\|$，结合 $\\|\\varphi_s(\\cdot)\\| \\le b_{\\varphi s}$ 与 $\\|h_s(\\cdot)\\| \\le b_{hs}$ 得式 59：\n$$\\|\\dot{x}_s\\| = \\|\\xi_s(x_s) + \\varphi_s(x_s)u_s^*(\\breve{x}_k^s) + h_s(x_s)v_s^*(\\breve{x}_k^s)\\| \\le \\tau_1^s\\|x_s\\| + b_{\\varphi s}\\|u_s^*(\\breve{x}_k^s)\\| + b_{hs}\\|v_s^*(\\breve{x}_k^s)\\| + \\bar{F}_A^s$$\n由 Assumption 3 中 $\\|\\nabla V_s^*(\\cdot)\\| \\le b_{Ves}$ 与式 9 可知最优控制有界，即存在正常数 $\\bar{u}_{sM}, \\bar{v}_{sM}$ 使 $\\|u_s^*(x_s)\\| \\le \\bar{u}_{sM}$、$\\|v_s^*(x_s)\\| \\le \\bar{v}_{sM}$。再次应用三角不等式与 Assumption 3 的 Lipschitz 条件得式 60：\n$$\\|u_s^*(\\breve{x}_k^s)\\| \\le \\|u_s^*(\\breve{x}_k^s) - u_s^*(x_s)\\| + \\|u_s^*(x_s)\\| \\le K_{u^*s}\\|e_{s,k}(t)\\| + \\bar{u}_{sM}$$\n同理有：\n$$\\|v_s^*(\\breve{x}_k^s)\\| \\le K_{v^*s}\\|e_{s,k}(t)\\| + \\bar{v}_{sM}$$\n又由触发误差定义 $e_{s,k}(t) = \\breve{x}_k^s - x_s(t)$ 可得 $x_s(t) = \\breve{x}_k^s - e_{s,k}(t)$，故 $\\|x_s\\| \\le \\|\\breve{x}_k^s\\| + \\|e_{s,k}(t)\\|$。将上述三项代入式 59 合并同类项得式 61：\n$$\\|\\dot{x}_s\\| \\le \\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_2^s\\|e_{s,k}(t)\\| + \\tau_3^s$$\n其中各常数系数为：\n$$\\tau_1^s = \\|A_s\\|, \\qquad \\tau_2^s = b_{\\varphi s}K_{u^*s} + b_{hs}K_{v^*s} + \\tau_1^s, \\qquad \\tau_3^s = \\bar{F}_A^s + b_{\\varphi s}\\bar{u}_{sM} + b_{hs}\\bar{v}_{sM}$$\n\n步骤 2：应用比较引理导出误差演化上界与触发间隔下界式 62 至式 65。\n因为 $\\breve{x}_k^s$ 在 $[t_k^s, t_{k+1}^s)$ 内保持不变，所以 $\\dot{e}_{s,k}(t) = -\\dot{x}_s(t)$，从而有式 62：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\|e_{s,k}(t)\\| \\le \\|\\dot{e}_{s,k}(t)\\| = \\|\\dot{x}_s\\| \\le \\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_2^s\\|e_{s,k}(t)\\| + \\tau_3^s$$\n考虑对应标量线性微分方程 $\\dot{z}(t) = \\tau_2^s z(t) + \\left(\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s\\right)$，在初值 $z(t_k^s) = 0$ 下的精确解为 $z(t) = \\frac{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}{\\tau_2^s}\\left(\\mathrm{e}^{\\tau_2^s(t - t_k^s)} - 1\\right)$。依据比较引理 [48] 得式 63：\n$$\\|e_{s,k}(t)\\| \\le \\frac{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}{\\tau_2^s}\\left(\\mathrm{e}^{\\tau_2^s(t - t_k^s)} - 1\\right)$$\n在事件触发时刻 $t = t_{k+1}^s$，不等式 11 被打破即 $\\|e_{s,k}(t_{k+1}^s)\\| > \\sqrt{e_{s,T}(t_k^s)}$，联立式 63 得式 64：\n$$\\frac{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}{\\tau_2^s}\\left(\\mathrm{e}^{\\tau_2^s(t_{k+1}^s - t_k^s)} - 1\\right) > \\sqrt{e_{s,T}(t_k^s)}$$\n移项取自然对数即得事件触发间隔的严格下界式 65：\n$$t_{k+1}^s - t_k^s > \\frac{1}{\\tau_2^s}\\ln\\left(1 + \\frac{\\tau_2^s\\sqrt{e_{s,T}(t_k^s)}}{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}\\right) > 0$$\n\n步骤 3：引入死区操作构造 DFSTS 预测函数式 66。\n为了在系统进入预期稳定区域后进一步消除从学习观测器到智能控制器的冗余数据传输，论文引入正常数终止阈值 $\\tilde{\\Psi}_s$ 构成死区操作，给出自触发规则式 4 中的预测函数式 66：\n$$\\varpi_s(t_k^s) = \\begin{cases} \\dfrac{1}{\\tau_2^s}\\ln\\left(1 + \\dfrac{\\tau_2^s\\sqrt{e_{s,T}(t_k^s)}}{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}\\right), & \\|\\hat{x}_s\\| > \\tilde{\\Psi}_s \\\\ \\infty, & \\|\\hat{x}_s\\| \\le \\tilde{\\Psi}_s \\end{cases}$$\n当估计状态尚未进入目标稳定域即 $\\|\\hat{x}_s\\| > \\tilde{\\Psi}_s$ 时，DFSTS 按上式第一分支正常预测下一触发时刻；一旦满足 $\\|\\hat{x}_s\\| \\le \\tilde{\\Psi}_s$，死区操作直接将下一触发间隔置为 $\\infty$，停止后续冗余触发与计算更新。\n\n步骤 4：Remark 3 总结的两方面核心优势。\n1. 估计感知与工程适配性：DFSTS 预测规则完全依托学习观测器得到的动力学估计 $\\hat{\\xi}_s(\\hat{x}_s)$ 与状态估计 $\\hat{x}_s$ 建立，不再要求难以精确获取的真实 $\\xi_s(x_s)$ 与 $x_s$，相比文献 [34] 至 [36] 更符合实际工程场景。\n2. 更大释放间隔与更低更新频次：阈值 $e_{s,T}(t_k^s)$ 中嵌入了严格为正的动态因子 $\\psi_s(t_k^s)$，使式 66 分子 $\\sqrt{e_{s,T}(t_k^s)}$ 显著大于 $\\psi_s \\equiv 0$ 的静态方案，从而获得比现有自触发方案 [34] 至 [36] 更大的释放间隔，有效降低状态传输与控制器更新频率。",
+      "keyTakeaway": "DFSTS 通过误差微分不等式与比较引理将事件触发下界显式化为纯软件预测函数，再借助正动态因子 $\\psi_s(t_k^s)$ 放大释放间隔并以死区阈值 $\\tilde{\\Psi}_s$ 在收敛后终止冗余更新。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV-C · DFSTS with Dead-Zone Operation",
+        "verbatimQuote": "where ˜Ψs is a positive constant representing the ST termination condition. When the estimated subsystem state ˆxs not reaches the specified stable target, i.e., ∥ˆxs∥ > ˜Ψs, DFSTS normally performs to predict the subsequent triggered instant. Otherwise, the dead-zone operation renders the next triggered instant infinite to conserve the computation resources once the estimated state enters the desired region, i.e., ∥ˆxs∥ ≤ ˜Ψs.",
+        "highlightAnchors": [
+          "positive constant representing the ST termination",
+          "normally performs to predict the subsequent",
+          "conserve the computation resources once the"
+        ],
+        "highlightKeywords": [
+          "ST termination condition",
+          "predict the subsequent triggered instant",
+          "dead-zone operation renders the next triggered instant infinite"
+        ],
+        "image": "evidence/P32/P32-Q11.webp",
+        "fullPageImage": "pages/P32/p09.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P32-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文 Section III 中 Assumption 3 与 Theorem 1 的 Lyapunov 稳定性证明式 14 至式 21 里，关于放缩常数 $\\Gamma_1^s$、分块对称矩阵 $\\Delta$ 的正定性条件以及平均值不等式式 19 的作用，下列哪一项陈述完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由 Assumption 3 可得 $\\|v_s^*(x_s)\\|^2 \\le \\frac{1}{4\\mu_s^2}b_{hs}^2 b_{Ves}^2$，配出二次型 $-\\bar{\\zeta}^\\top \\Delta \\bar{\\zeta}$ 后余下的正偏置项为 $\\Gamma_1^s = \\frac{\\mu_s + 1}{4\\mu_s}b_{hs}^2 b_{Ves}^2 + \\psi_s(t_k^s)$；通过选取足够大的 $\\bar{h}_s \\ge \\bar{h}_s^*$ 保证 $-\\bar{\\zeta}^\\top \\Delta \\bar{\\zeta} < 0$，并利用平均值不等式式 19 将 $-(1 - \\theta_s)y_s^\\top Q_s y_s$ 拆分以与事件触发不等式 11 的阈值项抵消"
+        },
+        {
+          "key": "B",
+          "text": "Theorem 1 证明要求 $\\bar{h}_s$ 严格小于互联系数矩阵 $\\tilde{c}$ 的最小奇异值，从而确保 $-\\bar{\\zeta}^\\top \\Delta \\bar{\\zeta} > 0$"
+        },
+        {
+          "key": "C",
+          "text": "常数项 $\\Gamma_1^s$ 仅由动态因子 $\\psi_s(t_k^s)$ 决定，与最优代价梯度上界 $b_{Ves}$ 和不匹配增益上界 $b_{hs}$ 无关，因此闭环状态严格渐近收敛至原点"
+        },
+        {
+          "key": "D",
+          "text": "平均值不等式式 19 给出 $y_s^\\top Q_s y_s \\le (1 - \\lambda_s)\\breve{x}_k^{s\\top} Q_{cs} \\breve{x}_k^s + \\frac{1}{\\lambda_s}e_{s,k}^\\top Q_{cs} e_{s,k}$，使得 $\\dot{L}$ 上界中不出现负的 $\\|C_s \\breve{x}_k^s\\|^2$ 项"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 4 页至第 5 页 Theorem 1 证明选取全局 Lyapunov 函数 $L = \\sum_{s\\in\\mathcal{M}} V_s^*(x_s)$。由式 9 与 Assumption 3 中 $\\|\\nabla V_s^*(\\cdot)\\| \\le b_{Ves}$ 可知 $\\|v_s^*(x_s)\\|^2 = \\|-\\frac{1}{2\\mu_s}h_s^\\top(x_s)\\nabla V_s^*(x_s)\\|^2 \\le \\frac{1}{4\\mu_s^2}b_{hs}^2 b_{Ves}^2$；在式 15 中增减 $\\mu_s^2\\|v_s^*(x_s)\\|^2$ 以凑出全局二次型 $-\\bar{\\zeta}^\\top \\Delta \\bar{\\zeta}$，余下的系数 $(\\mu_s + \\mu_s^2)\\|v_s^*(x_s)\\|^2$ 上界为 $\\frac{\\mu_s + 1}{4\\mu_s}b_{hs}^2 b_{Ves}^2$，再叠加事件触发阈值中的动态因子 $\\psi_s(t_k^s)$ 构成式 20 的正偏置 $\\Gamma_1^s = \\frac{\\mu_s + 1}{4\\mu_s}b_{hs}^2 b_{Ves}^2 + \\psi_s(t_k^s)$。平均值不等式式 19 给出下界 $y_s^\\top Q_s y_s \\ge (1 - \\lambda_s)\\breve{x}_k^{s\\top}C_s^\\top Q_s C_s \\breve{x}_k^s - (\\frac{1}{\\lambda_s} - 1)e_{s,k}^\\top Q_{cs}e_{s,k}$，乘以 $-(1 - \\theta_s)$ 后得到 $-\\tilde{\\delta}_s\\lambda_{\\min}(Q_s)\\|C_s\\breve{x}_k^s\\|^2 + \\frac{\\tilde{\\delta}_s}{\\lambda_s}\\lambda_{\\max}(Q_{cs})\\|e_{s,k}(t)\\|^2$，恰好与事件触发不等式 11 抵消。最后选取足够大的 $\\bar{h}_s \\ge \\bar{h}_s^*$ 保证分块矩阵 $\\Delta > 0$ 即 $-\\bar{\\zeta}^\\top \\Delta \\bar{\\zeta} < 0$，导出 UUB 稳定结论。故选项 A 完全正确，选项 B、C、D 分别颠倒了正定方向、删去了关键偏置项并写反了平均值不等式的符号方向。",
+      "keyTakeaway": "Theorem 1 证明的核心技巧在于增减 $\\mu_s^2\\|v_s^*\\|^2$ 构造正定分块阵 $\\Delta$ 吸收互联项，并用平均值不等式式 19 与动态因子触发不等式 11 消去采样保持误差。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III · Assumption 3",
+        "verbatimQuote": "Under the aforementioned optimal control strategies, a stability analysis of state-unknown NISs (1) is carried out. Before proceeding, we provide a rational assumption adopted in [11], [28], [38] as follows. Assumption 3: There exist three positive constants bVes, Ku∗s and Kv∗s such that ∥∇V∗ s(·)∥ ≤ bVes, ∥u∗ s(xs) − u∗ s(˘xs k)∥ ≤ Ku∗s∥es,k(t)∥ and ∥v∗ s(xs) − v∗ s(˘xs k)∥ ≤ Kv∗s∥es,k(t)∥ hold.",
+        "highlightAnchors": [
+          "Under the aforementioned optimal control strategies",
+          "provide a rational assumption adopted in",
+          "There exist three positive constants"
+        ],
+        "highlightKeywords": [
+          "Assumption 3",
+          "three positive constants",
+          "stability analysis of state-unknown NISs"
+        ],
+        "image": "evidence/P32/P32-Q12.webp",
+        "fullPageImage": "pages/P32/p04.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P32-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文第 8 页至第 9 页 Theorem 3 的离散跳变阶段 Situation II 证明式 53 至式 58 中，关于差分项 $\\Delta L_{c,s1}, \\Delta L_{c,s2}$ 的负定性、学习率约束 $\\chi_s < 4\\omega_s$ 以及两种指示因子状态下的权值误差收敛紧集，下列哪一项陈述正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由 $V_s^*(x_s)$ 在 $[t_k^s, t_{k+1}^s]$ 上的连续单调递减性得 $\\Delta L_{c,s1} < 0$，由类 $\\kappa$ 函数得 $\\Delta L_{c,s2} \\le -\\kappa(\\|\\breve{x}_{k+1}^s - \\breve{x}_k^s\\|) < 0$；选择学习率 $\\chi_s < 4\\omega_s$ 确保 $\\vec{\\Sigma}_1^s = \\Sigma_1^s(\\omega_s - \\Sigma_1^s/2) > 0$，从而在 $\\tilde{\\Theta}_s = 0$ 与 $\\tilde{\\Theta}_s = 1$ 两种情形下分别导出权值误差的紧集 $\\vec{\\Omega}_{\\tilde{W}_{c,s}}^A$ 与 $\\vec{\\Omega}_{\\tilde{W}_{c,s}}^B$"
+        },
+        {
+          "key": "B",
+          "text": "学习率必须满足 $\\chi_s > 4\\omega_s$ 以保证 $\\omega_s - \\Sigma_1^s/2 < 0$，从而使二次项 $-\\vec{\\Sigma}_1^s\\|\\tilde{W}_{c,s}\\|^2$ 为正定项"
+        },
+        {
+          "key": "C",
+          "text": "由于在 $t = t_{k+1}^s$ 时刻状态发生跳变，因此 $\\Delta L_{c,s1} > 0$ 且 $\\Delta L_{c,s2} = 0$，必须靠 $\\Delta L_{c,s3}$ 抵消状态跳变增量"
+        },
+        {
+          "key": "D",
+          "text": "当指示因子 $\\tilde{\\Theta}_s(\\hat{x}_s) = 1$ 时，补偿项 $\\tilde{\\phi}_s$ 不会引入任何额外交叉项，因而 Situation II B 与 Situation II A 导出的收敛紧集表达式完全相同"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 8 页至第 9 页 Theorem 3 的 Situation II 对脉冲型 Lyapunov 函数 $L_{c,s}(t) = V_s^*(x_s) + V_s^*(\\breve{x}_k^s) + \\tilde{W}_{c,s}^\\top \\tilde{W}_{c,s}$ 在触发时刻 $t = t_{k+1}^s$ 计算一阶差分 $\\Delta L_{c,s}(t_{k+1}^s) = \\Delta L_{c,s1} + \\Delta L_{c,s2} + \\Delta L_{c,s3}$。由于在 Situation I 中对 $x_s \\notin \\vec{\\Omega}_{x_s}$ 已证 $\\dot{V}_s^*(x_s) < 0$ 且 $V_s^*(x_s)$ 在 $[t_k^s, t_{k+1}^s]$ 上连续，故 $V_s^*(x_s)$ 单调递减而有 $\\Delta L_{c,s1} < 0$；对 $\\Delta L_{c,s2}$ 由类 $\\kappa$ 函数满足 $V_s^*(\\breve{x}_{k+1}^s) - V_s^*(\\breve{x}_k^s) \\le -\\kappa(\\|\\breve{x}_{k+1}^s - \\breve{x}_k^s\\|) < 0$，因此 $\\Delta L_{c,s}(t_{k+1}^s) < \\Delta L_{c,s3}$。在分析 $\\Delta L_{c,s3}$ 时，因 $\\frac{\\Psi_s^\\top \\Psi_s}{(1 + \\Psi_s^\\top \\Psi_s)^2} \\le \\frac{1}{4}$，当选取学习率 $\\chi_s < 4\\omega_s$ 时，有 $\\frac{\\Sigma_1^s}{2} = \\chi_s\\frac{\\Psi_s^\\top \\Psi_s}{(1 + \\Psi_s^\\top \\Psi_s)^2} \\le \\frac{\\chi_s}{4} < \\omega_s$，即 $\\vec{\\Sigma}_1^s = \\Sigma_1^s(\\omega_s - \\frac{\\Sigma_1^s}{2}) > 0$。进而对 $\\tilde{\\Theta}_s = 0$ 情形配方得紧集 $\\vec{\\Omega}_{\\tilde{W}_{c,s}}^A$，对 $\\tilde{\\Theta}_s = 1$ 情形计入 $-2\\tilde{W}_{c,s}^\\top\\tilde{\\phi}_s + \\|\\tilde{\\phi}_s\\|^2 + 2\\chi_s\\tilde{\\phi}_s^\\top\\frac{\\Psi_s(\\Psi_s^\\top\\tilde{W}_{c,s} - \\pounds_s)}{(1 + \\Psi_s^\\top\\Psi_s)^2}$ 后配方得紧集 $\\vec{\\Omega}_{\\tilde{W}_{c,s}}^B$。因此选项 A 完全正确，选项 B、C、D 均与原文证明相矛盾。",
+      "keyTakeaway": "离散跳变阶段的关键条件是学习率上界 $\\chi_s < 4\\omega_s$ 保证二次系数 $\\vec{\\Sigma}_1^s > 0$，使 $\\tilde{\\Theta}_s = 0$ 与 $\\tilde{\\Theta}_s = 1$ 两种模态下评判权值误差均落入显式紧集。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV-B · Theorem 3 Proof (Situation II)",
+        "verbatimQuote": "In Situation I, ˙V∗ s(xs) < 0 for xs /∈ ⃗Ωxs has been validated, i.e., V∗ s(xs) for t ∈ [ts k, ts k+1) is monotonically decreasing. It is apparent from (7) that V∗ s(xs) is continuous for t ∈ [ts k, ts k+1], then V∗ s(xs) is also monotonically decreasing within t ∈ [ts k, ts k+1]. Hence, ΔLc,s1 < 0 satisfies. For ΔLc,s2, one has V∗ s(˘xs k+1) − V∗ s(˘xs k) ≤ −κ(∥˘xs k+1 − ˘xs k∥) < 0, where κ(·) denotes the class-κ function [34], [47]. Based on the aforementioned analysis, one has ΔLc,s(ts k+1) < ΔLc,s3.",
+        "highlightAnchors": [
+          "It is apparent from (7) that",
+          "Based on the aforementioned analysis, one has"
+        ],
+        "highlightKeywords": [
+          "monotonically decreasing",
+          "class-κ function"
+        ],
+        "image": "evidence/P32/P32-Q13.webp",
+        "fullPageImage": "pages/P32/p08.webp",
+        "highlightLines": 3
+      }
+    },
+    {
+      "id": "P32-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请给出论文 Theorem 1 的完整逐步数学证明：在标称辅助子系统式 6、局部代价函数式 7、动态因子增强事件触发不等式 11 以及 Assumptions 1 至 3 下，证明当存在正常数 $\\bar{h}_s^*$ 使 $\\bar{h}_s \\ge \\bar{h}_s^*$ 时，分散事件触发最优控制律 $u_1^*(\\breve{x}_k^1), \\dots, u_N^*(\\breve{x}_k^N)$ 保证状态未知非线性互联系统式 1 全局一致最终有界 UUB 稳定，并写出最终收敛紧集 $\\Omega_{y_s}$ 与 $\\Omega_{x_s}$。",
+      "answer": "选取全局 Lyapunov 函数 $L = \\sum_{s\\in\\mathcal{M}} V_s^*(x_s)$，沿原不匹配互联系统式 1 求导并代入 HJB 方程式 10 与最优控制律式 9 得式 15；依次应用 Assumption 2 与 Cauchy-Schwarz 不等式处理互联交叉项得式 16，应用 Young 不等式与 Assumption 3 消去 $-\\vartheta_s\\|u_s^*(x_s)\\|^2$ 得式 17，引入 $\\pm\\mu_s^2\\|v_s^*(x_s)\\|^2$ 并结合 $\\|v_s^*(x_s)\\|^2 \\le \\frac{1}{4\\mu_s^2}b_{hs}^2 b_{Ves}^2$ 导出式 18；再由平均值不等式式 19 拆分 $-(1 - \\theta_s)y_s^\\top Q_s y_s$ 并代入触发不等式 11 得式 20；选充分大的 $\\bar{h}_s \\ge \\bar{h}_s^*$ 使分块阵 $\\Delta > 0$ 即 $-\\bar{\\zeta}^\\top \\Delta \\bar{\\zeta} < 0$，最终推得 $\\dot{L} \\le \\sum_{s\\in\\mathcal{M}}(-\\theta_s\\lambda_{\\min}(Q_s)\\|y_s\\|^2 + \\Gamma_1^s)$，其中 $\\Gamma_1^s = \\frac{\\mu_s + 1}{4\\mu_s}b_{hs}^2 b_{Ves}^2 + \\psi_s(t_k^s)$，只要 $y_s \\notin \\Omega_{y_s} = \\{y_s : \\|y_s\\| \\le \\sqrt{\\Gamma_1^s / [\\theta_s\\lambda_{\\min}(Q_s)]}\\}$ 或 $x_s \\notin \\Omega_{x_s} = \\{x_s : \\|x_s\\| \\le \\sqrt{\\Gamma_1^s / [\\theta_s\\lambda_{\\min}(Q_s)\\|C_s\\|^2]}\\}$ 就有 $\\dot{L} < 0$，从而证毕 UUB 稳定性。",
+      "explanation": "步骤 1：构造全局 Lyapunov 函数并沿原互联系统式 1 求导。\n选取整个状态未知非线性互联系统式 1 的 Lyapunov 候选函数为各辅助子系统最优值函数之和：\n$$L = \\sum_{s \\in \\mathcal{M}} V_s^*(x_s)$$\n将分散事件触发最优控制信号 $u_s^*(\\breve{x}_k^s)$ 施加于真实互联子系统式 1：$\\dot{x}_s = \\xi_s(x_s) + \\varphi_s(x_s)u_s^*(\\breve{x}_k^s) + h_s(x_s)\\varsigma_s(x)$，沿 $N$ 条状态轨迹对 $L$ 求时间导数，并通过加减 $\\varphi_s(x_s)u_s^*(x_s)$ 整理得式 14：\n$$\\dot{L} = \\sum_{s \\in \\mathcal{M}}\\left[\\nabla V_s^{*\\top}(x_s)\\left(\\xi_s(x_s) + \\varphi_s(x_s)u_s^*(x_s)\\right) + \\nabla V_s^{*\\top}(x_s)\\varphi_s(x_s)\\left(u_s^*(\\breve{x}_k^s) - u_s^*(x_s)\\right) + \\nabla V_s^{*\\top}(x_s)h_s(x_s)\\varsigma_s(x)\\right]$$\n\n步骤 2：代入 HJB 方程式 10 与最优控制律式 9。\n由式 9 可得如下恒等关系：\n$$\\nabla V_s^{*\\top}(x_s)\\varphi_s(x_s) = -2\\vartheta_s u_s^{*\\top}(x_s), \\qquad \\nabla V_s^{*\\top}(x_s)h_s(x_s) = -2\\mu_s v_s^{*\\top}(x_s)$$\n由 HJB 方程式 10 移项可得：\n$$\\begin{aligned} \\nabla V_s^{*\\top}(x_s)\\left(\\xi_s(x_s) + \\varphi_s(x_s)u_s^*(x_s)\\right) &= -\\nabla V_s^{*\\top}(x_s)h_s(x_s)v_s^*(x_s) - U_s(C_s x_s, u_s^*(x_s), v_s^*(x_s)) \\\\ &= 2\\mu_s\\|v_s^*(x_s)\\|^2 - \\bar{h}_s F_s^2(x_s) - y_s^\\top Q_s y_s - \\vartheta_s\\|u_s^*(x_s)\\|^2 - \\mu_s\\|v_s^*(x_s)\\|^2 \\\\ &= -\\bar{h}_s F_s^2(x_s) - y_s^\\top Q_s y_s - \\vartheta_s\\|u_s^*(x_s)\\|^2 + \\mu_s\\|v_s^*(x_s)\\|^2 \\end{aligned}$$\n代回式 14 即得式 15：\n$$\\dot{L} = \\sum_{s \\in \\mathcal{M}}\\left[-\\bar{h}_s F_s^2(x_s) - y_s^\\top Q_s y_s - \\vartheta_s\\|u_s^*(x_s)\\|^2 + \\mu_s\\|v_s^*(x_s)\\|^2 - 2\\mu_s v_s^{*\\top}(x_s)\\varsigma_s(x) + \\breve{\\Pi}_s\\right]$$\n其中 $\\breve{\\Pi}_s = 2\\vartheta_s u_s^{*\\top}(x_s)\\left(u_s^*(x_s) - u_s^*(\\breve{x}_k^s)\\right)$。\n\n步骤 3：放缩互联交叉项、事件误差项与最优辅助控制范数。\n1. 对 $-2\\mu_s v_s^{*\\top}(x_s)\\varsigma_s(x)$ 应用 Cauchy-Schwarz 不等式与 Assumption 2 式 2，得式 16：\n$$-2\\mu_s v_s^{*\\top}(x_s)\\varsigma_s(x) \\le 2\\mu_s\\|v_s^*(x_s)\\|\\sum_{\\alpha \\in \\mathcal{M}} c_{s\\alpha}F_\\alpha(x_\\alpha)$$\n2. 对 $\\breve{\\Pi}_s$ 应用 Young 不等式 $2A^\\top B \\le \\|A\\|^2 + \\|B\\|^2$ 与 Assumption 3 的 Lipschitz 条件，得式 17：\n$$\\breve{\\Pi}_s \\le \\vartheta_s\\|u_s^*(x_s)\\|^2 + \\vartheta_s\\|u_s^*(x_s) - u_s^*(\\breve{x}_k^s)\\|^2 \\le \\vartheta_s\\|u_s^*(x_s)\\|^2 + \\vartheta_s K_{u^*s}^2\\|e_{s,k}(t)\\|^2$$\n上式第一项与式 15 中的 $-\\vartheta_s\\|u_s^*(x_s)\\|^2$ 精确抵消。\n3. 由式 9、$\\|h_s(\\cdot)\\| \\le b_{hs}$ 与 Assumption 3 中 $\\|\\nabla V_s^*(\\cdot)\\| \\le b_{Ves}$，得最优辅助控制范数上界：\n$$\\|v_s^*(x_s)\\|^2 = \\left\\|-\\frac{1}{2\\mu_s}h_s^\\top(x_s)\\nabla V_s^*(x_s)\\right\\|^2 \\le \\frac{1}{4\\mu_s^2}b_{hs}^2 b_{Ves}^2$$\n在式 15 中同时减去并加上 $\\mu_s^2\\|v_s^*(x_s)\\|^2$，则留在外部的正项合并为 $(\\mu_s + \\mu_s^2)\\|v_s^*(x_s)\\|^2 \\le (\\mu_s + \\mu_s^2)\\frac{1}{4\\mu_s^2}b_{hs}^2 b_{Ves}^2 = \\frac{\\mu_s + 1}{4\\mu_s}b_{hs}^2 b_{Ves}^2$。同时将 $-y_s^\\top Q_s y_s$ 拆分为 $-\\theta_s y_s^\\top Q_s y_s - (1 - \\theta_s)y_s^\\top Q_s y_s$，整理得到式 18：\n$$\\begin{aligned} \\dot{L} \\le &-\\sum_{s \\in \\mathcal{M}}\\left[\\bar{h}_s F_s^2(x_s) + \\mu_s^2\\|v_s^*(x_s)\\|^2 - 2\\mu_s\\|v_s^*(x_s)\\|\\sum_{\\alpha \\in \\mathcal{M}} c_{s\\alpha}F_\\alpha(x_\\alpha)\\right] \\\\ &+ \\sum_{s \\in \\mathcal{M}}\\left[-\\theta_s y_s^\\top Q_s y_s - (1 - \\theta_s)y_s^\\top Q_s y_s + \\vartheta_s K_{u^*s}^2\\|e_{s,k}(t)\\|^2 + \\frac{\\mu_s + 1}{4\\mu_s}b_{hs}^2 b_{Ves}^2\\right] \\end{aligned}$$\n\n步骤 4：应用平均值不等式式 19 与事件触发不等式 11。\n由 $e_{s,k}(t) = \\breve{x}_k^s - x_s(t)$ 与 $y_s^\\top Q_s y_s = x_s^\\top Q_{cs} x_s$，对任意 $\\lambda_s \\in (0, 1)$ 利用加权平均值不等式展开得式 19：\n$$y_s^\\top Q_s y_s = (\\breve{x}_k^s - e_{s,k}(t))^\\top Q_{cs}(\\breve{x}_k^s - e_{s,k}(t)) \\ge (1 - \\lambda_s)\\breve{x}_k^{s\\top}C_s^\\top Q_s C_s \\breve{x}_k^s - \\left(\\frac{1}{\\lambda_s} - 1\\right)e_{s,k}^\\top(t) Q_{cs} e_{s,k}(t)$$\n注意到 $(1 - \\theta_s)(1 - \\lambda_s) = \\tilde{\\delta}_s$ 且 $(1 - \\theta_s)(\\frac{1}{\\lambda_s} - 1) = \\frac{\\tilde{\\delta}_s}{\\lambda_s}$，故：\n$$-(1 - \\theta_s)y_s^\\top Q_s y_s \\le -\\tilde{\\delta}_s\\lambda_{\\min}(Q_s)\\|C_s \\breve{x}_k^s\\|^2 + \\frac{\\tilde{\\delta}_s}{\\lambda_s}\\lambda_{\\max}(Q_{cs})\\|e_{s,k}(t)\\|^2$$\n令 $\\bar{\\zeta} = [\\bar{\\zeta}_1, \\bar{\\zeta}_2]^\\top$，其中 $\\bar{\\zeta}_1 = [-F_1(x_1), \\dots, -F_N(x_N)]$、$\\bar{\\zeta}_2 = [\\mu_1\\|v_1^*(x_1)\\|, \\dots, \\mu_N\\|v_N^*(x_N)\\|]$，并构造对称分块矩阵：\n$$\\Delta = \\begin{bmatrix} \\operatorname{diag}\\{\\bar{h}_1, \\dots, \\bar{h}_N\\} & \\tilde{c}^\\top \\\\ \\tilde{c} & I_N \\end{bmatrix}, \\qquad \\tilde{c} = \\begin{bmatrix} c_{11} & \\cdots & c_{1N} \\\\ \\vdots & \\ddots & \\vdots \\\\ c_{N1} & \\cdots & c_{NN} \\end{bmatrix}$$\n容易验证式 18 第一求和号内的项严格等于 $-\\bar{\\zeta}^\\top \\Delta \\bar{\\zeta}$。在区间 $t \\in [t_k^s, t_{k+1}^s)$ 内动态因子增强事件触发不等式 11 成立且 $\\psi_s(t_k^s)$ 保持恒定，将式 11 改写为：\n$$-\\tilde{\\delta}_s\\lambda_{\\min}(Q_s)\\|C_s \\breve{x}_k^s\\|^2 + \\frac{\\tilde{\\delta}_s}{\\lambda_s}\\lambda_{\\max}(Q_{cs})\\|e_{s,k}(t)\\|^2 \\le -2\\vartheta_s K_{u^*s}^2\\|e_{s,k}(t)\\|^2 - 2\\mu_s K_{v^*s}^2\\|e_{s,k}(t)\\|^2 + \\psi_s(t_k^s)$$\n代入式 18 并合并 $+\\vartheta_s K_{u^*s}^2\\|e_{s,k}(t)\\|^2$ 即得式 20：\n$$\\dot{L} \\le \\sum_{s \\in \\mathcal{M}}\\left[-\\theta_s y_s^\\top Q_s y_s - \\vartheta_s K_{u^*s}^2\\|e_{s,k}(t)\\|^2 - 2\\mu_s K_{v^*s}^2\\|e_{s,k}(t)\\|^2 + \\Gamma_1^s\\right] - \\bar{\\zeta}^\\top \\Delta \\bar{\\zeta}$$\n其中 $\\Gamma_1^s = \\frac{\\mu_s + 1}{4\\mu_s}b_{hs}^2 b_{Ves}^2 + \\psi_s(t_k^s)$。\n\n步骤 5：分块矩阵正定性与 UUB 收敛集结论式 21。\n依据 Schur 补引理，$\\Delta > 0$ 等价于 $\\operatorname{diag}\\{\\bar{h}_1, \\dots, \\bar{h}_N\\} - \\tilde{c}^\\top \\tilde{c} > 0$，因此只要选取足够大的权重参数 $\\bar{h}_s \\ge \\bar{h}_s^*$ 即可保证 $\\Delta > 0$ 从而 $-\\bar{\\zeta}^\\top \\Delta \\bar{\\zeta} < 0$。同时 $-\\vartheta_s K_{u^*s}^2\\|e_{s,k}(t)\\|^2 \\le 0$ 且 $-2\\mu_s K_{v^*s}^2\\|e_{s,k}(t)\\|^2 \\le 0$，故式 20 进一步放缩为式 21：\n$$\\dot{L} \\le \\sum_{s \\in \\mathcal{M}}\\left(-\\theta_s\\lambda_{\\min}(Q_s)\\|y_s\\|^2 + \\Gamma_1^s\\right)$$\n记紧集：\n$$\\Omega_{y_s} = \\left\\{y_s : \\|y_s\\| \\le \\sqrt{\\frac{\\Gamma_1^s}{\\theta_s\\lambda_{\\min}(Q_s)}}\\right\\}, \\qquad \\Omega_{x_s} = \\left\\{x_s : \\|x_s\\| \\le \\sqrt{\\frac{\\Gamma_1^s}{\\theta_s\\lambda_{\\min}(Q_s)\\|C_s\\|^2}}\\right\\}$$\n一旦 $y_s \\notin \\Omega_{y_s}$ 或 $x_s \\notin \\Omega_{x_s}$，必有 $\\dot{L} < 0$。由此证明状态未知非线性互联系统式 1 全局一致最终有界稳定。",
+      "keyTakeaway": "Theorem 1 通过 Schur 补正定矩阵 $\\Delta$ 吸收全局不匹配互联项、通过平均值不等式式 19 与事件触发式 11 消去采样保持误差，严密建立了全局 UUB 稳定性。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III · Theorem 1",
+        "verbatimQuote": "Theorem 1: Given the constructed AuSs (6) with the auxiliary control inputs v∗ 1(˘x1 k), v∗ 2(˘x2 k), . . . , v∗ N(˘xN k ), the local cost function Vs(xs) in (7) for ∀s ∈ M, the condition of dynamic factor-boosted ET scheme (11) and Assumptions 1–3, the uniformly ultimately bounded stability of state-unknown NISs (1) can be authenticated under the decentralized control signals u∗ 1(˘x1 k), u∗ 2(˘x2 k), . . . , u∗ N(˘xN k ) as long as there exist N positive scalars ¯h∗ s ensuring ¯hs ≥ ¯h∗ s.",
+        "highlightAnchors": [
+          "Given the constructed AuSs",
+          "can be authenticated under the decentralized control",
+          "as long as there exist"
+        ],
+        "highlightKeywords": [
+          "Theorem 1",
+          "uniformly ultimately bounded stability",
+          "decentralized control signals"
+        ],
+        "image": "evidence/P32/P32-Q14.webp",
+        "fullPageImage": "pages/P32/p04.webp",
+        "highlightLines": 3
+      }
+    },
+    {
+      "id": "P32-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请给出论文 Section IV-A 中 Theorem 2 的完整逐步数学证明：从分散学习观测器式 24 与权值更新律式 25 出发，推导状态与权值估计误差动力学式 26 至式 27，说明复合扰动项 $\\pi_s$ 的有界性，构造 Lyapunov 函数 $L_{o,s}$ 式 28 并经由迹不等式、引入正常数 $K_1^s$ 与配方法式 29 至式 33，在参数条件 $\\rho_s > K_1^s / \\|C_s\\|$ 下证明 $\\tilde{x}_s$ 与 $\\tilde{W}_{o,s}$ 均一致最终有界稳定。",
+      "answer": "由辅助子系统式 22 减去学习观测器式 24 得误差系统式 26 至式 27，其中复合扰动 $\\pi_s$ 因各组成部分均有界而满足 $\\|\\pi_s\\| \\le \\pi_{sM}$。选取 $L_{o,s} = \\frac{1}{2}\\tilde{x}_s^\\top P_s \\tilde{x}_s + \\frac{1}{2}\\operatorname{tr}\\{\\tilde{W}_{o,s}^\\top \\tilde{W}_{o,s}\\}$ 且 $A_{cs}^\\top P_s + P_s A_{cs} = -\\Lambda_s$，求导并应用迹不等式化简得式 30；再在右端加入正项 $K_1^s\\|\\tilde{W}_{o,s}\\|^2\\|\\tilde{x}_s\\|$ 并定义 $K_2^s = \\frac{\\Xi_s}{2(\\rho_s\\|C_s\\| - K_1^s)}$ 配方得式 32；当选取 $\\rho_s > \\frac{K_1^s}{\\|C_s\\|}$ 时消去负平方项得式 33，只要 $\\|\\tilde{x}_s\\| > \\frac{\\|P_s\\|\\pi_{sM} + (\\rho_s\\|C_s\\| - K_1^s)(K_2^s)^2}{\\frac{1}{2}\\lambda_{\\min}(\\Lambda_s)}$ 就有 $\\dot{L}_{o,s} < 0$，从而证毕状态估计误差 $\\tilde{x}_s$ 与观测器权值误差 $\\tilde{W}_{o,s}$ 的 UUB 稳定性。",
+      "explanation": "步骤 1：建立估计误差系统式 26 至式 27 并验证 $\\pi_s$ 有界性。\n定义状态估计误差 $\\tilde{x}_s = x_s - \\hat{x}_s$、输出估计误差 $\\tilde{y}_s = y_s - \\hat{y}_s = C_s \\tilde{x}_s$ 以及观测器权值估计误差 $\\tilde{W}_{o,s} = W_{o,s} - \\hat{W}_{o,s}$。由改写后的辅助子系统式 22 减去分散学习观测器式 24，并加减 $W_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s)$，得误差动力学式 26：\n$$\\begin{cases} \\dot{\\tilde{x}}_s = A_{cs}\\tilde{x}_s + \\tilde{W}_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s) + \\pi_s \\\\ \\tilde{y}_s = C_s \\tilde{x}_s \\end{cases}$$\n其中 $A_{cs} = A_s - L_s C_s$ 为 Hurwitz 矩阵，复合逼近偏差项为：\n$$\\pi_s = W_{o,s}^\\top\\left(\\sigma_{o,s}(x_s) - \\sigma_{o,s}(\\hat{x}_s)\\right) + \\epsilon_{o,s}(x_s) + \\left(\\varphi_s(x_s) - \\varphi_s(\\hat{x}_s)\\right)u_s + \\left(h_s(x_s) - h_s(\\hat{x}_s)\\right)v_s$$\n由 Assumption 3 与式 13 可知控制信号 $u_s, v_s$ 有界，加之 $W_{o,s}$、$\\sigma_{o,s}(\\cdot)$、$\\varphi_s(\\cdot)$、$h_s(\\cdot)$ 与 $\\epsilon_{o,s}(x_s)$ 均有界，故存在正常数 $\\pi_{sM}$ 满足 $\\|\\pi_s\\| \\le \\pi_{sM}$。\n由恒常理想权值满足 $\\dot{W}_{o,s} = 0$ 及更新律式 25，结合 $\\hat{W}_{o,s} = W_{o,s} - \\tilde{W}_{o,s}$ 得权值误差动力学式 27：\n$$\\dot{\\tilde{W}}_{o,s} = -\\dot{\\hat{W}}_{o,s} = \\beta_s \\sigma_{o,s}(\\hat{x}_s)\\tilde{y}_s^\\top C_s A_{cs}^{-1} + \\rho_s\\|\\tilde{y}_s\\|\\left(W_{o,s} - \\tilde{W}_{o,s}\\right)$$\n\n步骤 2：构造 Lyapunov 函数式 28 并求时间导数式 29。\n选取 Lyapunov 候选函数式 28：\n$$L_{o,s} = \\frac{1}{2}\\tilde{x}_s^\\top P_s \\tilde{x}_s + \\frac{1}{2}\\operatorname{tr}\\left\\{\\tilde{W}_{o,s}^\\top \\tilde{W}_{o,s}\\right\\}$$\n由于 $A_{cs}$ 是 Hurwitz 矩阵，对任意给定对称正定阵 $\\Lambda_s = \\Lambda_s^\\top > 0$，存在唯一对称正定解 $P_s = P_s^\\top > 0$ 满足 Lyapunov 方程 $A_{cs}^\\top P_s + P_s A_{cs} = -\\Lambda_s$。\n沿式 26 与式 27 对 $L_{o,s}$ 求导并代入 $\\tilde{y}_s = C_s \\tilde{x}_s$ 得式 29：\n$$\\begin{aligned} \\dot{L}_{o,s} &= \\frac{1}{2}\\dot{\\tilde{x}}_s^\\top P_s \\tilde{x}_s + \\frac{1}{2}\\tilde{x}_s^\\top P_s \\dot{\\tilde{x}}_s + \\operatorname{tr}\\left\\{\\tilde{W}_{o,s}^\\top \\dot{\\tilde{W}}_{o,s}\\right\\} \\\\ &= -\\frac{1}{2}\\tilde{x}_s^\\top \\Lambda_s \\tilde{x}_s + \\tilde{x}_s^\\top P_s\\left(\\tilde{W}_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s) + \\pi_s\\right) \\\\ &\\quad + \\operatorname{tr}\\left\\{\\beta_s \\tilde{W}_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s)\\tilde{x}_s^\\top C_s^\\top C_s A_{cs}^{-1}\\right\\} + \\operatorname{tr}\\left\\{\\rho_s\\|C_s \\tilde{x}_s\\|\\tilde{W}_{o,s}^\\top\\left(W_{o,s} - \\tilde{W}_{o,s}\\right)\\right\\} \\end{aligned}$$\n\n步骤 3：利用迹不等式放缩得式 30。\n记 $\\bar{\\gamma}_s = \\beta_s C_s^\\top C_s A_{cs}^{-1}$。运用矩阵迹上界性质 [45]：\n$$\\operatorname{tr}\\left\\{\\tilde{W}_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s)\\tilde{x}_s^\\top \\bar{\\gamma}_s\\right\\} \\le \\sigma_{o,sM}\\|\\tilde{W}_{o,s}\\|\\|\\tilde{x}_s\\|\\|\\bar{\\gamma}_s\\|$$\n$$\\operatorname{tr}\\left\\{\\tilde{W}_{o,s}^\\top\\left(W_{o,s} - \\tilde{W}_{o,s}\\right)\\right\\} \\le W_{o,sM}\\|\\tilde{W}_{o,s}\\| - \\|\\tilde{W}_{o,s}\\|^2$$\n结合 $\\tilde{x}_s^\\top P_s \\tilde{W}_{o,s}^\\top \\sigma_{o,s}(\\hat{x}_s) \\le \\|P_s\\|\\sigma_{o,sM}\\|\\tilde{x}_s\\|\\|\\tilde{W}_{o,s}\\|$、$\\tilde{x}_s^\\top P_s \\pi_s \\le \\|P_s\\|\\pi_{sM}\\|\\tilde{x}_s\\|$ 以及 $\\|C_s \\tilde{x}_s\\| \\le \\|C_s\\|\\|\\tilde{x}_s\\|$，合并 $\\|\\tilde{x}_s\\|\\|\\tilde{W}_{o,s}\\|$ 同类项得式 30：\n$$\\dot{L}_{o,s} \\le -\\frac{1}{2}\\lambda_{\\min}(\\Lambda_s)\\|\\tilde{x}_s\\|^2 + \\|\\tilde{x}_s\\|\\left(\\|P_s\\|\\pi_{sM} + \\Xi_s\\|\\tilde{W}_{o,s}\\| - \\rho_s\\|C_s\\|\\|\\tilde{W}_{o,s}\\|^2\\right)$$\n其中合并系数为 $\\Xi_s = \\|P_s\\|\\sigma_{o,sM} + \\sigma_{o,sM}\\|\\bar{\\gamma}_s\\| + \\rho_s\\|C_s\\|W_{o,sM}$。\n\n步骤 4：引入 $K_1^s$、配方法构造与 UUB 判据式 31 至式 33。\n对任意正常数 $K_1^s > 0$，显然有 $K_1^s\\|\\tilde{W}_{o,s}\\|^2\\|\\tilde{x}_s\\| \\ge 0$，加至式 30 右端得式 31：\n$$\\dot{L}_{o,s} \\le -\\frac{1}{2}\\lambda_{\\min}(\\Lambda_s)\\|\\tilde{x}_s\\|^2 + \\|\\tilde{x}_s\\|\\left(\\|P_s\\|\\pi_{sM} + \\Xi_s\\|\\tilde{W}_{o,s}\\| - (\\rho_s\\|C_s\\| - K_1^s)\\|\\tilde{W}_{o,s}\\|^2\\right)$$\n定义 $K_2^s = \\frac{\\Xi_s}{2(\\rho_s\\|C_s\\| - K_1^s)}$，在括号内增减 $(\\rho_s\\|C_s\\| - K_1^s)(K_2^s)^2$ 完成配方得式 32：\n$$\\dot{L}_{o,s} \\le -\\frac{1}{2}\\lambda_{\\min}(\\Lambda_s)\\|\\tilde{x}_s\\|^2 + \\|\\tilde{x}_s\\|\\left[\\|P_s\\|\\pi_{sM} + (\\rho_s\\|C_s\\| - K_1^s)(K_2^s)^2 - (\\rho_s\\|C_s\\| - K_1^s)\\left(K_2^s - \\|\\tilde{W}_{o,s}\\|\\right)^2\\right]$$\n选取泄漏增益满足参数条件 $\\rho_s > \\frac{K_1^s}{\\|C_s\\|}$，使 $-(\\rho_s\\|C_s\\| - K_1^s)(K_2^s - \\|\\tilde{W}_{o,s}\\|)^2 \\le 0$，舍去该非正项即得式 33：\n$$\\dot{L}_{o,s} \\le -\\frac{1}{2}\\lambda_{\\min}(\\Lambda_s)\\|\\tilde{x}_s\\|^2 + \\|\\tilde{x}_s\\|\\left(\\|P_s\\|\\pi_{sM} + (\\rho_s\\|C_s\\| - K_1^s)(K_2^s)^2\\right)$$\n当状态估计误差满足：\n$$\\|\\tilde{x}_s\\| > \\frac{\\|P_s\\|\\pi_{sM} + (\\rho_s\\|C_s\\| - K_1^s)(K_2^s)^2}{\\frac{1}{2}\\lambda_{\\min}(\\Lambda_s)}$$\n时必有 $\\dot{L}_{o,s} < 0$；同时回到式 32 可知，在 $\\|\\tilde{x}_s\\| \\neq 0$ 且 $\\|\\tilde{W}_{o,s}\\|$ 足够大时负平方项 $-(\\rho_s\\|C_s\\| - K_1^s)(K_2^s - \\|\\tilde{W}_{o,s}\\|)^2\\|\\tilde{x}_s\\|$ 同样压制正项使 $\\dot{L}_{o,s} < 0$。据此证明状态估计误差 $\\tilde{x}_s$ 与观测器权值误差 $\\tilde{W}_{o,s}$ 均满足一致最终有界稳定。",
+      "keyTakeaway": "Theorem 2 借助 Hurwitz 矩阵 $A_{cs}$ 的 Lyapunov 方程以及 $\\rho_s > K_1^s/\\|C_s\\|$ 条件下的二次配方，无需持续激励条件即可保证观测器状态与权值误差同时一致最终有界。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-A · Theorem 2",
+        "verbatimQuote": "Since Wo,s, σo,s(·), φs(·), us, vs, hs(·) and ϵo,s(xs) are bounded, πs is also bounded, i.e., ∥πs∥ ≤ πsM with πsM > 0 being the given scalar. To guarantee the approximation accuracy of system state and NN weight, the boundedness analysis of estimation errors ˜xs and ˜Wo,s is carried out. Theorem 2: For ∀s ∈ M, consider the sth AuS (6) with the NN-assisted decentralized leaning observer (24). If the weight tuning rule for decentralized learning observer is presented as (25), the estimation errors ˜xs and ˜Wo,s are assured to be uniformly ultimately bounded.",
+        "highlightAnchors": [
+          "guarantee the approximation accuracy of system state",
+          "weight tuning rule for decentralized learning observer",
+          "assured to be uniformly ultimately bounded"
+        ],
+        "highlightKeywords": [
+          "Theorem 2",
+          "boundedness analysis of estimation errors",
+          "uniformly ultimately bounded"
+        ],
+        "image": "evidence/P32/P32-Q15.webp",
+        "fullPageImage": "pages/P32/p06.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P32-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请给出论文 Section IV-B 中 Theorem 3 的完整脉冲稳定性数学证明：构造候选 Lyapunov 函数式 44，分连续保持区间 Situation I 式 45 至式 52、触发跳变时刻 Situation II A 即 $\\tilde{\\Theta}_s = 0$ 式 53 至式 55 以及 Situation II B 即 $\\tilde{\\Theta}_s = 1$ 式 56 至式 58 三个部分完整推导，阐明学习率条件 $\\chi_s < 4\\omega_s$ 的推导依据并写出全部收敛紧集表达式。",
+      "answer": "构造脉冲 Lyapunov 函数 $L_{c,s}(t) = V_s^*(x_s) + V_s^*(\\breve{x}_k^s) + \\tilde{W}_{c,s}^\\top \\tilde{W}_{c,s}$。第一部分连续区间 $t \\in [t_k^s, t_{k+1}^s)$ 内 $\\dot{L}_{c,s} = \\dot{V}_s^*(x_s)$，利用 Young 不等式、$\\|A+B\\|^2 \\le 2\\|A\\|^2 + 2\\|B\\|^2$、Assumption 3、平均值不等式式 19 与事件触发不等式 11 推出 $\\dot{L}_{c,s} \\le -\\theta_s\\lambda_{\\min}(Q_s)\\|y_s\\|^2 + \\vec{\\Gamma}_3^s$，得 $y_s, x_s$ 的紧集 $\\vec{\\Omega}_{y_s}, \\vec{\\Omega}_{x_s}$ 且 $\\tilde{W}_{c,s}$ 保持不变。第二部分触发时刻 $t = t_{k+1}^s$ 得 $\\Delta L_{c,s1} < 0$、$\\Delta L_{c,s2} \\le -\\kappa(\\|\\breve{x}_{k+1}^s - \\breve{x}_k^s\\|) < 0$ 故 $\\Delta L_{c,s}(t_{k+1}^s) < \\Delta L_{c,s3}$。取 $\\chi_s < 4\\omega_s$ 保证 $\\vec{\\Sigma}_1^s = \\Sigma_1^s(\\omega_s - \\Sigma_1^s/2) > 0$，在 $\\tilde{\\Theta}_s = 0$ 时配方得紧集 $\\vec{\\Omega}_{\\tilde{W}_{c,s}}^A = \\{\\tilde{W}_{c,s} : \\|\\tilde{W}_{c,s}\\| \\le \\sqrt{\\Sigma_3^s / \\vec{\\Sigma}_1^s} + \\Sigma_2^s / (2\\vec{\\Sigma}_1^s)\\}$；在 $\\tilde{\\Theta}_s = 1$ 时利用 $\\|\\Psi_s\\|/(1 + \\Psi_s^\\top \\Psi_s) \\le 1/2$ 与 $1/(1 + \\Psi_s^\\top \\Psi_s) \\le 1$ 放缩补偿交叉项得紧集 $\\vec{\\Omega}_{\\tilde{W}_{c,s}}^B = \\{\\tilde{W}_{c,s} : \\|\\tilde{W}_{c,s}\\| \\le \\sqrt{\\Sigma_5^s / \\vec{\\Sigma}_1^s} + \\Sigma_4^s / (2\\vec{\\Sigma}_1^s)\\}$。综合两阶段证明 $x_s$ 与 $\\tilde{W}_{c,s}$ 均 UUB 稳定。",
+      "explanation": "步骤 1：构造脉冲型 Lyapunov 函数式 44。\n针对第 $s$ 个辅助子系统式 6 与单评判权值误差动力学式 43，选取 Lyapunov 函数候选式 44：\n$$L_{c,s}(t) = V_s^*(x_s) + V_s^*(\\breve{x}_k^s) + \\tilde{W}_{c,s}^\\top \\tilde{W}_{c,s}$$\n由于控制输入与评判权值均在触发时刻跳变、在区间内经零阶保持不变，分连续演化阶段 Situation I 与离散跳变阶段 Situation II 讨论。\n\n步骤 2：连续保持区间 Situation I，即 $t \\in [t_k^s, t_{k+1}^s)$ 式 45 至式 52。\n在该区间内 $V_s^*(\\breve{x}_k^s)$ 与 $\\tilde{W}_{c,s}$ 恒定，因此 $\\dot{L}_{c,s}(t) = \\dot{V}_s^*(x_s)$。将近优非周期控制 $\\hat{u}_s(\\breve{x}_k^s)$ 与 $\\hat{v}_s(\\breve{x}_k^s)$ 代入辅助子系统式 6，加减最优控制项并结合式 9 与 HJB 方程式 10 得式 45：\n$$\\dot{L}_{c,s}(t) = -y_s^\\top Q_s y_s - \\vartheta_s\\|u_s^*(x_s)\\|^2 - \\mu_s\\|v_s^*(x_s)\\|^2 - \\bar{h}_s F_s^2(x_s) + \\mathfrak{I}_1^s + \\mathfrak{I}_2^s$$\n其中 $\\mathfrak{I}_1^s = 2\\vartheta_s u_s^{*\\top}(x_s)(u_s^*(x_s) - \\hat{u}_s(\\breve{x}_k^s))$、$\\mathfrak{I}_2^s = 2\\mu_s v_s^{*\\top}(x_s)(v_s^*(x_s) - \\hat{v}_s(\\breve{x}_k^s))$。对两交叉项应用 Young 不等式得式 46 至式 47：\n$$\\mathfrak{I}_1^s \\le \\vartheta_s\\|u_s^*(x_s)\\|^2 + \\vartheta_s\\|u_s^*(x_s) - \\hat{u}_s(\\breve{x}_k^s)\\|^2, \\qquad \\mathfrak{I}_2^s \\le \\mu_s\\|v_s^*(x_s)\\|^2 + \\mu_s\\|v_s^*(x_s) - \\hat{v}_s(\\breve{x}_k^s)\\|^2$$\n进一步借助 $u_s^*(x_s) - \\hat{u}_s(\\breve{x}_k^s) = (u_s^*(x_s) - u_s^*(\\breve{x}_k^s)) + (u_s^*(\\breve{x}_k^s) - \\hat{u}_s(\\breve{x}_k^s))$、式 35、式 37、Assumption 3 以及不等式 $\\|A + B\\|^2 \\le 2\\|A\\|^2 + 2\\|B\\|^2$ 两次放缩得式 48：\n$$\\begin{aligned} \\|u_s^*(x_s) - \\hat{u}_s(\\breve{x}_k^s)\\|^2 &\\le 2K_{u^*s}^2\\|e_{s,k}(t)\\|^2 + 4\\left\\|-\\frac{1}{2\\vartheta_s}\\varphi_s^\\top(\\breve{x}_k^s)\\nabla\\epsilon_{c,s}(\\breve{x}_k^s)\\right\\|^2 + 4\\left\\|-\\frac{1}{2\\vartheta_s}\\varphi_s^\\top(\\breve{x}_k^s)\\nabla\\sigma_{c,s}^\\top(\\breve{x}_k^s)\\tilde{W}_{c,s}\\right\\|^2 \\\\ &\\le 2K_{u^*s}^2\\|e_{s,k}(t)\\|^2 + \\vec{\\Gamma}_1^s \\end{aligned}$$\n其中 $\\vec{\\Gamma}_1^s = \\frac{1}{\\vartheta_s^2}b_{\\varphi s}^2 b_{\\sigma cs}^2\\|\\tilde{W}_{c,s}\\|^2 + \\frac{1}{\\vartheta_s^2}b_{\\varphi s}^2 b_{\\epsilon cs}^2$。同理得式 49：\n$$\\|v_s^*(x_s) - \\hat{v}_s(\\breve{x}_k^s)\\|^2 \\le 2K_{v^*s}^2\\|e_{s,k}(t)\\|^2 + \\vec{\\Gamma}_2^s, \\qquad \\vec{\\Gamma}_2^s = \\frac{1}{\\mu_s^2}b_{hs}^2 b_{\\sigma cs}^2\\|\\tilde{W}_{c,s}\\|^2 + \\frac{1}{\\mu_s^2}b_{hs}^2 b_{\\epsilon cs}^2$$\n结合 $-\\bar{h}_s F_s^2(x_s) \\le 0$，拆分 $-y_s^\\top Q_s y_s = -\\theta_s y_s^\\top Q_s y_s - (1 - \\theta_s)y_s^\\top Q_s y_s$ 并代入平均值不等式式 19 得式 50 至式 51：\n$$\\dot{L}_{c,s}(t) \\le -\\theta_s\\lambda_{\\min}(Q_s)\\|y_s\\|^2 - \\tilde{\\delta}_s\\lambda_{\\min}(Q_s)\\|C_s \\breve{x}_k^s\\|^2 + \\left(2\\vartheta_s K_{u^*s}^2 + 2\\mu_s K_{v^*s}^2 + \\frac{\\tilde{\\delta}_s}{\\lambda_s}\\lambda_{\\max}(Q_{cs})\\right)\\|e_{s,k}(t)\\|^2 + \\vartheta_s\\vec{\\Gamma}_1^s + \\mu_s\\vec{\\Gamma}_2^s$$\n在区间 $[t_k^s, t_{k+1}^s)$ 内动态因子增强事件触发不等式 11 成立且 $\\psi_s(t_k^s)$ 保持恒定，将式 11 代入恰好消去中间两项并留下 $+\\psi_s(t_k^s)$，得式 52：\n$$\\dot{L}_{c,s}(t) \\le -\\theta_s\\lambda_{\\min}(Q_s)\\|y_s\\|^2 + \\vec{\\Gamma}_3^s, \\qquad \\vec{\\Gamma}_3^s = \\vartheta_s\\vec{\\Gamma}_1^s + \\mu_s\\vec{\\Gamma}_2^s + \\psi_s(t_k^s)$$\n当 $y_s \\notin \\vec{\\Omega}_{y_s} = \\{y_s : \\|y_s\\| \\le \\sqrt{\\vec{\\Gamma}_3^s / [\\theta_s\\lambda_{\\min}(Q_s)]}\\}$ 或 $x_s \\notin \\vec{\\Omega}_{x_s} = \\{x_s : \\|x_s\\| \\le \\sqrt{\\vec{\\Gamma}_3^s / [\\theta_s\\lambda_{\\min}(Q_s)\\|C_s\\|^2]}\\}$ 时 $\\dot{L}_{c,s}(t) < 0$，且区间内 $\\tilde{W}_{c,s}$ 恒定，故 Situation I 满足 UUB。\n\n步骤 3：离散跳变时刻 Situation II 通用分解式 53。\n在 $t = t_{k+1}^s$ 处计算一阶差分：\n$$\\Delta L_{c,s}(t_{k+1}^s) = \\Delta L_{c,s1} + \\Delta L_{c,s2} + \\Delta L_{c,s3}$$\n其中 $\\Delta L_{c,s1} = V_s^*(x_s(t_{k+1}^{s+})) - V_s^*(x_s(t_{k+1}^s))$，$\\Delta L_{c,s2} = V_s^*(\\breve{x}_{k+1}^s) - V_s^*(\\breve{x}_k^s)$，$\\Delta L_{c,s3} = \\tilde{W}_{c,s}^\\top(t_{k+1}^{s+})\\tilde{W}_{c,s}(t_{k+1}^{s+}) - \\tilde{W}_{c,s}^\\top(t_{k+1}^s)\\tilde{W}_{c,s}(t_{k+1}^s)$。由 Situation I 知 $x_s \\notin \\vec{\\Omega}_{x_s}$ 时 $V_s^*(x_s)$ 在 $[t_k^s, t_{k+1}^s)$ 上严格单调递减，又由式 7 知 $V_s^*(x_s)$ 在闭区间 $[t_k^s, t_{k+1}^s]$ 连续，故 $\\Delta L_{c,s1} < 0$；对第二项由类 $\\kappa$ 函数性质有 $\\Delta L_{c,s2} \\le -\\kappa(\\|\\breve{x}_{k+1}^s - \\breve{x}_k^s\\|) < 0$，从而 $\\Delta L_{c,s}(t_{k+1}^s) < \\Delta L_{c,s3}$。\n\n步骤 4：Situation II A，即指示因子 $\\tilde{\\Theta}_s(\\hat{x}_s) = 0$ 式 54 至式 55。\n将式 43 中 $\\tilde{\\Theta}_s = 0$ 代入 $\\Delta L_{c,s3}$ 展开，引入正常数 $\\omega_s > 0$ 使 $\\omega_s \\Psi_s^\\top \\Psi_s \\tilde{W}_{c,s}^\\top \\tilde{W}_{c,s} \\le \\tilde{W}_{c,s}^\\top \\Psi_s \\Psi_s^\\top \\tilde{W}_{c,s}$，并运用 Young 不等式 $(\\Psi_s^\\top \\tilde{W}_{c,s} - \\pounds_s)^2 \\le 2(\\Psi_s^\\top \\tilde{W}_{c,s})^2 + 2\\pounds_s^2$、Cauchy-Schwarz 不等式以及常用放缩 $\\frac{\\|\\Psi_s\\|}{1 + \\Psi_s^\\top \\Psi_s} \\le \\frac{1}{2}$ 与 $\\frac{1}{1 + \\Psi_s^\\top \\Psi_s} \\le 1$，得式 54：\n$$\\begin{aligned} \\Delta L_{c,s3} &\\le 2\\chi_s^2\\left(\\frac{\\Psi_s^\\top \\Psi_s}{(1 + \\Psi_s^\\top \\Psi_s)^2}\\right)^2\\|\\tilde{W}_{c,s}\\|^2 + \\frac{1}{2}\\chi_s^2\\pounds_{sM}^2 + 2\\chi_s\\pounds_{sM}\\frac{\\|\\tilde{W}_{c,s}\\|\\|\\Psi_s\\|}{(1 + \\Psi_s^\\top \\Psi_s)^2} - 2\\chi_s\\omega_s\\frac{\\Psi_s^\\top \\Psi_s\\|\\tilde{W}_{c,s}\\|^2}{(1 + \\Psi_s^\\top \\Psi_s)^2} \\\\ &\\le -\\Sigma_1^s\\left(\\omega_s - \\frac{\\Sigma_1^s}{2}\\right)\\|\\tilde{W}_{c,s}\\|^2 + \\Sigma_2^s\\|\\tilde{W}_{c,s}\\| + \\frac{(\\Sigma_2^s)^2}{2} \\end{aligned}$$\n其中 $\\Sigma_1^s = 2\\chi_s\\frac{\\Psi_s^\\top \\Psi_s}{(1 + \\Psi_s^\\top \\Psi_s)^2}$，$\\Sigma_2^s = \\chi_s\\pounds_{sM}$。由于对任意向量 $\\Psi_s$ 恒有 $\\frac{\\Psi_s^\\top \\Psi_s}{(1 + \\Psi_s^\\top \\Psi_s)^2} \\le \\frac{1}{4}$，因此选取学习率 $\\chi_s < 4\\omega_s$ 即可严格保证 $\\frac{\\Sigma_1^s}{2} \\le \\frac{\\chi_s}{4} < \\omega_s$，从而 $\\vec{\\Sigma}_1^s \\triangleq \\Sigma_1^s(\\omega_s - \\frac{\\Sigma_1^s}{2}) > 0$。配方得式 55：\n$$\\Delta L_{c,s3} \\le -\\vec{\\Sigma}_1^s\\left(\\|\\tilde{W}_{c,s}\\| - \\frac{\\Sigma_2^s}{2\\vec{\\Sigma}_1^s}\\right)^2 + \\Sigma_3^s, \\qquad \\Sigma_3^s = \\frac{(\\Sigma_2^s)^2}{4\\vec{\\Sigma}_1^s} + \\frac{1}{2}(\\Sigma_2^s)^2$$\n只要 $\\tilde{W}_{c,s} \\notin \\vec{\\Omega}_{\\tilde{W}_{c,s}}^A \\triangleq \\left\\{\\tilde{W}_{c,s} : \\|\\tilde{W}_{c,s}\\| \\le \\sqrt{\\frac{\\Sigma_3^s}{\\vec{\\Sigma}_1^s}} + \\frac{\\Sigma_2^s}{2\\vec{\\Sigma}_1^s}\\right\\}$，便有 $\\Delta L_{c,s}(t_{k+1}^s) < 0$。\n\n步骤 5：Situation II B，即指示因子 $\\tilde{\\Theta}_s(\\hat{x}_s) = 1$ 式 56 至式 58。\n将式 43 中 $-\\tilde{\\phi}_s$ 计入 $\\Delta L_{c,s3}$，相对式 54 新增三项得式 56：\n$$\\Delta L_{c,s3} \\le -\\vec{\\Sigma}_1^s\\|\\tilde{W}_{c,s}\\|^2 + \\Sigma_2^s\\|\\tilde{W}_{c,s}\\| + \\frac{(\\Sigma_2^s)^2}{2} - 2\\tilde{W}_{c,s}^\\top\\tilde{\\phi}_s + \\|\\tilde{\\phi}_s\\|^2 + 2\\chi_s\\tilde{\\phi}_s^\\top\\frac{\\Psi_s(\\Psi_s^\\top\\tilde{W}_{c,s} - \\pounds_s)}{(1 + \\Psi_s^\\top \\Psi_s)^2}$$\n对末项利用 Cauchy-Schwarz 不等式、$\\frac{\\|\\Psi_s\\|}{1 + \\Psi_s^\\top \\Psi_s} \\le \\frac{1}{2}$ 与 $\\frac{1}{1 + \\Psi_s^\\top \\Psi_s} \\le 1$ 放缩得式 57：\n$$2\\chi_s\\tilde{\\phi}_s^\\top\\frac{\\Psi_s(\\Psi_s^\\top\\tilde{W}_{c,s} - \\pounds_s)}{(1 + \\Psi_s^\\top \\Psi_s)^2} \\le \\frac{2\\chi_s\\|\\tilde{\\phi}_s\\|\\|\\Psi_s\\|(\\|\\Psi_s\\|\\|\\tilde{W}_{c,s}\\| + \\|\\pounds_s\\|)}{(1 + \\Psi_s^\\top \\Psi_s)^2} \\le \\frac{1}{2}\\chi_s\\tilde{\\phi}_{sM}\\|\\tilde{W}_{c,s}\\| + \\chi_s\\tilde{\\phi}_{sM}\\pounds_{sM}$$\n再结合 $-2\\tilde{W}_{c,s}^\\top\\tilde{\\phi}_s \\le 2\\tilde{\\phi}_{sM}\\|\\tilde{W}_{c,s}\\|$ 与 $\\|\\tilde{\\phi}_s\\|^2 \\le \\tilde{\\phi}_{sM}^2$ 代入式 56 并配方得式 58：\n$$\\Delta L_{c,s3} \\le -\\vec{\\Sigma}_1^s\\|\\tilde{W}_{c,s}\\|^2 + \\Sigma_4^s\\|\\tilde{W}_{c,s}\\| + \\tilde{\\Omega}_s = -\\vec{\\Sigma}_1^s\\left(\\|\\tilde{W}_{c,s}\\| - \\frac{\\Sigma_4^s}{2\\vec{\\Sigma}_1^s}\\right)^2 + \\Sigma_5^s$$\n其中 $\\Sigma_4^s = \\Sigma_2^s + \\frac{1}{2}\\chi_s\\tilde{\\phi}_{sM} + 2\\tilde{\\phi}_{sM}$，$\\tilde{\\Omega}_s = \\frac{(\\Sigma_2^s)^2}{2} + \\chi_s\\tilde{\\phi}_{sM}\\pounds_{sM} + \\tilde{\\phi}_{sM}^2$，$\\Sigma_5^s = \\frac{(\\Sigma_4^s)^2}{4\\vec{\\Sigma}_1^s} + \\tilde{\\Omega}_s$。当 $\\tilde{W}_{c,s} \\notin \\vec{\\Omega}_{\\tilde{W}_{c,s}}^B \\triangleq \\left\\{\\tilde{W}_{c,s} : \\|\\tilde{W}_{c,s}\\| \\le \\sqrt{\\frac{\\Sigma_5^s}{\\vec{\\Sigma}_1^s}} + \\frac{\\Sigma_4^s}{2\\vec{\\Sigma}_1^s}\\right\\}$ 时，有 $\\Delta L_{c,s}(t_{k+1}^s) < 0$。\n综合 Situation I、II A 与 II B，辅助子系统状态 $x_s$ 与评判权值逼近误差 $\\tilde{W}_{c,s}$ 均一致最终有界，证毕。",
+      "keyTakeaway": "Theorem 3 借助脉冲 Lyapunov 分析框架打通了连续保持与离散权值跳变两阶段，并以 $\\chi_s < 4\\omega_s$ 统一覆盖了指示因子关闭与开启两种模态下的权值有界性。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-B · Theorem 3",
+        "verbatimQuote": "Theorem 3: For ∀s ∈ M, take the decentralized ET control signals ˆus(˘xs k) and ˆvs(˘xs k) in (37), the indicator factor-based weight updating policy (41) and Assumptions 1–4 into account. Then, the state xs of the sth AuS (6) and the critic weight approximation error ˜Wc,s are uniformly ultimately bounded under the dynamic factor-boosted ET scheme (11). Proof: Consider the Lyapunov function candidate as Lc,s(t) = V∗ s(xs) + V∗ s(˘xs k) + ˜WT c,s ˜Wc,s. (44)",
+        "highlightAnchors": [
+          "under the dynamic factor-boosted ET scheme",
+          "critic weight approximation error",
+          "Consider the Lyapunov function candidate as"
+        ],
+        "highlightKeywords": [
+          "Theorem 3",
+          "indicator factor-based weight updating policy",
+          "Lyapunov function candidate"
+        ],
+        "image": "evidence/P32/P32-Q16.webp",
+        "fullPageImage": "pages/P32/p07.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P32-Q17",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请完整证明论文 Section IV-C 中 Remark 2 的自触发间隔严格正下界稳定性与无 Zeno 现象结论，并给出 Theorem 4 在所提估计感知分散自触发方案 DFSTS 式 66 下确保辅助子系统状态 $x_s$ 与评判权值误差 $\\tilde{W}_{c,s}$ 一致最终有界稳定的完整逻辑证明。",
+      "answer": "第一部分无 Zeno 现象证明：在活跃区间 $\\|\\hat{x}_s\\| > \\tilde{\\Psi}_s$ 内，由动态因子严格为正 $\\psi_s(t_k^s) > 0$ 及式 4、式 11、式 66 推出 $t_{k+1}^s - t_k^s > \\frac{1}{\\tau_2^s}\\ln\\left(1 + \\frac{\\tau_2^s\\|C_s\\breve{x}_k^s\\|}{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}\\sqrt{\\frac{\\tilde{\\delta}_s\\lambda_{\\min}(Q_s)}{\\tilde{K}_s}}\\right) \\triangleq \\varpi_{s,\\min} > 0$；当估计状态动态趋近死区阈值 $\\|\\breve{x}_k^s\\| \\to \\tilde{\\Psi}_s$ 时，由 $\\|C_s\\breve{x}_k^s\\|$ 与 $\\|\\breve{x}_k^s\\|$ 的趋近速率一致知 $\\frac{\\tau_2^s\\|C_s\\breve{x}_k^s\\|}{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s} \\to \\tilde{\\tau}_{\\min} > 0$，故下界收敛于严格正常数 $\\frac{1}{\\tau_2^s}\\ln\\left(1 + \\tilde{\\tau}_{\\min}(\\tilde{\\delta}_s\\lambda_{\\min}(Q_s)/\\tilde{K}_s)^{1/2}\\right)$，而一旦 $\\|\\hat{x}_s\\| \\le \\tilde{\\Psi}_s$ 死区将间隔置为 $\\infty$，因此全过程严格排除 Zeno 现象。第二部分 Theorem 4 证明：动态因子增强事件触发方案式 11 对应的间隔严格大于式 65 右端，而 DFSTS 式 66 恰好取该下界作为自触发间隔，即在任意一次自触发间隔 $[t_k^s, t_{k+1}^s)$ 内误差始终满足事件触发不等式 11；DFSTS 较事件触发方案更保守，因而直接继承 Theorem 3 的闭环 UUB 稳定性结论。",
+      "explanation": "步骤 1：证明 DFSTS 触发间隔的严格正下界及其动态收敛稳定性 Remark 2。\n当估计状态位于死区之外即 $\\|\\hat{x}_s\\| > \\tilde{\\Psi}_s$ 时，按照自触发预测规则式 4 与 DFSTS 预测函数式 66，相邻两次触发时刻的间隔为：\n$$t_{k+1}^s - t_k^s = \\varpi_s(t_k^s) = \\frac{1}{\\tau_2^s}\\ln\\left(1 + \\frac{\\tau_2^s\\sqrt{e_{s,T}(t_k^s)}}{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}\\right)$$\n回代事件触发阈值式 11，记分母常数为 $\\tilde{K}_s = 2\\vartheta_s K_{u^*s}^2 + 2\\mu_s K_{v^*s}^2 + \\frac{\\tilde{\\delta}_s}{\\lambda_s}\\lambda_{\\max}(Q_{cs}) > 0$，则有：\n$$e_{s,T}(t_k^s) = \\frac{\\tilde{\\delta}_s\\lambda_{\\min}(Q_s)\\|C_s \\breve{x}_k^s\\|^2 + \\psi_s(t_k^s)}{\\tilde{K}_s}$$\n由于动态因子满足 $\\psi_s(t_k^s) = \\bar{\\psi}_s(1 - \\mathrm{e}^{-\\varrho_s\\|\\Upsilon_s(t_k^s)\\|}) > 0$，舍去分子中的正项 $\\psi_s(t_k^s)$ 并利用 $\\ln(1 + \\cdot)$ 的严格单调递增性，可得严格下界：\n$$t_{k+1}^s - t_k^s > \\frac{1}{\\tau_2^s}\\ln\\left(1 + \\frac{\\tau_2^s\\|C_s \\breve{x}_k^s\\|}{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}\\sqrt{\\frac{\\tilde{\\delta}_s\\lambda_{\\min}(Q_s)}{\\tilde{K}_s}}\\right) \\triangleq \\varpi_{s,\\min} > 0$$\n需要检验当估计状态随闭环镇定逐步收敛至目标死区外沿 $\\|\\breve{x}_k^s\\| \\to \\tilde{\\Psi}_s > 0$ 时，该正下界是否会退化趋零。因为线性映射下 $\\|C_s \\breve{x}_k^s\\|$ 与 $\\|\\breve{x}_k^s\\|$ 具有同阶趋近速率，且分母中存在严格正常数 $\\tau_3^s = \\bar{F}_A^s + b_{\\varphi s}\\bar{u}_{sM} + b_{hs}\\bar{v}_{sM} > 0$，当 $\\|\\breve{x}_k^s\\| \\to \\tilde{\\Psi}_s$ 时比值满足：\n$$\\frac{\\tau_2^s\\|C_s \\breve{x}_k^s\\|}{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s} \\to \\tilde{\\tau}_{\\min} > 0$$\n其中 $\\tilde{\\tau}_{\\min}$ 为严格正常数。因此正下界趋向于稳定的正极限值：\n$$\\varpi_{s,\\min} \\to \\frac{1}{\\tau_2^s}\\ln\\left(1 + \\tilde{\\tau}_{\\min}\\left(\\frac{\\tilde{\\delta}_s\\lambda_{\\min}(Q_s)}{\\tilde{K}_s}\\right)^{\\frac{1}{2}}\\right) > 0$$\n同时，一旦估计状态进入死区 $\\|\\hat{x}_s\\| \\le \\tilde{\\Psi}_s$，式 66 第二分支直接令 $\\varpi_s(t_k^s) = \\infty$，不再产生新的触发时刻。综上，任意有限时间内触发次数严格有限，不会出现无限次累加触发，Zeno 现象被严格排除。\n\n步骤 2：证明 DFSTS 下的闭环一致最终有界稳定性 Theorem 4。\n设当前自触发时刻为 $t_k^s$，在无死区终止即 $\\|\\hat{x}_s\\| > \\tilde{\\Psi}_s$ 时，比较动态因子增强事件触发方案式 11 所对应的实际事件触发时刻 $t_{k+1}^{s,\\mathrm{ET}}$ 与 DFSTS 预测的下一自触发时刻 $t_{k+1}^{s,\\mathrm{ST}}$：\n1. 根据 Section IV-C 的比较引理推导式 63，对任意 $t \\ge t_k^s$ 触发误差满足上界：\n$$\\|e_{s,k}(t)\\| \\le \\frac{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}{\\tau_2^s}\\left(\\mathrm{e}^{\\tau_2^s(t - t_k^s)} - 1\\right)$$\n2. 令右侧等于 $\\sqrt{e_{s,T}(t_k^s)}$ 所解出的时间增量正是 DFSTS 式 66 设定的自触发间隔：\n$$t_{k+1}^{s,\\mathrm{ST}} - t_k^s = \\frac{1}{\\tau_2^s}\\ln\\left(1 + \\frac{\\tau_2^s\\sqrt{e_{s,T}(t_k^s)}}{\\tau_1^s\\|\\breve{x}_k^s\\| + \\tau_3^s}\\right) > 0$$\n而事件触发机制式 11 仅在 $\\|e_{s,k}(t)\\| > \\sqrt{e_{s,T}(t_k^s)}$ 时才被打破，故由式 65 必有严格不等式：\n$$t_{k+1}^{s,\\mathrm{ET}} - t_k^s > t_{k+1}^{s,\\mathrm{ST}} - t_k^s > 0$$\n3. 这表明 DFSTS 总是早于或至多在误差尚未突破阈值 $e_{s,T}(t_k^s)$ 之前主动触发并重置采样保持误差，即在整个自触发保持区间 $t \\in [t_k^s, t_{k+1}^{s,\\mathrm{ST}})$ 内，动态因子增强事件触发不等式 11 始终自动成立：\n$$\\|e_{s,k}(t)\\|^2 \\le e_{s,T}(t_k^s), \\qquad \\forall t \\in [t_k^s, t_{k+1}^{s,\\mathrm{ST}})$$\n因此 DFSTS 在触发时机上比动态因子增强事件触发方案式 11 更保守。参照文献 [34] 与 [35]，直接复写 Theorem 3 在 Situation I 与 Situation II 中的全部 Lyapunov 放缩步骤，即可保证在分散自触发控制信号 $\\hat{u}_s(\\breve{x}_k^s)$、$\\hat{v}_s(\\breve{x}_k^s)$ 式 37 与改进评判学习准则式 41 作用下，第 $s$ 个辅助子系统式 6 的状态 $x_s$ 与评判权值逼近误差 $\\tilde{W}_{c,s}$ 均满足一致最终有界稳定。",
+      "keyTakeaway": "动态因子 $\\psi_s > 0$ 与死区阈值 $\\tilde{\\Psi}_s > 0$ 协同保证了严格正下界 $\\varpi_{s,\\min} > 0$ 以排除 Zeno 现象，而自触发间隔取为事件触发严格下界使得式 11 恒成立，直接确立了 Theorem 4 的 UUB 稳定性。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section IV-C · Theorem 4 & Proof",
+        "verbatimQuote": "Henceforth, the corresponding stability analysis under the proposed DFSTS is demonstrated in the following theorem. Theorem 4: Consider the designed ST prediction function (66), the indicator factor-based weight updating policy (41) and Assumptions 1–4. Then, the uniformly ultimately bounded stability of the sth (s ∈ M) AuS (6) and the weight approximation error ˜Wc,s can be guaranteed under the decentralized ST control signals ˆus(˘xs k) and ˆvs(˘xs k) in (37). Proof: From the aforesaid design process, it can be observed that the DFSTS is originated from the dynamic factor-boosted ET scheme (11).",
+        "highlightAnchors": [
+          "corresponding stability analysis under the proposed DFSTS",
+          "Consider the designed ST prediction function",
+          "originated from the dynamic factor-boosted ET scheme"
+        ],
+        "highlightKeywords": [
+          "Theorem 4",
+          "ST prediction function",
+          "originated from the dynamic factor-boosted ET scheme"
+        ],
+        "image": "evidence/P32/P32-Q17.webp",
+        "fullPageImage": "pages/P32/p10.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P32-Q18",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文 Section V 两子系统非线性互联仿真算例式 67 的有效性验证与对比分析定量指标，下列哪一项数据记录与原文完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "两辅助子系统的总控制更新次数分别为 $1442$ 次与 $1192$ 次，平均自触发间隔分别为 $\\bar{\\tau}_1 = 0.0277\\,\\mathrm{s}$ 与 $\\bar{\\tau}_2 = 0.0336\\,\\mathrm{s}$，均大于时间触发周期 $0.01\\,\\mathrm{s}$；状态估计误差进入 $\\|\\tilde{x}_s\\| \\le 0.005$ 区域的时间分别为 $20.35\\,\\mathrm{s}$ 与 $7.52\\,\\mathrm{s}$，状态调节时间即进入 $\\|x_s\\| \\le 0.01$ 的时间分别为 $20.59\\,\\mathrm{s}$ 与 $16.84\\,\\mathrm{s}$"
+        },
+        {
+          "key": "B",
+          "text": "探测信号 $p_{\\mathrm{noi}}$ 在整个 $40\\,\\mathrm{s}$ 仿真全程持续施加，使 $t > 10\\,\\mathrm{s}$ 阶段的峰值幅值 $pm_1$ 升高至 $3.0892$"
+        },
+        {
+          "key": "C",
+          "text": "在 Table I 中，文献 [35] 的静态自触发方案同样将评判权值更新次数从 $4000$ 次压缩至 $2183$ 次与 $1651$ 次"
+        },
+        {
+          "key": "D",
+          "text": "取零向量初始权值 $\\hat{W}_{c,1}(0) = \\hat{W}_{c,2}(0) = [0, 0, 0]^\\top$ 时，传统评判学习准则文献 [38] 与改进准则式 41 均能使互联系统稳定收敛"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 10 页至第 12 页 Section V 给出了全部定量仿真指标：第一，状态估计误差 $\\tilde{x}_1, \\tilde{x}_2$ 分别在 $20.35\\,\\mathrm{s}$ 与 $7.52\\,\\mathrm{s}$ 内进入 $\\|\\tilde{x}_s\\| \\le 0.005$ 区域，系统状态 $x_1, x_2$ 进入 $\\|x_s\\| \\le 0.01$ 区域的调节时间分别为 $20.59\\,\\mathrm{s}$ 与 $16.84\\,\\mathrm{s}$；两辅助子系统在 DFSTS 下的总更新次数分别为 $1442$ 次与 $1192$ 次，平均自触发间隔分别为 $\\bar{\\tau}_1 = 0.0277\\,\\mathrm{s}$ 与 $\\bar{\\tau}_2 = 0.0336\\,\\mathrm{s}$，均大于时间触发周期 $0.01\\,\\mathrm{s}$，故选项 A 完全准确。第二，探测信号 $p_{\\mathrm{noi}}$ 仅在 $t \\le 20\\,\\mathrm{s}$ 施加，早期 $t \\le 10\\,\\mathrm{s}$ 阶段峰值为 $pm_1 = 3.0892, pm_2 = 1.4143$，而在 $t > 10\\,\\mathrm{s}$ 阶段峰值显著下降至 $pm_1 = 0.9406, pm_2 = 0.0423$，选项 B 把时间段与变化趋势写反。第三，Table I 显示文献 [35] 的自触发方案触发状态数与控制器更新次数为 $2183 \\mid 1651$，但评判权值更新次数仍为 $4000 \\mid 4000$，只有所提 DFSTS 将三项均降至 $1442 \\mid 1192$，故选项 C 错误。第四，Figs. 7 与 8 表明在相同零向量初始权值下，改进准则式 41 成功稳定系统，而传统准则文献 [38] 趋于发散，选项 D 错误。",
+      "keyTakeaway": "所提算法在非容许零向量初始权值下实现了状态与估计误差快速收敛，并将触发状态、控制器与评判权值三项更新次数同步压缩至 $1442 \\mid 1192$，显著优于时间触发与既有自触发方案。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section V-A · Effectiveness Validation",
+        "verbatimQuote": "The estimation ˆxs can rapidly approach the actual system state xs, i.e., state estimation errors ˜x1 and ˜x2 enter the small region ∥˜xs∥ ≤ 0.005 within 20.35 s and 7.52 s, respectively. Thus, the estimation performance of decentralized learning observer is validated to be excellent. To quantitatively evaluate the dynamic performance, the settling time is regarded as a vital metric with the predefined region ∥xs∥ ≤ 0.01. As portrayed in Figs. 3 and 4, the settling times for the states x1 and x2 are computed as 20.59s and 16.84s, respectively.",
+        "highlightAnchors": [
+          "rapidly approach the actual system state",
+          "estimation performance of decentralized learning observer",
+          "settling time is regarded as a vital metric"
+        ],
+        "highlightKeywords": [
+          "20.35 s and 7.52 s",
+          "settling time is regarded as a vital metric",
+          "20.59s and 16.84s"
+        ],
+        "image": "evidence/P32/P32-Q18.webp",
+        "fullPageImage": "pages/P32/p11.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P32-Q19",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "针对论文 Section V 给出的两子系统不匹配非线性互联仿真对象式 67 及参数配置，请完成以下四项分析：1. 数学核验该仿真对象满足 Assumptions 1 与 2、观测器矩阵 $A_{cs} = A_s - L_s C_s$ 满足 Hurwitz 稳定以及 Theorem 1 分块阵 $\\Delta > 0$；2. 说明探测信号 $p_{\\mathrm{noi}}$ 的作用及峰值幅值 $pm_1, pm_2$ 的变化规律；3. 阐明初始权值 $\\hat{W}_{c,1}(0) = \\hat{W}_{c,2}(0) = [0, 0, 0]^\\top$ 在改进准则式 41 与传统准则 [38] 下呈现截然相反结果的原因；4. 结合 Table I 与平均间隔公式定量计算 DFSTS 相对时间触发 [42] 与静态自触发 [35] 的通信与计算节约比例。",
+      "answer": "1. 式 67 满足 $\\varphi_1^\\top h_1 = 0$、$\\varphi_2^\\top h_2 = 0$、列满秩 $m_s = 1 < n_s = 2$ 及互联上界 $c_{11}=c_{12}=1, c_{21}=c_{22}=0.3$；观测器闭环阵 $A_{c1}, A_{c2}$ 特征值实部分别为 $-15.825 < 0$ 与 $-5.45 < 0$ 均为 Hurwitz 矩阵，且 $\\operatorname{diag}\\{3, 3\\} - \\tilde{c}^\\top \\tilde{c}$ 特征值为 $3$ 与 $0.82$ 均大于 $0$，保证 $\\Delta > 0$。2. 探测信号 $p_{\\mathrm{noi}}$ 在 $t \\le 20\\,\\mathrm{s}$ 施加以确保归一化回归项 $\\Psi_s/(1 + \\Psi_s^\\top \\Psi_s)$ 满足持续激励条件，早期峰值 $pm_1 = 3.0892, pm_2 = 1.4143$ 源于探测激励，在 $t > 10\\,\\mathrm{s}$ 后显著回落至 $0.9406$ 与 $0.0423$。3. 初始权值取零向量使初始控制输入为零向量，不属于初始容许控制策略，传统准则 [38] 缺乏镇定补偿项故系统发散 Fig. 8，而改进准则式 41 激活 $\\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s$ 驱动权值收敛至 $\\hat{W}_{c,1}^{\\mathrm{final}} = [0.6520, 0.7849, 1.1182]^\\top$ 与 $\\hat{W}_{c,2}^{\\mathrm{final}} = [0.1405, 0.0212, 0.0783]^\\top$ 并镇定全局状态 Fig. 7。4. 相对时间触发 $4000 \\mid 4000$，DFSTS 的 $1442 \\mid 1192$ 将状态传输、控制器与权值三项更新均减少 $63.95\\%$ 与 $70.20\\%$；相对自触发 [35] 的触发状态与控制器 $2183 \\mid 1651$ 与权值 $4000 \\mid 4000$，DFSTS 将状态传输与控制器更新再降低 $33.94\\%$ 与 $27.80\\%$，同时将权值更新次数压缩 $63.95\\%$ 与 $70.20\\%$。",
+      "explanation": "步骤 1：模型假设、观测器 Hurwitz 性与分块阵 $\\Delta$ 正定性核验。\n1. 核验 Assumption 1：仿真系统式 67 中 $n_s = 2, m_s = 1, l_s = 1$，有 $\\varphi_1(x_1) = [0, \\aleph_{x_{11}}]^\\top$ 且 $\\aleph_{x_{11}} = 2 + \\cos(2x_{11}) \\ge 1 > 0$，$h_1 = [2, 0]^\\top$；$\\varphi_2(x_2) = [0, x_{21}]^\\top$，$h_2 = [1, 0]^\\top$。直接计算内积得：\n$$\\varphi_1^\\top(x_1)h_1 = 0\\cdot 2 + \\aleph_{x_{11}}\\cdot 0 = 0, \\qquad \\varphi_2^\\top(x_2)h_2 = 0\\cdot 1 + x_{21}\\cdot 0 = 0$$\n且 $\\varphi_s \\neq h_s$、原点 $x_s = 0$ 为平衡点、$m_s = 1 < n_s = 2$，满足 Assumption 1。\n2. 核验 Assumption 2：由 $|\\sin(\\cdot)| \\le 1$、$|\\cos(\\cdot)| \\le 1$ 与常规范数不等式 $|x_{s1}| \\le \\|x_s\\|$、$|x_{s2}| \\le \\|x_s\\|$，得：\n$$|\\varsigma_1(x)| = |(x_{11} + x_{22})\\sin^2(\\bar{\\delta}_1 x_{12}^2)\\cos(0.5 x_{21})| \\le |x_{11}| + |x_{22}| \\le 1\\cdot\\|x_1\\| + 1\\cdot\\|x_2\\|$$\n$$|\\varsigma_2(x)| = |0.3(x_{12} + x_{22})\\sin(\\bar{\\delta}_2\\mathrm{e}^{0.5 x_{21}^2})| \\le 0.3|x_{12}| + 0.3|x_{22}| \\le 0.3\\|x_1\\| + 0.3\\|x_2\\|$$\n故取 $F_1(x_1) = \\|x_1\\|$、$F_2(x_2) = \\|x_2\\|$ 以及 $c_{11}=1, c_{12}=1, c_{21}=0.3, c_{22}=0.3$ 严格满足式 2。\n3. 核验 $A_{cs} = A_s - L_s C_s$ 的 Hurwitz 稳定性：代入参数得：\n$$A_{c1} = \\begin{bmatrix} -1.5 & 0.8 \\\\ 0 & -0.15 \\end{bmatrix} - \\begin{bmatrix} 30 \\\\ 320 \\end{bmatrix}\\begin{bmatrix} 1 & 0 \\end{bmatrix} = \\begin{bmatrix} -31.5 & 0.8 \\\\ -320 & -0.15 \\end{bmatrix}$$\n其特征多项式为 $\\lambda^2 + 31.65\\lambda + 260.725 = 0$，特征值为 $-15.825 \\pm 3.2085\\mathrm{j}$，实部严格为负。同理：\n$$A_{c2} = \\begin{bmatrix} 0 & 1 \\\\ -2 & -0.9 \\end{bmatrix} - \\begin{bmatrix} 10 \\\\ 80 \\end{bmatrix}\\begin{bmatrix} 1 & 0 \\end{bmatrix} = \\begin{bmatrix} -10 & 1 \\\\ -82 & -0.9 \\end{bmatrix}$$\n其特征多项式为 $\\lambda^2 + 10.9\\lambda + 91 = 0$，特征值为 $-5.45 \\pm 7.8293\\mathrm{j}$，实部严格为负。此外 $(C_1, A_1)$ 与 $(C_2, A_2)$ 可观性矩阵行列式分别为 $0.8 \\neq 0$ 与 $1 \\neq 0$，均完全可观。\n4. 核验 Theorem 1 中分块矩阵 $\\Delta > 0$：代入 $\\bar{h}_1 = \\bar{h}_2 = 3$ 与 $\\tilde{c} = \\begin{bmatrix} 1 & 1 \\\\ 0.3 & 0.3 \\end{bmatrix}$，计算 Schur 补：\n$$\\operatorname{diag}\\{3, 3\\} - \\tilde{c}^\\top \\tilde{c} = \\begin{bmatrix} 3 & 0 \\\\ 0 & 3 \\end{bmatrix} - \\begin{bmatrix} 1.09 & 1.09 \\\\ 1.09 & 1.09 \\end{bmatrix} = \\begin{bmatrix} 1.91 & -1.09 \\\\ -1.09 & 1.91 \\end{bmatrix}$$\n该对称阵的两个特征值为 $3 > 0$ 与 $0.82 > 0$，故 $\\Delta > 0$ 严格满足。\n\n步骤 2：探测信号 $p_{\\mathrm{noi}}$ 的作用与动态峰值分析。\n为使改进评判学习准则式 41 中的归一化回归向量 $\\Psi_s/(1 + \\Psi_s^\\top \\Psi_s)$ 满足持续激励 PE 条件以保证评判权值收敛，论文在 $t \\le 20\\,\\mathrm{s}$ 期间注入指数衰减多频正弦探测信号 $p_{\\mathrm{noi}} = 2.5\\mathrm{e}^{-0.05t}(\\sin^2(t)\\cos(t) + \\sin^2(2t)\\cos(0.1t) + \\sin^2(-1.2t)\\cos(0.5t))$。受早期较大探测激励驱动，在 $t \\le 10\\,\\mathrm{s}$ 阶段两子系统的峰值状态幅值 $pm_s = \\max\\|x_s(t)\\|$ 达到 $pm_1 = 3.0892$ 与 $pm_2 = 1.4143$；随着探测信号指数衰减以及评判权值收敛稳定，在 $t > 10\\,\\mathrm{s}$ 阶段峰值迅速回落至 $pm_1 = 0.9406$ 与 $pm_2 = 0.0423$，最终状态分别在 $20.59\\,\\mathrm{s}$ 与 $16.84\\,\\mathrm{s}$ 进入 $\\|x_s\\| \\le 0.01$ 稳态区域。\n\n步骤 3：改进评判学习准则与传统准则的初始权值对比机制。\n仿真取 $\\hat{W}_{c,1}(0) = \\hat{W}_{c,2}(0) = [0, 0, 0]^\\top$，代入控制律式 37 得到初始时刻控制输入为零向量，该控制律无法镇定开环系统，即不满足初始容许控制条件。采用文献 [38] 的传统评判学习准则即令式 41 中 $\\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s \\equiv 0$ 时，仅靠 Hamilton 误差梯度下降无法及时扭转闭环发散趋势，因此 Fig. 8 显示整个互联系统状态发散。采用改进评判学习准则式 41 时，只要检测到 $\\Pi_s \\ge 0$ 指示因子便置为 $\\tilde{\\Theta}_s = 1$ 并立即注入镇定梯度项 $\\tilde{\\phi}_s$，促使评判权值稳定收敛至 $\\hat{W}_{c,1}^{\\mathrm{final}} = [0.6520, 0.7849, 1.1182]^\\top$ 与 $\\hat{W}_{c,2}^{\\mathrm{final}} = [0.1405, 0.0212, 0.0783]^\\top$，从而在未使用真实状态的条件下将全局状态镇定至原点 Fig. 7。\n\n步骤 4：Table I 资源节约定量计算。\n由时间触发更新次数 $4000$ 次与周期 $0.01\\,\\mathrm{s}$ 知总仿真时长为 $T_{\\mathrm{sum}} = 40\\,\\mathrm{s}$。Table I 给出三种方案在辅助子系统 1 与辅助子系统 2 上的三项计数：\n1. 时间触发方案 [42]：触发状态数 $4000 \\mid 4000$，控制器更新 $4000 \\mid 4000$，权值更新 $4000 \\mid 4000$。\n2. 静态自触发方案 [35]，即在式 66 中令 $\\psi_s(t_k^s) \\equiv 0$：触发状态数 $2183 \\mid 1651$，控制器更新 $2183 \\mid 1651$，权值更新 $4000 \\mid 4000$。\n3. 论文所提 DFSTS：触发状态数 $1442 \\mid 1192$，控制器更新 $1442 \\mid 1192$，权值更新 $1442 \\mid 1192$。\n由平均触发间隔公式 $\\bar{\\tau}_s = T_{\\mathrm{sum}} / N_{Ts}$ 得 $\\bar{\\tau}_1 = 40 / 1442 \\approx 0.0277\\,\\mathrm{s}$ 与 $\\bar{\\tau}_2 = 40 / 1192 \\approx 0.0336\\,\\mathrm{s}$，分别为时间触发周期 $0.01\\,\\mathrm{s}$ 的 $2.77$ 倍与 $3.36$ 倍。相对时间触发方案 [42]，DFSTS 在两子系统上将三项更新开销同步削减了：\n$$\\frac{4000 - 1442}{4000} = 63.95\\%, \\qquad \\frac{4000 - 1192}{4000} = 70.20\\%$$\n相对静态自触发方案 [35]，DFSTS 依托动态因子 $\\psi_s(t_k^s)$ 与死区操作将触发状态与控制器更新进一步削减了：\n$$\\frac{2183 - 1442}{2183} \\approx 33.94\\%, \\qquad \\frac{1651 - 1192}{1651} \\approx 27.80\\%$$\n同时将评判权值更新次数由连续或周期更新的 $4000 \\mid 4000$ 压缩至与自触发同步的 $1442 \\mid 1192$，实现了通信与计算的双重减负。",
+      "keyTakeaway": "仿真不仅验证了全部假设与矩阵正定性，更以零向量初值对比与 Table I 量化数据证明了指示因子镇定项与动态因子死区自触发带来的双重工程收益。",
+      "evidence": {
+        "page": 12,
+        "locator": "P12 · Section V-B · Comparative Analysis",
+        "verbatimQuote": "1) Critic Learning Criterion: An improved critic learning criterion (41) with indicator factor ˜Θs(ˆxs) has been utilized in the above mentioned effectiveness validation. Under this updating policy, it can be observed from Fig. 7 that the entire state of NISs (67) is efficaciously stabilized with the initial weights ˆWc,1(0) = ˆWc,2(0) = [0, 0, 0]T . Under the same initial weights, the entire state of NISs (67) tends to divergence by applying the traditional critic learning criterion [38] (i.e., ˜Θs(ˆxs) ˜ϕs ≡ 0 in (41)) according to Fig. 8.",
+        "highlightAnchors": [
+          "utilized in the above mentioned effectiveness validation",
+          "entire state of NISs",
+          "applying the traditional critic learning criterion"
+        ],
+        "highlightKeywords": [
+          "improved critic learning criterion",
+          "tends to divergence",
+          "traditional critic learning criterion"
+        ],
+        "image": "evidence/P32/P32-Q19.webp",
+        "fullPageImage": "pages/P32/p12.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P32-Q20",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文 Remark 4 与 Section VI 结论部分明确陈述的局限性与未来研究规划，当前算法尚未纳入考虑的三类工程制约因素以及作者计划引入的三项应对技术分别是下列哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "尚未考虑外部扰动、传感器或执行器故障以及固有状态约束；未来计划综合引入障碍函数、先进抗干扰技术以及主动容错处置方法以增强算法在复杂场景中的鲁棒性与适用性"
+        },
+        {
+          "key": "B",
+          "text": "尚未考虑网络带宽限制与事件触发硬件监测；未来计划把自触发方案退化为周期时间触发方案以简化计算"
+        },
+        {
+          "key": "C",
+          "text": "尚未考虑多子系统互联与状态不可测问题；未来计划引入集中式全状态测量传感器并采用线性二次型调节器替代神经网络"
+        },
+        {
+          "key": "D",
+          "text": "尚未考虑评判网络权值初始化与 Zeno 现象排除；未来计划依靠离线穷举法寻找初始容许控制并提高采样频率"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 10 页 Remark 4 与第 13 页 Section VI 结论第二段均明确承认了当前控制算法的局限：在实际工程中，信息传输与控制性能往往受到外部扰动、传感器或执行器故障以及固有全状态约束的制约，而当前提出的控制算法尚未考虑上述因素的影响。针对这一空白，作者在 Section VI 末尾明确提出未来研究将融合三项具体技术手段，即障碍函数、先进抗干扰技术与主动容错处置方法，以提升算法在挑战性工程场景中的鲁棒性与工程适用性。因此选项 A 完全正确。选项 B、C、D 所述内容均是该论文已经解决的核心问题，与结论中提出的未来方向不符。",
+      "keyTakeaway": "论文在 Remark 4 与 Section VI 清晰识别出外部扰动、传感器与执行器故障以及固有状态约束三项局限，并给出障碍函数、抗干扰技术与主动容错处置三条明确的后续演进路径。",
+      "evidence": {
+        "page": 13,
+        "locator": "P13 · Section VI · Conclusion (Limitations & Future Work)",
+        "verbatimQuote": "A recognized limitation of the proposed control algorithm is that it does not account for the effects of these factors. To address this gap, our future research will integrate the barrier function, the advanced anti-interference technique and active fault-disposal approach to enhance the robustness and applicability of the proposed algorithm in these challenging scenarios.",
+        "highlightAnchors": [
+          "recognized limitation of the proposed control algorithm",
+          "future research will integrate the barrier function",
+          "active fault-disposal approach to enhance the robustness"
+        ],
+        "highlightKeywords": [
+          "recognized limitation",
+          "barrier function",
+          "advanced anti-interference technique",
+          "active fault-disposal approach"
+        ],
+        "image": "evidence/P32/P32-Q20.webp",
+        "fullPageImage": "pages/P32/p13.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P32-Q21",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "请系统总结论文 Section VI 归纳的完整控制算法理论闭环，结合 Remark 4 与全篇假设条件深度剖析该方案在工程制约与数学假设两方面的局限性，并针对论文提出的三条未来研究方向给出可行的数学融合思路。",
+      "answer": "第一，理论闭环涵盖四大组件：神经网络辅助分散学习观测器同步重构未知状态与部分未知漂移动力学、由动态因子增强事件触发衍生出的纯软件死区自触发方案 DFSTS 实现无连续硬件监测与大释放间隔传输、基于归一化梯度下降与指示因子补偿项的单评判网络免除初始容许控制并在自触发时刻更新权值、四个定理与无 Zeno 下界分析共同保障观测误差、评判权值误差与全局状态的 UUB 稳定性。第二，局限性包含工程与理论两层：工程层为 Remark 4 与 Section VI 明确指出的未计入外部扰动、传感器或执行器故障以及固有全状态约束；理论层包括 Assumption 1 的严格正交性 $\\varphi_s^\\top h_s = 0$ 与列满秩、仿真阶段依赖探测信号满足 PE 条件以及输入通道矩阵 $\\varphi_s, h_s$ 仍需已知。第三，三条融合路径分别为：将对数型或正切型障碍函数嵌入局部代价函数式 7 与辅助 Lyapunov 函数 $L_s^a$ 以处理全状态约束；引入扰动观测器或将局部优化拓展为含外部扰动通道的 $H_\\infty$ 零和博弈 HJI 框架实现抗干扰；利用在线故障估计器与控制重构项构造主动容错补偿律并与自触发预测误差上界重新联立。",
+      "explanation": "步骤 1：总结 Section VI 确立的完整理论与算法闭环。\n1. 估计层：利用神经网络辅助分散学习观测器式 24 至式 25，仅依靠局部可测输出 $y_s$ 在无额外辨识器条件下同步重构不可测状态 $\\hat{x}_s$ 与部分未知漂移动力学 $\\hat{\\xi}_s(\\hat{x}_s)$，Theorem 2 保证 $\\tilde{x}_s$ 与 $\\tilde{W}_{o,s}$ 均一致最终有界。\n2. 通信调度层：基于输出误差提出动态因子增强事件触发方案式 11 至式 12，并进一步消除嵌入式硬件连续监测要求，构造纯软件带死区操作的估计感知分散自触发方案 DFSTS 式 66，Remark 2 证明严格正下界 $\\varpi_{s,\\min} > 0$ 以排除 Zeno 现象。\n3. 优化学习层：构建单评判神经网络与归一化梯度下降框架，借助指示因子补偿项 $\\tilde{\\Theta}_s(\\hat{x}_s)\\tilde{\\phi}_s$ 解除初始容许控制前提，并仅在自触发时刻更新评判权值式 41；Theorems 1、3 与 4 共同确保辅助子系统状态、评判权值误差以及原不匹配互联系统全局状态的一致最终有界稳定，且仿真与对比实验验证了实用性与资源节约优势。\n\n步骤 2：深度剖析工程制约局限与数学前提局限。\n1. 论文 Remark 4 与 Section VI 明确指出的三类工程制约局限：模型式 1 与控制器设计未包含未知外部扰动项、未考虑传感器量测失效或执行器卡死与部分效能丧失等非线性故障，也未对状态轨迹施加物理安全集合或固有全状态约束。\n2. 结合全篇推导可识别的潜在数学与实现约束：Assumption 1 要求严格正交条件 $\\varphi_s^\\top(x_s)h_s(x_s) = 0$，限制了不匹配互联通道的几何形态；模型仅将漂移项 $\\xi_s(x_s)$ 设为未知，输入矩阵 $\\varphi_s(x_s)$ 与 $h_s(x_s)$ 仍需已知用于控制律与观测器构造；仿真中仍需在 $t \\le 20\\,\\mathrm{s}$ 注入探测信号 $p_{\\mathrm{noi}}$ 以维持回归向量持续激励 PE，且观测误差与动态因子共同决定了 UUB 残差紧集的非零半径。\n\n步骤 3：针对未来三大研究方向的数学融合路径。\n1. 融入障碍函数处理全状态约束：针对约束集 $|x_{si}| < k_{si}$，可在局部效用函数式 7 中叠加障碍惩罚项例如 $B_s(x_s) = \\sum \\ln\\frac{k_{si}^2}{k_{si}^2 - x_{si}^2}$ 或构造障碍型辅助 Lyapunov 函数 $L_s^a$，将状态安全约束直接耦合进 HJB 方程与指示因子切换判据中，同时在 DFSTS 预测误差放缩中计入状态估计误差与安全裕度的耦合。\n2. 融入先进抗干扰技术抑制外部扰动：在子系统动力学式 1 中显式加入未知有界外部扰动 $d_s(t)$，一方面可在分散学习观测器式 24 中扩展扰动观测器以同步估计并前馈抵消匹配扰动，另一方面可将局部单玩家最优控制 HJB 问题推广为控制输入与外部扰动对抗的 $H_\\infty$ 零和博弈 Hamilton-Jacobi-Isaacs 方程，在保证 $L_2$ 增益抑制的同时重新标定事件与自触发阈值。\n3. 融入主动容错处置方法应对传感器与执行器故障：针对执行器乘性效率损失与加性偏置故障或传感器测量故障，在观测器层增设故障估计状态或自适应故障辨识律，并将故障补偿项并入近优自触发控制律式 37 与控制上界 $\\bar{u}_{sM}$；在稳定性证明中把故障估计误差纳入脉冲型 Lyapunov 函数式 44，并重新计算比较引理系数 $\\tau_2^s, \\tau_3^s$ 以维持容错闭环下的 UUB 稳定性与无 Zeno 特性。",
+      "keyTakeaway": "论文构建了状态未知不匹配互联系统估计感知自触发单评判 RL 的完整框架，未来通过障碍函数、抗干扰博弈或扰动观测以及主动容错的有机嵌入，可向强扰动、有故障、受约束的严苛工程场景延伸。",
+      "evidence": {
+        "page": 13,
+        "locator": "P13 · Section VI · Conclusion",
+        "verbatimQuote": "DFSTS with dead-zone operation is proposed to calculate the transmission moment via dynamic factor-assisted prediction rule. Furthermore, a critic-sole NN with the improved weight tuning policy is deduced in reliance on the normalized gradient descent technique. Additionally, the state estimation error, critic weight approximation error and system state are assured to be uniformly ultimately bounded. Finally, the effectiveness and superiority of the designed control algorithm are verified by a simulation experiment with comparative results.",
+        "highlightAnchors": [
+          "calculate the transmission moment via dynamic",
+          "normalized gradient descent technique. Additionally",
+          "assured to be uniformly ultimately bounded"
+        ],
+        "highlightKeywords": [
+          "DFSTS with dead-zone operation",
+          "normalized gradient descent technique",
+          "uniformly ultimately bounded"
+        ],
+        "image": "evidence/P32/P32-Q21.webp",
+        "fullPageImage": "pages/P32/p13.webp",
+        "highlightLines": 7
+      }
+    }
+  ]
+}

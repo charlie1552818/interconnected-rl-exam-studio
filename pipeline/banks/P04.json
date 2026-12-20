@@ -1,0 +1,915 @@
+{
+  "paperId": "P04",
+  "code": "P04",
+  "order": 4,
+  "title": "Decentralized Neurocontroller Design With Critic Learning for Nonlinear-Interconnected Systems",
+  "titleZh": "基于评判学习的非线性互联系统分散神经控制器设计",
+  "authors": "Xiong Yang, Zhigang Zeng, and Zhongke Gao",
+  "year": 2022,
+  "venue": "IEEE Transactions on Cybernetics",
+  "venueShort": "TCYB",
+  "volIssuePages": "Vol. 52, No. 11, pp. 11672-11685, November 2022",
+  "doi": "10.1109/TCYB.2021.3085883",
+  "url": "https://ieeexplore.ieee.org/document/9468604/",
+  "pdfFilename": "04 Yang et al. - 2022 - TCYB - Decentralized Neurocontroller Design With Critic Learning for Nonlinear-Interconnected Systems.pdf",
+  "pageCount": 14,
+  "tags": [
+    "分散最优控制",
+    "单评判神经网络",
+    "不匹配互联项",
+    "并行学习",
+    "折扣代价函数",
+    "无初始容许控制"
+  ],
+  "summaryZh": "该论文面向一类含不确定不匹配互联项的连续时间非线性互联系统，通过为各辅助子系统引入带折扣因子的二次型加权代价函数，将分散镇定问题转化为一组耦合的 Hamilton-Jacobi-Bellman 方程求解问题。方法仅使用评判神经网络实现控制策略近似，并结合改进梯度下降法与并行学习构造权值更新律，在去除初始容许控制要求的同时放宽了持久激励条件，并消除了既有文献中难以直接验证的辅助控制不等式约束。作者利用 Lyapunov 直接法证明了互联原系统以及闭环辅助子系统状态与评判权值估计误差均满足一致最终有界稳定，最后通过两子系统非线性互联对象与三机互联电力系统仿真验证了算法的有效性与收敛优势。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "系统动力学完全已知时可将执行评判结构简化为单评判结构",
+        "既有策略迭代与单评判方法受限于初始容许控制与持久激励条件",
+        "一致最终有界稳定下无折扣代价函数发散，须引入折扣因子",
+        "不匹配互联系统既有方法依赖难以直接证明的检验不等式",
+        "论文提出四项核心贡献并与文献 [17]-[24] 进行系统对比"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P3",
+      "keyPoints": [
+        "连续时间 N 子系统不确定不匹配非线性互联动力学模型式 1",
+        "Assumption 1：局部 Lipschitz 连续、不匹配条件与类 K 函数互联上界转化",
+        "Assumption 2：输入矩阵列满秩、正交条件 g_i^T k_i = 0 与矩阵一致有界性",
+        "借助 Moore-Penrose 伪逆将辅助子系统式 5 化简为增广形式式 8",
+        "带折扣因子的辅助子系统代价函数式 9-10 与 Remark 1 收敛性说明"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P4-P6",
+      "keyPoints": [
+        "折扣 Hamilton 函数、驻点最优增广控制与折扣 HJBE 推导",
+        "单评判神经网络值函数近似、估计控制律与 Hamilton 残差构造",
+        "结合并行学习与 Lyapunov 稳定化梯度项的权值更新律式 24",
+        "示性函数切换机制与满秩数据条件 rank Phi_i = p_i 替代 PE",
+        "Assumption 3、权值误差动力学式 29、系统框图 Fig. 1 与 Algorithm 1"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4, P6, P11-P13",
+      "keyPoints": [
+        "Theorem 1 完整证明：通过 eta_i 拆项构造正定分块矩阵 B 消除检验不等式",
+        "Assumption 4 近似误差与梯度上界条件及 Theorem 2 充分稳定条件式 30",
+        "Theorem 2 完整证明前半段：三项 Lyapunov 函数与 Young 不等式放缩",
+        "Theorem 2 完整证明后半段：分情况讨论 Theta_i = 0 与 Theta_i = 1 及交叉项抵消",
+        "显式给出原系统与辅助子系统的 UUB 最终有界集合半径表达式"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P6-P10",
+      "keyPoints": [
+        "算例 1 两子系统非线性互联对象建模、假设检验与初值取 0 的不稳定测试",
+        "算例 1 评判权值分别在 4 s 与 8 s 收敛以及与文献 [40] 的性能对比",
+        "算例 2 三机互联电力系统动力学模型与 Table I 全部物理参数",
+        "算例 2 六神经元多项式基函数配置、初值取 0 的验证与 1 s 至 2 s 权值收敛",
+        "分散三元组神经控制器对三机电力系统状态的闭环镇定效果"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P10",
+      "keyPoints": [
+        "单评判并行学习方法去除初始容许控制、PE 条件与难检不等式的综合价值",
+        "折扣因子仅在 UUB 稳定下必要且通常依赖计算机仿真试凑选取",
+        "渐近稳定相较 UUB 稳定性能更优且无须引入折扣因子",
+        "将单评判分散神经控制扩展至全局渐近稳定作为后续核心研究方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P04-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文 Section I 对自适应动态规划、强化学习与评判学习结构的梳理，关于执行评判结构简化条件以及现有单评判学习方法在分散控制实现中的核心瓶颈，下列表述完全正确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仅当系统动力学完全未知时才可将执行评判结构简化为单评判结构，且主要瓶颈是神经网络神经元数量难以确定"
+        },
+        {
+          "key": "B",
+          "text": "当系统动力学全部信息已知时，执行评判结构可简化为单评判结构；既有单评判方法在实现中同时受限于需要初始容许控制策略与满足持久激励 PE 条件这两个瓶颈"
+        },
+        {
+          "key": "C",
+          "text": "采用策略迭代算法实现单评判结构时，无须提供初始容许控制策略，仅需满足持久激励 PE 条件即可保证收敛"
+        },
+        {
+          "key": "D",
+          "text": "单评判学习与自适应动态规划属于完全不同的理论体系，前者仅适用于离散时间低维线性系统"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 1 页明确指出，自适应动态规划、强化学习与评判学习共享相同原理与实现结构，通常采用执行评判架构；当系统动力学的全部知识可用时，执行评判架构可以简化为单评判架构。同时，大多数既有方法基于策略迭代算法，因此实现过程必须提供初始容许控制策略，而除工程经验外缺乏有效获取途径；另一方面，既有单评判方法如文献 [13] 必须满足持久激励 PE 条件，这对高维非线性互联系统极难实现。故初始容许控制与 PE 条件共同构成了单评判学习方法落地的核心瓶颈。选项 A 把动力学已知说成未知，错误；选项 C 违背策略迭代需初始容许控制的事实，错误；选项 D 与文中三者原理相通且处理连续时间高维非线性系统的陈述相悖，错误。",
+      "keyTakeaway": "系统动力学完全已知是简化为单评判结构的前提，初始容许控制与持久激励 PE 条件是传统单评判方法必须同时突破的两大实现瓶颈。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "To make matters worse, the persistence of excitation (PE) condition has to be satisfied in implementing the critic-only learning approaches, such as [13]. As stated in [14], how to satisfy the PE condition is still nontrivial, in particular, for the high-dimensional nonlinear-interconnected systems. Accordingly, the initial admissible control and the PE condition become bottlenecks in implementing the critic-only learning approaches. Then, a question to be asked: can we remove simultaneously the restriction of initial admissible control and the PE condition when using the critic-only learning methods to obtain the decentralized controller? This article will address this problem.",
+        "highlightAnchors": [
+          "To make matters worse, the persistence of",
+          "Accordingly, the initial admissible control",
+          "remove simultaneously the restriction"
+        ],
+        "highlightKeywords": [
+          "persistence of excitation (PE) condition",
+          "initial admissible control",
+          "critic-only learning approaches"
+        ],
+        "image": "evidence/P04/P04-Q01.webp",
+        "fullPageImage": "pages/P04/p01.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P04-Q02",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 2 页在分析现有分散评判学习文献 [16]-[24] 时，指出了结构复杂度、代价函数良定性与不匹配互联不等式约束三方面局限。下列关于文献对比与论文改进动机的判断，哪一项准确无误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "文献 [23] 通过引入 sigma 修正去除了 PE 条件且仅使用单个评判神经网络，而论文额外增加了观测器神经网络以提升精度"
+        },
+        {
+          "key": "B",
+          "text": "当仅能保证子系统状态一致最终有界 UUB 稳定时，状态未必收敛到零，导致文献 [16]、[13]、[17] 所用的无折扣无穷时域代价函数趋于无穷而失去意义"
+        },
+        {
+          "key": "C",
+          "text": "文献 [17] 与 [24] 已通过理论证明彻底去除了不匹配互联不等式 $\\|\\upsilon_i^*(x_i)\\|^2 \\le Q_i(x_i)$，仅保留了持久激励 PE 条件"
+        },
+        {
+          "key": "D",
+          "text": "文献 [20]-[22] 通过在更新律中加入稳定化项同时去除了初始容许控制限制与 PE 条件"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 2 页逐一剖析了相关研究局限：第一，按照文献 [15] 的定义，UUB 稳定意味着子系统状态未必收敛到零，此时沿用文献 [16] 形式的无折扣无穷时域积分代价函数将发散至无穷大，因此需要引入折扣因子重新设计代价函数，选项 B 正确。第二，文献 [23] 虽然借助 $\\sigma$ 修正去除了 PE 条件，但同时使用了观测器神经网络与评判神经网络，而论文仅使用评判神经网络，计算复杂度更低，故选项 A 颠倒了主客体。第三，文献 [17] 与 [24] 均去除了 PE 条件，但仍需要初始容许控制且依赖通过实验验证而不是直接证明的不等式 $\\|\\upsilon_i^*(x_i)\\|^2 \\le Q_i(x_i)$，故选项 C 错误。第四，文献 [20]-[22] 虽借助稳定化项去除了初始容许控制，但在实现过程中依然要求满足 PE 条件，故选项 D 错误。",
+      "keyTakeaway": "在仅保证 UUB 稳定时，无折扣无穷积分代价函数可能发散；论文相较 [17]-[24] 在网络结构精简度、代价函数收敛性、初值与 PE 条件放宽以及不等式消除上实现了全面改进。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction & Related Work",
+        "verbatimQuote": "According to [15], UUB stability implies that the subsystems' states might not converge to zero. This results in that the cost function defined in [16] makes no sense because it goes to infinity in this circumstance (note: much existing literature took similar cost functions, such as [13] and [17], and the related work below). Then, one might wonder how to propose a reasonable cost function when UUB stability of subsystems' states is assured? This article also will tackle this issue.",
+        "highlightAnchors": [
+          "UUB stability implies that the",
+          "makes no sense because it goes to",
+          "propose a reasonable cost function when UUB"
+        ],
+        "highlightKeywords": [
+          "UUB stability",
+          "goes to infinity",
+          "reasonable cost function"
+        ],
+        "image": "evidence/P04/P04-Q02.webp",
+        "fullPageImage": "pages/P04/p02.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P04-Q03",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合论文 Section I 及 Section I-A、I-B 的论述，系统归纳现有基于自适应动态规划与评判学习的非线性不匹配互联系统分散控制方法存在的四大技术瓶颈，并逐一说明论文提出的四项核心贡献及其与代表性文献 [17]-[24] 的精确差异。",
+      "answer": "论文针对既有研究的四项瓶颈给出了四项对应贡献：第一，通过改进梯度下降法与并行学习相结合的单评判学习策略，同时消除初始容许控制要求并放宽 PE 条件，区别于仅消除其一的文献 [17]-[22] 与 [24]；第二，仅部署评判神经网络而不像文献 [23] 同时部署观测器神经网络与评判神经网络，简化实现结构并降低计算复杂度；第三，在辅助子系统代价函数中引入折扣因子 $\\rho_i > 0$，保证在仅获得 UUB 稳定时性能指标仍收敛良定，解决文献 [13]、[16]、[17] 中无折扣代价函数发散的问题；第四，通过 Lyapunov 导数重构去除文献 [17]、[24] 中难以直接理论证明的检验不等式 $\\|\\upsilon_i^*(x_i)\\|^2 \\le Q_i(x_i)$，提升方法对一般不匹配互联对象的适用性。",
+      "explanation": "按论文第 1 至第 2 页的逻辑结构，四大瓶颈与对应贡献逐项展开如下：\n\n1. **初始容许控制与持久激励 PE 条件难以同时消除的瓶颈**：\n   - 既有文献局限：文献 [18] 采用执行评判结构的直接神经动态规划，文献 [19] 采用在线 ADP，二者均必须提供初始容许控制；文献 [20]-[22] 虽然引入稳定化项去除了初始容许控制，但仍须满足 PE 条件；文献 [17] 通过离线同步策略迭代去除 PE、文献 [24] 通过经验回放去除 PE，但二者依然依赖初始容许控制。\n   - 论文贡献 1：提出融合改进梯度下降稳定项与并行学习的新型单评判学习方法，在单一框架内同时消除初始容许控制限制并放宽 PE 条件，用易于检验的历史数据满秩条件替代持续激励要求。\n\n2. **多网络协同导致架构冗余与计算开销过高的瓶颈**：\n   - 既有文献局限：文献 [23] 虽然利用 $\\sigma$ 修正去除了 PE 条件，但同时需要观测器神经网络与评判神经网络来构造事件触发分布式控制器。\n   - 论文贡献 2：充分利用系统动力学已知的条件，仅采用评判神经网络即可求得各子系统近似最优控制策略，显著简化网络架构并降低计算复杂度。\n\n3. **UUB 稳定下无折扣无穷时域代价函数发散的瓶颈**：\n   - 既有文献局限：分散评判学习通常仅能保证闭环子系统状态满足一致最终有界 UUB 稳定，状态未必渐近收敛到零。在状态仅停留于原点邻域时，文献 [16]、[13]、[17] 采用的无折扣无穷时域积分代价函数会趋于无穷大而失去数学意义。\n   - 论文贡献 3：在辅助子系统代价函数中引入正折扣因子 $\\rho_i > 0$，即在被积效用函数前乘以衰减项 $e^{-\\rho_i(s-t)}$，保证即便系统仅具 UUB 稳定性，代价函数仍收敛且良定。\n\n4. **不匹配互联系统依赖难检不等式的瓶颈**：\n   - 既有文献局限：针对不匹配互联系统，文献 [17] 与 [24] 在理论推导中要求形如 $\\|\\upsilon_i^*(x_i)\\|^2 \\le Q_i(x_i)$，$i = 1, 2, \\dots, N$ 的不等式成立，但该类不等式通常只能借助数值仿真事后检验而无法直接证明，限制了方法在一般互联系统中的推广。\n   - 论文贡献 4：通过重新设计代价函数权重参数 $0 < \\eta_i \\le 1$ 及 Lyapunov 导数拆分技巧，彻底消除了上述难检不等式条件，使分散单评判神经控制具备更强的通用性与工程灵活性。",
+      "keyTakeaway": "论文围绕无初值限制、无 PE 限制、单网络低复杂度、折扣代价良定与消除难检不等式五个维度构建了面向不匹配互联系统的完整技术路线。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I-B · Contribution",
+        "verbatimQuote": "2) The core characteristic distinguishing this article and [23] lies in that only critic NNs are employed in our article to derive the decentralized controller (note: [23] needed the observer NNs and critic NNs simultaneously). Thus, the present control strategy has a simpler implementation architecture, which makes the computational complexity reduced. 3) With the discount factors being introduced into the cost functions for auxiliary subsystems, we can guarantee the newly proposed cost functions to make sense even if only UUB stability of the subsystems' states is ensured.",
+        "highlightAnchors": [
+          "only critic NNs are employed in our article",
+          "makes the computational complexity reduced",
+          "newly proposed cost functions to make"
+        ],
+        "highlightKeywords": [
+          "only critic NNs are employed",
+          "computational complexity reduced",
+          "discount factors"
+        ],
+        "image": "evidence/P04/P04-Q03.webp",
+        "fullPageImage": "pages/P04/p02.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P04-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文 Section II 的连续时间非线性互联系统模型式 1 与 Assumption 1 中，关于不匹配互联项的刻画及不确定互联映射 $\\omega_i(x)$ 的上界统一化变换式 2 至式 4，下列哪一项表述完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "若 $m_i = l_i$，则要求 $g_i(x_i) = k_i(x_i)$，以此保证控制输入通道与互联扰动通道完全匹配"
+        },
+        {
+          "key": "B",
+          "text": "定义 $\\alpha_i(\\|x_i\\|) = \\min_{1 \\le \\iota \\le N}\\{\\alpha_{\\iota i}(\\|x_i\\|)\\}$ 后，由式 2 可得 $\\|\\omega_i(x)\\| \\le \\sum_{j=1}^N c_{ij}\\alpha_j(\\|x_j\\|)$，其中 $c_{ij} \\le b_{ij}\\alpha_{ij}(\\|x_j\\|)/\\alpha_j(\\|x_j\\|)$"
+        },
+        {
+          "key": "C",
+          "text": "$f_i(x_i)$、$g_i(x_i)$、$k_i(x_i)$ 局部 Lipschitz 连续且 $f_i(0)=0$；当 $m_i = l_i$ 时 $g_i(x_i) \\neq k_i(x_i)$；定义 $\\alpha_i(\\|x_i\\|) = \\max_{1 \\le \\iota \\le N}\\{\\alpha_{\\iota i}(\\|x_i\\|)\\}$ 后，可得 $\\|\\omega_i(x)\\| \\le \\sum_{j=1}^N c_{ij}\\alpha_j(\\|x_j\\|)$ 且 $c_{ij} \\ge b_{ij}\\alpha_{ij}(\\|x_j\\|)/\\alpha_j(\\|x_j\\|)$"
+        },
+        {
+          "key": "D",
+          "text": "映射 $\\omega_i(x)$ 必须完全已知且与其余子系统状态 $x_j$ 无关，仅依赖于当前子系统状态 $x_i$ 的线性函数"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 3 页 Assumption 1 规定：对所有 $i \\in \\mathcal{I} = \\{1, 2, \\dots, N\\}$，$f_i(x_i)$、$g_i(x_i)$、$k_i(x_i)$ 局部 Lipschitz 连续且 $f_i(0) = 0$；当输入维数与互联维数相等即 $m_i = l_i$ 时满足 $g_i(x_i) \\neq k_i(x_i)$，这表明 $k_i(x_i)\\omega_i(x)$ 是不匹配互联项。进一步，部分未知互联映射 $\\omega_i(x) \\in \\mathbb{R}^{l_i}$ 满足式 2：$\\|\\omega_i(x)\\| \\le \\sum_{j=1}^N b_{ij}\\alpha_{ij}(\\|x_j\\|)$，其中 $b_{ij} \\ge 0$，$\\alpha_{ij}$ 为类 $\\mathcal{K}$ 函数。为了将不同子系统上界中关于同一状态 $x_j$ 的类 $\\mathcal{K}$ 函数统一，式 3 取最大值定义为 $\\alpha_i(\\|x_i\\|) = \\max_{1 \\le \\iota \\le N}\\{\\alpha_{\\iota i}(\\|x_i\\|)\\}$，从而对任意 $i, j$ 有 $\\alpha_{ij}(\\|x_j\\|) \\le \\alpha_j(\\|x_j\\|)$，由此只要选取常数 $c_{ij} \\ge b_{ij}\\alpha_{ij}(\\|x_j\\|)/\\alpha_j(\\|x_j\\|)$，便可由式 2 推出统一上界式 4：$\\|\\omega_i(x)\\| \\le \\sum_{j=1}^N c_{ij}\\alpha_j(\\|x_j\\|)$。选项 A 把不匹配条件写成了匹配条件，选项 B 把最大值误作最小值且不等号方向反置，选项 D 与 $\\omega_i(x)$ 为部分未知全局状态映射的建模设定矛盾。",
+      "keyTakeaway": "通过取列方向最大值 $\\alpha_i(\\|x_i\\|) = \\max_{1 \\le \\iota \\le N}\\{\\alpha_{\\iota i}(\\|x_i\\|)\\}$，可以将各子系统互联项的异构类 $\\mathcal{K}$ 上界统一改写为共享基函数 $\\alpha_j(\\|x_j\\|)$ 的线性组合，为后续构造对称分块矩阵 $\\mathcal{B}$ 奠定基础。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Assumption 1",
+        "verbatimQuote": "Assumption 1: For every i ∈I = {1, 2, . . . , N}, fi(xi), gi(xi), and ki(xi) are the local Lipschitz continuous functions, and fi(0) = 0. Meanwhile, if mi = li, then gi(xi)̸ = ki(xi) (that is, ki(xi)ωi(x) is the mismatched interconnection).",
+        "highlightAnchors": [
+          "Assumption 1: For every",
+          "are the local Lipschitz continuous functions",
+          "is the mismatched interconnection"
+        ],
+        "highlightKeywords": [
+          "local Lipschitz continuous functions",
+          "mismatched interconnection"
+        ],
+        "image": "evidence/P04/P04-Q04.webp",
+        "fullPageImage": "pages/P04/p03.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P04-Q05",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文 Section III-A 引入第 $i$ 个辅助子系统 $\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i + (I_{n_i} - g_i(x_i)g_i^+(x_i))k_i(x_i)\\nu_i$ 后，能够将其严格化简为无投影算子的增广形式 $\\dot{x}_i = f_i(x_i) + G_i(x_i)\\mu_i$，其核心代数依据来自 Assumption 2 中的哪一组条件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$g_i(x_i)$ 行满秩且 $g_i(x_i)k_i^\\top(x_i) = I_{n_i}$，从而 $g_i(x_i)g_i^+(x_i) = I_{n_i}$"
+        },
+        {
+          "key": "B",
+          "text": "$g_i(x_i)$ 列满秩使 Moore-Penrose 伪逆可写为 $g_i^+(x_i) = (g_i^\\top(x_i)g_i(x_i))^{-1}g_i^\\top(x_i)$，再结合正交条件 $g_i^\\top(x_i)k_i(x_i) = 0$ 直接得到 $g_i^+(x_i)k_i(x_i) = 0$"
+        },
+        {
+          "key": "C",
+          "text": "$k_i(x_i)$ 为可逆方阵且满足 $k_i(x_i) = g_i(x_i)$，从而辅助控制通道与主控制通道合并"
+        },
+        {
+          "key": "D",
+          "text": "仅需 $\\|g_i(x_i)\\| \\le b_{g_i}$ 与 $\\|k_i(x_i)\\| \\le b_{k_i}$ 一致有界，即可令投影项 $g_i(x_i)g_i^+(x_i)k_i(x_i)$ 恒等于零"
+        }
+      ],
+      "answer": "B",
+      "explanation": "根据论文第 3 页 Assumption 2，矩阵 $g_i(x_i) \\in \\mathbb{R}^{n_i \\times m_i}$ 列满秩，即 $\\operatorname{rank} g_i(x_i) = m_i$ 且 $m_i < n_i$，故对称方阵 $g_i^\\top(x_i)g_i(x_i) \\in \\mathbb{R}^{m_i \\times m_i}$ 非奇异，其 Moore-Penrose 伪逆具有显式表达式 $g_i^+(x_i) = (g_i^\\top(x_i)g_i(x_i))^{-1}g_i^\\top(x_i)$。结合 Assumption 2 中的列空间正交条件 $g_i^\\top(x_i)k_i(x_i) = 0$，立即推出式 6：$g_i^+(x_i)k_i(x_i) = (g_i^\\top(x_i)g_i(x_i))^{-1}(g_i^\\top(x_i)k_i(x_i)) = 0$。于是投影项 $(I_{n_i} - g_i(x_i)g_i^+(x_i))k_i(x_i)\\nu_i$ 严格化简为 $k_i(x_i)\\nu_i$，定义增广控制 $\\mu_i = [u_i^\\top, \\nu_i^\\top]^\\top$ 与增广输入矩阵 $G_i(x_i) = [g_i(x_i), k_i(x_i)]$ 后即得式 8：$\\dot{x}_i = f_i(x_i) + G_i(x_i)\\mu_i$。选项 A 维度和乘积关系错误，选项 C 与不匹配条件矛盾，选项 D 混淆了有界性与正交性，均错误。",
+      "keyTakeaway": "列满秩保证左伪逆 $(g_i^\\top g_i)^{-1}g_i^\\top$ 存在，正交条件 $g_i^\\top k_i = 0$ 使 $g_i^+ k_i = 0$，两者共同将含正交投影算子的辅助子系统化简为标准仿射增广系统。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II Assumption 2 & Section III-A Eqs. (5)-(8)",
+        "verbatimQuote": "Assumption 2: For every i ∈I = {1, 2, . . . , N}, gi(xi) has the full-column rank, that is, rankgi(xi) = mi(mi < ni). Meanwhile, gT i (xi)ki(xi) = 0 holds for every xi ∈Rni. Furthermore, ∥gi(xi)∥≤bgi and ∥ki(xi)∥≤bki hold for all xi ∈Rni, where bgi > 0 and bki > 0 are constants.",
+        "highlightAnchors": [
+          "Assumption 2: For every",
+          "has the full-column rank",
+          "where bgi"
+        ],
+        "highlightKeywords": [
+          "full-column rank",
+          "constants"
+        ],
+        "image": "evidence/P04/P04-Q05.webp",
+        "fullPageImage": "pages/P04/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P04-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "写出论文研究的连续时间不匹配非线性互联系统动力学方程、Assumption 1、Assumption 2 与控制目标；严格推导从带伪逆投影项的辅助子系统式 5 到增广辅助子系统式 8 的化简过程；并完整给出带折扣因子的代价函数式 9 与效用函数式 10 的结构及 Remark 1 中折扣因子的数学意义。",
+      "answer": "互联系统模型为 $\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))u_i(t) + k_i(x_i(t))\\omega_i(x(t))$；在 Assumption 1 的不匹配与类 $\\mathcal{K}$ 互联上界条件以及 Assumption 2 的列满秩与正交条件 $g_i^\\top k_i = 0$ 下，利用 $g_i^+ k_i = 0$ 将辅助子系统式 5 化简为 $\\dot{x}_i = f_i(x_i) + G_i(x_i)\\mu_i$，其中 $G_i = [g_i, k_i]$、$\\mu_i = [u_i^\\top, \\nu_i^\\top]^\\top$；并构造折扣代价函数 $J_i(x_i(t), \\mu_i) = \\int_t^\\infty e^{-\\rho_i(s-t)}(\\pi_i\\alpha_i^2(\\|x_i\\|) + x_i^\\top Q_i x_i + \\mu_i^\\top \\mathcal{R}_i \\mu_i)\\mathrm{d}s$，其中 $\\rho_i > 0$ 确保在子系统状态仅一致最终有界收敛于原点小邻域时无穷积分依然收敛。",
+      "explanation": "分步给出建模、假设、辅助系统化简与折扣代价函数构造如下：\n\n**第一步：原互联系统模型与控制目标**\n连续时间非线性互联系统由 $N$ 个子系统构成，第 $i$ 个子系统动力学方程为：\n$$\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))u_i(t) + k_i(x_i(t))\\omega_i(x(t)), \\quad x_{i0} = x_i(0), \\quad i = 1, 2, \\dots, N$$\n其中 $x_i \\in \\mathbb{R}^{n_i}$ 与 $u_i \\in \\mathbb{R}^{m_i}$ 分别为状态与控制输入，$f_i: \\mathbb{R}^{n_i} \\to \\mathbb{R}^{n_i}$、$g_i: \\mathbb{R}^{n_i} \\to \\mathbb{R}^{n_i \\times m_i}$、$k_i: \\mathbb{R}^{n_i} \\to \\mathbb{R}^{n_i \\times l_i}$ 为已知映射，$x = [x_1^\\top, \\dots, x_N^\\top]^\\top \\in \\mathbb{R}^n$ 且 $n = \\sum_{i=1}^N n_i$ 为全局状态，$\\omega_i: \\mathbb{R}^n \\to \\mathbb{R}^{l_i}$ 为部分未知映射，导致互联项 $k_i(x_i)\\omega_i(x)$ 具有不确定性。控制目标是设计分散 $N$ 元组控制 $u = [u_1^\\top(x_1), \\dots, u_N^\\top(x_N)]^\\top$，保证整个闭环互联系统满足一致最终有界 UUB 稳定。\n\n**第二步：核心假设 Assumption 1 与 Assumption 2**\n- **Assumption 1**：对任意 $i \\in \\mathcal{I} = \\{1, \\dots, N\\}$，$f_i(x_i)$、$g_i(x_i)$、$k_i(x_i)$ 均为局部 Lipschitz 连续函数且 $f_i(0) = 0$；当 $m_i = l_i$ 时 $g_i(x_i) \\neq k_i(x_i)$，即互联项为不匹配互联；且不确定互联满足类 $\\mathcal{K}$ 函数上界 $\\|\\omega_i(x)\\| \\le \\sum_{j=1}^N b_{ij}\\alpha_{ij}(\\|x_j\\|)$，其中 $b_{ij} \\ge 0$，$\\alpha_{ij}(0) = 0$ 对应 $\\omega_i(0) = 0$。定义统一类 $\\mathcal{K}$ 函数 $\\alpha_i(\\|x_i\\|) = \\max_{1 \\le \\iota \\le N}\\{\\alpha_{\\iota i}(\\|x_i\\|)\\}$，并取 $c_{ij} \\ge b_{ij}\\alpha_{ij}(\\|x_j\\|)/\\alpha_j(\\|x_j\\|)$，即可得到统一上界 $\\|\\omega_i(x)\\| \\le \\sum_{j=1}^N c_{ij}\\alpha_j(\\|x_j\\|)$。\n- **Assumption 2**：对任意 $i \\in \\mathcal{I}$，$g_i(x_i)$ 列满秩即 $\\operatorname{rank} g_i(x_i) = m_i < n_i$；对任意 $x_i \\in \\mathbb{R}^{n_i}$ 满足正交条件 $g_i^\\top(x_i)k_i(x_i) = 0$；同时存在正常数 $b_{g_i} > 0$ 与 $b_{k_i} > 0$ 使 $\\|g_i(x_i)\\| \\le b_{g_i}$、$\\|k_i(x_i)\\| \\le b_{k_i}$ 全局成立。\n\n**第三步：辅助子系统的 Moore-Penrose 伪逆化简**\n参照不匹配鲁棒最优控制构造方法，引入含辅助控制 $\\nu_i \\in \\mathbb{R}^{l_i}$ 的第 $i$ 个辅助子系统式 5：\n$$\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i + \\left(I_{n_i} - g_i(x_i)g_i^+(x_i)\\right)k_i(x_i)\\nu_i$$\n由于 Assumption 2 保证了 $g_i(x_i)$ 列满秩，其 Moore-Penrose 伪逆唯一表示为 $g_i^+(x_i) = (g_i^\\top(x_i)g_i(x_i))^{-1}g_i^\\top(x_i)$。代入正交条件 $g_i^\\top(x_i)k_i(x_i) = 0$ 得：\n$$g_i^+(x_i)k_i(x_i) = \\left(g_i^\\top(x_i)g_i(x_i)\\right)^{-1}\\left(g_i^\\top(x_i)k_i(x_i)\\right) = 0$$\n因此 $(I_{n_i} - g_i(x_i)g_i^+(x_i))k_i(x_i)\\nu_i = k_i(x_i)\\nu_i$。定义增广控制向量 $\\mu_i = [u_i^\\top, \\nu_i^\\top]^\\top \\in \\mathbb{R}^{m_i + l_i}$ 与增广矩阵 $G_i(x_i) = [g_i(x_i), k_i(x_i)] \\in \\mathbb{R}^{n_i \\times (m_i + l_i)}$，辅助子系统式 5 严格化简为式 8：\n$$\\dot{x}_i = f_i(x_i) + G_i(x_i)\\mu_i$$\n\n**第四步：带折扣因子的代价函数与 Remark 1 含义**\n针对简化后的第 $i$ 个辅助子系统式 8，定义代价函数式 9 与效用函数式 10：\n$$J_i(x_i(t), \\mu_i) = \\int_t^\\infty e^{-\\rho_i(s-t)}\\mathcal{U}_i(x_i(s), \\mu_i(s))\\,\\mathrm{d}s$$\n$$\\mathcal{U}_i(x_i, \\mu_i) = \\pi_i\\alpha_i^2(\\|x_i\\|) + x_i^\\top Q_i x_i + \\mu_i^\\top \\mathcal{R}_i \\mu_i$$\n其中 $\\rho_i > 0$ 为折扣因子，$\\pi_i > 0$ 为设计常数，$Q_i \\in \\mathbb{R}^{n_i \\times n_i}$ 为对称正定常矩阵，对角权重矩阵为 $\\mathcal{R}_i = \\operatorname{diag}\\{1, \\dots, 1, \\eta_i, \\dots, \\eta_i\\} \\in \\mathbb{R}^{(m_i+l_i)\\times(m_i+l_i)}$，前 $m_i$ 个对角元为 $1$，后 $l_i$ 个对角元为 $\\eta_i$ 且满足 $0 < \\eta_i \\le 1$，并有 $\\mathcal{R}_i = \\mathcal{R}_i^{1/2}\\mathcal{R}_i^{1/2}$。\n依据 Remark 1，若子系统状态 $x_i$ 仅满足 UUB 稳定即最终收敛至原点的某个小邻域而不必精确归零，效用函数 $\\mathcal{U}_i$ 存在大于 0 的下界，无折扣无穷积分会发散；引入指数衰减折扣因子 $e^{-\\rho_i(s-t)}$ 后，有界效用函数在 $[t, \\infty)$ 上的积分依然有限，从而保证 $J_i(x_i, \\mu_i)$ 始终收敛有意义。",
+      "keyTakeaway": "不匹配互联通道通过正交条件 $g_i^\\top k_i = 0$ 纳入增广矩阵 $G_i = [g_i, k_i]$，而折扣因子 $\\rho_i > 0$ 与辅助权重 $0 < \\eta_i \\le 1$ 分别服务于 UUB 下的代价收敛与 Theorem 1 中的二次型构造。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Eqs. (8)-(10) & Remark 1",
+        "verbatimQuote": "Remark 1: The discount factor ρi is introduced to guarantee the convergence of Ji(xi, μi) defined in (9) if only UUB stability of the subsystems' state xi is assured (or rather, when xi only converges to a small neighborhood of 0).",
+        "highlightAnchors": [
+          "The discount factor",
+          "only converges to a small neighborhood"
+        ],
+        "highlightKeywords": [
+          "discount factor",
+          "guarantee the convergence",
+          "small neighborhood of 0"
+        ],
+        "image": "evidence/P04/P04-Q06.webp",
+        "fullPageImage": "pages/P04/p03.webp",
+        "highlightLines": 38
+      }
+    },
+    {
+      "id": "P04-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文 Section III-A 与 III-B 对第 $i$ 个辅助子系统折扣最优控制问题的 Bellman 最优性原理推导，关于折扣 HJBE 式 15 及分解后的最优主控制 $u_i^*(x_i)$ 与最优辅助控制 $\\nu_i^*(x_i)$，下列哪一组表达式完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "折扣 HJBE 为 $(\\nabla V_i^*)^\\top f_i + x_i^\\top Q_i x_i + \\pi_i\\alpha_i^2(\\|x_i\\|) + \\rho_i V_i^* - \\|\\frac{1}{2}\\mathcal{R}_i^{-1/2}G_i^\\top\\nabla V_i^*\\|^2 = 0$，且 $\\nu_i^*(x_i) = -\\frac{\\eta_i}{2}k_i^\\top(x_i)\\nabla V_i^*(x_i)$"
+        },
+        {
+          "key": "B",
+          "text": "折扣 HJBE 为 $(\\nabla V_i^*)^\\top f_i + x_i^\\top Q_i x_i + \\pi_i\\alpha_i^2(\\|x_i\\|) - \\rho_i V_i^* - \\|\\frac{1}{2}\\mathcal{R}_i^{-1/2}G_i^\\top\\nabla V_i^*\\|^2 = 0$，且 $u_i^*(x_i) = -\\frac{1}{2}g_i^\\top(x_i)\\nabla V_i^*(x_i)$，$\\nu_i^*(x_i) = -\\frac{1}{2\\eta_i}k_i^\\top(x_i)\\nabla V_i^*(x_i)$"
+        },
+        {
+          "key": "C",
+          "text": "折扣 HJBE 中不含 $-\\rho_i V_i^*(x_i)$ 项，仅在最优控制律中乘以因子 $e^{-\\rho_i t}$，得到 $u_i^*(x_i) = -\\frac{1}{2}e^{-\\rho_i t}g_i^\\top(x_i)\\nabla V_i^*(x_i)$"
+        },
+        {
+          "key": "D",
+          "text": "由驻点条件解得 $\\mu_i^*(x_i) = -\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla V_i^*(x_i)$，因而 $u_i^*(x_i) = -g_i^\\top(x_i)\\nabla V_i^*(x_i)$，$\\nu_i^*(x_i) = -\\frac{1}{\\eta_i}k_i^\\top(x_i)\\nabla V_i^*(x_i)$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "由论文第 4 页式 12 与式 13，带折扣因子 $\\rho_i > 0$ 的 Hamilton 函数为 $\\mathcal{H}(x_i, \\nabla V_i^*(x_i), \\mu_i) = (\\nabla V_i^*(x_i))^\\top(f_i(x_i) + G_i(x_i)\\mu_i) - \\rho_i V_i^*(x_i) + \\pi_i\\alpha_i^2(\\|x_i\\|) + x_i^\\top Q_i x_i + \\mu_i^\\top \\mathcal{R}_i \\mu_i$，注意折扣项符号为负号 $-\\rho_i V_i^*(x_i)$。由驻点条件 $\\partial \\mathcal{H}/\\partial \\mu_i^* = G_i^\\top(x_i)\\nabla V_i^*(x_i) + 2\\mathcal{R}_i\\mu_i^*(x_i) = 0$，解得式 14：$\\mu_i^*(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla V_i^*(x_i)$。将其回代到 $\\mathcal{H} = 0$，由于 $(\\nabla V_i^*)^\\top G_i\\mu_i^* + (\\mu_i^*)^\\top \\mathcal{R}_i\\mu_i^* = -\\frac{1}{4}(\\nabla V_i^*)^\\top G_i\\mathcal{R}_i^{-1}G_i^\\top\\nabla V_i^* = -\\|\\frac{1}{2}\\mathcal{R}_i^{-1/2}G_i^\\top\\nabla V_i^*\\|^2$，即得折扣 HJBE 式 15。进一步按 $\\mathcal{R}_i = \\operatorname{diag}\\{I_{m_i}, \\eta_i I_{l_i}\\}$ 与 $G_i = [g_i, k_i]$ 分块展开式 14，即得式 16：$u_i^*(x_i) = -\\frac{1}{2}g_i^\\top(x_i)\\nabla V_i^*(x_i)$ 与式 17：$\\nu_i^*(x_i) = -\\frac{1}{2\\eta_i}k_i^\\top(x_i)\\nabla V_i^*(x_i)$。选项 A 的折扣项符号及 $\\eta_i$ 位置均错，选项 C、D 系数与折扣结构均错。",
+      "keyTakeaway": "折扣因子 $\\rho_i$ 在连续时间无穷时域 HJBE 中体现为 $-\\rho_i V_i^*(x_i)$ 项，最优控制仍为时不变状态反馈，其中辅助控制通道因 $\\mathcal{R}_i^{-1}$ 而带有因子 $1/(2\\eta_i)$。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A & III-B · Eqs. (14)-(17)",
+        "verbatimQuote": "Remark 2: H(xi, ∇V∗ i (xi), μi) is generally called the Hamiltonian for V∗ i (xi) and μi [6]. Actually, (12) is the HJBE related to the ith auxiliary subsystem (8). The process of deriving (12) is analogous to [32] (see [32, Appendix]). Let the optimal control be denoted by μ∗ i (xi). Then, using the stationary condition [33, Ch. 5.9], we have",
+        "highlightAnchors": [
+          "generally called the Hamiltonian",
+          "Let the optimal control be denoted by",
+          "using the stationary condition"
+        ],
+        "highlightKeywords": [
+          "Hamiltonian",
+          "HJBE",
+          "stationary condition"
+        ],
+        "image": "evidence/P04/P04-Q07.webp",
+        "fullPageImage": "pages/P04/p04.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P04-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 5 页提出的单评判神经网络权值更新律式 24、示性函数式 25 以及 Remark 4 中对并行学习与稳定化项的分析，下列哪一项陈述完全符合原文？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当第 $i$ 个闭环辅助子系统稳定即 $\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i)) < 0$ 时，示性函数 $\\Theta_i(x_i) = 1$，此时更新律式 24 的末项启动以加速收敛"
+        },
+        {
+          "key": "B",
+          "text": "当记录的历史激活向量数据集 $\\Phi_i = [\\sigma_i(x_i(t_q))]_{q=1}^{\\ell_i}$ 满足 $\\ell_i > p_i$ 且 $\\operatorname{rank} \\Phi_i = p_i$ 时，更新律式 24 的首项与并行学习求和项可驱动 $\\hat{\\omega}_{ci}$ 逼近 $\\omega_{ci}$ 而无须 $\\phi_i/(1+\\phi_i^\\top\\phi_i)$ 满足 PE 条件；当闭环辅助子系统不稳定即 $\\mathcal{A}_i \\ge 0$ 时，$\\Theta_i(x_i) = 1$ 激活末项稳定化梯度"
+        },
+        {
+          "key": "C",
+          "text": "更新律式 24 仅利用历史采样点 $x_i(t_q)$ 而不使用当前时刻状态 $x_i(t)$，以消除实时噪声干扰"
+        },
+        {
+          "key": "D",
+          "text": "更新律式 24 的末项来源于对目标函数 $E_i = \\frac{1}{2}e_{ci}^\\top e_{ci}(1+\\phi_i^\\top\\phi_i)^{-2}$ 求关于 $x_i$ 的二阶梯度"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 5 页式 24 至式 28 与 Remark 4 清楚阐明了三部分机制：第一，式 24 首项使用当前状态归一化残差梯度，求和项使用 $\\ell_i$ 个历史状态数据，二者同时利用当前与历史数据构成并行学习；当历史数据矩阵 $\\Phi_i = [\\sigma_i(x_i(t_1)), \\dots, \\sigma_i(x_i(t_{\\ell_i}))]$ 且 $\\ell_i > p_i$ 满足满秩条件 $\\operatorname{rank} \\Phi_i = p_i$ 时，即可免除信号 $\\phi_i/(1+\\phi_i^\\top\\phi_i)$ 的 PE 条件。第二，示性函数 $\\Theta_i(x_i)$ 按式 25 定义：当 $\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i)) = (\\nabla L_i(x_i))^\\top(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)) < 0$ 即闭环辅助子系统稳定时，$\\Theta_i(x_i) = 0$，末项消失；否则即系统不稳定时 $\\Theta_i(x_i) = 1$，末项按式 28 激活，该项由对 $\\gamma_i \\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))$ 沿 $-\\gamma_i \\partial \\mathcal{A}_i / \\partial \\hat{\\omega}_{ci}$ 做梯度下降导出，用于在调权全程维持稳定性从而去除初始容许控制。选项 A 把示性函数取值颠倒，选项 C 违背同时使用当前与历史状态的并行学习定义，选项 D 弄错了末项的导出源函数。",
+      "keyTakeaway": "并行学习满秩条件 $\\operatorname{rank}\\Phi_i = p_i$ 替代持久激励 PE 条件，而按 $\\mathcal{A}_i$ 符号切换的 Lyapunov 稳定化梯度项 $\\Theta_i(x_i)\\frac{\\gamma_i}{2}\\nabla\\sigma_i G_i \\mathcal{R}_i^{-1}G_i^\\top \\nabla L_i$ 在系统失稳时介入，从而消除初始容许控制要求。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-C · Remark 4",
+        "verbatimQuote": "2) The last term in (24) aims at guaranteeing stability of the ith closed-loop auxiliary subsystem during the entire tuning process of ˆωci. Actually, such a term is deduced by applying the gradient descent method to γiAi(xi, ˆμi(xi)) with Ai(xi, ˆμi(xi)) being defined in (26).",
+        "highlightAnchors": [
+          "aims at guaranteeing stability of the",
+          "during the entire tuning process",
+          "Actually, such a term is deduced"
+        ],
+        "highlightKeywords": [
+          "guaranteeing stability",
+          "gradient descent method"
+        ],
+        "image": "evidence/P04/P04-Q08.webp",
+        "fullPageImage": "pages/P04/p05.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P04-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "根据论文第 6 页关于残差 $\\varepsilon_{H_i}$、系统框图 Fig. 1 与 Algorithm 1 的完整实现流程，下列说法中哪一项存在错误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "第 $i$ 个子系统的 Hamilton 近似残差为 $\\varepsilon_{H_i} = -\\nabla \\varepsilon_i^\\top(x_i)(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)) + \\rho_i \\varepsilon_i(x_i)$"
+        },
+        {
+          "key": "B",
+          "text": "Algorithm 1 的循环迭代终止判据为迭代次数达到上限 $\\kappa \\ge \\kappa_{\\max}$ 或者相邻两步评判权值差满足 $\\|\\hat{\\omega}_{ci}^{(\\kappa+1)} - \\hat{\\omega}_{ci}^{(\\kappa)}\\| < \\epsilon_0$"
+        },
+        {
+          "key": "C",
+          "text": "迭代结束后，将收敛权值 $\\hat{\\omega}_{ci}^{(\\kappa+1)}$ 代入式 21 并结合式 7 仅提取主控制分量 $\\hat{u}_i^*(x_i)$，再将全部 $N$ 个 $\\hat{u}_i^*(x_i)$ 组合为分散控制器 $[(\\hat{u}_1^*(x_1))^\\top, \\dots, (\\hat{u}_N^*(x_N))^\\top]^\\top$"
+        },
+        {
+          "key": "D",
+          "text": "Algorithm 1 在迭代结束后需将增广控制中的辅助控制 $\\hat{\\nu}_i^*(x_i)$ 与主控制 $\\hat{u}_i^*(x_i)$ 一同作为实际物理执行器输入直接施加到原互联系统式 1 上"
+        }
+      ],
+      "answer": "D",
+      "explanation": "核对论文第 6 页式 29 后说明与 Algorithm 1 第 1 至 11 步可知：选项 A 与第 6 页顶部残差公式 $\\varepsilon_{H_i} = -\\nabla \\varepsilon_i^\\top(x_i)(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)) + \\rho_i \\varepsilon_i(x_i)$ 完全一致；选项 B 与 Algorithm 1 第 10 行终止条件 $\\kappa \\ge \\kappa_{\\max}$ 或 $\\|\\hat{\\omega}_{ci}^{(\\kappa+1)} - \\hat{\\omega}_{ci}^{(\\kappa)}\\| < \\epsilon_0$ 完全一致；选项 C 与 Algorithm 1 第 11 行描述完全一致，即利用式 21 与式 7 从增广控制 $\\hat{\\mu}_i = [\\hat{u}_i^\\top, \\hat{\\nu}_i^\\top]^\\top$ 中提取近似最优主控制 $\\hat{u}_i^*(x_i)$ 并拼装成分散控制向量。而辅助控制 $\\nu_i$ 仅存在于虚拟辅助子系统式 5 与式 8 中用于刻画不匹配互联项的影响，并不作为实际物理输入施加到原互联系统式 1，因此选项 D 错误。",
+      "keyTakeaway": "辅助控制 $\\nu_i$ 是仅在辅助子系统离线或在线学习阶段用来抵消不匹配互联项的虚拟变量，最终部署到原互联系统式 1 的分散控制器仅由各子系统的主控制分量 $\\hat{u}_i^*(x_i)$ 构成。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-D · Algorithm 1",
+        "verbatimQuote": "11: Insert ˆω(κ+1) ci into (21), and then utilize (7) to derive the nearly optimal control, denoted by ˆu∗ i (xi), i = 1, 2, . . . , N. Put ˆu∗ 1(x1), ˆu∗ 2(x2), . . ., ˆu∗ N(xN) all together and thus obtain the decentralized control",
+        "highlightAnchors": [
+          "Keep the rank condition",
+          "derive the nearly optimal control",
+          "thus obtain the decentralized control"
+        ],
+        "highlightKeywords": [
+          "nearly optimal control",
+          "decentralized control"
+        ],
+        "image": "evidence/P04/P04-Q09.webp",
+        "fullPageImage": "pages/P04/p06.webp",
+        "highlightLines": 71
+      }
+    },
+    {
+      "id": "P04-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "从第 $i$ 个辅助子系统的折扣值函数 $V_i^*(x_i) = \\min_{\\mu_i \\in \\mathcal{A}(\\Omega_i)} J_i(x_i, \\mu_i)$ 出发，完整推导：第一，折扣 Hamilton 函数式 13、驻点最优增广控制式 14、折扣 HJBE 式 15 及其分解式 16 与式 17；第二，在紧集 $\\Omega_i$ 上引入单评判神经网络近似式 18 至式 21，并推导出 Hamilton 误差函数 $e_{ci}$ 式 22 与回归向量 $\\phi_i$ 的精确表达式。",
+      "answer": "由 Bellman 最优性原理得折扣 Hamilton 方程 $\\min_{\\mu_i} \\mathcal{H}(x_i, \\nabla V_i^*, \\mu_i) = 0$，驻点条件给出 $\\mu_i^*(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla V_i^*(x_i)$，拆分为 $u_i^*(x_i) = -\\frac{1}{2}g_i^\\top(x_i)\\nabla V_i^*(x_i)$ 与 $\\nu_i^*(x_i) = -\\frac{1}{2\\eta_i}k_i^\\top(x_i)\\nabla V_i^*(x_i)$，回代得折扣 HJBE 式 15；用单评判网络 $\\hat{V}_i^*(x_i) = \\hat{\\omega}_{ci}^\\top \\sigma_i(x_i)$ 与估计策略 $\\hat{\\mu}_i(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla \\sigma_i^\\top(x_i)\\hat{\\omega}_{ci}$ 替换后，得到线性依赖于 $\\hat{\\omega}_{ci}$ 的 Hamilton 误差函数 $e_{ci} = \\hat{\\omega}_{ci}^\\top \\phi_i + \\pi_i\\alpha_i^2(\\|x_i\\|) + x_i^\\top Q_i x_i + \\hat{\\mu}_i^\\top \\mathcal{R}_i \\hat{\\mu}_i$，回归向量为 $\\phi_i = \\nabla \\sigma_i(x_i)(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)) - \\rho_i \\sigma_i(x_i)$。",
+      "explanation": "完整推导过程分为五个步骤：\n\n**步骤 1：构造折扣 Hamilton 函数与 HJBE**\n对于简化后的第 $i$ 个辅助子系统 $\\dot{x}_i = f_i(x_i) + G_i(x_i)\\mu_i$，值函数定义为 $V_i^*(x_i) = \\min_{\\mu_i \\in \\mathcal{A}(\\Omega_i)} \\int_t^\\infty e^{-\\rho_i(s-t)}\\mathcal{U}_i(x_i(s), \\mu_i(s))\\,\\mathrm{d}s$，其中 $\\mathcal{U}_i(x_i, \\mu_i) = \\pi_i\\alpha_i^2(\\|x_i\\|) + x_i^\\top Q_i x_i + \\mu_i^\\top \\mathcal{R}_i \\mu_i$。对该积分式两端关于时间 $t$ 求导，利用变下限积分求导法则可得无穷小 Bellman 方程，即折扣 Hamilton 函数满足：\n$$\\min_{\\mu_i \\in \\mathcal{A}(\\Omega_i)} \\mathcal{H}(x_i, \\nabla V_i^*(x_i), \\mu_i) = 0$$\n其中 $\\nabla V_i^*(x_i) = \\partial V_i^*(x_i)/\\partial x_i$，且\n$$\\mathcal{H}(x_i, \\nabla V_i^*(x_i), \\mu_i) = (\\nabla V_i^*(x_i))^\\top(f_i(x_i) + G_i(x_i)\\mu_i) - \\rho_i V_i^*(x_i) + \\pi_i\\alpha_i^2(\\|x_i\\|) + x_i^\\top Q_i x_i + \\mu_i^\\top \\mathcal{R}_i \\mu_i$$\n\n**步骤 2：求解驻点最优控制与折扣 HJBE**\n由于 $\\mathcal{R}_i > 0$，$\\mathcal{H}$ 关于 $\\mu_i$ 严格凸，最优控制 $\\mu_i^*(x_i)$ 满足一阶驻点条件 $\\partial \\mathcal{H}(x_i, \\nabla V_i^*, \\mu_i^*)/\\partial \\mu_i^* = 0$，即：\n$$G_i^\\top(x_i)\\nabla V_i^*(x_i) + 2\\mathcal{R}_i\\mu_i^*(x_i) = 0 \\implies \\mu_i^*(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla V_i^*(x_i)$$\n将此式代入 $\\mathcal{H}(x_i, \\nabla V_i^*, \\mu_i^*) = 0$，注意到：\n$$(\\nabla V_i^*)^\\top G_i\\mu_i^* + (\\mu_i^*)^\\top \\mathcal{R}_i \\mu_i^* = -\\frac{1}{2}(\\nabla V_i^*)^\\top G_i\\mathcal{R}_i^{-1}G_i^\\top\\nabla V_i^* + \\frac{1}{4}(\\nabla V_i^*)^\\top G_i\\mathcal{R}_i^{-1}G_i^\\top\\nabla V_i^* = -\\left\\|\\frac{1}{2}\\mathcal{R}_i^{-1/2}G_i^\\top(x_i)\\nabla V_i^*(x_i)\\right\\|^2$$\n从而得到带初值条件 $V_i^*(0) = 0$ 的折扣 HJBE 式 15：\n$$(\\nabla V_i^*(x_i))^\\top f_i(x_i) + x_i^\\top Q_i x_i + \\pi_i\\alpha_i^2(\\|x_i\\|) - \\rho_i V_i^*(x_i) - \\left\\|\\frac{1}{2}\\mathcal{R}_i^{-1/2}G_i^\\top(x_i)\\nabla V_i^*(x_i)\\right\\|^2 = 0$$\n\n**步骤 3：最优主控制与最优辅助控制分解**\n利用式 7 的分块定义 $\\mu_i = [u_i^\\top, \\nu_i^\\top]^\\top$、$G_i(x_i) = [g_i(x_i), k_i(x_i)]$ 以及对角逆矩阵 $\\mathcal{R}_i^{-1} = \\operatorname{diag}\\{I_{m_i}, \\eta_i^{-1}I_{l_i}\\}$，展开式 14 即得式 16 与式 17：\n$$u_i^*(x_i) = -\\frac{1}{2}g_i^\\top(x_i)\\nabla V_i^*(x_i), \\qquad \\nu_i^*(x_i) = -\\frac{1}{2\\eta_i}k_i^\\top(x_i)\\nabla V_i^*(x_i)$$\n\n**步骤 4：单评判神经网络表示与估计控制律**\n由神经网络万能逼近性质，在紧集 $\\Omega_i \\subset \\mathbb{R}^{n_i}$ 上将值函数表示为式 18：\n$$V_i^*(x_i) = \\omega_{ci}^\\top \\sigma_i(x_i) + \\varepsilon_i(x_i)$$\n其中 $\\omega_{ci} \\in \\mathbb{R}^{p_i}$ 为未知理想权值向量，$\\sigma_i(x_i) = [\\sigma_{i1}(x_i), \\dots, \\sigma_{ip_i}(x_i)]^\\top \\in \\mathbb{R}^{p_i}$ 为在 $\\Omega_i$ 上连续可微的向量激活函数，满足在 $x_i \\neq 0$ 处各分量线性无关且 $\\sigma_{i\\tau}(0) = 0$，$\\varepsilon_i(x_i)$ 为近似误差且随 $p_i \\to \\infty$ 趋于 $0$。求梯度得 $\\nabla V_i^*(x_i) = \\nabla \\sigma_i^\\top(x_i)\\omega_{ci} + \\nabla \\varepsilon_i(x_i)$，代入式 14 得式 19：\n$$\\mu_i^*(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla \\sigma_i^\\top(x_i)\\omega_{ci} + \\varepsilon_{\\mu_i^*}(x_i), \\quad \\varepsilon_{\\mu_i^*}(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla \\varepsilon_i(x_i)$$\n由于 $\\omega_{ci}$ 未知，引入其估计值 $\\hat{\\omega}_{ci}$ 构建单评判网络输出式 20 与近似最优控制式 21：\n$$\\hat{V}_i^*(x_i) = \\hat{\\omega}_{ci}^\\top \\sigma_i(x_i), \\qquad \\hat{\\mu}_i(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla \\sigma_i^\\top(x_i)\\hat{\\omega}_{ci}$$\n\n**步骤 5：近似 Hamilton 函数与误差函数 $e_{ci}$**\n用 $\\hat{V}_i^*(x_i)$、$\\nabla \\hat{V}_i^*(x_i) = \\nabla \\sigma_i^\\top(x_i)\\hat{\\omega}_{ci}$ 及 $\\hat{\\mu}_i(x_i)$ 替代式 13 中的理想量，整理得近似 Hamilton 函数：\n$$\\hat{\\mathcal{H}}(x_i, \\nabla \\hat{V}_i^*(x_i), \\hat{\\mu}_i(x_i)) = \\hat{\\omega}_{ci}^\\top \\nabla \\sigma_i(x_i)(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)) - \\rho_i \\hat{\\omega}_{ci}^\\top \\sigma_i(x_i) + \\pi_i\\alpha_i^2(\\|x_i\\|) + x_i^\\top Q_i x_i + \\hat{\\mu}_i^\\top(x_i)\\mathcal{R}_i\\hat{\\mu}_i(x_i)$$\n记回归向量 $\\phi_i = \\nabla \\sigma_i(x_i)(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)) - \\rho_i \\sigma_i(x_i)$。又因精确解满足 $\\mathcal{H}(x_i, \\nabla V_i^*(x_i), \\mu_i^*(x_i)) = 0$，相减即得式 22：\n$$e_{ci} = \\hat{\\mathcal{H}}(x_i, \\nabla \\hat{V}_i^*(x_i), \\hat{\\mu}_i(x_i)) - \\mathcal{H}(x_i, \\nabla V_i^*(x_i), \\mu_i^*(x_i)) = \\hat{\\omega}_{ci}^\\top \\phi_i + \\pi_i\\alpha_i^2(\\|x_i\\|) + x_i^\\top Q_i x_i + \\hat{\\mu}_i^\\top(x_i)\\mathcal{R}_i\\hat{\\mu}_i(x_i)$$",
+      "keyTakeaway": "折扣项 $-\\rho_i V_i^*(x_i)$ 进入评判回归向量 $\\phi_i = \\nabla\\sigma_i(f_i + G_i\\hat{\\mu}_i) - \\rho_i\\sigma_i$，使 Hamilton 误差函数 $e_{ci}$ 保持对评判权值 $\\hat{\\omega}_{ci}$ 的显式结构，从而仅需单评判网络即可同时逼近值函数与最优控制。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-C · Eqs. (18)-(22)",
+        "verbatimQuote": "As previously stated, ωci in (18) needs to be determined. This results in that μ∗ i (xi) defined in (19) is infeasible for the engineering implementation. Thus, rather than directly using V∗ i (xi) in (18), we consider its estimated value ˆV∗ i (xi), which is expressed as an output of the critic NN",
+        "highlightAnchors": [
+          "needs to be determined",
+          "infeasible for the engineering implementation",
+          "output of the critic NN"
+        ],
+        "highlightKeywords": [
+          "infeasible for the engineering implementation",
+          "output of the critic NN"
+        ],
+        "image": "evidence/P04/P04-Q10.webp",
+        "fullPageImage": "pages/P04/p04.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P04-Q11",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "针对论文 Section III-C 中的评判权值更新问题，完成以下推导与分析：第一，从归一化目标函数 $E_i = \\frac{1}{2}e_{ci}^\\top e_{ci}(1+\\phi_i^\\top\\phi_i)^{-2}$ 导出经典梯度下降更新律式 23，并指出其两项局限；第二，严格推导改进权值更新律式 24 中第三项即 Lyapunov 稳定化项的链式求导过程式 28；第三，结合 Assumption 3 与误差定义 $\\tilde{\\omega}_{ci} = \\omega_{ci} - \\hat{\\omega}_{ci}$，推导出权值估计误差动力学方程式 29，并阐明并行学习与示性函数如何共同消除 PE 条件与初始容许控制限制。",
+      "answer": "经典归一化梯度下降律为 $\\dot{\\hat{\\omega}}_{ci,\\mathrm{old}} = -\\frac{\\beta_i\\phi_i}{(1+\\phi_i^\\top\\phi_i)^2}e_{ci}$，其局限是依赖初始容许控制与 $\\phi_i/(1+\\phi_i^\\top\\phi_i)$ 满足 PE 条件；对 $\\gamma_i\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))$ 沿负梯度链式求导得 $-\\gamma_i\\frac{\\partial \\mathcal{A}_i}{\\partial \\hat{\\omega}_{ci}} = \\frac{\\gamma_i}{2}\\nabla\\sigma_i(x_i)G_i(x_i)\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla L_i(x_i)$；联立当前项、$\\ell_i$ 个历史数据并行学习项与示性切换项即得更新律式 24，进一步令 $\\tilde{\\omega}_{ci} = \\omega_{ci} - \\hat{\\omega}_{ci}$、$\\psi_i = \\phi_i/(1+\\phi_i^\\top\\phi_i)$、$e_{ci} = -\\tilde{\\omega}_{ci}^\\top\\phi_i + \\varepsilon_{H_i}$ 即可导出误差动力学式 29。",
+      "explanation": "按题目要求分三部分完成推导与机理分析：\n\n**第一部分：经典归一化梯度下降更新律及其局限**\n为迫使 Hamilton 误差 $e_{ci} \\to 0$ 并对回归向量 $\\phi_i$ 进行归一化，定义目标函数 $E_i = \\frac{1}{2}e_{ci}^\\top e_{ci}(1+\\phi_i^\\top\\phi_i)^{-2}$。将 $\\phi_i$ 视为当前计算点的回归系数并沿负梯度更新 $\\hat{\\omega}_{ci}$，由 $\\partial e_{ci}/\\partial \\hat{\\omega}_{ci} = \\phi_i$ 得经典更新律式 23：\n$$\\dot{\\hat{\\omega}}_{ci,\\mathrm{old}} = -\\beta_i\\frac{\\partial E_i}{\\partial \\hat{\\omega}_{ci}} = -\\frac{\\beta_i \\phi_i}{(1+\\phi_i^\\top\\phi_i)^2}e_{ci}, \\quad \\beta_i > 0$$\n在单评判结构下直接使用式 23 面临两项严格限制：其一，训练初期缺乏闭环稳定保障，必须给定初始容许控制策略；其二，为了保证权值收敛，归一化回归信号 $\\phi_i/(1+\\phi_i^\\top\\phi_i)$ 必须满足持久激励 PE 条件。\n\n**第二部分：稳定化梯度项的链式求导推导**\n引入 Assumption 3 所述的连续可微正定 Lyapunov 函数 $L_i(x_i)$，其沿近似控制闭环辅助子系统 $\\dot{x}_i = f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)$ 的时间导数记为式 26：\n$$\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i)) = (\\nabla L_i(x_i))^\\top(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i))$$\n回想近似最优控制式 21 为 $\\hat{\\mu}_i(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla\\sigma_i^\\top(x_i)\\hat{\\omega}_{ci}$，因此有偏导数：\n$$\\frac{\\partial \\hat{\\mu}_i(x_i)}{\\partial \\hat{\\omega}_{ci}} = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla\\sigma_i^\\top(x_i), \\qquad \\frac{\\partial \\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))}{\\partial \\hat{\\mu}_i(x_i)} = G_i^\\top(x_i)\\nabla L_i(x_i)$$\n对 $\\gamma_i\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))$ 施加负梯度下降，由链式法则得式 28：\n$$-\\gamma_i\\frac{\\partial \\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))}{\\partial \\hat{\\omega}_{ci}} = -\\gamma_i\\left(\\frac{\\partial \\hat{\\mu}_i(x_i)}{\\partial \\hat{\\omega}_{ci}}\\right)^\\top\\left(\\frac{\\partial \\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))}{\\partial \\hat{\\mu}_i(x_i)}\\right) = \\frac{\\gamma_i}{2}\\nabla\\sigma_i(x_i)G_i(x_i)\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla L_i(x_i)$$\n结合按 $\\mathcal{A}_i$ 符号定义的示性函数式 25，即 $\\mathcal{A}_i < 0$ 时 $\\Theta_i(x_i) = 0$、否则 $\\Theta_i(x_i) = 1$，再叠加 $\\ell_i$ 组历史数据残差梯度，构成完整权值更新律式 24：\n$$\\dot{\\hat{\\omega}}_{ci} = -\\frac{\\beta_i \\phi_i}{(1+\\phi_i^\\top\\phi_i)^2}e_{ci} - \\sum_{q=1}^{\\ell_i}\\frac{\\beta_i \\phi_{i,q}}{(1+\\phi_{i,q}^\\top\\phi_{i,q})^2}e_{ci,q} + \\frac{\\gamma_i}{2}\\Theta_i(x_i)\\nabla\\sigma_i(x_i)G_i(x_i)\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla L_i(x_i)$$\n\n**第三部分：权值误差动力学式 29 及双限制消除机理**\n由理想值函数式 18 与近似 Hamilton 关系可知，在当前状态与历史状态 $x_i(t_q)$ 上分别有 $e_{ci} = -\\tilde{\\omega}_{ci}^\\top\\phi_i + \\varepsilon_{H_i}$ 与 $e_{ci,q} = -\\tilde{\\omega}_{ci}^\\top\\phi_{i,q} + \\varepsilon_{H_{i,q}}$，其中 $\\tilde{\\omega}_{ci} = \\omega_{ci} - \\hat{\\omega}_{ci}$，残差项为 $\\varepsilon_{H_i} = -\\nabla\\varepsilon_i^\\top(x_i)(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)) + \\rho_i\\varepsilon_i(x_i)$。注意到理想权值 $\\omega_{ci}$ 为常向量故 $\\dot{\\tilde{\\omega}}_{ci} = -\\dot{\\hat{\\omega}}_{ci}$，并记归一化向量 $\\psi_i = \\phi_i/(1+\\phi_i^\\top\\phi_i)$ 与 $\\psi_{i,q} = \\phi_{i,q}/(1+\\phi_{i,q}^\\top\\phi_{i,q})$，代入式 24 得：\n$$\\frac{\\phi_i}{(1+\\phi_i^\\top\\phi_i)^2}e_{ci} = -\\frac{\\phi_i\\phi_i^\\top}{(1+\\phi_i^\\top\\phi_i)^2}\\tilde{\\omega}_{ci} + \\frac{\\phi_i}{(1+\\phi_i^\\top\\phi_i)^2}\\varepsilon_{H_i} = -\\psi_i\\psi_i^\\top\\tilde{\\omega}_{ci} + \\frac{\\psi_i}{1+\\phi_i^\\top\\phi_i}\\varepsilon_{H_i}$$\n对 $q = 1, \\dots, \\ell_i$ 同理变形并取负号，即得权值估计误差动力学式 29：\n$$\\dot{\\tilde{\\omega}}_{ci} = -\\beta_i\\left(\\psi_i\\psi_i^\\top + \\sum_{q=1}^{\\ell_i}\\psi_{i,q}\\psi_{i,q}^\\top\\right)\\tilde{\\omega}_{ci} + \\frac{\\beta_i\\psi_i}{1+\\phi_i^\\top\\phi_i}\\varepsilon_{H_i} + \\sum_{q=1}^{\\ell_i}\\frac{\\beta_i\\psi_{i,q}}{1+\\phi_{i,q}^\\top\\phi_{i,q}}\\varepsilon_{H_{i,q}} - \\frac{\\gamma_i}{2}\\Theta_i(x_i)\\nabla\\sigma_i(x_i)G_i(x_i)\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla L_i(x_i)$$\n机理总结：一方面，只要记录的历史激活向量集合 $\\Phi_i = [\\sigma_i(x_i(t_q))]_{q=1}^{\\ell_i}$ 满足 $\\ell_i > p_i$ 且 $\\operatorname{rank}\\Phi_i = p_i$，并行学习求和矩阵 $\\Gamma_i = \\psi_i\\psi_i^\\top + \\sum_{q=1}^{\\ell_i}\\psi_{i,q}\\psi_{i,q}^\\top$ 即可获得正最小特征值，免除了在线信号持续满足 PE 的苛刻要求；另一方面，每当闭环辅助子系统处于不稳定状态使 $\\mathcal{A}_i \\ge 0$ 时，$\\Theta_i(x_i) = 1$ 激活末项稳定化梯度强制降低 $L_i$ 的导数，待系统进入稳定区 $\\mathcal{A}_i < 0$ 后 $\\Theta_i(x_i) = 0$ 自动关闭该项，因此无须初始容许控制即可启动学习。",
+      "keyTakeaway": "权值误差动力学式 29 将并行学习正定阻尼矩阵 $\\Gamma_i$ 与失稳触发的 Lyapunov 梯度校正项有机结合，直接为 Theorem 2 的两情形 Lyapunov 稳定性证明提供了核心代数结构。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-C · Eqs. (24)-(29)",
+        "verbatimQuote": "However, when using the tuning law (23) in the critic-only structure [or rather, using only the critic NN with its updating rule (23)], one not only needs to provide the initial admissible control but also must make the signal φi/(1+φT i φi) persistently exciting. To obviate the two restrictions, inspired by the works of Modares and Lewis [36] and Zargarzadeh et al. [37], we change (23) to be the form",
+        "highlightAnchors": [
+          "when using the tuning law",
+          "initial admissible control but also must make",
+          "To obviate the two restrictions"
+        ],
+        "highlightKeywords": [
+          "initial admissible control",
+          "persistently exciting",
+          "obviate the two restrictions"
+        ],
+        "image": "evidence/P04/P04-Q11.webp",
+        "fullPageImage": "pages/P04/p05.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P04-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在 Appendix A 的 Theorem 1 证明中，作者通过式 36 到式 40 的代数重构成功消除了文献 [17] 与 [24] 中难以检验的不等式 $\\|\\upsilon_i^*(x_i)\\|^2 \\le Q_i(x_i)$。关于这一关键放缩步骤，下列哪一项解析完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "作者直接假设 $\\nu_i^*(x_i) \\equiv 0$，从而使式 36 中的 $+\\eta_i\\|\\nu_i^*(x_i)\\|^2$ 项和交叉项 $-2\\eta_i(\\nu_i^*)^\\top\\omega_i$ 同时消失"
+        },
+        {
+          "key": "B",
+          "text": "作者将 $+\\eta_i\\|\\nu_i^*(x_i)\\|^2$ 拆分为 $+2\\eta_i\\|\\nu_i^*(x_i)\\|^2 - \\eta_i(1-\\eta_i)\\|\\nu_i^*(x_i)\\|^2 - \\eta_i^2\\|\\nu_i^*(x_i)\\|^2$，其中第一部分并入有界上界 $\\delta_{M_i} = \\rho_i b_{V_i^*} + \\frac{1}{2\\eta_i}b_{k_i}^2 b_{V_i^*}^2$，第二部分由 $0 < \\eta_i \\le 1$ 保证非正，第三部分与 $-\\pi_i\\alpha_i^2(\\|x_i\\|)$ 及交叉项共同组成负定二次型 $-y^\\top\\mathcal{B}y$"
+        },
+        {
+          "key": "C",
+          "text": "要求 $\\eta_i > 1$ 以使 $-\\eta_i(1-\\eta_i)\\|\\nu_i^*(x_i)\\|^2$ 严格为负，并要求 $\\pi_i$ 充分小以保证分块矩阵 $\\mathcal{B}$ 正定"
+        },
+        {
+          "key": "D",
+          "text": "Theorem 1 最终证明了原不匹配互联系统式 1 全局指数渐近稳定且稳态误差精确为零"
+        }
+      ],
+      "answer": "B",
+      "explanation": "对照论文第 11 页 Appendix A 式 36 至式 40：式 36 中出现正项 $+\\eta_i\\|\\nu_i^*(x_i)\\|^2$，若不做拆分而直接与 $-x_i^\\top Q_i x_i$ 对抗，就会被迫引入类似文献 [17] 的难检不等式。作者利用恒等式 $\\eta_i = 2\\eta_i - \\eta_i(1-\\eta_i) - \\eta_i^2$ 将其一分为三：第一，$+2\\eta_i\\|\\nu_i^*(x_i)\\|^2$ 与 $+\\rho_i V_i^*(x_i)$ 合并记为 $\\Upsilon_i$，借助 $V_i^*$ 及 $\\nabla V_i^*$ 在紧集 $\\Omega_i$ 上的有界性 $b_{V_i^*}$ 与 Assumption 2 的 $\\|k_i\\| \\le b_{k_i}$，通过式 17 放大得到常数上界 $\\delta_{M_i} = \\rho_i b_{V_i^*} + \\frac{1}{2\\eta_i}b_{k_i}^2 b_{V_i^*}^2$；第二，因设计参数满足 $0 < \\eta_i \\le 1$，$-\\eta_i(1-\\eta_i)\\|\\nu_i^*(x_i)\\|^2 \\le 0$ 可直接舍去；第三，$-\\eta_i^2\\|\\nu_i^*(x_i)\\|^2$ 与 $-\\pi_i\\alpha_i^2(\\|x_i\\|)$ 以及交叉项上界 $+2\\eta_i\\|\\nu_i^*(x_i)\\|\\sum_{j=1}^N c_{ij}\\alpha_j(\\|x_j\\|)$ 恰好配成二次型 $-y^\\top\\mathcal{B}y$，只需选取足够大的 $\\pi_i \\ge \\pi_i^*$ 即可令 $\\mathcal{B} = \\begin{bmatrix}\\bar{\\pi} & C^\\top \\\\ C & \\bar{1}\\end{bmatrix}$ 正定。由此无需任何难检不等式即证得原系统 UUB 稳定。选项 A、C、D 均与证明事实相悖。",
+      "keyTakeaway": "代数恒等式 $\\eta_i = 2\\eta_i - \\eta_i(1-\\eta_i) - \\eta_i^2$ 配上 $0 < \\eta_i \\le 1$ 与充分大的 $\\pi_i$，是以可调常数上界 $\\delta_{M_i}$ 和正定矩阵 $\\mathcal{B}$ 替代难检不等式的关键技巧。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Appendix A · Proof of Theorem 1 Eqs. (37)-(40)",
+        "verbatimQuote": "Evidently, B ∈R2N×2N defined in (40) could be positive definite if π1, π2, . . . , πN were selected to be large enough. Thus, there exist π∗ i , i = 1, 2, . . . , N, such that, for πi ≥π∗ i , i = 1, 2, . . . , N, we have −yTBy < 0. Then, (39) yields ˙L1(x) ≤−",
+        "highlightAnchors": [
+          "could be positive",
+          "selected to be large enough",
+          "there exist"
+        ],
+        "highlightKeywords": [
+          "positive definite",
+          "large enough"
+        ],
+        "image": "evidence/P04/P04-Q12.webp",
+        "fullPageImage": "pages/P04/p11.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P04-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 2,
+      "stem": "关于论文第 6 页 Assumption 4、Theorem 2 及其在 Appendix B 中的证明结论，下列哪一项分析完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Theorem 2 要求充分条件 $\\beta_i\\lambda_{\\min}(\\Gamma_i(\\psi_i, \\psi_{i,q})) - b_{G_i}^2 b_{\\sigma_i}^2 / \\eta_i > 0$ 成立，其中 $\\Gamma_i(\\psi_i, \\psi_{i,q}) = \\psi_i\\psi_i^\\top + \\sum_{q=1}^{\\ell_i}\\psi_{i,q}\\psi_{i,q}^\\top$；且与 Situation I 相比，Situation II 的最终有界集合半径中额外多出了源于稳定化项配方的正项 $\\frac{\\gamma_i}{4\\theta_i}b_{G_i}^2 b_{\\varepsilon_{\\mu_i^*}}^2$"
+        },
+        {
+          "key": "B",
+          "text": "Theorem 2 的充分条件为 $\\beta_i\\lambda_{\\max}(\\Gamma_i(\\psi_i, \\psi_{i,q})) + b_{G_i}^2 b_{\\sigma_i}^2 / \\eta_i > 0$，且该条件对任意 $\\beta_i > 0$ 自动满足，无需考虑 $\\Gamma_i$ 的最小特征值"
+        },
+        {
+          "key": "C",
+          "text": "在 Situation I 即 $\\Theta_i(x_i) = 0$ 时，必须借助 Assumption 3 的常数 $\\theta_i$ 进行配方以抵消双线性交叉项"
+        },
+        {
+          "key": "D",
+          "text": "Assumption 4 要求近似误差 $\\varepsilon_{H_i}$ 与 $\\varepsilon_{\\mu_i^*}$ 恒为零，从而保证了 $\\mathcal{D}_{x_i}$ 与 $\\mathcal{D}_{\\tilde{\\omega}_{ci}}$ 收缩为单点原点"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 6 页 Theorem 2 式 30 与式 31 明确要求 $h_i = \\beta_i\\lambda_{\\min}(\\Gamma_i(\\psi_i, \\psi_{i,q})) - b_{G_i}^2 b_{\\sigma_i}^2 / \\eta_i > 0$，其中 $\\Gamma_i(\\psi_i, \\psi_{i,q}) = \\psi_i\\psi_i^\\top + \\sum_{q=1}^{\\ell_i}\\psi_{i,q}\\psi_{i,q}^\\top$，且仅当并行学习保证 $\\Gamma_i$ 正定时 $\\lambda_{\\min}(\\Gamma_i) > 0$，进而可通过选择足够大的学习率 $\\beta_i$ 使 $h_i > 0$ 成立。再核对第 12 至 13 页 Appendix B：在 Situation I 即 $\\Theta_i(x_i) = 0$ 时，$\\mathcal{A}_i < 0$ 直接舍去且交叉项为零，故常误差项为 $\\rho_i b_{V_i^*} + 2b_{\\varepsilon_{\\mu_i^*}}^2 + \\frac{\\beta_i(\\ell_i+1)}{2}b_{\\varepsilon_{H_i}}^2$；在 Situation II 即 $\\Theta_i(x_i) = 1$ 时，利用 Assumption 3 展开 $\\gamma_i\\mathcal{A}_i$ 后恰好抵消 $-\\frac{\\gamma_i}{2}\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i\\bar{G}_i\\nabla L_i$，并在配方中产生额外正常数 $\\frac{\\gamma_i}{4\\theta_i}b_{G_i}^2 b_{\\varepsilon_{\\mu_i^*}}^2$ 并入 $\\epsilon_i$，因此选项 A 完全正确。选项 B 混淆了最大与最小特征值及符号；选项 C 颠倒了 Situation I 与 II 的处理方式；选项 D 误解了 Assumption 4 的有界假设为恒等于 0 的假设。",
+      "keyTakeaway": "Theorem 2 的核心条件 $h_i = \\beta_i\\lambda_{\\min}(\\Gamma_i) - b_{G_i}^2 b_{\\sigma_i}^2/\\eta_i > 0$ 定量刻画了学习率 $\\beta_i$、并行学习激励强度 $\\lambda_{\\min}(\\Gamma_i)$ 与辅助控制权重 $\\eta_i$ 之间的稳定权衡。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-D · Assumption 4 & Theorem 2",
+        "verbatimQuote": "Theorem 2: Given that Assumptions 1-4 hold. Let the augmented control input for the ith auxiliary subsystem be (21) and let the rule used for tuning the critic NN's weight vector be (24). Then, UUB stability of all signals in the ith closed-loop auxiliary subsystem (8) is assured if",
+        "highlightAnchors": [
+          "Given that Assumptions",
+          "UUB stability of all signals in the",
+          "the upper bound of"
+        ],
+        "highlightKeywords": [
+          "Assumptions 1-4",
+          "UUB stability of all signals"
+        ],
+        "image": "evidence/P04/P04-Q13.webp",
+        "fullPageImage": "pages/P04/p06.webp",
+        "highlightLines": 30
+      }
+    },
+    {
+      "id": "P04-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "给出论文 Theorem 1 在 Appendix A 中的完整数学证明：构造全体子系统最优值函数之和的 Lyapunov 候选函数 $\\mathcal{L}_1(x)$，沿施加分散最优控制 $u_i^*(x_i)$ 的不匹配互联原系统式 1 求导，代入折扣 HJBE 与辅助控制关系式 35，应用 Cauchy-Schwarz 不等式与 Assumption 1 统一上界式 4，执行关于 $\\eta_i$ 的关键拆项与有界放大式 37 至式 38，构造增广向量 $y$ 与分块矩阵 $\\mathcal{B}$ 式 39 至式 40，并最终推导出每个子系统状态的一致最终有界紧集 $\\tilde{\\Omega}_{x_i}$。",
+      "answer": "取 $\\mathcal{L}_1(x) = \\sum_{i=1}^N V_i^*(x_i)$，沿闭环原系统求导并代入 HJBE 与 $\\nu_i^*$ 表达式后，将 $+\\eta_i\\|\\nu_i^*\\|^2$ 拆分为 $2\\eta_i\\|\\nu_i^*\\|^2 - \\eta_i(1-\\eta_i)\\|\\nu_i^*\\|^2 - \\eta_i^2\\|\\nu_i^*\\|^2$，结合 $0 < \\eta_i \\le 1$ 与 $\\Upsilon_i \\le \\delta_{M_i} = \\rho_i b_{V_i^*} + \\frac{1}{2\\eta_i}b_{k_i}^2 b_{V_i^*}^2$ 得到 $\\dot{\\mathcal{L}}_1(x) \\le -\\sum_{i=1}^N(x_i^\\top Q_i x_i - \\delta_{M_i}) - y^\\top\\mathcal{B}y$；选取 $\\pi_i \\ge \\pi_i^*$ 使分块矩阵 $\\mathcal{B} = \\begin{bmatrix}\\bar{\\pi} & C^\\top \\\\ C & \\bar{1}\\end{bmatrix}$ 正定后得 $\\dot{\\mathcal{L}}_1(x) \\le -\\sum_{i=1}^N(\\lambda_{\\min}(Q_i)\\|x_i\\|^2 - \\delta_{M_i})$，从而当 $x_i \\notin \\tilde{\\Omega}_{x_i} = \\{x_i : \\|x_i\\| \\le \\sqrt{\\delta_{M_i}/\\lambda_{\\min}(Q_i)}\\}$ 时 $\\dot{\\mathcal{L}}_1(x) < 0$，证得原系统 UUB 稳定。",
+      "explanation": "Theorem 1 的完整证明步骤如下：\n\n**步骤 1：构造正定 Lyapunov 候选函数**\n选取全局 Lyapunov 候选函数：\n$$\\mathcal{L}_1(x) = \\sum_{i=1}^N V_i^*(x_i)$$\n由值函数定义式 11 可知，对任意 $x_i \\neq 0$ 有 $V_i^*(x_i) > 0$ 且 $V_i^*(0) = 0$，因此 $\\mathcal{L}_1(x)$ 正定。\n\n**步骤 2：沿原闭环互联系统求导并改写为增广形式**\n当原系统式 1 施加分散最优控制 $u_i^*(x_i)$ 时，闭环动力学为 $\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i^*(x_i) + k_i(x_i)\\omega_i(x)$。对 $\\mathcal{L}_1(x)$ 关于时间求导，并加减 $(\\nabla V_i^*(x_i))^\\top k_i(x_i)\\nu_i^*(x_i)$，利用 $G_i\\mu_i^* = g_i u_i^* + k_i\\nu_i^*$ 得到式 34：\n$$\\dot{\\mathcal{L}}_1(x) = \\sum_{i=1}^N \\left\\{ (\\nabla V_i^*(x_i))^\\top\\big(f_i(x_i) + G_i(x_i)\\mu_i^*(x_i)\\big) + (\\nabla V_i^*(x_i))^\\top k_i(x_i)\\big(\\omega_i(x) - \\nu_i^*(x_i)\\big) \\right\\}$$\n\n**步骤 3：代入折扣 HJBE 与最优辅助控制关系**\n由式 12、式 13 以及最优辅助控制式 17 $\\nu_i^*(x_i) = -\\frac{1}{2\\eta_i}k_i^\\top(x_i)\\nabla V_i^*(x_i)$，有式 35：\n$$\\begin{cases} (\\nabla V_i^*(x_i))^\\top\\big(f_i(x_i) + G_i(x_i)\\mu_i^*(x_i)\\big) = \\rho_i V_i^*(x_i) - \\pi_i\\alpha_i^2(\\|x_i\\|) - x_i^\\top Q_i x_i - (\\mu_i^*(x_i))^\\top \\mathcal{R}_i \\mu_i^*(x_i) \\\\ (\\nabla V_i^*(x_i))^\\top k_i(x_i) = -2\\eta_i(\\nu_i^*(x_i))^\\top \\end{cases}$$\n又因 $(\\mu_i^*)^\\top \\mathcal{R}_i \\mu_i^* = \\|u_i^*(x_i)\\|^2 + \\eta_i\\|\\nu_i^*(x_i)\\|^2$，且 $-2\\eta_i(\\nu_i^*)^\\top(\\omega_i - \\nu_i^*) = -2\\eta_i(\\nu_i^*)^\\top\\omega_i + 2\\eta_i\\|\\nu_i^*\\|^2$，将式 35 代入式 34 合并同类项 $-\\eta_i\\|\\nu_i^*\\|^2 + 2\\eta_i\\|\\nu_i^*\\|^2 = +\\eta_i\\|\\nu_i^*\\|^2$，得到式 36：\n$$\\dot{\\mathcal{L}}_1(x) = \\sum_{i=1}^N \\left\\{ -x_i^\\top Q_i x_i - \\|u_i^*(x_i)\\|^2 + \\rho_i V_i^*(x_i) + \\eta_i\\|\\nu_i^*(x_i)\\|^2 - \\pi_i\\alpha_i^2(\\|x_i\\|) - 2\\eta_i(\\nu_i^*(x_i))^\\top\\omega_i(x) \\right\\}$$\n\n**步骤 4：应用互联上界并执行 $\\eta_i$ 拆项**\n对交叉项使用 Cauchy-Schwarz 不等式与 Assumption 1 统一上界式 4：\n$$-2\\eta_i(\\nu_i^*(x_i))^\\top\\omega_i(x) \\le 2\\eta_i\\|\\nu_i^*(x_i)\\|\\|\\omega_i(x)\\| \\le 2\\eta_i\\|\\nu_i^*(x_i)\\|\\sum_{j=1}^N c_{ij}\\alpha_j(\\|x_j\\|)$$\n随后利用代数恒等式 $\\eta_i = 2\\eta_i - \\eta_i(1-\\eta_i) - \\eta_i^2$ 拆分 $+\\eta_i\\|\\nu_i^*(x_i)\\|^2$，并记 $\\Upsilon_i(V_i^*(x_i), \\nu_i^*(x_i)) = \\rho_i V_i^*(x_i) + 2\\eta_i\\|\\nu_i^*(x_i)\\|^2$，可得式 37：\n$$\\dot{\\mathcal{L}}_1(x) \\le -\\sum_{i=1}^N \\big(x_i^\\top Q_i x_i - \\Upsilon_i\\big) - \\sum_{i=1}^N \\|u_i^*(x_i)\\|^2 - \\sum_{i=1}^N \\eta_i(1-\\eta_i)\\|\\nu_i^*(x_i)\\|^2 - \\sum_{i=1}^N \\left\\{ \\pi_i\\alpha_i^2(\\|x_i\\|) + \\eta_i^2\\|\\nu_i^*(x_i)\\|^2 - 2\\eta_i\\|\\nu_i^*(x_i)\\|\\sum_{j=1}^N c_{ij}\\alpha_j(\\|x_j\\|) \\right\\}$$\n\n**步骤 5：估计 $\\Upsilon_i$ 上界并构造分块正定矩阵 $\\mathcal{B}$**\n因 $V_i^*(x_i)$ 在紧集 $\\Omega_i$ 上连续可微，存在正常数 $b_{V_i^*}$ 满足 $\\max\\{\\|V_i^*(x_i)\\|, \\|\\nabla V_i^*(x_i)\\|\\} \\le b_{V_i^*}$。结合式 17 与 Assumption 2 的 $\\|k_i(x_i)\\| \\le b_{k_i}$，有 $2\\eta_i\\|\\nu_i^*(x_i)\\|^2 = 2\\eta_i \\cdot \\frac{1}{4\\eta_i^2}\\|k_i^\\top(x_i)\\nabla V_i^*(x_i)\\|^2 \\le \\frac{1}{2\\eta_i}b_{k_i}^2 b_{V_i^*}^2$，由此得到常数上界式 38：\n$$\\Upsilon_i(V_i^*(x_i), \\nu_i^*(x_i)) \\le \\rho_i b_{V_i^*} + \\frac{1}{2\\eta_i}b_{k_i}^2 b_{V_i^*}^2 \\triangleq \\delta_{M_i}$$\n定义 $\\bar{\\pi} = \\operatorname{diag}\\{\\pi_1, \\dots, \\pi_N\\}$、$\\bar{1} = \\operatorname{diag}\\{1_1, \\dots, 1_N\\} = I_N$、互联系数矩阵 $C = [c_{ij}]_{N \\times N}$ 以及 $2N$ 维向量：\n$$y = \\big[-\\alpha_1(\\|x_1\\|), \\dots, -\\alpha_N(\\|x_N\\|),\\; \\eta_1\\|\\nu_1^*(x_1)\\|, \\dots, \\eta_N\\|\\nu_N^*(x_N)\\|\\big]^\\top$$\n注意到 $-\\sum_{i=1}^N \\|u_i^*(x_i)\\|^2 \\le 0$ 且由 $0 < \\eta_i \\le 1$ 得 $-\\sum_{i=1}^N \\eta_i(1-\\eta_i)\\|\\nu_i^*(x_i)\\|^2 \\le 0$，验证二次型展开：\n$$y^\\top\\mathcal{B}y = y^\\top\\begin{bmatrix}\\bar{\\pi} & C^\\top \\\\ C & \\bar{1}\\end{bmatrix}y = \\sum_{i=1}^N\\pi_i\\alpha_i^2(\\|x_i\\|) + \\sum_{i=1}^N\\eta_i^2\\|\\nu_i^*(x_i)\\|^2 - 2\\sum_{i=1}^N\\eta_i\\|\\nu_i^*(x_i)\\|\\sum_{j=1}^N c_{ij}\\alpha_j(\\|x_j\\|)$$\n因此式 37 化简为式 39：$\\dot{\\mathcal{L}}_1(x) \\le -\\sum_{i=1}^N(x_i^\\top Q_i x_i - \\delta_{M_i}) - y^\\top\\mathcal{B}y$。\n\n**步骤 6：由 Schur 补性质得出最终有界集合**\n对分块对称矩阵 $\\mathcal{B} = \\begin{bmatrix}\\bar{\\pi} & C^\\top \\\\ C & I_N\\end{bmatrix}$，因右下块 $I_N > 0$，由 Schur 补条件 $\\mathcal{B} > 0$ 当且仅当 $\\bar{\\pi} - C^\\top C > 0$。故只要选取足够大的正常数 $\\pi_i \\ge \\pi_i^*$ 使 $\\pi_i > \\lambda_{\\max}(C^\\top C)$，即可保证 $\\mathcal{B}$ 严格正定，从而 $-y^\\top\\mathcal{B}y < 0$ 对非零 $y$ 成立。再结合 $x_i^\\top Q_i x_i \\ge \\lambda_{\\min}(Q_i)\\|x_i\\|^2$ 得：\n$$\\dot{\\mathcal{L}}_1(x) \\le -\\sum_{i=1}^N\\Big(\\lambda_{\\min}(Q_i)\\|x_i\\|^2 - \\delta_{M_i}\\Big)$$\n故当 $x_i \\notin \\tilde{\\Omega}_{x_i}$ 时必有 $\\dot{\\mathcal{L}}_1(x) < 0$，其中一致最终有界集合为：\n$$\\tilde{\\Omega}_{x_i} = \\left\\{x_i : \\|x_i\\| \\le \\sqrt{\\frac{\\delta_{M_i}}{\\lambda_{\\min}(Q_i)}}\\right\\}$$\n根据 Lyapunov 扩展定理 [41]，原不匹配互联系统式 1 在分散最优控制 $u_i^*(x_i)$ 作用下是一致最终有界 UUB 稳定的。",
+      "keyTakeaway": "Theorem 1 的证明核心在于通过 $\\eta_i$ 三项拆分与分块矩阵 $\\mathcal{B} > 0$ 条件将全局互联耦合完全吸收入负定二次型 $-y^\\top\\mathcal{B}y$，并以 $\\delta_{M_i}$ 和 $\\lambda_{\\min}(Q_i)$ 显式确定各子系统的 UUB 最终有界半径。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Appendix A · Proof of Theorem 1",
+        "verbatimQuote": "According to V∗ i (xi) given in (11), there hold V∗ i (xi) > 0 for all xi̸ = 0 and V∗ i (0) = 0. Thus, L1(x) is positive definite. Along the solutions of ˙xi = fi(xi)+gi(xi)u∗ i (xi)+ki(xi)ωi(x), i = 1, 2, . . . , N, the time derivative of L1(x) yields (note: ˙L1(x) = dL1(x(t))/dt)",
+        "highlightAnchors": [
+          "Select the Lyapunov function candidate as",
+          "Along the solutions of"
+        ],
+        "highlightKeywords": [
+          "positive definite",
+          "time derivative"
+        ],
+        "image": "evidence/P04/P04-Q14.webp",
+        "fullPageImage": "pages/P04/p11.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P04-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "给出论文 Theorem 2 证明的前半部分即 Appendix B 式 41 至式 50 的完整推导：陈述 Assumption 3 与 Assumption 4，构造三部分 Lyapunov 函数 $\\mathcal{L}_2(t) = \\mathcal{L}_{21}(t) + \\mathcal{L}_{22}(t) + \\mathcal{L}_{23}(t)$，分别推导 $\\dot{\\mathcal{L}}_{21}(t)$ 的上界式 45、利用 Young 不等式推导 $\\dot{\\mathcal{L}}_{22}(t)$ 的上界式 48、计算 $\\dot{\\mathcal{L}}_{23}(t)$ 式 49，并最终合成主微分不等式式 50 及关键系数 $h_i$。",
+      "answer": "取 $\\mathcal{L}_2(t) = V_i^*(x_i) + \\frac{1}{2}\\tilde{\\omega}_{ci}^\\top\\tilde{\\omega}_{ci} + \\gamma_i L_i(x_i)$；由 $\\|\\mathcal{R}_i^{1/2}\\|=1$、$\\|\\mathcal{R}_i^{-1/2}\\|=1/\\sqrt{\\eta_i}$ 得 $\\dot{\\mathcal{L}}_{21} \\le -x_i^\\top Q_i x_i + \\frac{1}{2\\eta_i}b_{G_i}^2 b_{\\sigma_i}^2\\|\\tilde{\\omega}_{ci}\\|^2 + \\rho_i b_{V_i^*} + 2b_{\\varepsilon_{\\mu_i^*}}^2$；由 Young 不等式与 $1+\\phi_i^\\top\\phi_i \\ge 1$ 得 $\\dot{\\mathcal{L}}_{22} \\le -\\frac{\\beta_i}{2}\\lambda_{\\min}(\\Gamma_i)\\|\\tilde{\\omega}_{ci}\\|^2 - \\frac{\\gamma_i}{2}\\Theta_i\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i\\bar{G}_i\\nabla L_i + \\frac{\\beta_i(\\ell_i+1)}{2}b_{\\varepsilon_{H_i}}^2$；而 $\\dot{\\mathcal{L}}_{23} = \\gamma_i\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))$；三式相加即得式 50，其中 $h_i = \\beta_i\\lambda_{\\min}(\\Gamma_i(\\psi_i, \\psi_{i,q})) - b_{G_i}^2 b_{\\sigma_i}^2/\\eta_i$。",
+      "explanation": "Theorem 2 前半段严格推导如下：\n\n**前提假设**：\n- **Assumption 3**：$L_i(x_i) \\in \\mathbb{R}$ 连续可微且正定，沿最优闭环辅助子系统 $\\dot{x}_i = f_i(x_i) + G_i(x_i)\\mu_i^*(x_i)$ 满足 $(\\nabla L_i(x_i))^\\top(f_i(x_i) + G_i(x_i)\\mu_i^*(x_i)) \\le -\\theta_i\\|\\nabla L_i(x_i)\\|^2 < 0$，其中 $\\theta_i > 0$ 为常数。\n- **Assumption 4**：对任意 $x_i \\in \\Omega_i$，存在正常数满足 $\\|\\nabla\\sigma_i(x_i)\\| \\le b_{\\sigma_i}$、$\\|\\varepsilon_{\\mu_i^*}(x_i)\\| \\le b_{\\varepsilon_{\\mu_i^*}}$ 及 $\\|\\varepsilon_{H_i}\\| \\le b_{\\varepsilon_{H_i}}$。\n\n**第一步：构造三部分 Lyapunov 函数式 41**\n$$\\mathcal{L}_2(t) = \\underbrace{V_i^*(x_i(t))}_{\\mathcal{L}_{21}(t)} + \\underbrace{\\frac{1}{2}\\tilde{\\omega}_{ci}^\\top\\tilde{\\omega}_{ci}}_{\\mathcal{L}_{22}(t)} + \\underbrace{\\gamma_i L_i(x_i(t))}_{\\mathcal{L}_{23}(t)}$$\n\n**第二步：推导 $\\dot{\\mathcal{L}}_{21}(t)$ 上界式 42 至式 45**\n沿实际近似控制闭环辅助子系统 $\\dot{x}_i = f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)$ 求导得 $\\dot{\\mathcal{L}}_{21}(t) = (\\nabla V_i^*(x_i))^\\top(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i))$。由折扣 HJBE 式 12、式 13 与最优控制式 14 联立得式 43：\n$$\\begin{cases} (\\nabla V_i^*(x_i))^\\top f_i(x_i) = -\\pi_i\\alpha_i^2(\\|x_i\\|) - x_i^\\top Q_i x_i + (\\mu_i^*(x_i))^\\top\\mathcal{R}_i\\mu_i^*(x_i) + \\rho_i V_i^*(x_i) \\\\ (\\nabla V_i^*(x_i))^\\top G_i(x_i) = -2(\\mu_i^*(x_i))^\\top\\mathcal{R}_i \\end{cases}$$\n将其代入 $\\dot{\\mathcal{L}}_{21}(t)$，定义控制偏差二次型 $\\Lambda_i(x_i) = (\\mu_i^*(x_i) - \\hat{\\mu}_i(x_i))^\\top\\mathcal{R}_i(\\mu_i^*(x_i) - \\hat{\\mu}_i(x_i))$，配平方整理得到控制误差项分解；需要说明的是，由 $(\\mu_i^*)^\\top\\mathcal{R}_i\\mu_i^* - 2(\\mu_i^*)^\\top\\mathcal{R}_i\\hat{\\mu}_i = -\\hat{\\mu}_i^\\top\\mathcal{R}_i\\hat{\\mu}_i + \\Lambda_i(x_i) \\le \\Lambda_i(x_i)$，原文式 44 写为减去 $(\\mu_i^*)^\\top\\mathcal{R}_i\\mu_i^*$，二者均为非正项且在下步立即舍去，所得上界完全一致，由此得：\n$$\\dot{\\mathcal{L}}_{21}(t) \\le -\\pi_i\\alpha_i^2(\\|x_i\\|) - x_i^\\top Q_i x_i + \\rho_i V_i^*(x_i) + \\Lambda_i(x_i)$$\n由 $\\mathcal{R}_i = \\operatorname{diag}\\{I_{m_i}, \\eta_i I_{l_i}\\}$ 且 $0 < \\eta_i \\le 1$，按矩阵 2 范数定义有 $\\|\\mathcal{R}_i^{1/2}\\| = 1$ 与 $\\|\\mathcal{R}_i^{-1/2}\\| = 1/\\sqrt{\\eta_i}$。结合式 19 与式 21 得 $\\mu_i^*(x_i) - \\hat{\\mu}_i(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla\\sigma_i^\\top(x_i)\\tilde{\\omega}_{ci} + \\varepsilon_{\\mu_i^*}(x_i)$，利用不等式 $\\|a+b\\|^2 \\le 2\\|a\\|^2 + 2\\|b\\|^2$、Assumption 2 的 $\\|G_i(x_i)\\| \\le b_{G_i}$ 及 Assumption 4，放大 $\\Lambda_i(x_i)$：\n$$\\Lambda_i(x_i) = \\left\\|-\\frac{1}{2}\\mathcal{R}_i^{-1/2}G_i^\\top(x_i)\\nabla\\sigma_i^\\top(x_i)\\tilde{\\omega}_{ci} + \\mathcal{R}_i^{1/2}\\varepsilon_{\\mu_i^*}(x_i)\\right\\|^2 \\le 2\\cdot\\frac{1}{4\\eta_i}b_{G_i}^2 b_{\\sigma_i}^2\\|\\tilde{\\omega}_{ci}\\|^2 + 2b_{\\varepsilon_{\\mu_i^*}}^2 = \\frac{1}{2\\eta_i}b_{G_i}^2 b_{\\sigma_i}^2\\|\\tilde{\\omega}_{ci}\\|^2 + 2b_{\\varepsilon_{\\mu_i^*}}^2$$\n舍去非正项 $-\\pi_i\\alpha_i^2(\\|x_i\\|)$ 并代入 $V_i^*(x_i) \\le b_{V_i^*}$，即得式 45：\n$$\\dot{\\mathcal{L}}_{21}(t) \\le -x_i^\\top Q_i x_i + \\frac{1}{2\\eta_i}b_{G_i}^2 b_{\\sigma_i}^2\\|\\tilde{\\omega}_{ci}\\|^2 + \\rho_i b_{V_i^*} + 2b_{\\varepsilon_{\\mu_i^*}}^2$$\n\n**第三步：利用 Young 不等式推导 $\\dot{\\mathcal{L}}_{22}(t)$ 上界式 46 至式 48**\n记 $\\bar{G}_i(x_i) = G_i(x_i)\\mathcal{R}_i^{-1}G_i^\\top(x_i)$ 及 $\\Gamma_i(\\psi_i, \\psi_{i,q}) = \\psi_i\\psi_i^\\top + \\sum_{q=1}^{\\ell_i}\\psi_{i,q}\\psi_{i,q}^\\top$。将权值误差动力学式 29 代入 $\\dot{\\mathcal{L}}_{22}(t) = \\tilde{\\omega}_{ci}^\\top\\dot{\\tilde{\\omega}}_{ci}$ 得式 46：\n$$\\dot{\\mathcal{L}}_{22}(t) = -\\beta_i\\tilde{\\omega}_{ci}^\\top\\Gamma_i(\\psi_i, \\psi_{i,q})\\tilde{\\omega}_{ci} + \\frac{\\beta_i\\tilde{\\omega}_{ci}^\\top\\psi_i}{1+\\phi_i^\\top\\phi_i}\\varepsilon_{H_i} + \\sum_{q=1}^{\\ell_i}\\frac{\\beta_i\\tilde{\\omega}_{ci}^\\top\\psi_{i,q}}{1+\\phi_{i,q}^\\top\\phi_{i,q}}\\varepsilon_{H_{i,q}} - \\frac{\\gamma_i}{2}\\Theta_i(x_i)\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i(x_i)\\bar{G}_i(x_i)\\nabla L_i(x_i)$$\n因为 $1 + \\phi_i^\\top\\phi_i \\ge 1$，对残差交叉项应用 Young 不等式得式 47：\n$$\\frac{\\beta_i\\tilde{\\omega}_{ci}^\\top\\psi_i}{1+\\phi_i^\\top\\phi_i}\\varepsilon_{H_i} \\le \\frac{\\beta_i}{1+\\phi_i^\\top\\phi_i}\\left(\\frac{1}{2}\\tilde{\\omega}_{ci}^\\top\\psi_i\\psi_i^\\top\\tilde{\\omega}_{ci} + \\frac{1}{2}\\varepsilon_{H_i}^\\top\\varepsilon_{H_i}\\right) \\le \\frac{\\beta_i}{2}\\tilde{\\omega}_{ci}^\\top\\psi_i\\psi_i^\\top\\tilde{\\omega}_{ci} + \\frac{\\beta_i}{2}\\varepsilon_{H_i}^\\top\\varepsilon_{H_i}$$\n对 $q = 1, \\dots, \\ell_i$ 各项同理放缩后代入式 46，正好将负阻尼系数 $-\\beta_i$ 折半为 $-\\frac{\\beta_i}{2}$，并结合 Assumption 4 的 $\\|\\varepsilon_{H_i}\\| \\le b_{\\varepsilon_{H_i}}$ 得式 48：\n$$\\dot{\\mathcal{L}}_{22}(t) \\le -\\frac{\\beta_i}{2}\\lambda_{\\min}\\big(\\Gamma_i(\\psi_i, \\psi_{i,q})\\big)\\|\\tilde{\\omega}_{ci}\\|^2 - \\frac{\\gamma_i}{2}\\Theta_i(x_i)\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i(x_i)\\bar{G}_i(x_i)\\nabla L_i(x_i) + \\frac{\\beta_i(\\ell_i+1)}{2}b_{\\varepsilon_{H_i}}^2$$\n\n**第四步：计算 $\\dot{\\mathcal{L}}_{23}(t)$ 并合成主不等式式 50**\n沿 $\\dot{x}_i = f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)$ 求导即得式 49：\n$$\\dot{\\mathcal{L}}_{23}(t) = \\gamma_i\\nabla L_i^\\top(x_i)(f_i(x_i) + G_i(x_i)\\hat{\\mu}_i(x_i)) = \\gamma_i\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))$$\n将式 45、式 48、式 49 相加，并应用 $x_i^\\top Q_i x_i \\ge \\lambda_{\\min}(Q_i)\\|x_i\\|^2$，合并 $\\|\\tilde{\\omega}_{ci}\\|^2$ 系数定义 $h_i = \\beta_i\\lambda_{\\min}(\\Gamma_i(\\psi_i, \\psi_{i,q})) - b_{G_i}^2 b_{\\sigma_i}^2 / \\eta_i$，即得主微分不等式式 50：\n$$\\dot{\\mathcal{L}}_2(t) \\le -\\lambda_{\\min}(Q_i)\\|x_i\\|^2 - \\frac{h_i}{2}\\|\\tilde{\\omega}_{ci}\\|^2 + \\gamma_i\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i)) - \\frac{\\gamma_i}{2}\\Theta_i(x_i)\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i(x_i)\\bar{G}_i(x_i)\\nabla L_i(x_i) + \\rho_i b_{V_i^*} + 2b_{\\varepsilon_{\\mu_i^*}}^2 + \\frac{\\beta_i(\\ell_i+1)}{2}b_{\\varepsilon_{H_i}}^2$$",
+      "keyTakeaway": "三项 Lyapunov 导数合并后，来自控制逼近误差的 $+\\frac{1}{2\\eta_i}b_{G_i}^2 b_{\\sigma_i}^2\\|\\tilde{\\omega}_{ci}\\|^2$ 必须由并行学习提供的负阻尼 $-\\frac{\\beta_i}{2}\\lambda_{\\min}(\\Gamma_i)\\|\\tilde{\\omega}_{ci}\\|^2$ 压制，直接导出定理条件 $h_i > 0$。",
+      "evidence": {
+        "page": 12,
+        "locator": "P12 · Appendix B · Proof of Theorem 2 Eqs. (46)-(50)",
+        "verbatimQuote": "Using (19) and (21), as well as Assumption 4, we have \"i(xi) in (44) satisfied (note: according to Ri given in (10) and the definition of matrix's norm in Section I-C, there hold ∥R1/2 i ∥= 1 and ∥R−1/2 i ∥= 1/√ηi)",
+        "highlightAnchors": [
+          "Using (19) and (21)",
+          "matrix"
+        ],
+        "highlightKeywords": [
+          "Assumption 4",
+          "matrix"
+        ],
+        "image": "evidence/P04/P04-Q15.webp",
+        "fullPageImage": "pages/P04/p12.webp",
+        "highlightLines": 3
+      }
+    },
+    {
+      "id": "P04-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "接续主微分不等式式 50，完成论文 Theorem 2 证明的后半部分即 Appendix B 的 Situation I 与 Situation II 分情形推导：第一，在 Situation I 即 $\\Theta_i(x_i) = 0$ 下写出最终有界集 $\\mathcal{D}_{x_i}$ 与 $\\mathcal{D}_{\\tilde{\\omega}_{ci}}$；第二，在 Situation II 即 $\\Theta_i(x_i) = 1$ 下，借助 Assumption 3 展开 $\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))$，严格证明双线性交叉项如何精确抵消以及如何完成配方式 52，写出对应的最终有界集 $\\mathcal{D}'_{x_i}$ 与 $\\mathcal{D}'_{\\tilde{\\omega}_{ci}}$；第三，分析各设计参数对最终有界集合大小的影响规律。",
+      "answer": "当 $h_i > 0$ 时，在 Situation I 中 $\\mathcal{A}_i < 0$ 且 $\\Theta_i = 0$，得 $\\mathcal{D}_{x_i} = \\{x_i : \\|x_i\\| \\le \\sqrt{(4b_{\\varepsilon_{\\mu_i^*}}^2 + 2\\rho_i b_{V_i^*} + \\beta_i(\\ell_i+1)b_{\\varepsilon_{H_i}}^2)/(2\\lambda_{\\min}(Q_i))}\\}$ 与 $\\mathcal{D}_{\\tilde{\\omega}_{ci}} = \\{\\tilde{\\omega}_{ci} : \\|\\tilde{\\omega}_{ci}\\| \\le \\sqrt{(4b_{\\varepsilon_{\\mu_i^*}}^2 + 2\\rho_i b_{V_i^*} + \\beta_i(\\ell_i+1)b_{\\varepsilon_{H_i}}^2)/h_i}\\}$；在 Situation II 中 $\\Theta_i = 1$，展开 $\\gamma_i\\mathcal{A}_i$ 产生 $+\\frac{\\gamma_i}{2}\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i\\bar{G}_i\\nabla L_i$ 精确抵消 $\\dot{\\mathcal{L}}_{22}$ 中的负交叉项，剩余部分配方得 $-\\theta_i(\\|\\nabla L_i\\| - b_{G_i}b_{\\varepsilon_{\\mu_i^*}}/(2\\theta_i))^2 + \\frac{1}{4\\theta_i}b_{G_i}^2 b_{\\varepsilon_{\\mu_i^*}}^2$，令 $\\epsilon_i = \\frac{\\beta_i}{2}(\\ell_i+1)b_{\\varepsilon_{H_i}}^2 + \\frac{\\gamma_i}{4\\theta_i}b_{G_i}^2 b_{\\varepsilon_{\\mu_i^*}}^2$ 即可得到 $\\mathcal{D}'_{x_i}$ 与 $\\mathcal{D}'_{\\tilde{\\omega}_{ci}}$，从而在两种情形下 $x_i$ 与 $\\tilde{\\omega}_{ci}$ 均一致最终有界。",
+      "explanation": "按示性函数 $\\Theta_i(x_i)$ 的两种取值分别完成严格推导：\n\n**第一部分：Situation I 即 $\\Theta_i(x_i) = 0$**\n依据式 25，$\\Theta_i(x_i) = 0$ 等价于 $\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i)) < 0$。由于 $\\gamma_i > 0$，式 50 中的 $\\gamma_i\\mathcal{A}_i < 0$ 可直接舍去，且含 $\\Theta_i(x_i)$ 的交叉项恒为零，由此化简得：\n$$\\dot{\\mathcal{L}}_2(t) \\le -\\lambda_{\\min}(Q_i)\\|x_i\\|^2 - \\frac{h_i}{2}\\|\\tilde{\\omega}_{ci}\\|^2 + \\rho_i b_{V_i^*} + 2b_{\\varepsilon_{\\mu_i^*}}^2 + \\frac{\\beta_i(\\ell_i+1)}{2}b_{\\varepsilon_{H_i}}^2$$\n在条件式 30 即 $h_i > 0$ 成立时，只要 $x_i \\notin \\mathcal{D}_{x_i}$ 或者 $\\tilde{\\omega}_{ci} \\notin \\mathcal{D}_{\\tilde{\\omega}_{ci}}$，必有 $\\dot{\\mathcal{L}}_2(t) < 0$，其中紧集定义为：\n$$\\mathcal{D}_{x_i} = \\left\\{x_i : \\|x_i\\| \\le \\sqrt{\\frac{4b_{\\varepsilon_{\\mu_i^*}}^2 + 2\\rho_i b_{V_i^*} + \\beta_i(\\ell_i+1)b_{\\varepsilon_{H_i}}^2}{2\\lambda_{\\min}(Q_i)}}\\right\\}, \\qquad \\mathcal{D}_{\\tilde{\\omega}_{ci}} = \\left\\{\\tilde{\\omega}_{ci} : \\|\\tilde{\\omega}_{ci}\\| \\le \\sqrt{\\frac{4b_{\\varepsilon_{\\mu_i^*}}^2 + 2\\rho_i b_{V_i^*} + \\beta_i(\\ell_i+1)b_{\\varepsilon_{H_i}}^2}{h_i}}\\right\\}$$\n\n**第二部分：Situation II 即 $\\Theta_i(x_i) = 1$**\n此时式 50 化为式 51：\n$$\\dot{\\mathcal{L}}_2(t) \\le -\\lambda_{\\min}(Q_i)\\|x_i\\|^2 - \\frac{h_i}{2}\\|\\tilde{\\omega}_{ci}\\|^2 - \\frac{\\gamma_i}{2}\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i(x_i)\\bar{G}_i(x_i)\\nabla L_i(x_i) + \\gamma_i\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i)) + \\rho_i b_{V_i^*} + 2b_{\\varepsilon_{\\mu_i^*}}^2 + \\frac{\\beta_i}{2}(\\ell_i+1)b_{\\varepsilon_{H_i}}^2$$\n在 $\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i))$ 中加减理想最优项 $G_i(x_i)\\mu_i^*(x_i)$：\n$$\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i)) = (\\nabla L_i(x_i))^\\top\\big(f_i(x_i) + G_i(x_i)\\mu_i^*(x_i)\\big) + (\\nabla L_i(x_i))^\\top G_i(x_i)\\big(\\hat{\\mu}_i(x_i) - \\mu_i^*(x_i)\\big)$$\n由式 19 与式 21 可得 $\\hat{\\mu}_i(x_i) - \\mu_i^*(x_i) = \\frac{1}{2}\\mathcal{R}_i^{-1}G_i^\\top(x_i)\\nabla\\sigma_i^\\top(x_i)\\tilde{\\omega}_{ci} - \\varepsilon_{\\mu_i^*}(x_i)$。代入第二项并注意到标量转置不变且 $\\bar{G}_i = G_i\\mathcal{R}_i^{-1}G_i^\\top$ 对称：\n$$(\\nabla L_i(x_i))^\\top G_i(x_i)\\big(\\hat{\\mu}_i(x_i) - \\mu_i^*(x_i)\\big) = \\frac{1}{2}\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i(x_i)\\bar{G}_i(x_i)\\nabla L_i(x_i) - (\\nabla L_i(x_i))^\\top G_i(x_i)\\varepsilon_{\\mu_i^*}(x_i)$$\n再对第一项使用 Assumption 3 的 $(\\nabla L_i)^\\top(f_i + G_i\\mu_i^*) \\le -\\theta_i\\|\\nabla L_i(x_i)\\|^2$，并对误差项使用 $-(\\nabla L_i)^\\top G_i\\varepsilon_{\\mu_i^*} \\le b_{G_i}b_{\\varepsilon_{\\mu_i^*}}\\|\\nabla L_i(x_i)\\|$，配方整理得到式 52：\n$$\\mathcal{A}_i(x_i, \\hat{\\mu}_i(x_i)) \\le -\\theta_i\\left(\\|\\nabla L_i(x_i)\\| - \\frac{b_{G_i}b_{\\varepsilon_{\\mu_i^*}}}{2\\theta_i}\\right)^2 + \\frac{1}{2}\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i(x_i)\\bar{G}_i(x_i)\\nabla L_i(x_i) + \\frac{1}{4\\theta_i}b_{G_i}^2 b_{\\varepsilon_{\\mu_i^*}}^2$$\n将式 52 乘以 $\\gamma_i > 0$ 代入式 51，可见 $+\\frac{\\gamma_i}{2}\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i\\bar{G}_i\\nabla L_i$ 与式 51 中来自权值更新律稳定化项的 $-\\frac{\\gamma_i}{2}\\tilde{\\omega}_{ci}^\\top\\nabla\\sigma_i\\bar{G}_i\\nabla L_i$ **精确抵消**；又因 $-\\theta_i(\\|\\nabla L_i\\| - b_{G_i}b_{\\varepsilon_{\\mu_i^*}}/(2\\theta_i))^2 \\le 0$，记 $\\epsilon_i = \\frac{\\beta_i}{2}(\\ell_i+1)b_{\\varepsilon_{H_i}}^2 + \\frac{\\gamma_i}{4\\theta_i}b_{G_i}^2 b_{\\varepsilon_{\\mu_i^*}}^2$，得：\n$$\\dot{\\mathcal{L}}_2(t) \\le -\\lambda_{\\min}(Q_i)\\|x_i\\|^2 - \\frac{h_i}{2}\\|\\tilde{\\omega}_{ci}\\|^2 + \\rho_i b_{V_i^*} + 2b_{\\varepsilon_{\\mu_i^*}}^2 + \\epsilon_i$$\n在 $h_i > 0$ 下，只要 $x_i \\notin \\mathcal{D}'_{x_i}$ 或 $\\tilde{\\omega}_{ci} \\notin \\mathcal{D}'_{\\tilde{\\omega}_{ci}}$ 便有 $\\dot{\\mathcal{L}}_2(t) < 0$，其中：\n$$\\mathcal{D}'_{x_i} = \\left\\{x_i : \\|x_i\\| \\le \\sqrt{\\frac{2b_{\\varepsilon_{\\mu_i^*}}^2 + \\rho_i b_{V_i^*} + \\epsilon_i}{\\lambda_{\\min}(Q_i)}}\\right\\}, \\qquad \\mathcal{D}'_{\\tilde{\\omega}_{ci}} = \\left\\{\\tilde{\\omega}_{ci} : \\|\\tilde{\\omega}_{ci}\\| \\le \\sqrt{\\frac{4b_{\\varepsilon_{\\mu_i^*}}^2 + 2\\rho_i b_{V_i^*} + 2\\epsilon_i}{h_i}}\\right\\}$$\n综合 Situations I 与 II，根据 Lyapunov 扩展定理 [41]，闭环辅助子系统状态 $x_i$ 与评判权值估计误差 $\\tilde{\\omega}_{ci}$ 均一致最终有界 UUB 稳定。\n\n**第三部分：参数对 UUB 半径的影响规律**\n增大状态权重矩阵最小特征值 $\\lambda_{\\min}(Q_i)$ 可直接缩小状态稳态有界半径；增大神经元数 $p_i$ 使近似误差上界 $b_{\\varepsilon_{\\mu_i^*}}$ 与 $b_{\\varepsilon_{H_i}}$ 减小可显著收缩全部有界集；减小折扣因子 $\\rho_i$ 可减小分子中的 $\\rho_i b_{V_i^*}$ 项但须兼顾代价函数收敛速度；增大并行学习激励强度 $\\lambda_{\\min}(\\Gamma_i)$ 或适当增大 $\\beta_i$ 可提高 $h_i$ 从而缩小权值误差界，但 $\\beta_i$ 过大亦会放大分子中的 $\\beta_i(\\ell_i+1)b_{\\varepsilon_{H_i}}^2$ 项，故需在收敛速率与稳态残差之间权衡。",
+      "keyTakeaway": "更新律式 24 末项的系数 $+\\frac{\\gamma_i}{2}$ 与 Lyapunov 项 $\\gamma_i L_i$ 配合设计，正是为了在失稳情形 $\\Theta_i = 1$ 下实现双线性交叉项的精确完全抵消，使 UUB 稳定不依赖任何初始容许控制。",
+      "evidence": {
+        "page": 13,
+        "locator": "P13 · Appendix B · Proof of Theorem 2 Situation II",
+        "verbatimQuote": "From Situations I and II, we could obtain ˙L2(t) < 0 if either xi /∈Dxi ( D′ xi) or ˜ωci /∈D ˜ωci (D′ ˜ωci). This verifies that UUB stability of both xi and ˜ωci is assured by using the Lyapunov theorem extension [41]. This completes the proof.",
+        "highlightAnchors": [
+          "From Situations I and II",
+          "UUB stability of both",
+          "Lyapunov theorem extension"
+        ],
+        "highlightKeywords": [
+          "Situations I and II",
+          "UUB stability",
+          "Lyapunov theorem extension"
+        ],
+        "image": "evidence/P04/P04-Q16.webp",
+        "fullPageImage": "pages/P04/p13.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P04-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文 Section IV-A 的 Example 1 将所提评判学习方法与文献 [40] 在相同参数下进行了闭环仿真对比，并在 Remark 5 中给出了对比原因与结果解释。下列说法完全正确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "选择文献 [40] 对比是因为二者均采用单评判结构且均不需要初始容许控制；主要差异在于论文引入了提高数据利用率的并行学习并放宽了难检不等式，因此 Figs. 6 和 7 显示论文方法状态振荡幅值更小、整个闭环系统稳定更快"
+        },
+        {
+          "key": "B",
+          "text": "选择文献 [40] 对比是因为文献 [40] 采用双评判加执行器三网络架构且必须提供初始容许控制"
+        },
+        {
+          "key": "C",
+          "text": "在 Example 1 中，文献 [40] 导致子系统 1 和子系统 2 的状态发散至无穷，而论文方法实现了误差收敛至 0 的渐近稳定"
+        },
+        {
+          "key": "D",
+          "text": "Example 1 对比中为文献 [40] 使用了更高的学习率 $\\beta_i$ 与更密的采样点数 $\\ell_i$，以突显论文方法的鲁棒性"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 8 页明确说明：在实施文献 [40] 方案时采用与 Example 1 完全相同的参数；由 Figs. 6 和 7 可见，相较于文献 [40] 的实线轨迹，论文单评判并行学习方法的点划线轨迹呈现出更小的子系统状态振荡幅值，并使整个闭环系统更快趋于稳定。Remark 5 进一步点明选择文献 [40] 作为基线的原因：两篇文献共享相似的单评判实现结构且均不需要初始容许控制；核心区别在于论文引入了同时利用历史状态与当前状态数据的并行学习以提升数据利用率，并且放宽了难检不等式，因此获得了更优的闭环动态性能。选项 B、C、D 均与第 8 页原文不符。",
+      "keyTakeaway": "在与同样无初始容许控制要求的单评判基线 [40] 的同参公平对比中，并行学习带来的历史与当前数据复用显著降低了闭环状态振荡幅值并加快了收敛速度。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV-A · Remark 5",
+        "verbatimQuote": "Remark 5: We perform comparisons with [40] because this article and [40] share a similar implementation structure (that is, the critic-only structure) and do not need the initial admissible control. The significant differences between this article and [40] are that, in this article, concurrent learning is utilized and the hard-checked inequalities are relaxed. As aforementioned, concurrent learning simultaneously uses the historical and current state data, which can improve data utilization. Due to this property of concurrent learning, we could observe from Figs. 6 and 7 that the performance of the entire closed-loop system is better with the present critic learning method than with the approach developed in [40].",
+        "highlightAnchors": [
+          "share a similar implementation structure",
+          "concurrent learning is utilized and the",
+          "simultaneously uses the historical and current state data"
+        ],
+        "highlightKeywords": [
+          "critic-only structure",
+          "concurrent learning",
+          "improve data utilization"
+        ],
+        "image": "evidence/P04/P04-Q17.webp",
+        "fullPageImage": "pages/P04/p08.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P04-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对论文 Section IV-A 中 Example 1 的两子系统不匹配非线性互联对象式 32，完成以下定量分析与检验：第一，写出系统方程并逐项验证 Assumption 1 与 Assumption 2；第二，计算矩阵 $C$ 并从 Schur 补角度严格验证为何选取 $\\pi_1 = \\pi_2 = 3$ 能保证分块矩阵 $\\mathcal{B}$ 正定；第三，说明单评判神经网络基函数与超参数配置、初始权值置为 0 的实验如何证明无需初始容许控制，并总结 Figs. 2 至 7 的定量收敛结果。",
+      "answer": "Example 1 两子系统满足 $g_i^\\top k_i = 0$ 且有界，取 $\\alpha_i(\\|x_i\\|)=\\|x_i\\|$ 与 $C = \\begin{bmatrix}1 & 1 \\\\ 0.3 & 0.3\\end{bmatrix}$ 满足 Assumption 1 与 2；计算得 $C^\\top C = \\begin{bmatrix}1.09 & 1.09 \\\\ 1.09 & 1.09\\end{bmatrix}$，最大特征值为 $2.18 < 3$，故 $\\pi_1 = \\pi_2 = 3$ 严格保证 $\\mathcal{B} > 0$；采用 3 神经元二次多项式基函数，将初值置为 $\\hat{\\omega}_{ci}^{\\mathrm{initial}} = [0,0,0]^\\top$ 对应开环输入 $\\hat{u}_1 = \\hat{u}_2 = 0$，Fig. 2 显示子系统 1 发散不稳定，证明该初值非容许控制；经调权后 $\\hat{\\omega}_{c1}$ 约 4 s 收敛至 $[0.3742, 0.8724, 0.0013]^\\top$，$\\hat{\\omega}_{c2}$ 约 8 s 收敛至 $[0.9521, 1.2333, 0.3358]^\\top$，且闭环振荡幅值小于文献 [40]、稳定更快。",
+      "explanation": "按三个部分完成 Example 1 的定量检验与结果分析：\n\n**第一部分：动力学方程与假设检验**\nExample 1 改写自文献 [20]，两子系统动力学式 32 为：\n$$\\dot{x}_1 = \\begin{bmatrix}-x_{11} + x_{12} \\\\ -0.5(x_{11}+x_{12}) + 0.5x_{12}(\\cos(4x_{11})+2)^2\\end{bmatrix} + \\begin{bmatrix}0 \\\\ \\cos(4x_{11})+2\\end{bmatrix}u_1 + \\begin{bmatrix}2 \\\\ 0\\end{bmatrix}(x_{11}+x_{22})\\sin^2(\\varsigma_1 x_{12}^2)\\cos(0.5x_{21})$$\n$$\\dot{x}_2 = \\begin{bmatrix}x_{22} \\\\ -x_{21} - 0.5x_{22} + 0.5x_{21}^2 x_{22}\\end{bmatrix} + \\begin{bmatrix}0 \\\\ \\sin(x_{21})\\end{bmatrix}u_2 + \\begin{bmatrix}1 \\\\ 0\\end{bmatrix}\\cdot 0.3(x_{12}+x_{22})\\sin(\\varsigma_2 e^{0.5x_{21}^2})$$\n其中 $\\varsigma_1, \\varsigma_2 \\in [-1, 1]$ 随机选取，初始状态 $x_{10} = [2, -1]^\\top$、$x_{20} = [1, -1]^\\top$。\n- **Assumption 1 检验**：$f_i(0) = 0$ 且各项局部 Lipschitz 连续；$m_i = l_i = 1$ 而 $g_i(x_i) \\neq k_i(x_i)$，属于不匹配互联。利用 $|\\sin(\\cdot)| \\le 1$、$|\\cos(\\cdot)| \\le 1$ 及 $|x_{i1}|, |x_{i2}| \\le \\|x_i\\|$，可得 $|\\omega_1(x)| \\le |x_{11}| + |x_{22}| \\le \\|x_1\\| + \\|x_2\\|$ 以及 $|\\omega_2(x)| \\le 0.3(|x_{12}| + |x_{22}|) \\le 0.3\\|x_1\\| + 0.3\\|x_2\\|$。因此选取 $\\alpha_1(\\|x_1\\|) = \\|x_1\\|$、$\\alpha_2(\\|x_2\\|) = \\|x_2\\|$ 及 $c_{11} = c_{12} = 1$、$c_{21} = c_{22} = 0.3$，严格满足式 4。\n- **Assumption 2 检验**：$g_1(x_1) = [0, \\cos(4x_{11})+2]^\\top$、$k_1(x_1) = [2, 0]^\\top$ 满足 $g_1^\\top k_1 = 0$，且 $\\|g_1\\| \\le 3$、$\\|k_1\\| = 2$；$g_2(x_2) = [0, \\sin(x_{21})]^\\top$、$k_2(x_2) = [1, 0]^\\top$ 满足 $g_2^\\top k_2 = 0$，且 $\\|g_2\\| \\le 1$、$\\|k_2\\| = 1$。故 Assumption 2 成立。\n\n**第二部分：验证 $\\pi_1 = \\pi_2 = 3$ 使分块矩阵 $\\mathcal{B}$ 正定**\n互联上界系数矩阵及其格拉姆矩阵为：\n$$C = \\begin{bmatrix}1 & 1 \\\\ 0.3 & 0.3\\end{bmatrix}, \\qquad C^\\top C = \\begin{bmatrix}1.09 & 1.09 \\\\ 1.09 & 1.09\\end{bmatrix}$$\n矩阵 $C^\\top C$ 的特征值为 $0$ 与 $2.18$。按式 40 构造 $\\mathcal{B} = \\begin{bmatrix}\\bar{\\pi} & C^\\top \\\\ C & I_2\\end{bmatrix}$，当取 $\\pi_1 = \\pi_2 = 3$ 时，Schur 补为：\n$$\\bar{\\pi} - C^\\top C = 3I_2 - C^\\top C = \\begin{bmatrix}1.91 & -1.09 \\\\ -1.09 & 1.91\\end{bmatrix}$$\n其特征值为 $3 - 0 = 3 > 0$ 与 $3 - 2.18 = 0.82 > 0$，严格正定，因此 $\\mathcal{B} > 0$ 成立，满足 Theorem 1 要求。\n\n**第三部分：控制器配置、无初始容许控制验证与实验结果**\n- **代价函数与网络配置**：取 $\\rho_i = 0.6$、$\\eta_i = 0.4$、$Q_i = I_2$、$\\pi_i = 3$，因 $\\pi_i\\alpha_i^2(\\|x_i\\|) + x_i^\\top Q_i x_i = 4\\|x_i\\|^2$，代价函数为 $J_i(x_i, \\mu_i) = \\int_t^\\infty e^{-0.6(s-t)}(4\\|x_i\\|^2 + u_i^\\top u_i + 0.4\\nu_i^\\top\\nu_i)\\,\\mathrm{d}s$。评判网络选取 $p_1 = p_2 = 3$ 个神经元，激活向量 $\\sigma_i(x_i) = [x_{i1}^2, x_{i2}^2, x_{i1}x_{i2}]^\\top$，更新律参数 $\\beta_i = 0.8$、$\\gamma_i = 1$、$\\ell_i = 6 > p_i$。\n- **无初始容许控制验证**：设置初始权值 $\\hat{\\omega}_{ci}^{\\mathrm{initial}} = [0, 0, 0]^\\top$，由式 21 对应初始控制 $\\hat{u}_1 = 0$、$\\hat{u}_2 = 0$。Fig. 2 表明此时子系统 1 状态 $x_{11}(t)$、$x_{12}(t)$ 发散不稳定，故控制输入为 0 的策略不是初始容许控制，直接验证了算法无需初始容许控制即可运行。\n- **权值收敛与闭环对比**：Figs. 3 与 4 表明 $\\hat{\\omega}_{c1}$ 在约 4 s 时收敛至 $[0.3742, 0.8724, 0.0013]^\\top$，$\\hat{\\omega}_{c2}$ 在约 8 s 时收敛至 $[0.9521, 1.2333, 0.3358]^\\top$；Fig. 5 表明两辅助子系统增广控制信号均稳定。将收敛权值代入式 21 得到分散二元组控制 $(\\hat{u}_1^*(x_1), \\hat{u}_2^*(x_2))$ 并与文献 [40] 同参数对比，Figs. 6 与 7 显示所提方法状态振荡幅值更小、闭环稳定速度更快。",
+      "keyTakeaway": "通过 Schur 补验算 $\\lambda_{\\max}(C^\\top C) = 2.18 < 3$ 可直接解释仿真参数 $\\pi_i = 3$ 的选取依据，而初始权值置为 0 在开环发散对象上的成功收敛为去除初始容许控制提供了直接实验证据。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-A · Example 1 Parameters & Convergence",
+        "verbatimQuote": "The convergence of critic NNs' weight vectors ˆωc1 and ˆωc2 are depicted in Figs. 3 and 4, respectively. According to Figs. 3 and 4, ˆωc1 and ˆωc2 become convergent around the first 4 s and the first 8 s, respectively. The converged values of ˆωc1 and ˆωc2 are ˆωconverged c1 = [0.3742, 0.8724, 0.0013]T and ˆωconverged c2 = [0.9521, 1.2333, 0.3358]T, respectively. Fig. 5(a) and (b) shows the augmented control policies ˆμ1(x1) [that is, ˆu1(x1) and ˆν1(x1)] and ˆμ2(x2) [that is, ˆu2(x2) and ˆν2(x2)] for auxiliary subsystems 1 and 2, respectively. As indicated in Fig. 5(a) and (b), the control signals in the closed-loop auxiliary subsystems are stable.",
+        "highlightAnchors": [
+          "The convergence of critic",
+          "become convergent around the",
+          "control signals in the closed-loop"
+        ],
+        "highlightKeywords": [
+          "first 4 s",
+          "first 8 s",
+          "closed-loop auxiliary subsystems are stable"
+        ],
+        "image": "evidence/P04/P04-Q18.webp",
+        "fullPageImage": "pages/P04/p07.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P04-Q19",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对论文 Section IV-B 中 Example 2 的三机互联电力系统式 33，完成工程建模与结果全流程分析：第一，写出三阶子系统状态方程、各物理变量含义及 Table I 给出的全部三机参数值；第二，说明非线性电功率互联项 $\\Delta P_i(t)$ 的形式并验证 Assumptions 1 与 2 以及 $\\pi_i = 3$ 时分块矩阵 $\\mathcal{B}$ 的正定性；第三，完整列举代价函数、6 神经元评判网络配置、初值取 0 的验证结果以及 Figs. 8 至 13 展示的收敛时刻与稳定效果。",
+      "answer": "三机互联电力系统以 $x_i = [\\Delta\\upsilon_i, \\Delta\\xi_i, \\Delta\\phi_i]^\\top$ 为状态，Table I 参数为 $K_{\\mathrm{gen}_i}=120$ Hz/MW、$K_{\\mathrm{tur}_i}=1$ s、$T_{\\mathrm{gen}_i}=20$ s，$R_i=2.5,2.6,2.7$ Hz/MW，$T_{\\mathrm{gov}_i}=0.08,0.1,0.2$ s，$T_{\\mathrm{tur}_i}=0.1,0.2,0.3$ s；因 $g_i = [1/T_{\\mathrm{gov}_i}, 0, 0]^\\top$ 与 $k_i = [0, 0, K_{\\mathrm{gen}_i}/T_{\\mathrm{gen}_i}]^\\top$ 正交且 $C^\\top C$ 最大特征值为 $2.25 < 3$，满足全部假设及 $\\mathcal{B} > 0$；配置 $\\rho_i=0.75$、$\\eta_i=0.4$、$Q_i=I_3$、$p_i=6$、$\\ell_i=10$，初始权值置为 0 在开环不稳定对象 Fig. 8 上启动后，三组评判权值分别在约 1 s、1.5 s、2 s 收敛，分散三元组控制成功镇定三机电力系统。",
+      "explanation": "按三个部分系统梳理 Example 2 三机互联电力系统的建模、参数检验与仿真结论：\n\n**第一部分：电力系统动力学与 Table I 全部物理参数**\n第 $i$ 台机组动力学式 33 为：\n$$\\frac{\\mathrm{d}(\\Delta\\upsilon_i(t))}{\\mathrm{d}t} = -\\frac{1}{T_{\\mathrm{gov}_i}}\\Delta\\upsilon_i(t) + \\frac{\\Delta\\phi_i(t)}{R_i T_{\\mathrm{gov}_i}} + \\frac{1}{T_{\\mathrm{gov}_i}}u_i(t)$$\n$$\\frac{\\mathrm{d}(\\Delta\\xi_i(t))}{\\mathrm{d}t} = \\frac{K_{\\mathrm{tur}_i}}{T_{\\mathrm{tur}_i}}\\Delta\\upsilon_i(t) - \\frac{1}{T_{\\mathrm{tur}_i}}\\Delta\\xi_i(t)$$\n$$\\frac{\\mathrm{d}(\\Delta\\phi_i(t))}{\\mathrm{d}t} = \\frac{K_{\\mathrm{gen}_i}}{T_{\\mathrm{gen}_i}}\\Delta\\xi_i(t) - \\frac{\\Delta\\phi_i(t)}{T_{\\mathrm{gen}_i}} - \\frac{K_{\\mathrm{gen}_i}}{T_{\\mathrm{gen}_i}}\\Delta P_i(t), \\qquad i = 1, 2, 3$$\n物理状态定义为 $x_i = [\\Delta\\upsilon_i(t), \\Delta\\xi_i(t), \\Delta\\phi_i(t)]^\\top = [x_{i1}, x_{i2}, x_{i3}]^\\top$，其中 $\\Delta\\upsilon_i$ 为调速器阀门位置增量变化，$\\Delta\\xi_i$ 为发电机输出增量变化，$\\Delta\\phi_i$ 为频率偏差增量，$\\Delta P_i$ 为电功率增量变化，$u_i \\in \\mathbb{R}$ 为控制输入。\nTable I 给出的三台机组物理参数依次为：\n- 发电机模型增益 $K_{\\mathrm{gen}_i}$ 单位 Hz/MW：机组 1 为 $120$，机组 2 为 $120$，机组 3 为 $120$；\n- 汽轮机模型增益 $K_{\\mathrm{tur}_i}$ 单位 s：机组 1 为 $1$，机组 2 为 $1$，机组 3 为 $1$；\n- 反馈调节常数 $R_i$ 单位 Hz/MW：机组 1 为 $2.5$，机组 2 为 $2.6$，机组 3 为 $2.7$；\n- 调速器时间常数 $T_{\\mathrm{gov}_i}$ 单位 s：机组 1 为 $0.08$，机组 2 为 $0.1$，机组 3 为 $0.2$；\n- 发电机模型时间常数 $T_{\\mathrm{gen}_i}$ 单位 s：机组 1 为 $20$，机组 2 为 $20$，机组 3 为 $20$；\n- 汽轮机时间常数 $T_{\\mathrm{tur}_i}$ 单位 s：机组 1 为 $0.1$，机组 2 为 $0.2$，机组 3 为 $0.3$。\n\n**第二部分：非线性互联项、假设检验与 $\\mathcal{B} > 0$ 验证**\n互联电功率变化设为 $\\Delta P_i(t) = \\varrho_i(t)\\sin(\\Delta\\xi_i(t)\\Delta\\phi_i(t))$，其中 $\\varrho_1(t) = \\sum_{j=1}^3 \\varsigma_{1j}\\Delta\\upsilon_j(t)$、$\\varrho_2(t) = \\sum_{j=1}^3 \\varsigma_{2j}\\Delta\\xi_j(t)$、$\\varrho_3(t) = \\sum_{j=1}^3 \\varsigma_{3j}\\Delta\\phi_j(t)$，未知标量随机参数取值范围为 $\\varsigma_{11} \\in [-1, 1]$、$\\varsigma_{1\\bar{s}}, \\varsigma_{\\bar{s}1} \\in [-0.5, 0.5]$、$\\varsigma_{\\bar{s}\\bar{k}} \\in [-0.25, 0.25]$，$\\bar{s}, \\bar{k} \\in \\{2, 3\\}$。\n- **Assumption 1 检验**：选取 $\\alpha_i(x_i) = \\|x_i\\|$ 及系数矩阵：\n$$C = \\begin{bmatrix}1 & 0.5 & 0.5 \\\\ 0.5 & 0.25 & 0.25 \\\\ 0.5 & 0.25 & 0.25\\end{bmatrix}$$\n即可满足式 4 上界。计算得 $C = v v^\\top$ 其中 $v = [1, 0.5, 0.5]^\\top$，故 $C^\\top C = \\|v\\|^2 v v^\\top = 1.5 v v^\\top$，其唯一正特征值为 $1.5 \\times 1.5 = 2.25$。于是选取 $\\pi_1 = \\pi_2 = \\pi_3 = 3 > 2.25$ 时，$\\bar{\\pi} - C^\\top C = 3I_3 - C^\\top C > 0$，保证分块矩阵 $\\mathcal{B}$ 严格正定。\n- **Assumption 2 检验**：由式 33 提取输入与互联通道向量为 $g_i(x_i) = [1/T_{\\mathrm{gov}_i}, 0, 0]^\\top$ 与 $k_i(x_i) = [0, 0, K_{\\mathrm{gen}_i}/T_{\\mathrm{gen}_i}]^\\top$，对三台机组均满足正交关系 $g_i^\\top(x_i)k_i(x_i) = 0$，且为常向量必然列满秩并全局有界，故 Assumption 2 严格成立。\n\n**第三部分：控制器参数、初值取 0 的测试与仿真结论**\n- **代价函数与评判网络**：选取 $\\rho_i = 0.75$、$\\eta_i = 0.4$、$Q_i = I_3$、$\\pi_i = 3$，得到 $J_i(x_i, \\mu_i) = \\int_t^\\infty e^{-0.75(s-t)}(4\\|x_i\\|^2 + u_i^\\top u_i + 0.4\\nu_i^\\top\\nu_i)\\,\\mathrm{d}s$。每台机组评判网络设置 $p_i = 6$ 个神经元，二次多项式基函数为 $\\sigma_i(x_i) = [x_{i1}^2, x_{i2}^2, x_{i3}^2, x_{i1}x_{i2}, x_{i1}x_{i3}, x_{i2}x_{i3}]^\\top$；调权参数 $\\beta_i = 0.8$、$\\gamma_1 = \\gamma_2 = 0.8$、$\\gamma_3 = 1$、$\\ell_i = 10 > 6$。初始状态取 $x_{10} = [1, -0.5, 0.5]^\\top$、$x_{20} = [1, -0.2, 0.2]^\\top$、$x_{30} = [2, -1, 0.5]^\\top$。\n- **无初始容许控制测试与结果**：令三组评判初值均取各分量均为 0 的向量 $\\hat{\\omega}_{ci}^{\\mathrm{initial}} = [0, 0, 0, 0, 0, 0]^\\top$，对应 $\\hat{u}_1 = \\hat{u}_2 = \\hat{u}_3 = 0$。Fig. 8 显示机组 1 状态在 4 s 内剧烈发散，证明控制输入为 0 的策略不可容许。启用所提更新律后，Figs. 9 至 11 显示 $\\hat{\\omega}_{c1}$、$\\hat{\\omega}_{c2}$、$\\hat{\\omega}_{c3}$ 分别在约 1 s、1.5 s 与 2 s 收敛至 $[0.1193, 0.0535, 0.1577, 0.082, 0.1932, 0.1075]^\\top$、$[0.120, 0.0414, 0.0942, 0.080, 0.1646, 0.0723]^\\top$ 与 $[0.604, 0.3079, 0.204, 0.452, 0.623, 0.355]^\\top$；Fig. 12 展示辅助子系统增广控制信号保持稳定，Fig. 13 验证由收敛权值构成的三元组分散控制 $(\\hat{u}_1^*(x_1), \\hat{u}_2^*(x_2), \\hat{u}_3^*(x_3))$ 成功将三机互联电力系统的全部状态镇定。",
+      "keyTakeaway": "三机电力系统中调速器控制通道与电功率互联通道天然满足正交条件 $g_i^\\top k_i = 0$，配合 6 神经元二次基函数与 10 组并行学习历史数据，在无需初始容许控制的前提下仅用 1 s 至 2 s 即可完成全部评判权值收敛。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV-B · Example 2 Interconnected Power Systems",
+        "verbatimQuote": "As depicted in Fig. 8, the state vector of subsystem 1 (that is, [ υ1(t), ξ1(t), ϕ1(t)]T) is unstable under ˆu1 = 0, ˆu2 = 0, and ˆu3 = 0. Hence, ˆu1 = 0, ˆu2 = 0, and ˆu3 = 0 together cannot stabilize the interconnected system (33). This indicates that if the critic NNs' initial weight vectors are set to be 0, then the initial control policies cannot be admissible. Thus, the initial admissible control is not required in this example.",
+        "highlightAnchors": [
+          "As depicted in Fig. 8",
+          "initial weight vectors are set to be",
+          "initial admissible control is not required in this example"
+        ],
+        "highlightKeywords": [
+          "cannot stabilize the interconnected system",
+          "initial admissible control is not required"
+        ],
+        "image": "evidence/P04/P04-Q19.webp",
+        "fullPageImage": "pages/P04/p09.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P04-Q20",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文 Section V 在总结研究工作的同时，明确指出了当前框架在折扣因子选取与稳定性等级方面的局限以及下一步后续研究方向。下列哪一项准确概括了原文陈述？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当前折扣因子已通过解析公式自动求得最优值，后续工作重点是将连续时间算法改为离线批量训练"
+        },
+        {
+          "key": "B",
+          "text": "若闭环系统状态能达到渐近稳定，则不再需要在代价函数中引入折扣因子，从而避免当前通常依赖计算机仿真试凑确定折扣因子的难题；同时渐近稳定在性能上通常优于 UUB 稳定，因此将单评判学习方法扩展至使整个互联系统渐近稳定是后续研究工作"
+        },
+        {
+          "key": "C",
+          "text": "UUB 稳定在所有控制性能指标上均优于渐近稳定，因此后续工作是在更大折扣因子下继续保持 UUB 稳定"
+        },
+        {
+          "key": "D",
+          "text": "论文指出后续研究必须重新引入观测器神经网络与持久激励条件，以替代并行学习框架"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 10 页 Section V 第二段明确指出：事实上，若系统状态是渐近稳定的，则无需在代价函数中加入折扣因子，从而克服恰当选取折扣因子的难题，因为折扣因子通常只能通过计算机实验来确定；另一方面，根据文献 [15, Ch. 4]，状态的渐近稳定通常比 UUB 稳定具有更优的控制性能。因此，如何将所提单评判学习方法推广以获得能够保持整个互联系统渐近稳定的分散神经控制器，正是作者明确规划的后续研究工作。选项 A、C、D 均与原文结论相反。",
+      "keyTakeaway": "论文明确反思了 UUB 稳定与经验试凑折扣因子 $\\rho_i$ 带来的局限，并将无折扣因子下的全局渐近稳定分散单评判控制列为直接延续课题。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section V · Conclusion and Potential Work",
+        "verbatimQuote": "Actually, if the system's state is asymptotically stable, then there is no need to add a discount factor into the cost function. Then, the challenge of choosing the proper discount factor is overcome. In general, the discount factor is often determined via computer experiments. On the other hand, according to [15, Chapter 4], asymptotical stability of the state generally has better performance than UUB stability of the state. Thus, how to extend the present critic-only learning method to obtain a decentralized neurocontroller, which keeps the entire system asymptotically stable, is our consecutive work.",
+        "highlightAnchors": [
+          "no need to add a discount factor into the cost function",
+          "the challenge of choosing the proper discount factor",
+          "keeps the entire system asymptotically stable"
+        ],
+        "highlightKeywords": [
+          "discount factor",
+          "computer experiments",
+          "asymptotically stable"
+        ],
+        "image": "evidence/P04/P04-Q20.webp",
+        "fullPageImage": "pages/P04/p10.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P04-Q21",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "综合论文 Section V 的结论与 Theorems 1、2 的定量误差界公式，系统阐述：第一，所提单评判学习分散神经控制框架相较传统 ADP/RL 的工程适用优势；第二，折扣因子 $\\rho_i$ 在确保代价函数收敛与放大 UUB 最终有界半径之间形成的理论权衡；第三，论文提出向整个系统渐近稳定拓展这一后续研究方向的依据与核心理论难点。",
+      "answer": "第一，所提单评判方法同步消除了初始容许控制、PE 条件与难检不等式，并仅用单评判网络，适用于无法提供初始稳定律及高维持续激励的复杂不匹配非线性对象；第二，折扣因子 $\\rho_i > 0$ 一方面防止 UUB 状态下代价函数发散，另一方面直接通过正项 $\\rho_i b_{V_i^*}$ 同时进入 Theorem 1 的 $\\delta_{M_i}$ 与 Theorem 2 的 $\\mathcal{D}_{x_i}, \\mathcal{D}'_{x_i}$ 分子并增大稳态有界半径，且工程上只能靠仿真试凑选取；第三，若实现整个互联系统渐近稳定，则既能消除折扣因子调参难题又可获得优于 UUB 的稳态精度，但必须克服折扣项去除后网络逼近残差 $\\varepsilon_{\\mu_i^*}, \\varepsilon_{H_i}$ 与辅助控制平方上界项 $\\frac{1}{2\\eta_i}b_{k_i}^2 b_{V_i^*}^2$ 导致的稳态残余误差问题。",
+      "explanation": "结合第 10 页 Section V 与全文理论结果，分三部分完整剖析：\n\n**第一部分：单评判分散控制框架的核心结论与工程适用优势**\n论文针对含不匹配互联项的连续时间非线性系统，建立了基于折扣辅助子系统与单评判并行学习的分散神经控制方案。其核心优势集中体现在四个层面：其一，实现过程既不需要初始容许控制，也不需要难以在高维互联对象上构造的持久激励 PE 条件，大幅拓展了 ADP/RL 在开环不稳定复杂非线性系统中的可部署范围；其二，取消执行器网络与观测器网络，仅靠单评判网络即可求解近似最优策略，硬件与算力开销更低；其三，去除了文献 [17]、[24] 中的难检不等式限制；其四，通过折扣代价函数保证了 UUB 场景下性能指标的数学良定性。\n\n**第二部分：折扣因子 $\\rho_i$ 的双重影响与理论权衡**\n结合 Theorem 1 式 38 与 Theorem 2 附录证明中的 UUB 集合表达式，可定量看出折扣因子 $\\rho_i$ 带来的双向制约：\n- **正向作用**：在闭环仅具 UUB 稳定性、状态停留在原点邻域时，$e^{-\\rho_i(s-t)}$ 保证无穷积分 $J_i(x_i, \\mu_i)$ 收敛有限，避免无折扣代价发散。\n- **负向代价**：在 Theorem 1 中，最终有界半径由 $\\sqrt{\\delta_{M_i}/\\lambda_{\\min}(Q_i)}$ 决定，而 $\\delta_{M_i} = \\rho_i b_{V_i^*} + \\frac{1}{2\\eta_i}b_{k_i}^2 b_{V_i^*}^2$ 随 $\\rho_i$ 线性增大；在 Theorem 2 中，无论是 Situation I 的 $\\mathcal{D}_{x_i}, \\mathcal{D}_{\\tilde{\\omega}_{ci}}$ 还是 Situation II 的 $\\mathcal{D}'_{x_i}, \\mathcal{D}'_{\\tilde{\\omega}_{ci}}$，其分子均显式包含正项 $2\\rho_i b_{V_i^*}$。这意味着 $\\rho_i$ 取值过大将直接扩大状态与权值误差的稳态有界半径；同时如 Section V 所言，恰当的 $\\rho_i$ 缺乏解析整定公式，通常只能依靠计算机实验反复试凑确定。\n\n**第三部分：向全局渐近稳定扩展的后续研究依据与核心难点**\n- **研究依据**：一方面，一旦整个闭环系统实现渐近稳定即 $\\lim_{t \\to \\infty} x(t) = 0$，效用函数随状态收敛至 0 而自然衰减，不再需要在代价函数中引入折扣因子 $\\rho_i$，从而从根源上消除折扣因子的试凑难题；另一方面，依据文献 [15, Ch. 4] 的非线性系统理论，渐近稳定在稳态精度与动态收敛质量上普遍优于 UUB 稳定。\n- **理论难点**：从 Theorems 1 与 2 的证明过程可见，即便置 $\\rho_i = 0$，阻止 $\\dot{\\mathcal{L}}_1$ 与 $\\dot{\\mathcal{L}}_2$ 严格负定的剩余正项仍包括两类：一是 Theorem 1 中由拆项产生的 $\\frac{1}{2\\eta_i}b_{k_i}^2 b_{V_i^*}^2$，二是 Theorem 2 中由有限神经元近似引起的 $b_{\\varepsilon_{\\mu_i^*}}^2$ 与 $b_{\\varepsilon_{H_i}}^2$。因此后续研究需要在单评判并行学习结构下引入新的鲁棒补偿机制、变增益或自适应残差抑制策略，以在无初始容许控制和无 PE 条件下彻底消除稳态残余误差并严格证得渐近稳定。",
+      "keyTakeaway": "折扣因子 $\\rho_i$ 是当前 UUB 框架下兼顾代价良定性的权宜设计，但它既增加了实验试凑负担又增大了 Theorems 1 和 2 的稳态误差半径；通过新机制实现无折扣全局渐近稳定是论文指明的直接突破方向。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section V · Conclusion and Potential Work",
+        "verbatimQuote": "A noticeable advantage of such a critic learning method lies in that neither the initial admissible control nor the PE condition is required during its implementation. Thus, in comparison to the traditional ADP and RL, the present critic learning approach can be applied for a wider scope of nonlinear systems, especially for those complex nonlinear plants that cannot be provided with the initial admissible control and the PE conditions. Moreover, this article removed some hard-checked inequalities and introduced a discounted cost function to deal with the case that only UUB stability of the closed-loop system's state is guaranteed.",
+        "highlightAnchors": [
+          "neither the initial admissible control nor the PE condition",
+          "applied for a wider scope of nonlinear systems",
+          "introduced a discounted cost function to deal with"
+        ],
+        "highlightKeywords": [
+          "neither the initial admissible control nor the PE condition",
+          "hard-checked inequalities",
+          "discounted cost function"
+        ],
+        "image": "evidence/P04/P04-Q21.webp",
+        "fullPageImage": "pages/P04/p10.webp",
+        "highlightLines": 9
+      }
+    }
+  ]
+}

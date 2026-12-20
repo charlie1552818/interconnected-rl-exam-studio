@@ -1,0 +1,872 @@
+{
+  "paperId": "P30",
+  "code": "P30",
+  "order": 30,
+  "title": "Decentralized Optimal Neurocontroller Design for Mismatched Interconnected Systems via Integral Policy Iteration",
+  "titleZh": "基于积分策略迭代的不匹配互联系统分散最优神经控制器设计",
+  "authors": "Ding Wang, Wenqian Fan, Ao Liu, and Junfei Qiao",
+  "year": 2024,
+  "venue": "IEEE Transactions on Circuits and Systems—II: Express Briefs",
+  "venueShort": "TCAS-II",
+  "volIssuePages": "Vol. 71, No. 2, pp. 687-691, February 2024",
+  "doi": "10.1109/TCSII.2023.3304322",
+  "url": "https://ieeexplore.ieee.org/document/10214553/",
+  "pdfFilename": "30 Wang et al. - 2024 - TCAS-II - Decentralized Optimal Neurocontroller Design via Integral Policy Iteration.pdf",
+  "pageCount": 5,
+  "tags": [
+    "分散最优控制",
+    "不匹配互联系统",
+    "积分策略迭代",
+    "执行评判神经网络",
+    "最小二乘法",
+    "一致最终有界稳定"
+  ],
+  "summaryZh": "该论文针对含不匹配互联项的连续时间输入仿射非线性大系统，提出了一种基于数据的积分策略迭代分散最优神经控制器设计方法。作者借助 Moore-Penrose 伪逆与输入增益正交条件，将各不匹配互联子系统转化为增广标称辅助子系统，并构造带折扣因子的代价函数与 Hamilton-Jacobi-Bellman 方程，通过 Lyapunov 直接法与分块矩阵正定性证明了闭环不匹配互联系统状态满足一致最终有界稳定。在实现层面，论文分别面向部分未知动力学与完全未知动力学给出无探测信号与带探测信号的两种积分策略迭代算法，利用执行评判神经网络、Kronecker 积向量化与最小二乘法在不依赖系统动力学模型的条件下同时在线求解最优值函数与最优控制策略，并通过两子系统非线性不匹配互联算例验证了权值快速收敛与闭环镇定效果。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1",
+      "keyPoints": [
+        "高维复杂工程系统中分散控制相较集中控制具备将整体拆分为独立可控子系统的优势",
+        "自适应动态规划 ADP 与强化学习 RL 用于克服高维优化中的维数灾问题",
+        "匹配互联与不匹配互联两类结构的文献脉络及文献 [14] 至 [16] 的理论推进",
+        "传统策略迭代 PI 依赖精确系统动力学信息，数据驱动积分策略迭代 I-PI 放宽模型要求",
+        "两项核心贡献：折扣代价函数保障子系统状态 UUB 稳定、基于 I-PI 与最小二乘法实现无模型分散最优神经控制"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "连续时间 N 子系统不匹配非线性互联大系统状态方程式 1 及全部向量矩阵维度定义",
+        "Assumption 1：局部 Lipschitz 连续性、不匹配条件 g_i != h_i 以及双层互联上界不等式 2 与系数关系",
+        "Assumption 2：输入增益矩阵列满秩、正交条件 g_i^T h_i = 0 及增益矩阵范数有界性",
+        "Remark 1 明确区分 Assumption 1 用于 UUB 稳定性理论证明与 Assumption 2 用于标称增广转化",
+        "控制目标：在 Assumption 1 与 Assumption 2 下设计分散控制律使互联系统状态满足 UUB 稳定"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P2-P4",
+      "keyPoints": [
+        "通过 Moore-Penrose 伪逆与正交性将不匹配子系统化简为增广辅助子系统式 3",
+        "构造带折扣因子的代价函数式 4、对角加权矩阵式 5、Hamilton 函数式 8 与解耦最优控制律式 9 至 11",
+        "面向部分未知动力学的无探测信号积分方程式 14、Algorithm 1 与 Remark 3",
+        "面向完全未知动力学的带探测信号系统式 15、无模型积分方程式 16、Algorithm 2 与 Remark 4",
+        "执行评判神经网络近似式 17 至 18、Kronecker 积回归重构式 19、最小二乘闭式解式 20 与 Remark 5 秩条件"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P2-P3",
+      "keyPoints": [
+        "Theorem 1 完整 Lyapunov 稳定性证明：选取全局最优代价之和并对不匹配闭环轨迹求导得式 12",
+        "利用 0 < rho_i <= 1 将正项 rho_i ||v_i^*||^2 精确拆分出非正项与二次型平方项",
+        "Remark 2 给出最优值函数及梯度上界 b_{J_i^*} 并推导出状态有界常数 A_{Mi}",
+        "构造 2N 维向量 y 与分块对称矩阵 B，通过选取 k_i >= k_i^* 保证 -y^T B y < 0 并导出 UUB 收敛半径",
+        "Lemma 1 给出带探测信号系统积分方程的等价性及 lambda_i = 0 前提下由反证法得到的解唯一性"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P4-P5",
+      "keyPoints": [
+        "两子系统二维不匹配非线性互联对象式 21 及不匹配互联函数 Z_1 与 Z_2 的精确表达式",
+        "Assumption 1 参数 theta_i、mu_{ij} 与 Assumption 2 正交条件的数值核验",
+        "折扣代价参数 lambda_i = 0.1、p_i = 1、rho_i = 0.5、k_i = 3、Q_i = I_2 导出的具体代价积分",
+        "8 维偶次评判基函数与 6 维奇次执行基函数、初始权值、初态、探测信号与采样间隔 T = 0.1 s",
+        "每次迭代采集 N_i = 20 组数据，每 2 s 更新一次权值并在 5 次迭代后收敛，Figs. 1 至 4 验证稳定效果"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P5",
+      "keyPoints": [
+        "数据驱动积分强化学习方法完成不匹配互联非线性大系统的分散最优神经控制器设计",
+        "增广辅助转化与折扣代价函数共同保证不匹配互联系统状态的 UUB 稳定性",
+        "利用在线采集数据在完全未知动力学条件下同步求解最优值函数与最优控制策略",
+        "结合全文假设、引理与算法结构梳理正交约束、初始容许控制、满秩采样及折扣唯一性等理论限制与拓展方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P30-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文 Section I 对不匹配互联系统控制与策略迭代算法的文献综述，下列哪一项表述准确反映了已有工作的进展以及传统策略迭代 PI 的核心瓶颈？",
+      "options": [
+        {
+          "key": "A",
+          "text": "文献 [16] 首次给出了不匹配互联项的严格数学定义，且传统策略迭代 PI 能够在完全未知系统动力学时直接获取最优控制策略"
+        },
+        {
+          "key": "B",
+          "text": "文献 [15] 去除了匹配条件与互联上界假设，文献 [16] 在实现中无需初始容许控制器与持续激励 PE 条件，而传统策略迭代 PI 在缺乏系统动力学信息时难以获得最优控制策略"
+        },
+        {
+          "key": "C",
+          "text": "文献 [14] 与 [15] 均仅处理匹配互联系统，而数据驱动积分策略迭代 I-PI 要求必须提前获得被控对象完整且精确的解析模型"
+        },
+        {
+          "key": "D",
+          "text": "分散控制通过将所有子系统合并为单一集中式模型来缓解维数灾，其计算结构与集中控制完全一致"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 1 页 Section I 逐项梳理了相关文献：不匹配互联项的定义由文献 [14] 给出；Zhao 等人在文献 [15] 中去除了分散最优控制设计中常见的匹配条件以及互联项上界假设；文献 [16] 在实现过程中既不要求初始容许控制器，也不要求持续激励 PE 条件。针对策略迭代算法，论文指出在许多情形下，执行传统策略迭代 PI 算法 [17] 时，若不掌握系统动力学信息，很难获取最优控制策略，因此引入数据驱动积分策略迭代 I-PI 方法以放宽对完整精确被控对象模型的要求。选项 A 混淆了文献 [14] 与 [16] 的工作，并颠倒了传统 PI 对动力学模型的依赖；选项 C 把文献 [14] 和 [15] 误称为匹配互联研究，且与 I-PI 放宽模型要求的功能相反；选项 D 与分散控制将整体系统拆分为若干可管理独立子系统的核心优势相悖。",
+      "keyTakeaway": "传统策略迭代 PI 依赖系统动力学信息，数据驱动积分策略迭代 I-PI 能够放宽对完整精确模型的需求，该文正是针对不匹配非线性互联系统填补基于数据 I-PI 分散最优控制的研究空白。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "The mismatched interconnections are common phenomenon in complex nonlinear systems. The corresponding definition was given in [14]. Zhao et al. removed the common assumptions of satisfying the matched condition and the upper boundness of interconnections for decentralized optimal control design in [15]. Besides, neither the initial admissible controller nor the persistence of excitation condition was required during the implementation process in [16]. In many situations, when implementing traditional policy iteration (PI) algorithms [17], it is difficult to acquire the optimal control strategy without knowing the information of the system dynamics.",
+        "highlightAnchors": [
+          "The mismatched interconnections are common phenomenon",
+          "acquire the optimal control strategy without knowing"
+        ],
+        "highlightKeywords": [
+          "mismatched interconnections",
+          "persistence of excitation condition",
+          "without knowing the information of the system dynamics"
+        ],
+        "image": "evidence/P30/P30-Q01.webp",
+        "fullPageImage": "pages/P30/p01.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P30-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请结合论文 Section I 的完整论述，系统阐明分散控制与自适应动态规划 ADP 引入互联系统的工程背景、既有研究在模型依赖方面的核心瓶颈，以及该论文明确提出的两项主要贡献。",
+      "answer": "第一，工程背景方面，交通系统与电力系统等大型工程对象具有结构复杂与维度高的特点，分散控制可将整体系统分解为若干独立易处理的子系统，同时 ADP 与 RL 能够有效克服高维优化中的维数灾问题。第二，既有瓶颈方面，复杂非线性系统中普遍存在不匹配互联项，传统策略迭代 PI 在缺乏系统动力学信息时难以求得最优控制律，而面向不匹配非线性互联系统采用数据驱动积分策略迭代 I-PI 进行分散最优控制的研究极为稀缺。第三，两项明确贡献分别为：1. 引入带折扣因子的新构造代价函数，保证了各子系统状态的一致最终有界 UUB 稳定；2. 结合 I-PI 与最小二乘法 LS 以及执行评判神经网络，在不知道系统模型信息的条件下求得标称辅助子系统的分散最优控制器。",
+      "explanation": "步骤 1：工程背景与分散控制优势。\n随着具有复杂结构与高维度特征的工程项目不断涌现，例如交通系统与电力系统，集中控制面临高计算负担与全局通信难题。与集中控制不同，分散控制的核心优势在于将整个大型互联系统划分为若干彼此独立且易于管理的子系统。与此同时，自适应动态规划 ADP 与强化学习 RL 已被广泛用于连续时间非线性互联系统的优化与分散控制设计，以克服动态规划中的维数灾问题。\n\n步骤 2：不匹配互联与策略迭代的模型依赖瓶颈。\n复杂非线性系统中的互联项分为匹配互联与不匹配互联两类，其中不匹配互联在实际工程中极为普遍。尽管文献 [14] 至 [16] 围绕不匹配互联系统的分散控制做出了定义建立、去除匹配与上界假设、去除初始容许控制与 PE 条件等进展，但在执行传统策略迭代 PI 算法 [17] 时，如果无法获知系统动力学模型信息，仍难以求得最优控制策略。相对而言，数据驱动积分策略迭代 I-PI 与积分强化学习 IRL [18] 至 [21] 具备放宽对完整精确被控对象模型依赖的能力，并可结合执行评判神经网络与最小二乘法 LS 在线获得控制器。然而，采用数据驱动 I-PI 方法解决不匹配非线性系统分散最优控制问题的研究十分罕见，这直接构成了该论文的研究动机。\n\n步骤 3：论文明确列出的两项核心贡献。\n1. 稳定性保障贡献：通过构造带有折扣因子的新代价函数，从理论上保证了不匹配互联各子系统状态的一致最终有界 UUB 稳定性。\n2. 无模型算法实现贡献：基于积分策略迭代 I-PI 与最小二乘法 LS，在执行评判神经网络框架下求得标称辅助子系统的分散最优控制器，且整个实现过程无需获知被控系统的模型信息。",
+      "keyTakeaway": "该论文的研究动机源自不匹配互联系统分散控制与无模型 I-PI 方法之间的交叉空白，核心贡献落脚于折扣代价 UUB 稳定保障与 I-PI 联合 LS 的无模型分散最优控制器实现。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Research Motivation and Contributions",
+        "verbatimQuote": "Moreover, the least squares (LS) approach was employed to obtain the controller based on the actor-critic neural networks (NNs). To our knowledge, there are rare studies on designing decentralized optimal control for mismatched nonlinear systems by utilizing a data-based I-PI approach. Consequently, this is the motivation of our research and the contributions are: (1) The uniformly ultimately bounded (UUB) stability of subsystems’ states is guaranteed by introducing the new constructed cost functions with discount factors. (2) Based on I-PI and LS methods, the decentralized optimal controllers of the nominal auxiliary subsystems are obtained, which can be implemented without knowing the information of the system model.",
+        "highlightAnchors": [
+          "motivation of our research and the contributions are",
+          "new constructed cost functions with discount factors",
+          "without knowing the information of the system model"
+        ],
+        "highlightKeywords": [
+          "data-based I-PI approach",
+          "cost functions with discount factors",
+          "without knowing the information of the system model"
+        ],
+        "image": "evidence/P30/P30-Q02.webp",
+        "fullPageImage": "pages/P30/p01.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P30-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文 Section II 的连续时间不匹配非线性互联系统式 1 与 Assumption 1 中，关于各子系统动力学维度、不匹配结构条件及互联项上界函数 $\\theta_j(\\|x_j\\|)$ 与系数 $\\mu_{ij}$ 的关系，下列表述完全正确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "要求 $f_i(x_i)$、$g_i(x_i)$ 与 $h_i(x_i)$ 满足全局 Lipschitz 连续，且当 $m_i = l_i$ 时必须满足 $g_i(x_i) = h_i(x_i)$ 以构成不匹配互联"
+        },
+        {
+          "key": "B",
+          "text": "互联上界函数定义为 $\\theta_j(\\|x_j\\|) = \\min\\{\\theta_{1j}(\\|x_j\\|), \\dots, \\theta_{Nj}(\\|x_j\\|)\\}$，且要求 $\\alpha_{ij}$ 与 $\\mu_{ij}$ 严格大于 $0$"
+        },
+        {
+          "key": "C",
+          "text": "$f_i, g_i, h_i$ 局部 Lipschitz 连续，当 $m_i = l_i$ 时 $g_i(x_i) \\neq h_i(x_i)$ 保证 $h_i(x_i)Z_i(x)$ 为不匹配互联；定义 $\\theta_j(\\|x_j\\|) = \\max\\{\\theta_{1j}(\\|x_j\\|), \\dots, \\theta_{Nj}(\\|x_j\\|)\\}$，当 $\\theta_j(\\|x_j\\|) \\neq 0$ 时满足 $\\mu_{ij} \\ge \\alpha_{ij}\\theta_{ij}(\\|x_j\\|)/\\theta_j(\\|x_j\\|)$"
+        },
+        {
+          "key": "D",
+          "text": "互联项 $Z_i(x) \\in \\mathbb{R}^{m_i}$ 仅依赖子系统自身状态 $x_i$，且要求 $\\theta_{ij}(\\|x_j\\|)$ 严格正定并满足线性增长条件"
+        }
+      ],
+      "answer": "C",
+      "explanation": "根据第 2 页 Section II 与 Assumption 1，第 $i$ 个子系统的状态与控制分别为 $x_i(t) \\in \\mathbb{R}^{n_i}$ 与 $u_i(x_i(t)) \\in \\mathbb{R}^{m_i}$，非线性内部动力学 $f_i \\in \\mathbb{R}^{n_i}$、输入增益矩阵 $g_i \\in \\mathbb{R}^{n_i \\times m_i}$ 与不匹配增益矩阵 $h_i \\in \\mathbb{R}^{n_i \\times l_i}$ 均为局部 Lipschitz 连续函数，且当 $m_i = l_i$ 时有 $g_i(x_i(t)) \\neq h_i(x_i(t))$，从而保证 $h_i(x_i(t))Z_i(x(t))$ 是不匹配互联项。互联项 $Z_i(x(t)) \\in \\mathbb{R}^{l_i}$ 满足式 2：$\\|Z_i(x(t))\\| \\le \\sum_{j=1}^N \\alpha_{ij}\\theta_{ij}(\\|x_j\\|) \\le \\sum_{j=1}^N \\mu_{ij}\\theta_j(\\|x_j\\|)$，其中 $\\alpha_{ij}, \\mu_{ij}$ 为非负常数，$\\theta_{ij}(\\|x_j\\|)$ 为半正定函数，$\\theta_j(\\|x_j\\|) = \\max\\{\\theta_{1j}(\\|x_j\\|), \\dots, \\theta_{Nj}(\\|x_j\\|)\\}$，且在 $\\theta_j(\\|x_j\\|) \\neq 0$ 时成立 $\\mu_{ij} \\ge \\alpha_{ij}\\theta_{ij}(\\|x_j\\|)/\\theta_j(\\|x_j\\|)$。选项 A 将局部 Lipschitz 误为全局且把不匹配条件写反；选项 B 将最大值误为最小值且把非负常数误为严格正数；选项 D 把维度 $l_i$ 错写成 $m_i$，并忽略了 $Z_i$ 依赖全局状态 $x$ 以及 $\\theta_{ij}$ 仅需半正定的条件。",
+      "keyTakeaway": "Assumption 1 通过 $g_i \\neq h_i$ 确立不匹配互联结构，并利用按列取最大值的统一函数 $\\theta_j(\\|x_j\\|)$ 将耦合上界统一为矩阵系数形式，为后续全局二次型构造奠定基础。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Assumption 1",
+        "verbatimQuote": "Assumption 1: As the ith subsystem, we assume that fi(xi(t)), gi(xi(t)), and hi(xi(t)) are the local Lipschitz continuous functions. It should be recognized that gi(xi(t)) ≠ hi(xi(t)) when mi = li, which guarantees the term hi(xi(t))Zi(x(t)) is the mismatched interconnection. Besides, Zi(x(t)) ∈ Rli satisfies the following inequality:",
+        "highlightAnchors": [
+          "As the ith subsystem, we assume that",
+          "It should be recognized that",
+          "is the mismatched interconnection"
+        ],
+        "highlightKeywords": [
+          "local Lipschitz continuous functions",
+          "mismatched interconnection"
+        ],
+        "image": "evidence/P30/P30-Q03.webp",
+        "fullPageImage": "pages/P30/p02.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P30-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文 Section II 中 Assumption 2 的全部数学条件以及 Remark 1 对 Assumption 1 与 Assumption 2 各自理论作用的分工说明，下列哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Assumption 2 要求 $g_i(x_i)$ 列满秩、满足正交条件 $g_i^T(x_i)h_i(x_i) = 0$ 且 $\\|g_i(x_i)\\| \\le b_{gi}$、$\\|h_i(x_i)\\| \\le b_{hi}$；Remark 1 指出 Assumption 1 用于证明不匹配互联系统的 UUB 稳定性，而 Assumption 2 用于将不匹配子系统转化为标称增广子系统以简化控制器设计"
+        },
+        {
+          "key": "B",
+          "text": "Assumption 2 要求 $g_i(x_i)$ 行满秩且 $g_i(x_i)h_i^T(x_i) = I_{n_i}$；Remark 1 指出 Assumption 2 仅用于保证神经网络权值收敛，与辅助系统转化无关"
+        },
+        {
+          "key": "C",
+          "text": "Assumption 2 仅要求 $\\|g_i(x_i)\\|$ 与 $\\|h_i(x_i)\\|$ 有上界而不要求 $g_i^T h_i = 0$；Remark 1 指出 Assumption 1 用于消除互联项并简化控制器设计，Assumption 2 用于证明 UUB 稳定性"
+        },
+        {
+          "key": "D",
+          "text": "Assumption 2 要求 $h_i(x_i)$ 为可逆方阵且 $g_i^T(x_i)h_i(x_i)$ 正定；Remark 1 指出两项假设均只服务于仿真参数选取"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 2 页 Assumption 2 明确给出四条条件：对第 $i$ 个子系统，输入增益矩阵 $g_i(x_i(t))$ 列满秩，满足正交关系 $g_i^T(x_i(t))h_i(x_i(t)) = 0$，并且存在常数 $b_{gi}$ 与 $b_{hi}$ 使 $\\|g_i(x_i(t))\\| \\le b_{gi}$ 与 $\\|h_i(x_i(t))\\| \\le b_{hi}$ 成立。随后 Remark 1 对两项假设的功能作出清晰区分：Assumption 1 用于从理论上证明所提控制策略能够保证不匹配互联系统达到 UUB 稳定；Assumption 2 用于将不匹配子系统转化为标称增广子系统，从而免除直接处理复杂互联项并简化整个控制器设计流程。选项 B 错误地把列满秩与正交条件改写为行满秩与单位阵乘积；选项 C 遗漏了正交条件并将 Assumption 1 与 Assumption 2 的作用相互调换；选项 D 虚构了方阵可逆与正定条件。",
+      "keyTakeaway": "Assumption 2 中的列满秩保证 Moore-Penrose 伪逆存在，正交条件 $g_i^T h_i = 0$ 直接消去投影残项得到增广矩阵 $\\mathcal{G}_i = [g_i, h_i]$，而范数上界 $b_{hi}$ 则在 Theorem 1 证明中用于限定辅助控制项。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Assumption 2 & Remark 1",
+        "verbatimQuote": "Assumption 2: For the ith subsystem, we assume that gi(xi(t)) has full-column rank and gT i (xi(t))hi(xi(t)) = 0 holds. Moreover, let ∥gi(xi(t))∥ ≤ bgi and ∥hi(xi(t))∥ ≤ bhi hold, where bgi and bhi are constants. Remark 1: For Assumption 1, it can be employed to theoretically prove that the proposed control strategy can ensure that the mismatched interconnected system is UUB. For Assumption 2, we can utilize it to convert the mismatched subsystems into the nominal augmented subsystems, which eliminates the handling of interconnections and simplifies the entire process of controller design.",
+        "highlightAnchors": [
+          "For the ith subsystem, we assume that",
+          "ensure that the mismatched interconnected system is UUB",
+          "eliminates the handling of interconnections and"
+        ],
+        "highlightKeywords": [
+          "full-column rank",
+          "ensure that the mismatched interconnected system is UUB",
+          "nominal augmented subsystems"
+        ],
+        "image": "evidence/P30/P30-Q04.webp",
+        "fullPageImage": "pages/P30/p02.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P30-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整写出论文 Section II 与 Section III 所考虑的连续时间不匹配非线性互联大系统方程、全部核心假设 Assumption 1 与 Assumption 2 以及控制目标，并逐项分析：1. 式 2 中第二步放缩为何在 $\\mu_{ij} \\ge \\alpha_{ij}\\theta_{ij}(\\|x_j\\|)/\\theta_j(\\|x_j\\|)$ 下成立；2. Assumption 2 的列满秩、正交性与范数有界三条子条件在全文推导中分别起何作用。",
+      "answer": "系统方程为 $\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))u_i(x_i(t)) + h_i(x_i(t))Z_i(x(t))$，$i = 1, \\dots, N$，全局状态 $x = [x_1^T, \\dots, x_N^T]^T \\in \\mathbb{R}^n$，$n = \\sum_{i=1}^N n_i$。控制目标是在 Assumption 1 与 Assumption 2 下寻找分散控制律组合 $[u_1^T, u_2^T, \\dots, u_N^T]^T$，保证原系统式 1 的状态达到一致最终有界 UUB 稳定。式 2 第二步放缩通过统一最大函数 $\\theta_j(\\|x_j\\|)$ 将耦合指标 $i, j$ 拆分为常系数 $\\mu_{ij}$ 与仅依赖第 $j$ 个子系统状态的单指标函数 $\\theta_j(\\|x_j\\|)$ 之积；Assumption 2 的三条子条件分别保证 Moore-Penrose 伪逆显式存在、实现辅助系统无投影残项的增广化简以及在 Theorem 1 中导出有限常值上界 $A_{Mi}$。",
+      "explanation": "步骤 1：系统动力学模型与控制目标。\n论文式 1 描述由 $N$ 个连续时间输入仿射非线性子系统构成的互联大系统：\n$$\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))u_i(x_i(t)) + h_i(x_i(t))Z_i(x(t)), \\quad i = 1, 2, \\dots, N$$\n其中 $x_i(t) \\in \\mathbb{R}^{n_i}$ 为第 $i$ 个子系统状态向量，$u_i(x_i(t)) \\in \\mathbb{R}^{m_i}$ 为局部控制输入，$f_i(x_i(t)) \\in \\mathbb{R}^{n_i}$ 为非线性内部动力学，$g_i(x_i(t)) \\in \\mathbb{R}^{n_i \\times m_i}$ 为输入增益矩阵，$h_i(x_i(t)) \\in \\mathbb{R}^{n_i \\times l_i}$ 为不匹配增益矩阵，$Z_i(x(t)) \\in \\mathbb{R}^{l_i}$ 为依赖全局状态 $x = [x_1^T, x_2^T, \\dots, x_N^T]^T \\in \\mathbb{R}^n$ 的互联项，$n = \\sum_{i=1}^N n_i$。\n控制目标是设计仅依赖各自局部状态的分散控制向量 $[u_1^T, u_2^T, \\dots, u_N^T]^T$，使互联系统式 1 在 Assumption 1 与 Assumption 2 满足时保持状态 UUB 稳定。\n\n步骤 2：Assumption 1 全文及式 2 第二步放缩机制。\nAssumption 1 包含三部分：第一，$f_i(x_i)$、$g_i(x_i)$ 与 $h_i(x_i)$ 均为局部 Lipschitz 连续函数；第二，当 $m_i = l_i$ 时满足 $g_i(x_i) \\neq h_i(x_i)$，确保 $h_i(x_i)Z_i(x)$ 不落在控制输入通道内而构成不匹配互联；第三，互联项满足双层不等式 2：\n$$\\|Z_i(x(t))\\| \\le \\sum_{j=1}^N \\alpha_{ij}\\theta_{ij}(\\|x_j\\|) \\le \\sum_{j=1}^N \\mu_{ij}\\theta_j(\\|x_j\\|)$$\n其中 $\\alpha_{ij}, \\mu_{ij} \\ge 0$，$\\theta_{ij}(\\|x_j\\|)$ 为半正定函数，定义 $\\theta_j(\\|x_j\\|) = \\max\\{\\theta_{1j}(\\|x_j\\|), \\theta_{2j}(\\|x_j\\|), \\dots, \\theta_{Nj}(\\|x_j\\|)\\}$。\n逐项验证第二步放缩：若 $\\theta_j(\\|x_j\\|) = 0$，由半正定性与最大值定义必有 $\\theta_{ij}(\\|x_j\\|) = 0$，故 $\\alpha_{ij}\\theta_{ij}(\\|x_j\\|) = 0 = \\mu_{ij}\\theta_j(\\|x_j\\|)$ 显然成立；若 $\\theta_j(\\|x_j\\|) > 0$，在 $\\mu_{ij} \\ge \\alpha_{ij}\\theta_{ij}(\\|x_j\\|)/\\theta_j(\\|x_j\\|)$ 条件下两边同乘 $\\theta_j(\\|x_j\\|)$ 即得 $\\alpha_{ij}\\theta_{ij}(\\|x_j\\|) \\le \\mu_{ij}\\theta_j(\\|x_j\\|)$，对 $j = 1, \\dots, N$ 求和即得式 2 第二步不等式。这一转化的关键价值在于将依赖双指标的函数族 $\\theta_{ij}$ 统一为只依赖列指标 $j$ 的函数 $\\theta_j(\\|x_j\\|)$，从而允许在第 $i$ 个辅助子系统的代价函数中加入单一惩罚项 $k_i\\theta_i^2(\\|x_i\\|)$ 并在全局稳定性分析中写成二次型 $y^T\\mathcal{B}y$。\n\n步骤 3：Assumption 2 三条子条件在全文中的精确作用。\nAssumption 2 要求：1. $g_i(x_i)$ 列满秩；2. $g_i^T(x_i)h_i(x_i) = 0$；3. $\\|g_i(x_i)\\| \\le b_{gi}$ 且 $\\|h_i(x_i)\\| \\le b_{hi}$。\n其分工作用如下：\n第一，列满秩保证了 $g_i^T(x_i)g_i(x_i) \\in \\mathbb{R}^{m_i \\times m_i}$ 严格正定可逆，从而 Moore-Penrose 伪逆 $g_i^+(x_i) = (g_i^T(x_i)g_i(x_i))^{-1}g_i^T(x_i)$ 良定义。\n第二，正交条件 $g_i^T(x_i)h_i(x_i) = 0$ 直接导出 $g_i^+(x_i)h_i(x_i) = (g_i^T g_i)^{-1}g_i^T h_i = 0$，将带正交投影算子 $(I_{n_i} - g_i g_i^+)h_i v_i$ 的原始辅助子系统化简为不含伪逆的简洁增广标称形式 $\\dot{x}_i = f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i$，这正是 Remark 1 所述消除互联处理与简化控制器设计的数学机制。\n第三，增益矩阵一致有界性 $\\|h_i(x_i)\\| \\le b_{hi}$ 配合 Remark 2 中最优值函数梯度有界性 $\\|\\nabla J_i^*(x_i)\\| \\le b_{J_i^*}$，在 Theorem 1 证明中推导出最优辅助控制项的上界 $2\\rho_i\\|v_i^*(x_i)\\|^2 = \\frac{1}{2\\rho_i}\\|h_i^T\\nabla J_i^*\\|^2 \\le \\frac{1}{2\\rho_i}b_{hi}^2 b_{J_i^*}^2$，进而建立常数上界 $A_{Mi}$ 并确定 UUB 最终收敛区域半径。",
+      "keyTakeaway": "式 2 通过统一上界函数 $\\theta_j(\\|x_j\\|)$ 打通了分散代价设计与全局二次型稳定分析之间的桥梁，而 Assumption 2 的列满秩、正交性与有界性三者环环相扣，分别支撑伪逆存在性、增广化简与 UUB 半径推导。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section III · Control Objective",
+        "verbatimQuote": "Control objective: This brief is devoted to design a decentralized controller for the mismatched interconnected system (1). We need to find a control pair [uT 1, uT 2, . . . , uT N] T, which can guarantee that the state of (1) is UUB under Assumptions 1 and 2.",
+        "highlightAnchors": [
+          "devoted to design a decentralized controller for",
+          "guarantee that the state of",
+          "is UUB under Assumptions"
+        ],
+        "highlightKeywords": [
+          "decentralized controller for the mismatched interconnected system",
+          "UUB under Assumptions 1 and 2"
+        ],
+        "image": "evidence/P30/P30-Q05.webp",
+        "fullPageImage": "pages/P30/p02.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P30-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文 Section III 为第 $i$ 个增广辅助子系统式 3 构造的折扣代价函数式 4、加权矩阵 $\\mathcal{R}_i$ 式 5 以及最优控制律式 9 至 11 中，下列哪一项表述完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "折扣因子满足 $\\lambda_i = 0$，加权矩阵 $\\mathcal{R}_i = \\operatorname{diag}\\{p_i, \\dots, p_i, \\rho_i, \\dots, \\rho_i\\}$ 中要求 $p_i > 1$ 且 $\\rho_i > 1$"
+        },
+        {
+          "key": "B",
+          "text": "效用函数为 $U_i(x_i, \\eta_i) = x_i^T Q_i x_i + \\eta_i^T \\mathcal{R}_i \\eta_i$，不含与互联上界函数 $\\theta_i(\\|x_i\\|)$ 相关的状态惩罚项"
+        },
+        {
+          "key": "C",
+          "text": "最优分散控制律与最优辅助控制律分别具有形式 $u_i^*(x_i) = -\\frac{1}{2\\rho_i}g_i^T(x_i)\\nabla J_i^*(x_i)$ 与 $v_i^*(x_i) = -\\frac{1}{2p_i}h_i^T(x_i)\\nabla J_i^*(x_i)$"
+        },
+        {
+          "key": "D",
+          "text": "效用函数为 $U_i(x_i, \\eta_i) = x_i^T Q_i x_i + \\eta_i^T \\mathcal{R}_i \\eta_i + k_i\\theta_i^2(\\|x_i\\|)$，折扣因子 $\\lambda_i > 0$，加权矩阵对角元由 $m_i$ 个 $p_i > 0$ 与 $l_i$ 个 $0 < \\rho_i \\le 1$ 组成，解耦最优控制律为 $u_i^*(x_i) = -\\frac{1}{2p_i}g_i^T(x_i)\\nabla J_i^*(x_i)$ 与 $v_i^*(x_i) = -\\frac{1}{2\\rho_i}h_i^T(x_i)\\nabla J_i^*(x_i)$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "论文第 2 页式 4 与式 5 为第 $i$ 个增广辅助子系统定义折扣代价函数 $J_i(x_{i0}) = \\int_0^\\infty \\mathrm{e}^{-\\lambda_i(\\tau - t)} U_i(x_i(\\tau), \\eta_i(\\tau))\\,\\mathrm{d}\\tau$，其中 $\\lambda_i > 0$ 为折扣因子，效用函数为 $U_i(x_i, \\eta_i) = x_i^T Q_i x_i + \\eta_i^T \\mathcal{R}_i \\eta_i + k_i\\theta_i^2(\\|x_i\\|)$，$Q_i \\in \\mathbb{R}^{n_i \\times n_i}$ 为正定矩阵，$k_i \\in \\mathbb{R}$ 为设计常数，加权矩阵 $\\mathcal{R}_i = \\operatorname{diag}\\{p_i, \\dots, p_i, \\rho_i, \\dots, \\rho_i\\} \\in \\mathbb{R}^{(m_i+l_i)\\times(m_i+l_i)}$ 包含 $m_i$ 个 $p_i > 0$ 与 $l_i$ 个 $0 < \\rho_i \\le 1$。由 Hamilton 函数式 8 对 $\\eta_i$ 求驻点得到增广最优控制式 9：$\\eta_i^*(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}\\mathcal{G}_i^T(x_i)\\nabla J_i^*(x_i)$，按分块结构 $\\mathcal{G}_i = [g_i, h_i]$ 与 $\\eta_i = [u_i^T, v_i^T]^T$ 展开即得式 10 的 $u_i^*(x_i) = -\\frac{1}{2p_i}g_i^T(x_i)\\nabla J_i^*(x_i)$ 与式 11 的 $v_i^*(x_i) = -\\frac{1}{2\\rho_i}h_i^T(x_i)\\nabla J_i^*(x_i)$。选项 A 把 $\\lambda_i$ 与 $\\rho_i$ 的取值范围写错；选项 B 遗漏了关键互联补偿项 $k_i\\theta_i^2(\\|x_i\\|)$；选项 C 将 $p_i$ 与 $\\rho_i$ 两个权重系数张冠李戴。",
+      "keyTakeaway": "加权矩阵 $\\mathcal{R}_i$ 的分块对角结构同时完成 $u_i^*$ 与 $v_i^*$ 的解耦求解，其中 $0 < \\rho_i \\le 1$ 与惩罚项 $k_i\\theta_i^2(\\|x_i\\|)$ 共同服务于 Theorem 1 的稳定性构造。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section III · Cost Weighting Matrix and HJBE",
+        "verbatimQuote": "where pi > 0 and 0 < ρi ≤ 1, which lays the foundation for establishing Theorem 1. Meanwhile, ki ∈ R is a designed constant and the term θi(∥xi∥) is defined in Assumption 1. Then, the optimal value of (4) is expressed as Ji∗(xi0) = min ηi∈ i Ji(xi0), (6) where i represents the set of admissible controllers. Afterwards, the derivative of (6) makes the following HJBE: min ηi∈ i Hi(xi, ηi, ∇J∗ i (xi)) = 0 (7) hold, where Hi(xi, ηi, ∇J∗ i (xi)) is the Hamiltonian for the ith auxiliary subsystem, it can be written as",
+        "highlightAnchors": [
+          "which lays the foundation for establishing Theorem 1",
+          "represents the set of admissible controllers",
+          "is the Hamiltonian for the ith auxiliary subsystem"
+        ],
+        "highlightKeywords": [
+          "0 < ρi ≤ 1",
+          "set of admissible controllers",
+          "Hamiltonian for the ith auxiliary subsystem"
+        ],
+        "image": "evidence/P30/P30-Q06.webp",
+        "fullPageImage": "pages/P30/p02.webp",
+        "highlightLines": 23
+      }
+    },
+    {
+      "id": "P30-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "对比论文 Section IV-A 的 Algorithm 1 无探测积分策略迭代与 Section IV-B 的 Algorithm 2 带探测积分策略迭代，结合 Remark 3 与 Remark 4，关于部分未知动力学与完全未知动力学两种算法核心差异的判断，哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Algorithm 1 需要已知内部动力学 $f_i(x_i)$ 而无需 $\\mathcal{G}_i(x_i)$，Algorithm 2 则需要已知 $\\mathcal{G}_i(x_i)$ 而无需 $f_i(x_i)$"
+        },
+        {
+          "key": "B",
+          "text": "Algorithm 1 与 Algorithm 2 均不需要初始容许控制律 $\\eta_{i0}(x_i)$，二者仅在迭代收敛阈值 $\\epsilon_i$ 的选取上存在差异"
+        },
+        {
+          "key": "C",
+          "text": "Algorithm 1 不需要内部动力学 $f_i(x_i)$ 但在策略改进步仍须利用增广输入矩阵 $\\mathcal{G}_i(x_i)$；Algorithm 2 引入已知连续探测信号 $e_i(t)$ 并通过式 16 同步求解 $J_{ij}^*$ 与 $\\eta_{i(j+1)}$，无需 $f_i(x_i)$ 与 $\\mathcal{G}_i(x_i)$，两种情形的核心区别在于是否需要已知 $\\mathcal{G}_i(x_i)$"
+        },
+        {
+          "key": "D",
+          "text": "Algorithm 2 必须分两步依次执行：第一步利用式 14 单独评估 $J_{ij}^*$，第二步利用 $f_i(x_i)$ 与 $\\mathcal{G}_i(x_i)$ 计算梯度更新控制律"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 3 页 Remark 3 明确指出，在 Algorithm 1 中，策略评估通过积分方程式 14 完成，因此无需内部动力学 $f_i(x_i)$ 的信息；但在第 3 步策略改进中仍需计算 $\\eta_{i(j+1)}^*(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}\\mathcal{G}_i^T(x_i)\\nabla J_i^*(x_i)$，故仍依赖 $\\mathcal{G}_i(x_i)$，对应部分未知系统模型。为摆脱对 $\\mathcal{G}_i(x_i)$ 的依赖，Section IV-B 引入已知连续探测信号 $e_i(t)$ 构造式 15，并利用式 9 将 $(\\nabla J_i)^T\\mathcal{G}_i$ 替换为 $-2\\eta_{i(j+1)}^T\\mathcal{R}_i$，得到既不含 $f_i(x_i)$ 也不含 $\\mathcal{G}_i(x_i)$ 的积分方程式 16；Algorithm 2 在第 2 步通过式 16 同时求解 $J_{ij}^*(x_i)$ 与 $\\eta_{i(j+1)}(x_i)$。Remark 4 直接总结指出：部分未知与完全未知系统动力学之间的核心差异在于是否需要已知 $\\mathcal{G}_i(x_i)$ 的信息。选项 A 将 $f_i$ 与 $\\mathcal{G}_i$ 的依赖关系写反；选项 B 忽略了两个算法第 1 步均明确要求给定初始容许控制律 $\\eta_{i0}(x_i)$；选项 D 错把 Algorithm 2 的同步求解描述为依赖模型的分步求解。",
+      "keyTakeaway": "Algorithm 1 通过时间积分消除了内部动力学 $f_i(x_i)$，Algorithm 2 进一步借助探测信号 $e_i(t)$ 与最优性关系式 9 消除了输入矩阵 $\\mathcal{G}_i(x_i)$，实现完全无模型的策略评估与策略改进同步求解。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section IV-B · Equation (16) & Remark 4",
+        "verbatimQuote": "Considering (9), the integral equation of Lemma 1 is rewritten as J∗ ij(xi(t)) − J∗ ij(xi(t + T)) = t+T t Ui(xi, ηij) − λiJ∗ ij(xi) + 2(ηi(j+1)(xi))TRiei dτ. (16) Next, the model-free I-PI algorithm is displayed as follows: Remark 4: The terms fi(xi) and Gi(xi) do not appear in (16), which means I-PI can be implemented without utilizing the system dynamics. In summary, the essential difference between the partially and completely unknown system dynamics lies in whether the information of Gi(xi) is required to be known.",
+        "highlightAnchors": [
+          "the integral equation of Lemma 1 is rewritten",
+          "do not appear in",
+          "essential difference between the partially and completely unknown"
+        ],
+        "highlightKeywords": [
+          "fi(xi) and Gi(xi) do not appear in (16)",
+          "without utilizing the system dynamics",
+          "whether the information of Gi(xi) is required to be known"
+        ],
+        "image": "evidence/P30/P30-Q07.webp",
+        "fullPageImage": "pages/P30/p03.webp",
+        "highlightLines": 19
+      }
+    },
+    {
+      "id": "P30-Q08",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请从不匹配互联子系统式 1 出发，完整推导论文 Section III 的全部建模与最优控制公式：1. 写出引入 Moore-Penrose 伪逆的初始辅助子系统，并利用 Assumption 2 化简为增广标称辅助子系统式 3；2. 写出带折扣因子的代价函数式 4、Hamilton 函数式 8 与 HJBE 式 7；3. 通过一阶最优性条件推导出增广最优控制律式 9 及解耦后的最优分散控制律式 10 与最优辅助控制律式 11。",
+      "answer": "利用 $g_i^+(x_i) = (g_i^T(x_i)g_i(x_i))^{-1}g_i^T(x_i)$ 与正交条件 $g_i^T(x_i)h_i(x_i) = 0$ 可得 $g_i^+(x_i)h_i(x_i) = 0$，从而初始辅助子系统化简为 $\\dot{x}_i = f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i$，其中 $\\mathcal{G}_i(x_i) = [g_i(x_i), h_i(x_i)]$、$\\eta_i = [u_i^T, v_i^T]^T$。对带折扣因子 $\\lambda_i > 0$ 的 Hamilton 函数式 8 求 $\\partial H_i / \\partial \\eta_i = 0$，解得增广最优控制律 $\\eta_i^*(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}\\mathcal{G}_i^T(x_i)\\nabla J_i^*(x_i)$，按分块对角阵 $\\mathcal{R}_i = \\operatorname{diag}\\{p_i I_{m_i}, \\rho_i I_{l_i}\\}$ 展开即得 $u_i^*(x_i) = -\\frac{1}{2p_i}g_i^T(x_i)\\nabla J_i^*(x_i)$ 与 $v_i^*(x_i) = -\\frac{1}{2\\rho_i}h_i^T(x_i)\\nabla J_i^*(x_i)$。",
+      "explanation": "步骤 1：不匹配子系统向增广标称辅助子系统的转化。\n基于文献 [16] 的辅助系统构造方法，针对不匹配互联系统式 1 中的第 $i$ 个子系统 $\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i + h_i(x_i)Z_i(x)$，构造如下带正交投影项的初始辅助子系统：\n$$\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i + \\left(I_{n_i} - g_i(x_i)g_i^+(x_i)\\right)h_i(x_i)v_i$$\n其中 $v_i \\in \\mathbb{R}^{l_i}$ 为辅助控制输入，$g_i^+(x_i)$ 为输入增益矩阵 $g_i(x_i)$ 的 Moore-Penrose 伪逆。由 Assumption 2 知 $g_i(x_i)$ 具有列满秩，故 $g_i^T(x_i)g_i(x_i)$ 可逆，伪逆表达式为：\n$$g_i^+(x_i) = \\left(g_i^T(x_i)g_i(x_i)\\right)^{-1}g_i^T(x_i)$$\n再将 Assumption 2 中的正交条件 $g_i^T(x_i(t))h_i(x_i(t)) = 0$ 代入上式，可得：\n$$g_i^+(x_i)h_i(x_i) = \\left(g_i^T(x_i)g_i(x_i)\\right)^{-1}\\left(g_i^T(x_i)h_i(x_i)\\right) = 0$$\n因此 $\\left(I_{n_i} - g_i(x_i)g_i^+(x_i)\\right)h_i(x_i)v_i = h_i(x_i)v_i$，初始辅助子系统直接化简为如下标称增广形式式 3：\n$$\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i + h_i(x_i)v_i = f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i$$\n其中增广控制矩阵 $\\mathcal{G}_i(x_i) = [g_i(x_i), h_i(x_i)] \\in \\mathbb{R}^{n_i \\times (m_i + l_i)}$，增广控制律 $\\eta_i = [u_i^T, v_i^T]^T \\in \\mathbb{R}^{m_i + l_i}$。\n\n步骤 2：折扣代价函数、Hamilton 函数与 HJBE。\n对第 $i$ 个辅助子系统定义带折扣因子 $\\lambda_i > 0$ 的无限时域代价函数式 4：\n$$J_i(x_{i0}) = \\int_0^\\infty \\mathrm{e}^{-\\lambda_i(\\tau - t)} U_i(x_i(\\tau), \\eta_i(\\tau))\\,\\mathrm{d}\\tau$$\n其中即时效用函数定义为：\n$$U_i(x_i(\\tau), \\eta_i(\\tau)) = x_i^T Q_i x_i + \\eta_i^T \\mathcal{R}_i \\eta_i + k_i\\theta_i^2(\\|x_i\\|)$$\n这里 $Q_i \\in \\mathbb{R}^{n_i \\times n_i}$ 正定，$k_i \\in \\mathbb{R}$ 为设计常数，$\\theta_i(\\|x_i\\|)$ 由 Assumption 1 给出，加权对角阵式 5 为：\n$$\\mathcal{R}_i = \\operatorname{diag}\\{\\underbrace{p_i, p_i, \\dots, p_i}_{m_i}, \\underbrace{\\rho_i, \\rho_i, \\dots, \\rho_i}_{l_i}\\} \\in \\mathbb{R}^{(m_i+l_i)\\times(m_i+l_i)}, \\quad p_i > 0, \\; 0 < \\rho_i \\le 1$$\n记容许控制集合为 $\\Omega_i$，最优值函数式 6 定义为 $J_i^*(x_{i0}) = \\min_{\\eta_i \\in \\Omega_i} J_i(x_{i0})$。利用最优性原理对 $J_i^*(x_i(t)) = \\int_t^\\infty \\mathrm{e}^{-\\lambda_i(\\tau - t)} U_i(x_i(\\tau), \\eta_i^*(\\tau))\\,\\mathrm{d}\\tau$ 关于当前时刻 $t$ 求全导数：\n$$\\frac{\\mathrm{d}J_i^*(x_i(t))}{\\mathrm{d}t} = -U_i(x_i(t), \\eta_i^*(t)) + \\lambda_i J_i^*(x_i(t))$$\n又由链式法则 $\\frac{\\mathrm{d}J_i^*}{\\mathrm{d}t} = (\\nabla J_i^*(x_i))^T[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i^*(x_i)]$，移项整理即得 HJBE 式 7 与 Hamilton 函数式 8：\n$$\\min_{\\eta_i \\in \\Omega_i} H_i(x_i, \\eta_i, \\nabla J_i^*(x_i)) = 0$$\n$$H_i(x_i, \\eta_i, \\nabla J_i^*(x_i)) = x_i^T Q_i x_i + \\eta_i^T \\mathcal{R}_i \\eta_i + k_i\\theta_i^2(\\|x_i\\|) - \\lambda_i J_i^*(x_i) + (\\nabla J_i(x_i))^T[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i(x_i)]$$\n\n步骤 3：最优增广控制律与解耦表达式推导。\n因为 $\\mathcal{R}_i$ 对称正定，Hamilton 函数 $H_i$ 关于 $\\eta_i$ 为严格凸二次函数，对 $\\eta_i$ 求偏导并令其等于 $0$：\n$$\\frac{\\partial H_i}{\\partial \\eta_i} = 2\\mathcal{R}_i\\eta_i + \\mathcal{G}_i^T(x_i)\\nabla J_i^*(x_i) = 0$$\n解得增广最优控制律式 9：\n$$\\eta_i^*(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}\\mathcal{G}_i^T(x_i)\\nabla J_i^*(x_i)$$\n将 $\\mathcal{R}_i^{-1} = \\operatorname{diag}\\{p_i^{-1}I_{m_i}, \\rho_i^{-1}I_{l_i}\\}$ 与 $\\mathcal{G}_i^T(x_i) = \\begin{bmatrix} g_i^T(x_i) \\\\ h_i^T(x_i) \\end{bmatrix}$ 代入式 9：\n$$\\begin{bmatrix} u_i^*(x_i) \\\\ v_i^*(x_i) \\end{bmatrix} = -\\frac{1}{2}\\begin{bmatrix} p_i^{-1}I_{m_i} & 0 \\\\ 0 & \\rho_i^{-1}I_{l_i} \\end{bmatrix}\\begin{bmatrix} g_i^T(x_i)\\nabla J_i^*(x_i) \\\\ h_i^T(x_i)\\nabla J_i^*(x_i) \\end{bmatrix}$$\n逐块写出即得到最优分散控制律式 10 与最优辅助控制律式 11：\n$$u_i^*(x_i) = -\\frac{1}{2p_i}g_i^T(x_i)\\nabla J_i^*(x_i), \\qquad v_i^*(x_i) = -\\frac{1}{2\\rho_i}h_i^T(x_i)\\nabla J_i^*(x_i)$$\n由此建立了不匹配互联系统分散最优控制器与 $N$ 个解耦辅助子系统 HJBE 之间的显式对应关系。",
+      "keyTakeaway": "正交投影化简、折扣 Hamilton 函数构造与分块对角加权矩阵的配合，使原不匹配大系统的分散控制设计转化为 $N$ 个相互独立的标称辅助子系统 HJBE 求解问题。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section III · Auxiliary Subsystem Conversion",
+        "verbatimQuote": "On the basis of [16], we conclude that the introduction of auxiliary subsystems is a key of transforming mismatched problems into a nominal form for designing decentralized optimal controllers. The auxiliary system relevant to the ith subsystem of (1) can be written as ˙xi = fi(xi) + gi(xi)ui + (Ini − gi(xi)g+ i (xi))hi(xi)vi with g+ i (xi) is the Moore-Penrose pseudo-inverse of gi(xi) and vi is the auxiliary control. What’s more, g+ i (xi) is computed by g+ i (xi) = (gT i (xi)gi(xi))−1gT i (xi). In Assumption 2, considering gT i (xi(t))hi(xi(t)) = 0, we derive g+ i (xi)hi(xi) = 0.",
+        "highlightAnchors": [
+          "introduction of auxiliary subsystems is a key of",
+          "for designing decentralized optimal controllers",
+          "is the auxiliary control"
+        ],
+        "highlightKeywords": [
+          "auxiliary subsystems",
+          "Moore-Penrose pseudo-inverse",
+          "auxiliary control"
+        ],
+        "image": "evidence/P30/P30-Q08.webp",
+        "fullPageImage": "pages/P30/p02.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P30-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "系统推导论文 Section IV 中的两类积分策略迭代方程：1. 从 Hamilton 函数式 8 推导出部分未知模型下的无探测信号积分方程式 14 并完整阐述 Algorithm 1 的迭代流程；2. 在注入探测信号 $e_i(t)$ 的系统式 15 下推导出完全无模型积分方程式 16，说明如何消去 $f_i(x_i)$、$\\mathcal{G}_i(x_i)$ 与值函数梯度 $\\nabla J_i$，并完整阐述 Algorithm 2 的执行步骤及其与 Algorithm 1 的结构对比。",
+      "answer": "无探测积分方程为 $J_{ij}(x_i(t)) - J_{ij}(x_i(t+T)) = \\int_t^{t+T} (U_i(x_i, \\eta_{ij}) - \\lambda_i J_{ij}(x_i))\\,\\mathrm{d}\\tau$，Algorithm 1 分步执行策略评估与策略改进，消除了 $f_i(x_i)$ 但仍依赖 $\\mathcal{G}_i(x_i)$。注入已知连续探测信号 $e_i(t)$ 并代入 $(\\nabla J_{ij}^*)^T\\mathcal{G}_i = -2(\\eta_{i(j+1)})^T\\mathcal{R}_i$ 后得到完全无模型积分方程式 16：$J_{ij}^*(x_i(t)) - J_{ij}^*(x_i(t+T)) = \\int_t^{t+T} (U_i(x_i, \\eta_{ij}) - \\lambda_i J_{ij}^*(x_i) + 2(\\eta_{i(j+1)}(x_i))^T\\mathcal{R}_i e_i)\\,\\mathrm{d}\\tau$，Algorithm 2 通过式 16 在同一迭代步中同步求解 $J_{ij}^*(x_i)$ 与 $\\eta_{i(j+1)}(x_i)$，摆脱了对 $f_i(x_i)$ 和 $\\mathcal{G}_i(x_i)$ 的全部依赖。",
+      "explanation": "步骤 1：部分未知动力学下的积分方程式 14 与 Algorithm 1。\n由标称增广辅助子系统式 3 $\\dot{x}_i = f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i$ 以及 Hamilton 方程式 8 可得值函数沿系统轨迹的时间导数为：\n$$\\dot{J}_i^*(x_i) = (\\nabla J_i(x_i))^T[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i(x_i)] = -U_i(x_i, \\eta_i) + \\lambda_i J_i^*(x_i)$$\n在第 $j$ 次策略迭代步中，将上式沿时间区间 $[t, t+T]$ 两边积分：\n$$\\int_t^{t+T} \\dot{J}_{ij}(x_i(\\tau))\\,\\mathrm{d}\\tau = J_{ij}(x_i(t+T)) - J_{ij}(x_i(t)) = \\int_t^{t+T} \\left(-U_i(x_i, \\eta_{ij}) + \\lambda_i J_{ij}(x_i)\\right)\\mathrm{d}\\tau$$\n两边同乘 $-1$ 即得到式 14：\n$$J_{ij}(x_i(t)) - J_{ij}(x_i(t+T)) = \\int_t^{t+T} \\left(U_i(x_i, \\eta_{ij}) - \\lambda_i J_{ij}(x_i)\\right)\\mathrm{d}\\tau$$\n基于式 14 的 Algorithm 1 无探测积分策略迭代流程如下：\n1. 初始化：给定小的正实数精度阈值 $\\epsilon_i$，置迭代计数 $j = 0$，并给出初始容许控制律 $\\eta_{i0}(x_i)$；\n2. 策略评估：通过积分方程式 14 求解当前控制律对应的代价函数 $J_{ij}^*(x_i)$；\n3. 策略改进：利用解析更新律 $\\eta_{i(j+1)}^*(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}\\mathcal{G}_i^T(x_i)\\nabla J_i^*(x_i)$ 更新控制策略；\n4. 终止判断：若 $\\|\\eta_{i(j+1)}^*(x_i) - \\eta_{ij}^*(x_i)\\| \\le \\epsilon_i$，则停止迭代并输出 $\\eta_{i(j+1)}^*$；否则令 $j = j + 1$ 并返回第 2 步。\n由 Remark 3 可见，式 14 仅用到在线状态与控制轨迹数据，完全不出现 $f_i(x_i)$，但策略改进第 3 步仍需用到 $\\mathcal{G}_i(x_i)$。\n\n步骤 2：完全未知动力学下的探测积分方程式 16 与 Algorithm 2。\n向增广辅助子系统式 3 注入已知连续探测信号 $e_i(t) \\in \\mathbb{R}^{m_i + l_i}$，得到式 15：\n$$\\dot{x}_i = f_i(x_i) + \\mathcal{G}_i(x_i)(\\eta_i + e_i(t))$$\n对值函数 $J_i^*(x_i)$ 沿式 15 的轨迹求时间导数，并代入 $(\\nabla J_i)^T(f_i + \\mathcal{G}_i\\eta_i) = -U_i(x_i, \\eta_i) + \\lambda_i J_i^*(x_i)$：\n$$\\dot{J}_i^*(x_i) = (\\nabla J_i(x_i))^T[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i] + (\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i = -U_i(x_i, \\eta_i) + \\lambda_i J_i^*(x_i) + (\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i$$\n在区间 $[t, t+T]$ 上积分并移项，得到 Lemma 1 中的积分方程：\n$$J_i^*(x_i(t)) - J_i^*(x_i(t+T)) = \\int_t^{t+T} \\left(U_i(x_i, \\eta_i) - \\lambda_i J_i^*(x_i)\\right)\\mathrm{d}\\tau - \\int_t^{t+T} (\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i\\,\\mathrm{d}\\tau$$\n为同时消去 $\\mathcal{G}_i(x_i)$ 与 $\\nabla J_i(x_i)$，利用第 $j+1$ 步策略改进关系式 9：\n$$\\eta_{i(j+1)}(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}\\mathcal{G}_i^T(x_i)\\nabla J_{ij}^*(x_i)$$\n两边左乘 $-2\\mathcal{R}_i$ 并取转置可得：\n$$(\\nabla J_{ij}^*(x_i))^T\\mathcal{G}_i(x_i) = -2(\\eta_{i(j+1)}(x_i))^T\\mathcal{R}_i$$\n将该恒等式代入上述积分方程，负负得正即推导出完全不含 $f_i(x_i)$ 与 $\\mathcal{G}_i(x_i)$ 的式 16：\n$$J_{ij}^*(x_i(t)) - J_{ij}^*(x_i(t+T)) = \\int_t^{t+T} \\left(U_i(x_i, \\eta_{ij}) - \\lambda_i J_{ij}^*(x_i) + 2(\\eta_{i(j+1)}(x_i))^T\\mathcal{R}_i e_i\\right)\\mathrm{d}\\tau$$\n基于式 16 的 Algorithm 2 带探测积分策略迭代流程如下：\n1. 初始化：给定小正数 $\\epsilon_i$，置 $j = 0$，给定初始容许控制律 $\\eta_{i0}(x_i)$；\n2. 同步策略评估与策略改进：通过式 16 同时求解 $J_{ij}^*(x_i)$ 与 $\\eta_{i(j+1)}(x_i)$；\n3. 终止判断：若 $\\|\\eta_{i(j+1)}^*(x_i) - \\eta_{ij}^*(x_i)\\| \\le \\epsilon_i$，则停止并输出 $\\eta_{i(j+1)}^*$；否则置 $j = j + 1$ 返回第 2 步。\n\n步骤 3：两类算法结构对比。\n两者均需要初始容许控制律 $\\eta_{i0}(x_i)$ 与相同的收敛判据 $\\|\\eta_{i(j+1)}^* - \\eta_{ij}^*\\| \\le \\epsilon_i$，均不依赖内部动力学 $f_i(x_i)$；差异在于 Algorithm 1 不注入探测信号、分步执行评估与改进且必须已知 $\\mathcal{G}_i(x_i)$，而 Algorithm 2 借助探测信号 $e_i(t)$ 与关系式 9 彻底消去 $\\mathcal{G}_i(x_i)$，将评估与改进合并为一步同步求解。",
+      "keyTakeaway": "积分操作消去了漂移动力学 $f_i(x_i)$，探测信号 $e_i(t)$ 结合最优性关系 $-2\\eta_{i(j+1)}^T\\mathcal{R}_i = (\\nabla J_{ij}^*)^T\\mathcal{G}_i$ 消去了控制矩阵 $\\mathcal{G}_i(x_i)$，使 Algorithm 2 具备完全无模型同步求解能力。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section IV-A · Algorithm 1 & Remark 3",
+        "verbatimQuote": "By integrating ˙J∗ i (xi) from t to t + T, we have Jij(xi(t)) − Jij(xi(t + T)) = t+T t Ui(xi, ηij) − λiJij(xi) dτ, (14) where j is the iterative step. Then, we display the I-PI algorithm for the partially unknown system model, which is described in Algorithm 1. Remark 3: As can be seen, the information of the system dynamics fi(xi) is not required in Algorithm 1, which achieves the objective of finding η∗ i based on data.",
+        "highlightAnchors": [
+          "where j is the iterative step",
+          "for the partially unknown system model",
+          "is not required in Algorithm 1"
+        ],
+        "highlightKeywords": [
+          "partially unknown system model",
+          "not required in Algorithm 1",
+          "based on data"
+        ],
+        "image": "evidence/P30/P30-Q09.webp",
+        "fullPageImage": "pages/P30/p03.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P30-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完整推导论文 Section V 基于执行评判神经网络与最小二乘法 LS 的在线实现过程：1. 写出评判网络式 17 与执行网络式 18 的参数化结构及各向量矩阵维度；2. 利用 Kronecker 积将交叉积分项 $(\\eta_{i(j+1)}(x_i))^T\\mathcal{R}_i e_i$ 线性化为权值向量内积，并代入式 16 导出广义重构误差方程式 19，逐一写出 $\\gamma_{ij}$、$\\psi_i$、$\\delta_{ij}$ 与 $\\chi_i$ 的精确表达式；3. 构造多时间片最小二乘误差 $E_i^2$，通过求偏导推导出闭式解式 20，并说明 Remark 5 给出的满秩条件与最小采样点数 $N_i$。",
+      "answer": "评判网络 $J_{ij}^*(x_i) = w_{cij}^T\\Phi_{ci}(x_i) + \\xi_{cij}(x_i)$，执行网络 $\\eta_{i(j+1)}^*(x_i) = w_{aij}^T\\Phi_{ai}(x_i) + \\xi_{aij}(x_i)$。利用 Kronecker 积恒等式 $(\\eta_{i(j+1)})^T\\mathcal{R}_i e_i = (\\Phi_{ai}(x_i) \\otimes (\\mathcal{R}_i e_i))^T \\operatorname{col}\\{w_{aij}^T\\} + (\\xi_{aij}(x_i))^T\\mathcal{R}_i e_i$ 代入式 16 得到线性回归式 19：$\\gamma_{ij}(x_i(t), e_i) = \\psi_i^T(x_i(t), e_i)\\delta_{ij} + \\chi_i(x_i(t), \\eta_{ij})$。令 $E_i^2 = \\frac{1}{2}\\sum_{k=1}^{N}(\\gamma_{ij}[k])^2$ 对 $\\delta_{ij}$ 偏导为 $0$ 得闭式最小二乘解式 20：$\\delta_{ij} = -(\\sum_{k=1}^{N}\\psi_i[k]\\psi_i^T[k])^{-1}(\\sum_{k=1}^{N}\\psi_i[k]\\chi_i[k])$。Remark 5 指出保证逆矩阵存在的条件为 $\\operatorname{rank}(\\psi_i[k]) = N_{ci} + (m_i + l_i)N_{ai} = N_i$，每次迭代至少采集 $N_i$ 组数据点。",
+      "explanation": "步骤 1：评判网络与执行网络的参数化表示。\n为在不依赖解析模型的前提下求解式 16，Section V 引入评判神经网络与执行神经网络分别逼近第 $j$ 步的最优值函数 $J_{ij}^*(x_i)$ 与第 $j+1$ 步的最优增广控制律 $\\eta_{i(j+1)}^*(x_i)$，即式 17 与式 18：\n$$J_{ij}^*(x_i) = w_{cij}^T \\Phi_{ci}(x_i) + \\xi_{cij}(x_i)$$\n$$\\eta_{i(j+1)}^*(x_i) = w_{aij}^T \\Phi_{ai}(x_i) + \\xi_{aij}(x_i)$$\n各向量与矩阵维度如下：\n- 评判理想权值向量 $w_{cij} = [w_{cij1}, w_{cij2}, \\dots, w_{cijN_{ci}}]^T \\in \\mathbb{R}^{N_{ci}}$，评判激活函数向量 $\\Phi_{ci}(x_i) = [\\Phi_{ci1}, \\Phi_{ci2}, \\dots, \\Phi_{ciN_{ci}}]^T \\in \\mathbb{R}^{N_{ci}}$，评判逼近误差 $\\xi_{cij}(x_i) \\in \\mathbb{R}$；\n- 执行理想权值矩阵 $w_{aij} = [w_{aij1}, w_{aij2}, \\dots, w_{aijN_{ai}}]^T \\in \\mathbb{R}^{N_{ai} \\times (m_i + l_i)}$，执行激活函数向量 $\\Phi_{ai}(x_i) = [\\Phi_{ai1}, \\Phi_{ai2}, \\dots, \\Phi_{aiN_{ai}}]^T \\in \\mathbb{R}^{N_{ai}}$，执行逼近误差 $\\xi_{aij}(x_i) \\in \\mathbb{R}^{m_i + l_i}$。\n\n步骤 2：Kronecker 积向量化与广义重构误差方程式 19 推导。\n将执行权值矩阵转置按列堆叠定义为向量 $\\operatorname{col}\\{w_{aij}^T\\} \\in \\mathbb{R}^{N_{ai}(m_i + l_i)}$。因为 $(\\eta_{i(j+1)}(x_i))^T\\mathcal{R}_i e_i = (w_{aij}^T\\Phi_{ai}(x_i) + \\xi_{aij}(x_i))^T\\mathcal{R}_i e_i = \\Phi_{ai}^T(x_i) w_{aij} (\\mathcal{R}_i e_i) + (\\xi_{aij}(x_i))^T\\mathcal{R}_i e_i$，利用矩阵向量化与 Kronecker 积性质 $\\Phi_{ai}^T w_{aij} (\\mathcal{R}_i e_i) = (\\Phi_{ai}(x_i) \\otimes (\\mathcal{R}_i e_i))^T \\operatorname{col}\\{w_{aij}^T\\}$，可得：\n$$(\\eta_{i(j+1)}(x_i))^T\\mathcal{R}_i e_i = \\left(\\Phi_{ai}(x_i) \\otimes (\\mathcal{R}_i e_i)\\right)^T \\operatorname{col}\\{w_{aij}^T\\} + (\\xi_{aij}(x_i))^T\\mathcal{R}_i e_i$$\n将式 17 与上式代入无模型积分方程式 16：\n$$w_{cij}^T\\Phi_{ci}(x_i(t)) + \\xi_{cij}(x_i(t)) - w_{cij}^T\\Phi_{ci}(x_i(t+T)) - \\xi_{cij}(x_i(t+T))$$\n$$= \\int_t^{t+T} U_i(x_i, \\eta_{ij})\\,\\mathrm{d}\\tau - \\int_t^{t+T} \\lambda_i\\left(w_{cij}^T\\Phi_{ci}(x_i) + \\xi_{cij}(x_i)\\right)\\mathrm{d}\\tau + 2\\int_t^{t+T}\\left[\\left(\\Phi_{ai}(x_i) \\otimes (\\mathcal{R}_i e_i(\\tau))\\right)^T\\operatorname{col}\\{w_{aij}^T\\} + (\\xi_{aij}(x_i))^T\\mathcal{R}_i e_i(\\tau)\\right]\\mathrm{d}\\tau$$\n将全部逼近误差项移至等式左侧，将全部含权值 $w_{cij}$、$\\operatorname{col}\\{w_{aij}^T\\}$ 的回归项与已知效用积分移至等式右侧，得到式 19：\n$$\\gamma_{ij}(x_i(t), e_i) = \\left(\\psi_i(x_i(t), e_i)\\right)^T \\delta_{ij} + \\chi_i(x_i(t), \\eta_{ij})$$\n其中各项精确定义为：\n1. 重构误差标量：\n$$\\gamma_{ij}(x_i(t), e_i) = \\xi_{cij}(x_i(t)) - \\xi_{cij}(x_i(t+T)) - \\int_t^{t+T} \\left(2\\xi_{aij}^T(x_i)\\mathcal{R}_i e_i(\\tau) - \\lambda_i\\xi_{cij}(x_i)\\right)\\mathrm{d}\\tau$$\n2. 增广回归向量 $\\psi_i(x_i(t), e_i) \\in \\mathbb{R}^{N_{ci} + N_{ai}(m_i+l_i)}$：\n$$\\psi_i(x_i(t), e_i) = \\begin{bmatrix} \\Phi_{ci}(x_i(t+T)) - \\Phi_{ci}(x_i(t)) - \\int_t^{t+T} \\lambda_i \\Phi_{ci}(x_i)\\,\\mathrm{d}\\tau \\\\ 2\\int_t^{t+T} \\left(\\Phi_{ai}(x_i) \\otimes (\\mathcal{R}_i e_i(\\tau))\\right)\\mathrm{d}\\tau \\end{bmatrix}$$\n3. 联合未知权值向量 $\\delta_{ij} \\in \\mathbb{R}^{N_{ci} + N_{ai}(m_i+l_i)}$：\n$$\\delta_{ij} = \\begin{bmatrix} w_{cij} \\\\ \\operatorname{col}\\{w_{aij}^T\\} \\end{bmatrix}$$\n4. 已知效用积分标量：\n$$\\chi_i(x_i(t), \\eta_{ij}) = \\int_t^{t+T} U_i(x_i, \\eta_{ij})\\,\\mathrm{d}\\tau$$\n\n步骤 3：最小二乘求解式 20 与 Remark 5 秩条件。\n以 $x_i(t + (k-1)T)$ 作为第 $k$ 个积分区间的起始状态点，式 19 简记为 $\\gamma_{ij}[k] = \\psi_i^T[k]\\delta_{ij} + \\chi_i[k]$。定义多区间最小二乘目标函数：\n$$E_i^2 = \\frac{1}{2}\\sum_{k=1}^{N} (\\gamma_{ij}[k])^2 = \\frac{1}{2}\\sum_{k=1}^{N} \\left(\\psi_i^T[k]\\delta_{ij} + \\chi_i[k]\\right)^2$$\n对未知联合权值向量 $\\delta_{ij}$ 求梯度并令其等于 $0$：\n$$\\frac{\\partial E_i^2}{\\partial \\delta_{ij}} = \\sum_{k=1}^{N} \\left(\\psi_i[k]\\psi_i^T[k]\\delta_{ij} + \\psi_i[k]\\chi_i[k]\\right) = 0$$\n整理即得式 20 的最小二乘闭式解：\n$$\\delta_{ij} = -\\left(\\sum_{k=1}^{N} \\psi_i[k]\\psi_i^T[k]\\right)^{-1}\\left(\\sum_{k=1}^{N} \\psi_i[k]\\chi_i[k]\\right)$$\n由 Remark 5 可知，为了保证 Gram 矩阵 $\\sum_{k=1}^{N}\\psi_i[k]\\psi_i^T[k]$ 非奇异可逆，回归数据矩阵必须满足列满秩条件：\n$$\\operatorname{rank}(\\psi_i[k]) = N_{ci} + (m_i + l_i)N_{ai} = N_i$$\n该维度恰好等于联合权值向量 $\\delta_{ij}$ 的未知标量参数总数，因此每次策略迭代至少需要采集 $N_i$ 组线性无关的时间片数据点才能唯一解出 $\\delta_{ij}$，从而一次性更新评判网络权值 $w_{cij}$ 与执行网络权值 $w_{aij}$。",
+      "keyTakeaway": "通过 Kronecker 积把执行网络矩阵权值与评判网络向量权值合并为单一线性参数向量 $\\delta_{ij}$，再利用最小二乘法在满足秩条件 $N_{ci} + (m_i+l_i)N_{ai} = N_i$ 时一次性求得双网络最优权值。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section V · Least Squares Derivation & Remark 5",
+        "verbatimQuote": "In the implementation, δij is uniquely determined by introducing the LS method. Then, regarding xi(t + (k − 1)T) as a starting point of (16), we have the generalized error equation derived from (19), it is abbreviated as γij[k] = ψT i [k]δij+χi[k]. Next, we define the LS error as E2 i = (1/2) N k=1(γij[k])2. In order to solve δij, we differentiate E2 i with respect to δij and yield ∂E2 i /∂δij = N k=1{ψi[k]ψT i [k]δij + ψi[k]χi[k]}. We let it be zero and the LS solution is derived as",
+        "highlightAnchors": [
+          "we have the generalized error equation derived from",
+          "and the LS solution is derived as",
+          "data points at least to solve"
+        ],
+        "highlightKeywords": [
+          "LS method",
+          "generalized error equation",
+          "LS solution"
+        ],
+        "image": "evidence/P30/P30-Q10.webp",
+        "fullPageImage": "pages/P30/p04.webp",
+        "highlightLines": 40
+      }
+    },
+    {
+      "id": "P30-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文 Section III 的 Theorem 1 稳定性证明中，加权矩阵式 5 专门限定辅助控制权重满足 $0 < \\rho_i \\le 1$。在从导数表达式 12 过渡到含二次型 $-y^T\\mathcal{B}y$ 的式 13 的关键配项步骤中，这一约束条件 $0 < \\rho_i \\le 1$ 的精确代数作用是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "用于保证最优分散控制律式 10 中系数 $-\\frac{1}{2p_i}$ 有界，与辅助控制项 $v_i^*(x_i)$ 的符号无关"
+        },
+        {
+          "key": "B",
+          "text": "将式 12 中的正项 $+\\rho_i\\|v_i^*(x_i)\\|^2$ 恒等拆分为 $+2\\rho_i\\|v_i^*(x_i)\\|^2 - \\rho_i(1-\\rho_i)\\|v_i^*(x_i)\\|^2 - \\rho_i^2\\|v_i^*(x_i)\\|^2$，其中 $0 < \\rho_i \\le 1$ 严格保证 $-\\rho_i(1-\\rho_i)\\|v_i^*(x_i)\\|^2 \\le 0$ 从而可直接放缩舍去，而 $-\\rho_i^2\\|v_i^*(x_i)\\|^2$ 进入二次型 $-y^T\\mathcal{B}y$"
+        },
+        {
+          "key": "C",
+          "text": "用于保证不匹配互联上界系数满足 $\\mu_{ij} \\le \\rho_i$，从而使分块矩阵 $\\mathcal{B}$ 自动成为对角矩阵"
+        },
+        {
+          "key": "D",
+          "text": "用于直接消去式 12 中的折扣项 $+\\lambda_i J_i^*(x_i)$，从而使系统达到全局指数稳定"
+        }
+      ],
+      "answer": "B",
+      "explanation": "在 Theorem 1 证明的第 3 页中，代入 HJBE 式 8 与最优辅助控制式 11 后得到式 12，其中辅助控制项经 $-\\rho_i\\|v_i^*\\|^2 + 2\\rho_i\\|v_i^*\\|^2$ 合并后呈现正号 $+\\rho_i\\|v_i^*(x_i)\\|^2$。为了构造与交叉项 $2\\rho_i\\|v_i^*(x_i)\\|\\sum_{j=1}^N \\mu_{ij}\\theta_j(\\|x_j\\|)$ 匹配的负二次型项 $-\\rho_i^2\\|v_i^*(x_i)\\|^2$，作者利用恒等拆分：\n$$\\rho_i\\|v_i^*\\|^2 = 2\\rho_i\\|v_i^*\\|^2 - \\rho_i(1-\\rho_i)\\|v_i^*\\|^2 - \\rho_i^2\\|v_i^*\\|^2$$\n由此产生三部分：第一部分 $+2\\rho_i\\|v_i^*\\|^2$ 并入有界函数 $A_i(J_i^*, v_i^*)$；第二部分 $-\\rho_i(1-\\rho_i)\\|v_i^*\\|^2$ 仅在 $0 < \\rho_i \\le 1$ 时非正，从而可以安全舍去以保持不等号方向；第三部分 $-\\rho_i^2\\|v_i^*\\|^2$ 与 $-k_i\\theta_i^2(\\|x_i\\|)$ 以及交叉项共同构成 $-y^T\\mathcal{B}y$。这正是论文第 2 页式 5 下方强调 $0 < \\rho_i \\le 1$ 为建立 Theorem 1 奠定基础的精确原因。选项 A、C、D 均不符合证明中的实际代数机制。",
+      "keyTakeaway": "恒等拆分 $+\\rho_i = +2\\rho_i - \\rho_i(1-\\rho_i) - \\rho_i^2$ 是连接式 12 与二次型式 13 的关键桥梁，约束 $0 < \\rho_i \\le 1$ 保证中间项 $-\\rho_i(1-\\rho_i)\\|v_i^*\\|^2 \\le 0$。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Theorem 1 Proof Inequality Splitting",
+        "verbatimQuote": "According to (2) and the basic inequality transformations, we deduce −2ρi(v∗ i (xi))TZi(x) ≤ 2ρi∥v∗ i (xi)∥ N j=1 μijθj(∥xj∥). By associating this inequality with the formula (12), it has ˙L(x) ≤ − N i=1(xT i Qixi − λiJ∗ i (xi) − 2ρi∥v∗ i (xi)∥2) − N i=1 pi∥u∗ i (xi)∥2 − N i=1 ρi(1 − ρi)∥v∗ i (xi)∥2 − N i=1{kiθ2 i (∥xi∥) + ρ2 i ∥v∗ i (xi)∥2 − 2ρi∥v∗ i (xi)∥ N j=1 μijθj(∥xj∥)}.",
+        "highlightAnchors": [
+          "the basic inequality transformations, we deduce",
+          "By associating this inequality with the formula"
+        ],
+        "highlightKeywords": [
+          "basic inequality transformations",
+          "ρi(1 − ρi)"
+        ],
+        "image": "evidence/P30/P30-Q11.webp",
+        "fullPageImage": "pages/P30/p03.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P30-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文第 3 页 Theorem 1 证明与 Remark 2 中，引入了最优值函数及梯度上界 $\\max\\{\\|J_i^*(x_i)\\|, \\|\\nabla J_i^*(x_i)\\|\\} \\le b_{J_i^*}$ 与函数 $A_i(J_i^*(x_i), v_i^*(x_i)) = \\lambda_i J_i^*(x_i) + 2\\rho_i\\|v_i^*(x_i)\\|^2$。由此导出的常数上界 $A_{Mi}$ 以及保证 $\\dot{\\mathcal{L}}(x) < 0$ 的子系统状态范数条件分别是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A_{Mi} = \\lambda_i b_{J_i^*} + \\frac{1}{2\\rho_i}b_{hi}^2 b_{J_i^*}^2$，状态条件为 $\\|x_i\\| \\ge \\sqrt{\\frac{A_{Mi}}{s_{\\min}(Q_i)}}$，其中 $s_{\\min}(Q_i) > 0$ 为 $Q_i$ 的最小特征值"
+        },
+        {
+          "key": "B",
+          "text": "$A_{Mi} = \\lambda_i b_{J_i^*}^2 + 2\\rho_i b_{gi}^2 b_{J_i^*}^2$，状态条件为 $\\|x_i\\| \\ge \\frac{A_{Mi}}{s_{\\max}(Q_i)}$"
+        },
+        {
+          "key": "C",
+          "text": "$A_{Mi} = \\frac{\\lambda_i}{2\\rho_i}b_{J_i^*} + \\frac{1}{4p_i}b_{hi}^2 b_{J_i^*}^2$，状态条件为 $\\|x_i\\| \\ge \\sqrt{\\frac{s_{\\min}(Q_i)}{A_{Mi}}}$"
+        },
+        {
+          "key": "D",
+          "text": "$A_{Mi} = 2\\rho_i b_{hi}^2 b_{J_i^*}^2$，不含折扣因子 $\\lambda_i$，状态条件为 $\\|x_i\\| \\le \\sqrt{\\frac{A_{Mi}}{s_{\\min}(Q_i)}}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由式 11 可知 $v_i^*(x_i) = -\\frac{1}{2\\rho_i}h_i^T(x_i)\\nabla J_i^*(x_i)$。结合 Assumption 2 中的 $\\|h_i(x_i)\\| \\le b_{hi}$ 以及 Remark 2 中的 $\\max\\{\\|J_i^*(x_i)\\|, \\|\\nabla J_i^*(x_i)\\|\\} \\le b_{J_i^*}$，有\n$$2\\rho_i\\|v_i^*(x_i)\\|^2 = 2\\rho_i \\cdot \\frac{1}{4\\rho_i^2}\\|h_i^T(x_i)\\nabla J_i^*(x_i)\\|^2 \\le \\frac{1}{2\\rho_i}b_{hi}^2 b_{J_i^*}^2$$\n因此 $A_i(J_i^*(x_i), v_i^*(x_i)) = \\lambda_i J_i^*(x_i) + 2\\rho_i\\|v_i^*(x_i)\\|^2 \\le \\lambda_i b_{J_i^*} + \\frac{1}{2\\rho_i}b_{hi}^2 b_{J_i^*}^2 \\triangleq A_{Mi}$。再在式 13 中利用 $-y^T\\mathcal{B}y < 0$ 与 $x_i^T Q_i x_i \\ge s_{\\min}(Q_i)\\|x_i\\|^2$，得到 $\\dot{\\mathcal{L}}(x) \\le -\\sum_{i=1}^N (s_{\\min}(Q_i)\\|x_i\\|^2 - A_{Mi})$。当 $\\|x_i\\| \\ge \\sqrt{A_{Mi}/s_{\\min}(Q_i)}$ 满足时有 $\\dot{\\mathcal{L}}(x) < 0$，从而依据 Lyapunov 定理保证不匹配互联系统式 1 状态 UUB 稳定。选项 B 误用 $b_{gi}$、$b_{J_i^*}^2$ 与最大特征值；选项 C 错把 $\\rho_i$ 与 $p_i$ 混用且把根号内分子分母倒置；选项 D 遗漏了折扣项 $\\lambda_i b_{J_i^*}$ 且把不等号方向写反。",
+      "keyTakeaway": "上界 $A_{Mi} = \\lambda_i b_{J_i^*} + \\frac{1}{2\\rho_i}b_{hi}^2 b_{J_i^*}^2$ 清晰揭示了 UUB 收敛半径随折扣因子 $\\lambda_i$ 增大而扩大、随权重 $\\rho_i$ 减小而扩大、随状态加权矩阵最小特征值 $s_{\\min}(Q_i)$ 增大而缩小的定量关系。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Remark 2 & Upper Bound A_Mi",
+        "verbatimQuote": "Remark 2: Note that J∗ i (xi) in (6) is continuously differentiable, J∗ i (xi) and ∇J∗ i (xi) are bounded in i. Hence, we let max{∥J∗ i (xi)∥, ∥∇J∗ i (xi)∥} ≤ bJ∗ i , where bJ∗ i > 0. Herein, we define Ai(J∗ i (xi), v∗ i (xi)) = λiJ∗ i (xi) + 2ρi∥v∗ i (xi)∥2. By employing Assumption 2, we obtain Ai(J∗ i (xi), v∗ i (xi)) ≤ λibJ∗ i + (1/2ρi)b2 hib2 J∗ i ≜ AMi. In view of −pi∥u∗ i (xi)∥2 ≤ 0 and 0 < ρi ≤ 1, we deduce",
+        "highlightAnchors": [
+          "Remark 2: Note that",
+          "By employing Assumption 2, we obtain"
+        ],
+        "highlightKeywords": [
+          "continuously differentiable",
+          "Assumption 2",
+          "0 < ρi ≤ 1"
+        ],
+        "image": "evidence/P30/P30-Q12.webp",
+        "fullPageImage": "pages/P30/p03.webp",
+        "highlightLines": 27
+      }
+    },
+    {
+      "id": "P30-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 2,
+      "stem": "论文第 3 页 Section IV-B 的 Lemma 1 建立了带探测信号系统式 15 与积分方程之间的等价关系并讨论了解的唯一性。关于 Lemma 1 的准确结论与证明方法，下列表述哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lemma 1 通过数学归纳法证明，对任意折扣因子 $\\lambda_i > 0$，该积分方程都必然存在唯一解，而当 $\\lambda_i = 0$ 时解不唯一"
+        },
+        {
+          "key": "B",
+          "text": "Lemma 1 要求探测信号 $e_i(t)$ 为离散随机白噪声序列，且积分方程中不包含效用函数 $U_i(x_i, \\eta_i)$"
+        },
+        {
+          "key": "C",
+          "text": "Lemma 1 仅适用于不注入探测信号 $e_i(t) = 0$ 的标称系统式 3，其证明直接调用不动点定理"
+        },
+        {
+          "key": "D",
+          "text": "若状态 $x_i$ 由带已知连续探测信号 $e_i(t)$ 的系统式 15 生成，则求解 $J_i^*(x_i)$ 等价于求解积分方程 $J_i^*(x_i(t)) - J_i^*(x_i(t+T)) = \\int_t^{t+T}\\{U_i(x_i,\\eta_i)-\\lambda_i J_i^*(x_i)\\}\\,\\mathrm{d}\\tau - \\int_t^{t+T}\\{(\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i\\}\\,\\mathrm{d}\\tau$；论文采用反证法并类比文献 [18] 指出，在 $\\lambda_i = 0$ 的前提下 $J_i^*(x_i)$ 是该积分方程的唯一解"
+        }
+      ],
+      "answer": "D",
+      "explanation": "论文第 3 页 Section IV-B 明确给出：在已知连续探测信号 $e_i(t) \\in \\mathbb{R}^{m_i+l_i}$ 作用下，式 15 为 $\\dot{x}_i = f_i(x_i) + \\mathcal{G}_i(x_i)(\\eta_i + e_i(t))$。Lemma 1 指出若状态 $x_i$ 由式 15 生成，则求解 $J_i^*(x_i)$ 等价于求解积分方程 $J_i^*(x_i(t)) - J_i^*(x_i(t+T)) = \\int_t^{t+T}\\{U_i(x_i,\\eta_i) - \\lambda_i J_i^*(x_i)\\}\\,\\mathrm{d}\\tau - \\int_t^{t+T}\\{(\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i\\}\\,\\mathrm{d}\\tau$，并特别指出在 $\\lambda_i = 0$ 的前提下 $J_i^*(x_i)$ 为唯一解。其证明采用反证法，证明思路与文献 [18] 类似，差异在于代价函数中引入了折扣因子，进而得出当 $\\lambda_i = 0$ 时积分方程具有唯一解。选项 A 将唯一性成立前提 $\\lambda_i = 0$ 与 $\\lambda_i > 0$ 完全颠倒，且错写证明方法；选项 B 与已知连续探测信号和含 $U_i$ 的方程形式矛盾；选项 C 把带探测系统式 15 误为无探测系统式 3。",
+      "keyTakeaway": "Lemma 1 提供了带探测信号积分方程等价转化的理论基础，同时严格注明其基于反证法的唯一解保证成立的前提是 $\\lambda_i = 0$。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section IV-B · Lemma 1 & Proof",
+        "verbatimQuote": "Lemma 1: If the state xi is generated by the system (15), solving J∗ i (xi) is equivalent to seeking the solution of the integral equation J∗ i (xi(t)) − J∗ i (xi(t + T)) = t+T t {Ui(xi, ηi) − λiJ∗ i (xi)} − t+T t {(∇Ji(xi))TGi(xi)ei}dτ. Notably, it implies that J∗ i (xi) is the unique solution on the premise of λi = 0. Proof: To complete this proof, we use the method of proof by contradiction. The proof process is similar to [18]. The difference is that the discount factor is introduced in the cost function.",
+        "highlightAnchors": [
+          "is equivalent to seeking the solution of the",
+          "the method of proof by contradiction",
+          "discount factor is introduced in the cost function"
+        ],
+        "highlightKeywords": [
+          "unique solution on the premise of λi = 0",
+          "proof by contradiction",
+          "discount factor is introduced in the cost function"
+        ],
+        "image": "evidence/P30/P30-Q13.webp",
+        "fullPageImage": "pages/P30/p03.webp",
+        "highlightLines": 19
+      }
+    },
+    {
+      "id": "P30-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完整写出论文 Theorem 1 的陈述并逐步完成证明的前半部分：1. 构造全局 Lyapunov 候选函数 $\\mathcal{L}(x)$，沿真实不匹配互联闭环系统式 1 求导并写出引入补偿项 $v_i^*(x_i)$ 的精确改写；2. 联立 HJBE 式 8 与最优辅助控制律式 11，逐步推导出精确导数等式 12；3. 结合 Assumption 1 式 2 与基础不等式变换对交叉互联项进行放缩，并给出将 $+\\rho_i\\|v_i^*(x_i)\\|^2$ 恒等拆分后得到的四组求和不等式。",
+      "answer": "取 Lyapunov 候选函数 $\\mathcal{L}(x) = \\sum_{i=1}^N J_i^*(x_i) > 0$，沿式 1 在 $u_i = u_i^*$ 下的轨迹求导并加减 $h_i(x_i)v_i^*(x_i)$，联立式 8 与 $(\\nabla J_i^*)^T h_i = -2\\rho_i (v_i^*)^T$ 可得式 12：$\\dot{\\mathcal{L}}(x) = \\sum_{i=1}^N (-x_i^T Q_i x_i + \\lambda_i J_i^*(x_i) - p_i\\|u_i^*(x_i)\\|^2 + \\rho_i\\|v_i^*(x_i)\\|^2 - k_i\\theta_i^2(\\|x_i\\|) - 2\\rho_i(v_i^*(x_i))^T Z_i(x))$。再由式 2 得 $-2\\rho_i(v_i^*)^T Z_i \\le 2\\rho_i\\|v_i^*\\|\\sum_{j=1}^N \\mu_{ij}\\theta_j(\\|x_j\\|)$，并将 $+\\rho_i\\|v_i^*\\|^2$ 拆分为 $+2\\rho_i\\|v_i^*\\|^2 - \\rho_i(1-\\rho_i)\\|v_i^*\\|^2 - \\rho_i^2\\|v_i^*\\|^2$，即得四组求和形式的上界不等式。",
+      "explanation": "步骤 1：Theorem 1 的精确陈述。\n考虑满足 Assumption 1 与 Assumption 2 的 $N$ 个增广辅助子系统式 3，在引入相应折扣代价函数式 4 后，存在 $N$ 个正常数 $k_i^*$，$i = 1, 2, \\dots, N$，使得对任意满足 $k_i \\ge k_i^*$ 的设计参数，由式 10 给出的最优分散控制策略 $u_i^*(x_i)$ 能够保证原不匹配互联系统式 1 保持一致最终有界 UUB 稳定。\n\n步骤 2：构造 Lyapunov 函数并沿不匹配闭环轨迹求导。\n因为式 4 中的效用函数在 $x_i \\neq 0$ 时严格为正，最优代价函数满足 $J_i^*(x_i) > 0$。据此选取全局 Lyapunov 候选函数：\n$$\\mathcal{L}(x) = \\sum_{i=1}^N J_i^*(x_i)$$\n将分散最优控制律 $u_i^*(x_i)$ 施加于真实不匹配互联系统式 1：\n$$\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i^*(x_i) + h_i(x_i)Z_i(x)$$\n为与标称增广辅助子系统式 3 建立联系，在右端同时加上并减去 $h_i(x_i)v_i^*(x_i)$：\n$$\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i^*(x_i) + h_i(x_i)v_i^*(x_i) + h_i(x_i)\\left(Z_i(x) - v_i^*(x_i)\\right) = f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i^*(x_i) + h_i(x_i)\\left(Z_i(x) - v_i^*(x_i)\\right)$$\n因此 $\\mathcal{L}(x)$ 沿闭环系统式 1 轨迹的时间导数为：\n$$\\dot{\\mathcal{L}}(x) = \\sum_{i=1}^N \\left\\{ (\\nabla J_i^*(x_i))^T\\left[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i^*(x_i)\\right] + (\\nabla J_i^*(x_i))^T h_i(x_i)\\left(Z_i(x) - v_i^*(x_i)\\right) \\right\\}$$\n\n步骤 3：联立 HJBE 式 8 与最优辅助控制式 11 推导式 12。\n第一，因为 $\\eta_i^*(x_i)$ 满足 HJBE $H_i(x_i, \\eta_i^*, \\nabla J_i^*(x_i)) = 0$，由式 8 直接移项可得：\n$$(\\nabla J_i^*(x_i))^T\\left[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i^*(x_i)\\right] = -x_i^T Q_i x_i - (\\eta_i^*)^T\\mathcal{R}_i\\eta_i^* - k_i\\theta_i^2(\\|x_i\\|) + \\lambda_i J_i^*(x_i)$$\n利用 $\\mathcal{R}_i$ 的分块对角结构式 5 展开二次型控制项：\n$$(\\eta_i^*)^T\\mathcal{R}_i\\eta_i^* = p_i\\|u_i^*(x_i)\\|^2 + \\rho_i\\|v_i^*(x_i)\\|^2$$\n第二，由式 11 知 $v_i^*(x_i) = -\\frac{1}{2\\rho_i}h_i^T(x_i)\\nabla J_i^*(x_i)$，两边同乘 $-2\\rho_i$ 并取转置可得：\n$$(\\nabla J_i^*(x_i))^T h_i(x_i) = -2\\rho_i (v_i^*(x_i))^T$$\n据此计算第二部分交叉项：\n$$(\\nabla J_i^*(x_i))^T h_i(x_i)\\left(Z_i(x) - v_i^*(x_i)\\right) = -2\\rho_i(v_i^*(x_i))^T Z_i(x) + 2\\rho_i\\|v_i^*(x_i)\\|^2$$\n将上述两部分代回 $\\dot{\\mathcal{L}}(x)$ 并合并同次项 $-\\rho_i\\|v_i^*(x_i)\\|^2 + 2\\rho_i\\|v_i^*(x_i)\\|^2 = +\\rho_i\\|v_i^*(x_i)\\|^2$，精确得到式 12：\n$$\\dot{\\mathcal{L}}(x) = \\sum_{i=1}^N \\left( -x_i^T Q_i x_i + \\lambda_i J_i^*(x_i) - p_i\\|u_i^*(x_i)\\|^2 + \\rho_i\\|v_i^*(x_i)\\|^2 - k_i\\theta_i^2(\\|x_i\\|) - 2\\rho_i(v_i^*(x_i))^T Z_i(x) \\right)$$\n\n步骤 4：互联项放缩与 $+\\rho_i\\|v_i^*(x_i)\\|^2$ 的恒等拆分。\n对互联交叉项应用 Cauchy-Schwarz 不等式与 Assumption 1 式 2：\n$$-2\\rho_i(v_i^*(x_i))^T Z_i(x) \\le 2\\rho_i\\|v_i^*(x_i)\\|\\|Z_i(x)\\| \\le 2\\rho_i\\|v_i^*(x_i)\\|\\sum_{j=1}^N \\mu_{ij}\\theta_j(\\|x_j\\|)$$\n同时对式 12 中的正项 $+\\rho_i\\|v_i^*(x_i)\\|^2$ 作如下精确恒等分解：\n$$+\\rho_i\\|v_i^*(x_i)\\|^2 = +2\\rho_i\\|v_i^*(x_i)\\|^2 - \\rho_i(1 - \\rho_i)\\|v_i^*(x_i)\\|^2 - \\rho_i^2\\|v_i^*(x_i)\\|^2$$\n验证系数恒等性：$2\\rho_i - \\rho_i + \\rho_i^2 - \\rho_i^2 = \\rho_i$ 严格成立。将其与互联上界不等式同时代入式 12 并按符号重组为四组求和，即得：\n$$\\dot{\\mathcal{L}}(x) \\le -\\sum_{i=1}^N \\left(x_i^T Q_i x_i - \\lambda_i J_i^*(x_i) - 2\\rho_i\\|v_i^*(x_i)\\|^2\\right) - \\sum_{i=1}^N p_i\\|u_i^*(x_i)\\|^2 - \\sum_{i=1}^N \\rho_i(1 - \\rho_i)\\|v_i^*(x_i)\\|^2 - \\sum_{i=1}^N \\left\\{ k_i\\theta_i^2(\\|x_i\\|) + \\rho_i^2\\|v_i^*(x_i)\\|^2 - 2\\rho_i\\|v_i^*(x_i)\\|\\sum_{j=1}^N \\mu_{ij}\\theta_j(\\|x_j\\|) \\right\\}$$\n该不等式完成了向有界项 $A_i$、非正舍去项与全局二次型 $-y^T\\mathcal{B}y$ 的结构转化。",
+      "keyTakeaway": "通过加减辅助控制项 $h_i v_i^*$ 将真实不匹配闭环导数与辅助子系统 HJBE 对接，再利用正项恒等拆分把辅助控制项分解为有界项、非正舍去项以及可配平互联项的负平方项。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section III · Theorem 1 & Beginning of Proof",
+        "verbatimQuote": "Theorem 1: Consider N auxiliary subsystems defined by (3) satisfying Assumptions 1 and 2. By introducing the associated cost functions (4), we conclude that there exist N positive constants k∗ i , i = 1, 2, . . . , N, such that, for any ki ≥ k∗ i , the optimal control policies given by (10) ensure that the mismatched interconnected system can maintain UUB. Proof: Inspired by (4), the cost function J∗ i (xi) > 0. Hence, we can select the Lyapunov function candidate as L(x) = N i=1 J∗ i (xi).",
+        "highlightAnchors": [
+          "Consider N auxiliary subsystems",
+          "ensure that the mismatched interconnected system can maintain UUB",
+          "we can select the Lyapunov function"
+        ],
+        "highlightKeywords": [
+          "positive constants k∗ i",
+          "mismatched interconnected system can maintain UUB",
+          "Lyapunov function candidate"
+        ],
+        "image": "evidence/P30/P30-Q14.webp",
+        "fullPageImage": "pages/P30/p02.webp",
+        "highlightLines": 21
+      }
+    },
+    {
+      "id": "P30-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "承接 Theorem 1 证明的四组求和不等式，完整完成证明的后半部分：1. 依据 Remark 2 与 Assumption 2 推导函数 $A_i(J_i^*(x_i), v_i^*(x_i))$ 的常值上界 $A_{Mi}$；2. 精确构造 $2N$ 维向量 $y$ 与 $2N \\times 2N$ 分块矩阵 $\\mathcal{B}$，逐项展开验证 $y^T\\mathcal{B}y$ 与第四组求和完全一致，从而得出式 13；3. 利用 Schur 补定理严格证明存在正常数 $k_i^*$ 使对所有 $k_i \\ge k_i^*$ 均有 $\\mathcal{B} > 0$ 与 $-y^T\\mathcal{B}y < 0$；4. 利用特征值下界 $s_{\\min}(Q_i)$ 导出最终状态收敛条件并完成 UUB 稳定性结论。",
+      "answer": "由 Remark 2 与 Assumption 2 可得 $A_i = \\lambda_i J_i^*(x_i) + 2\\rho_i\\|v_i^*(x_i)\\|^2 \\le \\lambda_i b_{J_i^*} + \\frac{1}{2\\rho_i}b_{hi}^2 b_{J_i^*}^2 \\triangleq A_{Mi}$。结合 $-p_i\\|u_i^*\\|^2 \\le 0$ 与 $0 < \\rho_i \\le 1$ 导出式 13：$\\dot{\\mathcal{L}}(x) \\le -\\sum_{i=1}^N (x_i^T Q_i x_i - A_{Mi}) - y^T\\mathcal{B}y$，其中 $\\mathcal{B} = \\begin{bmatrix} K & \\mu^T \\\\ \\mu & I \\end{bmatrix}$、$y = [-\\theta_1(\\|x_1\\|), \\dots, -\\theta_N(\\|x_N\\|), \\rho_1\\|v_1^*(x_1)\\|, \\dots, \\rho_N\\|v_N^*(x_N)\\|]^T$。由 Schur 补判定 $\\mathcal{B} > 0$ 等价于 $K - \\mu^T\\mu > 0$，故必存在 $k_i^* > 0$ 使 $k_i \\ge k_i^*$ 时 $-y^T\\mathcal{B}y < 0$，进而 $\\dot{\\mathcal{L}}(x) \\le -\\sum_{i=1}^N \\{s_{\\min}(Q_i)\\|x_i\\|^2 - A_{Mi}\\}$，当 $\\|x_i\\| \\ge \\sqrt{A_{Mi}/s_{\\min}(Q_i)}$ 时 $\\dot{\\mathcal{L}}(x) < 0$，闭环系统式 1 状态 UUB 稳定。",
+      "explanation": "步骤 1：结合 Remark 2 与 Assumption 2 推导常值上界 $A_{Mi}$。\n根据 Remark 2，式 6 中的最优值函数 $J_i^*(x_i)$ 连续可微，且 $J_i^*(x_i)$ 与 $\\nabla J_i^*(x_i)$ 在容许集 $\\Omega_i$ 内一致有界，即存在常数 $b_{J_i^*} > 0$ 满足：\n$$\\max\\{\\|J_i^*(x_i)\\|, \\|\\nabla J_i^*(x_i)\\|\\} \\le b_{J_i^*}$$\n定义函数 $A_i(J_i^*(x_i), v_i^*(x_i)) = \\lambda_i J_i^*(x_i) + 2\\rho_i\\|v_i^*(x_i)\\|^2$。将式 11 的 $v_i^*(x_i) = -\\frac{1}{2\\rho_i}h_i^T(x_i)\\nabla J_i^*(x_i)$ 与 Assumption 2 的 $\\|h_i(x_i)\\| \\le b_{hi}$ 代入第二项：\n$$2\\rho_i\\|v_i^*(x_i)\\|^2 = 2\\rho_i\\left\\|-\\frac{1}{2\\rho_i}h_i^T(x_i)\\nabla J_i^*(x_i)\\right\\|^2 \\le \\frac{1}{2\\rho_i}\\|h_i(x_i)\\|^2\\|\\nabla J_i^*(x_i)\\|^2 \\le \\frac{1}{2\\rho_i}b_{hi}^2 b_{J_i^*}^2$$\n因此得到常数上界：\n$$A_i(J_i^*(x_i), v_i^*(x_i)) \\le \\lambda_i b_{J_i^*} + \\frac{1}{2\\rho_i}b_{hi}^2 b_{J_i^*}^2 \\triangleq A_{Mi}$$\n\n步骤 2：构造向量 $y$ 与分块矩阵 $\\mathcal{B}$ 并验证二次型恒等式 13。\n因为 $p_i > 0$ 且 $0 < \\rho_i \\le 1$，有 $-p_i\\|u_i^*(x_i)\\|^2 \\le 0$ 与 $-\\rho_i(1-\\rho_i)\\|v_i^*(x_i)\\|^2 \\le 0$，两项均可直接放大舍去。记两个 $N$ 维列向量：\n$$a = \\begin{bmatrix} -\\theta_1(\\|x_1\\|) \\\\ -\\theta_2(\\|x_2\\|) \\\\ \\vdots \\\\ -\\theta_N(\\|x_N\\|) \\end{bmatrix} \\in \\mathbb{R}^N, \\qquad b = \\begin{bmatrix} \\rho_1\\|v_1^*(x_1)\\| \\\\ \\rho_2\\|v_2^*(x_2)\\| \\\\ \\vdots \\\\ \\rho_N\\|v_N^*(x_N)\\| \\end{bmatrix} \\in \\mathbb{R}^N$$\n拼接得到 $2N$ 维列向量 $y = [a^T, b^T]^T \\in \\mathbb{R}^{2N}$，并构造对称分块矩阵 $\\mathcal{B} \\in \\mathbb{R}^{2N \\times 2N}$：\n$$\\mathcal{B} = \\begin{bmatrix} K & \\mu^T \\\\ \\mu & I \\end{bmatrix}, \\quad K = \\operatorname{diag}\\{k_1, k_2, \\dots, k_N\\}, \\quad \\mu = \\begin{bmatrix} \\mu_{11} & \\mu_{12} & \\cdots & \\mu_{1N} \\\\ \\mu_{21} & \\mu_{22} & \\cdots & \\mu_{2N} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ \\mu_{N1} & \\mu_{N2} & \\cdots & \\mu_{NN} \\end{bmatrix}$$\n其中 $I$ 为 $N$ 维单位阵。直接展开二次型 $y^T\\mathcal{B}y$：\n$$y^T\\mathcal{B}y = \\begin{bmatrix} a^T & b^T \\end{bmatrix}\\begin{bmatrix} K & \\mu^T \\\\ \\mu & I \\end{bmatrix}\\begin{bmatrix} a \\\\ b \\end{bmatrix} = a^T K a + b^T I b + a^T\\mu^T b + b^T\\mu a = a^T K a + b^T b + 2b^T\\mu a$$\n逐项写出标量展开式：\n- $a^T K a = \\sum_{i=1}^N k_i (-\\theta_i(\\|x_i\\|))^2 = \\sum_{i=1}^N k_i\\theta_i^2(\\|x_i\\|)$；\n- $b^T b = \\sum_{i=1}^N \\rho_i^2\\|v_i^*(x_i)\\|^2$；\n- $2b^T\\mu a = 2\\sum_{i=1}^N b_i \\sum_{j=1}^N \\mu_{ij} a_j = -2\\sum_{i=1}^N \\rho_i\\|v_i^*(x_i)\\|\\sum_{j=1}^N \\mu_{ij}\\theta_j(\\|x_j\\|)$。\n三项之和恰好与四组求和不等式的第四组完全一致，由此精确导出式 13：\n$$\\dot{\\mathcal{L}}(x) \\le -\\sum_{i=1}^N \\left(x_i^T Q_i x_i - A_{Mi}\\right) - y^T\\mathcal{B}y$$\n\n步骤 3：利用 Schur 补证明 $k_i^*$ 的存在性。\n矩阵 $\\mathcal{B} = \\begin{bmatrix} K & \\mu^T \\\\ \\mu & I \\end{bmatrix}$ 为实对称矩阵，且右下角子块 $I > 0$。依据 Schur 补正定判定定理，$\\mathcal{B} > 0$ 当且仅当其关于 $I$ 的 Schur 补严格正定：\n$$K - \\mu^T I^{-1}\\mu = K - \\mu^T\\mu > 0$$\n因为 $\\mu^T\\mu$ 为固定半正定对称矩阵，其最大特征值 $\\lambda_{\\max}(\\mu^T\\mu) \\ge 0$ 有限。只需取任意正下界 $k_i^* > \\lambda_{\\max}(\\mu^T\\mu)$，或按行和选取 $k_i^* > \\sum_{j=1}^N |(\\mu^T\\mu)_{ij}|$，即可保证对所有 $k_i \\ge k_i^*$ 均有 $K - \\mu^T\\mu > 0$，从而 $\\mathcal{B} > 0$，对所有不为 $0$ 的 $y$ 成立 $-y^T\\mathcal{B}y < 0$。\n\n步骤 4：导出最终 UUB 收敛区域。\n在 $-y^T\\mathcal{B}y < 0$ 条件下，对正定矩阵 $Q_i$ 应用 Rayleigh 商下界 $x_i^T Q_i x_i \\ge s_{\\min}(Q_i)\\|x_i\\|^2$，其中 $s_{\\min}(Q_i) > 0$ 为 $Q_i$ 的最小特征值，则式 13 进一步化为：\n$$\\dot{\\mathcal{L}}(x) \\le -\\sum_{i=1}^N \\left\\{ s_{\\min}(Q_i)\\|x_i\\|^2 - A_{Mi} \\right\\}$$\n因此只要对各子系统满足 $\\|x_i\\| \\ge \\sqrt{A_{Mi}/s_{\\min}(Q_i)}$，就有 $s_{\\min}(Q_i)\\|x_i\\|^2 - A_{Mi} \\ge 0$ 且叠加严格负项 $-y^T\\mathcal{B}y < 0$ 使 $\\dot{\\mathcal{L}}(x) < 0$。依据 Lyapunov 稳定性定理，原不匹配互联系统式 1 的状态全局一致最终有界 UUB 稳定。证毕。",
+      "keyTakeaway": "分块对称矩阵 $\\mathcal{B}$ 通过 Schur 补条件 $K - \\mu^T\\mu > 0$ 把全局互联抑制转化为对各子系统局部惩罚增益 $k_i \\ge k_i^*$ 的明确下界要求，最终导出显式 UUB 半径 $\\sqrt{A_{Mi}/s_{\\min}(Q_i)}$。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Equation (13) & End of Theorem 1 Proof",
+        "verbatimQuote": "It can be inferred that there exist k∗ i , which can make −yTBy < 0 hold for ki ≥ k∗ i . Then, we rewrite (13) as ˙L(x) ≤ − N i=1{smin(Qi)∥xi∥2 − AMi} with smin(Qi) > 0 is the minimum eigenvalue of Qi. Therefore, if ∥xi∥ ≥ √AMi/smin(Qi) is satisfied, we have ˙L(x) < 0. In the light of Lyapunov theorem, the stability of the system (1) is guaranteed. The proof is completed.",
+        "highlightAnchors": [
+          "It can be inferred that there exist",
+          "is the minimum eigenvalue of",
+          "In the light of Lyapunov theorem"
+        ],
+        "highlightKeywords": [
+          "−yTBy < 0 hold for ki ≥ k∗ i",
+          "minimum eigenvalue of Qi",
+          "stability of the system (1) is guaranteed"
+        ],
+        "image": "evidence/P30/P30-Q15.webp",
+        "fullPageImage": "pages/P30/p03.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P30-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "针对论文 Section IV-B 中的带探测信号系统式 15 与 Lemma 1：1. 从式 15 逐步推导值函数沿探测轨迹的导数与 Lemma 1 的积分方程；2. 详细展开在 $\\lambda_i = 0$ 前提下仿照文献 [18] 采用反证法证明积分方程解唯一性的核心逻辑，并说明引入折扣因子 $\\lambda_i > 0$ 后该微分方程结构发生了何种变化；3. 写出结合式 9 将 Lemma 1 转化为完全无模型迭代积分方程式 16 的完整代数步骤。",
+      "answer": "沿带探测信号系统 $\\dot{x}_i = f_i(x_i) + \\mathcal{G}_i(x_i)(\\eta_i + e_i(t))$ 对 $J_i^*(x_i)$ 求导并代入未探测 HJBE 关系得 $\\dot{J}_i^*(x_i) = -U_i(x_i, \\eta_i) + \\lambda_i J_i^*(x_i) + (\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i$，在 $[t, t+T]$ 上积分即得 Lemma 1 的积分方程。当 $\\lambda_i = 0$ 时，设存在两个不同解 $J_{i1}$ 与 $J_{i2}$ 且在平衡点取值为 $0$，其差值 $V_d = J_{i1} - J_{i2}$ 沿任意 $[t, t+T]$ 的积分为 $0$，除以 $T$ 令 $T \\to 0$ 可得 $\\dot{V}_d = 0$，即沿收敛轨迹为常数并由平衡点初值导出 $V_d \\equiv 0$，产生矛盾，从而解唯一；当 $\\lambda_i > 0$ 时，差值满足 $\\dot{V}_d - \\lambda_i V_d = 0$，对应指数模式 $c\\mathrm{e}^{\\lambda_i t}$，因此论文将唯一解保证严格限定在 $\\lambda_i = 0$ 前提下。最后代入 $(\\nabla J_{ij}^*)^T\\mathcal{G}_i = -2(\\eta_{i(j+1)})^T\\mathcal{R}_i$ 即导出无模型方程式 16。",
+      "explanation": "步骤 1：带探测信号系统下值函数导数与 Lemma 1 积分方程推导。\n在标称增广辅助子系统式 3 的控制输入通道叠加已知连续探测信号 $e_i(t) \\in \\mathbb{R}^{m_i + l_i}$，得到式 15：\n$$\\dot{x}_i = f_i(x_i) + \\mathcal{G}_i(x_i)(\\eta_i + e_i(t))$$\n应用复合函数求导法则计算 $J_i^*(x_i)$ 沿式 15 轨迹的时间导数：\n$$\\dot{J}_i^*(x_i) = (\\nabla J_i(x_i))^T\\left[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i\\right] + (\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i$$\n将无探测时由式 8 给出的值函数关系 $(\\nabla J_i(x_i))^T[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i] = -U_i(x_i, \\eta_i) + \\lambda_i J_i^*(x_i)$ 代入上式，得到：\n$$\\dot{J}_i^*(x_i) = -U_i(x_i, \\eta_i) + \\lambda_i J_i^*(x_i) + (\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i$$\n在任意采样时间区间 $[t, t+T]$ 上对两边求定积分：\n$$J_i^*(x_i(t+T)) - J_i^*(x_i(t)) = \\int_t^{t+T}\\left(-U_i(x_i, \\eta_i) + \\lambda_i J_i^*(x_i)\\right)\\mathrm{d}\\tau + \\int_t^{t+T}(\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i\\,\\mathrm{d}\\tau$$\n两边同乘 $-1$ 即得 Lemma 1 给出的积分方程：\n$$J_i^*(x_i(t)) - J_i^*(x_i(t+T)) = \\int_t^{t+T}\\left\\{U_i(x_i, \\eta_i) - \\lambda_i J_i^*(x_i)\\right\\}\\mathrm{d}\\tau - \\int_t^{t+T}\\left\\{(\\nabla J_i(x_i))^T\\mathcal{G}_i(x_i)e_i\\right\\}\\mathrm{d}\\tau$$\n这说明沿系统式 15 生成的轨迹求解 $J_i^*(x_i)$ 与求解上述积分方程等价。\n\n步骤 2：$\\lambda_i = 0$ 前提下反证法唯一性证明及 $\\lambda_i > 0$ 的结构差异。\n论文在 Lemma 1 证明中明确指出，采用反证法且推导过程类比文献 [18]，区别在于代价函数引入了折扣因子。展开具体反证逻辑如下：在 $\\lambda_i = 0$ 前提下，设除 $J_i^*(x_i)$ 外还存在另一个连续可微解 $\\tilde{J}_i(x_i)$ 同样满足该积分方程且满足平衡点条件 $\\tilde{J}_i(0) = J_i^*(0) = 0$。将两解分别代入积分方程并两边相减，令误差函数 $V_d(x_i) = \\tilde{J}_i(x_i) - J_i^*(x_i)$，得到对任意 $t$ 与任意 $T > 0$ 成立：\n$$V_d(x_i(t+T)) - V_d(x_i(t)) = \\int_t^{t+T} (\\nabla V_d(x_i))^T\\mathcal{G}_i(x_i)e_i\\,\\mathrm{d}\\tau$$\n另一方面，沿式 15 轨迹的全微分满足 $V_d(x_i(t+T)) - V_d(x_i(t)) = \\int_t^{t+T} (\\nabla V_d(x_i))^T[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i + \\mathcal{G}_i(x_i)e_i]\\,\\mathrm{d}\\tau$。两式相减消去探测信号项，除以 $T$ 后取极限 $T \\to 0$，得：\n$$(\\nabla V_d(x_i))^T\\left[f_i(x_i) + \\mathcal{G}_i(x_i)\\eta_i\\right] = 0$$\n这表明 $V_d(x_i)$ 沿未探测容许闭环辅助子系统式 3 的任意轨迹均为常数。由于 $\\eta_i \\in \\Omega_i$ 为容许稳定控制律，沿无探测轨迹有 $\\lim_{t \\to \\infty} x_i(t) = 0$，由连续性与 $V_d(0) = 0$ 可得对任意初始状态均有 $V_d(x_i) = V_d(0) = 0$，即 $\\tilde{J}_i(x_i) \\equiv J_i^*(x_i)$，与存在不同解的假设矛盾，从而证明当 $\\lambda_i = 0$ 时积分方程解唯一。\n对比 $\\lambda_i > 0$ 情形：相减后留下的偏微分关系变为 $(\\nabla V_d(x_i))^T[f_i + \\mathcal{G}_i\\eta_i] = \\lambda_i V_d(x_i)$，即沿无探测轨迹满足 $\\dot{V}_d = \\lambda_i V_d$，其一般解为 $V_d(x_i(t)) = V_d(x_i(0))\\mathrm{e}^{\\lambda_i t}$；需要额外附加有界性或增长阶条件才能排除不恒为 $0$ 的解，而文献 [18] 的标准无折扣反证论证直接适用的是 $\\lambda_i = 0$ 情形，因此论文在 Lemma 1 中审慎指出唯一解结论建立在 $\\lambda_i = 0$ 的前提下。\n\n步骤 3：结合式 9 导出无模型迭代方程式 16。\n在第 $j$ 次迭代步中，由最优增广控制表达式 9 有 $\\eta_{i(j+1)}(x_i) = -\\frac{1}{2}\\mathcal{R}_i^{-1}\\mathcal{G}_i^T(x_i)\\nabla J_{ij}^*(x_i)$，两边左乘 $-2\\mathcal{R}_i$ 并取转置：\n$$(\\nabla J_{ij}^*(x_i))^T\\mathcal{G}_i(x_i) = -2(\\eta_{i(j+1)}(x_i))^T\\mathcal{R}_i$$\n代入 Lemma 1 的积分方程中即消去未知输入矩阵 $\\mathcal{G}_i(x_i)$ 与梯度项 $\\nabla J_{ij}^*$，得到：\n$$J_{ij}^*(x_i(t)) - J_{ij}^*(x_i(t+T)) = \\int_t^{t+T}\\left(U_i(x_i, \\eta_{ij}) - \\lambda_i J_{ij}^*(x_i) + 2(\\eta_{i(j+1)}(x_i))^T\\mathcal{R}_i e_i\\right)\\mathrm{d}\\tau$$\n即式 16，为 Algorithm 2 的完全无模型同步迭代提供了精确的积分方程依据。",
+      "keyTakeaway": "Lemma 1 借助探测信号将模型梯度项分离出来，当 $\\lambda_i = 0$ 时可沿无探测稳定轨迹通过反证法严格确定唯一解，结合最优控制关系式 9 后则进一步将未知输入矩阵 $\\mathcal{G}_i(x_i)$ 彻底消除。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section IV-B · Explorations and Lemma 1",
+        "verbatimQuote": "Herein, we consider the nonlinear system explored by a known continuous probing signal ei(t) ˙xi = fi(xi) + Gi(xi)(ηi + ei(t)) (15) with ei(t) ∈ Rmi+li. Then, we derive ˙J∗ i (xi) = −Ui(xi, ηi) + λiJ∗ i (xi) + (∇Ji(xi))TGi(xi)ei. Lemma 1: If the state xi is generated by the system (15), solving J∗ i (xi) is equivalent to seeking the solution of the integral equation",
+        "highlightAnchors": [
+          "nonlinear system explored by a known continuous probing",
+          "is equivalent to seeking the solution of the",
+          "the method of proof by contradiction"
+        ],
+        "highlightKeywords": [
+          "known continuous probing signal",
+          "equivalent to seeking the solution of the integral equation"
+        ],
+        "image": "evidence/P30/P30-Q16.webp",
+        "fullPageImage": "pages/P30/p03.webp",
+        "highlightLines": 26
+      }
+    },
+    {
+      "id": "P30-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文 Section VI 两子系统不匹配非线性互联对象的数值仿真设置与结果，下列关于神经网络规模、采样配置以及收敛性能的定量描述中，完全符合原文的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "评判网络与执行网络神经元数分别为 $N_{ci} = 6$ 与 $N_{ai} = 8$，每次迭代采集 $N_i = 14$ 组数据，采样间隔 $T = 0.2\\,\\mathrm{s}$，权值在 10 次迭代后收敛"
+        },
+        {
+          "key": "B",
+          "text": "两个子系统均选择相同的不全为 $0$ 的评判初始权值与全为 $0$ 的执行初始权值，初始状态均为 $x_{10} = x_{20} = [1, -1]^T$"
+        },
+        {
+          "key": "C",
+          "text": "评判网络含 $N_{ci} = 8$ 个偶次多项式基函数，执行网络含 $N_{ai} = 6$ 个奇次多项式基函数，采样点数取 $N_i = 20$、采样间隔 $T = 0.1\\,\\mathrm{s}$，权值每 $2\\,\\mathrm{s}$ 更新一次并在 5 次迭代后收敛"
+        },
+        {
+          "key": "D",
+          "text": "辅助子系统代价函数具体化为 $J_i(x_{i0}) = \\int_0^\\infty \\mathrm{e}^{-0.5(\\tau-t)}(3\\|x_i\\|^2 + u_i^T u_i + 0.1 v_i^T v_i)\\,\\mathrm{d}\\tau$，未施加任何探测信号"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 4 页 Section VI 明确给出：评判网络激活函数 $\\Phi_{ci} = [x_{i1}^2, x_{i1}x_{i2}, x_{i2}^2, x_{i1}^4, x_{i1}^3x_{i2}, x_{i1}^2x_{i2}^2, x_{i1}x_{i2}^3, x_{i2}^4]^T$，共 $N_{ci} = 8$ 项；执行网络激活函数 $\\Phi_{ai} = [x_{i1}, x_{i2}, x_{i1}^3, x_{i1}^2x_{i2}, x_{i1}x_{i2}^2, x_{i2}^3]^T$，共 $N_{ai} = 6$ 项。由 $m_i = l_i = 1$ 得 Remark 5 最小数据量 $N_i = N_{ci} + (m_i + l_i)N_{ai} = 8 + 2 \\times 6 = 20$。学习过程加入探测信号 $e_i(t) = 0.1\\sin(2\\pi t) + 0.1\\sin(2\\pi t)$，时间间隔选为 $T = 0.1\\,\\mathrm{s}$，每次 LS 求解使用 20 组数据，因此权值每 $20 \\times 0.1\\,\\mathrm{s} = 2\\,\\mathrm{s}$ 更新一次，Figs. 1 与 2 显示权值在 5 次迭代后收敛，Figs. 3 与 4 展示了两子系统状态的收敛响应曲线。选项 A 的维度、采样间隔与迭代次数全部有误；选项 B 颠倒了评判与执行网络初值设置，原文中评判初值全为 $0$，执行初值为 $w_{a10} = [0.5,\\dots,0.5]^T$ 与 $w_{a20} = [-0.5,\\dots,-0.5]^T$，初态为 $x_{10} = [0.5,-0.5]^T$ 与 $x_{20} = [1,-1]^T$；选项 D 混淆了 $\\lambda_i = 0.1$、$\\rho_i = 0.5$ 与 $1 + k_i = 4$ 的系数值，且忽略了探测信号。",
+      "keyTakeaway": "仿真中的 $N_i = 20$ 与 $2\\,\\mathrm{s}$ 更新周期分别由 Remark 5 的维度公式 $8 + (1+1)\\times 6 = 20$ 和 $N_i T = 20 \\times 0.1\\,\\mathrm{s} = 2\\,\\mathrm{s}$ 精确决定，5 次迭代即实现双网络权值收敛。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section VI · NN Settings and Convergence Results",
+        "verbatimQuote": "The initial states are set as x10 = [0.5, −0.5]T and x20 = [1, −1]T. In the learning process, the probing signal ei(t) = 0.1sin(2πt)+0.1sin(2πt) is added and the time interval is chosen as T = 0.1s. Observing that the LS problem is addressed with 20 samples, the evolutions of weights are illustrated in Figs. 1 and 2, which show the weights are updated every 2s and they are convergent after five iterations. Besides, the state response curves of the system (21) are displayed in Figs. 3 and 4.",
+        "highlightAnchors": [
+          "The initial states are set as",
+          "weights are updated every",
+          "state response curves of the system"
+        ],
+        "highlightKeywords": [
+          "T = 0.1s",
+          "20 samples",
+          "updated every 2s and they are convergent after five iterations"
+        ],
+        "image": "evidence/P30/P30-Q17.webp",
+        "fullPageImage": "pages/P30/p04.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P30-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对论文 Section VI 的两子系统不匹配非线性互联对象式 21，请完成以下全部定量核算与理论核验：1. 写出两个子系统的精确动力学方程与互联函数 $Z_1(x), Z_2(x)$，并检验 Assumption 2 的正交条件与列满秩条件；2. 结合文中所选参数 $\\theta_i(\\|x_i\\|) = \\|x_i\\|$、$\\mu_{11} = \\mu_{12} = 1$、$\\mu_{21} = \\mu_{22} = 0.3$ 以及 $k_i = 3$，定量校核互联项上界并利用 Schur 补检验 Theorem 1 分块矩阵 $\\mathcal{B}$ 的正定性；3. 依据 $\\lambda_i = 0.1, p_i = 1, \\rho_i = 0.5, k_i = 3, Q_i = I_2$ 推导出具体代价函数表达式，并校核 Remark 5 的最小采样数 $N_i$ 与权值更新周期及 Figs. 1 至 4 展示的仿真结果。",
+      "answer": "两子系统输入与不匹配矩阵满足 $g_1^T h_1 = [0,-0.4][0.1,0]^T = 0$、$g_2^T h_2 = [0,-0.1][0.1,0]^T = 0$ 且均列满秩，满足 Assumption 2。对分块矩阵 $\\mathcal{B}$，计算得 $\\mu^T\\mu = \\begin{bmatrix} 1.09 & 1.09 \\\\ 1.09 & 1.09 \\end{bmatrix}$，最大特征值为 $2.18 < 3 = k_i$，故 $K - \\mu^T\\mu > 0$ 且 $\\mathcal{B} > 0$。代入代价参数得 $J_i(x_{i0}) = \\int_0^\\infty \\mathrm{e}^{-0.1(\\tau-t)}(4\\|x_i\\|^2 + u_i^T u_i + 0.5 v_i^T v_i)\\,\\mathrm{d}\\tau$。由 $N_{ci}=8, N_{ai}=6, m_i=l_i=1$ 得 $N_i = 8 + 2\\times 6 = 20$，结合 $T = 0.1\\,\\mathrm{s}$ 得更新周期 $2\\,\\mathrm{s}$，Figs. 1 至 4 验证权值 5 次迭代收敛且两子系统状态趋于稳定。",
+      "explanation": "步骤 1：两子系统动力学模型与 Assumption 2 核验。\n论文式 21 给出两个二维不匹配非线性子系统，$x_1 = [x_{11}, x_{12}]^T \\in \\mathbb{R}^2$，$x_2 = [x_{21}, x_{22}]^T \\in \\mathbb{R}^2$，$u_1, u_2 \\in \\mathbb{R}$：\n$$\\dot{x}_1 = \\begin{bmatrix} -0.4x_{11} + x_{12}(1 + 0.4x_{12}^2) \\\\ -0.6(x_{11} + x_{12}) + 0.2x_{12}(1 - 0.3x_{12}^2) \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ -0.4 \\end{bmatrix} u_1(x_1) + \\begin{bmatrix} 0.1 \\\\ 0 \\end{bmatrix} Z_1(x)$$\n$$\\dot{x}_2 = \\begin{bmatrix} -x_{21} + x_{22} \\\\ -0.5(x_{21} + x_{22}) + 0.5x_{22}\\sin x_{21}^2 \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ -0.1 \\end{bmatrix} u_2(x_2) + \\begin{bmatrix} 0.1 \\\\ 0 \\end{bmatrix} Z_2(x)$$\n不匹配互联函数分别为：\n$$Z_1(x) = (x_{11} + x_{22})\\sin x_{12}^2 \\cos(0.5x_{21}), \\qquad Z_2(x) = 0.5(x_{12} + x_{22})\\cos(\\mathrm{e}^{x_{21}^2})$$\n校核 Assumption 2：这里 $n_i = 2, m_i = 1, l_i = 1$，$g_1 = [0, -0.4]^T$ 与 $g_2 = [0, -0.1]^T$ 均为元素不全为 $0$ 的列向量，故均具有列满秩 $1$ 且满足常值上界 $\\|g_1\\| = 0.4$、$\\|g_2\\| = 0.1$、$\\|h_1\\| = \\|h_2\\| = 0.1$；同时 $g_i \\neq h_i$ 满足不匹配要求，且正交积：\n$$g_1^T h_1 = \\begin{bmatrix} 0 & -0.4 \\end{bmatrix}\\begin{bmatrix} 0.1 \\\\ 0 \\end{bmatrix} = 0, \\qquad g_2^T h_2 = \\begin{bmatrix} 0 & -0.1 \\end{bmatrix}\\begin{bmatrix} 0.1 \\\\ 0 \\end{bmatrix} = 0$$\n因此 Assumption 2 严格成立。\n\n步骤 2：Assumption 1 上界与 Theorem 1 矩阵 $\\mathcal{B}$ 正定性校核。\n取 $\\theta_1(\\|x_1\\|) = \\|x_1\\|$、$\\theta_2(\\|x_2\\|) = \\|x_2\\|$。\n- 对 $Z_1(x)$：因 $|\\sin x_{12}^2| \\le 1$ 且 $|\\cos(0.5x_{21})| \\le 1$，有 $|Z_1(x)| \\le |x_{11}| + |x_{22}| \\le \\|x_1\\| + \\|x_2\\|$，故 $\\mu_{11} = \\mu_{12} = 1$ 全局严格成立。\n- 对 $Z_2(x)$：全局上界为 $|Z_2(x)| \\le 0.5(|x_{12}| + |x_{22}|)|\\cos(\\mathrm{e}^{x_{21}^2})| \\le 0.5(\\|x_1\\| + \\|x_2\\|)$，论文在实际仿真运行域内选取 $\\mu_{21} = \\mu_{22} = 0.3$。\n下面按论文所选 $\\mu = \\begin{bmatrix} 1 & 1 \\\\ 0.3 & 0.3 \\end{bmatrix}$ 与 $K = \\operatorname{diag}\\{3, 3\\}$ 校核 Schur 补 $K - \\mu^T\\mu$：\n$$\\mu^T\\mu = \\begin{bmatrix} 1 & 0.3 \\\\ 1 & 0.3 \\end{bmatrix}\\begin{bmatrix} 1 & 1 \\\\ 0.3 & 0.3 \\end{bmatrix} = \\begin{bmatrix} 1.09 & 1.09 \\\\ 1.09 & 1.09 \\end{bmatrix}$$\n该秩 $1$ 对称阵的两个特征值为 $0$ 与 $2.18$，于是 $K - \\mu^T\\mu$ 的特征值为 $3 - 0 = 3 > 0$ 与 $3 - 2.18 = 0.82 > 0$，严格正定，从而 $\\mathcal{B} = \\begin{bmatrix} K & \\mu^T \\\\ \\mu & I_2 \\end{bmatrix} > 0$。即便取保守全局系数 $\\mu_{21} = \\mu_{22} = 0.5$，$\\mu^T\\mu$ 的最大特征值为 $2(1^2 + 0.5^2) = 2.5 < 3$，$K - \\mu^T\\mu$ 仍然严格正定，充分验证了 $k_i = 3 \\ge k_i^*$ 满足 Theorem 1 条件。\n\n步骤 3：代价函数具体化与神经网络采样周期及结果分析。\n将 $\\lambda_i = 0.1$、$p_i = 1$、$\\rho_i = 0.5$、$k_i = 3$、$Q_i = I_2$ 以及 $\\theta_i(\\|x_i\\|) = \\|x_i\\|$ 代入式 4 与式 5：\n$$U_i(x_i, \\eta_i) = x_i^T I_2 x_i + 1 \\cdot u_i^T u_i + 0.5 \\cdot v_i^T v_i + 3\\|x_i\\|^2 = 4\\|x_i\\|^2 + u_i^T u_i + 0.5v_i^T v_i$$\n故两个辅助子系统的具体代价函数为：\n$$J_i(x_{i0}) = \\int_0^\\infty \\mathrm{e}^{-0.1(\\tau - t)}\\left(4\\|x_i\\|^2 + u_i^T u_i + 0.5v_i^T v_i\\right)\\mathrm{d}\\tau, \\quad i = 1, 2$$\n在数据驱动 I-PI 实现中，选取 $N_{ci} = 8$ 维偶次多项式评判基与 $N_{ai} = 6$ 维奇次多项式执行基，由 Remark 5 秩条件所需最小数据点数为：\n$$N_i = N_{ci} + (m_i + l_i)N_{ai} = 8 + (1 + 1) \\times 6 = 20$$\n结合采样时间间隔 $T = 0.1\\,\\mathrm{s}$，每采集 $20$ 组积分区间数据耗时 $N_i T = 20 \\times 0.1\\,\\mathrm{s} = 2\\,\\mathrm{s}$，即权值每 $2\\,\\mathrm{s}$ 执行一次 LS 闭式更新。从初始状态 $x_{10} = [0.5, -0.5]^T$ 与 $x_{20} = [1, -1]^T$ 出发，在探测信号 $e_i(t) = 0.1\\sin(2\\pi t) + 0.1\\sin(2\\pi t)$ 激励下，Figs. 1 与 2 表明两子系统的评判网络与执行网络权值在 $5$ 次迭代即 $10\\,\\mathrm{s}$ 后实现稳定收敛，Figs. 3 与 4 显示两子系统状态轨迹顺利收敛至平衡点邻域，全面验证了所提无模型分散最优神经控制算法的有效性。",
+      "keyTakeaway": "通过对式 21 开展正交检验、Schur 补特征值核算、代价函数展开以及 $N_i = 20$ 满秩采样与 $2\\,\\mathrm{s}$ 更新周期验算，可将 Section III 至 V 的全部理论公式与仿真设置一一闭环印证。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section VI · Verification of Assumptions and Cost Function",
+        "verbatimQuote": "Herein, we select θ1(∥x1∥) = ||x1||, θ2(∥x2∥) = ||x2||, μ11 = μ12 = 1, and μ21 = μ22 = 0.3 to satisfy Assumption 1. Additionally, gT i (xi(t))hi(xi(t)) = 0 with i = 1, 2 in (21), which makes Assumption 2 hold. To derive the optimal decentralized neurocontroller for auxiliary subsystems 1 and 2, we choose λi = 0.1, pi = 1, ρi = 0.5, ki = 3, and Qi = I2 with i = 1, 2. Consequently, the cost functions for auxiliary subsystems 1 and 2 are expressed as",
+        "highlightAnchors": [
+          "derive the optimal decentralized neurocontroller for auxiliary",
+          "the cost functions for auxiliary subsystems"
+        ],
+        "highlightKeywords": [
+          "satisfy Assumption 1",
+          "makes Assumption 2 hold",
+          "optimal decentralized neurocontroller"
+        ],
+        "image": "evidence/P30/P30-Q18.webp",
+        "fullPageImage": "pages/P30/p04.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P30-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文 Section VII Conclusion 的总结陈述，关于该研究在模型转化、稳定性保障、在线无模型求解与仿真验证方面的最终结论，下列哪一项与原文完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "通过引入无折扣代价函数证明了不匹配互联系统状态达到全局有限时间渐近稳定"
+        },
+        {
+          "key": "B",
+          "text": "第一步将不匹配子系统转化为增广形式的辅助子系统，引入折扣代价函数证明系统状态满足 UUB 稳定，随后利用采集数据在完全未知系统动力学下同步求得最优值函数与最优控制策略，并在执行评判框架下通过仿真验证了理论与算法的可用性"
+        },
+        {
+          "key": "C",
+          "text": "仅采用单评判神经网络即可在完全未知系统动力学下完成分散最优控制，无需执行网络参与"
+        },
+        {
+          "key": "D",
+          "text": "该方法仅针对离散时间匹配互联线性系统有效，且求解过程要求内部动力学矩阵完全已知"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 5 页 Section VII 简明概括了全篇四个递进成果：第一，针对含不匹配互联的连续时间非线性大系统，提出了数据驱动积分强化学习 IRL 分散最优控制方法，并将不匹配子系统转化为增广形式的辅助子系统；第二，引入折扣代价函数证明了系统状态能够保证 UUB 稳定性；第三，利用在线采集的数据，在系统动力学完全未知的条件下同时推导出最优值函数与最优控制策略；第四，在执行评判框架下，通过数值仿真算例验证了所建立理论与算法的可用性。选项 A 将折扣代价与 UUB 稳定误改写为无折扣与有限时间渐近稳定；选项 C 错把执行评判双网络结构说成单评判结构；选项 D 将连续时间非线性不匹配完全未知系统错写为离散时间线性匹配已知系统。",
+      "keyTakeaway": "Section VII 完整闭环了增广辅助转化、折扣代价 UUB 稳定、无模型同步求解以及执行评判仿真验证四大核心结论。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section VII · Conclusion",
+        "verbatimQuote": "In this brief, a data-based IRL approach is developed to devise decentralized optimal controllers for nonlinear CT large-scale interconnected systems with mismatched interconnections. First, the mismatched subsystems are converted to the auxiliary subsystems in the augmented form. Moreover, a discounted cost function is introduced to prove that the UUB stability can be guaranteed for the system’s state. Then, utilizing the collected data, we can derive the optimal value function and the optimal control policy simultaneously with the completely unknown system dynamics.",
+        "highlightAnchors": [
+          "a data-based IRL approach is developed",
+          "to the auxiliary subsystems in the augmented form",
+          "with the completely unknown system dynamics"
+        ],
+        "highlightKeywords": [
+          "auxiliary subsystems in the augmented form",
+          "UUB stability",
+          "completely unknown system dynamics"
+        ],
+        "image": "evidence/P30/P30-Q19.webp",
+        "fullPageImage": "pages/P30/p05.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P30-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合论文 Section VII Conclusion 以及全文各章节显式给出的假设、引理与备注，系统总结该数据驱动积分策略迭代框架的主要研究结论，并逐条剖析其在理论前提与工程实现层面的五项客观约束及相应的后续研究拓展方向。",
+      "answer": "主要结论涵盖增广辅助系统转化、折扣代价函数保障状态 UUB 稳定、完全未知动力学下基于数据同步求解最优值函数与最优控制律以及执行评判数值仿真验证四方面。全文显式依赖的五项理论与实现约束分别是：1. Assumption 2 的严格正交条件 $g_i^T h_i = 0$ 与一致有界性；2. Assumption 1 的互联项已知函数形式上界约束式 2；3. Algorithm 1 与 Algorithm 2 均需要给定初始容许控制律 $\\eta_{i0}(x_i)$；4. Section IV-B 与 Remark 5 对持续探测信号 $e_i(t)$ 及每次迭代满秩采集至少 $N_i$ 组数据的要求；5. Lemma 1 唯一解证明依赖 $\\lambda_i = 0$ 前提，而 Theorem 1 代价函数实际采用 $\\lambda_i > 0$。针对上述五项约束，后续可围绕非正交广义不匹配系统、无初始容许控制值迭代、事件触发或经验回放降采样以及带折扣因子积分方程严格唯一性与闭环 NN 近似误差联合稳定性分析展开深入研究。",
+      "explanation": "步骤 1：Section VII 总结的四项核心结论。\n1. 模型转化结论：面向含不匹配互联项的连续时间非线性大系统，通过构造增广形式的辅助子系统，将耦合不匹配控制问题解耦为若干标称子系统最优控制问题。\n2. 稳定性结论：通过引入带折扣因子的代价函数并合理选择增益参数，从 Lyapunov 理论上证明了原不匹配互联系统状态满足一致最终有界 UUB 稳定。\n3. 无模型同步求解结论：依托数据驱动积分强化学习 IRL、注入探测信号与最小二乘法，在系统内部动力学与输入矩阵完全未知的情况下，仅凭采集数据即可同步求得最优值函数与最优控制策略。\n4. 仿真验证结论：在执行评判神经网络框架下完成了两子系统不匹配非线性算例验证，证实了所提理论与算法的可用性与权值收敛效果。\n\n步骤 2：基于全文显式条件剖析五项理论与工程约束及对应未来方向。\n论文作为 TCAS-II 短文在 Section VII 中保持高度凝练，未单列未来工作小节，但全文各节明确写出的假设、引理与备注客观标定了该框架的五项技术前提与待拓展问题：\n1. 正交结构约束：Assumption 2 要求 $g_i^T(x_i)h_i(x_i) = 0$ 才使伪逆项 $g_i^+(x_i)h_i(x_i) = 0$ 消失。对于一般非正交不匹配系统，$(I_{n_i} - g_i g_i^+)h_i$ 仍依赖输入矩阵 $g_i$，后续需研究无需正交条件且仍能无模型实现的广义不匹配增广变换。\n2. 互联上界前置依赖：Assumption 1 要求互联项满足已知半正定函数 $\\theta_j(\\|x_j\\|)$ 与系数 $\\mu_{ij}$ 给出的上界式 2，且代价函数中显式包含 $k_i\\theta_i^2(\\|x_i\\|)$。如何在互联上界函数未知或无界如文献 [15] 场景下与无模型 I-PI 结合，是值得推进的方向。\n3. 初始容许控制律要求：Algorithm 1 与 Algorithm 2 第 1 步均要求提供初始容许控制律 $\\eta_{i0}(x_i)$，这在动力学完全未知的大系统中较难获取。结合 Section I 提及的文献 [16] 思路，发展无需初始容许控制的积分值迭代或并行学习无模型分散算法具有重要工程价值。\n4. 探测信号激励与满秩采样负担：Algorithm 2 依赖外加连续探测信号 $e_i(t)$，且 Remark 5 要求每次迭代满足 $\\operatorname{rank}(\\psi_i[k]) = N_{ci} + (m_i+l_i)N_{ai} = N_i$，当子系统维度或基函数数量增加时所需采样点与最小二乘求逆维度上升较快。后续可引入经验回放、事件触发更新或分布式降维近似以降低在线激励与计算开销。\n5. 折扣唯一性与神经网络近似误差耦合分析：Lemma 1 的反证唯一性结论明确建立在 $\\lambda_i = 0$ 前提下，而实际代价函数式 4 与仿真中均采用 $\\lambda_i > 0$；此外，Theorem 1 针对理想最优解 $u_i^*$ 给出了 UUB 证明，尚未将 Section V 中评判与执行网络逼近误差 $\\xi_{cij}$、$\\xi_{aij}$ 纳入闭环联合 Lyapunov 稳定性分析。完善带折扣因子积分方程的严格唯一性理论，并建立考虑 NN 逼近误差与权值估计误差的闭环联合 UUB 甚至渐近稳定性证明，是该方向的重要理论延伸。",
+      "keyTakeaway": "在准确把握 Section VII 四项核心结论的基础上，对照正交性、互联上界、初始容许控制、满秩采样及折扣唯一性与 NN 闭环误差分析五条主线，可以清晰定位该论文的技术坐标与后续研究切入点。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section VII · Conclusion Summary",
+        "verbatimQuote": "Moreover, a discounted cost function is introduced to prove that the UUB stability can be guaranteed for the system’s state. Then, utilizing the collected data, we can derive the optimal value function and the optimal control policy simultaneously with the completely unknown system dynamics. Under the actor-critic framework, the simulation example verifies the availability of the developed theories and algorithms.",
+        "highlightAnchors": [
+          "a discounted cost function is introduced to prove",
+          "derive the optimal value function and the optimal",
+          "availability of the developed theories and algorithms"
+        ],
+        "highlightKeywords": [
+          "discounted cost function",
+          "optimal value function and the optimal control policy simultaneously",
+          "actor-critic framework"
+        ],
+        "image": "evidence/P30/P30-Q20.webp",
+        "fullPageImage": "pages/P30/p05.webp",
+        "highlightLines": 7
+      }
+    }
+  ]
+}

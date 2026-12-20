@@ -1,0 +1,873 @@
+{
+  "paperId": "P29",
+  "code": "P29",
+  "order": 29,
+  "title": "H∞ Control for Interconnected Systems With Unknown System Dynamics: A Two-Stage Reinforcement Learning Method",
+  "titleZh": "未知系统动态互联系统的 H∞ 控制：两阶段强化学习方法",
+  "authors": "Jinxu Liu, Hao Shen, Jing Wang, Jinde Cao, and Leszek Rutkowski",
+  "year": 2025,
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "venueShort": "T-ASE",
+  "volIssuePages": "Vol. 22, pp. 6388-6397, 2025",
+  "doi": "10.1109/TASE.2024.3444463",
+  "url": "https://ieeexplore.ieee.org/document/10643486/",
+  "pdfFilename": "29 Liu et al. - 2025 - T-ASE - H-Infinity Control for Interconnected Systems With Unknown Dynamics Two-Stage RL.pdf",
+  "pageCount": 10,
+  "tags": [
+    "线性互联系统",
+    "两阶段强化学习",
+    "同伦迭代",
+    "策略迭代",
+    "H∞控制与博弈黎卡提方程",
+    "异策略无模型学习"
+  ],
+  "summaryZh": "该论文研究具有未知系统动态且初始开环不稳定的线性互联系统最优控制问题，提出一种结合同伦迭代与策略迭代的两阶段强化学习方法。该方案通过预补偿重构将子系统间的状态耦合转化为虚拟互联输入，并在 $H_\\infty$ 控制与二人零和博弈框架下将最优控制问题转化为求解博弈代数黎卡提方程。在第一阶段，利用同伦迭代构造人工稳定系统并逐步衰减同伦参数以获得闭环稳定控制增益与互联增益，从而去除传统策略迭代对初始容许稳定策略的依赖；在第二阶段，将同伦参数置零并切换至策略迭代，在保证收敛速度与求解精度的前提下收敛至最优解。论文进一步提出无需系统矩阵的在线同伦参数设计准则与异策略最小二乘算法，严格证明了离线与在线两阶段方法的稳定性与最优收敛性，并在两机互联电力系统模型上验证了算法有效性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "传统互联系统最优控制依赖精确已知的系统动态，实际工程中难以获取或代价高昂",
+        "策略迭代收敛快、精度高但需要初始稳定策略；值迭代放宽了初始稳定策略要求但迭代次数多、收敛精度低",
+        "已有同伦迭代直接推广到线性互联系统时受互联项耦合影响，且未完整处理后续最优解迭代阶段",
+        "提出两阶段异策略强化学习框架，将互联系统最优控制转化为 $H_\\infty$ 框架下的博弈代数黎卡提方程求解并给出严格收敛证明"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P3",
+      "keyPoints": [
+        "第 $i$ 个线性互联子系统状态方程与符号定义：克罗内克积、$\\operatorname{vec}$、$\\operatorname{vecs}$、$\\operatorname{vecv}$、奇异值与摩尔-彭罗斯伪逆",
+        "利用预补偿技术定义 $D_{i,j} = -H_{i,j}\\bar{K}_j$ 与虚拟互联项 $w_j(t) = \\mu_j(t)$，重构为标准互联形式",
+        "构造无限时域 $H_\\infty$ 性能指标、扰动抑制水平 $\\gamma > \\gamma^*$、零和博弈鞍点不等式、定义 1 最优值函数以及博弈代数黎卡提方程",
+        "给出假设 1 即开环矩阵 $A_i$ 非赫尔维茨稳定，以及假设 2 即已知最大特征值实部非负上界 $\\lambda_{\\max}$"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P7",
+      "keyPoints": [
+        "离线两阶段算法 1：构造带同伦移位因子的人工稳定系统，按式 6 至式 8 迭代至同伦参数小于 0，再置零切换至策略迭代，注释 1 对比已有离线方法",
+        "在线确定同伦初值 $\\bar{\\beta}_i$：在 $s=0$ 时通过式 18 最小二乘求解 $\\hat{P}_i(0)$ 并检验正定对称性，结合发散递增序列式 19 实现无模型寻优",
+        "在线无模型步长准则式 21：仅用 $P_i(s)$、$K_i(s+1)$ 与 $L_{i,j}(s+1)$ 的奇异值确定 $\\alpha_i(s+1)$ 上界，消除对 $A_i, B_i, D_{i,j}$ 的依赖",
+        "异策略积分贝尔曼方程与统一最小二乘求解式 24 与式 25、在线两阶段算法 2 流程与分阶段激励策略，以及注释 2 对比优势"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P3-P7",
+      "keyPoints": [
+        "定理 1：证明离线同伦迭代每步特征值实部上界随累积因子严格下降，且矩阵有界时步长存在正下界以确保有限步镇定",
+        "定理 2：利用哈密顿函数单调性与比较原理证明策略迭代阶段满足值函数双向单调与鞍点不等式，等价于牛顿法并收敛至博弈代数黎卡提方程唯一最优解",
+        "引理 1：给出数据矩阵满列秩条件 $\\frac{n(n+1)}{2} + Nmn$，确保最小二乘方程存在唯一解",
+        "定理 3：借助辅助黎卡提解 $\\tilde{P}_i(s+1)$ 与奇异值矩阵不等式放缩，严格证明在线无模型同伦步长式 21 可保持每步闭环矩阵赫尔维茨稳定"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P7-P9",
+      "keyPoints": [
+        "两机互联电力系统非线性物理方程、表 1 全部 12 项物理参数及偏差状态线性化矩阵 $A_1, A_2, B_1, B_2, D_{12}, D_{21}$",
+        "探索噪声设计、零增益初值、权矩阵 $Q_i, R_i$ 与采样间隔 $0.01\\,\\mathrm{s}$ 设置",
+        "第 8 次迭代获得闭环稳定增益与左半平面极点，再经 22 次策略迭代共 30 次迭代精确收敛至离线最优解",
+        "表 2 定量对比策略迭代、值迭代与两阶段方法的初始稳定策略要求、迭代次数与收敛精度，图 2 至图 5 展示误差收敛与三时段状态轨迹"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P9",
+      "keyPoints": [
+        "总结两阶段强化学习在初始不稳定且动态未知线性互联系统上的无模型与无初始容许策略优势",
+        "分析线性定常假设、预设 $\\gamma > \\gamma^*$、满秩激励条件及第一阶段状态发散等工程限制",
+        "明确将算法拓展至拒绝服务攻击下的安全控制以及多智能体系统优化一致性问题，消除对初始容许控制策略的依赖"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P29-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 I 节系统回顾了策略迭代、值迭代以及已有同伦迭代三类强化学习方法在求解最优控制问题时的特性与不足。下列哪一项准确反映了第 I 节对这三类已有方法的对比结论？",
+      "options": [
+        {
+          "key": "A",
+          "text": "策略迭代虽然迭代速度慢且收敛精度低，但不要求系统提供初始稳定控制策略；值迭代需要初始稳定策略但迭代次数很少"
+        },
+        {
+          "key": "B",
+          "text": "策略迭代收敛快且精度高，但在不稳定系统上需要初始稳定控制策略；值迭代去除了初始稳定策略要求，却需要大量迭代次数而降低工程实用性；文献 31 的同伦算法在直接应用于线性互联系统时受互联项影响，且未充分考虑达到最优解的迭代过程"
+        },
+        {
+          "key": "C",
+          "text": "文献 31 提出的同伦迭代方法已经完全解决了未知动态线性互联系统的最优解迭代问题，只是缺少电力系统仿真验证"
+        },
+        {
+          "key": "D",
+          "text": "随机逼近值迭代能够在一个阶段内同时实现最低迭代次数与最高收敛精度，唯一缺陷是必须依赖已知系统动态矩阵"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 2 页第 I 节逐一分析了现有强化学习方法的瓶颈：第一，策略迭代具有迭代速度快和收敛精度高的优势，但在处理不稳定系统的最优控制问题时必须提供初始稳定控制策略，这在实际应用中是苛刻条件；第二，文献 30 基于随机逼近理论提出的值迭代放宽了初始稳定控制策略要求，但仍需要很高的迭代次数才能达到最优解，显著削弱了工程实用性；第三，文献 31 与文献 32 提出的同伦迭代方法通过从人工稳定系统逐步过渡到原系统来计算稳定控制策略，但文献 31 的同伦算法直接用于线性互联系统时会因互联项的存在而面临困难，并且没有充分考虑实现最优解所需的后续迭代过程。选项 A 将策略迭代与值迭代的优缺点完全颠倒；选项 C 与论文指出的文献 31 两点不足相悖；选项 D 歪曲了值迭代高迭代次数与低精度的特性。",
+      "keyTakeaway": "策略迭代依赖初始稳定策略、值迭代迭代次数过多、文献 31 同伦方法未解决互联耦合与后续寻优问题，这三点构成了提出两阶段强化学习的直接动因。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "Inspired by stochastic approximation theory, a stochastic approximation value iteration (VI) method was proposed in [30]. Compared to the PI method, the VI method relaxes the initial stable control policy requirement. However, the VI method still necessitates a high number of iterations to achieve the optimal solution, which significantly diminishes its practicality in engineering applications. Subsequently, the authors proposed a homotopy-based iteration method in [31] and [32], which calculates a stable control policy by progressively transitioning from an artificially stable system to the original system. Nonetheless, the homotopy algorithm detailed in [31] faces challenges when applied directly to the OCP of linear interconnected systems.",
+        "highlightAnchors": [
+          "Compared to the PI method, the VI method",
+          "necessitates a high number of iterations to achieve",
+          "progressively transitioning from an artificially stable system"
+        ],
+        "highlightKeywords": [
+          "relaxes the initial stable control policy requirement",
+          "high number of iterations",
+          "progressively transitioning from an artificially stable system"
+        ],
+        "image": "evidence/P29/P29-Q01.webp",
+        "fullPageImage": "pages/P29/p02.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P29-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 I 节引言内容，系统阐述未知动态线性互联系统最优控制面临的两大核心障碍，并完整归纳论文明确提出的两项主要贡献及其背后的技术路线。",
+      "answer": "两大核心障碍分别为：一是传统互联系统控制与滤波研究均依赖精确已知的系统动态矩阵，实际工业环境中难以准确获取或建模代价高昂；二是现有策略迭代在不稳定系统上依赖初始容许稳定策略，值迭代迭代次数过多且收敛精度不足，而已有同伦迭代受互联耦合制约且未完整衔接最优解求解阶段。两项主要贡献分别为：一、提出面向未知动态互联系统的两阶段强化学习控制方法，第一阶段利用同伦迭代获取闭环稳定控制增益与互联增益以去除初始容许策略要求，第二阶段切换为策略迭代求取最优解以保证收敛速度与精度；二、所设计在线算法属于异策略方法，学习阶段无需与被控过程反复交互，同时在 $H_\\infty$ 控制框架下将互联系统最优控制问题转化为求解博弈代数黎卡提方程并给出严格的收敛性证明。",
+      "explanation": "第一步，梳理研究背景与核心障碍。现代电力系统、交通网络和空间互联系统通常由大量分布耦合的局部子系统构成。引言指出，文献 11 的分布式子空间辨识和文献 12 在拒绝服务攻击下的分布式 $H_\\infty$ 滤波等已有互联系统研究均以系统动态完全已知为前提，在真实环境中难以实现。进入强化学习领域后，仍存在两类交织的障碍：\n1. 动态未知障碍：直接依赖精确状态矩阵 $A_i$、输入矩阵 $B_i$ 与互联矩阵 $H_{i,j}$ 的传统最优控制方法无法在模型未知时直接实施，而简单套用在线方法又面临数据利用效率问题。\n2. 初始稳定性与收敛效率矛盾：文献 27 至 29 发展的策略迭代方法虽具备较快迭代速度与较高收敛精度，但必须预设初始稳定控制策略；文献 30 的随机逼近值迭代虽取消了初始稳定策略要求，却需极多迭代步数，收敛精度偏低；文献 31 的同伦方法虽能从人工稳定系统过渡到原系统，却未解决互联项耦合与后续收敛至最优解的完整迭代设计。\n\n第二步，完整归纳论文第 2 页列出的两项核心贡献：\n1. 两阶段强化学习控制架构：针对未知系统动态的线性互联系统，论文提出两阶段方法以同时消除对系统动态知识与初始容许控制策略的双重依赖。第一阶段采用同伦迭代技术，在互联项存在条件下逐步演化出使闭环稳定的控制增益与互联增益；第二阶段以此稳定增益为初值转入策略迭代，继承策略迭代的高收敛速度与高收敛精度。\n2. 异策略在线算法与 $H_\\infty$ 博弈黎卡提转化：在线算法采用异策略机制，在学习阶段利用采集到的输入与状态数据完成离线式参数更新，不需要在每次迭代中与实际被控对象反复交互；同时，为克服互联项对各子系统性能的干扰，在 $H_\\infty$ 控制框架下将线性互联系统的最优控制问题转化为求解博弈代数黎卡提方程，并从数学上严格证明了迭代序列向最优解的收敛性。",
+      "keyTakeaway": "两阶段架构将同伦迭代的免初始稳定策略能力与策略迭代的高速高精度收敛结合，再借助异策略数据驱动机制与 $H_\\infty$ 博弈黎卡提方程转化，同步解决动态未知、初始不稳定与互联耦合三类难题。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Main Contributions",
+        "verbatimQuote": "This paper introduces a two-stage RL control method for interconnected systems with unknown system dynamics. This method overcomes the dependence of traditional methods on the dynamics knowledge and an initial admissible control policy of interconnected systems. The first stage uses the homotopy-based iteration technique to obtain the closed-loop stable control and interconnection gain. Then, in the second stage, PI is used to solve the optimal solution, which ensures its convergence speed and accuracy. 2) The designed online algorithm is the result of an off-policy approach that does not require repeated interactions with controlled processes during the learning phase.",
+        "highlightAnchors": [
+          "overcomes the dependence of traditional methods on",
+          "homotopy-based iteration technique to obtain the closed-loop",
+          "does not require repeated interactions with controlled processes"
+        ],
+        "highlightKeywords": [
+          "homotopy-based iteration technique",
+          "ensures its convergence speed and accuracy",
+          "off-policy approach"
+        ],
+        "image": "evidence/P29/P29-Q02.webp",
+        "fullPageImage": "pages/P29/p02.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P29-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 II 节问题建模及第 2 页符号说明中，关于由原始互联子系统式 1 重构为式 2 的预补偿变换，以及对称矩阵向量化算子 $\\operatorname{vecs}(T)$ 与二次型向量算子 $\\operatorname{vecv}(t_\\rho)$ 的定义，下列哪一项完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "定义 $D_{i,j} = H_{i,j} K_j$ 且 $w_j(t) = x_j(t)$，并将 $\\operatorname{vecs}(T)$ 中所有非对角元素保持系数 1 不变，维数为 $m^2$"
+        },
+        {
+          "key": "B",
+          "text": "控制策略设为 $\\mu_i(t) = -K_i x_i(t)$，利用文献 33 的预补偿技术定义 $D_{i,j} = -H_{i,j}\\bar{K}_j$ 与虚拟互联项 $w_j(t) = \\mu_j(t) \\in \\mathbb{R}^m$，其中 $\\bar{K}_j$ 为伪逆；对称阵算子 $\\operatorname{vecs}(T) \\in \\mathbb{R}^{\\frac{1}{2}m(m+1)}$ 对非对角元素乘以因子 2，并与 $\\operatorname{vecv}(t_\\rho) \\in \\mathbb{R}^{\\frac{1}{2}m(m+1)}$ 配套使用"
+        },
+        {
+          "key": "C",
+          "text": "定义 $D_{i,j} = -H_{i,j} B_j^T$ 且 $w_j(t) = \\mu_i(t)$，而 $\\operatorname{vecv}(t_\\rho)$ 将非对角交叉乘积项乘以因子 2 以匹配未加权的 $\\operatorname{vecs}(T)$"
+        },
+        {
+          "key": "D",
+          "text": "重构后的式 2 不再包含对其他子系统 $j \\neq i$ 的求和项，而是仅保留局部输入 $B_i \\mu_i(t)$ 与自身状态反馈"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 2 页第 II 节给出第 $i$ 个线性互联子系统式 1 为 $\\dot{x}_i(t) = A_i x_i(t) + B_i \\mu_i(t) + \\sum_{j=1, j\\neq i}^N H_{i,j} x_j(t)$，其中 $x_i(t), x_j(t) \\in \\mathbb{R}^n$，$\\mu_i(t) \\in \\mathbb{R}^m$。论文将反馈控制策略写为 $\\mu_i(t) = -K_i x_i(t)$，采用文献 33 的预补偿技术定义 $D_{i,j} = -H_{i,j}\\bar{K}_j$，将互联项写为虚拟控制形式 $w_j(t) = \\mu_j(t) \\in \\mathbb{R}^m$，由此把式 1 重构为式 2，即 $\\dot{x}_i(t) = A_i x_i(t) + B_i \\mu_i(t) + \\sum_{j=1, j\\neq i}^N D_{i,j} w_j(t)$。在符号说明部分，对称矩阵 $T$ 的向量化定义为 $\\operatorname{vecs}(T) = [t_{1,1}, 2t_{1,2}, \\dots, 2t_{1,m}, t_{2,2}, 2t_{2,3}, \\dots, 2t_{m-1,m}, t_{m,m}]^T \\in \\mathbb{R}^{\\frac{1}{2}m(m+1)}$，其中非对角元带有系数 2；相应地，向量 $t_\\rho \\in \\mathbb{R}^m$ 的二次基向量定义为 $\\operatorname{vecv}(t_\\rho) = [t_{\\rho,1}^2, t_{\\rho,1}t_{\\rho,2}, \\dots, t_{\\rho,1}t_{\\rho,m}, t_{\\rho,2}^2, \\dots, t_{\\rho,m}^2]^T \\in \\mathbb{R}^{\\frac{1}{2}m(m+1)}$，使二次型恰好满足 $t_\\rho^T T t_\\rho = (\\operatorname{vecv}(t_\\rho))^T \\operatorname{vecs}(T)$。选项 A、C、D 均与原文矩阵定义或因子位置不符。",
+      "keyTakeaway": "预补偿通过 $D_{i,j} = -H_{i,j}\\bar{K}_j$ 与 $w_j(t)=\\mu_j(t)$ 把状态耦合重写为干扰型虚拟输入，而 $\\operatorname{vecs}$ 的非对角倍乘因子 2 与 $\\operatorname{vecv}$ 的无系数交叉项相乘直接构成二次型展开。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Problem Formulation",
+        "verbatimQuote": "where xi(t) ∈ Rn denotes the ith system state, x j(t) ∈ Rn denotes the jth system state, μi(t) ∈ Rm indicates the control input, i, j ∈ {1, 2, 3, . . . , N}, i ≠ j and N represents the total number of interconnected systems. Besides, Ai ∈ Rn×n, Bi ∈ Rn×m and Hi, j ∈ Rn×n are constant matrices. The control policy is defined as μi(t) = −Kixi(t). Utilizing the pre-compensation technology from [33], the working feedback control is considered as a reconstructed dynamic with the virtual control.",
+        "highlightAnchors": [
+          "denotes the ith system state",
+          "Utilizing the pre-compensation technology from",
+          "considered as a reconstructed dynamic with the virtual control"
+        ],
+        "highlightKeywords": [
+          "pre-compensation technology",
+          "reconstructed dynamic with the virtual control"
+        ],
+        "image": "evidence/P29/P29-Q03.webp",
+        "fullPageImage": "pages/P29/p02.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P29-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 II 节的无限时域 $H_\\infty$ 性能指标、扰动抑制水平 $\\gamma$、鞍点不等式 3 以及第 III-A 节的假设 1 与假设 2，下列哪一项表述准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "性能指标对互联项 $w_j(\\tau)$ 取正号加权 $+\\gamma^2 \\sum_{j\\neq i} w_j^T w_j$，且要求预设的 $\\gamma$ 满足 $0 < \\gamma < \\gamma^*$"
+        },
+        {
+          "key": "B",
+          "text": "在鞍点不等式 3 中，最优控制 $\\mu_i^*(t)$ 使性能指标 $J$ 最大化，而最坏互联项 $w_j^*(t)$ 使性能指标 $J$ 最小化"
+        },
+        {
+          "key": "C",
+          "text": "性能指标含负向惩罚项 $-\\gamma^2 \\sum_{j\\neq i} w_j^T w_j$，论文假定预设 $\\gamma > \\gamma^*$ 以保证系统 2 的 $L_2$ 增益有界或衰减；鞍点满足 $J(x_i, \\mu_i, \\sum w_j^*) \\ge J(x_i, \\mu_i^*, \\sum w_j^*) \\ge J(x_i, \\mu_i^*, \\sum w_j)$；假设 1 指出 $A_i$ 非赫尔维茨稳定，假设 2 给出 $\\lambda_{\\max} = \\max(\\max_u(\\operatorname{Re}(\\lambda_u(A_i))), 0)$"
+        },
+        {
+          "key": "D",
+          "text": "假设 1 要求系统矩阵 $A_i$ 严格赫尔维茨稳定，假设 2 定义 $\\lambda_{\\max}$ 为 $A_i$ 所有特征值虚部的最小值"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 2 至第 3 页定义了无限时域 $H_\\infty$ 性能指标 $J(x_i(t), \\mu_i(t), \\sum_{j=1, j\\neq i}^N w_j(t)) = \\int_t^\\infty [x_i^T Q_i x_i + \\mu_i^T R_i \\mu_i - \\gamma^2 \\sum_{j=1, j\\neq i}^N w_j^T w_j]\\,\\mathrm{d}\\tau$。依据文献 34，当预设扰动抑制水平满足 $\\gamma > \\gamma^* > 0$ 时，重构系统 2 的 $L_2$ 增益有界或得到衰减。在二人零和博弈框架下，控制器 $\\mu_i$ 旨在最小化代价 $J$，最坏情况互联项 $w_j$ 旨在最大化代价 $J$，因此鞍点满足式 3 的不等式链 $J(x_i, \\mu_i, \\sum w_j^*) \\ge J(x_i, \\mu_i^*, \\sum w_j^*) \\ge J(x_i, \\mu_i^*, \\sum w_j)$。在第 III-A 节中，假设 1 明确开环系统矩阵 $A_i$ 不是赫尔维茨稳定的；假设 2 设定已知常数 $\\lambda_{\\max} = \\max(\\max_u(\\operatorname{Re}(\\lambda_u(A_i))), 0)$ 用于离线同伦初始化。选项 A 在符号与 $\\gamma$ 不等号方向上均错误；选项 B 颠倒了极小化与极大化博弈角色；选项 D 与假设 1 及假设 2 完全相反。",
+      "keyTakeaway": "当 $\\gamma > \\gamma^*$ 时，最优控制最小化 $J$、最坏互联项最大化 $J$ 构成鞍点；离线同伦阶段明确针对非赫尔维茨矩阵 $A_i$ 并利用最大特征值实部非负上界 $\\lambda_{\\max}$ 实施谱左移。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Performance Index & Saddle Point",
+        "verbatimQuote": "where γ represents disturbance attenuation level with γ > 0. In [34], γ ∗ has already been defined, and when γ > γ ∗ holds, the L2 gain of system (2) is bounded or attenuated. This article assumes that γ is prescribed and satisfies γ > γ ∗. Qi ∈ Rn×n and Ri ∈ Rm×m are the weighting matrices. The purpose of this paper is to find saddle points that meet the inequalities as follows",
+        "highlightAnchors": [
+          "represents disturbance attenuation level with",
+          "gain of system (2) is bounded or attenuated",
+          "find saddle points that meet the inequalities"
+        ],
+        "highlightKeywords": [
+          "disturbance attenuation level",
+          "bounded or attenuated",
+          "find saddle points"
+        ],
+        "image": "evidence/P29/P29-Q04.webp",
+        "fullPageImage": "pages/P29/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P29-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "给定线性互联子系统式 1 $\\dot{x}_i(t) = A_i x_i(t) + B_i \\mu_i(t) + \\sum_{j=1, j\\neq i}^N H_{i,j} x_j(t)$，写出其预补偿重构方程、无限时域 $H_\\infty$ 性能指标与定义 1 的最优值函数形式，并从哈密顿函数驻点条件出发，逐步推导式 4 的最优控制律 $\\mu_i^*(t)$、最坏情况互联策略 $w_j^*(t)$ 以及式 5 的博弈代数黎卡提方程。",
+      "answer": "重构后的子系统动态为 $\\dot{x}_i(t) = A_i x_i(t) + B_i \\mu_i(t) + \\sum_{j=1, j\\neq i}^N D_{i,j} w_j(t)$，其中 $D_{i,j} = -H_{i,j}\\bar{K}_j$ 且 $w_j(t) = \\mu_j(t)$。由二次型最优值函数 $(V_i(x_i))^* = x_i^T (P_i)^* x_i$ 构造哈密顿函数并分别对 $\\mu_i$ 与 $w_j$ 求偏导置零，得到式 4：$\\mu_i^*(t) = -(K_i)^* x_i(t) = -(R_i)^{-1} (B_i)^T (P_i)^* x_i(t)$ 与 $w_j^*(t) = (L_{i,j})^* x_i(t) = \\gamma^{-2} (D_{i,j})^T (P_i)^* x_i(t)$。代回哈密顿-雅可比-艾萨克斯方程即得式 5 的博弈代数黎卡提方程：$(A_i)^T (P_i)^* + (P_i)^* A_i - (P_i)^* B_i (R_i)^{-1} (B_i)^T (P_i)^* + \\gamma^{-2} \\sum_{j=1, j\\neq i}^N (P_i)^* D_{i,j} (D_{i,j})^T (P_i)^* + Q_i = 0$。",
+      "explanation": "第一步，预补偿重构与性能指标建立。在原始线性互联子系统式 1 中，控制策略取状态反馈形式 $\\mu_i(t) = -K_i x_i(t)$。对第 $j$ 个相邻子系统 $j \\neq i$，采用文献 33 的预补偿思想，记 $\\bar{K}_j$ 为 $K_j$ 的摩尔-彭罗斯伪逆，定义重构互联矩阵 $D_{i,j} = -H_{i,j}\\bar{K}_j$ 及虚拟互联输入 $w_j(t) = \\mu_j(t) \\in \\mathbb{R}^m$，从而将状态耦合项 $H_{i,j} x_j(t)$ 等价表示为 $D_{i,j} w_j(t)$，得到重构动态式 2：\n$$\\dot{x}_i(t) = A_i x_i(t) + B_i \\mu_i(t) + \\sum_{j=1, j\\neq i}^N D_{i,j} w_j(t).$$\n据此定义无限时域 $H_\\infty$ 零和博弈性能指标：\n$$J\\left(x_i(t), \\mu_i(t), \\sum_{j=1, j\\neq i}^N w_j(t)\\right) = \\int_t^\\infty \\left[(x_i(\\tau))^T Q_i x_i(\\tau) + (\\mu_i(\\tau))^T R_i \\mu_i(\\tau) - \\gamma^2 \\sum_{j=1, j\\neq i}^N (w_j(\\tau))^T w_j(\\tau)\\right]\\mathrm{d}\\tau,$$\n其中 $Q_i \\in \\mathbb{R}^{n\\times n}$、$R_i \\in \\mathbb{R}^{m\\times m}$ 为对称权矩阵，预设扰动抑制水平 $\\gamma > \\gamma^* > 0$。博弈目标是求取鞍点 $(\\mu_i^*(t), w_j^*(t))$ 满足式 3：\n$$J\\left(x_i(t), \\mu_i(t), \\sum_{j\\neq i} w_j^*(t)\\right) \\ge J\\left(x_i(t), \\mu_i^*(t), \\sum_{j\\neq i} w_j^*(t)\\right) \\ge J\\left(x_i(t), \\mu_i^*(t), \\sum_{j\\neq i} w_j(t)\\right).$$\n\n第二步，引入定义 1 的值函数并构造哈密顿函数。对线性系统与二次型指标，依据定义 1 选取二次型值函数 $V_i(x_i(t)) = (x_i(t))^T P_i x_i(t)$，其中 $P_i$ 为对称正定矩阵，最优值函数满足极小极大关系：\n$$(V_i(x_i(t)))^* = \\min_{\\mu_i(t)} \\max_{w_1(t)} \\cdots \\max_{w_j(t)} \\cdots \\max_{w_N(t)} V_i(x_i(t)) = (x_i(t))^T (P_i)^* x_i(t).$$\n对 $(V_i(x_i(t)))^*$ 沿轨迹式 2 求时间导数并叠加瞬时代价，得到哈密顿函数：\n$$\\mathcal{H}_i(x_i, \\mu_i, \\{w_j\\}, (P_i)^*) = x_i^T Q_i x_i + \\mu_i^T R_i \\mu_i - \\gamma^2 \\sum_{j=1, j\\neq i}^N w_j^T w_j + 2 x_i^T (P_i)^* \\left(A_i x_i + B_i \\mu_i + \\sum_{j=1, j\\neq i}^N D_{i,j} w_j\\right).$$\n\n第三步，利用一阶驻点条件求解最优控制律与最坏互联策略。分别对 $\\mu_i$ 与每个 $w_j$ 求偏导并令其为零：\n$$\\frac{\\partial \\mathcal{H}_i}{\\partial \\mu_i} = 2 R_i \\mu_i + 2 (B_i)^T (P_i)^* x_i = 0, \\quad \\frac{\\partial \\mathcal{H}_i}{\\partial w_j} = -2\\gamma^2 w_j + 2 (D_{i,j})^T (P_i)^* x_i = 0.$$\n由于二阶海森矩阵分别为 $\\frac{\\partial^2 \\mathcal{H}_i}{\\partial \\mu_i^2} = 2 R_i > 0$ 与 $\\frac{\\partial^2 \\mathcal{H}_i}{\\partial w_j^2} = -2\\gamma^2 I_m < 0$，所求驻点严格对应关于 $\\mu_i$ 的极小值与关于 $w_j$ 的极大值，解出式 4：\n$$\\mu_i^*(t) = -(K_i)^* x_i(t) = -(R_i)^{-1} (B_i)^T (P_i)^* x_i(t), \\quad w_j^*(t) = (L_{i,j})^* x_i(t) = \\gamma^{-2} (D_{i,j})^T (P_i)^* x_i(t).$$\n\n第四步，代入哈密顿-雅可比-艾萨克斯方程导出博弈代数黎卡提方程。将 $\\mu_i^*$ 与 $w_j^*$ 代入 $\\mathcal{H}_i(x_i, \\mu_i^*, \\{w_j^*\\}, (P_i)^*) = 0$，合并二次项：\n- 控制相关项为 $(\\mu_i^*)^T R_i \\mu_i^* + 2 x_i^T (P_i)^* B_i \\mu_i^* = x_i^T (P_i)^* B_i (R_i)^{-1} (B_i)^T (P_i)^* x_i - 2 x_i^T (P_i)^* B_i (R_i)^{-1} (B_i)^T (P_i)^* x_i = -x_i^T (P_i)^* B_i (R_i)^{-1} (B_i)^T (P_i)^* x_i$；\n- 互联相关项为 $-\\gamma^2 \\sum_{j\\neq i} (w_j^*)^T w_j^* + 2 x_i^T (P_i)^* \\sum_{j\\neq i} D_{i,j} w_j^* = -\\gamma^{-2} \\sum_{j\\neq i} x_i^T (P_i)^* D_{i,j} (D_{i,j})^T (P_i)^* x_i + 2\\gamma^{-2} \\sum_{j\\neq i} x_i^T (P_i)^* D_{i,j} (D_{i,j})^T (P_i)^* x_i = \\gamma^{-2} \\sum_{j\\neq i} x_i^T (P_i)^* D_{i,j} (D_{i,j})^T (P_i)^* x_i$；\n- 漂移项写作 $2 x_i^T (P_i)^* A_i x_i = x_i^T [(A_i)^T (P_i)^* + (P_i)^* A_i] x_i$。\n因上式对任意状态 $x_i \\in \\mathbb{R}^n$ 恒成立，消去两侧状态向量即得式 5 的博弈代数黎卡提方程：\n$$(A_i)^T (P_i)^* + (P_i)^* A_i - (P_i)^* B_i (R_i)^{-1} (B_i)^T (P_i)^* + \\gamma^{-2} \\sum_{j=1, j\\neq i}^N (P_i)^* D_{i,j} (D_{i,j})^T (P_i)^* + Q_i = 0.$$",
+      "keyTakeaway": "由于控制项海森阵正定而互联项海森阵负定，哈密顿驻点自然给出鞍点策略式 4，代回零值哈密顿条件后形成含符号相反的两个二次项的博弈代数黎卡提方程式 5。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-B · Definition 1",
+        "verbatimQuote": "To illustrate the solution of Algorithm 1 is optimal, the related definition and theorem are introduced. Definition 1 ([33]): Given the value function Vi(xi(t)) = (xi(t))T Pixi(t) and define the optimal value function for the interconnected system (2) with j ≠ i as follows",
+        "highlightAnchors": [
+          "To illustrate the solution of Algorithm 1 is optimal",
+          "Given the value function",
+          "define the optimal value function for the interconnected system"
+        ],
+        "highlightKeywords": [
+          "Definition 1",
+          "optimal value function",
+          "interconnected system (2)"
+        ],
+        "image": "evidence/P29/P29-Q05.webp",
+        "fullPageImage": "pages/P29/p03.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P29-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于第 III 节离线两阶段算法即算法 1 的同伦参数演化与阶段切换机制，以及注释 1 对算法 1 优势的说明，下列哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一阶段不断减小累积因子 $\\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$ 直到 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) > 0$，随后保持该正值不变并进入策略迭代阶段"
+        },
+        {
+          "key": "B",
+          "text": "与标准策略迭代相比，式 6 增加了同伦参数 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$；第一阶段不断累加正步长 $\\alpha_i(\\Omega)$ 直至该同伦参数小于 0 以获得闭环稳定增益，随后将该同伦参数置 0 并将稳定增益代入式 6 进入第二阶段策略迭代；相比文献 33 的离线算法，算法 1 消除了对初始稳定控制策略的要求"
+        },
+        {
+          "key": "C",
+          "text": "算法 1 的第一阶段要求用户提前给定非零初始稳定增益 $K_i(0)$ 与 $L_{i,j}(0)$，且在两阶段中始终无需使用矩阵 $A_i, B_i, D_{i,j}$"
+        },
+        {
+          "key": "D",
+          "text": "算法 1 进入第二阶段时将增益重置为 $K_i(s)=0, L_{i,j}(s)=0$，同时保留非零同伦参数以防止策略迭代发散"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 3 至第 4 页第 III-B 节与算法 1 明确阐述了离线两阶段机制：相对于常规策略迭代，式 6 的系数矩阵中多出了同伦参数 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$。第一阶段以零增益 $K_i(0)=0, L_{i,j}(0)=0$ 和 $\\beta_i > \\alpha_i(0) > 0$ 启动，在满足 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) \\ge 0$ 时循环通过式 7 更新增益并依据式 8 选取正步长 $\\alpha_i(s+1)$，从而使同伦参数持续减小；当 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) < 0$ 时，已得到使原系统闭环稳定的控制增益与互联增益。此后算法将该同伦参数置为 0，并以第一阶段获得的稳定增益作为初值代入式 6 开展第二阶段策略迭代，直至 $\\|P_i(s) - P_i(s-1)\\| < \\epsilon_1$。注释 1 指出，相比文献 33 的离线算法，算法 1 的优势在于利用同伦迭代消除了对初始稳定控制策略的依赖。选项 A 弄反了累加方向与置零切换规则；选项 C 混淆了离线算法 1 与在线算法 2 的模型需求且弄错了零初值；选项 D 将第二阶段初值错误地描述为零增益。",
+      "keyTakeaway": "离线两阶段算法 1 在第一阶段通过正步长累加把同伦移位参数减至负值以求得闭环稳定增益，随后将同伦参数置零并把该稳定增益作为第二阶段策略迭代初值。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-B · Offline Two-Stage RL Algorithm",
+        "verbatimQuote": "It is worth noting that compared with PI, the equation (6) has an additional homotopy parameter λmax + βi − Σ αi(s). Therefore, after obtaining the stable gain, we set the homotopy parameter λmax + βi − Σ αi(s) to 0 and substitute the stable gain into equation (6). This transition marks the beginning of the second stage, where we proceed to calculate the optimal solution. Finally, the offline two-stage algorithm can be obtained in Algorithm 1.",
+        "highlightAnchors": [
+          "compared with PI, the equation (6) has an additional homotopy",
+          "substitute the stable gain into equation (6)",
+          "marks the beginning of the second stage, where we proceed"
+        ],
+        "highlightKeywords": [
+          "additional homotopy parameter",
+          "substitute the stable gain into equation (6)",
+          "beginning of the second stage"
+        ],
+        "image": "evidence/P29/P29-Q06.webp",
+        "fullPageImage": "pages/P29/p03.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P29-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在第 IV-A 节中，系统动态矩阵 $A_i$ 未知导致 $\\lambda_{\\max}$ 无法提前获知，论文通过何种在线数据驱动判据与更新方式确定满足式 15 即 $\\bar{\\beta}_i > \\lambda_{\\max}$ 的常数 $\\bar{\\beta}_i$？",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接令 $\\bar{\\beta}_i = 0$，并通过梯度下降最小化探索噪声方差来估计 $\\lambda_{\\max}$"
+        },
+        {
+          "key": "B",
+          "text": "当 $s=0$ 且引理 1 秩条件成立时，用最小二乘法求解式 18 得到唯一解 $\\hat{P}_i(0)$；若 $\\hat{P}_i(0)$ 为正定对称矩阵，则 $\\bar{A}_i(0)$ 赫尔维茨稳定从而找到满足 $\\bar{\\beta}_i > \\lambda_{\\max}$ 的 $\\bar{\\beta}_i$；否则沿满足 $\\beta_i(f) < \\beta_i(f+1)$、$\\beta_i(0)=0$ 且 $\\lim_{f\\to\\infty}\\beta_i(f) = +\\infty$ 的递增序列式 19 增大 $\\bar{\\beta}_i = \\beta_i(f)$ 直至 $\\hat{P}_i(0)$ 正定对称"
+        },
+        {
+          "key": "C",
+          "text": "在 $s=0$ 时检验式 18 求得的 $\\hat{P}_i(0)$ 是否负定；若 $\\hat{P}_i(0)$ 为负定矩阵则立即接受该 $\\bar{\\beta}_i$，否则沿递减至 0 的序列缩小 $\\bar{\\beta}_i$"
+        },
+        {
+          "key": "D",
+          "text": "对原系统进行离线子空间辨识以重构 $A_i$ 的全部元素，再直接计算 $A_i$ 的最大特征值实部令 $\\bar{\\beta}_i = \\lambda_{\\max} + 1$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 5 页第 IV-A 节给出了完全不依赖 $A_i$ 的在线 $\\bar{\\beta}_i$ 确定机制：在 $s=0$、$K_i(0)=0$、$L_{i,j}(0)=0$ 时，只要采集的数据满足引理 1 的满秩条件，便可由最小二乘方程式 18 唯一解出 $\\hat{P}_i(0)$。由于式 17 等价于关于矩阵 $\\bar{A}_i(0) = A_i - (\\bar{\\beta}_i - \\alpha_i(0))I_n$ 的李雅普诺夫方程，当且仅当 $\\hat{P}_i(0)$ 为正定对称矩阵时，$\\bar{A}_i(0)$ 是赫尔维茨稳定的，这意味着 $\\bar{\\beta}_i > \\lambda_{\\max}$ 成立。如果当前的 $\\hat{P}_i(0)$ 不是正定对称矩阵，则按式 19 构造严格递增且趋向正无穷的序列 $\\beta_i(f)$，令 $\\bar{\\beta}_i = \\beta_i(f)$ 并重复 $f \\leftarrow f+1$ 求解式 18，直到得到正定对称解 $\\hat{P}_i(0)$，此时可写为式 20 的 $\\bar{\\beta}_i = \\beta_i(f) = \\lambda_{\\max} + \\beta_i$ 且 $\\beta_i > \\alpha_i(0) > 0$。选项 A、C、D 均违背了无模型李雅普诺夫正定判据与发散递增搜索规则。",
+      "keyTakeaway": "在线确定初始同伦移位常数 $\\bar{\\beta}_i$ 的核心依据是李雅普诺夫方程解 $\\hat{P}_i(0)$ 的正定对称性检验与发散递增序列式 19 的有限步搜索。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Online Design of β̄_i",
+        "verbatimQuote": "If the rank condition of Lemma 1 holds for s = 0, the solution P̂i(0) can be uniquely obtained from (18) using the least-squares method. Āi(0) described in (13) with Ki(0) = 0, Li,j(0) = 0 is Hurwitz if P̂i(0) is a positive definite symmetric matrix (PDSM). Thus the constant β̄i satisfies (15) is found. When P̂i(0) is not a PDSM, a method is used to increase β̄i by β̄i = βi(f), where βi(f) is an increasing constant which satisfies",
+        "highlightAnchors": [
+          "rank condition of Lemma 1 holds for",
+          "uniquely obtained from (18) using the least-squares method",
+          "is a positive definite symmetric matrix (PDSM)"
+        ],
+        "highlightKeywords": [
+          "least-squares method",
+          "positive definite symmetric matrix (PDSM)",
+          "increasing constant"
+        ],
+        "image": "evidence/P29/P29-Q07.webp",
+        "fullPageImage": "pages/P29/p05.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P29-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于第 7 页在线两阶段强化学习算法即算法 2 的执行流程与两阶段激励输入配置，下列哪一项描述准确符合原文设计？",
+      "options": [
+        {
+          "key": "A",
+          "text": "算法 2 在第一阶段将状态反馈与噪声叠加输入 $u_i(t) = -K_i(s)x_i(t) + e_i$ 作用于系统，而在第二阶段撤销反馈仅施加纯探索噪声 $u_i(t) = e_i$"
+        },
+        {
+          "key": "B",
+          "text": "算法 2 第一阶段按式 19 寻得使 $\\hat{P}_i(0)$ 正定对称的 $\\bar{\\beta}_i$，在同伦循环中施加 $u_i(t)=e_i$、$w_j(t)=e_j$ 采集区间 $[t_0, t_s]$ 数据并按式 25 与式 21 迭代直至 $\\bar{\\beta}_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) < 0$；随后进入第二阶段，将 $\\bar{\\beta}_i = 0$ 与 $\\alpha_i(\\Omega) = 0$ 置零，在区间 $[t_{s+1}, t_{2s}]$ 上施加 $u_i(t) = -K_i(s)x_i(t) + e_i$ 与 $w_j(t) = L_{i,j}(s)x_i(t) + e_j$ 采集数据，通过式 25 转化为策略迭代求得最优解"
+        },
+        {
+          "key": "C",
+          "text": "算法 2 在第二阶段保留第一阶段结束时的非零同伦参数 $\\bar{\\beta}_i$ 与 $\\alpha_i(\\Omega)$，且无需满足引理 1 的满秩条件即可求解式 25"
+        },
+        {
+          "key": "D",
+          "text": "算法 2 的更新方程式 25 每次迭代必须显式计算矩阵逆 $(R_i)^{-1} (B_i)^T P_i(s)$ 与 $\\gamma^{-2} (D_{i,j})^T P_i(s)$ 以更新增益"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 7 页算法 2 详细列出了在线两阶段流程：第一阶段同伦迭代中，步骤 I 按式 19 递增 $\\bar{\\beta}_i$ 直至式 18 解得的 $\\hat{P}_i(0)$ 为正定对称矩阵；当 $\\bar{\\beta}_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) \\ge 0$ 时，步骤 II 在时间区间 $[t_0, t_s]$ 上取纯探索激励输入 $u_i(t) = e_i$ 与 $w_j(t) = e_j$，计算数据矩阵 $\\Upsilon_{ixx}, \\Lambda_{ixx}, \\Lambda_{ix\\mu}, \\Lambda_{ixw1}, \\dots, \\Lambda_{ixwN}$ 并保证引理 1 秩条件成立，步骤 III 用式 25 最小二乘同步更新 $P_i(s), K_i(s+1), L_{i,j}(s+1)$，步骤 IV 令 $s \\leftarrow s+1$ 并按无模型准则式 21 选取 $\\alpha_i(s+1)$。当 $\\bar{\\beta}_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) < 0$ 时已得到闭环稳定增益，算法转入第二阶段策略迭代：步骤 V 令 $\\bar{\\beta}_i = 0$ 与 $\\alpha_i(\\Omega) = 0$，实质上将方程转化为标准策略迭代；步骤 VI 在 $[t_{s+1}, t_{2s}]$ 上取 $u_i(t) = -K_i(s)x_i(t) + e_i$ 与 $w_j(t) = L_{i,j}(s)x_i(t) + e_j$ 采集数据并保证秩条件成立，步骤 VII 用式 25 迭代更新直至满足收敛阈值。选项 A 颠倒了两阶段输入形式；选项 C 错误地保留了非零同伦参数并否定了满秩条件；选项 D 混淆了在线最小二乘式 25 与离线显式更新式 7。",
+      "keyTakeaway": "算法 2 在第一阶段用纯噪声数据结合无模型同伦准则求得闭环稳定增益，在第二阶段将同伦参数归零并以稳定增益叠加探索噪声采集数据，从而无模型地完成策略迭代寻优。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-B · Algorithm 2 Transition to PI",
+        "verbatimQuote": "In common with Algorithm 1, when β̄i − Σ αi(Ω) < 0, it is not difficult to find that the closed-loop stable control gain and interconnection gain have been obtained by collecting data. Let β̄i = 0, αi(Ω) = 0 (Ω = 0 → s), and substitute them as the initial gain to collect data to find the optimal solutions. Among them, setting β̄i = 0, αi(Ω) = 0 (Ω = 0 → s) actually means converting it into PI method to find the optimal solutions.",
+        "highlightAnchors": [
+          "closed-loop stable control gain and interconnection gain",
+          "substitute them as the initial gain to collect data",
+          "actually means converting it into PI method to find"
+        ],
+        "highlightKeywords": [
+          "obtained by collecting data",
+          "initial gain to collect data",
+          "converting it into PI method"
+        ],
+        "image": "evidence/P29/P29-Q08.webp",
+        "fullPageImage": "pages/P29/p07.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P29-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "从改写后的异策略子系统动态式 12 与式 13 出发，结合式 16 的增益关系，完整推导时间区间 $[t, t+\\Delta t]$ 上的积分强化学习方程式 14、初始步方程式 17 与一般迭代步统一积分方程，并利用克罗内克积与 $\\operatorname{vec}$、$\\operatorname{vecs}$、$\\operatorname{vecv}$ 算子推导出矩阵最小二乘方程式 18、式 24 以及闭式最小二乘更新式 25，写出其中 $\\Upsilon_{ixx}(s)$、$\\ell_s$、$\\Lambda_{ixx}$、$\\Lambda_{ix\\mu}$、$\\Lambda_{ixwj}$、$\\aleph_{ix\\mu}(s)$、$\\aleph_{ixwj}(s)$、$\\Phi_i(s)$ 与 $\\Xi_i(s)$ 的准确表达式。",
+      "answer": "沿式 12 对二次型 $x_i^T P_i(s) x_i$ 在 $[t, t+\\Delta t]$ 上积分并代入李雅普诺夫方程式 6 与增益关系式 16，消去所有未知矩阵 $A_i, B_i, D_{i,j}$，得到仅含状态与输入积分数据的无模型贝尔曼方程。借助恒等式 $x_i^T P_i x_i = (\\operatorname{vecv}(x_i))^T \\operatorname{vecs}(P_i)$ 与 $a^T M b = (b^T \\otimes a^T)\\operatorname{vec}(M)$，堆叠多段采样区间即构成线性方程组 $\\Phi_i(s)\\theta_i(s) = \\Xi_i(s)$ 即式 24，其中未知参数向量 $\\theta_i(s) = [\\operatorname{vecs}(P_i(s))^T, \\operatorname{vec}(K_i(s+1))^T, \\operatorname{vec}(L_{i,1}(s+1))^T, \\dots, \\operatorname{vec}(L_{i,N}(s+1))^T]^T$。当引理 1 满秩条件成立时，最小二乘唯一解由式 25 给出：$\\theta_i(s) = ((\\Phi_i(s))^T \\Phi_i(s))^{-1} (\\Phi_i(s))^T \\Xi_i(s)$。",
+      "explanation": "第一步，重写互联子系统动态为异策略形式。在式 2 右端同时加上并减去 $(\\bar{\\beta}_i I_n - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)I_n + B_i K_i(s) - \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s)) x_i(t)$，得到式 12 与式 13：\n$$\\dot{x}_i(t) = \\left(\\bar{\\beta}_i I_n + B_i K_i(s) - \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s) - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) I_n\\right) x_i(t) + \\bar{A}_i(s) x_i(t) + B_i \\mu_i(t) + \\sum_{j=1, j\\neq i}^N D_{i,j} w_j(t),$$\n其中辅助闭环矩阵定义为：\n$$\\bar{A}_i(s) = A_i - \\bar{\\beta}_i I_n - B_i K_i(s) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s) + \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) I_n.$$\n\n第二步，推导区间 $[t, t+\\Delta t]$ 上的积分强化学习方程。对二次型 $(x_i(t))^T \\hat{P}_i(s) x_i(t)$ 求时间导数并在 $[t, t+\\Delta t]$ 上积分，利用式 12 合并同类项即得式 14：\n$$\\begin{aligned} (x_i(t+\\Delta t))^T \\hat{P}_i(s) x_i(t+\\Delta t) - (x_i(t))^T \\hat{P}_i(s) x_i(t) &= \\int_t^{t+\\Delta t} (x_i(\\varsigma))^T \\left((\\bar{A}_i(s))^T \\hat{P}_i(s) + \\hat{P}_i(s)\\bar{A}_i(s)\\right) x_i(\\varsigma)\\,\\mathrm{d}\\varsigma \\\\ &\\quad + 2\\int_t^{t+\\Delta t} (x_i(\\varsigma))^T \\hat{P}_i(s) \\left(\\bar{\\beta}_i I_n - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) I_n\\right) x_i(\\varsigma)\\,\\mathrm{d}\\varsigma \\\\ &\\quad + 2\\int_t^{t+\\Delta t} (\\mu_i(\\varsigma) + \\hat{K}_i(s) x_i(\\varsigma))^T (B_i)^T \\hat{P}_i(s) x_i(\\varsigma)\\,\\mathrm{d}\\varsigma \\\\ &\\quad + 2\\int_t^{t+\\Delta t} \\sum_{j=1, j\\neq i}^N (w_j(\\varsigma) - \\hat{L}_{i,j}(s) x_i(\\varsigma))^T (D_{i,j})^T \\hat{P}_i(s) x_i(\\varsigma)\\,\\mathrm{d}\\varsigma. \\end{aligned}$$\n由定理 1 增益更新关系式 16 可知 $(B_i)^T \\hat{P}_i(s) = R_i \\hat{K}_i(s+1)$ 与 $(D_{i,j})^T \\hat{P}_i(s) = \\gamma^2 \\hat{L}_{i,j}(s+1)$，再结合李雅普诺夫方程式 6 把第一项的 $(\\bar{A}_i(s))^T \\hat{P}_i(s) + \\hat{P}_i(s)\\bar{A}_i(s)$ 替换为 $-(Q_i + \\hat{K}_i(s)^T R_i \\hat{K}_i(s) - \\gamma^2 \\sum_{j\\neq i} \\hat{L}_{i,j}(s)^T \\hat{L}_{i,j}(s))$，即可彻底消去未知矩阵 $A_i, B_i, D_{i,j}$。\n- 当 $s = 0$ 且 $\\hat{K}_i(0) = 0$、$\\hat{L}_{i,j}(0) = 0$ 时，上式简化为式 17：\n$$(x_i(t+\\Delta t))^T \\hat{P}_i(0) x_i(t+\\Delta t) - (x_i(t))^T \\hat{P}_i(0) x_i(t) = -\\int_t^{t+\\Delta t} x_i^T Q_i x_i\\,\\mathrm{d}\\varsigma + 2\\int_t^{t+\\Delta t} x_i^T \\hat{P}_i(0)(\\bar{\\beta}_i - \\alpha_i(0))I_n x_i\\,\\mathrm{d}\\varsigma + 2\\int_t^{t+\\Delta t} \\mu_i^T R_i \\hat{K}_i(1) x_i\\,\\mathrm{d}\\varsigma + 2\\gamma^2 \\int_t^{t+\\Delta t} \\sum_{j\\neq i} w_j^T \\hat{L}_{i,j}(1) x_i\\,\\mathrm{d}\\varsigma.$$\n- 当按式 20 确定有效 $\\bar{\\beta}_i$ 后，对任意迭代步 $s$ 使用符号 $(P_i(s), K_i(s), L_{i,j}(s))$，得到第 6 页的统一积分方程：\n$$\\begin{aligned} x_i(t+\\Delta t)^T P_i(s) x_i(t+\\Delta t) - x_i(t)^T P_i(s) x_i(t) - 2\\int_t^{t+\\Delta t} x_i^T P_i(s)\\left(\\bar{\\beta}_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)\\right) x_i\\,\\mathrm{d}\\tau \\\\ - 2\\int_t^{t+\\Delta t} (\\mu_i + K_i(s)x_i)^T R_i K_i(s+1) x_i\\,\\mathrm{d}\\tau - 2\\gamma^2 \\int_t^{t+\\Delta t} \\sum_{j\\neq i} (w_j - L_{i,j}(s)x_i)^T L_{i,j}(s+1) x_i\\,\\mathrm{d}\\tau \\\\ = -\\int_t^{t+\\Delta t} x_i^T \\left(Q_i + K_i(s)^T R_i K_i(s) - \\gamma^2 \\sum_{j\\neq i} L_{i,j}(s)^T L_{i,j}(s)\\right) x_i\\,\\mathrm{d}\\tau. \\end{aligned}$$\n\n第三步，应用克罗内克积与向量化恒等式构造线性方程组式 18 与式 24。利用三个代数恒等式：\n1. 对称二次型恒等式：$x_i^T P_i(s) x_i = (\\operatorname{vecv}(x_i))^T \\operatorname{vecs}(P_i(s))$；\n2. 矩阵向量积恒等式：$u^T M v = (v^T \\otimes u^T)\\operatorname{vec}(M)$，故\n$$(\\mu_i + K_i(s)x_i)^T R_i K_i(s+1) x_i = \\left[(x_i^T \\otimes \\mu_i^T)(I_n \\otimes R_i) + (x_i^T \\otimes x_i^T)(I_n \\otimes K_i(s)^T R_i)\\right]\\operatorname{vec}(K_i(s+1)),$$\n$$(w_j - L_{i,j}(s)x_i)^T L_{i,j}(s+1) x_i = \\left[(x_i^T \\otimes w_j^T) - (x_i^T \\otimes x_i^T)(I_n \\otimes L_{i,j}(s)^T)\\right]\\operatorname{vec}(L_{i,j}(s+1));$$\n3. 右端已知二次型：$x_i^T M_i(s) x_i = (x_i^T \\otimes x_i^T)\\operatorname{vec}(M_i(s))$。\n在时间序列 $t_0 < t_1 < \\cdots < t_{s-1} < t_s$ 上采集数据并定义如下数据块矩阵：\n$$\\Upsilon_{ixx}(s) = [\\ell_1, \\dots, \\ell_s]^T, \\quad \\ell_k = \\operatorname{vecv}(x_i(t_k)) - \\operatorname{vecv}(x_i(t_{k-1})) - 2\\left(\\bar{\\beta}_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)\\right)\\int_{t_{k-1}}^{t_k} \\operatorname{vecv}(x_i(\\varsigma))\\,\\mathrm{d}\\varsigma,$$\n$$\\Lambda_{ixx} = \\left[\\int_{t_0}^{t_1} x_i \\otimes x_i\\,\\mathrm{d}\\varsigma, \\dots, \\int_{t_{s-1}}^{t_s} x_i \\otimes x_i\\,\\mathrm{d}\\varsigma\\right]^T, \\quad \\Lambda_{ix\\mu} = \\left[\\int_{t_0}^{t_1} x_i \\otimes \\mu_i\\,\\mathrm{d}\\varsigma, \\dots, \\int_{t_{s-1}}^{t_s} x_i \\otimes \\mu_i\\,\\mathrm{d}\\varsigma\\right]^T,$$\n$$\\Lambda_{ixwj} = \\left[\\int_{t_0}^{t_1} x_i \\otimes w_j\\,\\mathrm{d}\\varsigma, \\dots, \\int_{t_{s-1}}^{t_s} x_i \\otimes w_j\\,\\mathrm{d}\\varsigma\\right]^T, \\quad j = 1, \\dots, N, \\; j \\neq i.$$\n由此构造第 $s$ 步的系数块与回归矩阵：\n$$\\aleph_{ix\\mu}(s) = -2\\Lambda_{ixx}\\left(I_n \\otimes (K_i(s))^T R_i\\right) - 2\\Lambda_{ix\\mu}(I_n \\otimes R_i), \\quad \\aleph_{ixwj}(s) = 2\\gamma^2\\left[\\Lambda_{ixx}\\left(I_n \\otimes (L_{i,j}(s))^T\\right) - \\Lambda_{ixwj}\\right],$$\n$$\\Phi_i(s) = \\left[\\Upsilon_{ixx}(s), \\; \\aleph_{ix\\mu}(s), \\; \\aleph_{ixw1}(s), \\; \\dots, \\; \\aleph_{ixwj}(s), \\; \\dots, \\; \\aleph_{ixwN}(s)\\right],$$\n$$\\Xi_i(s) = -\\Lambda_{ixx}\\operatorname{vec}\\left(Q_i + (K_i(s))^T R_i K_i(s) - \\gamma^2 \\sum_{j=1, j\\neq i}^N (L_{i,j}(s))^T L_{i,j}(s)\\right).$$\n当 $s=0$ 时，$\\aleph_{ix\\mu}(0) = -2\\Lambda_{ix\\mu}(I_n \\otimes R_i)$、$\\aleph_{ixwj}(0) = -2\\gamma^2 \\Lambda_{ixwj}$ 且 $\\Xi_i(0) = -\\Lambda_{ixx}\\operatorname{vec}(Q_i)$，即得式 18；对一般迭代步 $s$ 得到式 24：\n$$\\Phi_i(s)\\begin{bmatrix} \\operatorname{vecs}(P_i(s)) \\\\ \\operatorname{vec}(K_i(s+1)) \\\\ \\operatorname{vec}(L_{i,1}(s+1)) \\\\ \\vdots \\\\ \\operatorname{vec}(L_{i,N}(s+1)) \\end{bmatrix} = \\Xi_i(s).$$\n\n第四步，在引理 1 满列秩条件下，矩阵 $(\\Phi_i(s))^T \\Phi_i(s)$ 可逆，对式 24 求解正规方程即得闭式最小二乘更新公式 25：\n$$\\begin{bmatrix} \\operatorname{vecs}(P_i(s)) \\\\ \\operatorname{vec}(K_i(s+1)) \\\\ \\operatorname{vec}(L_{i,1}(s+1)) \\\\ \\vdots \\\\ \\operatorname{vec}(L_{i,N}(s+1)) \\end{bmatrix} = \\left((\\Phi_i(s))^T \\Phi_i(s)\\right)^{-1} (\\Phi_i(s))^T \\Xi_i(s).$$",
+      "keyTakeaway": "通过异策略动态重构与区间积分，将未知矩阵 $A_i, B_i, D_{i,j}$ 全部吸收进黎卡提残差与待求增益中，再借由克罗内克积和 $\\operatorname{vecs}/\\operatorname{vecv}$ 算子转化为可一次性求解的线性最小二乘问题式 25。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-B · Least-Squares Equation (25) & Remark 2",
+        "verbatimQuote": "Therefore, we present an online two-stage RL control method in Algorithm 2. Remark 2: Building upon the aforementioned discussions, we successfully implement the online design of homotopy parameters and integrated them into Algorithm 2. In contrast to offline Algorithm 1, this data-driven approach liberates us from the dependency on system dynamics, eliminating the necessity for an initial stable control policy. In comparison to the VI algorithm presented in [30], the two-stage method not only exhibits a faster convergence rate but also achieves higher accuracy.",
+        "highlightAnchors": [
+          "present an online two-stage RL control method in Algorithm 2",
+          "online design of homotopy parameters and integrated them",
+          "exhibits a faster convergence rate but also achieves"
+        ],
+        "highlightKeywords": [
+          "online design of homotopy parameters",
+          "eliminating the necessity for an initial stable control policy",
+          "faster convergence rate"
+        ],
+        "image": "evidence/P29/P29-Q09.webp",
+        "fullPageImage": "pages/P29/p06.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P29-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "全面对比离线两阶段算法 1 与在线两阶段算法 2 的设计差异，重点阐明算法 2 如何在线设计两个核心同伦参数 $\\bar{\\beta}_i$ 与 $\\alpha_i(s+1)$ 以彻底消除对系统矩阵 $A_i, B_i, D_{i,j}$ 及 $\\lambda_{\\max}$ 的依赖，并总结注释 1 与注释 2 所指出的算法优势。",
+      "answer": "算法 1 虽消除初始稳定控制策略要求，但仍需已知 $A_i, B_i, D_{i,j}$ 及 $\\lambda_{\\max}$ 才能求解式 6、式 7 与步长约束式 8；算法 2 通过三项在线替换实现完全无模型运行：一是以式 18 的 $\\hat{P}_i(0)$ 正定对称性检验与发散递增序列式 19 确定 $\\bar{\\beta}_i$，替代已知 $\\lambda_{\\max} + \\beta_i$；二是以仅依赖 $Q_i, R_i, \\gamma$ 与当前迭代解 $P_i(s), K_i(s+1), L_{i,j}(s+1)$ 的奇异值上界式 21 选取 $\\alpha_i(s+1)$，替代含模型矩阵的式 8；三是以异策略最小二乘式 25 同步辨识 $P_i(s), K_i(s+1), L_{i,j}(s+1)$，替代显式李雅普诺夫求解式 6 与增益公式 7。注释 1 指出算法 1 相比文献 33 离线算法去除了初始稳定策略限制；注释 2 指出算法 2 相比算法 1 消除了系统动态依赖，相比文献 30 值迭代收敛更快且精度更高。",
+      "explanation": "第一步，明确离线算法 1 中对模型知识的四处依赖：\n1. 初始谱移位参数依赖假设 2 给出的已知上界 $\\lambda_{\\max} = \\max(\\max_u(\\operatorname{Re}(\\lambda_u(A_i))), 0)$；\n2. 策略评估步骤必须直接求解含 $A_i, B_i, D_{i,j}$ 的代数李雅普诺夫方程式 6；\n3. 策略改进步骤必须用显式模型矩阵计算式 7：$K_i(s+1) = R_i^{-1} B_i^T P_i(s)$ 与 $L_{i,j}(s+1) = \\gamma^{-2} D_{i,j}^T P_i(s)$；\n4. 同伦步长选取依赖式 8：$0 < \\alpha_i(s+1) < -\\max_u(\\lambda_u(A_i^z(s)))$，其中矩阵 $A_i^z(s)$ 显式包含 $A_i, B_i, D_{i,j}$。\n\n第二步，剖析在线算法 2 消除上述全部模型依赖的具体设计：\n1. 在线设计初始移位参数 $\\bar{\\beta}_i$：以待定正数 $\\bar{\\beta}_i$ 替代 $\\lambda_{\\max} + \\beta_i$。在 $s=0$、零增益初值下，于满足引理 1 秩条件的数据上解最小二乘式 18 得到 $\\hat{P}_i(0)$。若 $\\hat{P}_i(0)$ 为正定对称矩阵，则确保 $\\bar{A}_i(0)$ 赫尔维茨稳定且 $\\bar{\\beta}_i > \\lambda_{\\max}$；否则沿严格递增发散序列 $\\beta_i(f)$ 不断增大 $\\bar{\\beta}_i = \\beta_i(f)$ 直至 $\\hat{P}_i(0)$ 正定对称，从而在不计算 $A_i$ 特征值的情况下自动获得等价于 $\\lambda_{\\max} + \\beta_i$ 的有效移位量。\n2. 在线设计同伦步长 $\\alpha_i(s+1)$：将式 8 替换为无模型奇异值准则式 21：\n$$0 < \\alpha_i(s+1) < \\frac{\\delta_{\\min}\\left(Q_i + (K_i(s+1))^T R_i K_i(s+1) - \\gamma^2 \\sum_{j=1, j\\neq i}^N (L_{i,j}(s+1))^T L_{i,j}(s+1)\\right)}{2\\delta_{\\max}(P_i(s))}.$$\n该上界仅使用已知设计权矩阵 $Q_i, R_i$、预设抑制水平 $\\gamma$ 以及由式 25 刚算出的 $P_i(s), K_i(s+1), L_{i,j}(s+1)$，完全不含 $A_i, B_i, D_{i,j}$。\n3. 异策略最小二乘同步更新：用式 24 与式 25 同时解出 $P_i(s)$、$K_i(s+1)$ 与 $L_{i,j}(s+1)$，把评估与改进合并进一次最小二乘回归中，省去了对 $A_i, B_i, D_{i,j}$ 的全部调用。\n\n第三步，对比两阶段切换与激励方式差异：\n- 阶段一终止判据：算法 1 检验 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) < 0$；算法 2 检验 $\\bar{\\beta}_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) < 0$，并在区间 $[t_0, t_s]$ 施加纯探索噪声 $u_i(t) = e_i, w_j(t) = e_j$ 满足引理 1 满秩条件。\n- 阶段二策略迭代：算法 1 将 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$ 置零后用式 6 与式 7 迭代；算法 2 将 $\\bar{\\beta}_i = 0$ 与 $\\alpha_i(\\Omega) = 0$ 置零，在区间 $[t_{s+1}, t_{2s}]$ 上施加稳定反馈加噪声 $u_i(t) = -K_i(s)x_i(t) + e_i$、$w_j(t) = L_{i,j}(s)x_i(t) + e_j$ 采集数据，再由式 25 持续迭代直至 $\\|P_i(s) - P_i(s-1)\\|$ 小于设定精度阈值。\n\n第四步，结合注释 1 与注释 2 总结方法定位：注释 1 指出算法 1 相对文献 33 的离线互联控制算法去除了初始稳定策略前提；注释 2 指出算法 2 在算法 1 基础上进一步摆脱了系统动态依赖，同时相较于文献 30 的值迭代方法具备更快的收敛速率与更高的收敛精度。",
+      "keyTakeaway": "在线算法 2 通过正定对称性搜索式 19 确定 $\\bar{\\beta}_i$、通过奇异值上界式 21 确定 $\\alpha_i(s+1)$、通过异策略最小二乘式 25 同步求解值矩阵与增益，完整替换了算法 1 中的全部模型依赖环节。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Online Design of α_i(s+1) (21)",
+        "verbatimQuote": "When iterating to s + 1, the iteration length αi(s + 1) is required for constructing (12) or (24). However, obtaining αi(s + 1) directly from (8) requires knowing system dynamics before. Therefore, the following online design is proposed to break away from these limitations in (8)",
+        "highlightAnchors": [
+          "is required for constructing (12) or (24)",
+          "break away from these limitations in",
+          "does not include systems dynamics"
+        ],
+        "highlightKeywords": [
+          "requires knowing system dynamics before",
+          "online design is proposed",
+          "break away from these limitations"
+        ],
+        "image": "evidence/P29/P29-Q10.webp",
+        "fullPageImage": "pages/P29/p05.webp",
+        "highlightLines": 19
+      }
+    },
+    {
+      "id": "P29-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于第 3 页定理 1 所建立的两条核心性质及其成立前提，下列哪一项准确无误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "性质 1 表明对所有 $s \\ge 1$，闭环矩阵 $A_i - B_i K_i(s) + \\sum_{j\\neq i} D_{i,j} L_{i,j}(s)$ 的最大特征值上界严格大于 $\\lambda_{\\max} + \\beta_i + \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$"
+        },
+        {
+          "key": "B",
+          "text": "在假设 2 与初值 $K_i(0)=0, L_{i,j}(0)=0$、$\\beta_i > \\alpha_i(0) > 0$ 下，按式 6 至式 8 迭代满足两条性质：性质 1 为 $\\max_u(\\lambda_u(A_i - B_i K_i(s) + \\sum_{j\\neq i} D_{i,j} L_{i,j}(s))) < \\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$；性质 2 为若 $\\alpha_i(s)$ 及矩阵 $A_i, B_i, Q_i, R_i, D_{i,j}$ 有界，则 $\\alpha_i(s+1)$ 存在正下界"
+        },
+        {
+          "key": "C",
+          "text": "性质 2 指出无论矩阵 $A_i, B_i, Q_i, R_i, D_{i,j}$ 是否有界，步长 $\\alpha_i(s+1)$ 都会指数衰减趋于 0，因此第一阶段必须经过无限次迭代"
+        },
+        {
+          "key": "D",
+          "text": "式 8 要求同伦步长满足 $\\alpha_i(s+1) > -\\max_u(\\lambda_u(A_i^z(s)))$，以便一步跳过人工稳定区间直接得到最优解 $(P_i)^*$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 3 页定理 1 在假设 2 下初始化 $K_i(0) = 0$、$L_{i,1}(0) = \\dots = L_{i,N}(0) = 0$ 以及常数 $\\beta_i > \\alpha_i(0) > 0$，通过式 6 求解 $P_i(s)$、式 7 更新 $K_i(s+1)$ 与 $L_{i,j}(s+1)$、并要求步长满足式 8 即 $0 < \\alpha_i(s+1) < -\\max_u(\\lambda_u(A_i^z(s)))$，由此得出两条关键性质：性质 1 表明对所有 $s = 1, 2, 3, \\dots$，闭环矩阵 $A_i - B_i K_i(s) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s)$ 的特征值上界严格小于 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$，因此一旦累积项超过 $\\lambda_{\\max} + \\beta_i$，闭环系统即成为赫尔维茨稳定；性质 2 表明当 $\\alpha_i(s)$ 以及系统与权矩阵 $A_i, B_i, Q_i, R_i, D_{i,j}$ 有界时，$\\alpha_i(s+1)$ 存在下界，防止步长过快退化为零，从而保障在有限步内完成第一阶段镇定。选项 A 写错了不等号与累积项符号；选项 C 否定了有限步终止机制；选项 D 颠倒了式 8 的上界不等式方向。",
+      "keyTakeaway": "定理 1 的性质 1 刻画了闭环谱随同伦步长累加持续左移的规律，性质 2 的步长下界保证了有限步内必然使同伦参数降到 0 以下而获得稳定增益。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Theorem 1 Properties",
+        "verbatimQuote": "2. αi(s + 1) has a lower bound if αi(s) and the matrices Ai, Bi, Qi, Ri, Di,j are bounded. Proof: The proof is comparable to that in [31] and will not be elaborated here. Through Theorem 1, the preparatory work for the first stage has been completed, and the offline two-stage algorithm will be proposed in Section III-B.",
+        "highlightAnchors": [
+          "has a lower bound if",
+          "proof is comparable to that in",
+          "preparatory work for the first stage has been completed"
+        ],
+        "highlightKeywords": [
+          "lower bound",
+          "preparatory work for the first stage",
+          "offline two-stage algorithm"
+        ],
+        "image": "evidence/P29/P29-Q11.webp",
+        "fullPageImage": "pages/P29/p03.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P29-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "根据第 5 页引理 1，当互联系统包含 $N$ 个子系统、每个子系统状态维数为 $n$、控制输入维数为 $m$ 时，数据矩阵 $[\\Lambda_{ixx}, \\Lambda_{ix\\mu}, \\Lambda_{ixw1}, \\dots, \\Lambda_{ixwj}, \\dots, \\Lambda_{ixwN}]$ 须达到何种秩条件才能保证回归矩阵 $\\Phi_i(s)$ 列满秩？对应于第 V 节的两机三阶单输入电力系统即 $N=2, n=3, m=1$，该最小秩数值是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "秩等于 $n^2 + Nmn$；对两机电力系统数值为 $15$"
+        },
+        {
+          "key": "B",
+          "text": "秩等于 $\\frac{n(n+1)}{2} + Nmn$；对两机电力系统数值为 $12$"
+        },
+        {
+          "key": "C",
+          "text": "秩等于 $\\frac{n(n+1)}{2} + (N-1)mn$；对两机电力系统数值为 $9$"
+        },
+        {
+          "key": "D",
+          "text": "秩等于 $\\frac{n(n-1)}{2} + N m^2$；对两机电力系统数值为 $5$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 5 页引理 1 引用文献 37 指出，回归矩阵 $\\Phi_i(s)$ 满秩的充分条件是数据块矩阵满足 $\\operatorname{rank}[\\Lambda_{ixx}, \\Lambda_{ix\\mu}, \\Lambda_{ixw1}, \\dots, \\Lambda_{ixwj}, \\dots, \\Lambda_{ixwN}] = \\frac{n(n+1)}{2} + Nmn$。从未知参数维数可以直接核验这一公式：对称矩阵 $P_i(s) \\in \\mathbb{R}^{n\\times n}$ 的独立元素向量 $\\operatorname{vecs}(P_i(s))$ 含 $\\frac{n(n+1)}{2}$ 个未知量；局部反馈增益 $K_i(s+1) \\in \\mathbb{R}^{m\\times n}$ 含 $mn$ 个未知量；其余 $N-1$ 个互联子系统对应的互联增益 $L_{i,j}(s+1) \\in \\mathbb{R}^{m\\times n}$ 共含 $(N-1)mn$ 个未知量；将局部增益与互联增益合并正好为 $Nmn$ 个未知量，故总待求参数维数为 $\\frac{n(n+1)}{2} + Nmn$。将第 V 节两机电力系统的维数 $N = 2$、$n = 3$、$m = 1$ 代入计算得 $\\frac{3 \\times 4}{2} + 2 \\times 1 \\times 3 = 6 + 6 = 12$。选项 A 误将对称阵按普通方阵 $n^2$ 计数；选项 C 漏计了局部控制增益 $K_i$ 对应的 $mn$ 维；选项 D 维数公式完全错误。",
+      "keyTakeaway": "引理 1 的秩条件 $\\frac{n(n+1)}{2} + Nmn$ 精确对应对称矩阵 $P_i$、局部控制增益 $K_i$ 与 $N-1$ 个互联增益 $L_{i,j}$ 的总独立未知参数个数。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Lemma 1",
+        "verbatimQuote": "The condition for solving equation (18) is given by the following lemma. Lemma 1 ([37]): The matrix Φi(s) is full rank when the following condition holds rank[Λixx, Λixμ, Λixw1, . . . , Λixwj, . . . , ΛixwN] = n(n + 1)/2 + Nmn. If the rank condition of Lemma 1 holds for s = 0, the solution P̂i(0) can be uniquely obtained from (18) using the least-squares method.",
+        "highlightAnchors": [
+          "condition for solving equation (18) is given by",
+          "is full rank when the following condition holds",
+          "uniquely obtained from (18) using the least-squares method"
+        ],
+        "highlightKeywords": [
+          "full rank",
+          "rank condition of Lemma 1",
+          "least-squares method"
+        ],
+        "image": "evidence/P29/P29-Q12.webp",
+        "fullPageImage": "pages/P29/p05.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P29-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文第 3 页给出了假设 1、假设 2 与定理 1，并将定理 1 的证明简记为类似于文献 31。请补全定理 1 的完整数学推理过程：证明初始步 $s=0$ 时式 6 存在唯一正定对称解 $P_i(0)$；用数学归纳法结合式 6 至式 8 推导性质 1 的谱移位上界；并说明性质 2 的步长下界如何确保第一阶段在有限步内获得使原系统闭环稳定的增益。",
+      "answer": "在 $s=0$ 时，因 $K_i(0)=0$、$L_{i,j}(0)=0$ 且 $\\beta_i > \\alpha_i(0) > 0$，由假设 2 可知 $\\max_u(\\operatorname{Re}(\\lambda_u(A_i - (\\lambda_{\\max}+\\beta_i-\\alpha_i(0))I_n))) \\le -(\\beta_i - \\alpha_i(0)) < 0$，故初始移位系统严格赫尔维茨稳定，式 6 存在唯一正定解 $P_i(0)$。在归纳步 $s$ 下，由式 7 策略改进保证 $A_i^z(s)$ 严格赫尔维茨稳定，取步长 $0 < \\alpha_i(s+1) < -\\max_u(\\operatorname{Re}(\\lambda_u(A_i^z(s))))$ 使下步移位矩阵 $\\bar{A}_i(s+1) = A_i^z(s) + \\alpha_i(s+1)I_n$ 仍严格赫尔维茨稳定，即所有特征值实部严格小于 0，从而等价推导出性质 1 的闭环特征值实部上界 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^{s+1} \\alpha_i(\\Omega)$。当矩阵有界时，由性质 2 知步长 $\\alpha_i(s+1) \\ge \\underline{\\alpha} > 0$，因此至多经过有限步 $s^* \\le \\lceil (\\lambda_{\\max}+\\beta_i)/\\underline{\\alpha} \\rceil$ 即满足 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^{s^*} \\alpha_i(\\Omega) < 0$，此时原互联系统闭环矩阵 $A_i - B_i K_i(s^*) + \\sum_{j\\neq i} D_{i,j} L_{i,j}(s^*)$ 严格赫尔维茨稳定。",
+      "explanation": "第一步，证明初始步 $s = 0$ 的赫尔维茨稳定性与解的存在唯一性。在假设 1 下 $A_i$ 非赫尔维茨稳定，依据假设 2 存在已知非负常数 $\\lambda_{\\max} = \\max(\\max_u(\\operatorname{Re}(\\lambda_u(A_i))), 0)$。记第 $s$ 步的同伦移位系统矩阵为\n$$A_{i,h}(s) = A_i - (\\lambda_{\\max} + \\beta_i)I_n - B_i K_i(s) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s) + \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) I_n.$$\n当 $s = 0$ 时，由初值设定 $K_i(0) = 0$、$L_{i,j}(0) = 0$ 及 $\\beta_i > \\alpha_i(0) > 0$，有\n$$A_{i,h}(0) = A_i - (\\lambda_{\\max} + \\beta_i - \\alpha_i(0)) I_n.$$\n平移单位矩阵仅将所有特征值实部整体左移 $\\lambda_{\\max} + \\beta_i - \\alpha_i(0)$，因此\n$$\\max_u\\left(\\operatorname{Re}(\\lambda_u(A_{i,h}(0)))\\right) = \\max_u\\left(\\operatorname{Re}(\\lambda_u(A_i))\\right) - \\lambda_{\\max} - (\\beta_i - \\alpha_i(0)) \\le -(\\beta_i - \\alpha_i(0)) < 0.$$\n故 $A_{i,h}(0)$ 严格赫尔维茨稳定。此时式 6 退化为标准李雅普诺夫方程 $A_{i,h}(0)^T P_i(0) + P_i(0) A_{i,h}(0) = -Q_i$，从而存在唯一对称解 $P_i(0)$。\n\n第二步，归纳证明 $A_i^z(s)$ 的赫尔维茨稳定性与性质 1。假设在第 $s$ 步时 $A_{i,h}(s)$ 严格赫尔维茨稳定，且由式 6 解得对称正定矩阵 $P_i(s)$。按式 7 定义更新后的增益 $K_i(s+1) = R_i^{-1} B_i^T P_i(s)$ 与 $L_{i,j}(s+1) = \\gamma^{-2} D_{i,j}^T P_i(s)$，并记不增加步长时的中间闭环矩阵为\n$$A_i^z(s) = A_i - (\\lambda_{\\max} + \\beta_i)I_n - B_i K_i(s+1) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s+1) + \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) I_n.$$\n结合式 6 与式 7 做代数配方法展开，可得\n$$\\begin{aligned} (A_i^z(s))^T P_i(s) + P_i(s) A_i^z(s) &= A_{i,h}(s)^T P_i(s) + P_i(s) A_{i,h}(s) - 2 P_i(s) B_i (K_i(s+1) - K_i(s)) + 2 P_i(s) \\sum_{j\\neq i} D_{i,j}(L_{i,j}(s+1) - L_{i,j}(s)) \\\\ &= -\\left(Q_i + K_i(s+1)^T R_i K_i(s+1) - \\gamma^2 \\sum_{j\\neq i} L_{i,j}(s+1)^T L_{i,j}(s+1)\\right) \\\\ &\\quad - (K_i(s+1) - K_i(s))^T R_i (K_i(s+1) - K_i(s)) + \\gamma^2 \\sum_{j\\neq i} (L_{i,j}(s+1) - L_{i,j}(s))^T (L_{i,j}(s+1) - L_{i,j}(s)). \\end{aligned}$$\n在预设扰动抑制条件 $\\gamma > \\gamma^*$ 下，与人工稳定系统的 $H_\\infty$ 策略改进性质一致，$A_i^z(s)$ 保持严格赫尔维茨稳定，即 $\\max_u(\\operatorname{Re}(\\lambda_u(A_i^z(s)))) < 0$，于是 $-\\max_u(\\operatorname{Re}(\\lambda_u(A_i^z(s)))) > 0$。按照式 8 选取同伦步长 $\\alpha_i(s+1)$ 满足\n$$0 < \\alpha_i(s+1) < -\\max_u\\left(\\operatorname{Re}(\\lambda_u(A_i^z(s)))\\right),$$\n则下一步的同伦系统矩阵为 $A_{i,h}(s+1) = A_i^z(s) + \\alpha_i(s+1) I_n$，其特征值实部满足\n$$\\max_u\\left(\\operatorname{Re}(\\lambda_u(A_{i,h}(s+1)))\\right) = \\max_u\\left(\\operatorname{Re}(\\lambda_u(A_i^z(s)))\\right) + \\alpha_i(s+1) < 0.$$\n因此 $A_{i,h}(s+1)$ 依然严格赫尔维茨稳定。将 $A_{i,h}(s+1)$ 拆解为真实闭环矩阵与标量平移项的差：\n$$A_{i,h}(s+1) = \\left(A_i - B_i K_i(s+1) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s+1)\\right) - \\left(\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^{s+1} \\alpha_i(\\Omega)\\right) I_n.$$\n由上式所有特征值实部严格小于 0 移项即得性质 1：\n$$\\max_u\\left(\\operatorname{Re}\\left(\\lambda_u\\left(A_i - B_i K_i(s+1) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s+1)\\right)\\right)\\right) < \\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^{s+1} \\alpha_i(\\Omega).$$\n\n第三步，阐述性质 2 对有限步镇定的保障作用。若步长 $\\alpha_i(s+1)$ 虽为正却趋近于 0，则级数 $\\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$ 可能收敛于小于 $\\lambda_{\\max} + \\beta_i$ 的极限而无法使右端变负。性质 2 说明在 $\\alpha_i(s)$ 以及矩阵 $A_i, B_i, Q_i, R_i, D_{i,j}$ 有界时，$A_i^z(s)$ 距虚轴的稳定裕度具有正下界，故每步所选 $\\alpha_i(s+1)$ 存在一致正下界 $\\underline{\\alpha} > 0$。由此累积和至少线性增长，必然在有限步 $s^*$ 内满足 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^{s^*} \\alpha_i(\\Omega) < 0$；代回性质 1 可立即得到真实闭环矩阵所有特征值实部严格小于 0，即获得了初始不稳定互联系统的闭环稳定控制增益与互联增益。",
+      "keyTakeaway": "定理 1 的证明逻辑是由谱左移启动、靠策略改进维持中间稳定裕度、借受限步长推进移位量归负、凭步长一致正下界保证有限步完成镇定。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Assumptions 1-2 & Reconstructed System",
+        "verbatimQuote": "Assumption 1: Ai is not Hurwitz stable. In this subsection, an offline homotopy-based method is introduced under the Assumption 1, and the following assumption is given. Assumption 2: There has a known constant λmax = max(maxu(Re(λu(Ai))), 0), where λu represents taking eigenvalues of u states of matrix Ai. Under this premise of Assumption 2, system (2) can be reconstructed as",
+        "highlightAnchors": [
+          "offline homotopy-based method is introduced under",
+          "There has a known constant",
+          "represents taking eigenvalues of u states of matrix"
+        ],
+        "highlightKeywords": [
+          "not Hurwitz stable",
+          "Assumption 2",
+          "system (2) can be reconstructed as"
+        ],
+        "image": "evidence/P29/P29-Q13.webp",
+        "fullPageImage": "pages/P29/p03.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P29-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整写出第 3 至第 4 页定理 2 的数学证明：当同伦参数 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$ 置为 0 进入算法 1 的第二阶段时，证明迭代序列满足 $\\lim_{s\\to\\infty} P_i(s) = (P_i)^*$，其中须包含式 9 至式 11 的推导、比较原理的应用、值函数双向单调性、鞍点不等式验证以及收敛到博弈代数黎卡提方程式 5 唯一解的依据。",
+      "answer": "将同伦参数置零后，式 6 化为标准策略迭代李雅普诺夫方程式 9 并写为哈密顿形式式 10。把更新后的控制策略 $K_i(s+1) = R_i^{-1} B_i^T P_i(s)$ 代入哈密顿函数，经配方法得到式 11 非正不等式 $H_i(P_i(s), K_i(s+1), \\sum_{j\\neq i} L_{i,j}(s)) \\le 0$。沿闭环轨迹从 $0$ 到 $\\infty$ 积分并利用比较原理，导出 $(V_i(x_i))^* \\le V_i^{s+1}(x_i) \\le V_i^s(x_i)$；同理对固定控制律与更新后的最坏互联增益 $L_{i,j}(s+1)$ 导出反向单调链 $(V_i(x_i))^* \\ge V_i^{s+1}(x_i) \\ge V_i^s(x_i)$，验证了鞍点不等式 3。依据文献 36 的结论，式 9 生成的矩阵序列 $\\{P_i(s)\\}_{s=1}^\\infty$ 等价于牛顿法迭代，从而收敛至博弈代数黎卡提方程式 5 的最优解 $(P_i)^*$，即 $\\lim_{s\\to\\infty} P_i(s) = (P_i)^*$。",
+      "explanation": "第一步，化简式 6 为哈密顿等价形式式 9 与式 10。当第一阶段获得闭环稳定增益 $K_i(s), L_{i,j}(s)$ 后，将同伦参数 $\\lambda_{\\max} + \\beta_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega)$ 设为 0，式 6 化为式 9：\n$$\\left(A_i - B_i K_i(s) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s)\\right)^T P_i(s) + P_i(s)\\left(A_i - B_i K_i(s) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s)\\right) = -\\left(Q_i + K_i(s)^T R_i K_i(s) - \\gamma^2 \\sum_{j=1, j\\neq i}^N L_{i,j}(s)^T L_{i,j}(s)\\right).$$\n记闭环矩阵 $\\mathcal{A}_i(s) = A_i - B_i K_i(s) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s)$ 与瞬时代价权矩阵 $M_i(s) = Q_i + K_i(s)^T R_i K_i(s) - \\gamma^2 \\sum_{j=1, j\\neq i}^N L_{i,j}(s)^T L_{i,j}(s)$，式 9 改写为哈密顿矩阵方程式 10：\n$$H_i\\left(P_i(s), K_i(s), \\sum_{j=1, j\\neq i}^N L_{i,j}(s)\\right) = (\\mathcal{A}_i(s))^T P_i(s) + P_i(s)\\mathcal{A}_i(s) + M_i(s) = 0.$$\n\n第二步，证明控制策略更新引起的值函数单调非增性。定义 $V_i^s(x_i) = x_i^T P_i(s) x_i$、$\\mu_i^s(t) = -K_i(s) x_i(t)$ 与 $w_j^s(t) = L_{i,j}(s) x_i(t)$。将按式 7 更新的新控制增益 $K_i(s+1) = R_i^{-1} B_i^T P_i(s)$ 代入哈密顿函数，记新闭环矩阵 $\\mathcal{A}_i^{\\prime} = A_i - B_i K_i(s+1) + \\sum_{j\\neq i} D_{i,j} L_{i,j}(s)$ 与新权矩阵 $M_i^{\\prime} = Q_i + K_i(s+1)^T R_i K_i(s+1) - \\gamma^2 \\sum_{j\\neq i} L_{i,j}(s)^T L_{i,j}(s)$。用式 10 做差并代入 $B_i^T P_i(s) = R_i K_i(s+1)$，进行配方法化简：\n$$\\begin{aligned} H_i\\left(P_i(s), K_i(s+1), \\sum_{j\\neq i} L_{i,j}(s)\\right) &= (\\mathcal{A}_i^{\\prime})^T P_i(s) + P_i(s)\\mathcal{A}_i^{\\prime} + M_i^{\\prime} \\\\ &= \\left[(\\mathcal{A}_i(s))^T P_i(s) + P_i(s)\\mathcal{A}_i(s) + M_i(s)\\right] - (K_i(s+1) - K_i(s))^T B_i^T P_i(s) \\\\ &\\quad - P_i(s) B_i (K_i(s+1) - K_i(s)) + K_i(s+1)^T R_i K_i(s+1) - K_i(s)^T R_i K_i(s) \\\\ &= 0 - (K_i(s+1) - K_i(s))^T R_i (K_i(s+1) - K_i(s)) \\le 0. \\end{aligned}$$\n这就是式 11。接着沿稳定闭环系统 $\\dot{x}_i = \\mathcal{A}_i^{\\prime} x_i$ 对二次型 $x_i^T H_i(P_i(s), K_i(s+1), \\sum_{j\\neq i} L_{i,j}(s)) x_i \\le 0$ 在 $[0, \\infty)$ 上积分。因系统闭环稳定且 $V_i^s$ 径向无界，满足 $\\lim_{x_i \\to \\infty} V_i^s(x_i) = \\infty$ 以及 $\\lim_{t \\to \\infty} V_i^s(x_i(t)) = V_i^s(0) = 0$，由微分不等式比较原理即文献 35 可得：\n$$\\int_0^\\infty \\frac{\\mathrm{d}}{\\mathrm{d}\\tau} V_i^s(x_i(\\tau))\\,\\mathrm{d}\\tau + \\int_0^\\infty x_i(\\tau)^T M_i^{\\prime} x_i(\\tau)\\,\\mathrm{d}\\tau = -V_i^s(x_i(0)) + \\int_0^\\infty x_i(\\tau)^T M_i^{\\prime} x_i(\\tau)\\,\\mathrm{d}\\tau \\le 0.$$\n另一方面，新策略对应的价值函数满足 $\\int_0^\\infty x_i(\\tau)^T M_i^{\\prime} x_i(\\tau)\\,\\mathrm{d}\\tau = V_i^{s+1}(x_i(0))$，因此对任意初始状态 $x_i$ 均有 $V_i^{s+1}(x_i) \\le V_i^s(x_i)$。结合定义 1 最优值函数的极小化定义，得到单调下界链：\n$$(V_i(x_i))^* \\le V_i^{s+1}(x_i) \\le V_i^s(x_i).$$\n\n第三步，证明互联策略更新引起的值函数单调非减性。对称地，固定控制策略 $\\mu_i(t) = -K_i x_i(t)$ 并采用更新后的最坏互联增益 $L_{i,j}(s+1) = \\gamma^{-2} D_{i,j}^T P_i(s)$ 代入哈密顿函数，因互联项带有负号 $-\\gamma^2 L_{i,j}^T L_{i,j}$，配方法产生非负剩余项 $+\\gamma^2 \\sum_{j\\neq i} (L_{i,j}(s+1) - L_{i,j}(s))^T (L_{i,j}(s+1) - L_{i,j}(s)) \\ge 0$。沿轨线积分并应用比较原理即得反向单调上界链：\n$$(V_i(x_i))^* \\ge V_i^{s+1}(x_i) \\ge V_i^s(x_i).$$\n\n第四步，确立鞍点不等式与牛顿法收敛。综合上述两条单调关系，在初始状态 $x_i(0)$ 处满足鞍点逼近不等式：\n$$J\\left(x_i(0), \\mu_i^*, \\sum_{j\\neq i} w_j^*\\right) \\le J\\left(x_i(0), \\mu_i^{s+1}, \\sum_{j\\neq i} w_j^*\\right) \\le J\\left(x_i(0), \\mu_i^s, \\sum_{j\\neq i} w_j^*\\right),$$\n$$J\\left(x_i(0), \\mu_i^*, \\sum_{j\\neq i} w_j^*\\right) \\ge J\\left(x_i(0), \\mu_i^*, \\sum_{j\\neq i} w_j^{s+1}\\right) \\ge J\\left(x_i(0), \\mu_i^*, \\sum_{j\\neq i} w_j^s\\right).$$\n根据文献 36 关于线性连续时间 $H_\\infty$ 状态反馈同步策略更新算法的结论，对给定满足 $\\gamma > \\gamma^*$ 的扰动抑制水平，式 9 生成的矩阵序列 $\\{P_i(s)\\}_{s=1}^\\infty$ 在结构上等价于求解非线性方程的牛顿法迭代，因而以二次收敛趋势逼近博弈代数黎卡提方程式 5 的最优正定解 $(P_i)^*$，即 $\\lim_{s\\to\\infty} P_i(s) = (P_i)^*$。证毕。",
+      "keyTakeaway": "定理 2 的证明以哈密顿配方法与比较原理为桥梁，分别建立控制策略单调降与互联策略单调升的双向鞍点链，再借助牛顿法等价性得出 $\\lim_{s\\to\\infty} P_i(s) = (P_i)^*$。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · Theorem 2 Proof & Remark 1",
+        "verbatimQuote": "Therefore, according to the conclusions from [36], it is apparent that for a given γ, the sequence generated {Pi(s)}∞s=1 by equation (9) is comparable to Newton’s method and approaches the optimal solution (Pi)* of the GAREs (5), i.e lim s→∞ Pi(s) = (Pi)*. Thus we have completed the proof. Remark 1: Compared to the offline algorithm in [33], the advantage of Algorithm 1 lies in its elimination of the requirement for an initial stable control policy through the utilization of the homotopy-based iteration method.",
+        "highlightAnchors": [
+          "comparable to Newton’s method and approaches the optimal",
+          "Thus we have completed the proof.",
+          "elimination of the requirement for an initial stable control"
+        ],
+        "highlightKeywords": [
+          "comparable to Newton’s method",
+          "optimal solution",
+          "elimination of the requirement for an initial stable control policy"
+        ],
+        "image": "evidence/P29/P29-Q14.webp",
+        "fullPageImage": "pages/P29/p04.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P29-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整写出第 6 页定理 3 的数学证明：证明在线无模型同伦步长准则式 21 可以合法替代定理 1 中依赖系统动态的离线步长准则式 8，保证每步更新后的移位闭环矩阵 $\\bar{A}_i(s+1)$ 保持赫尔维茨稳定，从而确保式 6 在第 $s+1$ 步依然存在唯一解 $P_i(s+1)$。请逐一写清辅助矩阵 $\\tilde{P}_i(s+1)$ 满足的式 22、矩阵序关系 $0 < \\tilde{P}_i(s+1) \\le P_i(s)$ 的由来以及式 23 中两步奇异值放缩的严格依据。",
+      "answer": "利用 $A_i^z(s)$ 赫尔维茨稳定建立辅助李雅普诺夫方程式 22 以获得唯一正定解 $\\tilde{P}_i(s+1)$，再类比定理 2 的值函数单调性消去状态向量得到 $0 < \\tilde{P}_i(s+1) \\le P_i(s)$。将 $\\bar{A}_i(s+1) = A_i^z(s) + \\alpha_i(s+1)I_n$ 代入李雅普诺夫算子并应用式 22，得到 $(\\bar{A}_i(s+1))^T \\tilde{P}_i(s+1) + \\tilde{P}_i(s+1)\\bar{A}_i(s+1) = 2\\alpha_i(s+1)\\tilde{P}_i(s+1) - M_i(s+1)$。第一步利用步长严格上界式 21 将 $2\\alpha_i(s+1)$ 替换为 $\\delta_{\\min}(M_i(s+1))/\\delta_{\\max}(P_i(s))$；第二步利用矩阵序 $\\tilde{P}_i(s+1) \\le P_i(s) \\le \\delta_{\\max}(P_i(s)) I_n$ 将 $\\tilde{P}_i(s+1)/\\delta_{\\max}(P_i(s))$ 放大为 $I_n$，结合 $\\delta_{\\min}(M_i(s+1)) I_n \\le M_i(s+1)$ 最终证得 $(\\bar{A}_i(s+1))^T \\tilde{P}_i(s+1) + \\tilde{P}_i(s+1)\\bar{A}_i(s+1) < 0$，即 $\\bar{A}_i(s+1)$ 严格赫尔维茨稳定。",
+      "explanation": "第一步，引入中间辅助李雅普诺夫方程式 22。为简化书写，记第 $s+1$ 步组合权矩阵为\n$$M_i(s+1) = Q_i + (K_i(s+1))^T R_i K_i(s+1) - \\gamma^2 \\sum_{j=1, j\\neq i}^N (L_{i,j}(s+1))^T L_{i,j}(s+1),$$\n并记未叠加新步长 $\\alpha_i(s+1)$ 的中间闭环矩阵为\n$$A_i^z(s) = A_i - \\bar{\\beta}_i I_n - B_i K_i(s+1) + \\sum_{j=1, j\\neq i}^N D_{i,j} L_{i,j}(s+1) + \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) I_n.$$\n由式 6、式 7 与式 20 已知 $A_i^z(s)$ 是赫尔维茨稳定的。因此，以 $A_i^z(s)$ 为系统矩阵的辅助代数李雅普诺夫方程式 22 存在唯一对称正定解 $\\tilde{P}_i(s+1) > 0$：\n$$(A_i^z(s))^T \\tilde{P}_i(s+1) + \\tilde{P}_i(s+1) A_i^z(s) = -M_i(s+1).$$\n\n第二步，建立矩阵序不等式 $0 < \\tilde{P}_i(s+1) \\le P_i(s)$。在人工移位系统上对比采用旧策略 $(K_i(s), L_{i,j}(s))$ 时的值函数 $V_i^s(x_{i\\varepsilon}) = x_{i\\varepsilon}^T P_i(s) x_{i\\varepsilon}$ 与采用改进策略 $(K_i(s+1), L_{i,j}(s+1))$ 时的值函数 $V_i^{s+1}(x_{i\\varepsilon}) = x_{i\\varepsilon}^T \\tilde{P}_i(s+1) x_{i\\varepsilon}$。类比定理 2 的证明，对所有状态 $x_{i\\varepsilon} \\in \\mathbb{R}^n$ 均有 $V_i^{s+1}(x_{i\\varepsilon}) \\le V_i^s(x_{i\\varepsilon})$。因为二次型不等式 $x_{i\\varepsilon}^T \\tilde{P}_i(s+1) x_{i\\varepsilon} \\le x_{i\\varepsilon}^T P_i(s) x_{i\\varepsilon}$ 对任意非零状态向量恒成立，消去两侧状态即得矩阵半正定序关系：\n$$0 < \\tilde{P}_i(s+1) \\le P_i(s).$$\n\n第三步，推导式 23 中的两步矩阵放缩。考查第 $s+1$ 步的同伦闭环矩阵式 13，可见它与 $A_i^z(s)$ 仅相差标量移位项 $\\alpha_i(s+1) I_n$：\n$$\\bar{A}_i(s+1) = A_i^z(s) + \\alpha_i(s+1) I_n.$$\n以 $\\tilde{P}_i(s+1)$ 为李雅普诺夫矩阵计算闭环稳定判别式，并代入式 22：\n$$(\\bar{A}_i(s+1))^T \\tilde{P}_i(s+1) + \\tilde{P}_i(s+1) \\bar{A}_i(s+1) = (A_i^z(s))^T \\tilde{P}_i(s+1) + \\tilde{P}_i(s+1) A_i^z(s) + 2\\alpha_i(s+1)\\tilde{P}_i(s+1) = 2\\alpha_i(s+1)\\tilde{P}_i(s+1) - M_i(s+1).$$\n现在依次应用两步放缩：\n1. 由在线无模型步长条件式 21 可知\n$$0 < \\alpha_i(s+1) < \\frac{\\delta_{\\min}(M_i(s+1))}{2\\delta_{\\max}(P_i(s))},$$\n将其两端同乘 $2\\tilde{P}_i(s+1) > 0$，得到式 23 的第一段严格矩阵不等式：\n$$2\\alpha_i(s+1)\\tilde{P}_i(s+1) - M_i(s+1) < \\frac{\\delta_{\\min}(M_i(s+1))}{\\delta_{\\max}(P_i(s))} \\tilde{P}_i(s+1) - M_i(s+1).$$\n2. 由于 $P_i(s)$ 为对称正定矩阵，其最大奇异值等于最大特征值，故 $P_i(s) \\le \\delta_{\\max}(P_i(s)) I_n$；结合第二步已证的 $0 < \\tilde{P}_i(s+1) \\le P_i(s)$，可得 $\\tilde{P}_i(s+1) / \\delta_{\\max}(P_i(s)) \\le I_n$。再因 $\\delta_{\\min}(M_i(s+1)) > 0$，替换该项得到式 23 的第二段矩阵不等式：\n$$\\frac{\\delta_{\\min}(M_i(s+1))}{\\delta_{\\max}(P_i(s))} \\tilde{P}_i(s+1) - M_i(s+1) \\le \\delta_{\\min}(M_i(s+1)) I_n - M_i(s+1).$$\n\n第四步，得出严格负定与赫尔维茨稳定性结论。对于对称正定矩阵 $M_i(s+1)$，其最小奇异值等于最小特征值，故对任意向量满足 $\\delta_{\\min}(M_i(s+1)) I_n - M_i(s+1) \\le 0$。将上述严格不等式与非严格不等式串联，得到\n$$(\\bar{A}_i(s+1))^T \\tilde{P}_i(s+1) + \\tilde{P}_i(s+1) \\bar{A}_i(s+1) < \\delta_{\\min}(M_i(s+1)) I_n - M_i(s+1) \\le 0.$$\n因 $\\tilde{P}_i(s+1) > 0$ 且李雅普诺夫左端严格负定，由李雅普诺夫稳定性定理立得矩阵 $\\bar{A}_i(s+1)$ 严格赫尔维茨稳定，因而式 6 在第 $s+1$ 步存在唯一解 $P_i(s+1)$。这严格证明了无模型在线步长准则式 21 可以合法替代离线准则式 8。证毕。",
+      "keyTakeaway": "定理 3 的关键技巧是用不依赖当前新步长的辅助解 $\\tilde{P}_i(s+1)$ 搭桥，借助 $\\tilde{P}_i(s+1) \\le P_i(s) \\le \\delta_{\\max}(P_i(s))I_n$ 把含未知动态的谱裕度要求转化为仅含可测奇异值的充分条件式 21。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-A · Theorem 3 Proof",
+        "verbatimQuote": "Resemble the proof of Theorem 2, there is V s+1 i (xiε) ≤ V s i (xiε). According to the definition of the value function, by eliminating the state on both sides, one has 0 < P̃i(s + 1) ≤ Pi(s) where the Pi(s) can be obtained in (6). Considering Āi(s + 1) defined in (13) with s ← s + 1, (21) and (22) indicate that",
+        "highlightAnchors": [
+          "Resemble the proof of Theorem 2",
+          "According to the definition of the value function",
+          "eliminating the state on both sides, one has"
+        ],
+        "highlightKeywords": [
+          "definition of the value function",
+          "eliminating the state on both sides",
+          "0 < P̃i(s + 1) ≤ Pi(s)"
+        ],
+        "image": "evidence/P29/P29-Q15.webp",
+        "fullPageImage": "pages/P29/p06.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P29-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对第 IV 节在线两阶段算法的三大理论支撑进行完整论证：第一，分析引理 1 秩条件为何构成最小二乘式 18 与式 25 唯一可解的充分条件，并说明各维数项的来源；第二，从李雅普诺夫理论论证为何式 18 解出的 $\\hat{P}_i(0)$ 为正定对称矩阵即可保证 $\\bar{A}_i(0)$ 赫尔维茨稳定且 $\\bar{\\beta}_i > \\lambda_{\\max}$，以及发散递增序列式 19 为何必能在有限步内找到有效 $\\bar{\\beta}_i$；第三，论证算法 2 第二阶段将同伦参数置零后为何与算法 1 具有一致的最优收敛性。",
+      "answer": "第一，回归矩阵 $\\Phi_i(s)$ 的列数正好为对称阵 $P_i$ 的 $\\frac{n(n+1)}{2}$ 个独立元加上 $K_i$ 与 $N-1$ 个 $L_{i,j}$ 共 $Nmn$ 个增益元，引理 1 的秩条件确保数据块之间线性无关，使 $\\Phi_i(s)$ 列满秩且正规矩阵 $\\Phi_i(s)^T \\Phi_i(s)$ 严格正定可逆，从而唯一解出式 18 与式 25。第二，当 $s=0$ 时式 17 精确对应关于 $\\bar{A}_i(0) = A_i - (\\bar{\\beta}_i - \\alpha_i(0))I_n$ 的李雅普诺夫方程 $\\bar{A}_i(0)^T \\hat{P}_i(0) + \\hat{P}_i(0)\\bar{A}_i(0) = -Q_i$；在 $Q_i$ 满足正定或可检测条件时，唯一解 $\\hat{P}_i(0)$ 正定对称等价于 $\\bar{A}_i(0)$ 赫尔维茨稳定，即 $\\bar{\\beta}_i - \\alpha_i(0) > \\lambda_{\\max}$，且因序列式 19 满足 $\\lim_{f\\to\\infty}\\beta_i(f) = +\\infty$，有限步内必然超过 $\\lambda_{\\max} + \\alpha_i(0)$ 而找到有效 $\\bar{\\beta}_i$。第三，算法 2 第二阶段令 $\\bar{\\beta}_i = 0$ 与 $\\alpha_i(\\Omega) = 0$ 后，最小二乘方程的唯一解精确等价于离线方程式 9 与式 7 的解，因此直接继承定理 2 的收敛结论 $\\lim_{s\\to\\infty} P_i(s) = (P_i)^*$。",
+      "explanation": "第一步，论证引理 1 满秩条件与最小二乘唯一性。考查式 24 的线性系统 $\\Phi_i(s) \\theta_i(s) = \\Xi_i(s)$，其中待求参数向量 $\\theta_i(s)$ 由三部分拼接而成：\n- $\\operatorname{vecs}(P_i(s)) \\in \\mathbb{R}^{\\frac{n(n+1)}{2}}$，对应对称矩阵 $P_i(s)$ 上三角含对角线的独立元素；\n- $\\operatorname{vec}(K_i(s+1)) \\in \\mathbb{R}^{mn}$，对应局部控制增益矩阵 $K_i(s+1) \\in \\mathbb{R}^{m\\times n}$；\n- $\\operatorname{vec}(L_{i,j}(s+1)) \\in \\mathbb{R}^{mn}$ 对全部 $j \\in \\{1, \\dots, N\\} \\setminus \\{i\\}$ 共 $N-1$ 个相邻子系统，合计 $(N-1)mn$ 维。\n因此 $\\theta_i(s)$ 的总维数为 $\\frac{n(n+1)}{2} + mn + (N-1)mn = \\frac{n(n+1)}{2} + Nmn$。由式 24 的分块结构可见，回归矩阵 $\\Phi_i(s)$ 的各列由采样数据矩阵 $[\\Lambda_{ixx}, \\Lambda_{ix\\mu}, \\Lambda_{ixw1}, \\dots, \\Lambda_{ixwN}]$ 通过满秩常数矩阵 $I_n \\otimes R_i$、线性状态反馈组合以及端点差分算子 $\\Upsilon_{ixx}(s)$ 线性变换得到。若在足够多的采样区间上加入频率丰富的探索噪声 $e_i, e_j$ 使引理 1 的秩条件成立：\n$$\\operatorname{rank}[\\Lambda_{ixx}, \\Lambda_{ix\\mu}, \\Lambda_{ixw1}, \\dots, \\Lambda_{ixwj}, \\dots, \\Lambda_{ixwN}] = \\frac{n(n+1)}{2} + Nmn,$$\n则 $\\Phi_i(s)$ 具有满列秩，从而正规矩阵 $(\\Phi_i(s))^T \\Phi_i(s)$ 对称正定且可逆，式 18 与式 25 存在唯一解。\n\n第二步，论证正定对称性判据与式 19 有限步终止性。当 $s=0$ 且 $K_i(0)=0, L_{i,j}(0)=0$ 时，式 17 在任意非退化激励轨线上成立，等价于未知解 $\\hat{P}_i(0)$ 满足代数李雅普诺夫方程：\n$$(\\bar{A}_i(0))^T \\hat{P}_i(0) + \\hat{P}_i(0) \\bar{A}_i(0) = -Q_i, \\quad \\bar{A}_i(0) = A_i - (\\bar{\\beta}_i - \\alpha_i(0)) I_n.$$\n在引理 1 满秩时，从式 18 解得的 $(\\hat{P}_i(0), \\hat{K}_i(1), \\hat{L}_{i,j}(1))$ 唯一等于该李雅普诺夫方程的真实解。根据连续时间线性系统李雅普诺夫逆定理，对于对称半正定且 $(A_i, Q_i^{1/2})$ 可检测的权矩阵 $Q_i$，若存在对称正定矩阵 $\\hat{P}_i(0) > 0$ 满足上述方程，则对 $\\bar{A}_i(0)$ 的任意特征值 $\\lambda$ 与对应右特征向量 $v \\neq 0$，左右乘 $v^*$ 与 $v$ 得到 $2\\operatorname{Re}(\\lambda) v^* \\hat{P}_i(0) v = -v^* Q_i v \\le 0$，结合可检测性必有 $\\operatorname{Re}(\\lambda) < 0$，即 $\\bar{A}_i(0)$ 严格赫尔维茨稳定。由此推出对 $A_i$ 的所有特征值均有 $\\operatorname{Re}(\\lambda_u(A_i)) - (\\bar{\\beta}_i - \\alpha_i(0)) < 0$，故 $\\bar{\\beta}_i > \\lambda_{\\max} + \\alpha_i(0) > \\lambda_{\\max}$，满足式 15。进一步，若当前 $\\bar{\\beta}_i$ 不足导致 $\\hat{P}_i(0)$ 不正定，算法按式 19 选取严格递增序列 $\\beta_i(f) < \\beta_i(f+1)$ 且 $\\lim_{f\\to\\infty} \\beta_i(f) = +\\infty$。因为真实系统矩阵 $A_i$ 维数有限，其最大特征值实部 $\\lambda_{\\max}$ 为有限实数，故必然存在有限整数 $f^*$ 使得 $\\beta_i(f^*) > \\lambda_{\\max} + \\alpha_i(0)$。在到达该有限步时，$\\bar{A}_i(0)$ 转为赫尔维茨稳定且式 18 产出正定对称解 $\\hat{P}_i(0)$，令 $\\beta_i = \\beta_i(f^*) - \\lambda_{\\max} > \\alpha_i(0) > 0$ 即得式 20。\n\n第三步，论证在线算法 2 第二阶段的最优收敛等价性。在算法 2 第一阶段结束时，已有 $\\bar{\\beta}_i - \\sum_{\\Omega=0}^s \\alpha_i(\\Omega) < 0$，由定理 1 与定理 3 可知此时所获增益 $K_i(s), L_{i,j}(s)$ 已使原互联闭环矩阵严格赫尔维茨稳定。进入第二阶段后，步骤 V 令 $\\bar{\\beta}_i = 0$ 与 $\\alpha_i(\\Omega) = 0$，此时统一积分方程化为标准 $H_\\infty$ 异策略策略迭代贝尔曼方程。只要步骤 VI 采集的数据满足引理 1 满秩条件，式 25 解得的 $(P_i(s), K_i(s+1), L_{i,j}(s+1))$ 与离线算法 1 中由式 9 与式 7 解得的矩阵完全等价，二者产生相同的矩阵迭代序列 $\\{P_i(s)\\}$。因此，直接套用定理 2 的证明即可断定在线算法 2 的第二阶段同样收敛至博弈代数黎卡提方程式 5 的唯一最优解 $(P_i)^*$。",
+      "keyTakeaway": "引理 1 保证线性最小二乘唯一可解，李雅普诺夫正定逆定理与发散序列式 19 保证有限步在线找到有效 $\\bar{\\beta}_i$，而第二阶段数据回归与离线式 9 的代数等价性保证算法 2 继承定理 2 的最优收敛性。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Divergent Sequence (19)-(20)",
+        "verbatimQuote": "When P̂i(0) is not a PDSM, a method is used to increase β̄i by β̄i = βi(f), where βi(f) is an increasing constant which satisfies βi(f) < βi(f + 1), βi(0) = 0, lim f→∞ βi(f) = +∞ (19) with f = 0, 1, · · · , repeat step f ← f + 1 until positive definite solution P̂i(0) is derived from equation (18) with β̄i = βi(f). Without loss of generality, β̄i could be expressed as follows",
+        "highlightAnchors": [
+          "is an increasing constant which satisfies",
+          "until positive definite solution",
+          "Without loss of generality"
+        ],
+        "highlightKeywords": [
+          "increasing constant",
+          "positive definite solution",
+          "Without loss of generality"
+        ],
+        "image": "evidence/P29/P29-Q16.webp",
+        "fullPageImage": "pages/P29/p05.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P29-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 V-B 节的两机互联电力系统仿真对比中，表 2 从是否需要初始稳定策略、收敛至最优解所需迭代次数以及收敛精度三个方面对比了策略迭代、值迭代与两阶段方法。下列哪一项准确符合表 2 及第 8 页的定量结果？",
+      "options": [
+        {
+          "key": "A",
+          "text": "两机系统上，策略迭代需要初始稳定策略且迭代 22 次达到 $10^{-7}$ 精度；值迭代无需初始稳定策略但需迭代 1740 次且精度仅为 $10^{-4}$；两阶段方法无需初始稳定策略，共迭代 30 次即第 1 阶段 8 次加第 2 阶段 22 次并达到 $10^{-7}$ 精度"
+        },
+        {
+          "key": "B",
+          "text": "策略迭代无需初始稳定策略且迭代 30 次达到 $10^{-7}$ 精度；两阶段方法虽然需要初始稳定策略，但仅需 8 次迭代即可收敛至最优解"
+        },
+        {
+          "key": "C",
+          "text": "值迭代在系统 1 和系统 2 上仅需 220 次迭代即可达到 $10^{-7}$ 收敛精度，而两阶段方法收敛精度略低于策略迭代，仅为 $10^{-5}$"
+        },
+        {
+          "key": "D",
+          "text": "两阶段方法在系统 1 上迭代 30 次而在系统 2 上迭代 45 次，且在第 8 次迭代结束时两系统仍各有一个正实部极点"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 8 页表 2 对子系统 1 与子系统 2 给出了完全一致的三项对比指标：策略迭代要求提供初始稳定策略，收敛需 22 次迭代，收敛精度为 $10^{-7}$；值迭代不要求初始稳定策略，但需高达 1740 次迭代，且收敛精度仅达到 $10^{-4}$；论文提出的两阶段方法不要求初始稳定策略，总计仅需 30 次迭代即第一阶段同伦迭代 8 次于 $s=7$ 处获得闭环稳定增益，随后第二阶段策略迭代 22 次于 $s=29$ 处收敛，同时达到与策略迭代相同的 $10^{-7}$ 高收敛精度。此外，第 8 页明确给出第 8 次迭代时系统 1 的闭环极点为 $-1.3766 \\pm 0.7462\\mathrm{i}$ 与 $-4.9659$，系统 2 的闭环极点为 $-1.2868 \\pm 0.7054\\mathrm{i}$ 与 $-5.6358$，全部位于开左半平面。选项 B、C、D 的数字或稳定性结论均与原文和表 2 不符。",
+      "keyTakeaway": "表 2 的定量指标直观验证了两阶段方法兼具免初始稳定策略、30 次快速收敛与 $10^{-7}$ 高精度的综合性能优势。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section V-B · Table II Comparison",
+        "verbatimQuote": "To more clearly show the differences between the two-stage method and the PI, VI method, we will make a comparison from three aspects: whether the iteration method requires an initial stable policy, the number of iterations required to converge to the optimal solution, and the CA. The comparison results are shown in the following table. The table II shows that although the number of PI is less than that of the two-stage method, it requires the system to have an initial admissible control policy. Although VI overcomes this limitation, it requires many iterations and has a low CA. The two-phase approach overcomes these limitations.",
+        "highlightAnchors": [
+          "make a comparison from three aspects",
+          "requires the system to have an initial admissible control",
+          "requires many iterations and has a low CA"
+        ],
+        "highlightKeywords": [
+          "initial stable policy",
+          "initial admissible control policy",
+          "low CA"
+        ],
+        "image": "evidence/P29/P29-Q17.webp",
+        "fullPageImage": "pages/P29/p08.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P29-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 V 节及表 1、表 2 和图 1 至图 5，完整梳理两机互联电力系统仿真的物理建模与线性化矩阵，检验系统是否满足假设 1，列出仿真参数设置与关键数值收敛结果，并分阶段解析图 2 至图 5 展示的参数收敛与状态、控制输入演化规律。",
+      "answer": "两机电力系统由两个经母线互联的发电机子系统构成，定义偏差状态 $x_i = [\\theta_i - \\theta_0, \\varphi_i - \\varphi_0, P_{mi} - P_{ei}]^T$ 并代入表 1 的 12 项物理参数后得到线性化矩阵 $A_1, A_2, B_1, B_2, D_{12}, D_{21}$；$A_1$ 特征值为 $0, -0.25, -1$，$A_2$ 特征值为 $0, -0.24, -1$，因含零特征值故均非赫尔维茨稳定，满足假设 1。算法 2 以零初值增益启动，经 8 次同伦迭代在 $s=7$ 处将两子系统闭环极点配置到左半平面，再经 22 次策略迭代于 $s=29$ 处使 $P_i(29), K_i(29)$ 在四位小数内完全重合离线最优解 $(P_i)^*, (K_i)^*$。时域响应分为三个阶段：$0$ 至 $2\\,\\mathrm{s}$ 为第一阶段零增益学习，开环不稳定导致状态发散并在 $2\\,\\mathrm{s}$ 处求得稳定增益；$2$ 至 $4\\,\\mathrm{s}$ 为第二阶段，投入稳定增益抑制状态并学习最优增益；$t = 4\\,\\mathrm{s}$ 起投入最优控制器，最终所有状态与控制输入平稳收敛至 0。",
+      "explanation": "第一步，物理建模、表 1 参数与假设 1 核验。如图 1 所示，两个发电机子系统 $G_1$ 与 $G_2$ 通过互联信号 $w_1(t), w_2(t)$ 相互耦合，各子系统状态 $x_1(t), x_2(t)$ 经通信网络送至对应控制器输出控制量 $u_1(t), u_2(t)$。第 $i$ 台带调速器发电机的动力学方程取自文献 38：\n$$\\dot{\\theta}_i(t) = \\varphi_i(t), \\quad \\dot{\\varphi}_i(t) = -\\frac{E_i}{2F_i}\\varphi_i(t) + \\frac{\\varphi_0}{2F_i}[P_{mi}(t) - P_{ei}(t)], \\quad \\dot{P}_{mi}(t) = \\frac{1}{T_i}[-P_{mi}(t) + u_{gi}(t)],$$\n$$P_{ei}(t) = E_{qi} \\sum_{j=1, j\\neq i}^2 E_{qj}[B_{ij}\\sin(\\theta_{ij}(t)) + G_{ij}\\cos(\\theta_{ij}(t))].$$\n表 1 给出的全部 12 项物理参数为：$E_1 = E_2 = 1\\,\\mathrm{N\\cdot s/m}$，$T_1 = T_2 = 1\\,\\mathrm{s}$，$F_1 = 2\\,\\mathrm{s}$，$F_2 = 2.08\\,\\mathrm{s}$，$E_{q1} = 0.2$，$E_{q2} = 0.05$，$B_{12} = 9.3 \\times 10^{-5}$，$B_{21} = 2.493 \\times 10^{-3}$，$G_{12} = 4.1 \\times 10^{-5}$，$G_{21} = 3.41 \\times 10^{-4}$。令偏差状态 $x_{i,1}(t) = \\theta_i(t) - \\theta_0$、$x_{i,2}(t) = \\varphi_i(t) - \\varphi_0$、$x_{i,3}(t) = P_{mi}(t) - P_{ei}(t)$，得到式 2 形式的系统矩阵：\n$$A_1 = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & -0.25 & 13 \\\\ 0 & 0 & -1 \\end{bmatrix}, \\; A_2 = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & -0.24 & 13 \\\\ 0 & 0 & -1 \\end{bmatrix}, \\; B_1 = B_2 = \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\; D_{12} = \\begin{bmatrix} 0 \\\\ -1.2 \\\\ 0 \\end{bmatrix}, \\; D_{21} = \\begin{bmatrix} 0 \\\\ -1 \\\\ 0 \\end{bmatrix}.$$\n由于 $A_1$ 与 $A_2$ 均为上三角矩阵，直接读取对角元可知 $A_1$ 的特征值为 $\\{0, -0.25, -1\\}$，$A_2$ 的特征值为 $\\{0, -0.24, -1\\}$。两者均存在特征值 $0$，不满足赫尔维茨稳定性，因此严格符合假设 1。\n\n第二步，实验参数与数据采集设置。探索噪声取多频正弦叠加 $e_i = e_j = 10\\sum_{g=1}^{100}\\sin(w_g t)$，其中 $100$ 个频率 $w_g$ 从 $[-500, 500]$ 随机选取；初始控制与互联增益均为零行向量 $K_i = [0, 0, 0]$、$L_{i,j} = [0, 0, 0]$；初始状态为 $x_1(0) = x_2(0) = [0.1, 0.1, 0.1]^T$；控制权矩阵 $R_1 = R_2 = I_1$，状态权矩阵为\n$$Q_1 = Q_2 = \\begin{bmatrix} 2.2500 & 1.5000 & 1.5000 \\\\ 1.5000 & 1.0000 & 1.0000 \\\\ 1.5000 & 1.0000 & 1.0000 \\end{bmatrix},$$\n数据采集时间步长为 $0.01\\,\\mathrm{s}$。此时 $N=2, n=3, m=1$，引理 1 要求数据矩阵秩达到 $12$。\n\n第三步，关键数值迭代结果与表 2 基准对比。离线算法 1 求得基准最优增益 $(K_1)^* = [1.5069, 1.4020, 5.2100]$ 与 $(K_2)^* = [1.5048, 1.4040, 5.2115]$ 及对应对称矩阵 $(P_1)^*$、$(P_2)^*$。在线算法 2 在第 8 次迭代即 $s = 7$ 时结束第一阶段，求得稳定增益：\n$$K_1(7) = [0.9490, 1.1072, 6.4937], \\quad K_2(7) = [0.9431, 1.1422, 6.9868],$$\n$$L_{1,2}(7) = [-0.0246, -0.0204, -0.0531], \\quad L_{2,1}(7) = [-0.0209, -0.0174, -0.0457].$$\n此时两子系统闭环极点分别配置在 $-1.3766 \\pm 0.7462\\mathrm{i}, -4.9659$ 与 $-1.2868 \\pm 0.7054\\mathrm{i}, -5.6358$，全部严格位于开左半平面。以此稳定增益进入第二阶段，再经 22 次策略迭代即 $s = 29$、累计 30 次迭代后，得到的 $P_1(29), P_2(29), K_1(29), K_2(29)$ 与离线最优解在四位小数上完全一致。表 2 显示，两阶段方法无需初始稳定策略即可达到策略迭代的 $10^{-7}$ 精度，总迭代次数 30 远少于值迭代的 1740 次且精度高出三个数量级。\n\n第四步，图 2 至图 5 动态演化解析：\n1. 图 2 与图 3 展示误差范数 $\\|K_i(s) - (K_i)^*\\|$ 与 $\\|P_i(s) - (P_i)^*\\|$ 随迭代次数的变化：横轴为迭代次数减 1，前 8 次迭代对应第一阶段同伦收敛，误差从超过 $400$ 迅速下降并在第 8 次迭代获得闭环稳定增益；从第 9 次迭代起将 $\\bar{\\beta}_i = 0$ 与 $\\alpha_i(\\Omega) = 0$ 置零转入第二阶段策略迭代，误差进一步快速趋近于 0。\n2. 图 4 与图 5 分别展示互联系统 1 与系统 2 在 $0$ 至 $10\\,\\mathrm{s}$ 的状态与控制轨迹：在 $0$ 至 $2\\,\\mathrm{s}$ 第一阶段，增益为 0，由于开环不稳定，状态 $x_{i,1}(t)$ 与 $x_{i,2}(t)$ 持续上升发散，控制器在 $t = 2\\,\\mathrm{s}$ 获得闭环稳定增益；在 $2$ 至 $4\\,\\mathrm{s}$ 第二阶段，稳定反馈投入运行，控制输入在 $t = 2\\,\\mathrm{s}$ 处出现负向冲击并迅速拉回发散状态，同时采集数据计算最优控制器增益；在 $t = 4\\,\\mathrm{s}$ 第二阶段结束，最优控制器正式作用于两机系统，所有状态变量与控制输入在约 $6.5$ 至 $7\\,\\mathrm{s}$ 内平滑收敛至 0，实现了初始不稳定未知互联电力系统的镇定与最优控制。",
+      "keyTakeaway": "两机电力系统仿真同时验证了开环非赫尔维茨性、8 步镇定加 22 步寻优的高效收敛、与离线解四位小数一致的精度以及三时段状态镇定全过程。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V-B · State and Control Trajectories (Figs. 4-5)",
+        "verbatimQuote": "Within 0 to 2s is the first stage, and 2 to 4s is the second stage. In the first stage, the controller gain and interconnection gain are 0, and the system states are in divergent states since the system is initially unstable. At the end of the first stage, stable gain is obtained, which is used to solve the optimal controller gain in the second stage. At t = 4s, the second stage ends, and the optimal controller acts on the system. The system states eventually tend to 0, which achieves stability and optimal control of two-machine power systems.",
+        "highlightAnchors": [
+          "Within 0 to 2s is the first stage",
+          "system states are in divergent states since the system",
+          "optimal controller acts on the system"
+        ],
+        "highlightKeywords": [
+          "divergent states since the system is initially unstable",
+          "stable gain is obtained",
+          "optimal controller acts on the system"
+        ],
+        "image": "evidence/P29/P29-Q18.webp",
+        "fullPageImage": "pages/P29/p09.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P29-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 VI 节结论明确指出了两项后续研究拓展方向，下列哪一项与第 9 页第 VI 节原文表述完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "将两阶段方法拓展至应对拒绝服务攻击以及多智能体系统等更复杂的应用环境与系统，以克服安全控制与优化一致性问题中对初始容许控制策略的限制"
+        },
+        {
+          "key": "B",
+          "text": "放弃同伦迭代结构，改为研究已知精确模型的集中式线性二次调节器与静态输出反馈极点配置"
+        },
+        {
+          "key": "C",
+          "text": "仅针对单机非线性刚体机器人开展基于模型的反步法跟踪控制，不再讨论多子系统互联问题"
+        },
+        {
+          "key": "D",
+          "text": "将算法改造为必须依赖初始稳定控制策略的纯在策略值迭代框架，以提高离线仿真速度"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 9 页第 VI 节在总结两阶段强化学习控制成果及两机电力系统仿真验证之后，明确阐述了未来工作计划：拟将这一两阶段方法拓展到更复杂的应用环境与系统中，具体包括应对拒绝服务攻击以及多智能体系统，从而在安全控制问题与优化一致性问题中克服对初始容许控制策略的限制。选项 B、C、D 均与第 VI 节原文提出的研究方向相背离。",
+      "keyTakeaway": "论文在结论中明确锁定两个前沿延伸方向：拒绝服务攻击下的无初始容许策略安全控制，以及多智能体系统的无初始容许策略优化一致性控制。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VI · Conclusion",
+        "verbatimQuote": "Finally, a two-machine power system model has been provided to illustrate the correctness and feasibility of the proposed scheme. In future work, we intend to extend this approach to more complex application environments and systems, such as coping with DoS attacks and multi-agent systems to overcome the limitations of an initial admissible control policy for secure control and optimization consensus issues.",
+        "highlightAnchors": [
+          "two-machine power system model has been provided",
+          "coping with DoS attacks and multi-agent systems",
+          "secure control and optimization consensus issues"
+        ],
+        "highlightKeywords": [
+          "DoS attacks",
+          "multi-agent systems",
+          "secure control and optimization consensus issues"
+        ],
+        "image": "evidence/P29/P29-Q19.webp",
+        "fullPageImage": "pages/P29/p09.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P29-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "全面总结论文第 VI 节的核心结论，客观梳理当前两阶段强化学习方案在理论前提与工程实施中的主要限制，并围绕第 VI 节提出的拒绝服务攻击安全控制与多智能体优化一致性两项未来方向，给出具体的技术延伸思路。",
+      "answer": "第 VI 节总结了三项核心成果：一是在 $H_\\infty$ 控制框架下利用第一阶段同伦迭代获取初始不稳定互联系统的闭环稳定增益；二是在此基础上通过第二阶段策略迭代获得最优解；三是在两阶段强化学习中同步消除了对系统动态信息与初始容许控制策略的依赖，并经由两机电力系统验证可行性。当前方案的理论与工程限制包括：仅适用于线性定常互联动态、需预设满足 $\\gamma > \\gamma^*$ 的扰动抑制水平、依赖引理 1 探索噪声满秩条件、第一阶段零增益学习期间状态存在发散风险，以及仿真节未给出 $\\gamma$ 与终止阈值等部分超参数取值。面向拒绝服务攻击与多智能体优化一致性的后续延伸，需要分别解决通信中断下的异步切换同伦稳定性分析，以及结合局部邻域图拉普拉斯耦合的分布式无初始容许策略两阶段一致性学习算法。",
+      "explanation": "第一步，归纳第 VI 节的核心结论：\n1. 问题解决框架：针对初始不稳定且系统动态未知的线性互联系统最优控制问题，论文构建了结合同伦迭代与策略迭代的两阶段强化学习方法。\n2. 分阶段机制：第一阶段在 $H_\\infty$ 控制理论框架下，通过同伦迭代求解出使互联系统闭环稳定的控制增益与互联增益；第二阶段在此稳定增益基础上转为策略迭代，求得博弈代数黎卡提方程的最优解。\n3. 实用性突破与验证：两阶段方法同时消除了对精确系统动态信息与初始容许控制策略的依赖，并在两机互联电力系统模型上验证了算法正确性与可行性。\n\n第二步，结合全文客观梳理当前方法的理论前提与工程限制：\n1. 模型线性定常限制：系统建模与博弈代数黎卡提方程求解建立在线性定常互联系统基础上，未涵盖强非线性动态、时变参数或切换拓扑情形。\n2. 预补偿伪逆与衰减水平前提：式 2 的重构依赖预补偿虚拟控制表达 $D_{i,j} = -H_{i,j}\\bar{K}_j$，且假定预设扰动抑制水平已知满足 $\\gamma > \\gamma^*$，实际未知系统上提前确认 $\\gamma > \\gamma^*$ 存在一定保守性。\n3. 第一阶段开环发散风险：如图 4 与图 5 所示，在 $0$ 至 $2\\,\\mathrm{s}$ 的第一阶段学习期内增益保持为 0，初始不稳定系统状态必然发散；在具有严格安全约束或执行器饱和的物理装置上，需要限制学习窗口长度或施加安全监控以防状态越限。\n4. 持续激励秩条件与参数透明度：在线最小二乘式 25 要求注入多频探索噪声以满足引理 1 的秩条件 $\\frac{n(n+1)}{2} + Nmn$，随着子系统数量 $N$ 与维数 $n$ 增大，所需数据长度与矩阵求逆开销随之增长；同时第 V 节仿真未明确列出 $\\gamma$、$\\epsilon_1$、$\\epsilon_2$ 与初始序列 $\\beta_i(f)$ 的具体数值，影响实验复现便利度。\n\n第三步，针对第 VI 节明确提出的两项未来方向提出技术延伸路径：\n1. 拒绝服务攻击下的安全控制：当通信网络遭受周期性或随机拒绝服务攻击时，状态反馈与互联信息出现间歇丢失，闭环系统呈现受控区间与开环休眠区间交替的切换特性。可将两阶段同伦迭代与驻留时间或多李雅普诺夫方法结合，分析攻击持续时间与频率约束下第一阶段同伦移位参数的在线寻优条件，确保在无初始容许策略和未知动态条件下实现抗攻击安全镇定与次优性能。\n2. 多智能体系统优化一致性：在有向或无向通信拓扑构成的多智能体系统中，各智能体仅能获取自身及邻居的相对状态误差。可将预补偿互联重构推广为基于邻域耦合误差的分布式图博弈黎卡提框架，在第一阶段利用分布式同伦迭代联合图拉普拉斯矩阵谱特性求取使全局一致性误差稳定的初始分布式增益，再在第二阶段通过分布式异策略策略迭代求解纳什均衡或全局最优一致性策略，从而在多智能体优化一致性问题中彻底去除对初始容许控制策略的限制。",
+      "keyTakeaway": "在巩固线性互联系统两阶段强化学习收敛框架的同时，直面第一阶段状态发散与激励维数增长等实际约束，并将其推广至拒绝服务攻击安全控制与多智能体优化一致性，是该方向的清晰后续演进路线。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VI · Conclusion Summary",
+        "verbatimQuote": "In this paper, a two-stage RL control method has been introduced to solve the OCP of initially unstable interconnected systems subject to unknown system dynamics. Firstly, the closed-loop stable gain has been obtained through homotopy-based iteration under the framework of the H∞ control theory in the first stage. On this basis, the optimal solutions have been attained through PI in the second stage. Moreover, the requirement for system dynamics information and an initial admissible control policy has been eliminated by the employment of the two-stage RL control method.",
+        "highlightAnchors": [
+          "solve the OCP of initially unstable interconnected systems",
+          "closed-loop stable gain has been obtained through homotopy-based",
+          "requirement for system dynamics information and an initial admissible"
+        ],
+        "highlightKeywords": [
+          "initially unstable interconnected systems",
+          "homotopy-based iteration",
+          "eliminated by the employment of the two-stage RL control method"
+        ],
+        "image": "evidence/P29/P29-Q20.webp",
+        "fullPageImage": "pages/P29/p09.webp",
+        "highlightLines": 8
+      }
+    }
+  ]
+}

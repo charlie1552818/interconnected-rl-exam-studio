@@ -1,0 +1,859 @@
+{
+  "paperId": "P02",
+  "code": "P02",
+  "order": 2,
+  "title": "Adaptive Fuzzy Optimal Control for Interconnected Switched Nonlinear Systems With Dwell Time",
+  "titleZh": "具有驻留时间的互联切换非线性系统自适应模糊最优控制",
+  "authors": "Licheng Zheng, Junhe Liu, C. L. Philip Chen, Yun Zhang, Ci Chen, Zongze Wu, and Zhi Liu",
+  "year": 2024,
+  "venue": "IEEE Transactions on Fuzzy Systems",
+  "venueShort": "TFS",
+  "volIssuePages": "Vol. 32, No. 6, pp. 3319-3328, June 2024",
+  "doi": "10.1109/TFUZZ.2023.3347042",
+  "url": "https://ieeexplore.ieee.org/document/10375877/",
+  "pdfFilename": "02 Zheng et al. - 2024 - TFS - Adaptive Fuzzy Optimal Control for Interconnected Switched Nonlinear Systems With Dwell Time.pdf",
+  "pageCount": 10,
+  "tags": [
+    "互联切换非线性系统",
+    "驻留时间",
+    "执行-评判强化学习",
+    "自适应模糊控制",
+    "非匹配互联",
+    "松弛切换条件"
+  ],
+  "summaryZh": "该论文针对具有非匹配互联项和驻留时间约束的切换非线性互联系统，提出一种基于执行-评判强化学习机制的自适应模糊最优跟踪控制方案。方案借助模糊逻辑系统逼近未知非线性动态，依据非匹配互联信息构造辅助控制器并将其与实际最优控制输入合并，在非零和博弈与哈密顿-雅可比-贝尔曼框架下联合优化代价函数。理论方面，论文针对包含最优值函数的多李雅普诺夫函数提出松弛切换跳变条件 $L_{j,s} \\le \\rho L_{j,k} + \\theta$ 并给出完整证明，推导驻留时间下界 $T_0 > \\log\\rho / (\\varrho_0 - \\epsilon)$ 以确保闭环信号全局一致最终有界。最后通过二阶数值互联切换系统与三阶四机互联切换电力系统仿真验证跟踪收敛性与权值收敛效果。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "切换系统所有子系统稳定不能直接保证整体稳定，需依赖公共李雅普诺夫函数或驻留时间多李雅普诺夫方法",
+        "现有切换互联系统研究仅分析稳定性而忽略最优性能",
+        "融合非零和博弈思想与执行-评判强化学习，将互联辅助控制器纳入联合优化过程",
+        "将传统切换条件 $L_{j,s} \\le \\rho L_{j,k}$ 放宽为 $L_{j,s} \\le \\rho L_{j,k} + \\theta$ 并针对含值函数的李雅普诺夫函数建立新证明"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P3, P7",
+      "keyPoints": [
+        "第 $j$ 个切换互联子系统动力学模型、未知非线性漂移项、非匹配互联项与切换序列定义",
+        "假设 1 至假设 4：平衡点条件、非匹配互联 $\\mathcal{KL}$ 类函数上界放缩、输入矩阵满秩与正交性 $g_{j,s}^T h_{j,s} = 0$ 以及增益矩阵范数上下界",
+        "模糊逻辑系统四要素、高斯隶属度函数、模糊基函数线性参数化形式与引理 1 万能逼近性质"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P5",
+      "keyPoints": [
+        "辅助子系统重构、误差动力学、补偿反馈控制器 $u_{jd}$ 与自适应模糊权值更新律",
+        "含互联项上界平方惩罚的值函数、加权对角阵 $R_j$、哈密顿函数、最优联合控制器 $U_j^*$ 与 HJB 方程",
+        "评判网络与执行网络构造、引理 2 归一化梯度下降更新律、注释 1 至注释 3 中的实际输入区分与交替迭代更新顺序"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4-P8",
+      "keyPoints": [
+        "定理 1：理想最优策略下利用块矩阵 $Q$ 正定性与下界 $\\gamma_j^*$ 证明非匹配互联系统渐近稳定",
+        "定理 2：构造 $L_{y2} = L^* + L_c + L_a$，利用执行网络更新律抵消三次耦合误差项，结合杨氏不等式证明单个驻留区间内 UUB 稳定",
+        "引理 3 与注释 4：分别处理权值误差项与最优值函数差项 $V_{j,s}^* - \\rho V_{j,k}^* \\le 0$，证明松弛切换条件 $L_{j,s} \\le \\rho L_{j,k} + \\theta$",
+        "定理 3：借助分段函数 $\\Psi(t) = e^{\\varrho_0 t} L_{y2}(t)$ 递推与几何级数放缩，在驻留时间条件 $T_0 > \\log\\rho / (\\varrho_0 - \\epsilon)$ 下证明全局有界性"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P8-P9",
+      "keyPoints": [
+        "二阶双切换互联数值系统建模、正交性验证、参数初值设置及图 3 与图 4 收敛结果",
+        "三阶四机互联切换电力系统建模、物理状态变量含义、标准形式转换及图 5 与图 6 参数维数差异分析"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P9",
+      "keyPoints": [
+        "总结基于执行-评判机制与松弛切换条件的自适应最优跟踪成果",
+        "明确指出当前单目标值函数方案不适用于同时考虑稳定性、最小能耗与最快收敛速度的多目标优先级优化问题，并将此列为下一步研究方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P02-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于切换系统稳定性分析难点以及论文选择多李雅普诺夫函数与驻留时间方法的原因，下列哪一项表述准确符合第 I 节引言的论述？",
+      "options": [
+        {
+          "key": "A",
+          "text": "只要每一个切换子系统都是渐近稳定的，在任意切换信号下整体切换系统必然渐近稳定，因此无需对切换间隔施加驻留时间约束"
+        },
+        {
+          "key": "B",
+          "text": "所有单个子系统均稳定并不足以保证整个切换系统稳定；考虑到通用性，论文限制频繁切换并引入最小切换时间间隔，采用多李雅普诺夫函数方法分析互联切换系统稳定性并在驻留时间上实现最优性能"
+        },
+        {
+          "key": "C",
+          "text": "论文为所有稳定子系统构造了唯一的公共李雅普诺夫函数，以支持无最小间隔限制的任意高速切换"
+        },
+        {
+          "key": "D",
+          "text": "在多李雅普诺夫函数框架下，公共李雅普诺夫函数条件比驻留时间条件更弱，因此论文舍弃了驻留时间而改用公共李雅普诺夫函数"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 1 页第 I 节明确指出，切换系统在工程研究中的核心难题在于所有子系统稳定并不能必然保证切换系统整体稳定。针对这一问题，现有理论主要有两条路径：一是在任意切换情形下要求所有稳定子系统存在公共李雅普诺夫函数；二是对切换信号施加限制，不允许频繁切换并要求满足最小切换时间间隔，即驻留时间条件。考虑到方法的通用性，论文选择多李雅普诺夫函数方法分析互联切换系统的稳定性，并在驻留时间上实现最优控制性能。选项 A 与切换系统经典反例相悖；选项 C 与 D 混淆了论文采用的方法路线。",
+      "keyTakeaway": "切换系统子系统稳定不等于整体稳定，论文出于通用性考虑采用多李雅普诺夫函数与驻留时间方法结合，同步实现稳定性与驻留时间上的最优性能。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "Alternatively, a restriction is imposed on the switching signal, disallowing frequent switches, and requiring a minimum switching interval [21]. Considering universality, we employed a multi-Lyapunov function approach to analyze interconnected switched systems stability and achieve optimal performance on dwell time.",
+        "highlightAnchors": [
+          "restriction is imposed on the switching signal",
+          "requiring a minimum switching interval",
+          "multi-Lyapunov function approach to analyze interconnected"
+        ],
+        "highlightKeywords": [
+          "minimum switching interval",
+          "multi-Lyapunov function approach",
+          "optimal performance on dwell time"
+        ],
+        "image": "evidence/P02/P02-Q01.webp",
+        "fullPageImage": "pages/P02/p01.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P02-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 I 节引言与摘要内容，系统阐述该论文针对现有互联切换系统控制研究的主要不足所提出的两项核心理论贡献，并说明为什么将传统切换条件放宽后在含值函数的李雅普诺夫分析中并不平凡。",
+      "answer": "论文克服了既有互联切换系统研究仅关注稳定性而忽略最优性能以及传统切换跳变条件过于保守的缺陷，提出两项核心贡献：第一，提出面向互联切换非线性系统的执行-评判自适应最优跟踪控制架构，依据互联信息设计辅助控制器并与实际最优控制器组合参与基于非零和博弈思想的联合优化；第二，将传统切换条件 $L_{j,s} \\le \\rho L_{j,k}$ 放宽为带加性常数项的新条件 $L_{j,s} \\le \\rho L_{j,k} + \\theta$，并针对含最优值函数的李雅普诺夫候选函数建立全新的数学证明。",
+      "explanation": "第一步，梳理既有文献的研究缺口。论文第 1 页指出，文献 23 与文献 24 采用纯评判网络技术研究非匹配互联系统，文献 25 至文献 27 基于小增益定理研究互联系统的安全性与稳定性，文献 28 与文献 29 针对严格反馈型多非线性切换互联系统进行分析；但是，文献 28 与文献 29 仅关注闭环系统的稳定性，完全忽略了控制过程的最优性能指标。与此同时，传统切换系统稳定性分析广泛依赖跳变条件 $L_{j,s} \\le \\rho L_{j,k}$，该不等式在多子系统间往往难以满足且具有较强保守性。\n\n第二步，阐述第一项核心贡献。论文面向互联切换非线性系统提出基于执行-评判学习机制的自适应最优跟踪控制方案，其中评判网络负责评估控制性能与值函数，执行网络依据评估结果持续改进控制策略。在代价函数构造与优化过程中，论文引入非零和博弈思想以纳入各互联子系统之间的耦合因素。与文献 28 和文献 29 不同，论文依据子系统间的非匹配互联信息构造了辅助控制器 $\\omega_j$，将其与实际最优控制输入 $u_{jo}$ 合并为统一控制向量 $U_j$ 共同参与代价函数最小化过程，从而在补偿互联耦合的同时实现最优跟踪性能。\n\n第三步，阐述第二项核心贡献及其证明难度。针对传统条件 $L_{j,s} \\le \\rho L_{j,k}$ 过于保守的问题，论文提出更弱的松弛切换条件：\n$$L_{j,s} \\le \\rho L_{j,k} + \\theta$$\n其中 $\\rho > 1$ 且 $\\theta > 0$ 为与自适应增益界和权值最大差异相关的常数。这一松弛条件无法直接套用既有切换系统文献的证明过程，原因在于论文所构造的子系统李雅普诺夫候选函数 $L_{y2}$ 显式包含了最优值函数项 $V_{j,s}^*$。最优值函数自身是无穷时域积分泛函，切换前后不仅存在模糊逼近权值、评判权值与执行权值的估计误差跳变，还涉及不同切换模态下无穷积分代价泛函 $V_{j,s}^* - \\rho V_{j,k}^*$ 的非正性放缩。因此，论文必须针对含值函数的多李雅普诺夫结构设计专门的积分不等式估计与分段递推证明，最终在驻留时间下界条件下保证闭环信号全局有界。",
+      "keyTakeaway": "论文的两大创新分别落脚于互联辅助控制器参与执行-评判联合优化，以及针对含值函数李雅普诺夫结构建立松弛切换条件 $L_{j,s} \\le \\rho L_{j,k} + \\theta$ 的完整新证明。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction (Contributions)",
+        "verbatimQuote": "Encouragingly, we have developed an adaptive optimal tracking control scheme for interconnected switched systems. The contributions to this article are outlined as follows. 1) An optimal tracking control scheme is ﬁrst developed for an interconnected switched system based on an A-C learning mechanism, where the critic evaluates the control performance and the actor enhances the control strategy. Different from the works [28], [29], the control scheme is designed with an auxiliary controller based on the interconnection information, combined with the optimal controller, and participates in the optimization process.",
+        "highlightAnchors": [
+          "adaptive optimal tracking control scheme for interconnected",
+          "critic evaluates the control performance and the actor",
+          "auxiliary controller based on the interconnection information"
+        ],
+        "highlightKeywords": [
+          "A-C learning mechanism",
+          "auxiliary controller based on the interconnection information",
+          "participates in the optimization process"
+        ],
+        "image": "evidence/P02/P02-Q02.webp",
+        "fullPageImage": "pages/P02/p02.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P02-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 II-A 节的切换互联非线性系统模型与假设 1 至假设 3 中，关于非匹配互联项 $h_{j,s}(x_j)\\nu_j(x)$ 与输入矩阵 $g_{j,s}(x_j)$ 的性质，下列哪一项表述正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "未知映射 $\\nu_j(x)$ 仅依赖于第 $j$ 个子系统的局部状态 $x_j$，与其他子系统的状态 $x_i$ 完全解耦"
+        },
+        {
+          "key": "B",
+          "text": "非匹配互联要求输入矩阵与互联矩阵完全相等即 $g_{j,s}(x_j) = h_{j,s}(x_j)$，且要求 $m_j > n_j$ 以保证控制输入通道冗余"
+        },
+        {
+          "key": "C",
+          "text": "非匹配互联满足 $g_{j,s}(x_j) \\neq h_{j,s}(x_j)$，同时假设 3 要求 $\\operatorname{rank}(g_{j,s}(x_j)) = m_j < n_j$、正交条件 $g_{j,s}^T(x_j) h_{j,s}(x_j) = 0$，且满足范数有界 $\\|g_{j,s}(x_j)\\| \\le b_g$ 与 $\\|h_{j,s}(x_j)\\| \\le b_h$"
+        },
+        {
+          "key": "D",
+          "text": "输入矩阵 $g_{j,s}(x_j)$ 与互联矩阵 $h_{j,s}(x_j)$ 均假定为完全未知的非光滑函数，无法直接用于反馈控制器与辅助系统设计"
+        }
+      ],
+      "answer": "C",
+      "explanation": "根据第 2 页第 II-A 节：系统模型式 1 中，$\\psi_{j,\\sigma(t)}(x_j)$ 为未知光滑连续非线性函数，$g_{j,\\sigma(t)}(x_j)$ 与 $h_{j,\\sigma(t)}(x_j)$ 均为已知光滑函数，故选项 D 错误；$\\nu_j(x)$ 是关于全体状态 $x = [x_1^T, x_2^T, \\dots, x_M^T]^T \\in \\mathbb{R}^n$ 的未知映射，体现系统间的状态耦合，故选项 A 错误；假设 2 明确给出非匹配互联项满足 $g_{j,s}(x_j) \\neq h_{j,s}(x_j)$，选项 B 说两者相等且 $m_j > n_j$ 与原文相反；假设 3 明确规定 $\\operatorname{rank}(g_{j,s}(x_j)) = m_j$ 且 $m_j < n_j$，满足 $g_{j,s}^T(x_j)h_{j,s}(x_j) = 0$ 且两者非零并分别有上界 $b_g$ 和 $b_h$，因此选项 C 准确无误。",
+      "keyTakeaway": "论文所研究的非匹配互联结构以已知且有界的 $g_{j,s}, h_{j,s}$ 为基础，核心代数前提是欠驱动满秩 $\\operatorname{rank}(g_{j,s})=m_j < n_j$ 与严格正交条件 $g_{j,s}^T h_{j,s} = 0$。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II-A · System Model & Assumptions 1–3",
+        "verbatimQuote": "The switching moment can be converted into a continuous instant as 0 < t1 < . . . < tc < tc+1 < . . . with tc being the switching instant. σ(t) = s ∈S means sth mode is activated in the time interval [tc, tc+1). For control purposes, several assumptions are given as fol- lows. Assumption 1: When uj(t) = 0 and hj,s(xj) = 0, (∀t ≥0), xj = 0 is the equilibrium point of the jth subsystem for i = 1, 2, . . .n. Assumption 2: [23] hj,s(xj)νj(x) denotes the unmatched interconnection term, which satisfy gj,s(xj)̸ = hj,s(xj).",
+        "highlightAnchors": [
+          "The switching moment can be converted into a continuous",
+          "mode is activated in the time interval",
+          "denotes the unmatched interconnection term"
+        ],
+        "highlightKeywords": [
+          "activated in the time interval",
+          "equilibrium point",
+          "unmatched interconnection term"
+        ],
+        "image": "evidence/P02/P02-Q03.webp",
+        "fullPageImage": "pages/P02/p02.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P02-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据第 II-B 节对模糊逻辑系统的建模描述，论文所采用的模糊逻辑系统由哪四个部分组成，且高斯型隶属度函数 $\\varphi_{F_i^k}(x_i)$ 与线性参数化输出 $y_f(x)$ 的表达式分别是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "模糊规则库、单点模糊化器、乘积推理机和中心平均解模糊器；$\\varphi_{F_i^k}(x_i) = \\exp\\left(-\\frac{(x_i - dc_i^k)^2}{dw_i^k}\\right)$ 且 $y_f(x) = \\Phi^T \\xi$"
+        },
+        {
+          "key": "B",
+          "text": "模糊规则库、高斯模糊化器、最小-最大推理机和重心法解模糊器；$\\varphi_{F_i^k}(x_i) = \\frac{1}{1 + \\exp(-(x_i - dc_i^k))}$ 且 $y_f(x) = \\Phi^T \\xi$"
+        },
+        {
+          "key": "C",
+          "text": "模糊规则库、单点模糊化器、加法推理机和最大隶属度解模糊器；$\\varphi_{F_i^k}(x_i) = \\exp\\left(-\\frac{|x_i - dc_i^k|}{dw_i^k}\\right)$ 且 $y_f(x) = \\xi^T \\Phi \\xi$"
+        },
+        {
+          "key": "D",
+          "text": "神经网络隐层、单点模糊化器、乘积推理机和中心平均解模糊器；输出必须经过双曲正切函数截断才能满足引理 1"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 2 页第 II-B 节明确列出模糊逻辑系统包含四个组成部分：一组模糊规则、单点模糊化器、乘积推理机以及中心平均解模糊器。由式 5 至式 7 可知，论文选取高斯函数 $\\varphi_{F_i^k}(x_i) = \\exp\\left(-\\frac{(x_i - dc_i^k)^2}{dw_i^k}\\right)$ 作为隶属度函数，其中 $dc_i^k$ 和 $dw_i^k$ 分别表示中心和宽度；进而定义归一化模糊基函数 $\\xi_k(\\bar{x}) = \\frac{\\prod_{i=1}^m \\varphi_{F_i^k}(x_i)}{\\sum_{k=1}^M \\prod_{i=1}^m \\varphi_{F_i^k}(x_i)}$，从而将输出写成权值向量与基函数向量的线性内积形式 $y_f(x) = \\Phi^T \\xi$。结合第 3 页引理 1，该模糊逻辑系统能够在紧集 $\\Omega$ 上以任意精度 $\\delta > 0$ 一致逼近任意连续函数 $f(x)$。",
+      "keyTakeaway": "论文采用标准单点模糊化、乘积推理与中心平均解模糊的四要素高斯模糊逻辑系统，其线性参数化形式 $y_f(x) = \\Phi^T \\xi$ 为后续逼近未知漂移项与最优值函数提供理论依据。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II-B · Fuzzy Logic Systems",
+        "verbatimQuote": "Fuzzy logic systems (FLSs) have excellent approximation of nonlinear function models. There are four components of it: a set of fuzzy rules, a Singleton fuzziﬁer, a product inference engine, and a central average defuzzer. The fuzzy rules is speciﬁed as R(s) : IF xi is F k i for i = 1, . . ., m, THEN yf is Gk. with the input signal ¯x = [x1, x2, . . . , xm] ∈Ws and the output signal yf.",
+        "highlightAnchors": [
+          "have excellent approximation of nonlinear function models",
+          "a product inference engine, and a central average defuzzer",
+          "with the input signal"
+        ],
+        "highlightKeywords": [
+          "four components of it",
+          "Singleton fuzziﬁer",
+          "central average defuzzer"
+        ],
+        "image": "evidence/P02/P02-Q04.webp",
+        "fullPageImage": "pages/P02/p02.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P02-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "完整写出该论文所研究的非线性切换互联系统动力学方程、全部四条核心假设即假设 1 至假设 4、引理 1 万能逼近性质以及控制目标，并详细推导假设 2 中非匹配互联上界从式 2 转化为统一形式式 4 的过程。",
+      "answer": "系统模型为 $\\dot{x}_j(t) = \\psi_{j,\\sigma(t)}(x_j) + g_{j,\\sigma(t)}(x_j) u_j(t) + h_{j,\\sigma(t)}(x_j) \\nu_j(x)$，$j=1,\\dots,M$；假设 1 至假设 4 分别给出无输入孤立子系统平衡点、非匹配互联的 $\\mathcal{KL}$ 类函数上界、输入矩阵列满秩与正交性 $g_{j,s}^T h_{j,s} = 0$ 及增益矩阵范数上下界；引理 1 保证紧集上任意连续函数可由模糊逻辑系统以任意精度 $\\delta > 0$ 逼近；控制目标是设计自适应强化学习控制方案求取 $M$ 元最优控制输入。",
+      "explanation": "第一步，给出非线性切换互联系统动力学模型。依据第 2 页式 1，考虑由 $M$ 个切换子系统构成的互联系统：\n$$\\dot{x}_j(t) = \\psi_{j,\\sigma(t)}(x_j) + g_{j,\\sigma(t)}(x_j) u_j(t) + h_{j,\\sigma(t)}(x_j) \\nu_j(x), \\quad x_j(0) = x_{j0}, \\quad j = 1, 2, \\dots, M$$\n其中 $x_j \\in \\mathbb{R}^{n_j}$ 为第 $j$ 个子系统的状态向量，$u_j(t) \\in \\mathbb{R}^{m_j}$ 为控制输入；$\\psi_{j,\\sigma(t)}: \\mathbb{R}^{n_j} \\to \\mathbb{R}^{n_j}$ 为未知光滑连续非线性函数；$g_{j,\\sigma(t)}: \\mathbb{R}^{n_j} \\to \\mathbb{R}^{n_j \\times m_j}$ 与 $h_{j,\\sigma(t)}: \\mathbb{R}^{n_j} \\to \\mathbb{R}^{n_j \\times p_j}$ 为已知光滑函数；$\\nu_j(x)$ 为关于全局状态 $x = [x_1^T, \\dots, x_M^T]^T \\in \\mathbb{R}^n$ 的未知映射，$n = \\sum_{j=1}^M n_j$，由此引起非匹配互联不确定项 $h_{j,\\sigma(t)}(x_j)\\nu_j(x)$。切换信号 $\\sigma(t)$ 取值于有限集合 $S = \\{1, \\dots, s, \\dots, S_0\\}$，按切换序列 $\\Pi = \\{x_j(0); (i_0, t_0), \\dots, (i_n, t_n), \\dots\\}$ 在连续切换时刻 $0 < t_1 < \\dots < t_c < t_{c+1} < \\dots$ 处发生切换，$\\sigma(t) = s$ 表示在驻留区间 $[t_c, t_{c+1})$ 内激活第 $s$ 个模态。\n\n第二步，逐条列出全部四条核心假设并推导式 2 到式 4 的转化。\n1. 假设 1：当 $u_j(t) = 0$ 且 $h_{j,s}(x_j) = 0$ 对任意 $t \\ge 0$ 成立时，$x_j = 0$ 是第 $j$ 个子系统的平衡点。\n2. 假设 2：非匹配互联项 $h_{j,s}(x_j)\\nu_j(x)$ 满足 $g_{j,s}(x_j) \\neq h_{j,s}(x_j)$，且未知耦合映射 $\\nu_j(x)$ 满足式 2：\n$$\\|\\nu_j(x)\\| \\le \\sum_{i=1}^M a_{ji} \\beta_{ji}(\\|x_i\\|)$$\n其中 $a_{ji} > 0$ 为常数参数，$\\beta_{ji}(\\cdot)$ 为 $\\mathcal{KL}$ 类函数，当 $\\nu_j(0) = 0$ 时有 $\\beta_{ji}(0) = 0$。为了在后续各个子系统的代价函数中仅使用当前子系统的标量函数 $\\beta_j(\\|x_j\\|)$ 而实现分散化设计，在式 3 中对所有子系统索引 $\\varsigma$ 取最大值，定义统一包络函数：\n$$\\beta_j(\\|x_j\\|) = \\max_{1 \\le \\varsigma \\le M} \\{\\beta_{\\varsigma j}(\\|x_j\\|)\\}$$\n由于对任意 $j, i \\in \\{1, \\dots, M\\}$ 均有 $\\beta_{ji}(\\|x_i\\|) \\le \\beta_i(\\|x_i\\|)$，选取常数 $b_{ji} \\ge a_{ji}\\beta_{ji}(\\|x_i\\|) / \\beta_i(\\|x_i\\|)$，即可把式 2 统一放缩为式 4：\n$$\\|\\nu_j(x)\\| \\le \\sum_{i=1}^M b_{ji} \\beta_i(\\|x_i\\|)$$\n这一步转化为后文定理 1 构造关于 $\\beta_i(\\|x_i\\|)$ 的二次型矩阵 $Q$ 奠定了基础。\n3. 假设 3：对任意 $j \\in \\{1, \\dots, M\\}$，满足 $\\operatorname{rank}(g_{j,s}(x_j)) = m_j < n_j$，满足正交条件 $g_{j,s}^T(x_j) h_{j,s}(x_j) = 0$ 且 $g_{j,s}(x_j) \\neq 0$、$h_{j,s}(x_j) \\neq 0$；同时存在常数 $b_g, b_h$ 使 $\\|g_{j,s}(x_j)\\| \\le b_g$ 且 $\\|h_{j,s}(x_j)\\| \\le b_h$。该正交条件直接保证了辅助子系统重构时正交投影矩阵作用于 $h_{j,s}$ 后保持不变。\n4. 假设 4 位于第 7 页驻留时间稳定性分析部分：自适应增益矩阵的范数满足有界条件 $0 < \\underline{\\Gamma}_{jf} \\le \\|\\Gamma_{jf}\\| \\le \\bar{\\Gamma}_{jf}$、$0 < \\underline{\\Gamma}_{jc} \\le \\|\\Gamma_{jc}\\| \\le \\bar{\\Gamma}_{jc}$ 以及 $0 \\le \\underline{\\Gamma}_{ja} \\le \\|\\Gamma_{ja}\\| \\le \\bar{\\Gamma}_{ja}$，用于确定引理 3 中的切换跳变系数 $\\rho$ 与加性常数 $\\theta$。\n\n第三步，给出引理 1 与控制目标。第 3 页引理 1 表明：设 $f(x)$ 为定义在紧集 $\\Omega$ 上的连续函数，则对任意给定的逼近精度 $\\delta > 0$，总存在模糊逻辑系统 $y_f(x) = \\Phi^T \\xi$ 满足 $|f(x) - y_f(x)| \\le \\delta$。论文最终的控制目标是设计自适应强化学习控制策略，为上述切换互联非线性系统求取 $M$ 元最优控制输入。",
+      "keyTakeaway": "建模框架通过假设 2 的包络函数转化将跨子系统耦合转化为统一形式，通过假设 3 的正交条件解耦输入与非匹配互联通道，并通过假设 4 为驻留时间切换给出增益范数上下界。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Lemma 1 & Objective of Control",
+        "verbatimQuote": "yf(x) can be rewritten as yf(x) = ΦT ξ, in (5), where Φ = [Φ1, . . . , ΦM] and ξ = [ξ1, . . . , ξM]. Lemma 1 (see[4], [29]): f(x) is a continuous function de- ﬁned on a compact set Ω. There exists an FLSs for any given δ > 0. |f(x) −yf(x)| ≤δ is satisﬁed. Objective of control: This article aims to develop an adap- tive reinforcement learning control scheme to ﬁnd the M-tuple optimal control input for switched interconnected system.",
+        "highlightAnchors": [
+          "is a continuous function",
+          "on a compact set",
+          "optimal control input for switched interconnected system"
+        ],
+        "highlightKeywords": [
+          "continuous function",
+          "compact set",
+          "M-tuple optimal control input"
+        ],
+        "image": "evidence/P02/P02-Q05.webp",
+        "fullPageImage": "pages/P02/p03.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P02-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在第 III-A 节的辅助子系统重构与反馈控制器设计中，控制输入被分解为 $u_j = u_{jd} + u_{jo}$。关于补偿项 $u_{jd}$、自适应更新律与统一误差动力学方程式 14，下列哪一项表述准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自适应权值更新律仅包含误差驱动项 $\\Gamma_{jf} \\phi_{jf} z_j^T$，未引入阻尼泄漏项 $-\\eta_{jf}\\hat{\\Theta}_{jf}$"
+        },
+        {
+          "key": "B",
+          "text": "补偿控制器 $u_{jd}$ 用来直接抵消未知非匹配互联项 $h_{j,s}(x_j)\\nu_j(x)$，因此统一误差方程中不再出现辅助控制输入 $\\omega_j$"
+        },
+        {
+          "key": "C",
+          "text": "在重构辅助子系统式 8 时，由于 $g_{j,s}^T h_{j,s} = I_{m_j}$，投影项 $(I_{n_j} - g_{j,s}(g_{j,s} g_{j,s}^T)^{-1} g_{j,s}^T) h_{j,s} \\omega_j$ 化简为零向量"
+        },
+        {
+          "key": "D",
+          "text": "补偿控制器设计为 $u_{jd} = g_{j,s}^{-}(x_j)(\\dot{x}_{jd} - \\hat{\\Theta}_{jf}^T \\phi_{jf}(x_j) - k_j z_j)$，逼近权值按 $\\dot{\\hat{\\Theta}}_{jf} = \\Gamma_{jf}(\\phi_{jf} z_j^T - \\eta_{jf}\\hat{\\Theta}_{jf})$ 更新，代入后得到统一误差系统 $\\dot{z}_j = -k_j z_j + G_{j,s} U_j + \\tilde{\\Theta}_{jf}^T \\phi_{jf}(x_j) + \\delta_{jf}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "根据第 3 页第 III-A 节：在式 8 中引入投影项 $(I_{n_j} - g_{j,s}[g_{j,s}g_{j,s}^T]^{-1}g_{j,s}^T)h_{j,s}\\omega_j$ 后，依据假设 3 的正交条件 $g_{j,s}^T(x_j) h_{j,s}(x_j) = 0$，第二项乘积等于 0，整个投影项化简为 $h_{j,s}(x_j)\\omega_j$ 得到式 9，因此选项 C 错误；定义跟踪误差 $z_j = x_j - x_{jd}$ 与控制分解 $u_j = u_{jd} + u_{jo}$，利用模糊逻辑系统将未知非线性项分解为 $\\psi_{j,s}(x_j) = \\Theta_{jf}^T \\phi_{jf}(x_j) + \\delta_{jf}$，设计反馈补偿控制器 $u_{jd} = g_{j,s}^{-}(x_j)(\\dot{x}_{jd} - \\hat{\\Theta}_{jf}^T \\phi_{jf}(x_j) - k_j z_j)$ 以抵消未知漂移项与参考导数项而不是非匹配互联项，故选项 B 错误；权值估计 $\\hat{\\Theta}_{jf}$ 按带泄漏阻尼项的更新律式 12 即 $\\dot{\\hat{\\Theta}}_{jf} = \\Gamma_{jf}(\\phi_{jf} z_j^T - \\eta_{jf}\\hat{\\Theta}_{jf})$ 更新，故选项 A 错误；将 $u_{jd}$ 代入误差方程并定义 $U_j = [u_{jo}^T, \\omega_j^T]^T$、$G_{j,s} = [g_{j,s}, h_{j,s}]$ 即得式 14，选项 D 完全正确。",
+      "keyTakeaway": "补偿项 $u_{jd}$ 利用模糊估计与反馈增益消除未知非线性漂移与参考导数，而最优项 $u_{jo}$ 与互联辅助项 $\\omega_j$ 合并为增广输入 $U_j$ 交由后续强化学习优化。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Designing Feedback Controllers",
+        "verbatimQuote": "Deﬁne the tracking error zj = xj −xjd, the derivative of zj is as follows: ˙zj = ψj,s(xj) + gj,s(xj)uj + hj,s(xj)ωj −˙xjd (10) where xjd denote the tracking reference signal which is known and differentiable. We deﬁne the control input as uj = ujd + ujo. The unknown nonlinear function ψj,s(xj) can be approxi- mately decomposed into ΘT jfϕjf(xj) and δjf by FLSs, where ϕjf(xj) ∈Rqj×nj is the basis function, Θjf ∈Rqj denotes the weight parameter vector, and δjf ∈Rnj is the approximation er- ror. The controller is used to compensate the unknown uncertain function term, which is designed as",
+        "highlightAnchors": [
+          "tracking reference signal which is known and differentiable",
+          "used to compensate the unknown uncertain function term"
+        ],
+        "highlightKeywords": [
+          "tracking error",
+          "unknown nonlinear function",
+          "compensate the unknown uncertain function term"
+        ],
+        "image": "evidence/P02/P02-Q06.webp",
+        "fullPageImage": "pages/P02/p03.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P02-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "结合第 5 页注释 2 与注释 3 对执行-评判控制框图和权值更新机制的说明，下列哪一项关于辅助控制器 $\\omega_j$、实际控制输入 $u_{jo}$ 以及迭代更新顺序的描述是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "辅助控制器 $\\omega_j$ 与 $u_{jo}$ 均必须通过实际物理执行器直接注入被控系统，否则无法实现非匹配互联项补偿"
+        },
+        {
+          "key": "B",
+          "text": "辅助控制器 $\\omega_j$ 与最优控制器 $u_{jo}$ 组合成统一控制量 $U_j$ 共同参与代价函数最小化，但最终直接施加到被控物理系统中的是实际控制输入 $u_{jo}$ 及其反馈补偿项；迭代时以第 $k$ 步的 $\\hat{\\Theta}_{jc}^{(k)}$ 和 $\\hat{\\Theta}_{ja}^{(k)}$ 更新评判权值得到 $\\hat{\\Theta}_{jc}^{(k+1)}$，再用 $\\hat{\\Theta}_{jc}^{(k+1)}$ 与 $\\hat{\\Theta}_{ja}^{(k)}$ 更新执行权值得到 $\\hat{\\Theta}_{ja}^{(k+1)}$"
+        },
+        {
+          "key": "C",
+          "text": "在每次迭代更新中，必须第一步利用第 $k$ 步的 $\\hat{\\Theta}_{ja}^{(k)}$ 与 $\\hat{\\Theta}_{jc}^{(k)}$ 更新执行网络权值得到 $\\hat{\\Theta}_{ja}^{(k+1)}$，然后再将 $\\hat{\\Theta}_{ja}^{(k+1)}$ 送入评判网络更新律"
+        },
+        {
+          "key": "D",
+          "text": "辅助控制器 $\\omega_j$ 不参与代价函数最小化过程，仅在最优控制策略求解完成后作为一个固定常数偏置叠加到控制信号中"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 5 页注释 2 结合图 2 明确说明：依据系统非匹配互联项 $h_{j,s}\\nu_j(x)$ 设计辅助控制器 $\\omega_j$，将 $\\omega_j$ 与实际最优控制输入 $u_{jo}$ 组合成统一控制器 $U_j$ 并纳入式 17 的代价函数最小化过程，而实际直接输入被控系统的是最优控制器 $u_{jo}$ 配合反馈补偿项 $u_{jd}$，并非将虚拟辅助量 $\\omega_j$ 施加于物理执行器，由此排除选项 A 与 D。第 5 页注释 3 明确规定了迭代顺序：第 $k$ 步的 $\\hat{\\Theta}_{jc}^{(k)}$ 与 $\\hat{\\Theta}_{ja}^{(k)}$ 输入评判更新律 $\\dot{\\hat{\\Theta}}_{jc}$ 计算出 $\\hat{\\Theta}_{jc}^{(k+1)}$，随后将新得到的 $\\hat{\\Theta}_{jc}^{(k+1)}$ 与第 $k$ 步的 $\\hat{\\Theta}_{ja}^{(k)}$ 一起输入执行更新律 $\\dot{\\hat{\\Theta}}_{ja}$ 计算出 $\\hat{\\Theta}_{ja}^{(k+1)}$，由此排除选项 C。综上，选项 B 正确。",
+      "keyTakeaway": "辅助控制量 $\\omega_j$ 仅用于构造辅助系统与代价优化，实际驱动物理对象的是 $u_{jd}+u_{jo}$；在线迭代严格遵循第一步更新评判权值、第二步以新评判权值更新执行权值的时序。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-C · Remark 2 & Remark 3",
+        "verbatimQuote": "Remark 2: Fig. 2 illustrates the controlled system with the designed scheme. We design an auxiliary controller ωj based on the system interconnection hj,sνj(x). Combining this interconnection-related controller ωj with the actual control inputs ujo forms a uniﬁed controller Uj, integrated into the cost function minimization process in (17). The optimal controller ujo is directly input into the controlled system.",
+        "highlightAnchors": [
+          "illustrates the controlled system with the designed scheme",
+          "based on the system interconnection",
+          "is directly input into the controlled system"
+        ],
+        "highlightKeywords": [
+          "auxiliary controller",
+          "cost function minimization process",
+          "directly input into the controlled system"
+        ],
+        "image": "evidence/P02/P02-Q07.webp",
+        "fullPageImage": "pages/P02/p05.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P02-Q08",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "基于第 III-A 节与第 III-B 节，完整推导如何从原始互联子系统出发，借助辅助控制输入 $\\omega_j$ 与假设 3 得到统一跟踪误差方程式 14；随后写出含非匹配互联包络惩罚项的值函数式 15、哈密顿函数式 16，并利用驻点条件推导理想最优联合控制律 $U_j^*$、分量形式 $u_{jo}^*$ 与 $\\omega_j^*$ 以及最终的 HJB 方程式 19。",
+      "answer": "统一误差系统为 $\\dot{z}_j = -k_j z_j + G_{j,s} U_j + \\tilde{\\Theta}_{jf}^T \\phi_{jf}(x_j) + \\delta_{jf}$；理想最优联合控制器为 $U_j^* = -\\frac{1}{2} R_j^{-1} G_{j,s}^T \\nabla V_{j,s}^*$，分解得 $u_{jo}^* = -\\frac{1}{2} g_{j,s}^T \\nabla V_{j,s}^*$ 与 $\\omega_j^* = -\\frac{1}{2\\iota_j} h_{j,s}^T \\nabla V_{j,s}^*$；代入哈密顿函数即得 HJB 方程 $\\nabla V_{j,s}^{*T}(-k_j z_j + \\tilde{\\Theta}_{jf}^T \\phi_{jf}(x_j) + \\delta_{jf}) - \\frac{1}{4}\\nabla V_{j,s}^{*T} G_{j,s} R_j^{-1} G_{j,s}^T \\nabla V_{j,s}^* + \\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j = 0$。",
+      "explanation": "第一步，重构辅助子系统并建立统一误差方程。在模态 $\\sigma(t) = s$ 下，借助正交投影矩阵构造辅助子系统式 8：\n$$\\dot{x}_j = \\psi_{j,s}(x_j) + g_{j,s}(x_j) u_j + \\left(I_{n_j} - g_{j,s}(x_j)[g_{j,s}(x_j) g_{j,s}^T(x_j)]^{-1} g_{j,s}^T(x_j)\\right) h_{j,s}(x_j) \\omega_j$$\n由假设 3 可知 $g_{j,s}^T(x_j) h_{j,s}(x_j) = 0$，于是括号内第二项精确消去，化简为式 9：\n$$\\dot{x}_j = \\psi_{j,s}(x_j) + g_{j,s}(x_j) u_j + h_{j,s}(x_j) \\omega_j$$\n定义跟踪误差 $z_j = x_j - x_{jd}$，其中 $x_{jd}$ 为已知可微参考信号，求导得式 10：\n$$\\dot{z}_j = \\psi_{j,s}(x_j) + g_{j,s}(x_j) u_j + h_{j,s}(x_j) \\omega_j - \\dot{x}_{jd}$$\n将控制输入分解为 $u_j = u_{jd} + u_{jo}$，并采用模糊逻辑系统逼近未知函数 $\\psi_{j,s}(x_j) = \\Theta_{jf}^T \\phi_{jf}(x_j) + \\delta_{jf}$。设计补偿项 $u_{jd} = g_{j,s}^{-}(x_j)(\\dot{x}_{jd} - \\hat{\\Theta}_{jf}^T \\phi_{jf}(x_j) - k_j z_j)$，其中 $\\tilde{\\Theta}_{jf} = \\Theta_{jf} - \\hat{\\Theta}_{jf}$。将 $u_{jd}$ 代入式 10，并记增广输入 $U_j = [u_{jo}^T, \\omega_j^T]^T$ 与增广输入矩阵 $G_{j,s}(x_j) = [g_{j,s}(x_j), h_{j,s}(x_j)]$，得到统一误差方程式 14：\n$$\\dot{z}_j = -k_j z_j + G_{j,s} U_j + \\tilde{\\Theta}_{jf}^T \\phi_{jf}(x_j) + \\delta_{jf}$$\n\n第二步，构造值函数与哈密顿函数。针对误差系统式 14，在第 3 页式 15 定义无穷时域值函数：\n$$V_{j,s}\\left(z_j, [u_{jo}^T, \\omega_j^T]^T\\right) = \\int_t^\\infty F\\left(z_j(\\tau), U_j(\\tau)\\right)\\mathrm{d}\\tau$$\n其中运行代价函数 $F(z_j, U_j) = \\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j + U_j^T R_j U_j$，$\\gamma_j > 0$ 为权重参数，$\\wp_j > 0$ 为正定矩阵，$\\beta_j(\\|x_j\\|)$ 由式 3 定义，加权对角阵为：\n$$R_j = \\operatorname{diag}\\{\\underbrace{1, \\dots, 1}_{m_j}, \\underbrace{\\iota_j, \\dots, \\iota_j}_{p_j}\\}, \\quad 0 < \\iota_j \\le 1$$\n记 $\\nabla V_{j,s} = \\partial V_{j,s} / \\partial z_j$，则哈密顿函数式 16 写为：\n$$H_{j,s}(z_j, \\nabla V_{j,s}, U_j) = \\nabla V_{j,s}^T \\left(-k_j z_j + G_{j,s} U_j + \\tilde{\\Theta}_{jf}^T \\phi_{jf}(x_j) + \\delta_{jf}\\right) + \\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j + U_j^T R_j U_j$$\n\n第三步，推导理想最优联合控制律与 HJB 方程。定义容许控制紧集 $\\Omega_j$ 上的最优值函数 $V_{j,s}^* = \\min_{U_j \\in \\Omega_j} V_{j,s}$，满足最优性条件 $\\min_{U_j \\in \\Omega_j} H_{j,s}(z_j, \\nabla V_{j,s}^*, U_j) = 0$。对 $H_{j,s}^*$ 关于 $U_j^*$ 求偏导并令其等于 0：\n$$\\frac{\\partial H_{j,s}^*}{\\partial U_j^*} = G_{j,s}^T \\nabla V_{j,s}^* + 2 R_j U_j^* = 0$$\n解得理想最优联合控制器式 18：\n$$U_j^* = -\\frac{1}{2} R_j^{-1} G_{j,s}^T \\nabla V_{j,s}^*$$\n结合 $R_j = \\operatorname{diag}(I_{m_j}, \\iota_j I_{p_j})$ 与 $G_{j,s} = [g_{j,s}, h_{j,s}]$ 分块展开，直接得到两个最优分量：\n$$u_{jo}^* = -\\frac{1}{2} g_{j,s}^T \\nabla V_{j,s}^*, \\qquad \\omega_j^* = -\\frac{1}{2\\iota_j} h_{j,s}^T \\nabla V_{j,s}^*$$\n由此可立刻推得后文定理 1 证明中使用的关键等式 $\\nabla V_{j,s}^{*T} h_{j,s} = -2\\iota_j (\\omega_j^*)^T$。将式 18 代回式 16 并令 $H_{j,s}^* = 0$，整理得 HJB 方程式 19：\n$$\\nabla V_{j,s}^{*T}\\left(-k_j z_j - \\frac{1}{2} G_{j,s} R_j^{-1} G_{j,s}^T \\nabla V_{j,s}^* + \\tilde{\\Theta}_{jf}^T \\phi_{jf}(x_j) + \\delta_{jf}\\right) + \\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j + \\frac{1}{4}\\nabla V_{j,s}^{*T} G_{j,s} R_j^{-1} G_{j,s}^T \\nabla V_{j,s}^* = 0$$\n合并二次梯度项后即可写成等价紧凑形式，完成全部推导。",
+      "keyTakeaway": "加权对角阵 $R_j = \\operatorname{diag}(I_{m_j}, \\iota_j I_{p_j})$ 与正交重构使最优联合控制律自然分离出实际最优输入 $u_{jo}^*$ 和满足 $\\nabla V_{j,s}^{*T} h_{j,s} = -2\\iota_j (\\omega_j^*)^T$ 的辅助控制输入 $\\omega_j^*$。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-B · Optimal Controller & HJB Equation",
+        "verbatimQuote": "We take the partial of H∗ j,s(zj, ∇ˆV ∗ j,s, [ujo∗T , ω∗T j ]T ) with respect to U ∗ j as [∂H∗ j,s(zj, ∇ˆV ∗ j,s, [ujo∗T , ω∗T j ]T )]/∂U ∗ j = 0. Then, the optimal controller is obtained as U ∗ j = −1 2R−1 j GT j,s∇ˆV ∗ j,s. (18)",
+        "highlightAnchors": [
+          "We take the partial of",
+          "Then, the optimal controller is obtained as"
+        ],
+        "highlightKeywords": [
+          "take the partial of",
+          "optimal controller is obtained as"
+        ],
+        "image": "evidence/P02/P02-Q08.webp",
+        "fullPageImage": "pages/P02/p03.webp",
+        "highlightLines": 19
+      }
+    },
+    {
+      "id": "P02-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "详细推导第 III-C 节的执行-评判强化学习框架：写出最优值函数的模糊逻辑逼近式 26 与评判网络式 29，推导哈密顿逼近误差 $\\delta_c$ 与残差 $\\delta_H$，依据引理 2 由平方误差函数 $E_{j,1} = \\frac{1}{2}\\delta_c^T \\delta_c$ 推导归一化梯度下降评判权值更新律式 31 与实用形式式 32，并写出执行网络式 33、执行权值更新律式 34 以及注释 1 与注释 3 阐述的关键实现要点。",
+      "answer": "评判网络输出 $\\hat{V}_{j,s} = \\hat{\\Theta}_{jc}^T \\phi_j(z_j)$，实用更新律为 $\\dot{\\hat{\\Theta}}_{jc} = -\\Gamma_{jc} P(\\mu_2^T \\hat{\\Theta}_{jc} + \\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j + U_{ja}^T R_j U_{ja})$，其中 $P = \\mu_2 / (\\mu_2^T \\mu_2 + 1)$；执行网络控制律为 $U_{ja} = -\\frac{1}{2} R_j^{-1} G_{j,s}^T \\nabla \\phi_j^T \\hat{\\Theta}_{ja}$，更新律为 $\\dot{\\hat{\\Theta}}_{ja} = -\\Gamma_{ja}((\\eta_{ja}\\hat{\\Theta}_{ja} - \\eta_{jc}\\hat{\\Theta}_{jc}) - \\frac{1}{4}\\bar{\\Lambda}_j \\hat{\\Theta}_{ja} P^T \\hat{\\Theta}_{jc})$。",
+      "explanation": "第一步，建立最优值函数的模糊逼近与评判网络。由于 HJB 方程为非线性偏微分方程难以求解析解，论文在式 26 中利用模糊逻辑系统逼近最优值函数：\n$$V_{j,s}^* = \\Theta_{jc}^{*T} \\phi_j(z_j) + \\delta_{jc}(z_j)$$\n其中 $\\Theta_{jc}^* \\in \\mathbb{R}^{q_j}$ 为理想权值向量，$\\phi_j(z_j) \\in \\mathbb{R}^{q_j}$ 为基函数向量，$\\delta_{jc}(z_j)$ 为逼近误差。关于 $z_j$ 求偏导得式 27：\n$$\\nabla V_{j,s}^* = \\nabla \\phi_j^T \\Theta_{jc}^* + \\nabla \\delta_{jc}$$\n代入哈密顿函数得式 28：\n$$H_{j,s}(z_j, \\nabla V_{j,s}^*, U_j) = (\\nabla \\phi_j^T \\Theta_{jc}^* + \\nabla \\delta_{jc})^T(-k_j z_j + G_{j,s} U_j + \\tilde{\\Theta}_{jf}^T \\phi_{jf} + \\delta_{jf}) + \\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j + U_j^T R_j U_j$$\n由于理想权值 $\\Theta_{jc}^*$ 未知，构造评判网络式 29：\n$$\\hat{V}_{j,s} = \\hat{\\Theta}_{jc}^T \\phi_j(z_j), \\qquad \\nabla \\hat{V}_{j,s} = \\nabla \\phi_j^T \\hat{\\Theta}_{jc}$$\n记估计误差 $\\tilde{\\Theta}_{jc} = \\Theta_{jc}^* - \\hat{\\Theta}_{jc}$。将评判网络梯度代入哈密顿表达式得到逼近哈密顿误差 $\\delta_c$，即式 30：\n$$\\delta_c = H_{j,s}(z_j, \\nabla \\hat{V}_{j,s}, U_j) = \\hat{\\Theta}_{jc}^T \\nabla \\phi_j (-k_j z_j + G_{j,s} U_j) + \\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j + U_j^T R_j U_j$$\n与理想条件 $H_{j,s}^*(z_j, \\nabla V_{j,s}^*, U_j^*) = 0$ 作差可得：\n$$\\delta_c = -\\tilde{\\Theta}_{jc}^T \\nabla \\phi_j(-k_j z_j + G_{j,s} U_j^*) - \\delta_H$$\n其中哈密顿残差定义为：\n$$\\delta_H = -\\nabla \\delta_{jc}^T(-k_j z_j + G_{j,s} U_j) - (\\nabla \\phi_j^T \\Theta_{jc}^* + \\nabla \\delta_{jc})^T(\\tilde{\\Theta}_{jf}^T \\phi_{jf} + \\delta_{jf})$$\n\n第二步，依据引理 2 与注释 1 推导评判权值更新律。定义二次误差目标函数 $E_{j,1} = \\frac{1}{2} \\delta_c^T \\delta_c$。当 $\\hat{\\Theta}_{jc}$ 趋近于理想权值 $\\Theta_{jc}^*$ 时，$\\delta_c$ 趋近于有界残差 $\\delta_H$。记回归向量 $\\mu_1 = \\nabla \\phi_j(-k_j z_j + G_{j,s} U_{ja})$，对 $E_{j,1}$ 关于 $\\hat{\\Theta}_{jc}$ 求梯度得 $\\partial E_{j,1} / \\partial \\hat{\\Theta}_{jc} = \\mu_1 \\delta_c$。沿归一化负梯度方向构造自适应更新律式 31：\n$$\\dot{\\hat{\\Theta}}_{jc} = -\\frac{\\Gamma_{jc}}{\\mu_1^T \\mu_1 + 1} \\frac{\\partial E_{j,1}}{\\partial \\hat{\\Theta}_{jc}} = -\\Gamma_{jc} \\frac{\\mu_1}{\\mu_1^T \\mu_1 + 1}\\left(\\mu_1^T \\hat{\\Theta}_{jc} + \\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j + U_{ja}^T R_j U_{ja}\\right)$$\n其中因子 $\\frac{1}{\\mu_1^T \\mu_1 + 1}$ 用于实现归一化以防止回归向量幅值过大导致发散。注释 1 指出，由于理论推导中的 $U_j^*$ 属于不可直接获得的理想最优控制量，因此必须将评判更新律与实际执行网络输出 $U_{ja}$ 联合设计，从而写成实用形式式 32：\n$$\\dot{\\hat{\\Theta}}_{jc} = -\\Gamma_{jc} P\\left(\\mu_2^T \\hat{\\Theta}_{jc} + \\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j + U_{ja}^T R_j U_{ja}\\right)$$\n其中 $\\mu_2 = \\nabla \\phi_j(-k_j z_j + G_{j,s} U_{ja})$，$P = \\frac{\\mu_2}{\\mu_2^T \\mu_2 + 1}$。\n\n第三步，给出执行网络结构、更新律与迭代时序。引入执行网络权值 $\\hat{\\Theta}_{ja}$ 作为最优值函数权值 $\\Theta_{jc}^*$ 的在线估计，定义估计误差 $\\tilde{\\Theta}_{ja} = \\Theta_{jc}^* - \\hat{\\Theta}_{ja}$，构造执行控制器式 33：\n$$U_{ja} = -\\frac{1}{2} R_j^{-1} G_{j,s}^T \\nabla \\phi_j^T \\hat{\\Theta}_{ja}$$\n记对称半正定矩阵 $\\bar{\\Lambda}_j = \\nabla \\phi_j G_{j,s} R_j^{-1} G_{j,s}^T \\nabla \\phi_j^T$，设计执行网络权值更新律式 34：\n$$\\dot{\\hat{\\Theta}}_{ja} = -\\Gamma_{ja}\\left((\\eta_{ja} \\hat{\\Theta}_{ja} - \\eta_{jc} \\hat{\\Theta}_{jc}) - \\frac{1}{4} \\bar{\\Lambda}_j \\hat{\\Theta}_{ja} P^T \\hat{\\Theta}_{jc}\\right)$$\n其中 $\\Gamma_{ja} > 0$ 为正定增益矩阵，$\\eta_{ja}, \\eta_{jc}$ 为可调参数；式中的耦合项 $-\\frac{1}{4}\\bar{\\Lambda}_j \\hat{\\Theta}_{ja} P^T \\hat{\\Theta}_{jc}$ 专门用于在定理 2 的李雅普诺夫导数中精确抵消评判网络导数产生的高阶交叉项。按注释 3 的实现顺序，第 $k$ 步的 $(\\hat{\\Theta}_{jc}^{(k)}, \\hat{\\Theta}_{ja}^{(k)})$ 送入评判律更新得到 $\\hat{\\Theta}_{jc}^{(k+1)}$，再由 $(\\hat{\\Theta}_{jc}^{(k+1)}, \\hat{\\Theta}_{ja}^{(k)})$ 送入执行律更新得到 $\\hat{\\Theta}_{ja}^{(k+1)}$。",
+      "keyTakeaway": "评判律通过归一化梯度下降最小化哈密顿平方误差，执行律中的 $-\\frac{1}{4}\\bar{\\Lambda}_j \\hat{\\Theta}_{ja} P^T \\hat{\\Theta}_{jc}$ 项与线性跟踪项共同保证执行-评判闭环耦合稳定。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-C · Remark 1 & Critic-Actor Laws",
+        "verbatimQuote": "Remark 1: From the analysis of Lemma 2, the critic networks update law ˙ˆΘ∗ jc is derived by taking the partial derivative of Ej,1 with respect to the critic weight vector. Note that U ∗ j and μ1 in ˙ˆΘ∗ jc are ideal optimal cases. Therefore, we need to design the weight update law of the critic based on the analysis of (31) and integrate it with the control input of the joint actor (33).",
+        "highlightAnchors": [
+          "From the analysis of Lemma 2",
+          "with respect to the critic weight vector",
+          "integrate it with the control input"
+        ],
+        "highlightKeywords": [
+          "Lemma 2",
+          "partial derivative of Ej,1",
+          "control input of the joint actor"
+        ],
+        "image": "evidence/P02/P02-Q09.webp",
+        "fullPageImage": "pages/P02/p05.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P02-Q10",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在定理 1 的证明中，论文为处理实际非匹配互联交叉项 $-2\\iota_j (\\omega_j^*)^T \\nu_j$，将李雅普诺夫导数整理为 $\\dot{L}_{y1} \\le -\\sum_{j=1}^M z_j^T \\wp_j z_j - Y^T Q Y$。关于其中的分块矩阵 $Q$、向量 $Y$ 以及参数条件，下列哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "定理 1 的证明依赖 $\\iota_j > 1$ 以确保 $-\\iota_j(1 - \\iota_j)\\|\\omega_j^*\\|^2$ 为正定项并抵消非匹配互联干扰"
+        },
+        {
+          "key": "B",
+          "text": "分块矩阵为 $Q = \\begin{bmatrix} \\bar{\\gamma} & -B^T \\\\ -B & 0 \\end{bmatrix}$，要求参数 $\\gamma_j$ 存在足够小的上界才能使 $Q$ 负定"
+        },
+        {
+          "key": "C",
+          "text": "分块矩阵为 $Q = \\begin{bmatrix} \\bar{\\gamma} & B^T \\\\ B & \\bar{1} \\end{bmatrix}$，其中 $\\bar{\\gamma} = \\operatorname{diag}\\{\\gamma_1,\\dots,\\gamma_M\\}$、$\\bar{1} = I_M$、$B = [b_{ji}]$，向量 $Y = [-\\beta_1(\\|x_1\\|),\\dots,-\\beta_M(\\|x_M\\|), \\iota_1\\|\\omega_1^*\\|,\\dots,\\iota_M\\|\\omega_M^*\\|]^T$；当存在下界 $\\gamma_j^* \\le \\gamma_j$ 使得 $\\gamma_j$ 足够大时，$Q$ 为正定矩阵从而 $-Y^T Q Y < 0$"
+        },
+        {
+          "key": "D",
+          "text": "在定理 1 的理想条件下仅能证明闭环跟踪误差一致最终有界，无法得出渐近稳定结论"
+        }
+      ],
+      "answer": "C",
+      "explanation": "查看第 4 页定理 1 的证明式 22 至式 25：将 $-\\iota_j\\|\\omega_j^*\\|^2$ 拆分为 $-\\iota_j(1-\\iota_j)\\|\\omega_j^*\\|^2 - \\iota_j^2\\|\\omega_j^*\\|^2$，由于参数选取满足 $0 < \\iota_j \\le 1$，故 $-\\iota_j(1-\\iota_j)\\|\\omega_j^*\\|^2 \\le 0$ 可直接舍去，排除选项 A。将余下的 $\\gamma_j \\beta_j^2(\\|x_j\\|)$、$\\iota_j^2\\|\\omega_j^*\\|^2$ 与由假设 2 放缩得到的 $-2\\iota_j\\|\\omega_j^*\\|\\sum_{i=1}^M b_{ji}\\beta_i(\\|x_i\\|)$ 配方为二次型 $-Y^T Q Y$，其中 $Q = \\begin{bmatrix} \\bar{\\gamma} & B^T \\\\ B & \\bar{1} \\end{bmatrix}$、$Y = [-\\beta_1(\\|x_1\\|),\\dots,-\\beta_M(\\|x_M\\|), \\iota_1\\|\\omega_1^*\\|,\\dots,\\iota_M\\|\\omega_M^*\\|]^T$。当 $\\gamma_1,\\dots,\\gamma_M$ 足够大即满足下界条件 $\\gamma_j \\ge \\gamma_j^*$ 时，由舒尔补性质可知 $\\bar{\\gamma} - B^T B > 0$，于是 $Q$ 正定且 $-Y^T Q Y < 0$，故 $\\dot{L}_{y1} \\le -\\sum_{j=1}^M z_j^T \\wp_j z_j \\le 0$，在理想最优策略下实现渐近稳定，排除选项 B 和 D。因此选 C。",
+      "keyTakeaway": "通过将代价函数中的互联惩罚权重 $\\gamma_j$ 选得大于下界 $\\gamma_j^*$，可使耦合二次型矩阵 $Q$ 正定，从而保证理想最优辅助控制能够镇定非匹配互联切换系统。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · Theorem 1 Proof",
+        "verbatimQuote": "¯γ and ¯1 in Q denote diag{γ1, γ2, . . ., γM} and diag{11, 12, . . ., 1M}, respectively. Y = [−β1(||x1||), . . . , −βM(||xM||), ι1∥ω∗ 1∥, . . . , ιM∥ω∗ M∥]. It is easy to know that when the value of γ1, γ2, . . ., γM is large enough, Q is a positive deﬁnite matrix. Therefore, there must be a lower bound of γ∗ J ≤γj, so that the term −Y T QY < 0.",
+        "highlightAnchors": [
+          "is easy to know that when the",
+          "there must be a lower bound of"
+        ],
+        "highlightKeywords": [
+          "positive deﬁnite matrix",
+          "lower bound"
+        ],
+        "image": "evidence/P02/P02-Q10.webp",
+        "fullPageImage": "pages/P02/p04.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P02-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 2,
+      "stem": "在定理 2 的证明推导式 41 至式 46 中，关于执行网络权值更新律消除交叉项的作用以及最终跟踪误差收敛区域的表达式，下列哪一项表述准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "为了将 $-(\\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j)$ 放缩为 $-\\varrho^* V_{j,s}^*$，要求 $r$ 与 $\\lambda$ 满足 $\\varrho^* = \\lambda / r$ 且 $V_{j,s}^* \\le \\lambda \\varsigma(x, z)$"
+        },
+        {
+          "key": "B",
+          "text": "执行网络更新律中的非线性项用于直接抵消哈密顿残差 $\\delta_H$，使常数项 $\\chi = 0$，从而在存在逼近误差时也能严格保证 $z_j$ 指数收敛至精确的 0"
+        },
+        {
+          "key": "C",
+          "text": "在推导式 45 时，衰减率定义为 $\\varrho_0 = \\max\\{\\varrho^*, k_j - 1, \\varrho_f, \\varrho_c, \\varrho_a\\}$，只要其中任意一个参数增大即可保证整体李雅普诺夫导数严格负定"
+        },
+        {
+          "key": "D",
+          "text": "执行网络更新律式 34 中的 $-\\frac{1}{4}\\bar{\\Lambda}_j \\hat{\\Theta}_{ja} P^T \\hat{\\Theta}_{jc}$ 项与评判导数 $\\dot{L}_c$ 分解出的 $+\\frac{1}{4}\\hat{\\Theta}_{jc}^T P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\hat{\\Theta}_{ja}$ 精确抵消；最终结合 $\\frac{1}{2}\\|z_j\\|^2 \\le L_{y2}$ 在 $t \\to \\infty$ 时有 $\\frac{1}{2} z_j^T z_j \\le \\frac{\\chi}{\\varrho_0}$，增大 $\\varrho^*, k_j, \\varrho_f, \\varrho_c, \\varrho_a$ 可缩小跟踪误差最终收敛区域"
+        }
+      ],
+      "answer": "D",
+      "explanation": "查看第 6 页定理 2 证明：在式 41 与式 42 中，评判导数 $\\dot{L}_c$ 展开后含有一项 $+\\frac{1}{4}\\hat{\\Theta}_{jc}^T P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\hat{\\Theta}_{ja}$，代入执行网络更新律式 34 计算 $-\\tilde{\\Theta}_{ja}^T \\Gamma_{ja}^{-1} \\dot{\\hat{\\Theta}}_{ja}$ 后，该非线性项被精确抵消，余下关于 $\\tilde{\\Theta}_{ja}, \\tilde{\\Theta}_{jc}$ 的二次与一次项；常数项 $\\chi = \\zeta_m + \\kappa_c^2\\|A_{c,1}\\|^2 + \\kappa_a^2\\|A_{a,1}\\|^2 > 0$ 并不等于 0，故误差为一致最终有界而不是精确收敛到 0，排除选项 B。式 44 给出 $\\varrho^* = r / \\lambda$，排除选项 A。综合衰减率定义为五个系数的最小值 $\\varrho_0 = \\min\\{\\varrho^*, k_j - 1, \\varrho_f, \\varrho_c, \\varrho_a\\}$ 而不是最大值，排除选项 C。由式 46 积分结果可得，当 $t \\to \\infty$ 时 $\\frac{1}{2}z_j^T z_j \\le \\frac{\\chi}{\\varrho_0}$，增大 $\\varrho^*, k_j, \\varrho_f, \\varrho_c, \\varrho_a$ 可增大 $\\varrho_0$ 从而将跟踪误差调整到 0 附近的更小区域，选项 D 完全正确。",
+      "keyTakeaway": "执行律非线性耦合项负责抵消评判导数中的高阶估计误差乘积，而最终跟踪误差收敛球半径由比值 $\\chi / \\varrho_0$ 决定，可通过提高各子衰减系数来压缩。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-C · Theorem 2 Proof (UUB Bound)",
+        "verbatimQuote": "Note that when Ly2 is over a certain bound, ˙Ly2 is negative, as well as that the errors and weights for all studies are UUB [11]. From the deﬁnition of the Lyapunov function in (36), we can ﬁnd that 1 2z2 ≤Ly2. As t −→∞, 1 2zT j zj ≤χ ϱ0 expression exists. This inequality indicates that the tracking error converges to an region near 0, determined by the parameters in (46). With ϱ∗, kj, ϱf, ϱc, and ϱa increasing, the tracking error can be ad- justed to a small region near 0.",
+        "highlightAnchors": [
+          "the errors and weights for all studies are UUB",
+          "indicates that the tracking error converges to",
+          "to a small region near"
+        ],
+        "highlightKeywords": [
+          "UUB",
+          "tracking error converges to",
+          "small region near 0"
+        ],
+        "image": "evidence/P02/P02-Q11.webp",
+        "fullPageImage": "pages/P02/p06.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P02-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 2,
+      "stem": "在第 III-D 节的驻留时间稳定性分析中，关于引理 3 的松弛切换参数以及定理 3 保证闭环信号全局有界所需的最小驻留时间条件，下列哪一项组合完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\rho = \\frac{2\\Gamma_{\\max}}{\\Gamma_{\\min}}$，$\\theta = \\bar{\\Gamma}_{jf}\\bar{\\Theta}_{jf}^2 + \\bar{\\Gamma}_{jc}\\bar{\\Theta}_{jc}^2 + \\bar{\\Gamma}_{ja}\\bar{\\Theta}_{ja}^2$，最小驻留时间条件为 $T_0 > \\frac{\\log \\rho}{\\varrho_0 - \\epsilon}$，其中 $\\epsilon \\in (0, \\varrho_0)$"
+        },
+        {
+          "key": "B",
+          "text": "$\\rho = \\frac{\\Gamma_{\\max}}{2\\Gamma_{\\min}}$，$\\theta = 0$，最小驻留时间条件为 $T_0 < \\frac{\\log \\rho}{\\varrho_0 + \\epsilon}$，其中 $\\epsilon > \\varrho_0$"
+        },
+        {
+          "key": "C",
+          "text": "$\\rho = \\frac{2\\Gamma_{\\max}}{\\Gamma_{\\min}}$，$\\theta = \\bar{\\Gamma}_{jf}\\bar{\\Theta}_{jf} + \\bar{\\Gamma}_{jc}\\bar{\\Theta}_{jc} + \\bar{\\Gamma}_{ja}\\bar{\\Theta}_{ja}$，最小驻留时间条件为 $T_0 > \\frac{\\varrho_0 - \\epsilon}{\\log \\rho}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\rho = \\frac{\\Gamma_{\\min}}{\\Gamma_{\\max}}$，$\\theta = \\bar{\\Gamma}_{jf}\\bar{\\Theta}_{jf}^2 + \\bar{\\Gamma}_{jc}\\bar{\\Theta}_{jc}^2 + \\bar{\\Gamma}_{ja}\\bar{\\Theta}_{ja}^2$，且任意正驻留时间 $T_0 > 0$ 均可保证全局有界"
+        }
+      ],
+      "answer": "A",
+      "explanation": "根据第 7 页引理 3：在假设 4 的增益矩阵范数界条件下，记 $\\Gamma_{\\max} = \\max\\{\\bar{\\Gamma}_{jf}, \\bar{\\Gamma}_{jc}, \\bar{\\Gamma}_{ja}\\}$ 与 $\\Gamma_{\\min} = \\min\\{\\underline{\\Gamma}_{jf}, \\underline{\\Gamma}_{jc}, \\underline{\\Gamma}_{ja}\\}$，任意两个切换模态 $s, k \\in S$ 对应的李雅普诺夫候选函数满足 $L_{j,s} \\le \\rho L_{j,k} + \\theta$，其中乘性因子为 $\\rho = 2\\Gamma_{\\max}/\\Gamma_{\\min}$，加性常数项由三类理想权值跨模态最大差范数的平方加权组成，即 $\\theta = \\bar{\\Gamma}_{jf}\\bar{\\Theta}_{jf}^2 + \\bar{\\Gamma}_{jc}\\bar{\\Theta}_{jc}^2 + \\bar{\\Gamma}_{ja}\\bar{\\Theta}_{ja}^2$。根据第 7 页定理 3：当切换驻留时间满足 $T_0 > \\frac{\\log \\rho}{\\varrho_0 - \\epsilon}$ 且 $\\epsilon \\in (0, \\varrho_0)$ 时，满足 $\\log \\rho - \\varrho_0 T_0 < -\\epsilon T_0 < 0$，可使指数增长率被子系统衰减率压制并保证几何级数收敛，从而确保系统全部闭环信号全局有界。选项 B、C、D 分别在系数、平方项、不等号方向或倒数关系上存在错误。",
+      "keyTakeaway": "驻留时间下界 $T_0 > \\frac{\\log \\rho}{\\varrho_0 - \\epsilon}$ 体现了子系统衰减率 $\\varrho_0$、切换跳变放大因子 $\\rho = 2\\Gamma_{\\max}/\\Gamma_{\\min}$ 与全局衰减裕度 $\\epsilon$ 之间的定量平衡。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Theorem 3",
+        "verbatimQuote": "Theorem 3: Considering the interconnected switched system (1), the ac networks weight update laws (36), (37), the adaptive update laws (13), Theorem 2, and all assumptions are valid. The switching time satisﬁes T0 > logρ ϱ0−ϵ for ϵ ∈(0, ϱ0) which holds that all closed-loop signals within the system are globally bounded.",
+        "highlightAnchors": [
+          "Considering the interconnected switched system",
+          "all closed-loop signals within the system are globally bounded"
+        ],
+        "highlightKeywords": [
+          "T0 > logρ",
+          "globally bounded"
+        ],
+        "image": "evidence/P02/P02-Q12.webp",
+        "fullPageImage": "pages/P02/p07.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P02-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整证明论文第 4 页的定理 1：在理想最优控制策略 $u_{jo}^*$ 与理想最优辅助控制策略 $\\omega_j^*$ 作用下，如何通过构造李雅普诺夫候选函数 $L_{y1} = \\sum_{j=1}^M V_{j,s}^*$、结合 HJB 最优条件与假设 2 的非匹配互联上界，导出存在下界 $\\gamma_j^* \\le \\gamma_j$ 使得所有 $M$ 个非匹配互联切换子系统达到渐近稳定。",
+      "answer": "选取 $L_{y1} = \\sum_{j=1}^M V_{j,s}^*(z_j, [u_{jo}^{*T}, \\omega_j^{*T}]^T)$，沿真实非匹配互联系统求导并利用 HJB 方程与 $\\nabla V_{j,s}^{*T} h_{j,s} = -2\\iota_j (\\omega_j^*)^T$，借助假设 2 与 $0 < \\iota_j \\le 1$ 放缩得 $\\dot{L}_{y1} \\le -\\sum_{j=1}^M z_j^T \\wp_j z_j - Y^T Q Y$；当 $\\gamma_j \\ge \\gamma_j^*$ 足够大时块矩阵 $Q$ 正定，从而 $\\dot{L}_{y1} \\le -\\sum_{j=1}^M z_j^T \\wp_j z_j \\le 0$，证明系统在理想最优控制下渐近稳定。",
+      "explanation": "第一步，选取李雅普诺夫候选函数并沿真实互联系统求导。定义总李雅普诺夫函数为所有 $M$ 个子系统最优值函数之和，即式 20：\n$$L_{y1}(z) = \\sum_{j=1}^M V_{j,s}^*\\left(z_j, [u_{jo}^{*T}, \\omega_j^{*T}]^T\\right)$$\n注意真实物理互联系统中作用于 $h_{j,s}$ 通道的是未知互联项 $\\nu_j(x)$ 而不是虚拟辅助输入 $\\omega_j^*$，即真实误差方程为 $\\dot{z}_j = -k_j z_j + g_{j,s} u_{jo}^* + h_{j,s} \\nu_j + \\tilde{\\Theta}_{jf}^T \\phi_{jf} + \\delta_{jf}$。通过加减项 $h_{j,s} \\omega_j^*$，将 $L_{y1}$ 的时间导数写成式 21：\n$$\\dot{L}_{y1} = \\sum_{j=1}^M \\left[ \\nabla V_{j,s}^{*T}\\left(-k_j z_j + G_{j,s} U_j^* + \\tilde{\\Theta}_{jf}^T \\phi_{jf} + \\delta_{jf}\\right) + \\nabla V_{j,s}^{*T} h_{j,s}(\\nu_j - \\omega_j^*) \\right]$$\n\n第二步，代入 HJB 最优性条件与辅助控制关系。由式 16 与最优条件 $H_{j,s}^*(z_j, \\nabla V_{j,s}^*, U_j^*) = 0$，可得第一项满足：\n$$\\nabla V_{j,s}^{*T}\\left(-k_j z_j + G_{j,s} U_j^* + \\tilde{\\Theta}_{jf}^T \\phi_{jf} + \\delta_{jf}\\right) = -\\gamma_j \\beta_j^2(\\|x_j\\|) - z_j^T \\wp_j z_j - U_j^{*T} R_j U_j^*$$\n其中 $U_j^{*T} R_j U_j^* = \\|u_{jo}^*\\|^2 + \\iota_j \\|\\omega_j^*\\|^2$。同时，由式 18 的分量展开 $\\omega_j^* = -\\frac{1}{2\\iota_j} h_{j,s}^T \\nabla V_{j,s}^*$，可知 $\\nabla V_{j,s}^{*T} h_{j,s} = -2\\iota_j (\\omega_j^*)^T$。代入式 21 后按照论文式 22 整理为：\n$$\\dot{L}_{y1} = \\sum_{j=1}^M \\left(-z_j^T \\wp_j z_j - \\|u_{jo}^*\\|^2 - \\iota_j \\|\\omega_j^*\\|^2 - \\gamma_j \\beta_j^2(\\|x_j\\|) - 2\\iota_j (\\omega_j^*)^T \\nu_j\\right)$$\n\n第三步，利用假设 2 放缩非匹配互联交叉项并拆分 $\\iota_j \\|\\omega_j^*\\|^2$。依据假设 2 中的统一包络不等式式 4，有 $\\|\\nu_j(x)\\| \\le \\sum_{i=1}^M b_{ji} \\beta_i(\\|x_i\\|)$，利用柯西-施瓦茨不等式得：\n$$-2\\iota_j (\\omega_j^*)^T \\nu_j \\le 2\\iota_j \\|\\omega_j^*\\| \\|\\nu_j\\| \\le 2\\iota_j \\|\\omega_j^*\\| \\sum_{i=1}^M b_{ji} \\beta_i(\\|x_i\\|)$$\n将 $-\\iota_j \\|\\omega_j^*\\|^2$ 恒等拆分为 $-\\iota_j(1 - \\iota_j)\\|\\omega_j^*\\|^2 - \\iota_j^2 \\|\\omega_j^*\\|^2$，代入上式得到式 23：\n$$\\dot{L}_{y1} \\le -\\sum_{j=1}^M \\left(z_j^T \\wp_j z_j + \\iota_j(1 - \\iota_j)\\|\\omega_j^*\\|^2 + \\|u_{jo}^*\\|^2\\right) - \\sum_{j=1}^M \\left(\\gamma_j \\beta_j^2(\\|x_j\\|) + \\iota_j^2 \\|\\omega_j^*\\|^2 - 2\\iota_j \\|\\omega_j^*\\| \\sum_{i=1}^M b_{ji} \\beta_i(\\|x_i\\|)\\right)$$\n由于 $-\\sum_{j=1}^M \\|u_{jo}^*\\|^2 \\le 0$ 且设计参数满足 $0 < \\iota_j \\le 1$ 使得 $-\\iota_j(1 - \\iota_j)\\|\\omega_j^*\\|^2 \\le 0$，略去这两个非正项并将后半部分写为矩阵二次型，即得式 24：\n$$\\dot{L}_{y1} \\le -\\sum_{j=1}^M z_j^T \\wp_j z_j - Y^T Q Y$$\n其中定义增广向量与对称分块矩阵式 25：\n$$Y = \\left[-\\beta_1(\\|x_1\\|), \\dots, -\\beta_M(\\|x_M\\|), \\; \\iota_1\\|\\omega_1^*\\|, \\dots, \\iota_M\\|\\omega_M^*\\|\\right]^T, \\qquad Q = \\begin{bmatrix} \\bar{\\gamma} & B^T \\\\ B & \\bar{1} \\end{bmatrix}$$\n其中 $\\bar{\\gamma} = \\operatorname{diag}\\{\\gamma_1, \\dots, \\gamma_M\\}$， $\\bar{1} = I_M$，矩阵 $B = [b_{ji}]_{M \\times M}$。\n\n第四步，判定正定性并得出稳定性结论。由对称分块矩阵正定判据即舒尔补定理，$Q > 0$ 当且仅当 $\\bar{1} > 0$ 且 $\\bar{\\gamma} - B^T B > 0$。当 $\\gamma_1, \\dots, \\gamma_M$ 选取足够大时，必存在下界常数 $\\gamma_j^*$ 使得对所有 $\\gamma_j \\ge \\gamma_j^*$ 均有 $Q$ 严格正定，从而 $-Y^T Q Y < 0$。此时：\n$$\\dot{L}_{y1} \\le -\\sum_{j=1}^M z_j^T \\wp_j z_j \\le 0$$\n根据李雅普诺夫稳定性理论，在理想最优控制策略 $u_{jo}^*$ 与最优辅助策略 $\\omega_j^*$ 作用下，该非匹配互联切换系统达到渐近稳定。",
+      "keyTakeaway": "定理 1 证明的关键技巧是用加减项 $h_{j,s}(\\nu_j - \\omega_j^*)$ 将辅助系统与真实互联系统衔接起来，再借由 $\\iota_j \\in (0, 1]$ 拆分与分块矩阵 $Q$ 正定性彻底吸收未知互联耦合。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · Theorem 1 Statement",
+        "verbatimQuote": "Theorem 1: Consider M switched subsystems in (14) and the value function (15). All M optimal control strategies ujo∗, j = 1, . . ., M deﬁned in (18) can stable unmatched intercon- nected switched systems if there exists a constant γ∗ j that is a lower bound of γj.",
+        "highlightAnchors": [
+          "Consider M switched subsystems in",
+          "that is a lower bound of"
+        ],
+        "highlightKeywords": [
+          "optimal control strategies",
+          "unmatched intercon- nected switched systems",
+          "lower bound"
+        ],
+        "image": "evidence/P02/P02-Q13.webp",
+        "fullPageImage": "pages/P02/p04.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P02-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "完整证明第 5 至第 6 页的定理 2：给出含最优值函数、跟踪误差以及三类权值估计误差的复合李雅普诺夫函数 $L_{y2} = L^* + L_c + L_a$，分步推导 $\\dot{L}^*$、$\\dot{L}_c$ 与 $\\dot{L}_a$，展示执行网络更新律如何抵消高阶交叉项，说明如何通过式 44 与杨氏不等式推出 $\\dot{L}_{y2} \\le -\\varrho_0 L_{y2} + \\chi$ 及一致最终有界收敛不等式式 46。",
+      "answer": "构造 $L_{y2} = L^* + L_c + L_a$，分别求导并利用 HJB 方程、模糊更新律、三次误差分解以及执行更新律抵消项 $+\\frac{1}{4}\\hat{\\Theta}_{jc}^T P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\hat{\\Theta}_{ja}$，结合式 44 的值函数比较关系与杨氏不等式整理出 $\\dot{L}_{y2} \\le -\\varrho_0 L_{y2} + \\chi$，其中 $\\varrho_0 = \\min\\{\\varrho^*, k_j - 1, \\varrho_f, \\varrho_c, \\varrho_a\\}$；积分得 $L_{y2}(t) \\le (L_{y2}(0) - \\frac{\\chi}{\\varrho_0})e^{-\\varrho_0 t} + \\frac{\\chi}{\\varrho_0}$，从而所有误差与权值一致最终有界，跟踪误差收敛于满足 $\\frac{1}{2}z_j^T z_j \\le \\frac{\\chi}{\\varrho_0}$ 的邻域内。",
+      "explanation": "第一步，构造定理 2 的复合李雅普诺夫候选函数式 36：\n$$L_{y2} = L^* + L_c + L_a$$\n其中各子项定义为：\n$$L^* = V_{j,s}^* + \\frac{1}{2}\\left[z_j^T z_j + \\operatorname{tr}\\left(\\tilde{\\Theta}_{jf}^T \\Gamma_{jf}^{-1} \\tilde{\\Theta}_{jf}\\right)\\right], \\quad L_c = \\frac{1}{2}\\tilde{\\Theta}_{jc}^T \\Gamma_{jc}^{-1} \\tilde{\\Theta}_{jc}, \\quad L_a = \\frac{1}{2}\\tilde{\\Theta}_{ja}^T \\Gamma_{ja}^{-1} \\tilde{\\Theta}_{ja}$$\n\n第二步，推导 $\\dot{L}^*$，对应式 37 至式 39。将执行网络输入 $U_{ja} = -\\frac{1}{2}R_j^{-1}G_{j,s}^T \\nabla \\phi_j^T \\hat{\\Theta}_{ja}$ 代入误差方程式 14，并结合 $\\bar{\\Lambda}_j = \\nabla \\phi_j G_{j,s} R_j^{-1} G_{j,s}^T \\nabla \\phi_j^T$ 与 HJB 方程式 19，求得最优值函数导数：\n$$\\dot{V}_{j,s}^* = \\nabla V_{j,s}^{*T}(-k_j z_j + \\tilde{\\Theta}_{jf}^T \\phi_{jf} + \\delta_{jf}) + \\frac{1}{2}\\Theta_{jc}^{*T}\\bar{\\Lambda}_j(\\Theta_{jc}^* - \\hat{\\Theta}_{ja}) - \\frac{1}{2}\\Theta_{jc}^{*T}\\bar{\\Lambda}_j\\Theta_{jc}^* = -\\gamma_j\\beta_j^2(\\|x_j\\|) - z_j^T \\wp_j z_j + \\frac{1}{2}\\Theta_{jc}^{*T}\\bar{\\Lambda}_j\\tilde{\\Theta}_{ja} - \\frac{1}{4}\\Theta_{jc}^{*T}\\bar{\\Lambda}_j\\Theta_{jc}^*$$\n对误差二次项求导并应用杨氏不等式 $z_j^T G_{j,s} U_{ja} \\le \\frac{1}{2}\\|z_j\\|^2 + \\frac{1}{2}\\|G_{j,s}U_{ja}\\|^2$ 以及 $z_j^T \\delta_{jf} \\le \\frac{1}{2}\\|z_j\\|^2 + \\frac{1}{2}\\|\\delta_{jf}\\|^2$，同时代入模糊权值更新律式 12：\n$$-\\operatorname{tr}\\left(\\tilde{\\Theta}_{jf}^T \\Gamma_{jf}^{-1}\\dot{\\hat{\\Theta}}_{jf}\\right) = -\\operatorname{tr}\\left(\\tilde{\\Theta}_{jf}^T \\phi_{jf} z_j^T\\right) + \\eta_{jf}\\operatorname{tr}\\left(\\tilde{\\Theta}_{jf}^T \\hat{\\Theta}_{jf}\\right)$$\n其中 $-\\operatorname{tr}(\\tilde{\\Theta}_{jf}^T \\phi_{jf} z_j^T)$ 与 $z_j^T \\tilde{\\Theta}_{jf}^T \\phi_{jf}$ 精确抵消，再利用恒等放缩 $\\operatorname{tr}(\\tilde{\\Theta}_{jf}^T \\hat{\\Theta}_{jf}) \\le -\\frac{1}{2}\\operatorname{tr}(\\tilde{\\Theta}_{jf}^T \\tilde{\\Theta}_{jf}) + \\frac{1}{2}\\operatorname{tr}(\\Theta_{jf}^T \\Theta_{jf})$ 并记 $b_j = \\frac{1}{2}\\|G_{j,s}U_{ja}\\|^2 + \\frac{1}{2}\\|\\delta_{jf}\\|^2 + \\frac{1}{2}\\|\\Theta_{jf}\\|^2$，整理得到式 39：\n$$\\dot{L}^* \\le -\\gamma_j\\beta_j^2(\\|x_j\\|) - z_j^T \\wp_j z_j - \\frac{1}{4}\\Theta_{jc}^{*T}\\bar{\\Lambda}_j\\Theta_{jc}^* + \\frac{1}{2}\\Theta_{jc}^{*T}\\bar{\\Lambda}_j\\tilde{\\Theta}_{ja} - (k_j - 1)\\|z_j\\|^2 - \\frac{\\eta_{jf}}{2}\\operatorname{tr}\\left(\\tilde{\\Theta}_{jf}^T \\tilde{\\Theta}_{jf}\\right) + b_j$$\n\n第三步，推导 $\\dot{L}_c$ 并分解三次误差项，对应式 40 至式 41。由评判权值更新律式 32，有 $\\dot{L}_c = -\\tilde{\\Theta}_{jc}^T \\Gamma_{jc}^{-1}\\dot{\\hat{\\Theta}}_{jc} = \\tilde{\\Theta}_{jc}^T P(\\gamma_j\\beta_j^2(\\|x_j\\|) + z_j^T\\wp_j z_j + \\frac{1}{4}\\hat{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\hat{\\Theta}_{ja} + \\hat{\\Theta}_{jc}^T \\mu_2)$。减去理想哈密顿方程 $H_{j,s}^* = 0$，利用恒等式：\n$$\\frac{1}{4}\\hat{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\hat{\\Theta}_{ja} - \\frac{1}{2}\\hat{\\Theta}_{jc}^T \\bar{\\Lambda}_j \\hat{\\Theta}_{ja} + \\frac{1}{4}\\Theta_{jc}^{*T}\\bar{\\Lambda}_j\\Theta_{jc}^* = \\frac{1}{2}\\tilde{\\Theta}_{jc}^T\\bar{\\Lambda}_j\\hat{\\Theta}_{ja} + \\frac{1}{4}\\tilde{\\Theta}_{ja}^T\\bar{\\Lambda}_j\\tilde{\\Theta}_{ja}$$\n可将评判导数整理为 $\\dot{L}_c = \\tilde{\\Theta}_{jc}^T P(-\\mu_2^T \\tilde{\\Theta}_{jc} - \\delta_H) + \\frac{1}{4}\\tilde{\\Theta}_{jc}^T P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\tilde{\\Theta}_{ja}$。随后将三次误差项展开为四项，得式 41：\n$$\\dot{L}_c = \\tilde{\\Theta}_{jc}^T P(-\\mu_2^T \\tilde{\\Theta}_{jc} - \\delta_H) - \\frac{1}{4}\\Theta_{jc}^{*T} P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\Theta_{jc}^* + \\frac{1}{4}\\hat{\\Theta}_{jc}^T P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\hat{\\Theta}_{ja} + \\frac{1}{4}\\tilde{\\Theta}_{jc}^T P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\Theta_{jc}^* + \\frac{1}{4}\\Theta_{jc}^{*T} P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\tilde{\\Theta}_{ja}$$\n\n第四步，联立 $\\dot{L}^*$、$\\dot{L}_c$ 与 $\\dot{L}_a$ 并应用执行更新律消去高阶交叉项，对应式 42 至式 43。计算 $\\dot{L}_a = -\\tilde{\\Theta}_{ja}^T \\Gamma_{ja}^{-1}\\dot{\\hat{\\Theta}}_{ja}$ 并代入执行权值更新律式 34，恰好使评判导数中的 $+\\frac{1}{4}\\hat{\\Theta}_{jc}^T P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\hat{\\Theta}_{ja}$ 完全抵消：\n$$\\frac{1}{4}\\hat{\\Theta}_{jc}^T P \\tilde{\\Theta}_{ja}^T \\bar{\\Lambda}_j \\hat{\\Theta}_{ja} - \\tilde{\\Theta}_{ja}^T \\Gamma_{ja}^{-1}\\dot{\\hat{\\Theta}}_{ja} = \\tilde{\\Theta}_{ja}^T(\\eta_{ja}\\hat{\\Theta}_{ja} - \\eta_{jc}\\hat{\\Theta}_{jc}) = -\\tilde{\\Theta}_{ja}^T \\eta_{jc}\\Theta_{jc}^* + \\tilde{\\Theta}_{ja}^T \\eta_{jc}\\tilde{\\Theta}_{jc} + \\tilde{\\Theta}_{ja}^T \\eta_{ja}\\Theta_{jc}^* - \\tilde{\\Theta}_{ja}^T \\eta_{ja}\\tilde{\\Theta}_{ja}$$\n归并同类项后得到式 43：\n$$\\dot{L}_{y2} \\le -\\gamma_j\\beta_j^2(\\|x_j\\|) - z_j^T\\wp_j z_j - (k_j - 1)\\|z_j\\|^2 - \\frac{\\eta_{jf}}{2}\\operatorname{tr}(\\tilde{\\Theta}_{jf}^T\\tilde{\\Theta}_{jf}) + \\tilde{\\Theta}_{jc}^T A_{c,a}\\tilde{\\Theta}_{ja} - \\tilde{\\Theta}_{jc}^T P_c \\tilde{\\Theta}_{jc} - \\tilde{\\Theta}_{ja}^T P_a \\tilde{\\Theta}_{ja} + A_{a,1}\\tilde{\\Theta}_{ja} + A_{c,1}\\tilde{\\Theta}_{jc} + \\zeta_j$$\n其中 $A_{c,a} = \\frac{1}{4} P \\Theta_{jc}^{*T}\\bar{\\Lambda}_j + \\eta_c$，$P_c = \\frac{\\mu_2 \\mu_2^T}{\\mu_2^T \\mu_2 + 1}$，$P_a = \\eta_a - \\frac{1}{4}P\\Theta_{jc}^{*T}\\bar{\\Lambda}_j$，$A_{c,1} = \\frac{\\mu_2 \\delta_H}{\\mu_2^T \\mu_2 + 1}$，$A_{a,1} = [\\eta_a - \\eta_c - \\frac{1}{4}P\\Theta_{jc}^{*T}\\bar{\\Lambda}_j + \\frac{1}{2}\\bar{\\Lambda}_j]^T \\Theta_{jc}^*$，$\\zeta_j = -\\frac{1}{4}\\Theta_{jc}^{*T}\\bar{\\Lambda}_j\\Theta_{jc}^* + b_j$。\n\n第五步，引入值函数比较不等式、杨氏不等式并积分得 UUB 结论，对应式 44 至式 46。由于 $V_{j,s}^*$ 与 $\\gamma_j\\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j$ 均为正定，存在正常数 $r > 0, \\lambda > 0$ 与函数 $\\varsigma(x, z)$ 满足式 44：\n$$V_{j,s}^* \\ge \\lambda \\varsigma(x, z), \\qquad \\gamma_j\\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j \\ge r \\varsigma(x, z)$$\n进而按论文放缩得 $-[\\gamma_j\\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j] \\le -\\frac{r}{\\lambda} V_{j,s}^* = -\\varrho^* V_{j,s}^*$。再对耦合项 $\\tilde{\\Theta}_{jc}^T A_{c,a}\\tilde{\\Theta}_{ja}$ 与线性项 $A_{c,1}\\tilde{\\Theta}_{jc}$、$A_{a,1}\\tilde{\\Theta}_{ja}$ 应用带正参数 $\\alpha, \\kappa_c, \\kappa_a$ 的杨氏不等式，获得式 45：\n$$\\dot{L}_{y2} \\le -\\varrho^* V_{j,s}^* - (k_j - 1)\\|z_j\\|^2 - \\varrho_f \\operatorname{tr}(\\tilde{\\Theta}_{jf}^T \\tilde{\\Theta}_{jf}) - \\varrho_c L_c - \\varrho_a L_a + \\chi$$\n其中 $\\varrho^* = r/\\lambda$，$\\varrho_f = \\eta_{jf}/2$，$\\varrho_c = 2\\Gamma_{jc}(\\|P_c\\| - \\frac{1}{2\\kappa_c^2} - \\frac{\\alpha^2}{2}\\|A_{c,a}\\|)$，$\\varrho_a = 2\\Gamma_{ja}(\\|P_a\\| - \\frac{1}{2\\kappa_a^2} - \\frac{1}{2\\alpha^2}\\|A_{c,a}\\|)$，$\\|\\zeta_j\\| \\le \\zeta_m$，$\\chi = \\zeta_m + \\kappa_c^2\\|A_{c,1}\\|^2 + \\kappa_a^2\\|A_{a,1}\\|^2$。在理想权值、残差、逼近误差、基函数及其梯度均有界的条件下上述系数矩阵范数均有界。定义 $\\varrho_0 = \\min\\{\\varrho^*, k_j - 1, \\varrho_f, \\varrho_c, \\varrho_a\\}$，即得：\n$$\\dot{L}_{y2} \\le -\\varrho_0 L_{y2} + \\chi$$\n对时间积分得到式 46：\n$$L_{y2}(t) \\le \\left(L_{y2}(0) - \\frac{\\chi}{\\varrho_0}\\right) e^{-\\varrho_0 t} + \\frac{\\chi}{\\varrho_0} \\le L_{y2}(0) + \\frac{\\chi}{\\varrho_0}$$\n故全部误差与权值均为一致最终有界；由 $\\frac{1}{2}\\|z_j\\|^2 \\le L_{y2}$ 可知当 $t \\to \\infty$ 时 $\\frac{1}{2}z_j^T z_j \\le \\frac{\\chi}{\\varrho_0}$，通过增大 $\\varrho^*, k_j, \\varrho_f, \\varrho_c, \\varrho_a$ 可将跟踪误差收敛区域压缩到 0 附近任意小邻域。",
+      "keyTakeaway": "定理 2 的核心证明逻辑是三次误差拆解配合执行律精确抵消，再由值函数比较关系与杨氏不等式统一转化为标准线性微分不等式 $\\dot{L}_{y2} \\le -\\varrho_0 L_{y2} + \\chi$。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-C · Theorem 2 Statement & Proof",
+        "verbatimQuote": "Theorem 2: The interconnected switched system (1) is con- sidered and transform into an error dynamic (14). The corre- sponding Hamiltonian function is constructed (16). The critic (31)evaluateforoptimalperformanceandtheactor(33)improve control policies. Finally, optimal controller Uja and feedback controller ujd are designed and make tracking error converge to 0, and the switching subsystem satisﬁes ˙Ly2 ≤−ϱ0Ly2 + χ. (35) Proof: Choose the Lyapunov function for Theorem 2 as fol- lows: Ly2 = L∗+ Lc + La (36)",
+        "highlightAnchors": [
+          "transform into an error dynamic",
+          "and make tracking error converge to",
+          "Choose the Lyapunov function for Theorem 2"
+        ],
+        "highlightKeywords": [
+          "˙Ly2 ≤−ϱ0Ly2 + χ",
+          "Ly2 = L∗+ Lc + La"
+        ],
+        "image": "evidence/P02/P02-Q14.webp",
+        "fullPageImage": "pages/P02/p05.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P02-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "陈述并完整证明第 7 页的引理 3，同时结合假设 4 与注释 4 阐明：为什么松弛切换条件 $L_{j,s} \\le \\rho L_{j,k} + \\theta$ 相比传统条件 $L_{j,s} \\le \\rho L_{j,k}$ 降低了保守性、为什么文献 32 的结论无法直接套用到该控制方案，以及两个模态在切换时刻前后的时间次序含义。",
+      "answer": "在假设 4 下，对任意两个切换模态 $s, k \\in S$ 均有 $L_{j,s} \\le \\rho L_{j,k} + \\theta$，其中 $\\rho = 2\\Gamma_{\\max}/\\Gamma_{\\min}$， $\\theta = \\bar{\\Gamma}_{jf}\\bar{\\Theta}_{jf}^2 + \\bar{\\Gamma}_{jc}\\bar{\\Theta}_{jc}^2 + \\bar{\\Gamma}_{ja}\\bar{\\Theta}_{ja}^2$。证明分两部分：一是利用 $\\tilde{\\Theta}_{jf,s} = (\\Theta_{jf,s} - \\Theta_{jf,k}) + \\tilde{\\Theta}_{jf,k}$ 与平方展开将三类权值误差差项上界约束为 $\\theta$；二是利用式 49 积分放缩证明 $V_{j,s}^* - \\rho V_{j,k}^* \\le 0$。由于李雅普诺夫候选函数包含值函数 $V_{j,s}^*$，故不能直接引用文献 32 结论，必须在切换前后严格区分切换前模态 $L_{j,k}$ 与切换后模态 $L_{j,s}$。",
+      "explanation": "第一步，准确陈述假设 4 与引理 3。假设 4 要求自适应增益矩阵范数满足有界条件：$0 < \\underline{\\Gamma}_{jf} \\le \\|\\Gamma_{jf}\\| \\le \\bar{\\Gamma}_{jf}$，$0 < \\underline{\\Gamma}_{jc} \\le \\|\\Gamma_{jc}\\| \\le \\bar{\\Gamma}_{jc}$，$0 \\le \\underline{\\Gamma}_{ja} \\le \\|\\Gamma_{ja}\\| \\le \\bar{\\Gamma}_{ja}$。记 $\\Gamma_{\\max} = \\max\\{\\bar{\\Gamma}_{jf}, \\bar{\\Gamma}_{jc}, \\bar{\\Gamma}_{ja}\\}$， $\\Gamma_{\\min} = \\min\\{\\underline{\\Gamma}_{jf}, \\underline{\\Gamma}_{jc}, \\underline{\\Gamma}_{ja}\\}$，并定义跨模态理想权值最大差异：\n$$\\bar{\\Theta}_{jf} = \\max_{s,k \\in S}\\{\\|\\Theta_{jf,s} - \\Theta_{jf,k}\\|\\}, \\quad \\bar{\\Theta}_{jc} = \\max_{s,k \\in S}\\{\\|\\Theta_{jc,s} - \\Theta_{jc,k}\\|\\}, \\quad \\bar{\\Theta}_{ja} = \\max_{s,k \\in S}\\{\\|\\Theta_{ja,s} - \\Theta_{ja,k}\\|\\}$$\n引理 3 断言：对任意两个模态 $s, k \\in S$，其李雅普诺夫候选函数满足：\n$$L_{j,s} \\le \\rho L_{j,k} + \\theta$$\n其中 $\\rho = 2\\Gamma_{\\max}/\\Gamma_{\\min}$， $\\theta = \\bar{\\Gamma}_{jf}\\bar{\\Theta}_{jf}^2 + \\bar{\\Gamma}_{jc}\\bar{\\Theta}_{jc}^2 + \\bar{\\Gamma}_{ja}\\bar{\\Theta}_{ja}^2$。\n\n第二步，展开 $L_{j,s} - \\rho L_{j,k}$ 并估计三类权值误差差项。由式 36 可写出式 47：\n$$L_{j,s} - \\rho L_{j,k} = V_{j,s}^* - \\rho V_{j,k}^* + \\frac{1}{2}\\tilde{\\Theta}_{jc,s}^T \\Gamma_{jc,s}^{-1}\\tilde{\\Theta}_{jc,s} - \\frac{\\rho}{2}\\tilde{\\Theta}_{jc,k}^T \\Gamma_{jc,k}^{-1}\\tilde{\\Theta}_{jc,k} + \\frac{1}{2}\\tilde{\\Theta}_{ja,s}^T \\Gamma_{ja,s}^{-1}\\tilde{\\Theta}_{ja,s} - \\frac{\\rho}{2}\\tilde{\\Theta}_{ja,k}^T \\Gamma_{ja,k}^{-1}\\tilde{\\Theta}_{ja,k} + \\frac{1}{2}\\operatorname{tr}(\\tilde{\\Theta}_{jf,s}^T \\Gamma_{jf,s}^{-1}\\tilde{\\Theta}_{jf,s}) - \\frac{\\rho}{2}\\operatorname{tr}(\\tilde{\\Theta}_{jf,k}^T \\Gamma_{jf,k}^{-1}\\tilde{\\Theta}_{jf,k})$$\n注意由于跟踪误差状态连续且 $\\rho > 1$，项 $\\frac{1}{2}z_j^T z_j - \\frac{\\rho}{2}z_j^T z_j \\le 0$ 已直接非正。针对模糊逼近权值项，利用关系 $\\tilde{\\Theta}_{jf,s} = (\\Theta_{jf,s} - \\Theta_{jf,k}) + \\tilde{\\Theta}_{jf,k}$ 与不等式 $(A+B)^T W (A+B) \\le 2A^T W A + 2B^T W B$，代入 $\\rho = 2\\Gamma_{\\max}/\\Gamma_{\\min}$ 得到式 48：\n$$\\frac{1}{2}\\operatorname{tr}(\\tilde{\\Theta}_{jf,s}^T \\Gamma_{jf,s}^{-1}\\tilde{\\Theta}_{jf,s}) - \\frac{\\rho}{2}\\operatorname{tr}(\\tilde{\\Theta}_{jf,k}^T \\Gamma_{jf,k}^{-1}\\tilde{\\Theta}_{jf,k}) \\le \\operatorname{tr}\\left([\\Theta_{jf,s} - \\Theta_{jf,k}]^T \\Gamma_{jf,s}^{-1}[\\Theta_{jf,s} - \\Theta_{jf,k}]\\right) + \\operatorname{tr}(\\tilde{\\Theta}_{jf,k}^T \\Gamma_{jf,s}^{-1}\\tilde{\\Theta}_{jf,k}) - \\frac{\\rho}{2}\\operatorname{tr}(\\tilde{\\Theta}_{jf,k}^T \\Gamma_{jf,k}^{-1}\\tilde{\\Theta}_{jf,k}) \\le \\bar{\\Gamma}_{jf}\\bar{\\Theta}_{jf}^2$$\n同理处理评判网络权值误差项和执行网络权值误差项，分别得到：\n$$\\frac{1}{2}\\tilde{\\Theta}_{jc,s}^T \\Gamma_{jc,s}^{-1}\\tilde{\\Theta}_{jc,s} - \\frac{\\rho}{2}\\tilde{\\Theta}_{jc,k}^T \\Gamma_{jc,k}^{-1}\\tilde{\\Theta}_{jc,k} \\le \\bar{\\Gamma}_{jc}\\bar{\\Theta}_{jc}^2, \\qquad \\frac{1}{2}\\tilde{\\Theta}_{ja,s}^T \\Gamma_{ja,s}^{-1}\\tilde{\\Theta}_{ja,s} - \\frac{\\rho}{2}\\tilde{\\Theta}_{ja,k}^T \\Gamma_{ja,k}^{-1}\\tilde{\\Theta}_{ja,k} \\le \\bar{\\Gamma}_{ja}\\bar{\\Theta}_{ja}^2$$\n\n第三步，处理最优值函数差项 $V_{j,s}^* - \\rho V_{j,k}^*$。根据值函数式 15 的积分定义，对其中的互联包络积分项按平方展开构造式 49：\n$$\\int_t^\\infty \\gamma_{j,s}\\beta_{j,s}^2(\\|x_j\\|)\\mathrm{d}\\tau - \\rho \\int_t^\\infty \\gamma_{j,k}\\beta_{j,k}^2(\\|x_j\\|)\\mathrm{d}\\tau \\le 2\\int_t^\\infty \\left(\\sqrt{\\gamma_{j,s}}\\beta_{j,s}(\\|x_j\\|) - \\sqrt{\\gamma_{j,k}}\\beta_{j,k}(\\|x_j\\|)\\right)^2\\mathrm{d}\\tau + 2\\int_t^\\infty \\left(\\sqrt{\\gamma_{j,k}}\\beta_{j,k}(\\|x_j\\|)\\right)^2\\mathrm{d}\\tau - \\rho\\int_t^\\infty \\gamma_{j,k}\\beta_{j,k}^2(\\|x_j\\|)\\mathrm{d}\\tau \\le 0$$\n对 $V_{j,s}^* - \\rho V_{j,k}^*$ 中的其余代价积分项采用相同处理方式，可得 $V_{j,s}^* - \\rho V_{j,k}^* \\le 0$。将此结论与式 48 及其同类不等式合并代入式 47，即证得 $L_{j,s} \\le \\rho L_{j,k} + \\theta$。\n\n第四步，结合注释 4 分析意义与适用区别。\n1. 保守性降低：传统齐次跳变条件 $L_{j,s} \\le \\rho L_{j,k}$ 要求切换瞬间权值估计误差不能出现与状态无关的常值偏移，而不同切换模态的理想模糊权值 $\\Theta_{jf,s}$ 与 $\\Theta_{jf,k}$ 往往不同，加入非负常值偏移 $\\theta$ 后允许跨模态理想权值存在差异，显著放宽了约束。\n2. 不可直接套用文献 32 的原因：文献 32 仅针对常规反步自适应控制李雅普诺夫函数建立松弛条件，而该论文的李雅普诺夫候选函数额外包含了无穷时域最优值函数项 $V_{j,s}^*$，因此必须给出包含式 49 在内的新证明。\n3. 时间前后次序：虽然引理 3 的不等式对任意两模态均成立，但在驻留时间稳定性应用中隐含了严格的切换前后顺序，即 $L_{j,k}$ 代表切换时刻之前激活的模态，$L_{j,s}$ 代表切换时刻之后新激活的模态，以此确保跨切换时刻的能量增长被后续驻留时间内的指数衰减所抑制。",
+      "keyTakeaway": "引理 3 允许不同切换模态拥有不同理想权值，其跨模态权值差被统一吸收进加性常数 $\\theta$ 中，并针对最优值函数积分项给出专门放缩。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Lemma 3 & Remark 4",
+        "verbatimQuote": "Different from the work of Lai et al. [32], it cannot be directly applied to our control scheme because the candidates for the constructed Lyapunov function is different. it’s sufﬁciently nec- essary to give a new proof. Notably, the proof of Lemma 3 is for any two switching subsystems. However, in proving that there is a before and after the order of the two subsystems in different dwell times, i.e., Lj,k is the system before the switching instant, and Lj,s is the subsystem after the switching instant, to ensure that the switching subsystem Lyapunov function is decreasing at each dwell time.",
+        "highlightAnchors": [
+          "cannot be directly applied to our control scheme",
+          "proof of Lemma 3 is for any two",
+          "Lyapunov function is decreasing at each dwell time"
+        ],
+        "highlightKeywords": [
+          "constructed Lyapunov function is different",
+          "before the switching instant",
+          "after the switching instant"
+        ],
+        "image": "evidence/P02/P02-Q15.webp",
+        "fullPageImage": "pages/P02/p07.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P02-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "完整证明第 7 至第 8 页的定理 3：定义全局分段李雅普诺夫函数 $L_j(t) = L_{j,\\sigma(t)}(t)$ 与辅助分段函数 $\\Psi(t) = e^{\\varrho_0 t} L_{y2}(t)$，逐步推导单驻留区间积分、跨切换时刻递推不等式式 52、区间 $[0, T)$ 上 $K(0, T)$ 次切换的迭代展开式 54、积分求和项放缩式 55 以及常数跳变项的几何级数求和，最终导出全局有界不等式式 56。",
+      "answer": "当驻留时间满足 $T_0 > \\frac{\\log \\rho}{\\varrho_0 - \\epsilon}$ 且 $\\epsilon \\in (0, \\varrho_0)$ 时，经迭代递推与几何级数放缩最终得到 $L_j(T^-) \\le L_j(0) e^{(\\frac{\\log\\rho}{T_0} - \\varrho_0)T} + \\frac{\\rho\\chi}{\\epsilon}(1 - e^{-\\epsilon T}) + \\frac{\\theta}{1 - e^{-\\epsilon T_0}} \\le \\left(L_j(0) - \\frac{\\rho\\chi}{\\epsilon}\\right)e^{-\\epsilon T} + \\frac{\\rho\\chi}{\\epsilon} + \\frac{\\theta}{1 - e^{-\\epsilon T_0}}$，表明所有闭环信号全局有界。",
+      "explanation": "第一步，构造分段李雅普诺夫函数与指数加权分段函数。在整个时间轴上定义分段函数式 50：$L_j(t) = L_{j,\\sigma(t)}(t)$。在每一个切换后驻留区间 $[t_c, t_{c+1})$ 上，$L_j(t)$ 可微且由定理 2 满足式 51：\n$$\\dot{L}_{y2} \\le -\\varrho_0 L_{y2} + \\chi, \\qquad t \\in [t_c, t_{c+1})$$\n定义辅助分段函数 $\\Psi(t) = e^{\\varrho_0 t} L_{y2}(t)$，在驻留区间 $[t_c, t_{c+1})$ 内求导得：\n$$\\dot{\\Psi}(t) = e^{\\varrho_0 t}(\\dot{L}_{y2} + \\varrho_0 L_{y2}) \\le \\chi e^{\\varrho_0 t}$$\n在区间 $[t_c, t_{c+1})$ 上两端积分得到：\n$$\\Psi(t_{c+1}^-) \\le \\Psi(t_c^+) + \\int_{t_c}^{t_{c+1}} \\chi e^{\\varrho_0 \\tau} \\mathrm{d}\\tau$$\n\n第二步，建立跨切换时刻 $t_{c+1}$ 的一步递推不等式式 52。根据引理 3，在切换时刻 $t_{c+1}$ 前后满足 $L_j(t_{c+1}^+) \\le \\rho L_j(t_{c+1}^-) + \\theta$，两边同乘 $e^{\\varrho_0 t_{c+1}}$ 并代入上一步积分结果，得式 52：\n$$\\Psi(t_{c+1}^+) = e^{\\varrho_0 t_{c+1}} L_j(t_{c+1}^+) \\le e^{\\varrho_0 t_{c+1}}\\left(\\rho L_j(t_{c+1}^-) + \\theta\\right) \\le \\rho \\Psi(t_{c+1}^-) + e^{\\varrho_0 t_{c+1}} \\theta \\le \\rho \\Psi(t_c^+) + \\rho \\int_{t_c}^{t_{c+1}} \\chi e^{\\varrho_0 \\tau} \\mathrm{d}\\tau + e^{\\varrho_0 t_{c+1}} \\theta$$\n\n第三步，在任意时间区间 $[0, T)$ 上反复递推，对应式 53 至式 54。设 $[0, T)$ 内的总切换次数为 $K(0, T)$，由驻留时间定义知区间 $(t_c, T)$ 上切换次数满足 $K(t_c, T) \\le (T - t_c)/T_0$。在最后一段驻留区间 $[t_{K(0,T)}, T)$ 上有式 53：\n$$\\Psi(T^-) \\le \\Psi\\left(t_{K(0,T)}^+\\right) + \\int_{t_{K(0,T)}}^T \\chi e^{\\varrho_0 \\tau}\\mathrm{d}\\tau$$\n为书写简明记 $C_{t_a}^{t_b}\\chi e^{\\varrho_0 \\tau} = \\int_{t_a}^{t_b} \\chi e^{\\varrho_0 \\tau}\\mathrm{d}\\tau$。从 $t_{K(0,T)}$ 向回反复套用式 52 直至初始时刻 $t_0 = 0$，得到完整迭代不等式式 54：\n$$\\Psi(T^-) \\le \\rho^{K(0,T)} L_j(0) + \\sum_{i=0}^{K(0,T)-1} \\rho^{K(0,T)-i} C_{t_i}^{t_{i+1}}\\chi e^{\\varrho_0 \\tau} + \\rho C_{t_{K(0,T)}}^T \\chi e^{\\varrho_0 \\tau} + \\sum_{i=1}^{K(0,T)} \\rho^{K(0,T)-i} e^{\\varrho_0 t_i} \\theta$$\n\n第四步，放缩积分求和项，对应式 55。由驻留时间条件 $T_0 > \\frac{\\log \\rho}{\\varrho_0 - \\epsilon} > \\frac{\\log \\rho}{\\varrho_0}$ 且 $0 < \\epsilon < \\varrho_0$，可得 $\\rho^{1/T_0} < e^{\\varrho_0 - \\epsilon}$。又由切换次数定义有 $K(0, T) - i \\le K(t_{i+1}, T) + 1 \\le \\frac{T - t_{i+1}}{T_0} + 1$，并且对 $\\tau \\in [t_i, t_{i+1}]$ 有 $e^{\\varrho_0 \\tau} = e^{(\\varrho_0 - \\epsilon)\\tau} e^{\\epsilon \\tau} \\le e^{(\\varrho_0 - \\epsilon)t_{i+1}} e^{\\epsilon \\tau}$。因此式 54 中的两个积分项合并放缩为式 55：\n$$\\sum_{i=0}^{K(0,T)-1} \\rho^{K(0,T)-i} C_{t_i}^{t_{i+1}}\\chi e^{\\varrho_0 \\tau} + \\rho C_{t_{K(0,T)}}^T \\chi e^{\\varrho_0 \\tau} \\le \\sum_{i=0}^{K(0,T)-1} \\rho e^{(\\varrho_0 - \\epsilon)(T - t_{i+1})} e^{(\\varrho_0 - \\epsilon)t_{i+1}} C_{t_i}^{t_{i+1}}\\chi e^{\\epsilon \\tau} + \\rho e^{(\\varrho_0 - \\epsilon)T} C_{t_{K(0,T)}}^T \\chi e^{\\epsilon \\tau} \\le \\rho e^{(\\varrho_0 - \\epsilon)T} \\int_0^T \\chi e^{\\epsilon \\tau}\\mathrm{d}\\tau$$\n计算定积分得 $\\int_0^T \\chi e^{\\epsilon \\tau}\\mathrm{d}\\tau = \\frac{\\chi}{\\epsilon}(e^{\\epsilon T} - 1)$，于是该部分上界为 $\\frac{\\rho \\chi}{\\epsilon} e^{\\varrho_0 T}(1 - e^{-\\epsilon T})$。\n\n第五步，放缩常数跳变项的几何级数并导出全局有界不等式式 56。由驻留时间条件可知 $\\log \\rho - \\varrho_0 T_0 < -\\epsilon T_0$，同时利用 $t_i \\le T - K(t_i, T)T_0$，对式 54 末项逐步放缩并求和：\n$$\\sum_{i=1}^{K(0,T)} \\rho^{K(0,T)-i} e^{\\varrho_0 t_i} \\theta \\le \\sum_{i=1}^{K(0,T)} \\rho^{K(t_i, T)} e^{-\\varrho_0 T_0 K(t_i, T)} e^{\\varrho_0 T} \\theta = \\sum_{i=1}^{K(0,T)} e^{(\\log \\rho - \\varrho_0 T_0)K(t_i, T)} e^{\\varrho_0 T} \\theta \\le \\sum_{i=1}^{K(0,T)} e^{-\\epsilon K(t_i, T) T_0} e^{\\varrho_0 T} \\theta \\le \\frac{\\theta e^{\\varrho_0 T}}{1 - e^{-\\epsilon T_0}}$$\n将初始项 $\\rho^{K(0,T)} L_j(0) \\le e^{\\frac{\\log \\rho}{T_0} T} L_j(0)$、积分项上界与几何级数上界一并代回式 54，再在不等式两边同乘 $e^{-\\varrho_0 T}$，得到最终的全局有界结果式 56：\n$$L_j(T^-) \\le L_j(0) e^{\\left(\\frac{\\log \\rho}{T_0} - \\varrho_0\\right)T} + \\frac{\\rho \\chi}{\\epsilon}\\left(1 - e^{-\\epsilon T}\\right) + \\frac{\\theta}{1 - e^{-\\epsilon T_0}} \\le \\left(L_j(0) - \\frac{\\rho \\chi}{\\epsilon}\\right)e^{-\\epsilon T} + \\frac{\\rho \\chi}{\\epsilon} + \\frac{\\theta}{1 - e^{-\\epsilon T_0}}$$\n由于 $\\epsilon > 0$，右侧指数项随 $T \\to \\infty$ 趋近于 0，因此 $L_j(T^-)$ 一致有界，结合假设 1 至假设 4 与定理 2 的有界性分析可知，互联切换系统的全部闭环信号全局有界。",
+      "keyTakeaway": "定理 3 通过指数加权分段递推把离散切换放大因子 $\\rho$ 折算为等效增长率 $\\log\\rho / T_0$，并用几何级数收束加性跳变常数 $\\theta$ 的累积效应，从而证明全局有界性。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section III-D · Theorem 3 Proof Conclusion",
+        "verbatimQuote": "Therefore, it can be observed that when Assumptions 1–4 are satisﬁed, the other bounded conditions are consistent with (46), while the switching signal satisﬁes the minimum switching time, provided that Lj is decreasing at each segment of the dwell time.",
+        "highlightAnchors": [
+          "Therefore, it can be observed that",
+          "other bounded conditions are consistent with",
+          "is decreasing at each segment of the dwell time"
+        ],
+        "highlightKeywords": [
+          "Assumptions 1–4",
+          "minimum switching time",
+          "decreasing at each segment of the dwell time"
+        ],
+        "image": "evidence/P02/P02-Q16.webp",
+        "fullPageImage": "pages/P02/p08.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P02-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 IV-A 节二阶互联切换非线性数值仿真系统式 57 的参数配置与仿真结果，下列哪一项描述与原文完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "值函数参数选取为 $\\gamma_j = 10$、$R = \\operatorname{diag}(1, 0.1)$ 与 $\\wp_j = \\operatorname{diag}(5, 5)$，且仿真采用四阶系统模型"
+        },
+        {
+          "key": "B",
+          "text": "该数值系统由两个各含两个切换模态的二阶子系统互联而成，输入与互联矩阵分别为 $g_{j,s} = [0, \\cos(x_{j1}x_{j2})]^T$ 和 $h_{j,s} = [0.4, 0]^T$，天然满足正交条件 $g_{j,s}^T h_{j,s} = 0$；图 4a 与图 4b 显示评判网络与执行网络的自适应权值以一致的收敛时间趋于稳定值"
+        },
+        {
+          "key": "C",
+          "text": "所有自适应权值初值全部设为零向量，包括 $\\hat{\\Theta}_{1f}$、$\\hat{\\Theta}_{2f}$ 与 $\\hat{\\Theta}_{2c}$ 均初始化为全 0"
+        },
+        {
+          "key": "D",
+          "text": "图 4 表明评判网络权值收敛速度远慢于执行网络权值，两者在仿真结束时仍持续剧烈振荡且未收敛"
+        }
+      ],
+      "answer": "B",
+      "explanation": "查看第 8 页第 IV-A 节：数值算例式 57 由两个二阶切换系统即 $j=1, 2$ 互联构成，每个切换系统包含两个模态。其中 $g_{j,s}(x_j) = [0, \\cos(x_{j1}x_{j2})]^T$，$h_{j,s}(x_j) = [0.4, 0]^T$，直接计算得 $g_{j,s}^T h_{j,s} = 0$，精确验证了假设 3 的正交条件。值函数参数设定为 $\\beta_j = \\|x_j\\|$、$R = [1, 0; 0, 1]$、$\\gamma_j = 0.1$、$\\wp_j = [0.5, 0; 0, 0.5]$，排除选项 A。初值设定中，$\\hat{\\Theta}_{1f}$ 元素为 $0.2$、$\\hat{\\Theta}_{2f}$ 元素为 $1$、$\\hat{\\Theta}_{2c} = [0.5, 0.4, 0.2]^T$，并非全部等于 0，排除选项 C。原文明确指出，图 4a 与图 4b 中评判网络和执行网络的自适应参数以一致的收敛时间收敛到稳定值，排除选项 D。因此选项 B 正确。",
+      "keyTakeaway": "二阶数值仿真在满足 $g_{j,s}^T h_{j,s}=0$ 的双模态互联切换对象上验证了输出跟踪效果，以及评判与执行权值同步收敛至常值的动态特性。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV-A · Numerical Simulation Results",
+        "verbatimQuote": "The simulation results are depicted in Fig. 4. Fig. 4(d) is switching rules. Fig. 3 shows the outputs of system outputs y1 = x11 and y2 = x21 tracking the reference signal x1 d = 0.8sint. In Fig. 4(a) and (b), the adaptive parameters of critic and actor networks converge to a stable value with consistent convergence times. Fig. 4(c) represents the input of the two subsystems.",
+        "highlightAnchors": [
+          "The simulation results are depicted in",
+          "adaptive parameters of critic and actor networks converge",
+          "represents the input of the two subsystems"
+        ],
+        "highlightKeywords": [
+          "adaptive parameters of critic and actor networks",
+          "consistent convergence times"
+        ],
+        "image": "evidence/P02/P02-Q17.webp",
+        "fullPageImage": "pages/P02/p08.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P02-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "针对第 IV-B 节的四机互联切换电力系统应用仿真式 58，说明各物理状态变量 $\\Delta\\varpi_i$、$\\Delta\\vartheta_i$、$\\Delta\\upsilon_i$ 与互联电功率增量 $\\Delta\\Xi_i$ 的具体物理含义，将该三阶电力系统显式转化为论文标准模型式 1 的向量矩阵形式并验证假设 3 正交性，最后对照第 IV-A 节二阶数值算例说明图 5 与图 6 体现的关键结构差异。",
+      "answer": "取状态向量 $x_i = [\\Delta\\varpi_i, \\Delta\\vartheta_i, \\Delta\\upsilon_i]^T$，三者依次为调速器阀门位置增量、发电机输出增量与频率偏差增量，$\\Delta\\Xi_i = \\Im_i \\exp(\\Delta\\vartheta_i \\Delta\\upsilon_i)$ 为联络电功率增量；转换后有 $g_{i,\\sigma(t)} = [1/K_{\\varpi i,\\sigma(t)}, 0, 0]^T$ 与 $h_{i,\\sigma(t)} = [0, 0, -P_{\\upsilon i,\\sigma(t)}/K_{\\upsilon i,\\sigma(t)}]^T$，显然满足 $g_{i,s}^T h_{i,s} = 0$。与二阶数值算例相比，图 6 的核心差异在于电力系统属于三阶对象，因而评判网络与执行网络的自适应更新权值包含更多元素。",
+      "explanation": "第一步，明确四机互联切换电力系统各变量的物理含义与参数配置。在第 IV-B 节中，论文研究 $M = 2$、切换模态 $\\sigma(t) \\in \\{1, 2\\}$ 的四机互联电力系统式 58：\n$$\\frac{\\mathrm{d}(\\Delta\\varpi_i)}{\\mathrm{d}t} = -\\frac{1}{K_{\\varpi i,\\sigma(t)}}\\Delta\\varpi_i + \\frac{1}{j_{i,\\sigma(t)} K_{\\varpi i,\\sigma(t)}}\\Delta\\upsilon_i + \\frac{u_i}{K_{\\varpi i,\\sigma(t)}}$$\n$$\\frac{\\mathrm{d}(\\Delta\\vartheta_i)}{\\mathrm{d}t} = \\frac{P_{\\vartheta i,\\sigma(t)}}{K_{\\vartheta i,\\sigma(t)}}\\Delta\\varpi_i - \\frac{1}{K_{\\vartheta i,\\sigma(t)}}\\Delta\\vartheta_i$$\n$$\\frac{\\mathrm{d}(\\Delta\\upsilon_i)}{\\mathrm{d}t} = \\frac{P_{\\upsilon i,\\sigma(t)}}{K_{\\upsilon i,\\sigma(t)}}\\Delta\\vartheta_i - \\frac{1}{K_{\\upsilon i,\\sigma(t)}}\\Delta\\upsilon_i - \\frac{P_{\\upsilon i,\\sigma(t)}}{K_{\\upsilon i,\\sigma(t)}}\\Delta\\Xi_i$$\n其中 $u_i$ 为控制输入，$\\Delta\\varpi_i \\in \\mathbb{R}$ 表示调速器阀门位置增量，$\\Delta\\vartheta_i \\in \\mathbb{R}$ 表示发电机输出增量，$\\Delta\\upsilon_i \\in \\mathbb{R}$ 表示频率偏差增量，$\\Delta\\Xi_i$ 表示联络电功率增量，表达式设定为 $\\Delta\\Xi_i = \\Im_i \\exp(\\Delta\\vartheta_i \\Delta\\upsilon_i)$，交叉耦合因子为 $\\Im_1 = 0.3(\\Delta\\upsilon_1 + \\Delta\\vartheta_2)$ 与 $\\Im_2 = 0.3(\\Delta\\upsilon_2 + \\Delta\\vartheta_1)$。具体参数取 $K_{\\varpi 1,1}=0.15, K_{\\varpi 2,1}=0.11, K_{\\varpi 1,2}=0.08, K_{\\varpi 2,2}=0.1$；$K_{\\vartheta 1,1}=0.1, K_{\\vartheta 2,1}=0.2, K_{\\vartheta 1,2}=0.3, K_{\\vartheta 2,2}=0.5$；$K_{\\upsilon i,s}=20$，$P_{\\vartheta i,s}=1$，$P_{\\upsilon i,s}=120$，$j_{\\upsilon i,s}=2.5$。\n\n第二步，将其显式转化为标准模型式 1 并验证假设 3。令第 $i$ 个子系统的状态向量为 $x_i = [\\Delta\\varpi_i, \\Delta\\vartheta_i, \\Delta\\upsilon_i]^T \\in \\mathbb{R}^3$，则式 58 可改写为标准形式 $\\dot{x}_i = \\psi_{i,\\sigma(t)}(x_i) + g_{i,\\sigma(t)}(x_i) u_i + h_{i,\\sigma(t)}(x_i) \\nu_i(x)$，各向量分别为：\n$$\\psi_{i,\\sigma(t)}(x_i) = \\begin{bmatrix} -\\frac{1}{K_{\\varpi i,\\sigma(t)}}\\Delta\\varpi_i + \\frac{1}{j_{i,\\sigma(t)} K_{\\varpi i,\\sigma(t)}}\\Delta\\upsilon_i \\\\ \\frac{P_{\\vartheta i,\\sigma(t)}}{K_{\\vartheta i,\\sigma(t)}}\\Delta\\varpi_i - \\frac{1}{K_{\\vartheta i,\\sigma(t)}}\\Delta\\vartheta_i \\\\ \\frac{P_{\\upsilon i,\\sigma(t)}}{K_{\\upsilon i,\\sigma(t)}}\\Delta\\vartheta_i - \\frac{1}{K_{\\upsilon i,\\sigma(t)}}\\Delta\\upsilon_i \\end{bmatrix}$$\n$$g_{i,\\sigma(t)}(x_i) = \\begin{bmatrix} \\frac{1}{K_{\\varpi i,\\sigma(t)}} \\\\ 0 \\\\ 0 \\end{bmatrix}, \\qquad h_{i,\\sigma(t)}(x_i) = \\begin{bmatrix} 0 \\\\ 0 \\\\ -\\frac{P_{\\upsilon i,\\sigma(t)}}{K_{\\upsilon i,\\sigma(t)}} \\end{bmatrix}, \\qquad \\nu_i(x) = \\Delta\\Xi_i = \\Im_i \\exp(\\Delta\\vartheta_i \\Delta\\upsilon_i)$$\n检验假设 3：此处 $n_i = 3, m_i = 1 < n_i$，且 $K_{\\varpi i,s} > 0, P_{\\upsilon i,s} > 0, K_{\\upsilon i,s} > 0$，故 $\\operatorname{rank}(g_{i,s}) = 1 = m_i$，两者均为有界非零常向量，且内积精确满足：\n$$g_{i,s}^T h_{i,s} = \\frac{1}{K_{\\varpi i,s}} \\cdot 0 + 0 \\cdot 0 + 0 \\cdot \\left(-\\frac{P_{\\upsilon i,s}}{K_{\\upsilon i,s}}\\right) = 0$$\n即调速器控制通道与频率偏差通道上的互联电功率扰动严格正交，完全满足非匹配互联正交假设。\n\n第三步，对照二阶数值算例分析图 5 与图 6 的仿真特征。图 5 验证了两个电力子系统的输出跟踪参考信号以及跟踪误差收敛效果，图 6c 与图 6d 给出了相应的控制输入与切换信号。与第 IV-A 节二阶数值算例中的图 4 相比，最显著的结构差异体现在图 6a 与图 6b 的权值演化曲线上：因为互联电力系统属于三阶动态系统而不是二阶系统，用于逼近三阶状态空间值函数与执行策略的模糊基函数维数和自适应更新参数元素数量显著增多，因此图中呈现出更多的收敛权值分量，且依然能够在切换条件下稳定收敛。",
+      "keyTakeaway": "四机互联切换电力系统中控制输入作用于调速器状态而互联电功率作用于频率偏差状态，天然满足 $g_{i,s}^T h_{i,s}=0$，并且三阶状态维数使执行-评判自适应权值维数较二阶算例明显增加。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV-B · Power System Simulation Analysis",
+        "verbatimQuote": "Figs. 5 and 6 depict the simulation results of the power system (58). Fig. 5 illustrates the subsystems output tracking reference signals and tracking errors. Fig. 6(a) and (b) shows the update laws of the critic and actor networks, with the critical difference being that, considering the power system as a third-order system, the adaptive update parameters encompass numerous elements.",
+        "highlightAnchors": [
+          "depict the simulation results of the power system",
+          "update laws of the critic and actor networks",
+          "considering the power system as a third-order system"
+        ],
+        "highlightKeywords": [
+          "power system (58)",
+          "third-order system",
+          "adaptive update parameters encompass numerous elements"
+        ],
+        "image": "evidence/P02/P02-Q18.webp",
+        "fullPageImage": "pages/P02/p09.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P02-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 V 节结论部分明确指出所提控制方案在何种场景下不再适用，并将该问题列为下一步研究方向？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当相邻切换间隔大于驻留时间下界时，执行-评判网络权值无法在线更新"
+        },
+        {
+          "key": "B",
+          "text": "当系统维数达到三阶及以上例如电力系统时，模糊逻辑系统无法逼近值函数，因此无法应用所提方案"
+        },
+        {
+          "key": "C",
+          "text": "当需要同时优化稳定性、最小能耗与最快收敛速度等多个目标，并且需要处理多目标优先级排序问题时，所提控制方案不再适用"
+        },
+        {
+          "key": "D",
+          "text": "当非匹配互联项满足正交条件 $g_{j,s}^T h_{j,s} = 0$ 时，所提方案仅能用于线性时不变系统而不能用于非线性系统"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 9 页第 V 节结论明确指出：虽然所提出的方案实现了基于执行-评判机制的互联切换系统自适应最优跟踪控制并放宽了切换条件，但存在明确局限性，即当同时优化稳定性、最小能耗以及最快收敛速度等多个指标，并进一步考虑多目标优先级问题时，当前控制方案并不适用，作者明确将这一问题作为下一步的研究工作。选项 B 与第 IV-B 节三阶电力系统仿真成功验证相矛盾；选项 A 与定理 3 结论相反；选项 D 与全篇针对非线性切换互联系统的建模不符。",
+      "keyTakeaway": "作者在结论中诚实指明当前方案的局限在于无法处理兼顾稳定性、最小能耗与最快收敛速度的多目标优先级优化问题，这构成后续拓展方向。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Conclusion (Limitations & Future Work)",
+        "verbatimQuote": "However, the work in this article has limitations, when optimizing multiple objectives such as sta- bility, minimum energy consumption, and fastest convergence speed, considering the multiobjective prioritization problem. The proposed control scheme is not applicable. Of course, this will be the next step of our research.",
+        "highlightAnchors": [
+          "the work in this article has limitations",
+          "minimum energy consumption, and fastest convergence speed",
+          "will be the next step of our research"
+        ],
+        "highlightKeywords": [
+          "limitations",
+          "multiobjective prioritization problem",
+          "next step of our research"
+        ],
+        "image": "evidence/P02/P02-Q19.webp",
+        "fullPageImage": "pages/P02/p09.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P02-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "综合第 V 节结论与全篇控制设计架构，总结该论文在互联切换非线性系统自适应最优控制方面取得的核心成果，并从代价函数结构与优化机制层面深入分析为什么当前方案难以直接处理含优先级的多目标优化问题以及未来可能的扩展思路。",
+      "answer": "论文完成了面向非匹配互联切换非线性系统的执行-评判自适应模糊最优跟踪控制设计，并通过放宽切换跳变条件 $L_{j,s} \\le \\rho L_{j,k} + \\theta$ 降低传统驻留时间方法的保守性。由于当前方案将状态跟踪误差、互联包络惩罚与控制能量统一标量加权写入单一无穷时域值函数 $V_{j,s}$ 中，缺乏对稳定性、最小能耗和最快收敛速度之间冲突目标的层级优先级排序与帕累托权衡机制，因此无法直接求解多目标优先级优化问题，这也是作者明确的下一步研究方向。",
+      "explanation": "第一步，归纳论文的核心理论与方法成果。根据第 9 页第 V 节结论，论文针对具有驻留时间的互联切换非线性系统构建了一套完整的自适应最优跟踪控制方案，具体体现在两方面：\n1. 引入执行-评判学习机制实现在线近似最优跟踪控制，其中评判网络在线评估系统值函数与运行性能，执行网络依据评判信息持续改进控制策略并输出控制行为，同时结合基于非匹配互联信息的辅助控制器共同完成代价优化。\n2. 针对含值函数的切换子系统李雅普诺夫分析，提出松弛切换跳变条件 $L_{j,s} \\le \\rho L_{j,k} + \\theta$，在兼顾最优性能的前提下降低了传统齐次切换条件 $L_{j,s} \\le \\rho L_{j,k}$ 的保守性，并给出了对应的最小驻留时间下界保证闭环信号全局一致最终有界。\n\n第二步，从数学建模与优化机制层面剖析结论指出的局限性。观察论文式 15 的值函数：\n$$V_{j,s}(z_j, U_j) = \\int_t^\\infty \\left(\\gamma_j \\beta_j^2(\\|x_j\\|) + z_j^T \\wp_j z_j + U_j^T R_j U_j\\right)\\mathrm{d}\\tau$$\n该设计把跟踪误差项 $z_j^T \\wp_j z_j$、互联耦合抑制项 $\\gamma_j \\beta_j^2(\\|x_j\\|)$ 与控制能量项 $U_j^T R_j U_j$ 通过固定常系数 $\\gamma_j, \\wp_j, R_j$ 线性加权合并为一个单一标量代价函数，再由单一 HJB 方程求解唯一控制律。这种单目标标量加权机制存在三点结构性约束：\n1. 无法显式编码严格的目标优先级顺序，例如在确保闭环稳定的硬约束下分阶段优先满足最快收敛速度或最小能耗要求；\n2. 固定无穷时域二次代价主要面向渐近或一致最终有界调节，不能直接刻画有限时间或预定时间意义下的最快收敛速度指标；\n3. 不同切换模态与不同运行阶段下，能耗与收敛速度之间往往存在动态冲突，固定权重矩阵 $\\wp_j$ 与 $R_j$ 无法在线动态调整目标优先级。\n\n第三步，总结未来研究方向。作者在第 V 节明确指出，针对稳定性、最小能量消耗与最快收敛速度等多目标联合优化及其优先级排序问题，构建具备多目标优先级协调能力的自适应最优切换控制方案，是后续研究的核心推进方向。",
+      "keyTakeaway": "单值函数固定加权结构决定了当前方案只能处理单标量最优指标，面向多目标优先级冲突的层级或自适应权衡优化是该研究明确留待后续突破的核心方向。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Conclusion",
+        "verbatimQuote": "This article develops an adaptive optimal tracking control scheme for an interconnected switched system. The designed control scheme uses an A-C learning mechanism: the critic eval- uates the system performance while the actor enhances control performance and implements control behavior. Moreover, we relax the switching conditions for the switching subsystem, re- ducing the conservatism of traditional schemes and considering the system performance. However, the work in this article has limitations, when optimizing multiple objectives such as sta- bility, minimum energy consumption, and fastest convergence speed, considering the multiobjective prioritization problem. The proposed control scheme is not applicable. Of course, this will be the next step of our research.",
+        "highlightAnchors": [
+          "develops an adaptive optimal tracking control scheme",
+          "relax the switching conditions for the switching subsystem",
+          "considering the multiobjective prioritization problem"
+        ],
+        "highlightKeywords": [
+          "A-C learning mechanism",
+          "relax the switching conditions",
+          "multiobjective prioritization problem"
+        ],
+        "image": "evidence/P02/P02-Q20.webp",
+        "fullPageImage": "pages/P02/p09.webp",
+        "highlightLines": 11
+      }
+    }
+  ]
+}

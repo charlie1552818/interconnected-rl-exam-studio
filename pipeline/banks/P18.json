@@ -1,0 +1,907 @@
+{
+  "paperId": "P18",
+  "code": "P18",
+  "order": 18,
+  "title": "Learning-Based Prescribed-Time Fuzzy Optimal Quantized Control for Large-Scale Systems With Bridge-Hole Constraint",
+  "titleZh": "基于学习的带桥孔约束大规模系统预设时间模糊最优量化控制",
+  "authors": "Shiyu Xie, Wei Sun, and Yuqiang Wu",
+  "year": 2025,
+  "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+  "venueShort": "TSMC-S",
+  "volIssuePages": "Vol. 55, No. 12, pp. 9097-9108, December 2025",
+  "doi": "10.1109/TSMC.2025.3612400",
+  "url": "https://ieeexplore.ieee.org/document/11184279/",
+  "pdfFilename": "18 Xie et al. - 2025 - TSMC-S - Prescribed-Time Fuzzy Optimal Quantized Control With Bridge-Hole Constraint.pdf",
+  "pageCount": 12,
+  "tags": [
+    "大规模互联系统",
+    "预设时间控制",
+    "桥孔输出约束",
+    "迟滞量化输入",
+    "执行-评判-辨识强化学习",
+    "自适应模糊最优控制"
+  ],
+  "summaryZh": "该论文针对存在输入量化与输出约束的大规模非线性互联系统，提出一种基于执行-评判-辨识模糊逻辑系统强化学习框架的预设时间自适应最优跟踪控制方案。论文构造了分段式桥孔约束函数与非对称障碍函数以通过调节切换时刻灵活实现持续约束、无约束和间歇约束三种输出工况，并提出带附加参数条件的预设时间函数，在理论上消除了输出约束与预设时间性能约束之间的范围冲突。在动态面反步设计中，方案将全部虚拟控制器与实际控制器分别转化为各子阶哈密顿-雅可比-贝尔曼方程的最优解，并通过引入中间虚拟控制器与因子 $\\frac{1}{1-\\varphi}$ 对迟滞量化输入进行最优补偿，免去了对量化参数的事前限制假设。基于李雅普诺夫稳定性理论，论文证明了闭环全部信号半全局一致最终有界、输出始终满足桥孔约束且跟踪误差在预设时间内收敛至目标区域，并通过二阶双子系统数值仿真与弹簧耦合双倒立摆物理仿真验证了所提方法的有效性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "大规模互联系统规模庞大、结构复杂且存在通信带宽受限，传统连续信号实时传输易引发资源浪费与信道阻塞",
+        "现有有限时间控制依赖初始条件与设计参数，固定时间控制仍依赖设计参数，均难以按工程需求显式规定调节时间",
+        "现有研究极少同时处理大规模系统的量化最优控制、间歇输出约束以及输出约束与预设时间性能约束之间的范围冲突",
+        "提出三项核心创新：带中间虚拟控制器的量化最优控制、带附加参数条件的预设时间最优控制以及结合辨识器模糊逻辑系统的多工况桥孔约束"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P3-P4",
+      "keyPoints": [
+        "严格反馈型大规模非线性互联系统动力学方程与未知光滑互联项 $\\Delta_{i,j}(\\bar{y})$、迟滞量化器 $Q(u_i)$ 分段模型及死区参数",
+        "定义 1 半全局一致最终有界、定义 2 桥孔约束函数 $\\mu(t)$ 与非对称障碍函数 $\\sigma_{i,1}$ 及注释 1 多工况切换意义",
+        "定义 3 预设时间函数 $\\omega(t)$ 的单调收敛性质与兼容条件 $\\tan(\\iota_3) > \\tau_1/\\mu$、$\\tan(\\iota_3) > \\tau_2/\\mu$",
+        "模糊逻辑系统结构、引理 1 紧集万能逼近性质以及引理 2 迟滞量化器加性分解 $Q(u_i) = u_i + s_i$ 与扇区上界"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P4-P7",
+      "keyPoints": [
+        "基于动态面的一阶低通滤波器、正切-反正切非线性性能变换 $z_{i,1}$ 与整体闭环控制框图信号流",
+        "第 1 步至第 $n-1$ 步子系统无穷时域值函数、HJB 方程、最优虚拟控制律与执行-评判-辨识模糊权值更新律设计",
+        "借助辅助能量函数 $\\mathcal{S}(t)$ 证明执行与评判权值更新律满足驻点最优条件 $\\frac{\\partial \\hat{H}_{i,1}}{\\partial \\hat{W}_{i,a1}} = 0$",
+        "第 $n$ 步实际最优量化控制器构造、中间控制器 $\\varpi_i$、平滑补偿项与注释 2 中因子 $\\frac{1}{1-\\varphi}$ 的最优性合理说明"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P5-P7",
+      "keyPoints": [
+        "第 1 步与第 $j$ 步李雅普诺夫候选函数求导、式 9 与式 10 杨氏不等式放缩及跨步耦合项的递归吸收",
+        "第 $n$ 步利用引理 2 导出量化误差耦合上界 $z_{i,n}s_i \\le -\\varphi z_{i,n}u_i + u_{i,\\min}^2 + \\frac{1}{4}z_{i,n}^2$ 与中间控制器补偿放缩",
+        "定理 1 完整证明：合并全部子步导出线性微分不等式与指数积分上界，证明所有闭环信号 SGUUB",
+        "桥孔输出约束不违背证明及由 $\\tan(\\iota_3) > \\tau_1/\\mu$、$\\tan(\\iota_3) > \\tau_2/\\mu$ 导出预设时间内跟踪误差区间约束证明"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P7-P11",
+      "keyPoints": [
+        "算例 1 双子系统二阶非线性互联数值模型、控制与量化参数配置以及图 4 至图 11 在三种约束工况下的全面验证",
+        "算例 2 弹簧连接双倒立摆物理系统模型、表 1 九项物理参数配置与图 12 至图 20 实际物理控制效果分析"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P11",
+      "keyPoints": [
+        "总结辨识器模糊逻辑系统、桥孔约束函数、迟滞量化最优控制与预设时间函数协同实现的综合控制目标",
+        "明确提出后续两项研究方向：将所提方案拓展至高阶全驱系统以及切换技术下的多智能体系统"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P18-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 I 节引言对比有限时间控制、固定时间控制与预设时间控制时，关于现有方法的主要局限以及论文引入预设时间控制的核心动因，下列哪一项表述准确符合原文论述？",
+      "options": [
+        {
+          "key": "A",
+          "text": "现有有限时间控制的稳定时间依赖设计参数或初始条件，固定时间控制虽保留其优点但仍依赖设计参数，均难以显式规定调节时间；预设时间控制的调节时间独立于初始条件，可确保跟踪误差在预设时间内收敛至目标区域并允许按指定时刻调节控制行为以优化资源分配、降低能耗"
+        },
+        {
+          "key": "B",
+          "text": "有限时间控制的稳定时间完全独立于初始条件，仅固定时间控制因强依赖初始状态而无法提前设定调节时间，因此论文舍弃固定时间控制而改用预设时间控制"
+        },
+        {
+          "key": "C",
+          "text": "预设时间控制虽然能够显式设定调节时间，但无法与强化学习或最优控制结合，只能通过增大控制能量来换取收敛速度"
+        },
+        {
+          "key": "D",
+          "text": "固定时间控制已经能够完全脱离设计参数直接显式指定调节时间，论文引入预设时间控制仅是为了替代大规模系统中的迟滞量化器"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 2 页第 I 节明确指出，尽管已有基于强化学习的有限时间控制研究能够保证大规模非线性系统的有限时间稳定，但其稳定时间依赖设计参数或初始条件，使工程师无法显式规定调节时间。随后的固定时间控制保留了有限时间控制的优点，却依然依赖设计参数。与之对比，预设时间控制策略的调节时间独立于初始条件，能够保证跟踪误差在预设时间内收敛至期望区域，从而弥补固定时间控制的不足；同时预设时间方法允许在指定时刻调节控制行为，实现高效资源分配并降低能耗。选项 B 颠倒了有限时间与固定时间对初始条件的依赖关系；选项 C 与论文将预设时间控制与最优控制融合以降低能耗的宗旨相反；选项 D 与固定时间控制仍依赖设计参数的事实矛盾。",
+      "keyTakeaway": "有限时间控制受初始条件或设计参数制约，固定时间控制仍受设计参数制约，而预设时间控制可摆脱初始条件依赖并显式设定调节时间。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "However, the settling time in existing finite-time control results depends on design parameters or initial conditions, making it impossible for engineers to explicitly predefine the adjustment time. Subsequently, Wang et al. [24] proposed an optimized fixed-time formation control method for nonlinear multiagent systems. This strategy guarantees that the formation is realized at a fixed time. The fixed-time control methods preserve the advantages of finite-time control schemes, yet they remain reliant on the design parameters. In contrast, prescribed-time control (PTC) methods have gradually gained the attention of researchers [25].",
+        "highlightAnchors": [
+          "settling time in existing",
+          "remain reliant on the design parameters",
+          "gained the attention of researchers"
+        ],
+        "highlightKeywords": [
+          "depends on design parameters or initial conditions",
+          "remain reliant on the design parameters",
+          "prescribed-time control (PTC)"
+        ],
+        "image": "evidence/P18/P18-Q01.webp",
+        "fullPageImage": "pages/P18/p02.webp",
+        "highlightLines": 18
+      }
+    },
+    {
+      "id": "P18-Q02",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "结合摘要与第 I 节引言的总体构思，关于论文如何协调桥孔输出约束与预设时间性能约束的冲突，以及执行-评判-辨识强化学习架构在反步控制中的核心作用，下列哪一项表述完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "论文提出一种带参数要求的预设时间函数以在桥孔约束与性能约束之间建立平衡，使跟踪误差在预设时间内保持于期望区域；同时构建执行-评判-辨识模糊逻辑系统强化学习架构，将反步设计中的全部虚拟控制器与实际控制器分别作为对应子阶系统的最优解以整体优化反步控制系统"
+        },
+        {
+          "key": "B",
+          "text": "论文通过删除反步法中的全部虚拟控制器、仅对最高阶实际输入求解单一全局 HJB 方程来避免约束冲突，且不需对未知非线性函数使用辨识器模糊逻辑系统"
+        },
+        {
+          "key": "C",
+          "text": "论文将桥孔约束函数固定为无穷时域常值约束，从而彻底取消切换时刻设置，仅依赖迟滞量化器把跟踪误差压入预设时间区域"
+        },
+        {
+          "key": "D",
+          "text": "论文采用解析求解偏微分 HJB 方程的方式直接得到精确闭式最优控制律，不依赖执行-评判近似结构，仅在仿真阶段加入模糊逻辑系统"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 1 页摘要与第 I 节指出两项核心设计思路：第一，针对桥孔约束与性能约束共同作用引发的约束区间冲突，论文提出一种带参数要求的预设时间函数，在两种约束之间建立平衡并将跟踪误差在预设时间内保持在目标区域，同时借助新的桥孔约束函数通过灵活设定切换时刻确定约束行为发生的时间区间；第二，由于非线性项众多导致 HJB 偏微分方程难以解析求解，论文构造了基于执行-评判-辨识模糊逻辑系统结构的强化学习方案，其总体控制思想是将反步法中的全部虚拟控制器与实际控制器分别作为各自子系统的最优解，以此实现整个反步控制系统的优化。选项 B 违背了全部虚拟与实际控制器均最优的设计；选项 C 违背了灵活切换时刻的定义；选项 D 与 HJB 方程难以解析求解的论述相悖。",
+      "keyTakeaway": "带参数条件的预设时间函数用于调和桥孔约束与性能约束的区间冲突，执行-评判-辨识模糊逻辑系统用于将全部反步虚拟与实际控制律纳入分段最优框架。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Abstract",
+        "verbatimQuote": "To address the conflict in constraint ranges caused by the combined effect of both results in the bridge-hole and performance constraints, a new prescribed time function with parameter requirements is proposed, which bridges the balance between them and keeps the tracking error within a desired zone in a prescribed time. Meanwhile, output constraint is realized by building a new bridge-hole constraint function, which ensures the time interval for the constraint behavior to occur by the flexible setting of the switching time.",
+        "highlightAnchors": [
+          "address the conflict in constraint ranges",
+          "within a desired zone in a prescribed time",
+          "flexible setting of the switching time"
+        ],
+        "highlightKeywords": [
+          "conflict in constraint ranges",
+          "prescribed time function with parameter requirements",
+          "bridge-hole constraint function"
+        ],
+        "image": "evidence/P18/P18-Q02.webp",
+        "fullPageImage": "pages/P18/p01.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P18-Q03",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "根据第 I 节引言的文献评述与创新总结，系统阐述论文针对大规模非线性互联系统提出的三项主要创新点，并逐一说明每项创新相较于对应现有文献在量化参数假设、约束冲突处理、约束工况灵活性以及权值更新复杂度方面的具体突破。",
+      "answer": "论文三项主要创新点概括如下：第一，提出基于量化输入的最优控制策略，利用迟滞量化器将传统连续最优控制信号离散化以节约通信资源、防止信号阻塞，相较文献 33 与 34 去除了量化参数的限制性假设，并通过引入中间虚拟控制器确保设计过程的合理性；第二，设计带附加参数条件的预设时间最优控制器，相较文献 25 至 27 的一般预设时间函数，严格保证预设时间内的误差性能约束并从理论上解决输出约束与性能约束的冲突；第三，相较文献 29 与 31，将灵活输出约束方法推广至大规模系统，仅通过调节切换时刻即可统一实现多子系统的持续约束、无约束和间歇约束三种情形，同时引入辨识器模糊逻辑系统逼近未知非线性项，且权值更新律的获取方式较文献 13 更为简洁。",
+      "explanation": "第一步，梳理研究背景与现有空白。大规模互联系统常见于网络安全、电力系统与柔性制造系统，因其规模大、结构复杂，各子系统间通信困难且带宽受限，导致连续控制信号难以实时传输并造成资源消耗。同时，在非线性系统最优控制中，求解 HJB 偏微分方程极为困难，需要借助执行-评判强化学习进行在线近似。在现有成果中，基于量化输入的大规模系统最优控制研究很少，且大规模系统同时面对输出间歇约束、预设时间性能约束以及两者之间的区间冲突问题尚未得到系统解决。\n\n第二步，逐项展开论文第 2 页总结的三项核心创新：\n1. 基于量化输入的新型最优控制策略：该策略不仅通过极小化代价函数降低能耗，还利用迟滞量化将传统最优控制器的连续信号量化为离散信号，避免信道信号阻塞、提高系统工作效率并节约通信带宽。与文献 33 和文献 34 相比，该方案去除了对量化参数的限制性假设，并通过在第 $n$ 步设计中引入中间虚拟控制器 $\\varpi_i$，从结构上保证了量化最优控制器推导与 HJB 驻点条件的合理性，为实现大规模系统最优控制提供了新路径。\n2. 带附加参数条件的预设时间最优控制方案：现有有限时间控制与固定时间控制的调节时间分别依赖初始条件或设计参数，而该研究构造的新型预设时间最优控制器允许显式规定调节时间 $T$。与文献 25、26、27 中使用的一般预设时间函数不同，该论文额外引入明确的参数条件，严格确保系统在预设时间内满足误差性能约束，从理论上解决了桥孔输出约束区间与预设时间性能约束区间相互冲突的难题，从而提升了方案的灵活性并拓宽了工程应用范围。\n3. 面向大规模系统的多工况灵活输出约束与简化辨识器强化学习机制：与文献 29 和文献 31 相比，该研究将灵活输出约束思想拓展至大规模互联系统，通过灵活调整桥孔函数的切换时刻 $T_1, T_2$，能够统一实现多子系统的全时段输出约束、无约束以及限定时间段内的间歇约束三种工况。此外，方案引入辨识器模糊逻辑系统来逼近未知非线性动态与互联项，相比文献 13 的优化反步方法，其执行-评判-辨识权值更新律的构造和推导更加简洁，最终在预设时间内同时达成期望跟踪精度与代价函数极小化目标。",
+      "keyTakeaway": "三项创新围绕量化最优无限制假设、附加参数条件化解双重约束冲突、桥孔切换统一三种约束工况并简化权值更新律展开，形成闭环设计体系。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Main Innovations",
+        "verbatimQuote": "More importantly, the limiting assumptions of the quantization parameters are eliminated, and the justification of the design process is ensured through the introduction of an intermediate virtual controller. It provides a new perspective for realizing the optimal strategy of large-scale systems. 2) A new prescribed-time optimal controller for large- scale systems is designed, which can ensure that the adjustment time can be prescribed. Unlike the general prescribed time function [25], [26], [27], an extra param- eter condition is introduced, which strictly ensures the error constraint behavior within the prescribed time, and the performance constraint is successfully realized.",
+        "highlightAnchors": [
+          "limiting assumptions of the quantization parameters",
+          "introduction of an intermediate virtual controller",
+          "strictly ensures the error constraint behavior"
+        ],
+        "highlightKeywords": [
+          "intermediate virtual controller",
+          "extra param- eter condition",
+          "error constraint behavior within the prescribed time"
+        ],
+        "image": "evidence/P18/P18-Q03.webp",
+        "fullPageImage": "pages/P18/p02.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P18-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 II-A 节给出的大规模非线性互联系统模型式 1 与迟滞量化器 $Q(u_i)$ 的数学描述，下列哪一项表述完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "第 $i$ 个子系统为 $n$ 阶严格反馈形式，第 $n$ 阶方程为 $\\dot{\\varsigma}_{i,n} = Q(u_i) + f_{i,n}(\\bar{\\varsigma}_{i,n}) + \\Delta_{i,n}(\\bar{y})$，输出为 $y_i = \\varsigma_{i,1}$；迟滞量化器输出取值集合为 $U = \\{0, \\pm u_{i,j}, \\pm u_{i,j}(1+\\beta)\\}$，其中 $u_{i,j} = c^{1-j} u_{i,\\min}$、$0 < c < 1$、$\\beta = \\frac{1-c}{1+c}$，死区幅值为 $u_{i,\\min} > 0$，且在 $\\dot{u}_i = 0$ 时保持 $Q(u_i(t^-))$"
+        },
+        {
+          "key": "B",
+          "text": "第 $i$ 个子系统的互联项 $\\Delta_{i,j}$ 仅依赖自身状态 $\\varsigma_{i,1}$ 且只出现在第 $n$ 阶输入通道中，属于纯匹配互联模型；迟滞量化器没有死区，且满足 $c > 1$ 与 $\\beta = \\frac{1+c}{1-c}$"
+        },
+        {
+          "key": "C",
+          "text": "迟滞量化器的输出仅取决于当前幅值 $|u_i|$ 而与输入导数 $\\dot{u}_i$ 的符号无关，其扇区包络斜率为 $1+c$ 与 $1-c$，并在 $|u_i| < u_{i,\\min}$ 时恒定输出 $u_{i,\\min}\\operatorname{sign}(u_i)$"
+        },
+        {
+          "key": "D",
+          "text": "系统输出为全状态向量 $y_i = \\bar{\\varsigma}_{i,n}$，量化参数 $u_{i,j} = c^{j-1} u_{i,\\min}$ 随阶次 $j$ 增大而指数衰减，用于抑制高频传感器噪声"
+        }
+      ],
+      "answer": "A",
+      "explanation": "根据第 3 页第 II-A 节式 1，大规模非线性互联系统的第 $i$ 个子系统满足 $\\dot{\\varsigma}_{i,k} = \\varsigma_{i,k+1} + f_{i,k}(\\bar{\\varsigma}_{i,k}) + \\Delta_{i,k}(\\bar{y})$ 对应 $k = 1, \\dots, n-1$，以及 $\\dot{\\varsigma}_{i,n} = Q(u_i) + f_{i,n}(\\bar{\\varsigma}_{i,n}) + \\Delta_{i,n}(\\bar{y})$、$y_i = \\varsigma_{i,1}$，其中 $\\Delta_{i,j}(\\bar{y})$ 为依赖全系统输出向量 $\\bar{y} = [y_1, \\dots, y_n]^T$ 的未知光滑互联函数，出现在每一阶方程中。针对迟滞量化器 $Q(u_i)$，原文明确给出 $u_{i,j} = c^{1-j} u_{i,\\min}$、$0 < c < 1$、$\\beta = (1-c)/(1+c)$，离散取值集为 $U = \\{0, \\pm u_{i,j}, \\pm u_{i,j}(1+\\beta)\\}$，死区范围为 $u_{i,\\min} > 0$，当 $\\dot{u}_i = 0$ 时保持 $Q(u_i(t^-))$，且图 1 显示其两条扇区射线斜率为 $1+\\beta$ 与 $1-\\beta$。选项 B 错把非匹配输出互联说成纯匹配互联并弄反了 $c$ 与 $\\beta$；选项 C 忽略了迟滞量化对 $\\dot{u}_i$ 符号的依赖和死区输出为 0 的性质；选项 D 错误描述了输出定义与 $u_{i,j}$ 的单调性。",
+      "keyTakeaway": "系统式 1 具有逐阶未知非线性与输出互联结构，迟滞量化器依据 $|u_i|$ 区间与 $\\dot{u}_i$ 方向在离散集合 $U$ 中切换并具备死区 $u_{i,\\min}$。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-A · System Description",
+        "verbatimQuote": "where i = 1, . . . , n, j = 1, . . . , n, ¯ςi, j = [ςi,1, . . . , ςi, j]T ∈ R j denotes the state vector; ¯y = [y1, . . . , yn]T ∈Rn is the output vector; fi, j( ¯ςi, j) is unknown smooth function; Q(ui) is the quantized control input; 1i, j( ¯y) is an unknown smooth function representing the interconnection effects between the ith subsystem. To reduce communication resources, the hys- teresis quantizer of ui depicted in Fig. 1 is considered for interconnected systems (1) in this study",
+        "highlightAnchors": [
+          "denotes the state vector",
+          "representing the interconnection effects between",
+          "depicted in Fig. 1 is considered"
+        ],
+        "highlightKeywords": [
+          "quantized control input",
+          "interconnection effects",
+          "depicted in Fig. 1"
+        ],
+        "image": "evidence/P18/P18-Q04.webp",
+        "fullPageImage": "pages/P18/p03.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P18-Q05",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于第 II-B 节定义 3 中构造的预设时间函数 $\\omega(t)$ 及其化解桥孔约束与性能约束冲突的参数条件，下列哪一项完全符合原文？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在 $t \\in [0, T)$ 上 $\\omega(t) = \\iota_1 e^{-\\iota_2 \\left(\\frac{T}{T-t}\\right)^\\alpha} + \\iota_3$，在 $t \\in [T, \\infty)$ 上 $\\omega(t) = \\iota_3$，初值 $\\omega(0) = \\iota_1 e^{-\\iota_2} + \\iota_3$；当附加参数条件 $\\tan(\\iota_3) > \\frac{\\tau_1}{\\mu}$ 且 $\\tan(\\iota_3) > \\frac{\\tau_2}{\\mu}$ 成立时，瞬态满足 $|e(t)| < \\tan(\\omega(t))$，且对 $t \\ge T$ 满足稳态性能 $|e(t)| < \\tan(\\iota_3)$"
+        },
+        {
+          "key": "B",
+          "text": "在 $t \\in [0, T)$ 上 $\\omega(t) = \\iota_1 e^{\\iota_2 \\left(\\frac{T}{T-t}\\right)^\\alpha} + \\iota_3$，且在 $t \\to T^-$ 时发散至 $+\\infty$，仅需满足 $\\tan(\\iota_3) < \\min\\{\\tau_1, \\tau_2\\}$ 即可消除输出约束与性能约束的冲突"
+        },
+        {
+          "key": "C",
+          "text": "预设时间函数要求 $\\dot{\\omega}(t) \\ge 0$ 单调递增且初值 $\\omega(0) = \\iota_3$，从而使误差包络 $|e(t)| < \\arctan(\\omega(t))$ 随时间逐渐放宽"
+        },
+        {
+          "key": "D",
+          "text": "预设时间函数仅在 $t \\in [T_1, T_2)$ 上保持常值 $\\iota_3$，且稳态精度 $\\underline{\\omega} = \\iota_3$ 必须依赖于初始跟踪误差 $e(0)$ 进行在线调节"
+        }
+      ],
+      "answer": "A",
+      "explanation": "根据第 4 页定义 3，连续可微函数 $\\omega(t)$ 称为预设时间函数，需满足两条性质：其一，对 $t \\ge 0$ 有 $\\omega(t) > 0$ 且 $\\dot{\\omega} \\le 0$；其二，$\\lim_{t \\to T} \\omega(t) = \\underline{\\omega}$ 且当 $t \\ge T$ 时恒有 $\\omega(t) \\equiv \\underline{\\omega}$，其中 $T$ 与 $\\underline{\\omega}$ 分别代表预设时间与预设精度。论文具体构造为：当 $t \\in [0, T)$ 时 $\\omega(t) = \\iota_1 e^{-\\iota_2 (\\frac{T}{T-t})^\\alpha} + \\iota_3$，当 $t \\in [T, \\infty)$ 时 $\\omega(t) = \\iota_3$，其中 $\\alpha, \\iota_1, \\iota_2, \\iota_3 > 0$，于是 $\\omega(0) = \\iota_1 e^{-\\iota_2} + \\iota_3$，且当 $t \\to T^-$ 时指数项趋于 0 使 $\\omega(t)$ 平滑衔接至 $\\iota_3$。为确保跟踪误差与桥孔约束兼容，定义 3 明确给出附加条件 $\\tan(\\iota_3) > \\tau_1/\\mu$ 且 $\\tan(\\iota_3) > \\tau_2/\\mu$，由此实现瞬态性能 $|e(t)| < \\tan(\\omega(t))$ 以及稳态性能 $|e(t)| < \\tan(\\iota_3)$ 对应 $t \\ge T$。选项 B 指数符号与不等号方向均错；选项 C 混淆了单调性与正切函数；选项 D 混淆了预设时间 $T$ 与桥孔切换区间 $[T_1, T_2)$。",
+      "keyTakeaway": "分段指数型预设时间函数 $\\omega(t)$ 在 $t = T$ 处平滑收敛至 $\\iota_3$，参数条件 $\\tan(\\iota_3) > \\tau_1/\\mu$ 与 $\\tan(\\iota_3) > \\tau_2/\\mu$ 是打通桥孔约束与性能约束的关键。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-B · Definition 3",
+        "verbatimQuote": "Definition 3: A continuous and differentiable function ω(t) is referred to as the prescribed-time function (PTF); it needs to satisfy several properties as follows: 1) ω(t) > 0 and ˙ω ≤0 for t ≥0, 2) limt→T ω(t) = ω and ω(t) ≡ω for t ≥T with T and ω stand for prescribed time and prescribed accu- racy, respectively. Subsequently, a prescribed time function is constructed as",
+        "highlightAnchors": [
+          "continuous and differentiable function",
+          "satisfy several properties as follows",
+          "prescribed time function is constructed as"
+        ],
+        "highlightKeywords": [
+          "prescribed-time function (PTF)",
+          "prescribed time and prescribed accu- racy"
+        ],
+        "image": "evidence/P18/P18-Q05.webp",
+        "fullPageImage": "pages/P18/p04.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P18-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "依据第 3 页定义 2 与第 4 页注释 1，完整写出桥孔约束函数 $\\mu(t)$ 与非对称障碍函数 $\\sigma_{i,1}$ 的数学定义，阐明调节切换时刻 $T_1$ 与 $T_2$ 实现三种输出约束工况的机理，并逐步推导 $\\dot{\\sigma}_{i,1}$ 及其四个偏导数 $\\sigma_{i,e}$、$\\sigma_{i,\\tau_1}$、$\\sigma_{i,\\tau_2}$、$\\sigma_{i,\\mu}$ 的解析表达式。",
+      "answer": "桥孔约束函数 $\\mu(t)$ 在 $[0, T_1)$ 取 $e^{-\\frac{\\left(\\tan\\left(\\frac{\\pi(T_1-t)}{2T_1}\\right)\\right)^{2n}}{2\\lambda_1^{2n}}}$，在 $[T_1, T_2)$ 恒取 $1$，在 $[T_2, +\\infty)$ 取 $e^{-\\frac{(t-T_2)^{2n}}{2\\lambda_2^{2n}}}$；结合误差变换 $\\varrho_{i,1} = \\mu e_{i,1}$ 与非对称障碍函数 $\\sigma_{i,1} = \\frac{\\tau_1\\tau_2 e_{i,1}}{(\\tau_1+\\varrho_{i,1})(\\tau_2-\\varrho_{i,1})}$，通过设置 $T_1, T_2$ 可统一实现持续约束、无约束和间歇约束。时间导数为 $\\dot{\\sigma}_{i,1} = \\sigma_{i,e}(\\varsigma_{i,2} + f_{i,1}(\\bar{\\varsigma}_{i,1}) + \\Delta_{i,1}(\\bar{y}) - \\dot{\\varsigma}_{i,r}) + \\sigma_{i,\\tau_1}\\dot{\\tau}_1 + \\sigma_{i,\\tau_2}\\dot{\\tau}_2 + \\sigma_{i,\\mu}\\dot{\\mu}$，其中四个偏导系数由链式法则与商的求导法则显式给出。",
+      "explanation": "第一步，写出桥孔约束函数 $\\mu(t)$ 的分段定义及其物理含义。定义 2 针对智能体从开阔空间进入狭窄通道再驶出的输出约束现象，构造分段光滑函数：\n$$\\mu(t) = \\begin{cases} \\exp\\!\\left(-\\dfrac{\\left(\\tan\\!\\left(\\dfrac{\\pi(T_1 - t)}{2T_1}\\right)\\right)^{2n}}{2\\lambda_1^{2n}}\\right), & t \\in [0, T_1) \\\\[12pt] 1, & t \\in [T_1, T_2) \\\\[8pt] \\exp\\!\\left(-\\dfrac{(t - T_2)^{2n}}{2\\lambda_2^{2n}}\\right), & t \\in [T_2, +\\infty) \\end{cases}$$\n其中 $T_1$ 与 $T_2$ 分别为进入与退出约束阶段的切换时刻，$\\lambda_1, \\lambda_2 > 0$ 控制过渡陡峭程度，$n$ 为正整数。\n\n第二步，分析调节 $T_1, T_2$ 统一覆盖三种约束工况的机理，对应图 2 与注释 1：\n1. 间歇约束工况：取 $0 < T_1 < T_2 < +\\infty$，例如图 2 中的 $T_1 = 5, T_2 = 25$ 或 $T_1 = 10, T_2 = 20$。在 $t \\to 0^+$ 时 $\\tan(\\frac{\\pi(T_1-t)}{2T_1}) \\to +\\infty$ 使 $\\mu(0^+) = 0$，在 $t \\to T_1^-$ 时正切项趋于 0 使 $\\mu(t)$ 平滑上升至 1；在 $[T_1, T_2)$ 上 $\\mu(t) \\equiv 1$ 施加严格输出约束；超过 $T_2$ 后 $\\mu(t)$ 快速衰减趋于 0 解除约束。\n2. 持续约束工况：令 $T_1 \\to 0^+$ 且 $T_2 \\to +\\infty$，则在全时段上恒有 $\\mu(t) \\equiv 1$，退化为常规全时域非对称输出约束。\n3. 无约束工况：令 $T_1 \\to +\\infty$ 或 $T_2 \\to 0^+$ 且过渡后 $\\mu(t) \\to 0^+$，此时有效约束限值 $-\\tau_1/\\mu$ 与 $\\tau_2/\\mu$ 趋向 $\\mp\\infty$，等价于无输出约束。\n\n第三步，构造误差变换与非对称障碍函数。令跟踪误差 $e_{i,1} = \\varsigma_{i,1} - \\varsigma_{i,r}$，引入加权误差 $\\varrho_{i,1} = \\mu e_{i,1}$，并定义非对称障碍函数：\n$$\\sigma_{i,1} = \\frac{\\tau_1 \\tau_2 e_{i,1}}{(\\tau_1 + \\varrho_{i,1})(\\tau_2 - \\varrho_{i,1})} = \\frac{\\tau_1 \\tau_2 e_{i,1}}{(\\tau_1 + \\mu e_{i,1})(\\tau_2 - \\mu e_{i,1})}$$\n其中 $\\tau_1(t), \\tau_2(t)$ 为时变正函数，对应约束变量 $e_{i,1}$ 的非对称下限与上限缩放曲线。只要 $\\sigma_{i,1}$ 有界且初值位于可行域内，分母两因子均不趋于 0，从而维持 $-\\tau_1 < \\mu e_{i,1} < \\tau_2$。\n\n第四步，按全微分公式推导 $\\dot{\\sigma}_{i,1}$ 与四个偏导数。由 $\\sigma_{i,1} = \\sigma_{i,1}(e_{i,1}, \\tau_1, \\tau_2, \\mu)$ 及 $\\dot{e}_{i,1} = \\dot{\\varsigma}_{i,1} - \\dot{\\varsigma}_{i,r} = \\varsigma_{i,2} + f_{i,1}(\\bar{\\varsigma}_{i,1}) + \\Delta_{i,1}(\\bar{y}) - \\dot{\\varsigma}_{i,r}$，得：\n$$\\dot{\\sigma}_{i,1} = \\sigma_{i,e}\\left(\\varsigma_{i,2} + f_{i,1}(\\bar{\\varsigma}_{i,1}) + \\Delta_{i,1}(\\bar{y}) - \\dot{\\varsigma}_{i,r}\\right) + \\sigma_{i,\\tau_1}\\dot{\\tau}_1 + \\sigma_{i,\\tau_2}\\dot{\\tau}_2 + \\sigma_{i,\\mu}\\dot{\\mu}$$\n记分母 $D = (\\tau_1 + \\mu e_{i,1})(\\tau_2 - \\mu e_{i,1}) = \\tau_1\\tau_2 + (\\tau_2 - \\tau_1)\\mu e_{i,1} - \\mu^2 e_{i,1}^2$，逐项求偏导：\n1. 对 $e_{i,1}$ 求偏导：\n$$\\sigma_{i,e} = \\frac{\\partial \\sigma_{i,1}}{\\partial e_{i,1}} = \\tau_1\\tau_2 \\frac{D - e_{i,1}[(\\tau_2 - \\tau_1)\\mu - 2\\mu^2 e_{i,1}]}{D^2} = \\frac{\\tau_1\\tau_2(e_{i,1}^2\\mu^2 + \\tau_1\\tau_2)}{(\\tau_1 + \\mu e_{i,1})^2(\\tau_2 - \\mu e_{i,1})^2}$$\n可见当 $\\tau_1, \\tau_2 > 0$ 时 $\\sigma_{i,e} > 0$ 严格成立，保证反步第一步控制方向明确。\n2. 对 $\\tau_1$ 求偏导，注意到 $\\frac{\\tau_1}{\\tau_1 + \\mu e_{i,1}} = 1 - \\frac{\\mu e_{i,1}}{\\tau_1 + \\mu e_{i,1}}$：\n$$\\sigma_{i,\\tau_1} = \\frac{\\partial \\sigma_{i,1}}{\\partial \\tau_1} = \\frac{\\tau_2 e_{i,1}}{\\tau_2 - \\mu e_{i,1}} \\cdot \\frac{\\mu e_{i,1}}{(\\tau_1 + \\mu e_{i,1})^2} = \\frac{\\tau_2 \\mu e_{i,1}^2}{(\\tau_1 + \\mu e_{i,1})^2(\\tau_2 - \\mu e_{i,1})}$$\n3. 对 $\\tau_2$ 求偏导，注意到 $\\frac{\\tau_2}{\\tau_2 - \\mu e_{i,1}} = 1 + \\frac{\\mu e_{i,1}}{\\tau_2 - \\mu e_{i,1}}$：\n$$\\sigma_{i,\\tau_2} = \\frac{\\partial \\sigma_{i,1}}{\\partial \\tau_2} = \\frac{\\tau_1 e_{i,1}}{\\tau_1 + \\mu e_{i,1}} \\cdot \\frac{-\\mu e_{i,1}}{(\\tau_2 - \\mu e_{i,1})^2} = \\frac{-\\tau_1 \\mu e_{i,1}^2}{(\\tau_1 + \\mu e_{i,1})(\\tau_2 - \\mu e_{i,1})^2}$$\n4. 对 $\\mu$ 求偏导：严格按 $\\frac{\\partial D}{\\partial \\mu} = (\\tau_2 - \\tau_1)e_{i,1} - 2\\mu e_{i,1}^2$ 应得 $\\frac{\\partial \\sigma_{i,1}}{\\partial \\mu} = -\\frac{\\tau_1\\tau_2 e_{i,1}}{D^2}\\frac{\\partial D}{\\partial \\mu} = \\frac{\\tau_1\\tau_2 e_{i,1}^2(\\tau_1 - \\tau_2 + 2\\mu e_{i,1})}{(\\tau_1 + \\mu e_{i,1})^2(\\tau_2 - \\mu e_{i,1})^2}$；而在原文第 3 页印制的公式中该分子线性因子写为 $\\tau_2 - \\tau_1 + 2\\mu e_{i,1}$，即：\n$$\\sigma_{i,\\mu} = \\frac{\\tau_1\\tau_2 e_{i,1}^2(\\tau_2 - \\tau_1 + 2\\mu e_{i,1})}{(\\tau_1 + \\mu e_{i,1})^2(\\tau_2 - \\mu e_{i,1})^2}$$\n在后续反步第 1 步中，后三项汇总为已知可测补偿项 $\\varrho = \\sigma_{i,\\tau_1}\\dot{\\tau}_1 + \\sigma_{i,\\tau_2}\\dot{\\tau}_2 + \\sigma_{i,\\mu}\\dot{\\mu}$ 直接并入虚拟控制器进行前馈抵消。",
+      "keyTakeaway": "桥孔函数 $\\mu(t)$ 借助正切-指数与多项式-指数过渡把时变分段约束转化为光滑乘子，再与非对称障碍函数 $\\sigma_{i,1}$ 复合，使 $\\sigma_{i,e} > 0$ 且所有时变偏导项可直接前馈补偿。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Definition 2",
+        "verbatimQuote": "where T1 and T2 denote, respectively, the switching time in both state-constrained and unconstrained cases. The bridge- hole constraint is an output constraint phenomenon as the agent moves from an open space to a narrow space. The bridge-hole constraint function is exhibited in Fig. 2. In an attempt to realize the desired case of output constraint, the following error transformation can be introduced: ϱi,1 = µei,1 with the tracking error ei,1 = ςi,1 −ςi,r. Then, we design an asymmetric barrier function",
+        "highlightAnchors": [
+          "switching time in both",
+          "moves from an open space to a narrow space",
+          "design an asymmetric barrier function"
+        ],
+        "highlightKeywords": [
+          "bridge-hole constraint function",
+          "open space to a narrow space",
+          "asymmetric barrier function"
+        ],
+        "image": "evidence/P18/P18-Q06.webp",
+        "fullPageImage": "pages/P18/p03.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P18-Q07",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "陈述第 4 页模糊逻辑系统的构造形式、引理 1 的模糊万能逼近结论以及引理 2 的迟滞量化器分解结论，并分析这两条引理在后续强化学习最优量化控制器设计中分别承担什么数学作用。",
+      "answer": "模糊逻辑系统由单点模糊化器、乘积推理机和中心平均解模糊器构成，可写为线性参数化形式 $F(x) = W^T \\eta(x)$。引理 1 指出紧集 $\\Omega$ 上任意未知连续函数 $\\bar{F}(x)$ 均可由 $W^T \\eta(x)$ 逼近至满足 $\\sup_{x \\in \\Omega} |\\bar{F}(x) - W^T \\eta(x)| < \\epsilon$ 且模糊基函数满足归一化有界性质。引理 2 将迟滞量化器分解为 $Q(u_i) = u_i + s_i$，且量化偏差 $s_i$ 满足分段二次界 $s_i^2 \\le \\varphi^2 u_i^2$ 对应 $|u_i| \\ge u_{i,\\min}$ 以及 $s_i^2 \\le u_{i,\\min}^2$ 对应 $|u_i| \\le u_{i,\\min}$。引理 1 为辨识器与执行-评判网络逼近未知动态和残余值函数梯度提供有界误差保证，引理 2 则将非线性不连续量化通道转化为标称输入加有界扇区-死区扰动，从而可在不引入量化参数限制假设的前提下构建最优量化控制律。",
+      "explanation": "第一步，完整表述模糊逻辑系统的数学构造。论文第 4 页采用单点模糊化器、乘积推理机与中心平均解模糊器构造模糊逻辑系统：\n$$F(x) = \\frac{\\sum_{j=1}^{m} \\breve{y}_j \\prod_{i=1}^{n} \\nu_{\\mathcal{A}_i^j}(x_i)}{\\sum_{j=1}^{m}\\left(\\prod_{i=1}^{n} \\nu_{\\mathcal{A}_i^j}(x_i)\\right)}$$\n其中 $\\nu_{\\mathcal{A}_i^j}(x_i)$ 为第 $j$ 条规则下第 $i$ 个输入变量对应的模糊集合隶属度函数，$\\breve{y}_j$ 为模糊后件中心值。定义归一化模糊基函数：\n$$\\eta^j(x) = \\frac{\\prod_{i=1}^{n} \\nu_{\\mathcal{A}_i^j}(x_i)}{\\sum_{j=1}^{m}\\left(\\prod_{i=1}^{n} \\nu_{\\mathcal{A}_i^j}(x_i)\\right)}, \\qquad j = 1, \\dots, m$$\n记权重向量 $W = [\\breve{y}_1, \\dots, \\breve{y}_m]^T \\in \\mathbb{R}^m$ 与模糊基向量 $\\eta(x) = [\\eta^1(x), \\dots, \\eta^m(x)]^T \\in \\mathbb{R}^m$，则模糊逻辑系统表达为参数线性化形式 $F(x) = W^T \\eta(x)$。\n\n第二步，陈述引理 1 及其在控制设计中的作用。引理 1 引用文献 7 指出：若未知连续函数 $\\bar{F}(x)$ 定义在紧集 $\\Omega$ 上，则存在理想权值向量 $W \\in \\mathbb{R}^m$，使模糊逻辑系统 $W^T \\eta(x)$ 满足一致逼近界：\n$$\\sup_{x \\in \\Omega}\\left|\\bar{F}(x) - W^T \\eta(x)\\right| < \\epsilon$$\n其中 $\\epsilon > 0$ 表示模糊逼近误差上界；同时模糊基函数满足归一化有界性，即 $\\eta^j(x) \\ge 0$、$\\sum_{j=1}^m \\eta^j(x) = 1$ 且基函数内积位于 $(0, 1]$ 区间内，原论文印刷写作 $0 < \\eta(x)\\eta(x)^T \\le 1$，数学上反映 $\\eta(x)^T \\eta(x) \\le 1$ 从而 $\\|\\eta(x)\\| \\le 1$。\n在后续设计中，引理 1 有两重用途：一是在式 5 中用辨识器模糊逻辑系统 $W_{i,fj}^T \\eta_{i,fj}$ 逼近含未知非线性漂移项与未知输出互联项的集总函数 $\\hbar_{i,j}$；二是用执行网络与评判网络共同逼近 HJB 方程最优值函数梯度中的未知非线性残余项 $\\mathcal{J}_{i,j}^0 = W_{i,j}^T \\eta_{i,j} + \\epsilon_{i,j}$。\n\n第三步，陈述引理 2 及其在量化最优控制中的作用。引理 2 引用文献 19 指出，迟滞量化器 $Q(u_i)$ 可线性分解为标称控制输入与量化偏差之和：\n$$Q(u_i) = u_i + s_i$$\n其中量化误差 $s_i$ 满足如下分段二次不等式约束：\n$$\\begin{cases} s_i^2 \\le \\varphi^2 u_i^2, & |u_i| \\ge u_{i,\\min} \\\\ s_i^2 \\le u_{i,\\min}^2, & |u_i| \\le u_{i,\\min} \\end{cases}$$\n其中 $0 < \\varphi < 1$ 表征量化扇区相对误差界，在经典迟滞量化模型中对应扇区参数 $\\beta = \\frac{1-c}{1+c}$，而 $u_{i,\\min}$ 为死区幅值。\n\n第四步，阐明引理 2 解决量化最优控制难点的机理。直接将不连续分段函数 $Q(u_i)$ 代入第 $n$ 步 HJB 方程无法求偏导得到解析最优策略。引入引理 2 后，可将两段不等式合并为全局线性-常数包络 $|s_i| \\le \\varphi |u_i| + u_{i,\\min}$，在李雅普诺夫导数中进一步导出 $z_{i,n}s_i \\le -\\varphi z_{i,n} u_i + u_{i,\\min}^2 + \\frac{1}{4}z_{i,n}^2$。由此，标称通道的净增益由 $1$ 变为正系数 $1 - \\varphi$，死区误差上界 $u_{i,\\min}^2$ 直接并入最终一致有界常数 $\\mathcal{A}_2$ 中，在控制器中引入补偿因子 $\\frac{1}{1-\\varphi}$ 即可同时抵消量化扇区衰减并维持 HJB 驻点条件成立。",
+      "keyTakeaway": "引理 1 支撑执行-评判-辨识三重模糊逼近，引理 2 将不连续迟滞量化映射为线性通道加有界扰动，使最优控制与反步稳定性分析得以无缝融合。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-B · Lemma 1 & Lemma 2",
+        "verbatimQuote": "Lemma 1 [7]: If the continuous function ¯F(x) is unknown and defined on a compact set  . Then, we get an FLS W T η(x), where W ∈Rm denotes ideal weight vector, such that sup x∈   ¯F (x) −W T η (x)  < ϵ where ϵ represents a fuzzy approximate error. Moreover, η(x) j, j = 1, . . . , m denotes the fuzzy basis function and 0 < η(x)η(x)T ≤1. Lemma 2 [19]: The hysteresis quantizer Q(ui) can be decomposed into the following form: Q (ui) = ui + si where si satisfies the following inequalities",
+        "highlightAnchors": [
+          "is unknown and defined on a compact set",
+          "represents a fuzzy approximate error",
+          "can be decomposed into the following form"
+        ],
+        "highlightKeywords": [
+          "ideal weight vector",
+          "fuzzy approximate error",
+          "hysteresis quantizer"
+        ],
+        "image": "evidence/P18/P18-Q07.webp",
+        "fullPageImage": "pages/P18/p04.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P18-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 III-A 节构建动态面坐标变换式 2 与图 3 所示控制框图时，关于非线性误差变换 $z_{i,1}$、高阶误差 $z_{i,j}$ 以及一阶低通滤波器的定义，下列哪一项完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一阶变换定义为 $z_{i,1} = \\tan\\!\\left(\\frac{\\pi \\arctan(\\sigma_{i,1})}{2\\omega}\\right)$，第 $j$ 阶变换定义为 $z_{i,j} = \\varsigma_{i,j} - \\bar{\\vartheta}_{i,j}$ 对应 $j = 2, 3, \\dots, n$；一阶低通滤波器为 $b_{i,j}\\dot{\\bar{\\vartheta}}_{i,j} + \\bar{\\vartheta}_{i,j} = \\hat{\\vartheta}_{i,j-1}$，滤波误差定义为 $\\chi_{i,j} = \\bar{\\vartheta}_{i,j} - \\hat{\\vartheta}_{i,j-1}$，用于缓解传统反步中反复求导导致的控制器结构复杂度"
+        },
+        {
+          "key": "B",
+          "text": "第一阶变换定义为 $z_{i,1} = \\arctan\\!\\left(\\frac{2\\omega \\tan(\\sigma_{i,1})}{\\pi}\\right)$，高阶误差为 $z_{i,j} = \\varsigma_{i,j} - \\hat{\\vartheta}_{i,j-1}$，且无需一阶低通滤波器即可直接解析计算所有虚拟控制器的高阶导数"
+        },
+        {
+          "key": "C",
+          "text": "一阶低通滤波器的输入为实际量化控制信号 $Q(u_i)$、输出为参考轨迹 $\\varsigma_{i,r}$，其主要作用是消除迟滞量化器的死区效应"
+        },
+        {
+          "key": "D",
+          "text": "在图 3 的控制框图中，预设时间函数直接作用于迟滞量化器模块，而桥孔约束函数仅输入至辨识器权值更新律模块，两者均不参与误差变换 $z_{i,1}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 4 页第 III-A 节明确指出，为缓解控制器结构的复杂性，基于动态面技术构造坐标变换式 2：$z_{i,1} = \\tan\\!\\left(\\frac{\\pi \\arctan(\\sigma_{i,1})}{2\\omega}\\right)$ 以及 $z_{i,j} = \\varsigma_{i,j} - \\bar{\\vartheta}_{i,j}$ 对应 $j = 2, 3, \\dots, n$。一阶低通滤波器方程为 $b_{i,j}\\dot{\\bar{\\vartheta}}_{i,j} + \\bar{\\vartheta}_{i,j} = \\hat{\\vartheta}_{i,j-1}$，其中 $\\hat{\\vartheta}_{i,j-1}$ 与 $\\bar{\\vartheta}_{i,j}$ 分别为滤波器输入与输出，滤波误差为 $\\chi_{i,j} = \\bar{\\vartheta}_{i,j} - \\hat{\\vartheta}_{i,j-1}$。从图 3 的闭环控制框图可见，大规模系统输出、参考轨迹与桥孔约束函数汇入求和节点得到跟踪误差 $e_{i,1}$，再与预设时间函数共同送入变换误差模块生成 $\\varrho_{i,1} = \\mu e_{i,1}$ 与 $z_{i,1}$，随后经一阶低通滤波器与学习律驱动各虚拟控制器及实际最优控制器 $\\hat{u}_i$，最终通过迟滞量化器作用于大规模系统。选项 B 弄反了正切与反正切位置且否定了动态面滤波；选项 C 错配了滤波器输入输出对象；选项 D 与图 3 的信号流向完全相反。",
+      "keyTakeaway": "动态面滤波以 $b_{i,j}\\dot{\\bar{\\vartheta}}_{i,j} + \\bar{\\vartheta}_{i,j} = \\hat{\\vartheta}_{i,j-1}$ 避免虚拟控制反复求导，复合映射 $z_{i,1} = \\tan\\!\\left(\\frac{\\pi \\arctan(\\sigma_{i,1})}{2\\omega}\\right)$ 把桥孔障碍变量与预设时间函数耦合为无约束变量。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Dynamic Surface Transformation",
+        "verbatimQuote": "The overall system control framework is displayed in Fig. 3. To alleviate the complexity of the con- troller structure, the following related vector transformations are designed based on the dynamic surface technique:    zi,1 = tan π arctan σi,1 2ω ! zi, j = ςi, j −ϑi, j, j = 2, 3, . . . , n (2) where the first-order low-pass filter is defined as bi, j ˙ϑi, j + ϑi, j = ˆϑi, j−1, χi, j = ϑi, j −ˆϑi, j−1, χi, j denotes filter error",
+        "highlightAnchors": [
+          "overall system control framework is displayed",
+          "designed based on the dynamic surface technique",
+          "low-pass filter is defined as"
+        ],
+        "highlightKeywords": [
+          "alleviate the complexity",
+          "dynamic surface technique",
+          "first-order low-pass filter"
+        ],
+        "image": "evidence/P18/P18-Q08.webp",
+        "fullPageImage": "pages/P18/p04.webp",
+        "highlightLines": 19
+      }
+    },
+    {
+      "id": "P18-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在第 1 步执行-评判-辨识强化学习设计中，针对近似最优虚拟控制器 $\\hat{\\vartheta}_{i,1}$、近似值函数梯度 $\\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,1}}{\\mathrm{d}z_{i,1}}$ 以及三类权值更新律式 8，下列哪一项表述准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "式 6 中 $\\hat{\\vartheta}_{i,1}$ 采用执行网络权值 $\\hat{W}_{i,a1}^T\\eta_{i,1}$，梯度估计 $\\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,1}}{\\mathrm{d}z_{i,1}}$ 采用评判网络权值 $\\hat{W}_{i,c1}^T\\eta_{i,1}$，两者均包含辨识器项 $2\\hat{W}_{i,f1}^T\\eta_{i,f1}$；当满足驻点条件 $\\frac{\\partial \\hat{H}_{i,1}}{\\partial \\hat{W}_{i,a1}} = \\frac{1}{2}\\eta_{i,1}\\eta_{i,1}^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}) = 0$ 时，式 8 设计的更新律可保证 $\\mathcal{S}(t) = \\frac{1}{2}(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})$ 满足 $\\dot{\\mathcal{S}}(t) \\le 0$"
+        },
+        {
+          "key": "B",
+          "text": "式 6 中 $\\hat{\\vartheta}_{i,1}$ 仅使用评判网络权值 $\\hat{W}_{i,c1}$ 而无需辨识器，式 8 中评判权值更新律直接由跟踪误差驱动为 $\\dot{\\hat{W}}_{i,c1} = \\eta_{i,1} z_{i,1} - \\ell_{i,1}\\hat{W}_{i,c1}$"
+        },
+        {
+          "key": "C",
+          "text": "为满足式 7 的驻点条件，式 8 令执行网络权值按 $\\dot{\\hat{W}}_{i,a1} = +\\gamma_{i,a1}\\eta_{i,1}\\eta_{i,1}^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})$ 正反馈发散调节，并固定 $\\dot{\\hat{W}}_{i,c1} = 0$"
+        },
+        {
+          "key": "D",
+          "text": "辨识器模糊权值更新律 $\\dot{\\hat{W}}_{i,f1}$ 不含泄漏阻尼项 $-\\ell_{i,1}\\hat{W}_{i,f1}$，而是依赖持久激励条件来保证辨识权值有界"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 5 页式 5 与式 6 分别利用模糊逻辑系统逼近残余值函数梯度 $\\mathcal{J}_{i,1}^0$ 与未知动态函数 $\\hbar_{i,1}$，构造 $\\hat{\\vartheta}_{i,1} = -\\frac{1}{2\\Phi_{i,1}}(2(\\zeta_{i,1} + \\Phi_{i,1}^2)z_{i,1} - \\Gamma_{i,1} + \\xi_{i,1}\\varrho + \\hat{W}_{i,a1}^T\\eta_{i,1} + 2\\hat{W}_{i,f1}^T\\eta_{i,f1})$ 以及 $\\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,1}}{\\mathrm{d}z_{i,1}} = \\frac{1}{\\Phi_{i,1}^2}(2(\\zeta_{i,1} + \\Phi_{i,1}^2)z_{i,1} - \\Gamma_{i,1} + \\xi_{i,1}\\varrho + \\hat{W}_{i,c1}^T\\eta_{i,1} + 2\\hat{W}_{i,f1}^T\\eta_{i,f1})$。将式 6 代入近似哈密顿函数 $\\hat{H}_{i,1}$ 并对 $\\hat{W}_{i,a1}$ 求偏导，得到式 7：$\\frac{\\partial \\hat{H}_{i,1}}{\\partial \\hat{W}_{i,a1}} = \\frac{1}{2}\\eta_{i,1}\\eta_{i,1}^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}) = 0$。构造辅助函数 $\\mathcal{S}(t) = \\frac{1}{2}(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})$ 并按式 8 选取 $\\dot{\\hat{W}}_{i,a1} = -\\eta_{i,1}\\eta_{i,1}^T[\\gamma_{i,a1}(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}) + \\gamma_{i,c1}\\hat{W}_{i,c1}]$、$\\dot{\\hat{W}}_{i,c1} = -\\gamma_{i,c1}\\eta_{i,1}\\eta_{i,1}^T\\hat{W}_{i,c1}$ 与 $\\dot{\\hat{W}}_{i,f1} = \\eta_{i,1}z_{i,1} - \\ell_{i,1}\\hat{W}_{i,f1}$，可使 $\\dot{\\hat{W}}_{i,a1} - \\dot{\\hat{W}}_{i,c1} = -\\gamma_{i,a1}\\eta_{i,1}\\eta_{i,1}^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})$，从而 $\\dot{\\mathcal{S}}(t) = -\\gamma_{i,a1}(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})^T\\eta_{i,1}\\eta_{i,1}^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}) \\le 0$，保证执行与评判权值趋于一致。选项 B 混淆了辨识律与评判律；选项 C 符号相反且评判律错误；选项 D 忽略了辨识律中的 $-\\ell_{i,1}\\hat{W}_{i,f1}$ 阻尼项。",
+      "keyTakeaway": "执行权值律中刻意加入 $-\\gamma_{i,c1}\\eta_{i,1}\\eta_{i,1}^T\\hat{W}_{i,c1}$ 与评判律同步抵消，使得 $\\dot{\\hat{W}}_{i,a1} - \\dot{\\hat{W}}_{i,c1}$ 呈现纯负半定衰减，严格驱动 $\\hat{W}_{i,a1}$ 与 $\\hat{W}_{i,c1}$ 趋向一致。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Step 1 Learning Laws",
+        "verbatimQuote": "In control design, the optimized control ˆϑi,1 can make ˆHi,1(zi,1, ˆϑi,1, (d ˆJi,1)/(dzi,1)) →0 as t →∞. If ˆHi,1(zi,1, ˆϑi,1, (d ˆJi,1)/(dzi,1)) = 0 is satisfied, it can yield ∂ˆHi,1 zi,1, ˆϑi,1, d ˆJi,1 dzi,1 ∂ˆWi,a1 = 1 2ηi,1ηT i,1 ˆWi,a1 −ˆWi,c1 = 0. (7) Choose S(t) = (1/2)( ˆWi,a1 −ˆWi,c1)T( ˆWi,a1 −ˆWi,c1). ˙S(t) is written as ˙S(t) = −γa1( ˙ˆWi,a1 −˙ˆWi,c1)Tηi,1ηT i,1( ˙ˆWi,a1 − ˙ˆWi,c1) ≤0. Then, actor–critic-identifier weight update laws can be expressed as",
+        "highlightAnchors": [
+          "In control design, the optimized control",
+          "actor–critic-identifier weight update laws can be"
+        ],
+        "highlightKeywords": [
+          "optimized control",
+          "actor–critic-identifier weight update laws"
+        ],
+        "image": "evidence/P18/P18-Q09.webp",
+        "fullPageImage": "pages/P18/p05.webp",
+        "highlightLines": 25
+      }
+    },
+    {
+      "id": "P18-Q10",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "拔高",
+      "points": 2,
+      "stem": "在第 $n$ 步实际最优量化控制器式 21、中间虚拟控制器式 27 与第 7 页注释 2 中，关于因子 $\\frac{1}{1-\\varphi}$ 和平滑补偿项 $\\frac{2 z_{i,n}\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}}$ 引入目的的表述，下列哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "中间控制器定义为 $\\varpi_i = -\\frac{1}{2}z_{i,n} - \\dot{\\bar{\\vartheta}}_{i,n}$，通过平滑项 $\\frac{2 z_{i,n}\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}}$ 抑制 $z_{i,n}\\varpi_i$ 并把剩余误差上界控制在正常数 $o_i$ 内；引入 $\\frac{1}{1-\\varphi}$ 既抵消引理 2 带来的量化通道增益缩减 $1-\\varphi$，又保证将式 21 代入 HJB 方程式 20 后仍满足与第 1 步同结构的驻点最优条件 $\\frac{\\partial \\hat{H}_{i,n}}{\\partial \\hat{W}_{i,an}} = 0$"
+        },
+        {
+          "key": "B",
+          "text": "中间控制器定义为 $\\varpi_i = +\\frac{1}{2}z_{i,n} + \\dot{\\bar{\\vartheta}}_{i,n}$，且必须要求平滑参数 $o_i = 0$ 才能避免李雅普诺夫导数中出现常数残差"
+        },
+        {
+          "key": "C",
+          "text": "因子 $\\frac{1}{1-\\varphi}$ 仅用于放大控制信号幅度，会导致第 $n$ 步近似哈密顿函数不再满足关于执行权值 $\\hat{W}_{i,an}$ 的偏导为 0 条件，因此注释 2 放弃了贝尔曼最优性原则"
+        },
+        {
+          "key": "D",
+          "text": "平滑项 $\\frac{2 z_{i,n}\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}}$ 的作用是直接替代迟滞量化器 $Q(u_i)$，使系统实际执行器无需量化模块即可实现带宽压缩"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 6 至第 7 页在第 $n$ 步实际控制器设计中引入了两个关键结构：其一，定义中间控制器式 27 为 $\\varpi_i = -\\frac{1}{2}z_{i,n} - \\dot{\\bar{\\vartheta}}_{i,n}$，并在式 26 中通过加减 $z_{i,n}\\varpi_i$ 将滤波器导数 $-\\dot{\\bar{\\vartheta}}_{i,n}$ 与二次项合并，再在控制律式 21 中使用平滑函数 $\\frac{2 z_{i,n}\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}}$ 补偿 $z_{i,n}\\varpi_i$，借助不等式 $|a| - \\frac{a^2}{\\sqrt{a^2 + o_i^2}} \\le o_i$ 得到常值残差 $o_i$；其二，针对量化分解后通道增益由 $1$ 变为 $1-\\varphi$ 的影响，同时在 $\\hat{u}_i$ 与 $\\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,n}}{\\mathrm{d}z_{i,n}}$ 中引入缩放因子 $\\frac{1}{1-\\varphi}$。注释 2 明确强调，将式 21 代入 HJB 方程式 20 并求解 $\\frac{\\partial \\hat{H}_{i,n}}{\\partial \\hat{W}_{i,an}}$，依然可以得到与第 1 步同构的驻点方程 $\\frac{1}{2}\\eta_{i,n}\\eta_{i,n}^T(\\hat{W}_{i,an} - \\hat{W}_{i,cn}) = 0$，证明因子 $\\frac{1}{1-\\varphi}$ 存在合理且符合最优化基础原则。选项 B 符号错误且 $o_i = 0$ 会造成分母奇异与不连续切换；选项 C 与注释 2 结论相反；选项 D 混淆了补偿项与量化器的功能。",
+      "keyTakeaway": "因子 $\\frac{1}{1-\\varphi}$ 与中间控制器平滑补偿项是量化最优控制兼顾扇区增益补偿和 HJB 贝尔曼最优性的核心设计。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-A · Remark 2",
+        "verbatimQuote": "Remark 2: This study designs an optimal quantized con- trol strategy for large-scale systems. The novelty of this method lies in that 1/(1 −ϕ) and (2zi,nϖ 2 i )/((z2 i,nϖ 2 i + o2 i )1/2) are introduced in the controller. To be specific, putting (21) into the HJB equation (20) and solving (∂ˆHi,n(zi,n, ˆui, (d ˆJi,n)/(dzi,n)))/(∂ˆWi,an). Similar to Step 1, ∂ˆHi,n zi,n, ˆui, d ˆJi,n dzi,n ∂ˆWi,an = 1 2ηi,nηT i,n ˆWi,an −ˆ4i,cn = 0 can be satisfied, in which the existence of 1/(1 −ϕ) in the controller is justified and complies with the basic principle of optimization.",
+        "highlightAnchors": [
+          "This study designs an optimal quantized",
+          "Similar to Step 1",
+          "complies with the basic principle of optimization"
+        ],
+        "highlightKeywords": [
+          "optimal quantized con- trol strategy",
+          "introduced in the controller",
+          "basic principle of optimization"
+        ],
+        "image": "evidence/P18/P18-Q10.webp",
+        "fullPageImage": "pages/P18/p07.webp",
+        "highlightLines": 34
+      }
+    },
+    {
+      "id": "P18-Q11",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整推导第 III-A 节第 1 步的预设时间最优虚拟控制器设计过程：从 $z_{i,1}$ 求导出发，写出 $\\xi_{i,1}$、$\\psi_{i,1}$、$\\varrho$ 与 $\\Phi_{i,1}$、$\\Gamma_{i,1}$、$\\hbar_{i,1}$ 的定义；构造无穷时域值函数式 3 与 HJB 方程式 4 并求得理想最优虚拟控制器 $\\vartheta_{i,1}^*$；引入模糊逻辑系统逼近式 5 构造执行-评判-辨识表达式式 6；最后通过辅助函数 $\\mathcal{S}(t)$ 证明权值更新律式 8 满足驻点条件式 7。",
+      "answer": "对 $z_{i,1} = \\tan\\!\\left(\\frac{\\pi\\arctan(\\sigma_{i,1})}{2\\omega}\\right)$ 求导并整理出耦合增益 $\\Phi_{i,1}$、预设时间项 $\\Gamma_{i,1}$ 与集总未知项 $\\hbar_{i,1}$；定义值函数 $\\mathcal{J}_{i,1}^*(z) = \\int_t^\\infty (z_{i,1}^2 + \\vartheta_{i,1}^{*2})\\mathrm{d}\\tau$ 与 HJB 方程 $z_{i,1}^2 + \\vartheta_{i,1}^{*2} + \\nabla\\mathcal{J}_{i,1}^{*T}\\dot{z}_{i,1} = 0$，由 $\\frac{\\partial H_{i,1}^*}{\\partial \\vartheta_{i,1}^*} = 0$ 解得 $\\vartheta_{i,1}^* = -\\frac{\\Phi_{i,1}}{2}\\frac{\\mathrm{d}\\mathcal{J}_{i,1}^*}{\\mathrm{d}z_{i,1}}$；将梯度分解并由式 5 模糊逼近 $\\mathcal{J}_{i,1}^0$ 与 $\\hbar_{i,1}$ 后得到式 6；利用式 8 更新律使 $\\dot{\\hat{W}}_{i,a1} - \\dot{\\hat{W}}_{i,c1} = -\\gamma_{i,a1}\\eta_{i,1}\\eta_{i,1}^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})$，于是 $\\dot{\\mathcal{S}}(t) = -\\gamma_{i,a1}(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})^T\\eta_{i,1}\\eta_{i,1}^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}) \\le 0$，满足式 7。",
+      "explanation": "第一步，推导转换误差 $z_{i,1}$ 的动态方程。由式 2 有 $z_{i,1} = \\tan\\!\\left(\\frac{\\pi\\arctan(\\sigma_{i,1})}{2\\omega}\\right)$，从而 $\\arctan(\\sigma_{i,1}) = \\frac{2\\omega\\arctan(z_{i,1})}{\\pi}$，进而 $\\frac{1}{1 + \\sigma_{i,1}^2} = \\cos^2\\!\\left(\\frac{2\\omega\\arctan(z_{i,1})}{\\pi}\\right) = \\psi_{i,1} > 0$，且 $\\sec^2\\!\\left(\\frac{\\pi\\arctan(\\sigma_{i,1})}{2\\omega}\\right) = 1 + z_{i,1}^2$。定义正函数 $\\xi_{i,1} = \\frac{\\pi(1 + z_{i,1}^2)}{2\\omega} > 0$ 与已知时变补偿项 $\\varrho = \\sigma_{i,\\tau_1}\\dot{\\tau}_1 + \\sigma_{i,\\tau_2}\\dot{\\tau}_2 + \\sigma_{i,\\mu}\\dot{\\mu}$。结合第 2 阶关系 $\\varsigma_{i,2} = z_{i,2} + \\bar{\\vartheta}_{i,2} = z_{i,2} + \\chi_{i,2} + \\hat{\\vartheta}_{i,1}$ 以及定义 2 的 $\\dot{\\sigma}_{i,1}$，论文第 4 页给出 $\\dot{z}_{i,1}$：\n$$\\dot{z}_{i,1} = \\xi_{i,1}\\left(\\sigma_{i,e}\\left(z_{i,2} + \\chi_{i,2} + \\hat{\\vartheta}_{i,1} + f_{i,1}(\\varsigma_{i,1}) + \\Delta_{i,1}(\\bar{y}) - \\dot{\\varsigma}_{i,r}\\right) + \\varrho\\right)\\psi_{i,1} - \\frac{2\\xi_{i,1}}{\\pi}\\dot{\\omega}\\arctan(\\sigma_{i,1})$$\n进一步定义辅助记号：$\\Phi_{i,1} = \\sigma_{i,e}\\xi_{i,1}\\psi_{i,1}$ 对应原文印制的 $\\sigma_{z_{i,1}}\\xi_{i,1}\\psi_{i,1}$、$\\Gamma_{i,1} = \\frac{2}{\\pi}\\dot{\\omega}\\arctan(\\sigma_{i,1})$，以及集总未知动态函数 $\\hbar_{i,1} = \\Phi_{i,1}\\left(f_{i,1}(\\varsigma_{i,1}) + \\Delta_{i,1}(\\bar{y}) - \\dot{\\varsigma}_{i,r}\\right)$。\n\n第二步，建立第 1 步最优控制问题与 HJB 方程。以 $\\vartheta_{i,1}$ 作为第 1 步虚拟控制输入，定义无穷时域最优值函数式 3：\n$$\\mathcal{J}_{i,1}^*(z) = \\min_{\\vartheta_{i,1} \\in \\Psi(\\Omega)} \\int_t^\\infty c_{i,1}(z_{i,1}, \\vartheta_{i,1})\\mathrm{d}\\tau = \\int_t^\\infty c_{i,1}(z_{i,1}, \\vartheta_{i,1}^*)\\mathrm{d}\\tau$$\n其中二次代价函数为 $c_{i,1}(z_{i,1}, \\vartheta_{i,1}^*) = z_{i,1}^2 + \\vartheta_{i,1}^{*2}$。由此得到 HJB 方程式 4：\n$$H_{i,1}^*\\left(z_{i,1}, \\vartheta_{i,1}^*, \\frac{\\mathrm{d}\\mathcal{J}_{i,1}^*}{\\mathrm{d}z_{i,1}}\\right) = z_{i,1}^2 + \\vartheta_{i,1}^{*2} + \\nabla\\mathcal{J}_{i,1}^{*T}\\dot{z}_{i,1} = 0$$\n其中 $\\nabla\\mathcal{J}_{i,1}^* = \\frac{\\mathrm{d}\\mathcal{J}_{i,1}^*}{\\mathrm{d}z_{i,1}}$。利用最优性一阶必要条件 $\\frac{\\partial H_{i,1}^*}{\\partial \\vartheta_{i,1}^*} = 2\\vartheta_{i,1}^* + \\Phi_{i,1}\\frac{\\mathrm{d}\\mathcal{J}_{i,1}^*}{\\mathrm{d}z_{i,1}} = 0$，解得理想最优虚拟控制器：\n$$\\vartheta_{i,1}^* = -\\frac{\\Phi_{i,1}}{2}\\frac{\\mathrm{d}\\mathcal{J}_{i,1}^*}{\\mathrm{d}z_{i,1}}$$\n\n第三步，梯度结构分解与执行-评判-辨识模糊构造。为了消除未知非线性项并保证闭环稳定，将最优值函数梯度分解为已知镇定项、集总未知函数 $\\hbar_{i,1}$ 与残余梯度项 $\\mathcal{J}_{i,1}^0$：\n$$\\frac{\\mathrm{d}\\mathcal{J}_{i,1}^*}{\\mathrm{d}z_{i,1}} = \\frac{1}{\\Phi_{i,1}^2}\\left(2\\left(\\zeta_{i,1} + \\Phi_{i,1}^2\\right) z_{i,1} + 2\\hbar_{i,1} - \\Gamma_{i,1} + \\xi_{i,1}\\varrho + \\mathcal{J}_{i,1}^0\\right)$$\n注记原文第 4 页底端该式前印刷多出一负号，但第 5 页代入 $\\vartheta_{i,1}^* = -\\frac{\\Phi_{i,1}}{2}\\frac{\\mathrm{d}\\mathcal{J}_{i,1}^*}{\\mathrm{d}z_{i,1}}$ 及式 6 均与上式正号一致，即得：\n$$\\vartheta_{i,1}^* = -\\frac{1}{2\\Phi_{i,1}}\\left(2\\left(\\zeta_{i,1} + \\Phi_{i,1}^2\\right) z_{i,1} + 2\\hbar_{i,1} - \\Gamma_{i,1} + \\xi_{i,1}\\varrho + \\mathcal{J}_{i,1}^0\\right)$$\n其中 $\\zeta_{i,1} > 0$ 为设计参数。按式 5 使用双模糊逻辑系统分别逼近 $\\mathcal{J}_{i,1}^0$ 与 $\\hbar_{i,1}$：\n$$\\mathcal{J}_{i,1}^0 = W_{i,1}^T\\eta_{i,1} + \\epsilon_{i,1}, \\qquad \\hbar_{i,1} = W_{i,f1}^T\\eta_{i,f1} + \\epsilon_{i,f1}$$\n以执行权值 $\\hat{W}_{i,a1}$ 替代虚拟控制器中的 $W_{i,1}$、以评判权值 $\\hat{W}_{i,c1}$ 替代值函数梯度中的 $W_{i,1}$、以辨识权值 $\\hat{W}_{i,f1}$ 替代 $W_{i,f1}$，构造式 6：\n$$\\begin{cases} \\hat{\\vartheta}_{i,1} = -\\dfrac{1}{2\\Phi_{i,1}}\\left(2\\left(\\zeta_{i,1} + \\Phi_{i,1}^2\\right)z_{i,1} - \\Gamma_{i,1} + \\xi_{i,1}\\varrho + \\hat{W}_{i,a1}^T\\eta_{i,1} + 2\\hat{W}_{i,f1}^T\\eta_{i,f1}\\right) \\\\[10pt] \\dfrac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,1}}{\\mathrm{d}z_{i,1}} = \\dfrac{1}{\\Phi_{i,1}^2}\\left(2\\left(\\zeta_{i,1} + \\Phi_{i,1}^2\\right)z_{i,1} - \\Gamma_{i,1} + \\xi_{i,1}\\varrho + \\hat{W}_{i,c1}^T\\eta_{i,1} + 2\\hat{W}_{i,f1}^T\\eta_{i,f1}\\right) \\end{cases}$$\n\n第四步，导出驻点条件并证明权值更新律式 8 的收敛性。定义贝尔曼残差 $\\tilde{H}_{i,1} = H_{i,1}^*(z_{i,1}, \\vartheta_{i,1}^*, \\frac{\\mathrm{d}\\mathcal{J}_{i,1}^*}{\\mathrm{d}z_{i,1}}) - \\hat{H}_{i,1}(z_{i,1}, \\hat{\\vartheta}_{i,1}, \\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,1}}{\\mathrm{d}z_{i,1}})$。令近似哈密顿函数 $\\hat{H}_{i,1}$ 对执行权值 $\\hat{W}_{i,a1}$ 求偏导，注意到 $\\hat{\\vartheta}_{i,1}$ 中 $\\hat{W}_{i,a1}^T\\eta_{i,1}$ 的系数为 $-\\frac{1}{2\\Phi_{i,1}}$，且 $\\hat{H}_{i,1}$ 中含 $\\hat{\\vartheta}_{i,1}^2 + \\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,1}}{\\mathrm{d}z_{i,1}}\\Phi_{i,1}\\hat{\\vartheta}_{i,1}$，由此得式 7：\n$$\\frac{\\partial \\hat{H}_{i,1}}{\\partial \\hat{W}_{i,a1}} = \\left(2\\hat{\\vartheta}_{i,1} + \\Phi_{i,1}\\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,1}}{\\mathrm{d}z_{i,1}}\\right)\\left(-\\frac{1}{2\\Phi_{i,1}}\\eta_{i,1}\\right) = \\frac{1}{2\\Phi_{i,1}^2}\\eta_{i,1}\\eta_{i,1}^T\\left(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}\\right) = 0$$\n在规范化形式即式 7 中等价于 $\\frac{1}{2}\\eta_{i,1}\\eta_{i,1}^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}) = 0$。构造二次差异能量函数 $\\mathcal{S}(t) = \\frac{1}{2}(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})$，设计式 8 所示更新律：\n$$\\begin{cases} \\dot{\\hat{W}}_{i,a1} = -\\eta_{i,1}\\eta_{i,1}^T\\left[\\gamma_{i,a1}\\left(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}\\right) + \\gamma_{i,c1}\\hat{W}_{i,c1}\\right] \\\\ \\dot{\\hat{W}}_{i,c1} = -\\gamma_{i,c1}\\eta_{i,1}\\eta_{i,1}^T\\hat{W}_{i,c1} \\\\ \\dot{\\hat{W}}_{i,f1} = \\eta_{i,1} z_{i,1} - \\ell_{i,1}\\hat{W}_{i,f1} \\end{cases}$$\n将前两式相减立得 $\\dot{\\hat{W}}_{i,a1} - \\dot{\\hat{W}}_{i,c1} = -\\gamma_{i,a1}\\eta_{i,1}\\eta_{i,1}^T(\\hat{W}_{i,a1} - \\hat{W}_{i,c1})$，代入 $\\dot{\\mathcal{S}}(t) = (\\hat{W}_{i,a1} - \\hat{W}_{i,c1})^T(\\dot{\\hat{W}}_{i,a1} - \\dot{\\hat{W}}_{i,c1})$ 即证：\n$$\\dot{\\mathcal{S}}(t) = -\\gamma_{i,a1}\\left(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}\\right)^T \\eta_{i,1}\\eta_{i,1}^T\\left(\\hat{W}_{i,a1} - \\hat{W}_{i,c1}\\right) \\le 0$$\n因此 $\\mathcal{S}(t)$ 单调非增，保证执行权值与评判权值之差沿 $\\eta_{i,1}$ 投影方向衰减至 0，从而满足驻点条件式 7。",
+      "keyTakeaway": "第 1 步最优设计将预设时间与桥孔障碍动态全部吸收进 $\\Phi_{i,1}, \\Gamma_{i,1}, \\varrho$ 与 $\\hbar_{i,1}$，借助梯度分解和协同权值律无需直接求解偏微分 HJB 方程即可保证驻点最优。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Step 1 HJB Formulation",
+        "verbatimQuote": "Subsequently, the value function can be designed as J ∗ i,1 (z) = min ϑi,1∈9( ) Z ∞ t ci,1 zi,1, ϑi,1 dτ = Z ∞ t ci,1 zi,1, ϑ∗ i,1 dτ (3) where ci,1(zi,1, ϑ∗ i,1) = z2 i,1 + ϑ∗2 i,1 is the cost function. The equation H∗ i,1 is obtained as H∗ i,1 zi,1, ϑ∗ i,1, dJ ∗ i,1 dzi,1 = z2 i,1 + ϑ∗2 i,1 + ∇J ∗T i,1 ˙zi,1 = 0 (4) where ∇J ∗ i,1 = (dJ ∗ i,1)/(dzi,1) is the gradient of J ∗ i,1 associated with zi,1.",
+        "highlightAnchors": [
+          "value function can be designed as",
+          "is the cost function",
+          "is the gradient of"
+        ],
+        "highlightKeywords": [
+          "value function",
+          "cost function",
+          "gradient of"
+        ],
+        "image": "evidence/P18/P18-Q11.webp",
+        "fullPageImage": "pages/P18/p04.webp",
+        "highlightLines": 48
+      }
+    },
+    {
+      "id": "P18-Q12",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "系统推导第 III-A 节第 $j$ 步对应 $2 \\le j \\le n-1$ 与第 $n$ 步的递推最优量化控制设计：写出每步的误差动力学、值函数与 HJB 方程、执行-评判-辨识控制器与更新律，重点阐明第 $n$ 步如何融合迟滞量化分解 $Q(u_i) = u_i + s_i$、中间虚拟控制器 $\\varpi_i$、平滑补偿项与因子 $\\frac{1}{1-\\varphi}$ 构造实际最优控制律式 21 并满足注释 2 的最优性条件。",
+      "answer": "第 $j$ 步利用 $\\dot{z}_{i,j} = z_{i,j+1} + \\chi_{i,j+1} + \\hat{\\vartheta}_{i,j} + f_{i,j}(\\bar{\\varsigma}_{i,j}) + \\Delta_{i,j}(\\bar{y}) - \\dot{\\bar{\\vartheta}}_{i,j}$、代价 $c_{i,j} = z_{i,j}^2 + \\vartheta_{i,j}^{*2}$ 与 HJB 方程式 14 导出式 15 与更新律式 16。第 $n$ 步基于引理 2 将 $Q(u_i)$ 写为 $u_i + s_i$，构造值函数式 19 与 HJB 方程式 20，结合中间虚拟控制器 $\\varpi_i = -\\frac{1}{2}z_{i,n} - \\dot{\\bar{\\vartheta}}_{i,n}$、平滑补偿项 $\\frac{2z_{i,n}\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}}$ 与缩放因子 $\\frac{1}{1-\\varphi}$ 设计实际控制律 $\\hat{u}_i$、梯度 $\\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,n}}{\\mathrm{d}z_{i,n}}$ 及更新律式 22，代入 HJB 后满足 $\\frac{\\partial \\hat{H}_{i,n}}{\\partial \\hat{W}_{i,an}} = \\frac{1}{2}\\eta_{i,n}\\eta_{i,n}^T(\\hat{W}_{i,an} - \\hat{W}_{i,cn}) = 0$。",
+      "explanation": "第一步，完成中间步第 $j$ 步对应 $2 \\le j \\le n-1$ 的最优虚拟控制器设计。对 $z_{i,j} = \\varsigma_{i,j} - \\bar{\\vartheta}_{i,j}$ 求导并代入 $\\varsigma_{i,j+1} = z_{i,j+1} + \\chi_{i,j+1} + \\hat{\\vartheta}_{i,j}$，得到式 12：\n$$\\dot{z}_{i,j} = z_{i,j+1} + \\chi_{i,j+1} + \\hat{\\vartheta}_{i,j} + f_{i,j}(\\bar{\\varsigma}_{i,j}) + \\Delta_{i,j}(\\bar{y}) - \\dot{\\bar{\\vartheta}}_{i,j}$$\n定义子步最优值函数式 13 为 $\\mathcal{J}_{i,j}^*(z_{i,j}) = \\int_t^\\infty c_{i,j}(z_{i,j}, \\vartheta_{i,j}^*)\\mathrm{d}\\tau$，代价函数为 $c_{i,j}(z_{i,j}, \\vartheta_{i,j}^*) = z_{i,j}^2 + \\vartheta_{i,j}^{*2}$，对应 HJB 方程式 14 为：\n$$H_{i,j}^*\\left(z_{i,j}, \\vartheta_{i,j}^*, \\frac{\\mathrm{d}\\mathcal{J}_{i,j}^*}{\\mathrm{d}z_{i,j}}\\right) = z_{i,j}^2 + \\vartheta_{i,j}^{*2} + \\nabla\\mathcal{J}_{i,j}^{*T}\\dot{z}_{i,j} = 0$$\n求解 $\\frac{\\partial H_{i,j}^*}{\\partial \\vartheta_{i,j}^*} = 0$ 并令集总未知函数 $\\hbar_{i,j} = f_{i,j}(\\bar{\\varsigma}_{i,j}) + \\Delta_{i,j}(\\bar{y})$，将梯度拆分后得到理想最优虚拟控制律：\n$$\\vartheta_{i,j}^* = -\\frac{1}{2}\\left(2\\zeta_{i,j}z_{i,j} + 2\\hbar_{i,j} - 2\\dot{\\bar{\\vartheta}}_{i,j} + \\mathcal{J}_{i,j}^0\\right)$$\n其中 $\\zeta_{i,j} > 0$。利用式 5 模糊逼近 $\\mathcal{J}_{i,j}^0$ 与 $\\hbar_{i,j}$，得到执行-评判-辨识表达式式 15：\n$$\\begin{cases} \\hat{\\vartheta}_{i,j} = -\\left(\\zeta_{i,j}z_{i,j} - \\dot{\\bar{\\vartheta}}_{i,j} + \\dfrac{\\hat{W}_{i,aj}^T\\eta_{i,j}}{2} + \\hat{W}_{i,fj}^T\\eta_{i,fj}\\right) \\\\[10pt] \\dfrac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,j}}{\\mathrm{d}z_{i,j}} = 2\\zeta_{i,j}z_{i,j} - 2\\dot{\\bar{\\vartheta}}_{i,j} + \\hat{W}_{i,cj}^T\\eta_{i,j} + 2\\hat{W}_{i,fj}^T\\eta_{i,fj} \\end{cases}$$\n相应的权值更新律式 16 保持与第 1 步同构：\n$$\\begin{cases} \\dot{\\hat{W}}_{i,aj} = -\\eta_{i,j}\\eta_{i,j}^T\\left[\\gamma_{i,aj}(\\hat{W}_{i,aj} - \\hat{W}_{i,cj}) + \\gamma_{i,cj}\\hat{W}_{i,cj}\\right] \\\\ \\dot{\\hat{W}}_{i,cj} = -\\gamma_{i,cj}\\eta_{i,j}\\eta_{i,j}^T\\hat{W}_{i,cj} \\\\ \\dot{\\hat{W}}_{i,fj} = \\eta_{i,j}z_{i,j} - \\ell_{i,j}\\hat{W}_{i,fj} \\end{cases}$$\n\n第二步，构建第 $n$ 步量化动态方程与 HJB 方程。对 $z_{i,n} = \\varsigma_{i,n} - \\bar{\\vartheta}_{i,n}$ 求导并调用引理 2 的迟滞量化分解 $Q(u_i) = u_i + s_i$：\n$$\\dot{z}_{i,n} = Q(u_i) + f_{i,n}(\\bar{\\varsigma}_{i,n}) + \\Delta_{i,n}(\\bar{y}) - \\dot{\\bar{\\vartheta}}_{i,n} = u_i + s_i + f_{i,n}(\\bar{\\varsigma}_{i,n}) + \\Delta_{i,n}(\\bar{y}) - \\dot{\\bar{\\vartheta}}_{i,n}$$\n定义第 $n$ 步最优值函数式 19 为 $\\mathcal{J}_{i,n}^*(z_{i,n}) = \\int_t^\\infty c_{i,n}(z_{i,n}, u_i^*)\\mathrm{d}\\tau$，代价函数为 $c_{i,n}(z_{i,n}, u_i^*) = z_{i,n}^2 + u_i^{*2}$，由此给出 HJB 方程式 20：\n$$H_{i,n}^*\\left(z_{i,n}, u_i^*, \\frac{\\mathrm{d}\\mathcal{J}_{i,n}^*}{\\mathrm{d}z_{i,n}}\\right) = z_{i,n}^2 + u_i^{*2} + \\nabla\\mathcal{J}_{i,n}^{*T}\\left[u_i^* + s_i + f_{i,n}(\\bar{\\varsigma}_{i,n}) + \\Delta_{i,n}(\\bar{y}) - \\dot{\\bar{\\vartheta}}_{i,n}\\right] = 0$$\n\n第三步，设计中间虚拟控制器与第 $n$ 步实际最优量化控制器。记集总未知项 $\\hbar_{i,n} = f_{i,n}(\\bar{\\varsigma}_{i,n}) + \\Delta_{i,n}(\\bar{y})$，并按式 27 构造中间虚拟控制器：\n$$\\varpi_i = -\\frac{1}{2}z_{i,n} - \\dot{\\bar{\\vartheta}}_{i,n}$$\n为克服迟滞量化扇区误差使输入有效增益缩减为 $1-\\varphi$ 的影响，同时用可微函数平滑吸收 $z_{i,n}\\varpi_i$，论文在理想最优解中引入因子 $\\frac{1}{1-\\varphi}$ 与平滑补偿项 $\\frac{2z_{i,n}\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}}$：\n$$u_i^* = -\\frac{1}{2(1-\\varphi)}\\left(2\\zeta_{i,n}z_{i,n} + \\frac{2z_{i,n}\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}} + \\mathcal{J}_{i,n}^0 + 2\\hbar_{i,n}\\right)$$\n结合式 5 模糊逼近 $\\mathcal{J}_{i,n}^0$ 与 $\\hbar_{i,n}$，实际最优控制器与近似值函数梯度按式 21 构造，其中原文印刷将 $+2\\hat{W}_{i,fn}^T\\eta_{i,fn}$ 置于外层括号之后，而与上方 $u_i^*$ 及李雅普诺夫相消推导一致的括号内结构为：\n$$\\begin{cases} \\hat{u}_i = -\\dfrac{1}{2(1-\\varphi)}\\left(2\\zeta_{i,n}z_{i,n} + \\dfrac{2z_{i,n}\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}} + \\hat{W}_{i,an}^T\\eta_{i,n} + 2\\hat{W}_{i,fn}^T\\eta_{i,fn}\\right) \\\\[12pt] \\dfrac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,n}}{\\mathrm{d}z_{i,n}} = \\dfrac{1}{1-\\varphi}\\left(2\\zeta_{i,n}z_{i,n} + \\dfrac{2z_{i,n}\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}} + \\hat{W}_{i,cn}^T\\eta_{i,n} + 2\\hat{W}_{i,fn}^T\\eta_{i,fn}\\right) \\end{cases}$$\n执行-评判-辨识更新律式 22 为：\n$$\\begin{cases} \\dot{\\hat{W}}_{i,an} = -\\eta_{i,n}\\eta_{i,n}^T\\left[\\gamma_{i,an}(\\hat{W}_{i,an} - \\hat{W}_{i,cn}) + \\gamma_{i,cn}\\hat{W}_{i,cn}\\right] \\\\ \\dot{\\hat{W}}_{i,cn} = -\\gamma_{i,cn}\\eta_{i,n}\\eta_{i,n}^T\\hat{W}_{i,cn} \\\\ \\dot{\\hat{W}}_{i,fn} = \\eta_{i,n}z_{i,n} - \\ell_{i,n}\\hat{W}_{i,fn} \\end{cases}$$\n\n第四步，验证注释 2 的最优性条件。在量化等效通道系数 $1-\\varphi$ 下，将 $\\hat{u}_i$ 与 $\\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,n}}{\\mathrm{d}z_{i,n}}$ 代入近似哈密顿函数 $\\hat{H}_{i,n}$ 并对执行权值 $\\hat{W}_{i,an}$ 求偏导，由于两者含同一补偿因子 $\\frac{1}{1-\\varphi}$ 且符号相反、比例为 $-\\frac{1}{2}$，交叉项精确对消，可得与第 1 步同构的驻点方程：\n$$\\frac{\\partial \\hat{H}_{i,n}\\left(z_{i,n}, \\hat{u}_i, \\frac{\\mathrm{d}\\hat{\\mathcal{J}}_{i,n}}{\\mathrm{d}z_{i,n}}\\right)}{\\partial \\hat{W}_{i,an}} = \\frac{1}{2}\\eta_{i,n}\\eta_{i,n}^T\\left(\\hat{W}_{i,an} - \\hat{W}_{i,cn}\\right) = 0$$\n由此表明因子 $\\frac{1}{1-\\varphi}$ 不仅抵消了量化扇区衰减，还严格维持了贝尔曼最优性原理。",
+      "keyTakeaway": "从第 2 步到第 $n$ 步均采用统一的反步-HJB-三网络结构，第 $n$ 步通过 $\\frac{1}{1-\\varphi}$ 和中间控制器 $\\varpi_i$ 的平滑补偿把迟滞量化完美嵌入最优框架。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-A · Step n Quantized Optimal Control",
+        "verbatimQuote": "Define J ∗ i,n(zi,n) as J ∗ i,n zi,n = Z ∞ t ci,n zi,n, u∗ i dτ (19) where ci,n(zi,n, u∗ i ) = z2 i,n + u∗2 i is termed the cost function. Therefore, we design the HJB equation as H∗ i,n zi,n, u∗ i , dJ ∗ i,n dzi,n = z2 i,n + u∗2 i + ∇J ∗T i,n × h u∗ i + si + fi,n ¯ςi,n + 1i,n ( ¯y) −˙ϑi,n i = 0. (20)",
+        "highlightAnchors": [
+          "is termed the cost function",
+          "we design the HJB equation as"
+        ],
+        "highlightKeywords": [
+          "cost function",
+          "HJB equation"
+        ],
+        "image": "evidence/P18/P18-Q12.webp",
+        "fullPageImage": "pages/P18/p06.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P18-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在第 1 步与第 $j$ 步的李雅普诺夫导数放缩式 9、式 10、式 11 及式 18 中，关于误差平方系数与执行-评判权值二次项合并结果的描述，下列哪一项完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "第 1 步利用式 10 把 $\\Phi_{i,1}z_{i,1}z_{i,2}$ 与 $\\Phi_{i,1}z_{i,1}\\chi_{i,2}$ 的平方项恰好与 $-\\Phi_{i,1}^2 z_{i,1}^2$ 完全抵消，得到 $-(\\zeta_{i,1} - \\frac{3}{4})z_{i,1}^2$ 并向上传递 $+\\frac{1}{2}z_{i,2}^2 + \\frac{1}{2}\\chi_{i,2}^2$；第 $j$ 步自身产生 $-(\\zeta_{i,j} - \\frac{7}{4})z_{i,j}^2$ 与 $-(\\frac{1}{b_{i,j}} - \\frac{1}{2})\\chi_{i,j}^2$；且每步中执行与评判权值误差的负半定系数均为 $-\\frac{\\gamma_{i,ck}}{2}$"
+        },
+        {
+          "key": "B",
+          "text": "第 1 步中 $\\Phi_{i,1}^2 z_{i,1}^2$ 无法被抵消而保留在残差常数中；第 $j$ 步自身产生 $-(\\zeta_{i,j} - \\frac{3}{4})z_{i,j}^2$ 与 $-(\\frac{1}{b_{i,j}} + \\frac{1}{2})\\chi_{i,j}^2$"
+        },
+        {
+          "key": "C",
+          "text": "执行权值误差二次项的负半定系数为 $-\\frac{\\gamma_{i,ak} + \\gamma_{i,ck}}{2}$，而理想权值正残差项的系数为 $+\\frac{\\gamma_{i,ak} - \\gamma_{i,ck}}{2}$"
+        },
+        {
+          "key": "D",
+          "text": "由于式 8 与式 16 加入了泄漏项 $-\\ell_{i,k}\\hat{W}_{i,fk}$，辨识器权值误差项在式 11 与式 18 中出现正系数 $+\\frac{\\ell_{i,k}}{2}\\tilde{W}_{i,fk}^T\\tilde{W}_{i,fk}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对第 5 至第 6 页推导结果：在第 1 步中，$-(\\zeta_{i,1} + \\Phi_{i,1}^2)z_{i,1}^2$ 中的 $-\\Phi_{i,1}^2 z_{i,1}^2$ 恰好与式 10 产生的 $+\\frac{\\Phi_{i,1}^2}{2}z_{i,1}^2$ 及 $+\\frac{\\Phi_{i,1}^2}{2}z_{i,1}^2$ 精确抵消；其余正项为式 9 的 $+\\frac{1}{4}z_{i,1}^2$ 与式 10 的 $+\\frac{1}{2}z_{i,1}^2$，相加得 $\\frac{3}{4}z_{i,1}^2$，因此系数为 $-(\\zeta_{i,1} - \\frac{3}{4})z_{i,1}^2$，同时留下 $+\\frac{1}{2}z_{i,2}^2 + \\frac{1}{2}\\chi_{i,2}^2$ 传递到第 2 步。在第 $j$ 步对应 $2 \\le j \\le n-1$ 中，该步杨氏不等式给出 $+\\frac{1}{4}z_{i,j}^2$、$+\\frac{1}{2}z_{i,j}^2$ 来自 $z_{i,j}\\epsilon_{i,fj}$、$+\\frac{1}{2}z_{i,j}^2$ 来自 $z_{i,j}z_{i,j+1}$ 以及 $+\\frac{1}{2}z_{i,j}^2$ 来自 $z_{i,j}\\chi_{i,j+1}$，总计 $+\\frac{7}{4}z_{i,j}^2$，得到 $-(\\zeta_{i,j} - \\frac{7}{4})z_{i,j}^2$，同时由 $\\chi_{i,j}(-\\frac{1}{b_{i,j}}\\chi_{i,j} + \\alpha_{i,j}) \\le -(\\frac{1}{b_{i,j}} - \\frac{1}{2})\\chi_{i,j}^2 + \\frac{m_{i,j}^2}{2}$ 得到滤波器误差阻尼项。在权值项合并中，$-\\frac{\\gamma_{i,ak}}{2} + \\frac{\\gamma_{i,ak} - \\gamma_{i,ck}}{2} = -\\frac{\\gamma_{i,ck}}{2}$，使 $\\tilde{W}_{i,ak}$ 与 $\\tilde{W}_{i,ck}$ 的二次投影项具有相同负系数 $-\\frac{\\gamma_{i,ck}}{2}$，而理想权值正残差项系数为 $+\\frac{\\gamma_{i,ak} + \\gamma_{i,ck}}{2}$。选项 B、C、D 分别在系数、符号与抵消关系上存在明显错误。",
+      "keyTakeaway": "第 1 步精确消去 $\\Phi_{i,1}^2 z_{i,1}^2$ 得 $-(\\zeta_{i,1}-\\frac{3}{4})z_{i,1}^2$，第 $j$ 步自身得 $-(\\zeta_{i,j}-\\frac{7}{4})z_{i,j}^2$ 与 $-(\\frac{1}{b_{i,j}}-\\frac{1}{2})\\chi_{i,j}^2$，执行与评判误差的负系数统一化简为 $-\\frac{\\gamma_{i,ck}}{2}$。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-A · Step j Lyapunov Derivative",
+        "verbatimQuote": "Hence, taking account of (15) and (16), it follows that ˙Vi, j ≤˙Vi, j−1 − ζi, j −7 4 z2 i, j −ℓi, j 2 ˜W T i, j ˜Wi, j −γi,cj 2 × ˜W T i,cjηi, jηT i, j ˜Wi,cj −γi,cj 2 ˜W T i,ajηi, jηT i, j ˜Wi,aj + γi,aj + γi,cj 2 W T i, jηi, jηT i, jWi, j − 1 bi, j −1 2 × χ2 i, j + m2 i, j 2 + ϵ2 i, f j 2 + z2 i, j+1 2 + χ2 i, j+1 2 . (18)",
+        "highlightAnchors": [
+          "By Young’s inequality, one has",
+          "Hence, taking account of"
+        ],
+        "highlightKeywords": [
+          "taking account of (15) and (16)",
+          "it follows that"
+        ],
+        "image": "evidence/P18/P18-Q13.webp",
+        "fullPageImage": "pages/P18/p06.webp",
+        "highlightLines": 46
+      }
+    },
+    {
+      "id": "P18-Q14",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 2,
+      "stem": "关于第 III-B 节定理 1 的结论以及汇总式 28 与积分式 29 中各项系数和常数项 $\\mathcal{A}_2$ 的组成，下列哪一项表述完全符合原文证明？",
+      "options": [
+        {
+          "key": "A",
+          "text": "定理 1 保证三项要求：全部闭环信号 SGUUB、跟踪误差始终保持在期望区域内、输出约束不被违背；式 28 中误差平方项系数汇总为 $-(\\zeta_{i,1} - \\frac{3}{4})z_{i,1}^2$、$-\\sum_{h=2}^n(\\zeta_{i,h} - \\frac{9}{4})z_{i,h}^2$ 与 $-\\sum_{h=2}^n(\\frac{1}{b_{i,h}} - 1)\\chi_{i,h}^2$，常数项 $\\mathcal{A}_2$ 包含理想权值投影项、滤波器导数界项 $\\sum_{h=2}^n \\frac{m_{i,h}^2}{2}$、模糊逼近误差项 $\\sum_{h=1}^n \\frac{\\epsilon_{i,fh}^2}{2}$ 以及量化与平滑残差 $o_i + u_{i,\\min}^2$"
+        },
+        {
+          "key": "B",
+          "text": "定理 1 证明了闭环跟踪误差在预设时间 $T$ 内精确收敛到 0 且所有模糊权值估计误差渐近收敛至 0，故常数残差项 $\\mathcal{A}_2 = 0$"
+        },
+        {
+          "key": "C",
+          "text": "合并第 1 步至第 $n$ 步后，由于跨步项 $+\\frac{1}{2}z_{i,h}^2$ 与 $+\\frac{1}{2}\\chi_{i,h}^2$ 的引入，式 28 的系数变为 $-\\sum_{h=2}^n(\\zeta_{i,h} - \\frac{5}{4})z_{i,h}^2$ 与 $-\\sum_{h=2}^n(\\frac{1}{b_{i,h}} - \\frac{1}{2})\\chi_{i,h}^2$"
+        },
+        {
+          "key": "D",
+          "text": "积分式 29 表明 $\\mathcal{V}_{i,n}(t) \\le \\mathcal{V}_{i,n}(0) e^{+\\mathcal{A}_1 t} + \\frac{\\mathcal{A}_2}{\\mathcal{A}_1}$，仅在有限区间 $[0, T_2)$ 上有界而在 $t \\to +\\infty$ 时发散"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 7 页定理 1 明确给出三项稳定性与性能保证：其一，系统式 1 中所有闭环信号均为 SGUUB；其二，跟踪误差始终处于期望区域内；其三，输出约束不被违背。在式 28 中，将第 1 步式 11 与第 $j$ 步式 18 代入第 $n$ 步式 26 后，前一步传递来的 $+\\frac{1}{2}z_{i,h}^2$ 与当前步的 $-(\\zeta_{i,h} - \\frac{7}{4})z_{i,h}^2$ 合并为 $-(\\zeta_{i,h} - \\frac{9}{4})z_{i,h}^2$，前一步传递来的 $+\\frac{1}{2}\\chi_{i,h}^2$ 与当前步的 $-(\\frac{1}{b_{i,h}} - \\frac{1}{2})\\chi_{i,h}^2$ 合并为 $-(\\frac{1}{b_{i,h}} - 1)\\chi_{i,h}^2$；同时常值项汇总为 $\\mathcal{A}_2 = \\sum_{h=1}^n \\frac{\\gamma_{i,ah}+\\gamma_{i,ch}}{2}(W_{i,h}^T\\eta_{i,h}\\eta_{i,h}^T W_{i,h}) + \\sum_{h=2}^n \\frac{m_{i,h}^2}{2} + \\sum_{h=1}^n \\frac{\\epsilon_{i,fh}^2}{2} + o_i + u_{i,\\min}^2$。随后式 29 通过对微分不等式在 $[0, t]$ 上积分给出 $\\mathcal{V}_{i,n} \\le \\mathcal{V}_{i,n}(0)e^{-\\mathcal{A}_1 t} + \\frac{\\mathcal{A}_2}{\\mathcal{A}_1}(1 - e^{-\\mathcal{A}_1 t}) \\le \\mathcal{V}_{i,n}(0) + \\frac{\\mathcal{A}_2}{\\mathcal{A}_1}$，证明 $\\mathcal{V}_{i,n}$ 全局一致最终有界。选项 B 误把 SGUUB 当作渐近精确趋零；选项 C 算错了跨步合并后的系数值；选项 D 弄反了指数衰减符号。",
+      "keyTakeaway": "式 28 把跨步传递项 $+\\frac{1}{2}z_{i,h}^2$ 与 $+\\frac{1}{2}\\chi_{i,h}^2$ 吸收后形成 $-(\\zeta_{i,h}-\\frac{9}{4})z_{i,h}^2$ 和 $-(\\frac{1}{b_{i,h}}-1)\\chi_{i,h}^2$，并将量化死区 $u_{i,\\min}^2$ 与平滑参数 $o_i$ 全部归入 $\\mathcal{A}_2$。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-B · Theorem 1",
+        "verbatimQuote": "Theorem 1: Consider large-scale interconnected sys- tems (1), under actual controller (21), and actor–critic- identifier weight update laws (8), (16), and (22), the following requirements can be realized. 1) All closed-loop signals in (1) are SGUUB. 2) The tracking error always stays within a desired region. 3) The output constraint is not violated.",
+        "highlightAnchors": [
+          "the following requirements can be realized",
+          "All closed-loop signals in (1) are",
+          "The output constraint is not violated"
+        ],
+        "highlightKeywords": [
+          "All closed-loop signals in (1) are SGUUB",
+          "tracking error always stays within a desired region",
+          "output constraint is not violated"
+        ],
+        "image": "evidence/P18/P18-Q14.webp",
+        "fullPageImage": "pages/P18/p07.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P18-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整推导第 1 步与第 $j$ 步对应 $2 \\le j \\le n-1$ 的李雅普诺夫导数不等式式 11 与式 18：写出候选函数 $\\mathcal{V}_{i,1}$ 与 $\\mathcal{V}_{i,j}$，逐项展开 $\\dot{\\mathcal{V}}_{i,1}$ 与 $\\dot{\\mathcal{V}}_{i,j}$，给出式 9 与式 10 全部杨氏不等式及矩阵恒等式的代入过程，阐明增益 $\\gamma_{i,ak}$ 与 $\\gamma_{i,ck}$ 需满足的参数关系以及跨步传递项 $+\\frac{1}{2}z_{i,j}^2$、$+\\frac{1}{2}\\chi_{i,j}^2$ 的演化规律。",
+      "answer": "构造 $\\mathcal{V}_{i,1} = \\frac{1}{2}z_{i,1}^2 + \\frac{1}{2}\\tilde{W}_{i,a1}^T\\tilde{W}_{i,a1} + \\frac{1}{2}\\tilde{W}_{i,c1}^T\\tilde{W}_{i,c1} + \\frac{1}{2}\\tilde{W}_{i,f1}^T\\tilde{W}_{i,f1}$ 与 $\\mathcal{V}_{i,j} = \\mathcal{V}_{i,j-1} + \\frac{1}{2}z_{i,j}^2 + \\frac{1}{2}\\tilde{W}_{i,aj}^T\\tilde{W}_{i,aj} + \\frac{1}{2}\\tilde{W}_{i,cj}^T\\tilde{W}_{i,cj} + \\frac{1}{2}\\tilde{W}_{i,fj}^T\\tilde{W}_{i,fj} + \\frac{1}{2}\\chi_{i,j}^2$。利用式 9 的矩阵恒等式与杨氏不等式，在增益满足 $\\gamma_{i,ak} \\ge \\frac{1}{2}$ 且 $\\gamma_{i,ck} \\le \\gamma_{i,ak} \\le 2\\gamma_{i,ck}$ 时，正二次项 $\\hat{W}_{i,ak}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ak}$ 与 $\\hat{W}_{i,ck}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ck}$ 被负项吸收，执行与评判误差的负半定系数统一化简为 $-\\frac{\\gamma_{i,ck}}{2}$；第 1 步中 $-\\Phi_{i,1}^2 z_{i,1}^2$ 与式 10 中耦合项精确抵消得到式 11，第 $j$ 步结合滤波误差动力学 $\\dot{\\chi}_{i,j} = -\\frac{1}{b_{i,j}}\\chi_{i,j} + \\alpha_{i,j}$ 与 $|\\alpha_{i,j}| \\le m_{i,j}$ 导出式 18。",
+      "explanation": "第一步，构造第 1 步李雅普诺夫候选函数并求导。定义权值估计误差 $\\tilde{W}_{i,al} = \\hat{W}_{i,al} - W_{i,l}^*$、$\\tilde{W}_{i,cl} = \\hat{W}_{i,cl} - W_{i,l}^*$ 与 $\\tilde{W}_{i,fl} = \\hat{W}_{i,fl} - W_{i,fl}$，因理想权值为常向量故 $\\dot{\\tilde{W}}_{i,al} = \\dot{\\hat{W}}_{i,al}$、$\\dot{\\tilde{W}}_{i,cl} = \\dot{\\hat{W}}_{i,cl}$、$\\dot{\\tilde{W}}_{i,fl} = \\dot{\\hat{W}}_{i,fl}$。选取第 1 步李雅普诺夫函数：\n$$\\mathcal{V}_{i,1} = \\frac{1}{2}z_{i,1}^2 + \\frac{1}{2}\\tilde{W}_{i,a1}^T\\tilde{W}_{i,a1} + \\frac{1}{2}\\tilde{W}_{i,c1}^T\\tilde{W}_{i,c1} + \\frac{1}{2}\\tilde{W}_{i,f1}^T\\tilde{W}_{i,f1}$$\n将式 6 的 $\\hat{\\vartheta}_{i,1}$ 与式 8 的三类权值更新律代入 $\\dot{\\mathcal{V}}_{i,1}$，已知补偿项 $-\\Gamma_{i,1}$ 与 $\\xi_{i,1}\\varrho$ 抵消后可得：\n$$\\begin{aligned} \\dot{\\mathcal{V}}_{i,1} &= z_{i,1}\\left(\\Phi_{i,1}(z_{i,2} + \\chi_{i,2}) - (\\zeta_{i,1} + \\Phi_{i,1}^2)z_{i,1} - \\hat{W}_{i,f1}^T\\eta_{i,f1} - \\frac{1}{2}\\hat{W}_{i,a1}^T\\eta_{i,1} + \\hbar_{i,1}\\right) \\\\ &\\quad - \\gamma_{i,a1}\\tilde{W}_{i,a1}^T\\eta_{i,1}\\eta_{i,1}^T\\hat{W}_{i,a1} + (\\gamma_{i,a1} - \\gamma_{i,c1})\\tilde{W}_{i,a1}^T\\eta_{i,1}\\eta_{i,1}^T\\hat{W}_{i,c1} \\\\ &\\quad - \\gamma_{i,c1}\\tilde{W}_{i,c1}^T\\eta_{i,1}\\eta_{i,1}^T\\hat{W}_{i,c1} + \\tilde{W}_{i,f1}^T\\left(\\eta_{i,1}z_{i,1} - \\ell_{i,1}\\hat{W}_{i,f1}\\right) \\end{aligned}$$\n注意其中 $\\hbar_{i,1} - \\hat{W}_{i,f1}^T\\eta_{i,f1} = -\\tilde{W}_{i,f1}^T\\eta_{i,f1} + \\epsilon_{i,f1}$，当辨识更新律取对应基向量时 $-z_{i,1}\\tilde{W}_{i,f1}^T\\eta_{i,f1}$ 与 $+\\tilde{W}_{i,f1}^T\\eta_{i,f1}z_{i,1}$ 抵消，余下逼近误差项 $z_{i,1}\\epsilon_{i,f1}$。\n\n第二步，应用式 9 与式 10 放缩第 1 步各交叉项。式 9 对 $k = 1, \\dots, n$ 给出五条通用关系：\n$$\\begin{cases} -\\dfrac{z_{i,k}}{2}\\hat{W}_{i,ak}^T\\eta_{i,k} \\le \\dfrac{z_{i,k}^2}{4} + \\dfrac{1}{4}\\hat{W}_{i,ak}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ak} \\\\[8pt] \\tilde{W}_{i,ak}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ak} = \\dfrac{1}{2}\\tilde{W}_{i,ak}^T\\eta_{i,k}\\eta_{i,k}^T\\tilde{W}_{i,ak} + \\dfrac{1}{2}\\hat{W}_{i,ak}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ak} - \\dfrac{1}{2}W_{i,k}^T\\eta_{i,k}\\eta_{i,k}^T W_{i,k} \\\\[8pt] \\tilde{W}_{i,ck}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ck} = \\dfrac{1}{2}\\tilde{W}_{i,ck}^T\\eta_{i,k}\\eta_{i,k}^T\\tilde{W}_{i,ck} + \\dfrac{1}{2}\\hat{W}_{i,ck}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ck} - \\dfrac{1}{2}W_{i,k}^T\\eta_{i,k}\\eta_{i,k}^T W_{i,k} \\\\[8pt] \\tilde{W}_{i,ak}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ck} \\le \\dfrac{1}{2}\\tilde{W}_{i,ak}^T\\eta_{i,k}\\eta_{i,k}^T\\tilde{W}_{i,ak} + \\dfrac{1}{2}\\hat{W}_{i,ck}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ck} \\\\[8pt] \\tilde{W}_{i,fk}^T\\hat{W}_{i,fk} = \\dfrac{1}{2}\\tilde{W}_{i,fk}^T\\tilde{W}_{i,fk} + \\dfrac{1}{2}\\hat{W}_{i,fk}^T\\hat{W}_{i,fk} - \\dfrac{1}{2}W_{i,fk}^T W_{i,fk} \\end{cases}$$\n将前四式按系数 $-\\gamma_{i,ak}$、$-\\gamma_{i,ck}$、$+(\\gamma_{i,ak} - \\gamma_{i,ck})$ 以及 $+\\frac{1}{4}$ 相加，合并同类项：\n1. $\\tilde{W}_{i,ak}^T\\eta_{i,k}\\eta_{i,k}^T\\tilde{W}_{i,ak}$ 的总系数为 $-\\frac{\\gamma_{i,ak}}{2} + \\frac{\\gamma_{i,ak} - \\gamma_{i,ck}}{2} = -\\frac{\\gamma_{i,ck}}{2}$；\n2. $\\tilde{W}_{i,ck}^T\\eta_{i,k}\\eta_{i,k}^T\\tilde{W}_{i,ck}$ 的总系数为 $-\\frac{\\gamma_{i,ck}}{2}$；\n3. $\\hat{W}_{i,ak}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ak}$ 的总系数为 $-\\left(\\frac{\\gamma_{i,ak}}{2} - \\frac{1}{4}\\right)$，当 $\\gamma_{i,ak} \\ge \\frac{1}{2}$ 时该项非正；\n4. $\\hat{W}_{i,ck}^T\\eta_{i,k}\\eta_{i,k}^T\\hat{W}_{i,ck}$ 的总系数为 $-\\frac{\\gamma_{i,ck}}{2} + \\frac{\\gamma_{i,ak} - \\gamma_{i,ck}}{2} = -\\left(\\gamma_{i,ck} - \\frac{\\gamma_{i,ak}}{2}\\right)$，当 $\\gamma_{i,ck} \\le \\gamma_{i,ak} \\le 2\\gamma_{i,ck}$ 时该项非正；\n5. 理想权值项汇总为 $+\\frac{\\gamma_{i,ak} + \\gamma_{i,ck}}{2}W_{i,k}^T\\eta_{i,k}\\eta_{i,k}^T W_{i,k}$。\n\n第三步，代入式 10 完成第 1 步放缩式 11。式 10 给出：\n$$z_{i,1}\\epsilon_{i,f1} \\le \\frac{z_{i,1}^2}{2} + \\frac{\\epsilon_{i,f1}^2}{2}, \\quad \\Phi_{i,1}z_{i,1}z_{i,2} \\le \\frac{\\Phi_{i,1}^2}{2}z_{i,1}^2 + \\frac{1}{2}z_{i,2}^2, \\quad \\Phi_{i,1}z_{i,1}\\chi_{i,2} \\le \\frac{\\Phi_{i,1}^2}{2}z_{i,1}^2 + \\frac{1}{2}\\chi_{i,2}^2$$\n两项 $+\\frac{\\Phi_{i,1}^2}{2}z_{i,1}^2$ 之和恰好与 $-\\Phi_{i,1}^2 z_{i,1}^2$ 抵消；同时 $+\\frac{1}{4}z_{i,1}^2 + \\frac{1}{2}z_{i,1}^2 = \\frac{3}{4}z_{i,1}^2$。舍去非正的 $\\hat{W}$ 二次项后得式 11：\n$$\\begin{aligned} \\dot{\\mathcal{V}}_{i,1} &\\le -\\left(\\zeta_{i,1} - \\frac{3}{4}\\right)z_{i,1}^2 - \\frac{\\ell_{i,1}}{2}\\tilde{W}_{i,f1}^T\\tilde{W}_{i,f1} - \\frac{\\gamma_{i,c1}}{2}\\left(\\tilde{W}_{i,c1}^T\\eta_{i,1}\\eta_{i,1}^T\\tilde{W}_{i,c1}\\right) - \\frac{\\gamma_{i,c1}}{2}\\left(\\tilde{W}_{i,a1}^T\\eta_{i,1}\\eta_{i,1}^T\\tilde{W}_{i,a1}\\right) \\\\ &\\quad + \\frac{\\gamma_{i,a1} + \\gamma_{i,c1}}{2}\\left(W_{i,1}^T\\eta_{i,1}\\eta_{i,1}^T W_{i,1}\\right) + \\frac{\\epsilon_{i,f1}^2}{2} + \\frac{1}{2}z_{i,2}^2 + \\frac{1}{2}\\chi_{i,2}^2 \\end{aligned}$$\n\n第四步，递推完成第 $j$ 步对应 $2 \\le j \\le n-1$ 的证明式 18。选取递推李雅普诺夫函数：\n$$\\mathcal{V}_{i,j} = \\mathcal{V}_{i,j-1} + \\frac{1}{2}z_{i,j}^2 + \\frac{1}{2}\\tilde{W}_{i,aj}^T\\tilde{W}_{i,aj} + \\frac{1}{2}\\tilde{W}_{i,cj}^T\\tilde{W}_{i,cj} + \\frac{1}{2}\\tilde{W}_{i,fj}^T\\tilde{W}_{i,fj} + \\frac{1}{2}\\chi_{i,j}^2$$\n由一阶滤波器 $b_{i,j}\\dot{\\bar{\\vartheta}}_{i,j} + \\bar{\\vartheta}_{i,j} = \\hat{\\vartheta}_{i,j-1}$ 与 $\\chi_{i,j} = \\bar{\\vartheta}_{i,j} - \\hat{\\vartheta}_{i,j-1}$，得滤波误差动力学 $\\dot{\\chi}_{i,j} = -\\frac{1}{b_{i,j}}\\chi_{i,j} + \\alpha_{i,j}$，其中连续函数 $\\alpha_{i,j} = -\\dot{\\hat{\\vartheta}}_{i,j-1}$ 在紧集上存在正常数上界 $m_{i,j}$ 满足 $\\alpha_{i,j} \\le m_{i,j}$。对 $\\mathcal{V}_{i,j}$ 求导并代入式 15、式 16 得式 17，随后应用杨氏不等式：\n$$-\\frac{1}{2}z_{i,j}\\hat{W}_{i,aj}^T\\eta_{i,j} \\le \\frac{z_{i,j}^2}{4} + \\frac{1}{4}\\hat{W}_{i,aj}^T\\eta_{i,j}\\eta_{i,j}^T\\hat{W}_{i,aj}, \\quad \\chi_{i,j}\\alpha_{i,j} \\le \\frac{\\chi_{i,j}^2}{2} + \\frac{m_{i,j}^2}{2}, \\quad z_{i,j}\\epsilon_{i,fj} \\le \\frac{z_{i,j}^2}{2} + \\frac{\\epsilon_{i,fj}^2}{2}$$\n$$z_{i,j}z_{i,j+1} \\le \\frac{z_{i,j}^2}{2} + \\frac{z_{i,j+1}^2}{2}, \\qquad z_{i,j}\\chi_{i,j+1} \\le \\frac{z_{i,j}^2}{2} + \\frac{\\chi_{i,j+1}^2}{2}$$\n统计该步产生的 $z_{i,j}^2$ 正系数为 $\\frac{1}{4} + \\frac{1}{2} + \\frac{1}{2} + \\frac{1}{2} = \\frac{7}{4}$，而滤波误差项给出 $-(\\frac{1}{b_{i,j}} - \\frac{1}{2})\\chi_{i,j}^2 + \\frac{m_{i,j}^2}{2}$，由此得到式 18：\n$$\\begin{aligned} \\dot{\\mathcal{V}}_{i,j} &\\le \\dot{\\mathcal{V}}_{i,j-1} - \\left(\\zeta_{i,j} - \\frac{7}{4}\\right)z_{i,j}^2 - \\frac{\\ell_{i,j}}{2}\\tilde{W}_{i,fj}^T\\tilde{W}_{i,fj} - \\frac{\\gamma_{i,cj}}{2}\\left(\\tilde{W}_{i,cj}^T\\eta_{i,j}\\eta_{i,j}^T\\tilde{W}_{i,cj}\\right) \\\\ &\\quad - \\frac{\\gamma_{i,cj}}{2}\\left(\\tilde{W}_{i,aj}^T\\eta_{i,j}\\eta_{i,j}^T\\tilde{W}_{i,aj}\\right) + \\frac{\\gamma_{i,aj} + \\gamma_{i,cj}}{2}\\left(W_{i,j}^T\\eta_{i,j}\\eta_{i,j}^T W_{i,j}\\right) \\\\ &\\quad - \\left(\\frac{1}{b_{i,j}} - \\frac{1}{2}\\right)\\chi_{i,j}^2 + \\frac{m_{i,j}^2}{2} + \\frac{\\epsilon_{i,fj}^2}{2} + \\frac{z_{i,j+1}^2}{2} + \\frac{\\chi_{i,j+1}^2}{2} \\end{aligned}$$\n当把 $\\dot{\\mathcal{V}}_{i,j-1}$ 展开代入时，前一步遗留的 $+\\frac{1}{2}z_{i,j}^2$ 与 $+\\frac{1}{2}\\chi_{i,j}^2$ 分别与该步的 $-(\\zeta_{i,j} - \\frac{7}{4})z_{i,j}^2$ 和 $-(\\frac{1}{b_{i,j}} - \\frac{1}{2})\\chi_{i,j}^2$ 合并，最终演化为定理 1 中的 $-(\\zeta_{i,j} - \\frac{9}{4})z_{i,j}^2$ 和 $-(\\frac{1}{b_{i,j}} - 1)\\chi_{i,j}^2$。",
+      "keyTakeaway": "增益关系 $\\gamma_{i,ak} \\ge \\frac{1}{2}$ 与 $\\gamma_{i,ck} \\le \\gamma_{i,ak} \\le 2\\gamma_{i,ck}$ 保证估计权值正二次项完全抵消，跨步耦合项通过相邻两步叠加把系数从 $\\frac{7}{4}$、$\\frac{1}{2}$ 推升至 $\\frac{9}{4}$、$1$。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Step 1 Lyapunov Proof",
+        "verbatimQuote": "Subsequently, take such a Lyapunov function candidate as Vi,1 = 1 2z2 i,1 + 1 2 ˜W T i,a1 ˜Wi,a1 + 1 2 ˜W T i,c1 ˜Wi,c1 + 1 2 ˜W T i, f 1 ˜Wi, f 1 with ˜Wi,al = ˆWi,al −W ∗ i,l and ˜Wi,cl = ˆWi,cl −W ∗ i,l, thus ˙˜Wi,al = ˙ˆWi,al, ˙˜Wi,cl = ˙ˆWi,cl,l = 1, . . . , n.",
+        "highlightAnchors": [
+          "take such a Lyapunov function candidate",
+          "Applying Young’s inequality yields"
+        ],
+        "highlightKeywords": [
+          "Lyapunov function candidate"
+        ],
+        "image": "evidence/P18/P18-Q15.webp",
+        "fullPageImage": "pages/P18/p05.webp",
+        "highlightLines": 2
+      }
+    },
+    {
+      "id": "P18-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "完整证明第 $n$ 步的量化误差处理过程式 23 至式 27 以及定理 1 的半全局一致最终有界结论式 28 至式 29：详细展示如何应用迟滞量化器分解引理导出 $z_{i,n} s_i \\le -\\varphi z_{i,n} u_i + u_{i,\\min}^2 + \\frac{z_{i,n}^2}{4}$、如何借助中间控制器 $\\varpi_i$ 与平滑补偿项消去滤波导数并产生常值残差 $o_i$、如何汇总第 1 步至第 $n$ 步导出微分不等式与指数积分上界式 29。",
+      "answer": "基于第 $n$ 步李雅普诺夫候选函数式 23，利用引理 2 的分段界 $|s_i| \\le \\varphi |u_i| + u_{i,\\min}$、实际控制律与 $z_{i,n}$ 反号关系及杨氏不等式 $|z_{i,n}|u_{i,\\min} \\le u_{i,\\min}^2 + \\frac{1}{4}z_{i,n}^2$ 导出式 25；代入后加减 $z_{i,n}\\varpi_i$ 并取 $\\varpi_i = -\\frac{1}{2}z_{i,n} - \\dot{\\bar{\\vartheta}}_{i,n}$，配合平滑不等式 $|z_{i,n}\\varpi_i| - \\frac{z_{i,n}^2\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}} < o_i$ 与式 11、式 18 汇总得 $\\dot{\\mathcal{V}}_{i,n} \\le -\\mathcal{A}_1\\mathcal{V}_{i,n} + \\mathcal{A}_2$；在 $[0, t]$ 上积分给出 $\\mathcal{V}_{i,n}(t) \\le \\mathcal{V}_{i,n}(0)e^{-\\mathcal{A}_1 t} + \\frac{\\mathcal{A}_2}{\\mathcal{A}_1}(1 - e^{-\\mathcal{A}_1 t}) \\le \\mathcal{V}_{i,n}(0) + \\frac{\\mathcal{A}_2}{\\mathcal{A}_1}$，从而证得全部闭环信号半全局一致最终有界。",
+      "explanation": "第一步，构造第 $n$ 步总李雅普诺夫候选函数式 23 并求导。定义：\n$$\\mathcal{V}_{i,n} = \\mathcal{V}_{i,n-1} + \\frac{1}{2}z_{i,n}^2 + \\frac{1}{2}\\tilde{W}_{i,an}^T\\tilde{W}_{i,an} + \\frac{1}{2}\\tilde{W}_{i,cn}^T\\tilde{W}_{i,cn} + \\frac{1}{2}\\tilde{W}_{i,fn}^T\\tilde{W}_{i,fn} + \\frac{1}{2}\\chi_{i,n}^2$$\n沿第 $n$ 步动力学 $\\dot{z}_{i,n} = Q(u_i) + f_{i,n}(\\bar{\\varsigma}_{i,n}) + \\Delta_{i,n}(\\bar{y}) - \\dot{\\bar{\\vartheta}}_{i,n}$ 与权值律式 22 求导，得到式 24：\n$$\\begin{aligned} \\dot{\\mathcal{V}}_{i,n} &= \\dot{\\mathcal{V}}_{i,n-1} + z_{i,n}\\left(Q(u_i) + \\hbar_{i,n} - \\dot{\\bar{\\vartheta}}_{i,n}\\right) - \\gamma_{i,cn}\\tilde{W}_{i,cn}^T\\eta_{i,n}\\eta_{i,n}^T\\hat{W}_{i,cn} - \\gamma_{i,an}\\tilde{W}_{i,an}^T\\eta_{i,n}\\eta_{i,n}^T\\hat{W}_{i,an} \\\\ &\\quad + (\\gamma_{i,an} - \\gamma_{i,cn})\\tilde{W}_{i,an}^T\\eta_{i,n}\\eta_{i,n}^T\\hat{W}_{i,cn} + \\tilde{W}_{i,fn}^T\\left(\\eta_{i,n}z_{i,n} - \\ell_{i,n}\\hat{W}_{i,fn}\\right) + \\chi_{i,n}\\dot{\\chi}_{i,n} \\end{aligned}$$\n其中 $\\dot{\\chi}_{i,n} = -\\frac{1}{b_{i,n}}\\chi_{i,n} + \\alpha_{i,n}$ 且 $\\alpha_{i,n} \\le m_{i,n}$。\n\n第二步，应用迟滞量化分解引理推导式 25。根据第 4 页引理 2，尽管原文第 7 页在式 25 前误写为引用引理 1，实质使用的是引理 2 的分解 $Q(u_i) = u_i + s_i$，且在 $|u_i| \\ge u_{i,\\min}$ 时 $|s_i| \\le \\varphi |u_i|$、在 $|u_i| \\le u_{i,\\min}$ 时 $|s_i| \\le u_{i,\\min}$，合并两种区间恒有 $|s_i| \\le \\varphi |u_i| + u_{i,\\min}$。两端同乘 $|z_{i,n}|$ 得：\n$$z_{i,n} s_i \\le |z_{i,n}||s_i| \\le \\varphi |z_{i,n} u_i| + |z_{i,n}| u_{i,\\min}$$\n在负反馈最优控制律作用下控制量与误差反号，满足 $z_{i,n} u_i \\le 0$，因此 $|z_{i,n} u_i| = -z_{i,n} u_i$；同时对第二项应用杨氏不等式 $|z_{i,n}| u_{i,\\min} = 2\\cdot\\frac{|z_{i,n}|}{2}\\cdot u_{i,\\min} \\le \\frac{z_{i,n}^2}{4} + u_{i,\\min}^2$，即证得式 25：\n$$z_{i,n} s_i \\le -\\varphi z_{i,n} u_i + u_{i,\\min}^2 + \\frac{z_{i,n}^2}{4}$$\n由此 $z_{i,n} Q(u_i) = z_{i,n} u_i + z_{i,n} s_i \\le (1 - \\varphi)z_{i,n} u_i + u_{i,\\min}^2 + \\frac{z_{i,n}^2}{4}$。\n\n第三步，引入中间虚拟控制器式 27 与平滑补偿消元。将上式与 $\\chi_{i,n}\\alpha_{i,n} \\le \\frac{\\chi_{i,n}^2}{2} + \\frac{m_{i,n}^2}{2}$ 代入式 24，并在右侧加减中间控制器耦合项 $z_{i,n}\\varpi_i$，得到式 26：\n$$\\begin{aligned} \\dot{\\mathcal{V}}_{i,n} &\\le \\dot{\\mathcal{V}}_{i,n-1} + (1 - \\varphi)z_{i,n} u_i + u_{i,\\min}^2 + z_{i,n}\\varpi_i + z_{i,n}\\left(-\\varpi_i + \\hbar_{i,n} - \\dot{\\bar{\\vartheta}}_{i,n}\\right) \\\\ &\\quad - \\gamma_{i,cn}\\tilde{W}_{i,cn}^T\\eta_{i,n}\\eta_{i,n}^T\\hat{W}_{i,cn} - \\gamma_{i,an}\\tilde{W}_{i,an}^T\\eta_{i,n}\\eta_{i,n}^T\\hat{W}_{i,an} + (\\gamma_{i,an} - \\gamma_{i,cn})\\tilde{W}_{i,an}^T\\eta_{i,n}\\eta_{i,n}^T\\hat{W}_{i,cn} \\\\ &\\quad + \\tilde{W}_{i,fn}^T\\left(\\eta_{i,n}z_{i,n} - \\ell_{i,n}\\hat{W}_{i,fn}\\right) - \\left(\\frac{1}{b_{i,n}} - \\frac{1}{2}\\right)\\chi_{i,n}^2 + \\frac{z_{i,n}^2}{4} + \\frac{m_{i,n}^2}{2} \\end{aligned}$$\n代入式 27 的 $\\varpi_i = -\\frac{1}{2}z_{i,n} - \\dot{\\bar{\\vartheta}}_{i,n}$，可见 $-\\varpi_i - \\dot{\\bar{\\vartheta}}_{i,n} = \\frac{1}{2}z_{i,n}$，即 $z_{i,n}(-\\varpi_i - \\dot{\\bar{\\vartheta}}_{i,n}) = \\frac{1}{2}z_{i,n}^2$，滤波器导数 $-\\dot{\\bar{\\vartheta}}_{i,n}$ 被精确消去。再将式 21 实际控制律 $\\hat{u}_i$ 代入 $(1 - \\varphi)z_{i,n}\\hat{u}_i$，因子 $(1 - \\varphi)$ 与 $\\frac{1}{1-\\varphi}$ 相消，得到：\n$$(1 - \\varphi)z_{i,n}\\hat{u}_i = -\\zeta_{i,n}z_{i,n}^2 - \\frac{z_{i,n}^2\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}} - \\frac{1}{2}z_{i,n}\\hat{W}_{i,an}^T\\eta_{i,n} - z_{i,n}\\hat{W}_{i,fn}^T\\eta_{i,fn}$$\n对 $z_{i,n}\\varpi_i$ 与平滑补偿项联用标量不等式，令 $a = z_{i,n}\\varpi_i$ 且 $o_i > 0$：\n$$z_{i,n}\\varpi_i - \\frac{z_{i,n}^2\\varpi_i^2}{\\sqrt{z_{i,n}^2\\varpi_i^2 + o_i^2}} \\le |a| - \\frac{a^2}{\\sqrt{a^2 + o_i^2}} = \\frac{|a| o_i^2}{\\sqrt{a^2 + o_i^2}\\left(|a| + \\sqrt{a^2 + o_i^2}\\right)} < o_i$$\n此外由第 7 页杨氏不等式，$-\\frac{1}{2}z_{i,n}\\hat{W}_{i,an}^T\\eta_{i,n} \\le \\frac{1}{4}z_{i,n}^2 + \\frac{1}{4}\\hat{W}_{i,an}^T\\eta_{i,n}\\eta_{i,n}^T\\hat{W}_{i,an}$ 与 $z_{i,n}\\epsilon_{i,fn} \\le \\frac{1}{2}z_{i,n}^2 + \\frac{1}{2}\\epsilon_{i,fn}^2$，加上前一步传来的 $+\\frac{1}{2}z_{i,n}^2$，第 $n$ 阶误差正系数之和为 $\\frac{1}{4} + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{2} + \\frac{1}{2} = 2 < \\frac{9}{4}$，故可统一放缩为 $-(\\zeta_{i,n} - \\frac{9}{4})z_{i,n}^2$。\n\n第四步，汇总所有子步并积分证明 SGUUB，对应式 28 与式 29。将式 11 与式 18 递归代入式 26，合并所有 $h = 1, \\dots, n$ 项，得式 28：\n$$\\begin{aligned} \\dot{\\mathcal{V}}_{i,n} &\\le -\\left(\\zeta_{i,1} - \\frac{3}{4}\\right)z_{i,1}^2 - \\sum_{h=2}^{n}\\left(\\zeta_{i,h} - \\frac{9}{4}\\right)z_{i,h}^2 - \\sum_{h=1}^{n}\\frac{\\ell_{i,h}}{2}\\tilde{W}_{i,fh}^T\\tilde{W}_{i,fh} \\\\ &\\quad - \\sum_{h=1}^{n}\\frac{\\gamma_{i,ch}}{2}\\left(\\tilde{W}_{i,ch}^T\\eta_{i,h}\\eta_{i,h}^T\\tilde{W}_{i,ch} + \\tilde{W}_{i,ah}^T\\eta_{i,h}\\eta_{i,h}^T\\tilde{W}_{i,ah}\\right) - \\sum_{h=2}^{n}\\left(\\frac{1}{b_{i,h}} - 1\\right)\\chi_{i,h}^2 + \\mathcal{A}_2 \\\\ &\\le -\\mathcal{A}_1\\mathcal{V}_{i,n} + \\mathcal{A}_2 \\end{aligned}$$\n其中需要指出原文式 28 末行排版漏印了 $\\mathcal{A}_1$ 前的负号，但紧随其后的积分式 29 明确按 $-\\mathcal{A}_1\\mathcal{V}_{i,n} + \\mathcal{A}_2$ 积分；衰减率参数 $\\mathcal{A}_1 > 0$ 由各项正定阻尼系数下界共同确定，要求 $\\zeta_{i,1} > \\frac{3}{4}$、$\\zeta_{i,h} > \\frac{9}{4}$、$0 < b_{i,h} < 1$、$\\ell_{i,h} > 0$ 与 $\\gamma_{i,ch} > 0$；常值上界为：\n$$\\mathcal{A}_2 = \\sum_{h=1}^{n}\\frac{\\gamma_{i,ah} + \\gamma_{i,ch}}{2}\\left(W_{i,h}^T\\eta_{i,h}\\eta_{i,h}^T W_{i,h}\\right) + \\sum_{h=2}^{n}\\frac{m_{i,h}^2}{2} + \\sum_{h=1}^{n}\\frac{\\epsilon_{i,fh}^2}{2} + o_i + u_{i,\\min}^2$$\n将 $\\dot{\\mathcal{V}}_{i,n} \\le -\\mathcal{A}_1\\mathcal{V}_{i,n} + \\mathcal{A}_2$ 两端同乘 $e^{\\mathcal{A}_1 t}$ 并在 $[0, t]$ 上积分，即得式 29：\n$$\\mathcal{V}_{i,n}(t) \\le \\mathcal{V}_{i,n}(0)e^{-\\mathcal{A}_1 t} + \\frac{\\mathcal{A}_2}{\\mathcal{A}_1}\\left(1 - e^{-\\mathcal{A}_1 t}\\right) \\le \\mathcal{V}_{i,n}(0) + \\frac{\\mathcal{A}_2}{\\mathcal{A}_1}$$\n由此 $\\mathcal{V}_{i,n}(t)$ 对所有 $t \\ge 0$ 一致有界，继而推知转换误差 $z_{i,1}, \\dots, z_{i,n}$、障碍变量 $\\sigma_{i,1}$、三类权值误差 $\\tilde{W}_{i,fh}, \\tilde{W}_{i,ch}, \\tilde{W}_{i,ah}$ 以及滤波误差 $\\chi_{i,j}$ 均有界；进而所有估计权值、虚拟控制器、实际控制器 $\\hat{u}_i$、量化输入 $Q(u_i)$ 与系统状态 $\\varsigma_{i,j}$ 均为半全局一致最终有界，满足定义 1。",
+      "keyTakeaway": "第 $n$ 步证明的三把关键工具是引理 2 的扇区-死区线性包络、中间控制器 $\\varpi_i$ 消去滤波导数以及平滑不等式把非光滑项压入正常数 $o_i$，最终汇入标准指数衰减界式 29。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-B · Theorem 1 SGUUB Proof",
+        "verbatimQuote": "Integrating (28) over [0, t], we get Vi,n ≤Vi,n (0) e−A1t + A2 A1 1 −e−A1t ≤Vi,n (0) + A2 A1 . (29) As a result, it clearly knows that Vi,n is bounded, then the signals σi,1, zi,2, zi,3, zi,4, ˜Wi,h, ˜Wi,ch, ˜4i,ah are all bounded. Based on [33], it can be concluded that χi, j is also bounded. As a consequence, all signals of the closed-loop system are bounded.",
+        "highlightAnchors": [
+          "As a result, it clearly knows",
+          "it can be concluded that",
+          "all signals of the closed-loop system are bounded"
+        ],
+        "highlightKeywords": [
+          "Vi,n is bounded",
+          "all signals of the closed-loop system are bounded"
+        ],
+        "image": "evidence/P18/P18-Q16.webp",
+        "fullPageImage": "pages/P18/p07.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P18-Q17",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "完整证明定理 1 的第 2 条与第 3 条结论：从李雅普诺夫函数 $\\mathcal{V}_{i,n}$ 有界出发，分步推导如何在 $[0, T_1) \\cup [T_2, +\\infty)$ 与 $[T_1, T_2)$ 两种时间区间内分别实现无约束与严格桥孔输出约束；再由式 2 的正切-反正切逆映射导出预设时间性能界，严格阐明附加参数条件 $\\tan(\\iota_3) > \\frac{\\tau_1}{\\mu}$ 与 $\\tan(\\iota_3) > \\frac{\\tau_2}{\\mu}$ 如何从理论上消除输出约束与预设时间性能约束之间的范围冲突。",
+      "answer": "由 $\\mathcal{V}_{i,n}$ 有界得 $z_{i,1}$ 与 $\\sigma_{i,1}$ 均有界。一方面，障碍函数 $\\sigma_{i,1} = \\frac{\\tau_1\\tau_2 e_{i,1}}{(\\tau_1+\\varrho_{i,1})(\\tau_2-\\varrho_{i,1})}$ 有界要求 $-\\tau_1 < \\varrho_{i,1} < \\tau_2$，即 $-\\frac{\\tau_1}{\\mu} < e_{i,1} < \\frac{\\tau_2}{\\mu}$；结合参考轨迹界 $\\underline{\\varsigma}_i \\le \\varsigma_{i,r} \\le \\bar{\\varsigma}_i$ 得 $-\\frac{\\tau_1}{\\mu} + \\underline{\\varsigma}_i < \\varsigma_{i,1} < \\frac{\\tau_2}{\\mu} + \\bar{\\varsigma}_i$，因此在 $t \\in [0, T_1) \\cup [T_2, +\\infty)$ 且 $\\mu \\to 0^+$ 时为无约束，在 $t \\in [T_1, T_2)$ 且 $\\mu = 1$ 时严格满足 $-\\tau_1 + \\underline{\\varsigma}_i < \\varsigma_{i,1} < \\tau_2 + \\bar{\\varsigma}_i$。另一方面，由式 2 逆推得 $-\\frac{\\pi}{2} < \\frac{\\pi\\arctan(\\sigma_{i,1})}{2\\omega} < \\frac{\\pi}{2}$，从而对 $t \\ge T$ 有 $-\\tan(\\iota_3) < \\sigma_{i,1} < \\tan(\\iota_3)$；配合附加参数条件 $\\tan(\\iota_3) > \\frac{\\tau_1}{\\mu}$ 与 $\\tan(\\iota_3) > \\frac{\\tau_2}{\\mu}$，最终严格保证对所有 $t \\ge T$ 满足 $-\\tan(\\iota_3) < e_{i,1} < \\tan(\\iota_3)$。",
+      "explanation": "第一步，由 $\\mathcal{V}_{i,n}$ 有界导出转换误差 $z_{i,1}$ 与障碍变量 $\\sigma_{i,1}$ 的有界性。由定理 1 第一部分的式 29 可知 $\\mathcal{V}_{i,n}(t) \\le \\mathcal{V}_{i,n}(0) + \\frac{\\mathcal{A}_2}{\\mathcal{A}_1} < \\infty$，而 $\\frac{1}{2}z_{i,1}^2 \\le \\mathcal{V}_{i,n}(t)$，故转换变量 $z_{i,1}(t) = \\tan\\!\\left(\\frac{\\pi\\arctan(\\sigma_{i,1})}{2\\omega}\\right)$ 在全部时间 $t \\ge 0$ 上一致有界。由于正切函数 $\\tan(\\theta)$ 仅在 $\\theta \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$ 上有限，且初值位于可行区间内，由连续性必有：\n$$-\\frac{\\pi}{2} < \\frac{\\pi\\arctan(\\sigma_{i,1})}{2\\omega(t)} < \\frac{\\pi}{2}$$\n两端同乘 $\\frac{2\\omega(t)}{\\pi} > 0$ 得 $-\\omega(t) < \\arctan(\\sigma_{i,1}) < \\omega(t)$，取正切即得 $\\sigma_{i,1}$ 的一致时变包络：\n$$-\\tan(\\omega(t)) < \\sigma_{i,1}(t) < \\tan(\\omega(t)), \\qquad \\forall t \\ge 0$$\n特别是当 $\\omega(t) \\in (0, \\frac{\\pi}{2})$ 或其稳态值有界时，$\\sigma_{i,1}(t)$ 严格有界。\n\n第二步，证明桥孔输出约束不被违背，即定理 1 结论 3。回顾定义 2 中的非对称障碍函数：\n$$\\sigma_{i,1} = \\frac{\\tau_1\\tau_2 e_{i,1}}{(\\tau_1 + \\varrho_{i,1})(\\tau_2 - \\varrho_{i,1})}, \\qquad \\varrho_{i,1} = \\mu(t) e_{i,1}$$\n当 $\\varrho_{i,1} \\to -\\tau_1^+$ 或 $\\varrho_{i,1} \\to \\tau_2^-$ 时，分母趋于 $0$ 而分子有限，导致 $|\\sigma_{i,1}| \\to +\\infty$。既然第一步已证 $\\sigma_{i,1}(t)$ 在所有时刻保持有界，且初始状态满足 $-\\tau_1(0) < \\varrho_{i,1}(0) < \\tau_2(0)$，则加权误差不会触及或穿越分母零点，必然恒满足：\n$$-\\tau_1 < \\varrho_{i,1} < \\tau_2 \\quad \\Longleftrightarrow \\quad -\\frac{\\tau_1}{\\mu} < e_{i,1} < \\frac{\\tau_2}{\\mu}$$\n已知参考轨迹 $\\varsigma_{i,r}$ 及其一阶导数 $\\dot{\\varsigma}_{i,r}$ 均已知、连续且有界，记其上下界为 $\\underline{\\varsigma}_i \\le \\varsigma_{i,r}(t) \\le \\bar{\\varsigma}_i$。将 $e_{i,1} = \\varsigma_{i,1} - \\varsigma_{i,r}$ 代入上式，立得系统输出 $\\varsigma_{i,1}$ 的时变区间：\n$$-\\frac{\\tau_1}{\\mu} + \\underline{\\varsigma}_i < \\varsigma_{i,1} < \\frac{\\tau_2}{\\mu} + \\bar{\\varsigma}_i$$\n分两种时间段讨论桥孔约束函数 $\\mu(t)$ 的作用：\n1. 在 $t \\in [0, T_1)$ 或 $t \\in [T_2, +\\infty)$ 上，随着 $\\mu(t) \\to 0^+$，不等式左端趋向 $-\\infty$、右端趋向 $+\\infty$，输出满足 $-\\infty < \\varsigma_{i,1} < +\\infty$，处于无约束状态；\n2. 在 $T_1 \\le t < T_2$ 上，由定义 2 恒有 $\\mu(t) = 1$，不等式收缩为：\n$$-\\tau_1 + \\underline{\\varsigma}_i < \\varsigma_{i,1} < \\tau_2 + \\bar{\\varsigma}_i$$\n输出严格被限定在预设非对称通道之内，证明输出约束不被违背。\n\n第三步，证明预设时间性能约束并揭示化解约束冲突的数学机理，即定理 1 结论 2。由定义 3 可知，当 $t \\ge T$ 时预设时间函数满足 $\\omega(t) \\equiv \\iota_3$，代入第一步所得包络有：\n$$-\\tan(\\iota_3) < \\sigma_{i,1} < \\tan(\\iota_3) \\quad \\Longleftrightarrow \\quad -\\tan(\\iota_3) < \\frac{\\tau_1\\tau_2 e_{i,1}}{(\\tau_1 + \\varrho_{i,1})(\\tau_2 - \\varrho_{i,1})} < \\tan(\\iota_3)$$\n此处体现了桥孔约束与预设时间性能约束的核心矛盾：第一重约束给出的是关于原始误差 $e_{i,1}$ 的区间 $-\\frac{\\tau_1}{\\mu} < e_{i,1} < \\frac{\\tau_2}{\\mu}$，而第二重约束直接限定的是非线性映射后的障碍变量 $\\sigma_{i,1} \\in (-\\tan(\\iota_3), \\tan(\\iota_3))$，若不对参数 $\\iota_3$ 与 $\\tau_1, \\tau_2, \\mu$ 施加匹配条件，两组区间之间无法直接推出 $e_{i,1}$ 落在目标预设时间区域 $(-\\tan(\\iota_3), \\tan(\\iota_3))$ 内，甚至在 $\\sigma_{i,1}$ 映射扭曲下产生范围冲突。为此，论文在定义 3 与第 7 页证明中引入附加参数条件：\n$$\\tan(\\iota_3) > \\frac{\\tau_1}{\\mu}, \\qquad \\tan(\\iota_3) > \\frac{\\tau_2}{\\mu}$$\n结合第二步已证的 $-\\frac{\\tau_1}{\\mu} < e_{i,1} < \\frac{\\tau_2}{\\mu}$，立即建立链式放缩：\n$$-\\tan(\\iota_3) < -\\frac{\\tau_1}{\\mu} < e_{i,1} < \\frac{\\tau_2}{\\mu} < \\tan(\\iota_3), \\qquad \\forall t \\ge T$$\n同理在瞬态过程 $t \\in (0, T)$ 内，因 $\\omega(t)$ 单调非增满足 $\\omega(t) \\ge \\iota_3$，同样保持 $|e_{i,1}(t)| < \\tan(\\omega(t))$。综上，跟踪误差在预设时间 $T$ 内严格收敛并保持于目标区域 $(-\\tan(\\iota_3), \\tan(\\iota_3))$，同时输出严格满足桥孔约束，从理论上彻底化解了双重约束的范围冲突。",
+      "keyTakeaway": "附加参数条件 $\\tan(\\iota_3) > \\tau_1/\\mu$ 与 $\\tan(\\iota_3) > \\tau_2/\\mu$ 将桥孔输出约束区间严格嵌套进预设时间性能区间内部，形成 $-\\tan(\\iota_3) < -\\frac{\\tau_1}{\\mu} < e_{i,1} < \\frac{\\tau_2}{\\mu} < \\tan(\\iota_3)$ 的无冲突包容链。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-B · Constraint & Prescribed-Time Proof",
+        "verbatimQuote": "Subsequently, −(τ1/µ)+ ςi < ςi,1 < (τ2/µ) + ςi can be obtained. If t ∈[0, T1) or t ∈[T2, +∞), the system output will satisfy −∞< ςi,1 < ∞ as µ →0+. It is clearly evident that there is no constraint in this case. However, in the event that T1 ≤t < T2, it can yield −τ1 + ςi < ςi,1 < τ2 + ςi. This is when the output signal is constrained. Hence, the output of system (1) reaches the constrained goal. From (2), we can get −(π/2) < (π arctan(σi,1))/(2ω) < (π/2), that is to say, for t ≥T , −tan(ι3) < σi,1 < tan(ι3) can be satisfied.",
+        "highlightAnchors": [
+          "system output will satisfy",
+          "clearly evident that there is no constraint",
+          "Hence, the output of system"
+        ],
+        "highlightKeywords": [
+          "no constraint in this case",
+          "output signal is constrained",
+          "reaches the constrained goal"
+        ],
+        "image": "evidence/P18/P18-Q17.webp",
+        "fullPageImage": "pages/P18/p07.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P18-Q18",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 IV 节算例 1 的双子系统二阶非线性互联数值仿真式 30 与式 31 及图 4 至图 11 中，关于仿真模型参数与实验现象的描述，下列哪一项准确符合原文？",
+      "options": [
+        {
+          "key": "A",
+          "text": "桥孔约束切换时刻设为 $T_1 = 5$、$T_2 = 25$，过渡参数 $\\lambda_1 = \\lambda_2 = 0.1$、$n = 2$，约束曲线为 $\\tau_1 = 0.01\\sin(2t) + 0.32$ 与 $\\tau_2 = -0.01\\sin(2t) - 0.32$，预设时间设为 $T = 10$；图 4、图 5、图 6 依次验证持续约束、无约束和间歇约束三种跟踪效果，图 7 展示了量化控制信号 $Q(u_1), Q(u_2)$ 呈阶梯状逼近连续信号 $\\hat{u}_1, \\hat{u}_2$，图 8 证实跟踪误差在 $T = 10$ 之前收敛于漏斗区域内"
+        },
+        {
+          "key": "B",
+          "text": "算例 1 包含四个三阶子系统且预设时间为 $T = 25$，在 $t \\in [5, 25]$ 区间内输出 $\\varsigma_{1,1}$ 完全不受约束而在 $t > 25$ 后被压入 $[-0.32, +0.32]$"
+        },
+        {
+          "key": "C",
+          "text": "算例 1 中两个子系统的互联项均严格设为 0，即 $\\Delta_{1,1} = \\Delta_{1,2} = \\Delta_{2,1} = \\Delta_{2,2} = 0$，且不启用迟滞量化器"
+        },
+        {
+          "key": "D",
+          "text": "图 10 与图 11 显示辨识器与执行-评判模糊权值范数在仿真期间持续单调增长并趋于无穷，仅在 $t = 40$ 截断时保持有限"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 7 至第 9 页算例 1 构建了两个二阶互联非线性子系统式 30 与式 31，其非线性与互联项为 $f_{1,1}(\\varsigma_{1,1}) = -\\varsigma_{1,1}$、$f_{1,2}(\\bar{\\varsigma}_{1,2}) = \\sin(\\varsigma_{1,1} + \\varsigma_{1,2}^2)$、$f_{2,1}(\\varsigma_{2,1}) = \\varsigma_{2,1}\\sin(\\varsigma_{2,1})$、$f_{2,2}(\\bar{\\varsigma}_{2,2}) = \\sin(\\varsigma_{2,1}^2 + \\varsigma_{2,2}^2)$、$\\Delta_{1,1}(\\bar{y}) = \\varsigma_{1,2}$、$\\Delta_{1,2}(\\bar{y}) = 0.1\\varsigma_{1,1} + 0.1\\varsigma_{1,2}^2$、$\\Delta_{2,1}(\\bar{y}) = 0$、$\\Delta_{2,2}(\\bar{y}) = 0.1\\varsigma_{1,1}\\varsigma_{2,1}$。输出约束参数选为 $T_1 = 5$、$T_2 = 25$、$\\lambda_1 = \\lambda_2 = 0.1$、$n = 2$，约束曲线为 $\\tau_1 = 0.01\\sin(2t) + 0.32$、$\\tau_2 = -0.01\\sin(2t) - 0.32$，预设时间为 $T = 10$，量化死区为 $u_{\\min} = 1$、$\\varphi = 0.1$。图 4 展示持续约束下 $\\varsigma_{1,1}$ 严格处于 $[\\tau_2, \\tau_1]$ 内；图 5 展示无约束下 $\\varsigma_{2,1}$ 精确跟踪 $\\varsigma_{2,r} = 0.2\\sin(t - 0.122)$；图 6 展示间歇约束下 $\\varsigma_{1,1}$ 在 $t \\in [0, 5)$ 与 $(25, 40]$ 自由跟踪大振幅参考信号，在 $t \\in [5, 25]$ 严格收缩至约束带内；图 7 的局部放大窗清晰显示离散阶梯信号 $Q(u_1), Q(u_2)$ 跟随未量化信号 $\\hat{u}_1, \\hat{u}_2$；图 8 验证 $e_1, e_2$ 远在 $T = 10$ 之前收敛于漏斗内；图 9、图 10、图 11 分别表明代价函数衰减以及辨识器与执行-评判权值范数平滑收敛于有界稳态值。选项 B、C、D 均与原文设定和曲线结果相违背。",
+      "keyTakeaway": "算例 1 用图 4 至图 11 完整验证了桥孔三工况切换、阶梯迟滞量化、$T = 10$ 预设时间误差收敛、代价下降以及三类模糊权值范数收敛。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV · Example 1 Parameters & Results",
+        "verbatimQuote": "The relevant parameters in the output constraint function are selected as T1 = 5, T2 = 25, λ1 = λ2 = 0.1, and n = 2. Then, the constraint boundaries of the system output are τ1 = 0.01 sin(2t) + 0.32, τ2 = −0.01 sin(2t) −0.32. The desired trajectories are chosen as ς1,r = 0.5(tanh(5(t − T1)) + tanh(5(t −T2))) sin(t) + 0.3 cos(t), ς2,r = 0.2 sin (t −0.122).",
+        "highlightAnchors": [
+          "relevant parameters in the output constraint",
+          "constraint boundaries of the system output",
+          "desired trajectories are chosen as"
+        ],
+        "highlightKeywords": [
+          "T1 = 5, T2 = 25",
+          "τ1 = 0.01 sin(2t) + 0.32",
+          "desired trajectories"
+        ],
+        "image": "evidence/P18/P18-Q18.webp",
+        "fullPageImage": "pages/P18/p08.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P18-Q19",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "详述第 IV 节算例 2 中弹簧连接双倒立摆实际物理系统的建模与实验验证：写出状态变量定义、动力学方程组式 32 与式 33、表 1 中的全部九项物理参数及 $b < l$ 的物理含义，说明控制器与预设时间函数的参数配置，并结合图 13 至图 20 定量分析该物理系统在三种约束工况下的跟踪性能、量化控制特性、权值范数收敛以及代价函数变化规律。",
+      "answer": "算例 2 以两倒立摆偏离竖直方向的角位移和角速度 $\\varsigma_{1,1}=\\theta_1, \\varsigma_{1,2}=\\dot{\\theta}_1, \\varsigma_{2,1}=\\theta_2, \\varsigma_{2,2}=\\dot{\\theta}_2$ 为状态，建立带弹簧弹性耦合与迟滞量化力矩输入的四维动力学式 32 与式 33；表 1 给出 $m_1=2\\text{ kg}, m_2=2.5\\text{ kg}, J_1=0.5, J_2=0.625, r=0.5\\text{ m}, l=0.5\\text{ m}, k=100\\text{ N/m}, b=0.4\\text{ m}, g=9.81\\text{ m/s}^2$，由于铰链间距 $b=0.4\\text{ m}$ 小于弹簧原长 $l=0.5\\text{ m}$，两摆在竖直位置时受弹簧压缩而相互排斥。控制器取 $\\zeta_{1,1}=\\zeta_{1,2}=300, \\zeta_{2,1}=200, \\zeta_{2,2}=800, o_1=o_2=1, \\varphi=0.1, u_{\\min}=1, T=10$，图 13 至图 20 表明双倒立摆在持续约束、无约束和间歇约束下均精确跟踪参考信号，误差在 $T=10$ 内满足预设时间约束，量化力矩呈阶梯状跟踪连续信号，全部权值范数快速稳定有界，代价函数呈现有界周期波动。",
+      "explanation": "第一步，写出弹簧连接双倒立摆的物理模型式 32 与式 33。如图 12 所示，两根长度为 $r$ 的倒立摆底端铰接于相距 $b$ 的支座上，两摆中点即距顶端 $r/2$ 处由刚度为 $k$、原长为 $l$ 的弹簧相连。令 $\\varsigma_{1,1} = \\theta_1$、$\\varsigma_{1,2} = \\dot{\\theta}_1$、$\\varsigma_{2,1} = \\theta_2$、$\\varsigma_{2,2} = \\dot{\\theta}_2$，其中 $\\theta_1, \\theta_2$ 为两摆偏离竖直方向的角位移，两子系统动力学模型如下：\n$$\\begin{cases} \\dot{\\varsigma}_{1,1} = \\varsigma_{1,2} \\\\ \\dot{\\varsigma}_{1,2} = \\dfrac{Q(u_1)}{J_1} + \\left(\\dfrac{m_1 g r}{J_1} - \\dfrac{k r^2}{4 J_1}\\right)\\sin(\\varsigma_{1,1}) + \\dfrac{k r}{2 J_1}(l - b) + \\dfrac{k r^2}{4 J_1}\\sin(\\varsigma_{2,1}) \\end{cases}$$\n$$\\begin{cases} \\dot{\\varsigma}_{2,1} = \\varsigma_{2,2} \\\\ \\dot{\\varsigma}_{2,2} = \\dfrac{Q(u_2)}{J_2} + \\left(\\dfrac{m_2 g r}{J_2} - \\dfrac{k r^2}{4 J_2}\\right)\\sin(\\varsigma_{2,1}) + \\dfrac{k r}{2 J_2}(l - b) + \\dfrac{k r^2}{4 J_2}\\sin(\\varsigma_{1,2}) \\end{cases}$$\n注记原文式 33 末项印刷写作 $\\frac{k r^2}{4 J_2}\\sin(\\varsigma_{1,2})$，物理对称互联对应另一摆的角位移耦合项。\n\n第二步，列出表 1 全部九项物理参数并解释 $b < l$ 的力学含义。原文第 9 页表 1 给出的完整物理参数为：\n1. 摆端质量：$m_1 = 2\\ \\mathrm{kg}$，$m_2 = 2.5\\ \\mathrm{kg}$；\n2. 转动惯量：$J_1 = 0.5$，$J_2 = 0.625$，注记原表印刷单位写作 $\\mathrm{m}$，标准物理单位为 $\\mathrm{kg\\cdot m^2}$；\n3. 摆杆高度：$r = 0.5\\ \\mathrm{m}$；\n4. 弹簧原长：$l = 0.5\\ \\mathrm{m}$；\n5. 弹簧刚度系数：$k = 100\\ \\mathrm{N/m}$；\n6. 两摆铰链间距：$b = 0.4\\ \\mathrm{m}$；\n7. 重力加速度：$g = 9.81\\ \\mathrm{m/s^2}$。\n因 $b = 0.4\\ \\mathrm{m} < l = 0.5\\ \\mathrm{m}$，当两倒立摆同时处于竖直位置 $\\theta_1 = \\theta_2 = 0$ 时弹簧处于压缩状态，产生正值常偏移力矩项 $\\frac{k r}{2 J_i}(l - b) > 0$，使两倒立摆相互排斥，增加了平衡与跟踪控制难度。\n\n第三步，汇总算例 2 的参考轨迹、控制器与初值配置。期望轨迹沿用 $\\varsigma_{1,r} = 0.5(\\tanh(5(t - T_1)) + \\tanh(5(t - T_2)))\\sin(t) + 0.3\\cos(t)$ 与 $\\varsigma_{2,r} = 0.2\\sin(t - 0.122)$。控制器增益为：$\\gamma_{1,a1} = \\gamma_{1,c1} = 4$、$\\gamma_{1,a2} = \\gamma_{1,c2} = 1$、$\\gamma_{2,a1} = \\gamma_{2,c1} = 2$、$\\gamma_{2,a2} = \\gamma_{2,c2} = 1$；滤波器时间常数 $b_{1,2} = 10$、$b_{2,2} = 0.8$；辨识泄漏增益 $\\ell_{1,1} = \\ell_{1,2} = 10$、$\\ell_{2,1} = \\ell_{2,2} = 1$；反馈增益 $\\zeta_{1,1} = 300$、$\\zeta_{1,2} = 300$、$\\zeta_{2,1} = 200$、$\\zeta_{2,2} = 800$；平滑与量化参数 $o_1 = o_2 = 1$、$\\varphi = 0.1$、$\\epsilon = 0.5$、$u_{\\min} = 1$；预设时间函数参数 $\\alpha = 0.8$、$\\iota_1 = 1.6$、$\\iota_2 = 0.2$、稳态精度参数 $3.5$ 及预设时间 $T = 10$。初始状态为 $\\varsigma_{1,1}(0) = 0.3$，其余状态初值均为 $0$；执行与评判权值初值为 $\\hat{W}_{1,a1}(0) = \\hat{W}_{1,c1}(0) = [0.25]_{5\\times 1}$、$\\hat{W}_{1,a2}(0) = \\hat{W}_{1,c2}(0) = [0.15]_{5\\times 1}$、$\\hat{W}_{2,a1}(0) = \\hat{W}_{2,c1}(0) = [0.3]_{5\\times 1}$、$\\hat{W}_{2,a2}(0) = \\hat{W}_{2,c2}(0) = [0.1]_{5\\times 1}$。\n\n第四步，结合图 13 至图 20 逐项分析实验结果：\n1. 三种约束工况跟踪效果，对应图 13 至图 15：图 13 显示持续约束下 $\\varsigma_{1,1}$ 从 $0.3$ 出发紧密跟踪 $\\varsigma_{1,r}$，始终严格保持于 $\\tau_2 \\approx -0.32$ 与 $\\tau_1 \\approx +0.32$ 之间；图 14 展示无约束下子系统 2 输出 $\\varsigma_{2,1}$ 精确重合幅值为 $0.2$ 的参考曲线 $\\varsigma_{2,r}$，注记原文图 14 标题误印为 $\\varsigma_{1,2}$ 而图例与曲线均为 $\\varsigma_{2,1}$ 与 $\\varsigma_{2,r}$；图 15 展示间歇约束下 $\\varsigma_{1,1}$ 在 $t \\in [0, 5)$ 与 $t \\in (25, 40]$ 大幅摆动跟踪参考轨迹，而在 $t \\in [5, 25]$ 严格受限于 $[\\tau_2, \\tau_1]$ 之内，体现出通过调整切换时刻即可实现灵活输出约束。\n2. 预设时间跟踪误差性能，对应图 16：包络函数从 $t = 0$ 约 $\\pm 23.5$ 单调收缩并在 $T = 10$ 时趋近稳态窄带，跟踪误差 $e_1, e_2$ 全程紧贴 0 值运行并位于包络内部，满足预设时间指标。\n3. 量化与未量化控制输入对比，对应图 17：子系统 1 控制输入稳态周期幅值约在 $-26$ 至 $+20$ 之间，子系统 2 稳态周期幅值约在 $-51$ 至 $+7$ 之间；两幅局部放大窗均清晰呈现红色实线 $Q(u_1), Q(u_2)$ 以离散阶梯波形紧跟蓝色虚线 $\\hat{u}_1, \\hat{u}_2$，在保证控制性能的同时压缩了连续通信传输负担。\n4. 权值范数与代价函数动态，对应图 18 至图 20：图 18 显示四组辨识器权值范数在 $t < 2$ 内快速下降至接近 $0$ 至 $0.12$ 的有界小值；图 19 显示执行与评判权值范数轨迹高度一致并单调收敛至 $0.035$ 至 $0.18$ 的稳态值，印证了 $\\dot{\\mathcal{S}}(t) \\le 0$ 协同律的有效性；图 20 显示由于双倒立摆需持续提供周期性力矩克服重力与弹簧排斥力以跟踪正弦参考信号，各阶代价函数呈现有界周期波动，整体维持稳定可控。",
+      "keyTakeaway": "弹簧耦合双倒立摆算例在物理非对称惯量与 $b < l$ 弹簧排斥力耦合下，全面验证了桥孔三工况输出约束、$T = 10$ 预设时间误差约束以及阶梯迟滞量化最优控制的实用性。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV · Example 2 Inverted Pendulums",
+        "verbatimQuote": "where θ1 and θ2 are the angular displacements of the pen- dulums from vertical. In this example, b < l so that the pendulums repel one another when both are in the upright position. Similarly, the desired trajectory is selected as ς1,r = 0.5(tanh(5(t −T1)) + tanh(5(t −T2))) sin(t) + 0.3 cos(t) and ς2,r = 0.2 sin(t −0.122). The system parameters are outlined in Table I.",
+        "highlightAnchors": [
+          "are the angular displacements of the",
+          "repel one another when both are",
+          "system parameters are outlined in Table"
+        ],
+        "highlightKeywords": [
+          "repel one another when both are in the upright position",
+          "outlined in Table I"
+        ],
+        "image": "evidence/P18/P18-Q19.webp",
+        "fullPageImage": "pages/P18/p09.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P18-Q20",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 V 节结论所总结的论文核心成果以及明确提出的未来研究方向，下列哪一项表述完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "论文借助辨识器模糊逻辑系统处理未知结构影响，通过桥孔约束函数与调节切换时刻实现灵活输出约束，利用量化最优控制器节约通信资源并极小化代价函数，依托预设时间函数将跟踪误差在预设时间内约束至目标区域并保证闭环全部信号 SGUUB；未来研究将聚焦把该方案应用于高阶全驱系统或切换技术下的多智能体系统"
+        },
+        {
+          "key": "B",
+          "text": "论文结论指出所提方案已直接解决随机网络攻击下的高阶全驱系统全局指数稳定问题，未来仅需优化仿真步长而无需拓展系统类别"
+        },
+        {
+          "key": "C",
+          "text": "论文结论将未来研究方向明确限定为在单输入单输出线性定常系统中引入事件触发量化机制，并未提及高阶全驱系统或多智能体系统"
+        },
+        {
+          "key": "D",
+          "text": "论文结论承认桥孔约束函数仅能处理固定无限时域输出约束，未来才考虑研究切换时刻可调的间歇约束机制"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 11 页第 V 节结论清晰回顾了五项工作成果：第一，针对带输出约束的大规模系统提出基于量化输入的预设时间模糊最优跟踪控制方案；第二，引入辨识器模糊逻辑系统技术处理未知结构影响；第三，构造桥孔约束函数以通过设定调节时间实现灵活输出约束；第四，所设计最优控制器兼具节约通信资源与极小化代价函数双重效果，并基于预设时间函数把跟踪误差在预设时间内限定于期望区域；第五，证明大规模系统全部闭环信号均为 SGUUB。在结尾处，论文明确提出后续研究将集中于将所提方案拓展至高阶全驱系统以及切换技术下的多智能体系统。选项 B、C、D 均曲解了原文结论与未来展望内容。",
+      "keyTakeaway": "第 V 节总结了辨识器模糊逼近、桥孔约束、量化最优、预设时间与 SGUUB 五大成果，并明确指向高阶全驱系统与切换多智能体系统两个后续研究方向。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section V · Conclusion",
+        "verbatimQuote": "To address the unknown structure impacts, we introduce the identifier FLS technique. Meanwhile, a bridge-hole constraint function is designed, which can achieve flexible output constraint by setting the adjustment time. The designed optimal controller saves communication resources and minimizes the cost function. Furthermore, based on the constructed PTF, the tracking error is constrained to the desired zone in a prescribed time. Finally, all signals of the large-scale systems are SGUUB. In future studies, we will concentrate on using the presented scheme to study higher-order fully actuated systems or multiagent systems under switching technology.",
+        "highlightAnchors": [
+          "To address the unknown structure impacts",
+          "achieve flexible output constraint by setting",
+          "higher-order fully actuated systems or multiagent systems"
+        ],
+        "highlightKeywords": [
+          "identifier FLS technique",
+          "bridge-hole constraint function",
+          "higher-order fully actuated systems or multiagent systems under switching technology"
+        ],
+        "image": "evidence/P18/P18-Q20.webp",
+        "fullPageImage": "pages/P18/p11.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P18-Q21",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "结合第 V 节结论与全文理论设计，系统归纳该控制框架在协同解决通信带宽受限、未知结构互联、灵活输出约束与预设时间最优跟踪时的核心机制与参数权衡，并深入剖析将所提方案拓展至论文明确指出的两个未来方向即高阶全驱系统与切换多智能体系统时各自面临的主要理论与设计难点。",
+      "answer": "该框架通过辨识器模糊逻辑系统、桥孔分段光滑约束函数、带兼容参数条件 $\\tan(\\iota_3) > \\tau_1/\\mu$ 与 $\\tan(\\iota_3) > \\tau_2/\\mu$ 的预设时间函数以及含 $\\frac{1}{1-\\varphi}$ 与中间控制器的迟滞量化最优控制四层协同，在保证全闭环信号 SGUUB 的前提下实现了能耗、通信带宽与时变约束的统一平衡；其参数选择需在反馈增益 $\\zeta_{i,h} > \\frac{9}{4}$、滤波器常数 $0 < b_{i,h} < 1$、权值增益 $\\gamma_{i,ck} \\le \\gamma_{i,ak} \\le 2\\gamma_{i,ck}$ 及量化死区 $u_{i,\\min}$、平滑参数 $o_i$ 之间权衡。拓展至高阶全驱系统时可摆脱反步逐阶递推与动态面滤波误差累积，但需在高阶微分空间重构 HJB 值函数与桥孔-预设时间高阶约束映射；拓展至切换技术下的多智能体系统时则需结合拓扑图通信、分布式邻域一致性误差、多李雅普诺夫函数及驻留时间条件处理模态跳变与约束切换的同步耦合。",
+      "explanation": "第一步，梳理第 V 节总结的框架协同机制与内在参数权衡。全方案围绕四个核心模块闭环协同：\n1. 未知结构与互联补偿：通过辨识器模糊逻辑系统直接逼近各阶集总未知函数 $\\hbar_{i,j}$，无需掌握系统内部光滑漂移项 $f_{i,j}$ 与互联项 $\\Delta_{i,j}(\\bar{y})$ 的解析结构。\n2. 灵活桥孔输出约束：借助分段函数 $\\mu(t)$ 与非对称障碍函数 $\\sigma_{i,1}$，仅通过设置 $T_1, T_2$ 即可在无约束、持续约束与间歇约束间平滑切换。\n3. 无冲突预设时间性能保障：构造单调平滑收敛的预设时间函数 $\\omega(t)$ 并施加兼容条件 $\\tan(\\iota_3) > \\tau_1/\\mu$ 与 $\\tan(\\iota_3) > \\tau_2/\\mu$，使预设时间性能通道与桥孔输出通道形成包容关系。\n4. 量化最优控制与稳定保证：在第 $n$ 步引入引理 2 分解、中间控制器 $\\varpi_i$、平滑补偿项与因子 $\\frac{1}{1-\\varphi}$，在节约带宽的同时维持 HJB 驻点条件与全信号 SGUUB。\n\n在实际整定中存在明确的理论制约与权衡：第一，由式 28 可知衰减率 $\\mathcal{A}_1 > 0$ 要求满足 $\\zeta_{i,1} > \\frac{3}{4}$、$\\zeta_{i,h} > \\frac{9}{4}$、$0 < b_{i,h} < 1$ 以及权值增益满足 $\\gamma_{i,ak} \\ge \\frac{1}{2}$、$\\gamma_{i,ck} \\le \\gamma_{i,ak} \\le 2\\gamma_{i,ck}$；第二，量化死区 $u_{i,\\min}^2$ 与平滑参数 $o_i$ 直接进入常值残差 $\\mathcal{A}_2$，减小 $u_{i,\\min}$ 和 $o_i$ 可缩小稳态误差终值，却会提高量化切换频次与控制增益敏感度；第三，严格来说，式 28 仅证明了全闭环信号 SGUUB 而未实现无静差渐近稳定，且第 1 步至第 $n$ 步依赖全状态测量 $\\bar{\\varsigma}_{i,j}$ 与已知参考导数 $\\dot{\\varsigma}_{i,r}$。\n\n第二步，剖析未来方向一：拓展至高阶全驱系统的核心问题。高阶全驱系统以高阶微分方程直接显式表达控制输入，不再需要化为一阶状态空间形式，因此能够避免标准严格反馈反步法中的逐阶虚拟控制器构造、微分爆炸与动态面一阶滤波器误差 $\\chi_{i,j}$ 的累积。将该论文方案迁移至高阶全驱系统需突破三个难点：\n1. 约束函数的高阶微分衔接：桥孔约束函数 $\\mu(t)$ 与预设时间函数 $\\omega(t)$ 需要至少 $n$ 阶连续可微，且对非对称障碍函数 $\\sigma_{i,1}$ 求高阶全导数时会产生大量高阶交叉项，必须重新设计紧凑的高阶误差映射与辅助补偿结构；\n2. 高阶全驱形式下的 HJB 方程构建：原有方法按阶次拆分为 $n$ 个标量 HJB 方程，而高阶全驱系统直接在全驱模型上设计单一高阶最优控制器，需要建立适配高阶状态向量的值函数梯度分解与执行-评判-辨识网络更新律；\n3. 迟滞量化与高阶全驱矩阵增益的耦合：需在多变量控制增益矩阵可逆条件下推广引理 2 的扇区分解与 $\\frac{1}{1-\\varphi}$ 补偿结构。\n\n第三步，剖析未来方向二：拓展至切换技术下的多智能体系统的核心问题。论文第 V 节指出另一个重点方向是研究切换技术下的多智能体系统，该拓展需攻克以下四类难点：\n1. 分布式通信与局部一致性误差建模：多智能体系统通常仅能获取邻居节点信息，原集中式输出互联 $\\Delta_{i,j}(\\bar{y})$ 需转化为基于有向或无向图拉普拉斯矩阵的分布式一致性跟踪误差，且桥孔约束与预设时间性能约束需针对各智能体局部或相对误差同步保证不冲突；\n2. 切换模态与多李雅普诺夫函数稳定性：在切换动力学或切换通信拓扑下，单一公共李雅普诺夫函数往往难以构造，需结合多李雅普诺夫函数方法与平均驻留时间条件，证明跨切换时刻的能量跳变能够被驻留区间内的指数衰减压制；\n3. 模态切换与桥孔切换、预设时间 $T$ 的时序耦合：需在数学上严格分析当系统在 $[0, T)$ 内或 $[T_1, T_2)$ 内发生有限次切换时，障碍函数与预设时间函数的有界性是否依然维持且不引发约束违背；\n4. 分布式量化通信与强化学习协同：除执行器输入量化外，智能体间邻居通信链路同样面临带宽限制，需在状态量化与输入量化并存条件下保证执行-评判-辨识权值的一致收敛与分布式最优性。",
+      "keyTakeaway": "该框架在带宽压缩、桥孔三工况约束与预设时间最优跟踪之间建立了完整闭环，但受限于 SGUUB 精度、全状态可测与严格反馈阶次递推；向高阶全驱系统与切换多智能体系统拓展时，分别需要解决高阶约束映射重构与驻留时间多李雅普诺夫稳定性耦合问题。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section V · Conclusion & Future Work",
+        "verbatimQuote": "The designed optimal controller saves communication resources and minimizes the cost function. Furthermore, based on the constructed PTF, the tracking error is constrained to the desired zone in a prescribed time. Finally, all signals of the large-scale systems are SGUUB. In future studies, we will concentrate on using the presented scheme to study higher-order fully actuated systems or multiagent systems under switching technology.",
+        "highlightAnchors": [
+          "saves communication resources and minimizes",
+          "constrained to the desired zone",
+          "multiagent systems under switching technology"
+        ],
+        "highlightKeywords": [
+          "prescribed time",
+          "SGUUB",
+          "higher-order fully actuated systems or multiagent systems under switching technology"
+        ],
+        "image": "evidence/P18/P18-Q21.webp",
+        "fullPageImage": "pages/P18/p11.webp",
+        "highlightLines": 8
+      }
+    }
+  ]
+}

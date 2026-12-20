@@ -1,0 +1,902 @@
+{
+  "paperId": "P31",
+  "code": "P31",
+  "order": 31,
+  "title": "Decentralized Event-Driven Reliability Control Using Reinforcement Learning: A Homomorphic Encryption Scheme",
+  "titleZh": "基于强化学习与同态加密的分散事件驱动可靠性控制",
+  "authors": "Jian Liu, Shuailong Wang, Jinliang Liu, Engang Tian, and Chen Peng",
+  "year": 2026,
+  "venue": "IEEE Transactions on Reliability",
+  "venueShort": "T-Rel",
+  "volIssuePages": "Vol. 75, pp. 570-580, 2026",
+  "doi": "10.1109/TR.2025.3599868",
+  "url": "https://ieeexplore.ieee.org/document/11151619/",
+  "pdfFilename": "31 Liu et al. - 2026 - T-Rel - Decentralized Event-Driven Reliability Control Using RL Homomorphic Encryption.pdf",
+  "pageCount": 11,
+  "tags": [
+    "非线性互联系统",
+    "强化学习最优控制",
+    "Paillier 同态加密",
+    "自适应事件驱动",
+    "单评判器网络",
+    "经验回放与并发学习"
+  ],
+  "summaryZh": "该论文面向含匹配互联项的非线性互联系统，提出了一种结合强化学习、自适应事件驱动机制与 Paillier 加法同态加密的分散可靠性控制方案。针对网络通信带宽受限与传输数据隐私泄露风险，每个子系统仅使用局部状态信号，通过阈值随采样误差动态调节的事件驱动机制筛选释放时刻，并经由均匀量化函数将实数状态映射为整数后执行 Paillier 公钥加密与私钥解密。在此基础上，论文将整体分散优化问题分解为各名义子系统的局部折扣最优控制问题，推导了融合量化与事件驱动机制的变换 Hamilton-Jacobi-Bellman 方程，采用单评判器神经网络与带时间衰减因子的经验回放并发学习律在线更新权值以放宽持续激励要求。论文借助两个 Lyapunov 稳定性定理分别证明了理想加密最优律下全系统以及单评判器近似律下名义子系统的一致最终有界稳定性，并通过两子系统非线性匹配互联数值仿真验证了状态收敛、权重收敛、输入趋于 0 以及事件释放与动态阈值的有效性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "大规模网络互联系统如智能交通、电力系统与船舶自动驾驶中的耦合挑战及分散控制需求",
+        "匹配与非匹配互联分类、强化学习单评判器架构与既有文献的演进对比",
+        "文献 [23]-[25] 事件驱动机制依赖稳定性推导的局限及无稳定性依赖的分散 AED 设计动机",
+        "攻击防御、差分隐私高噪声退化与 Paillier 整数加密量化需求之间的权衡",
+        "引言明确总结的三项核心贡献"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P4",
+      "keyPoints": [
+        "由 N 个子系统构成的匹配互联非线性动力学模型式 1 及其多项式映射结构",
+        "Assumption 1 匹配互联项的类 K 函数上界式 2 及统一放缩形式式 3",
+        "名义子系统式 4、含折扣因子与互联补偿项的局部价值函数式 5 及最优值函数式 6",
+        "局部 HJBE 式 7-8、驻点条件式 9、经典最优控制律式 10 与 Remark 1",
+        "Assumption 2 输入增益与值函数梯度有界假设及 Assumption 3 最优控制律 Lipschitz 连续假设"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P6",
+      "keyPoints": [
+        "自适应事件驱动判据式 11、指数型动态阈值式 12、采样释放时刻式 13、事件控制律式 14-15 与 Remark 2",
+        "均匀量化函数式 16、量化误差动态式 17 及严格误差上界 1/2 ℓ_ι",
+        "Algorithm 1 与图 1 所示 AED-Paillier 密钥生成、密文加密与私钥解密全流程",
+        "融合事件驱动与 Paillier 量化的加密最优控制律式 18 与变换 Hamiltonian 式 19",
+        "单评判器神经网络逼近式 29-36、历史数据并发学习目标函数式 37-38 及归一化梯度更新律式 39-40"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4-P7",
+      "keyPoints": [
+        "Theorem 1 充分条件式 20 与全局 Lyapunov 函数导数放缩式 21-23",
+        "基于 Young 不等式与增广块矩阵 \\tilde{X} 的匹配互联项二次型处理式 24-26",
+        "AED 不等式代入与全系统一致最终有界集合 C_{x_ι} 推导式 27-28",
+        "Assumption 4 评判器逼近误差与梯度有界条件及 Theorem 2 充分条件式 41 与混合 Lyapunov 函数式 42",
+        "Theorem 2 情形 1 非触发连续区间内三项控制误差分解与并发学习导数放缩式 43-51",
+        "Theorem 2 情形 2 触发跳变时刻右极限差分与严格递减证明式 52-56"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P8-P9",
+      "keyPoints": [
+        "参考 [10] 构造的两子系统非线性匹配互联仿真对象 f_1, f_2, g_1, g_2, χ_1, χ_2",
+        "初始状态、价值函数矩阵、5 维多项式评判器激活向量、AED 阈值与 110 位 Paillier 密钥参数配置",
+        "图 2-3 两子系统状态在约 3.5 s 与 4.5 s 趋稳及量化舍入误差不超过 0.5 的规律",
+        "图 4-5 评判器权值向量收敛数值、图 6 最优控制输入趋于 0 及图 7-8 事件释放时刻与动态阈值曲线"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P9",
+      "keyPoints": [
+        "AED-Paillier 加密通信、名义子系统量化 HJBE 求解与 Lyapunov 一致最终有界稳定性总结",
+        "量化误差残差、匹配互联与已知多项式名义动态等理论与工程限制梳理",
+        "将加密最优控制算法拓展至含网络攻击复杂系统的未来研究方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P31-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "对比文献 [23]、[24]、[25] 中的事件驱动机制与论文提出的分散自适应事件驱动即 AED 控制策略，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "文献 [23]、[24]、[25] 的事件触发判据主要与目标系统稳定性推导紧密关联，降低冗余传输与计算开销仅处于次要地位；论文提出的分散 AED 策略其触发判据不依赖系统稳定性推导，并结合单评判器架构缓解通信网络负担。"
+        },
+        {
+          "key": "B",
+          "text": "文献 [23]、[24]、[25] 的事件触发判据完全独立于系统稳定性分析，仅采用固定采样周期广播状态；论文改为在执行器-评判器双网络结构中将 AED 判据与稳定性导数强耦合。"
+        },
+        {
+          "key": "C",
+          "text": "文献 [23] 必须采集全部子系统的全局跟踪误差曲面构造判据，文献 [25] 仅能处理不带历史释放值的静态事件机制；论文通过增设全局调度中心替代局部信号测量。"
+        },
+        {
+          "key": "D",
+          "text": "文献 [24] 要求采样误差恒等于 0 且不允许存在误差上界，而论文的 AED 机制通过放弃闭环稳定性来换取通信资源节约。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "在论文第 1 页至第 2 页引言中，作者回顾了事件驱动机制的发展：文献 [23] 仅需局部跟踪误差向量构造判据，文献 [24] 面向资源受限优化设计了带采样误差有界特性的判据，文献 [25] 利用包含历史释放值的动态变量提出了面向部分未知非线性互联系统的动态事件驱动策略。作者指出，[23]、[24] 与 [25] 的共同特征是其事件触发判据主要与目标系统稳定性相关联，减少冗余传输与计算开销只是次要关注点。相比之下，该论文在单评判器即 critic-only 架构下提出分散自适应事件驱动即 AED 控制策略，用以缓解通信网络负担，并且其 AED 判据不依赖系统稳定性推导。由此可知选项 A 准确，选项 B、C、D 均与原文陈述相反。",
+      "keyTakeaway": "论文将分散 AED 判据从系统稳定性推导中解耦出来，在单评判器网络框架下兼顾通信带宽节约与闭环可靠性。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "The general characteristic of [23], [24], and [25] is that triggering conditions are primarily associated with the targeted system stability, with a secondary focus on reducing redundant transmission and computational costs. Then, this article proposes a decentralized adaptive event-driven (AED) control policy for NISs to mitigate the burden of communication networks, where the AED condition does not rely on the derivation of system stability.",
+        "highlightAnchors": [
+          "triggering conditions are primarily associated with the targeted",
+          "decentralized adaptive event-driven (AED) control policy",
+          "AED condition does not rely on the derivation"
+        ],
+        "highlightKeywords": [
+          "primarily associated with the targeted system stability",
+          "AED condition does not rely on the derivation of system stability"
+        ],
+        "image": "evidence/P31/P31-Q01.webp",
+        "fullPageImage": "pages/P31/p02.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P31-Q02",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于引言中对现有安全控制、差分隐私与 Paillier 公钥同态加密方案的对比分析，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "文献 [27] 至 [34] 的安全控制工作已将全部通信链路数据转化为密文传输，不存在明文泄露问题，只是缺少事件驱动采样。"
+        },
+        {
+          "key": "B",
+          "text": "差分隐私通过向传输数据注入噪声实现隐私保护，在高噪声场景下会因牺牲数据可用性而降低控制性能并削弱系统可靠性；Paillier 公钥加密仅凭对应私钥即可恢复密文并兼顾可靠性与实用性，但由于其仅支持整数加密，信号须经过量化函数转换后再由公钥加密。"
+        },
+        {
+          "key": "C",
+          "text": "Paillier 密码体制可直接对任意连续小数状态执行无损加密而无需量化，且攻击者只要截获全部密文和公开的公钥即可恢复原始状态数据。"
+        },
+        {
+          "key": "D",
+          "text": "差分隐私注入的噪声强度越高，系统隐私等级越高的同时控制精度也越高；论文改用 Paillier 加密仅是因为差分隐私无法用于非线性系统。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 2 页指出，文献 [27] 至 [34] 针对欺骗攻击、拒绝服务攻击、周期与非周期攻击、Bernoulli 攻击模型及协同切换攻击展开分析，主要面向攻击方或被攻击方利用截获数据的问题，而不是直接保护传输信号的安全。为了防止原始数据泄露，隐私保护技术将数据转换为密文。其中差分隐私 [35]、[36] 通过向传输数据注入噪声实现隐私保护，隐私等级与噪声强度相关，但以牺牲数据可用性换取隐私必然在高噪声场景下导致控制性能退化并损害系统可靠性。为平衡可靠性与实用性，论文将 Paillier 公钥加密机制引入控制回路：即使攻击者截获全部密文，也只有对应私钥能够恢复明文；不过由于绝大多数加密算法包括 Paillier [37]、[38] 只能处理整数数据，传输消息必须经由量化函数处理后再用公钥加密。因此选项 B 正确，选项 A、C、D 均存在明显事实错误。",
+      "keyTakeaway": "差分隐私在高噪声下会损害控制可靠性，而 Paillier 公钥同态加密通过量化配合私钥解密在保证密文安全的同时避免了高强度加噪带来的性能退化。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "degrades control performance and undermines system reliability under high-noise scenarios. Therefore, to reconcile reliability with practicality, Paillier cryptosystem for public key encryption is introduced to control loop. Specially, since the limitation that only integer data can be encrypted [37], [38], the data (or message) is operated by the quantization function and then encrypted by public keys. Only the corresponding private key can recover ciphertext even in the worst scenario where the attackers intercept all ciphertexts.",
+        "highlightAnchors": [
+          "degrades control performance and undermines system reliability",
+          "only integer data can be encrypted",
+          "private key can recover ciphertext even in the worst"
+        ],
+        "highlightKeywords": [
+          "undermines system reliability under high-noise scenarios",
+          "Paillier cryptosystem for public key encryption",
+          "only integer data can be encrypted"
+        ],
+        "image": "evidence/P31/P31-Q02.webp",
+        "fullPageImage": "pages/P31/p02.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P31-Q03",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请完整阐述论文在引言末尾明确归纳的三项主要贡献，并逐一说明每一项贡献所针对的既有文献局限及采用的技术手段。",
+      "answer": "三项主要贡献如下：第一，同时兼顾隐私保护、系统可靠性与通信资源受限三方面要求，在强化学习框架内引入 Paillier 密码体制，在仅轻微折中理想最优控制性能的前提下获得分散可靠性控制律；第二，针对文献 [39] 主要聚焦带宽受限加密的不足，提出事件驱动 Paillier 策略并导出变换后的 HJBE 与控制律，平衡计算效率与可靠控制目标，同时引入量化技术满足加密整数约束并严格分析有界量化误差引起的精度损失；第三，区别于文献 [40] 与 [41] 仅依赖实时数据从而需要严格持续激励条件的做法，引入历史记录数据并借助并发学习方法优化 Hamiltonian 逼近误差、放宽持续激励要求、求解变换 HJBE 以合成加密控制律，且严格证明闭环系统在量化与加密信号约束下实现一致最终有界即 UUB 稳定。",
+      "explanation": "第一步梳理引言对既有文献瓶颈的总体归纳：\n在大规模网络非线性互联系统如智能交通系统、电力系统与船舶自动驾驶系统中，子系统间的强耦合使集中式控制难以实施，强化学习求解 HJBE 面临高计算量与有限通信带宽的双重压力，同时通信信道中的明文状态面临窃听与泄露风险。既有事件驱动文献 [23]-[25] 将事件判据与稳定性推导深度绑定，既有攻击防御文献 [27]-[34] 未直接加密传输信号，差分隐私 [35]-[36] 在高噪声下破坏控制可靠性，已有带宽受限加密方案 [39] 未与事件驱动变换 HJBE 融合，而仅依赖实时数据的强化学习控制 [40]-[41] 需要难以在线验证的持续激励条件。\n\n第二步逐项展开论文列举的三项主要贡献：\n1. 隐私保护、可靠性与资源约束的统一建模与求解：\n   针对实际网络互联系统同时面临数据窃听、可靠运行与带宽计算受限的问题，论文将具备加法同态特性的 Paillier 公钥密码系统引入强化学习分散控制框架，结合自适应事件驱动机制，在仅对理想最优控制性能作出轻微折中的条件下合成分散可靠性控制律，避免了差分隐私高强度噪声导致的性能显著恶化。\n2. 面向带宽与整数约束的事件驱动 Paillier 变换 HJBE 及量化精度分析：\n   对比侧重有限带宽约束的既有加密方法 [39]，论文提出事件驱动 Paillier 策略，将采样保持与量化加密状态嵌入局部最优控制问题，进一步导出变换后的 HJBE 与加密控制律，在计算效率与可靠控制目标之间取得平衡。针对加密算法只能处理整数数据的固有约束，论文引入量化函数处理传输信号，并严格刻画量化误差上界及其引起的控制精度损失，确保在有界量化误差下维持可靠控制性能。\n3. 基于历史数据并发学习的持续激励放宽与严格 UUB 稳定性证明：\n   区别于文献 [40] 与 [41] 仅使用实时数据更新网络权值、高度依赖持续激励条件的局限，论文在单评判器网络优化 Hamiltonian 逼近误差时引入带时间衰减权重的历史记录数据，利用并发学习即经验回放方法放宽持续激励要求，求解变换后的 HJBE 并合成在线加密控制律。进一步借助 Lyapunov 稳定性理论，严格证明闭环系统在量化误差与加密传输约束下达到一致最终有界即 UUB 稳定。",
+      "keyTakeaway": "三项贡献层层递进：第一步以 Paillier 与 AED 协同兼顾安全、可靠与资源，第二步以量化变换 HJBE 解决整数加密与精度分析，第三步以历史数据并发学习放宽持续激励并完成 UUB 稳定性闭环证明。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Main Contributions",
+        "verbatimQuote": "Compared with the existing encryption approach [39] that focuses on the constraints of limited bandwidth, an event-driven Paillier strategy is proposed to derive further transformed HJBE and control law, balancing computational efficiency with reliable control objectives. Furthermore, the quantization technique is incorporated to process control signals under integer constraints, while quantization-induced accuracy loss is rigorously analyzed to ensure reliable control performance against bounded quantization errors.",
+        "highlightAnchors": [
+          "Compared with the existing encryption approach",
+          "event-driven Paillier strategy is proposed",
+          "reliable control performance against bounded quantization errors"
+        ],
+        "highlightKeywords": [
+          "event-driven Paillier strategy",
+          "quantization-induced accuracy loss",
+          "bounded quantization errors"
+        ],
+        "image": "evidence/P31/P31-Q03.webp",
+        "fullPageImage": "pages/P31/p02.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P31-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "考虑式 1 描述的非线性互联系统 $\\dot{x}_\\iota(t) = f_\\iota(x_\\iota(t)) + g_\\iota(x_\\iota(t))(u_\\iota(t) + \\chi_\\iota(x(t)))$ 与第 3 页的 Assumption 1，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "互联项 $\\chi_\\iota(x(t))$ 不经过输入矩阵 $g_\\iota(x_\\iota(t))$ 作用，属于非匹配互联，因此无法直接与控制输入合并分析。"
+        },
+        {
+          "key": "B",
+          "text": "非线性函数 $f_\\iota$ 与 $g_\\iota$ 必须满足全局线性关系，且互联项 $\\chi_\\iota(x(t))$ 只能依赖该子系统自身状态 $x_\\iota(t)$。"
+        },
+        {
+          "key": "C",
+          "text": "互联项 $\\chi_\\iota(x(t))$ 与控制输入 $u_\\iota(t)$ 同经由多项式映射 $g_\\iota(x_\\iota(t))$ 进入动力学方程，属于匹配互联；令 $\\alpha_k(x_k(t)) = \\max\\{\\alpha_{\\iota k}(x_k(t))\\}$ 且取正常数 $\\tilde{\\chi}_{\\iota k} \\ge \\frac{\\bar{\\chi}_{\\iota k}\\alpha_{\\iota k}(x_k(t))}{\\alpha_k(x_k(t))}$，即可由式 2 推出统一类 $\\mathcal{K}$ 函数上界式 3，即 $\\|\\chi_\\iota(x(t))\\| \\le \\sum_{k=1}^N \\tilde{\\chi}_{\\iota k}\\alpha_k(x_k(t))$。"
+        },
+        {
+          "key": "D",
+          "text": "式 3 中的正常数 $\\tilde{\\chi}_{\\iota k}$ 须满足 $\\tilde{\\chi}_{\\iota k} \\le \\frac{\\bar{\\chi}_{\\iota k}\\alpha_{\\iota k}(x_k(t))}{\\alpha_k(x_k(t))}$，从而保证式 3 给出的上界严格小于式 2。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "由第 2 页式 1 可知，非线性互联系统由 $N$ 个子系统构成，第 $\\iota$ 个子系统动力学为 $\\dot{x}_\\iota(t) = f_\\iota(x_\\iota(t)) + g_\\iota(x_\\iota(t))(u_\\iota(t) + \\chi_\\iota(x(t)))$，其中 $x(t) = \\operatorname{col}_{1 \\to N}\\{x_\\iota(t)\\}$ 为全局状态向量，$f_\\iota$ 与 $g_\\iota$ 为多项式映射，$\\chi_\\iota(x(t))$ 通过与控制输入 $u_\\iota(t)$ 相同的通道 $g_\\iota(x_\\iota(t))$ 作用，属于匹配互联。根据第 3 页 Assumption 1，式 2 给出 $\\|\\chi_\\iota(x(t))\\| \\le \\sum_{k=1}^N \\bar{\\chi}_{\\iota k}\\alpha_{\\iota k}(x_k(t))$，其中 $\\bar{\\chi}_{\\iota k} > 0$ 为常数，$\\alpha_{\\iota k}(\\cdot)$ 为类 $\\mathcal{K}$ 函数。为了使每个子系统的互联上界共享同一组与指标 $k$ 对应的类 $\\mathcal{K}$ 函数，论文定义 $\\alpha_k(x_k(t)) = \\max\\{\\alpha_{\\iota k}(x_k(t))\\}$ 并选取正常数 $\\tilde{\\chi}_{\\iota k} \\ge \\frac{\\bar{\\chi}_{\\iota k}\\alpha_{\\iota k}(x_k(t))}{\\alpha_k(x_k(t))}$，从而得到 $\\bar{\\chi}_{\\iota k}\\alpha_{\\iota k}(x_k(t)) \\le \\tilde{\\chi}_{\\iota k}\\alpha_k(x_k(t))$，求和即得式 3。因此选项 C 正确，选项 A、B、D 均错误。",
+      "keyTakeaway": "通过将各子系统互联上界的类 $\\mathcal{K}$ 函数取最大值并放缩系数为 $\\tilde{\\chi}_{\\iota k}$，可以把全系统匹配互联项统一用公共基向量 $\\alpha_k(x_k)$ 线性组合定界，为后续在局部价值函数中加入 $\\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$ 奠定基础。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-A · Assumption 1",
+        "verbatimQuote": "Assumption 1: For every ι ∈{1, 2, . . . , N}, interconnection χι(x(t)) ∈Rnxι satisfies ||χι(x(t))|| ≤ N k=1 ¯χιkαιk(xk(t)) (2) where ¯χιk is a positive constant and αιk(·) is class K function. Denoting αk(xk(t)) = max{αιk(xk(t))}, subsequently, we have ||χι(x(t))| ≤ N k=1 ˜χιkαk(xk(t)) (3) where ˜χιk ≥¯χιkαιk(xk(t)) αk(xk(t)) is a positive constant. This article aims to design an optimal decentralized encryption control law for NISs, which guarantees UUB stability and achieves information security.",
+        "highlightAnchors": [
+          "is a positive constant and",
+          "design an optimal decentralized encryption control law",
+          "guarantees UUB stability and achieves information security"
+        ],
+        "highlightKeywords": [
+          "positive constant",
+          "class K function",
+          "guarantees UUB stability and achieves information security"
+        ],
+        "image": "evidence/P31/P31-Q04.webp",
+        "fullPageImage": "pages/P31/p03.webp",
+        "highlightLines": 15
+      }
+    },
+    {
+      "id": "P31-Q05",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "论文在 Section II-D 给出了 Assumption 2 与 Assumption 3 作为稳定性分析前提。关于这两项假设的具体数学表述，下列选项完全正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "Assumption 2 假定漂移函数 $f_\\iota(x_\\iota)$ 满足全局常上界 $\\|f_\\iota(x_\\iota)\\| \\le f_{\\iota,M}$，对 $g_\\iota(x_\\iota)$ 与 $\\nabla V_\\iota^*(x_\\iota)$ 不作有界要求；Assumption 3 假定采样误差 $\\nu_\\iota$ 满足 Lipschitz 连续。"
+        },
+        {
+          "key": "B",
+          "text": "Assumption 2 假定非线性输入增益 $g_\\iota(x_\\iota)$ 有正常数上界 $g_{\\iota,M}$，且最优值函数及其梯度满足 $\\|V_\\iota^*(x_\\iota)\\| \\le \\zeta_{\\iota,m}$ 与 $\\|\\nabla V_\\iota^*(x_\\iota)\\| \\le \\zeta_{\\iota,em}$；Assumption 3 假定最优控制律 $u_\\iota^*(\\cdot)$ 在容许集合 $\\Phi_\\iota(\\Omega_\\iota)$ 上满足 Lipschitz 连续，即存在常数 $K_{u^*}$ 使得 $\\|u_\\iota^*(a) - u_\\iota^*(b)\\| \\le K_{u^*}\\|a - b\\|$。"
+        },
+        {
+          "key": "C",
+          "text": "Assumption 2 要求最优值函数满足下界约束 $\\|V_\\iota^*(x_\\iota)\\| \\ge \\zeta_{\\iota,m}$ 且不存在上界；Assumption 3 要求互联项 $\\chi_\\iota(x)$ 满足 $\\|\\chi_\\iota(a) - \\chi_\\iota(b)\\| \\le K_{u^*}\\|a - b\\|$。"
+        },
+        {
+          "key": "D",
+          "text": "Assumption 2 与 Assumption 3 仅用于证明单评判器网络在理想无量化场景下的渐近稳定性，在含 Paillier 量化的 Theorem 1 中不需要使用常数 $\\zeta_{\\iota,em}$ 与 $K_{u^*}$。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "查阅第 4 页 Section II-D 可知：Assumption 2 明确假设非线性函数 $g_\\iota(x_\\iota)$ 有界，即 $g_\\iota(x_\\iota) \\le g_{\\iota,M}$ 且 $g_{\\iota,M} > 0$ 为常数，同时最优值函数 $V_\\iota^*(x_\\iota)$ 与其梯度 $\\nabla V_\\iota^*(x_\\iota)$ 均范数有界，满足 $\\|V_\\iota^*(x_\\iota)\\| \\le \\zeta_{\\iota,m}$ 与 $\\|\\nabla V_\\iota^*(x_\\iota)\\| \\le \\zeta_{\\iota,em}$，其中 $\\zeta_{\\iota,m} > 0$、$\\zeta_{\\iota,em} > 0$ 为常数。Assumption 3 明确假设最优控制律 $u_\\iota^*(\\cdot)$ 在容许控制集合 $\\Phi_\\iota(\\Omega_\\iota)$ 上满足 Lipschitz 连续，即存在常数 $K_{u^*}$ 使 $\\|u_\\iota^*(a) - u_\\iota^*(b)\\| \\le K_{u^*}\\|a - b\\|$。在后续 Theorem 1 与 Theorem 2 证明中，Assumption 2 用于约束折扣项 $b_\\iota V_\\iota^*(x_\\iota)$ 以及交叉项 $(\\nabla V_\\iota^*)^T g_\\iota$，Assumption 3 则用于把事件采样控制偏差与量化控制偏差转化为采样误差 $\\|\\nu_\\iota\\|$ 和量化误差 $\\|x_{q\\iota}\\|$ 的常数倍上界。因此选项 B 正确，其余选项均不符合原文假设。",
+      "keyTakeaway": "Assumption 2 控制了输入通道增益与最优值函数及其梯度的上界，Assumption 3 借助 Lipschitz 常数 $K_{u^*}$ 将控制偏差转化为状态采样误差与量化误差的显式上界。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-D · Assumptions 2 and 3",
+        "verbatimQuote": "In what follows, the stability of NISs with the event-driven Paillier mechanism will be discussed. The following assumptions are represented before proceeding further. Assumption 2: The nonlinear function gι(xι) is bounded. gι(xι) ≤gι,M, where gι,M > 0 is a constant. The values of V ∗ ι (xι) and ∇V ∗ ι (xι) are bounded and satisfy ||V ∗ ι (xι)|| ≤ζι,m and ||∇V ∗ ι (xι)|| ≤ζι,em, where ζι,m > 0 and ζι,em > 0 are constants. Assumption 3: The control law u∗ ι(·) is Lipschitz continuous on admissible set Φι(Ωι), that is, there exists a constant Ku∗ such that ||u∗ ι(a) −u∗ ι(b)|| ≤Ku∗||a −b||.",
+        "highlightAnchors": [
+          "stability of NISs with the event-driven Paillier mechanism",
+          "are bounded and satisfy",
+          "is Lipschitz continuous on admissible set"
+        ],
+        "highlightKeywords": [
+          "is bounded",
+          "are bounded and satisfy",
+          "Lipschitz continuous on admissible set"
+        ],
+        "image": "evidence/P31/P31-Q05.webp",
+        "fullPageImage": "pages/P31/p04.webp",
+        "highlightLines": 15
+      }
+    },
+    {
+      "id": "P31-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "由于匹配互联项 $\\chi_\\iota(x(t))$ 的存在，直接求解整个非线性互联系统的分散加密最优控制问题较为困难。请完整推导论文在 Section II-B 中如何将原问题转化为 $N$ 个名义子系统的局部最优控制问题，写出名义子系统动力学、局部折扣价值函数、Hamiltonian 函数、HJBE 与最优控制律，并解释折扣因子 $b_\\iota$、补偿项 $\\sigma_\\iota \\alpha_\\iota^2(x_\\iota)$ 以及 Remark 1 的物理与理论作用。",
+      "answer": "第 $\\iota$ 个名义子系统动力学为 $\\dot{x}_\\iota(t) = f_\\iota(x_\\iota) + g_\\iota(x_\\iota)u_\\iota(t)$；局部折扣价值函数为 $V_\\iota(x_\\iota) = \\int_t^\\infty \\mathrm{e}^{-b_\\iota(s-t)}[x_\\iota^T(s)P_\\iota x_\\iota(s) + u_\\iota^T(s)R_\\iota u_\\iota(s) + \\sigma_\\iota\\alpha_\\iota^2(x_\\iota)]\\mathrm{d}s$；对应局部 Hamiltonian 为 $H_\\iota(x_\\iota, V_\\iota^*, u_\\iota) = (\\nabla V_\\iota^*(x_\\iota))^T(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)u_\\iota) - b_\\iota V_\\iota^*(x_\\iota) + x_\\iota^T P_\\iota x_\\iota + u_\\iota^T R_\\iota u_\\iota + \\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$；由 Bellman 最优性原理 $\\min_{u_\\iota} H_\\iota = 0$ 与驻点条件 $\\frac{\\partial H_\\iota}{\\partial u_\\iota} = 0$ 导出经典最优控制律 $u_\\iota^*(x_\\iota) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota)\\nabla V_\\iota^*(x_\\iota)$。其中衰减项 $\\mathrm{e}^{-b_\\iota(s-t)}$ 用于保证无限时域积分价值函数收敛，附加惩罚项 $\\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$ 用于在全局 Lyapunov 证明中吸收并压制来自 Assumption 1 的匹配互联耦合项。",
+      "explanation": "第一步构建解耦的名义子系统模型：\n对于原非线性互联系统式 1，即 $\\dot{x}_\\iota(t) = f_\\iota(x_\\iota(t)) + g_\\iota(x_\\iota(t))(u_\\iota(t) + \\chi_\\iota(x(t)))$，若直接构造全系统最优控制律则必须依赖所有子系统的全局状态。借鉴文献 [43] 与 [44] 的分散化思路，将互联项 $\\chi_\\iota(x(t))$ 暂时从动力学中剥离，写出第 $\\iota$ 个局部名义子系统式 4：\n$$\\dot{x}_\\iota(t) = f_\\iota(x_\\iota) + g_\\iota(x_\\iota)u_\\iota(t).$$\n\n第二步构造含衰减项与互联补偿项的局部价值函数：\n为使仅基于名义子系统求得的分散最优控制器在回代到真实互联系统时仍能镇定耦合影响，论文在式 5 中定义局部价值函数：\n$$V_\\iota(x_\\iota) = \\int_t^\\infty \\mathrm{e}^{-b_\\iota(s-t)}\\left[x_\\iota^T(s)P_\\iota x_\\iota(s) + u_\\iota^T(s)R_\\iota u_\\iota(s) + \\sigma_\\iota\\alpha_\\iota^2(x_\\iota)\\right]\\mathrm{d}s,$$\n其中 $b_\\iota > 0$ 为折扣因子，$P_\\iota > 0$ 与 $R_\\iota > 0$ 为对称正定加权矩阵，$\\sigma_\\iota > 0$ 为互联补偿权重，$\\alpha_\\iota(x_\\iota)$ 来自 Assumption 1 式 3 定义的公共类 $\\mathcal{K}$ 函数。各关键项作用如下：\n1. 指数衰减项 $\\mathrm{e}^{-b_\\iota(s-t)}$ 的引入旨在保证无限时域积分价值函数 $V_\\iota(x_\\iota)$ 收敛有界，特别适用于含不为 0 的量化残差与采样误差从而不能渐近趋于 0 的一致最终有界场景；\n2. 互联惩罚项 $\\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$ 虽仅依赖局部状态 $x_\\iota$，但在全局 Lyapunov 导数中会提供负项 $-\\sum_{\\iota=1}^N \\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$，通过适当选取 $\\sigma_\\iota$ 构造正定块矩阵 $\\tilde{X}$，即可抵消互联项交叉上界 $\\frac{1}{2}\\sum_{\\iota=1}^N \\chi_\\iota^T(x)\\chi_\\iota(x)$。\n\n第三步推导局部 HJBE 与最优控制律：\n在容许控制策略集合 $\\Phi_\\iota(\\Omega_\\iota)$ 上定义最优值函数式 6：\n$$V_\\iota^*(x_\\iota) = \\min_{u_\\iota \\in \\Phi_\\iota(\\Omega_\\iota)} V_\\iota(x_\\iota).$$\n对式 5 两端关于时间 $t$ 求导，注意积分下限 $t$ 与被积函数中 $\\mathrm{e}^{-b_\\iota(s-t)}$ 同时含 $t$，由莱布尼茨积分求导法则可得：\n$$\\dot{V}_\\iota(x_\\iota) = (\\nabla V_\\iota(x_\\iota))^T \\dot{x}_\\iota = b_\\iota V_\\iota(x_\\iota) - x_\\iota^T P_\\iota x_\\iota - u_\\iota^T R_\\iota u_\\iota - \\sigma_\\iota\\alpha_\\iota^2(x_\\iota).$$\n移项并根据 Bellman 最优性理论，建立式 7 所示 HJBE：\n$$\\min_{u_\\iota \\in \\Phi_\\iota(\\Omega_\\iota)} H_\\iota(x_\\iota, V_\\iota^*(x_\\iota), u_\\iota(x_\\iota)) = 0,$$\n其中局部 Hamiltonian 函数由式 8 给出：\n$$H_\\iota(x_\\iota, V_\\iota^*(x_\\iota), u_\\iota(x_\\iota)) = (\\nabla V_\\iota^*(x_\\iota))^T(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)u_\\iota) - b_\\iota V_\\iota^*(x_\\iota) + x_\\iota^T P_\\iota x_\\iota + u_\\iota^T R_\\iota u_\\iota + \\sigma_\\iota\\alpha_\\iota^2(x_\\iota).$$\n由于 $R_\\iota > 0$，$H_\\iota$ 关于 $u_\\iota$ 为严格凸二次函数，利用一阶驻点条件式 9：\n$$\\frac{\\partial H_\\iota(x_\\iota, V_\\iota^*(x_\\iota), u_\\iota(x_\\iota))}{\\partial u_\\iota(x_\\iota)} = g_\\iota^T(x_\\iota)\\nabla V_\\iota^*(x_\\iota) + 2R_\\iota u_\\iota(x_\\iota) = 0,$$\n解得式 10 所示最优控制律：\n$$u_\\iota^*(x_\\iota) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota)\\nabla V_\\iota^*(x_\\iota).$$\n\n第四步说明 Remark 1 的过渡意义：\nRemark 1 指出，式 10 是广泛应用于各类非线性系统的经典最优控制形式，能够赋予互联系统良好的稳定性能；但要同步解决网络通信负担与传输信号隐私保护问题，还需在式 10 基础上进一步融入事件驱动采样、量化加密与强化学习在线求解机制。",
+      "keyTakeaway": "分散最优控制的核心转换在于将匹配互联上界 $\\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$ 吸收进局部名义折扣价值函数，从而仅用局部状态导出解耦的 HJBE 与闭式最优律 $u_\\iota^* = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T\\nabla V_\\iota^*$。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Problem Formulation",
+        "verbatimQuote": "where bι > 0 denotes the discount factor and Pι and Rι are positive definite matrices. The reason for introducing the decay item e−bι(s−t) is to ensure the convergence of the value function Vι(xι). Therefore, the optimal value of the above function is characterized as follows: V ∗ ι (xι) = min uι∈Φι(Ωι) Vι(xι) (6) where Φι(Ωι) is an admissible set of control policy uι(t). With the aid of Bellman optimality theory, the following HJBE is established and the optimal value function can be derived as follows: min uι∈Φι(Ωι) Hι(xι, V ∗ ι (xι), uι(xι)) = 0",
+        "highlightAnchors": [
+          "denotes the discount factor and",
+          "ensure the convergence of the value function",
+          "With the aid of Bellman optimality theory"
+        ],
+        "highlightKeywords": [
+          "discount factor",
+          "ensure the convergence of the value function",
+          "Bellman optimality theory"
+        ],
+        "image": "evidence/P31/P31-Q06.webp",
+        "fullPageImage": "pages/P31/p03.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P31-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "论文在式 11 至式 13 中设计了可调阈值增强的分散自适应事件驱动即 AED 机制，动态阈值定义为 $\\vartheta_\\iota(t_\\iota^r h + k_\\iota h) = \\underline{\\vartheta}_\\iota + (\\bar{\\vartheta}_\\iota - \\underline{\\vartheta}_\\iota)\\mathrm{e}^{-\\bar{h}_\\iota(\\nu_\\iota^T \\Phi_\\iota \\nu_\\iota)}$，其中 $\\bar{\\vartheta}_\\iota > \\underline{\\vartheta}_\\iota > 0$ 且 $\\bar{h}_\\iota > 0$。关于该机制的运行特性，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "当采样误差二次型 $\\nu_\\iota^T \\Phi_\\iota \\nu_\\iota$ 增大时，指数因子增大使动态阈值 $\\vartheta_\\iota$ 趋近于上界 $\\bar{\\vartheta}_\\iota$，从而自动降低传输频率。"
+        },
+        {
+          "key": "B",
+          "text": "该机制在连续时间内实时检测状态变化，因此相邻事件间隔可能趋近于 0，必须通过构造采样误差微分不等式额外证明无 Zeno 行为。"
+        },
+        {
+          "key": "C",
+          "text": "当采样误差二次型 $\\nu_\\iota^T \\Phi_\\iota \\nu_\\iota$ 增大时，动态阈值 $\\vartheta_\\iota$ 减小并趋近于下界 $\\underline{\\vartheta}_\\iota$，促使系统更及时触发更新以保证控制精度；当采样误差趋近于 0 时，$\\vartheta_\\iota$ 趋近于上界 $\\bar{\\vartheta}_\\iota$ 以节省通信带宽；同时事件检测仅在离散采样时刻 $t_\\iota^r h + k_\\iota h$ 执行且 $k_\\iota \\ge 1$，相邻释放间隔至少为一个采样周期 $h > 0$，自然排除了 Zeno 行为。"
+        },
+        {
+          "key": "D",
+          "text": "当 $\\Psi_\\iota(\\nu_\\iota, x_\\iota) \\le 0$ 成立时，执行器将控制输入置为 0 以节省能量，待 $\\Psi_\\iota(\\nu_\\iota, x_\\iota) > 0$ 时再重新激活控制律。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "由第 3 页式 11 至式 14 及第 4 页 Remark 2 可知，采样误差为当前采样状态与上次释放状态之差 $\\nu_\\iota(t_\\iota^r h + k_\\iota h) = x_\\iota(t_\\iota^r h + k_\\iota h) - x_\\iota(t_\\iota^r h)$，其中 $h$ 为采样周期，$k_\\iota \\in \\{1, 2, 3, \\dots\\}$。事件判据式 11 为 $\\Psi_\\iota(\\nu_\\iota, x_\\iota) = \\nu_\\iota^T \\Phi_\\iota \\nu_\\iota - \\vartheta_\\iota(\\cdot) x_\\iota^T \\Phi_\\iota x_\\iota$，且动态阈值式 12 为 $\\vartheta_\\iota(\\cdot) = \\underline{\\vartheta}_\\iota + (\\bar{\\vartheta}_\\iota - \\underline{\\vartheta}_\\iota)\\mathrm{e}^{-\\bar{h}_\\iota(\\nu_\\iota^T \\Phi_\\iota \\nu_\\iota)}$。因为 $\\bar{h}_\\iota > 0$、$\\Phi_\\iota > 0$ 且 $\\bar{\\vartheta}_\\iota > \\underline{\\vartheta}_\\iota$，所以恒有 $\\underline{\\vartheta}_\\iota \\le \\vartheta_\\iota(\\cdot) \\le \\bar{\\vartheta}_\\iota$：当采样误差二次型增大时，指数项衰减趋近于 0，阈值下降逼近 $\\underline{\\vartheta}_\\iota$，使 $\\Psi_\\iota > 0$ 更易满足从而提高更新频率；当采样误差很小时，指数项接近 1，阈值上升逼近 $\\bar{\\vartheta}_\\iota$，减少冗余发送。当 $\\Psi_\\iota(\\nu_\\iota, x_\\iota) \\le 0$ 时，被控对象保持接收上一释放时刻的控制信号 $u_\\iota^*(x_\\iota(t_\\iota^r h))$ 而不是置 0。此外，由式 13 的 $t_\\iota^{r+1}h = t_\\iota^r h + \\min_{k_\\iota \\ge 1}\\{k_\\iota h \\mid \\Psi_\\iota(\\nu_\\iota, x_\\iota) > 0\\}$ 可知，任意两次释放间隔 $t_\\iota^{r+1}h - t_\\iota^r h \\ge h > 0$，自然杜绝了 Zeno 现象。因此选项 C 正确。",
+      "keyTakeaway": "离散周期检测使 AED 天然具备最小事件间隔 $h > 0$，而负指数动态阈值 $\\vartheta_\\iota \\in [\\underline{\\vartheta}_\\iota, \\bar{\\vartheta}_\\iota]$ 在采样误差大时收紧、误差小时放宽，实现精度与通信量的自适应调节。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-C · Adaptive Event-Driven Mechanism",
+        "verbatimQuote": "is the difference between current instant tr ιh + kιh and last sampling instant tr ιh. Furthermore, the adjustable threshold ϑι(tr ιh + kιh) is in pace with the state values of the triggering instant and defined as follows: ϑι(tr ιh + kιh) = ϑι + (¯ϑι −ϑι)e−¯hι(νT ι (tr ι h+kιh)Φινι(tr ι h+kιh) (12) where ¯ϑι and ϑι are given constants. ¯hι is an adjustable factor. Moreover, the sequence of sampling instants is governed as follows: tr+1 ι h = tr rh + min kr≥1{krh|Ψι(νι, xι) > 0}. (13)",
+        "highlightAnchors": [
+          "is the difference between current instant",
+          "in pace with the state values",
+          "the sequence of sampling instants is governed"
+        ],
+        "highlightKeywords": [
+          "adjustable threshold",
+          "adjustable factor",
+          "sequence of sampling instants"
+        ],
+        "image": "evidence/P31/P31-Q07.webp",
+        "fullPageImage": "pages/P31/p03.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P31-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于第 4 页给出的均匀量化函数式 16、量化误差式 17 及事件驱动加密控制律式 18，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "对任意分量 $x_{\\iota,j}$，当 $(\\hbar_\\iota - \\frac{1}{2})\\ell_\\iota \\le x_{\\iota,j} < (\\hbar_\\iota + \\frac{1}{2})\\ell_\\iota$ 时量化输出为 $\\hbar_\\iota \\ell_\\iota$，当 $x_{\\iota,j} \\le -\\frac{1}{2}\\ell_\\iota$ 时按奇对称规则 $q_\\iota(x_{\\iota,j}) = -q_\\iota(-x_{\\iota,j})$ 处理；量化误差 $x_{q\\iota}(t) = x_\\iota(t) - \\tilde{x}_\\iota(t)$ 严格满足 $\\|x_{q\\iota}\\| \\le \\frac{1}{2}\\ell_\\iota$，即最大量化误差不超过量化参数的一半。"
+        },
+        {
+          "key": "B",
+          "text": "量化误差满足相对误差上界 $\\|x_{q\\iota}\\| \\le \\frac{1}{2}\\ell_\\iota \\|x_\\iota\\|$，因此系统状态幅值越大，单步量化误差绝对上界越高且无常值上限。"
+        },
+        {
+          "key": "C",
+          "text": "在加密控制律式 18 中，值函数梯度 $\\nabla V_\\iota^*$ 在连续实时状态 $x_\\iota(t)$ 处求值，而输入增益矩阵 $g_\\iota^T$ 在解密后状态 $\\tilde{x}_\\iota(t_\\iota^r h)$ 处求值。"
+        },
+        {
+          "key": "D",
+          "text": "只要提高 Paillier 密码体制的公钥与私钥位长，就可以将式 16 引起的量化误差 $x_{q\\iota}(t)$ 精确消除为 0。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由第 4 页式 16 与下文分析可知，向量量化函数 $\\mathcal{Q}_\\iota(x_\\iota(t_\\iota^r h)) \\triangleq [q_\\iota(x_{\\iota,1}(t_\\iota^r h)), \\dots, q_\\iota(x_{\\iota,n_{x_\\iota}}(t_\\iota^r h))]^T$ 的第 $j$ 分量定义为：当 $(\\hbar_\\iota - \\frac{1}{2})\\ell_\\iota \\le x_{\\iota,j} < (\\hbar_\\iota + \\frac{1}{2})\\ell_\\iota$ 时输出 $\\hbar_\\iota \\ell_\\iota$，当 $x_{\\iota,j} \\le -\\frac{1}{2}\\ell_\\iota$ 时按奇对称规则取 $-q_\\iota(-x_{\\iota,j})$，其中 $\\hbar_\\iota$ 为整数，$\\ell_\\iota$ 为给定量化参数。由此直接推出量化误差 $x_{q\\iota} = x_\\iota - \\tilde{x}_\\iota$ 满足常值上界 $\\|x_{q\\iota}\\| \\le \\frac{1}{2}\\ell_\\iota$，与状态幅值及密钥位长无关。在式 18 中，事件驱动加密控制律写为 $u_\\iota^*(\\tilde{x}_\\iota(t)) = u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota(t_\\iota^r h))\\nabla V_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))$，即梯度 $\\nabla V_\\iota^*$ 作用在加密解密后的量化采样状态 $\\tilde{x}_\\iota(t_\\iota^r h)$ 上。因此选项 A 正确，选项 B、C、D 均错误。",
+      "keyTakeaway": "均匀舍入型量化函数将小数状态映射为离散网格值以满足整数加密要求，其引入的精度损失严格受常值上界 $\\|x_{q\\iota}\\| \\le \\frac{1}{2}\\ell_\\iota$ 约束。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-C · Quantization and Encrypted Control Law",
+        "verbatimQuote": "Fig. 1 plots the block diagram of the AED-Paillier algorithm, where the public key is public and the private key must be strictly confidential. The quantization error is defined as xqι = xι −˜xι. According to the quantization function in (16), it can be inferred that when (¯hι −1 2)ℓι ≤xι,j < (¯hι + 1 2)ℓι, it is quantified to the value ¯hιℓι. In this case, the error strictly satisfies ||xqι|| ≤1 2ℓι, which means that the maximum quantization error is bounded by half the quantization parameters.",
+        "highlightAnchors": [
+          "plots the block diagram of the AED-Paillier algorithm",
+          "the private key must be strictly confidential",
+          "maximum quantization error is bounded by half"
+        ],
+        "highlightKeywords": [
+          "public key is public and the private key must be strictly confidential",
+          "maximum quantization error is bounded by half the quantization parameters"
+        ],
+        "image": "evidence/P31/P31-Q08.webp",
+        "fullPageImage": "pages/P31/p04.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P31-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合第 4 页的 Algorithm 1、图 1 框图以及式 16 至式 19，完整写出 AED-Paillier 算法的信号流向、密钥生成、加密与解密公式，说明 Paillier 密码体制为何具有加法同态性，并写出最终融合量化与事件驱动的加密最优控制律式 18 与变换 Hamiltonian 函数式 19。",
+      "answer": "信号按局部状态 $x_\\iota$、AED 事件检测、量化编码器 $\\mathcal{Q}_\\iota(x_\\iota(t_\\iota^r h))$、公钥 $(z_\\iota, \\mathcal{G}_\\iota)$ 加密生成密文 $\\mathscr{C}_\\iota = \\mathcal{G}_\\iota^{q_\\iota(x_\\iota(t_\\iota^r h))} \\xi_\\iota^{z_\\iota} \\bmod z_\\iota^2$、安全信道传输、私钥 $(\\lambda_\\iota, \\mu_\\iota)$ 解密恢复明文 $\\tilde{x}_\\iota(t) = \\mu_\\iota \\mathcal{L}_\\iota(\\mathscr{C}_\\iota^{\\lambda_\\iota} \\bmod z_\\iota^2) \\bmod z_\\iota$ 以及控制律计算的顺序依次传递。加密最优控制律为 $u_\\iota^*(\\tilde{x}_\\iota(t)) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota(t_\\iota^r h))\\nabla V_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))$，变换 Hamiltonian 为 $\\mathcal{H}_\\iota(x_\\iota, V_\\iota^*, u_\\iota^*(\\tilde{x}_\\iota)) = (\\nabla V_\\iota^*(x_\\iota))^T(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))) - b_\\iota V_\\iota^*(x_\\iota) + x_\\iota^T P_\\iota x_\\iota + (u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)))^T R_\\iota u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)) + \\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$。",
+      "explanation": "第一步梳理图 1 所示的 AED-Paillier 闭环信号流：\n1. 各子系统采集局部状态向量 $x_\\iota = [x_{\\iota 1}, \\dots, x_{\\iota n_{x_\\iota}}]^T$，送入自适应事件驱动即 AED 模块检验判据式 11；\n2. 仅当 $\\Psi_\\iota(\\nu_\\iota, x_\\iota) > 0$ 时闭合传输通道，在触发采样时刻 $t_\\iota^r h$ 将实数状态送入量化编码器式 16，输出整数化量化向量 $\\mathcal{Q}_\\iota(x_\\iota(t_\\iota^r h))$；\n3. 发送端使用公开的公钥 $(z_\\iota, \\mathcal{G}_\\iota)$ 对量化后消息执行加密算法，并将密文 $\\mathscr{C}_\\iota$ 送入安全通信信道；\n4. 接收端使用严格保密的私钥 $(\\lambda_\\iota, \\mu_\\iota)$ 执行解密算法恢复明文 $\\tilde{x}_\\iota(t)$，再输入优化控制器生成控制信号；在非触发区间内控制器保持上一释放时刻的值不变。\n\n第二步给出 Algorithm 1 的完整数学步骤：\n1. 编码与量化：按式 16 将分量 $x_{\\iota,j}(t_\\iota^r h)$ 量化为 $q_\\iota(x_{\\iota,j}(t_\\iota^r h))$。\n2. 密钥生成：选取两个大素数 $v_\\iota$ 与 $w_\\iota$，依次计算\n$$z_\\iota = v_\\iota w_\\iota, \\qquad \\lambda_\\iota = \\operatorname{lcm}(v_\\iota - 1, w_\\iota - 1),$$\n定义辅助商函数 $\\mathcal{L}_\\iota(y) = \\frac{y - 1}{z_\\iota}$；随后在整数模环 $\\mathbf{Z}_{z_\\iota^2}$ 中随机选取生成元 $\\mathcal{G}_\\iota$，满足互素条件\n$$\\gcd\\left(\\mathcal{L}_\\iota(\\mathcal{G}_\\iota^{\\lambda_\\iota} \\bmod z_\\iota^2), z_\\iota\\right) = 1,$$\n并计算模逆元\n$$\\mu_\\iota = \\left(\\mathcal{L}_\\iota(\\mathcal{G}_\\iota^{\\lambda_\\iota} \\bmod z_\\iota^2)\\right)^{-1} \\bmod z_\\iota.$$\n由此构成公开的公钥 $(z_\\iota, \\mathcal{G}_\\iota)$ 与严格保密的私钥 $(\\lambda_\\iota, \\mu_\\iota)$。\n3. 加密运算：随机选取正整数 $\\xi_\\iota \\in \\mathbf{Z}_{z_\\iota^2}$ 以引入语义随机化，计算密文\n$$\\mathscr{C}_\\iota = \\operatorname{Encry}(q_\\iota(x_\\iota(t_\\iota^r h))) = \\mathcal{G}_\\iota^{q_\\iota(x_\\iota(t_\\iota^r h))} \\xi_\\iota^{z_\\iota} \\bmod z_\\iota^2.$$\n4. 解密运算：接收端利用私钥 $(\\lambda_\\iota, \\mu_\\iota)$ 计算\n$$\\tilde{x}_\\iota(t) = \\operatorname{Decry}(\\mathscr{C}_\\iota) = \\mu_\\iota \\mathcal{L}_\\iota(\\mathscr{C}_\\iota^{\\lambda_\\iota} \\bmod z_\\iota^2) \\bmod z_\\iota.$$\n\n第三步验证 Paillier 机制的加法同态性：\n对任意两个明文整数 $m_1, m_2$ 及对应随机数 $\\xi_1, \\xi_2$，其密文乘积满足\n$$\\operatorname{Encry}(m_1) \\cdot \\operatorname{Encry}(m_2) \\bmod z_\\iota^2 = \\left(\\mathcal{G}_\\iota^{m_1}\\xi_1^{z_\\iota}\\right)\\left(\\mathcal{G}_\\iota^{m_2}\\xi_2^{z_\\iota}\\right) \\bmod z_\\iota^2 = \\mathcal{G}_\\iota^{m_1 + m_2}(\\xi_1\\xi_2)^{z_\\iota} \\bmod z_\\iota^2 = \\operatorname{Encry}(m_1 + m_2),$$\n即密文空间中的模乘直接对应明文空间中的加法，且解密过程由 Carmichael 定理 $\\xi_\\iota^{z_\\iota \\lambda_\\iota} \\equiv 1 \\pmod{z_\\iota^2}$ 消去随机盲化因子 $\\xi_\\iota$，准确还原出量化后的明文状态 $\\tilde{x}_\\iota$。\n\n第四步写出融合 AED-Paillier 后的控制律式 18 与变换 Hamiltonian 式 19：\n结合量化误差式 17 即 $x_{q\\iota}(t) = x_\\iota(t) - \\tilde{x}_\\iota(t)$ 与事件保持律式 14，在任意保持区间 $t \\in [t_\\iota^r h, t_\\iota^{r+1}h)$ 内，事件驱动加密最优控制律式 18 为\n$$u_\\iota^*(\\tilde{x}_\\iota(t)) = u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota(t_\\iota^r h))\\nabla V_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)).$$\n将其代入式 15，得到式 19 所示的 AED-Paillier 变换 Hamiltonian 函数：\n$$\\mathcal{H}_\\iota(x_\\iota, V_\\iota^*(x_\\iota), u_\\iota^*(\\tilde{x}_\\iota)) = (\\nabla V_\\iota^*(x_\\iota))^T\\left(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))\\right) - b_\\iota V_\\iota^*(x_\\iota) + x_\\iota^T P_\\iota x_\\iota + (u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)))^T R_\\iota u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)) + \\sigma_\\iota\\alpha_\\iota^2(x_\\iota).$$",
+      "keyTakeaway": "Algorithm 1 通过均匀量化、大素数模 $z_\\iota^2$ 随机盲化加密与私钥还原构建了安全通信链路，并由密文乘积同态对应明文加法，最终导出式 18 与式 19 的事件驱动加密控制律与变换 Hamiltonian。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-C · Algorithm 1 & Paillier Procedure",
+        "verbatimQuote": "To prevent information leakage and achieve security for the NISs, this article introduces the Paillier mechanism, which supports unlimited encryption and has excellent privacy-preserving standards. Notice that the vast majority of encryption algorithms only operate on integer types. Therefore, for each subsystem, we employ a decentralized encryption approach with the quantization function to convert decimal types to integer types.",
+        "highlightAnchors": [
+          "To prevent information leakage and achieve security",
+          "vast majority of encryption algorithms only operate",
+          "quantization function to convert decimal types to integer"
+        ],
+        "highlightKeywords": [
+          "supports unlimited encryption",
+          "only operate on integer types",
+          "convert decimal types to integer types"
+        ],
+        "image": "evidence/P31/P31-Q09.webp",
+        "fullPageImage": "pages/P31/p04.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P31-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "为了在线求解难以解析求解的 AED-Paillier 变换 HJBE，论文在 Section III-A 采用单评判器神经网络架构逼近局部最优值函数。请完整写出理想值函数展开式 29 至式 31、估计值函数与可执行加密控制律式 32 至式 34，以及近似 Hamiltonian 函数式 35 与逼近误差式 36 的具体推导，并说明采用单评判器架构替代执行器-评判器双网络的结构特点。",
+      "answer": "理想值函数为 $V_\\iota^*(x_\\iota) = W_{c\\iota}^T \\phi_{c\\iota}(x_\\iota) + \\varsigma_{c\\iota}(x_\\iota)$，对应梯度为 $\\nabla V_\\iota^*(x_\\iota) = \\nabla\\phi_{c\\iota}^T(x_\\iota)W_{c\\iota} + \\nabla\\varsigma_{c\\iota}(x_\\iota)$；用估计权值 $\\hat{W}_{c\\iota}$ 替代未知理想权值 $W_{c\\iota}$，得到估计值函数 $\\hat{V}_\\iota^*(x_\\iota) = \\hat{W}_{c\\iota}^T\\phi_{c\\iota}(x_\\iota)$ 与近似加密控制律 $\\hat{u}_\\iota(\\tilde{x}_\\iota) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota(t_\\iota^r h))\\nabla\\phi_{c\\iota}^T(\\tilde{x}_\\iota(t_\\iota^r h))\\hat{W}_{c\\iota}$。近似 Hamiltonian 误差表示为线性参数化形式 $\\epsilon_{H\\iota} = \\hat{W}_{c\\iota}^T \\wp_\\iota + \\theta_\\iota$，其中 $\\wp_\\iota = \\nabla\\phi_{c\\iota}(x_\\iota(t_\\iota^r h))(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))) - b_\\iota\\phi_{c\\iota}(x_\\iota)$，$\\theta_\\iota = x_\\iota^T P_\\iota x_\\iota + \\hat{u}_\\iota^T(\\tilde{x}_\\iota(t_\\iota^r h))R_\\iota\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h)) + \\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$。单评判器架构省去了独立执行器网络及其额外权值调节律，直接由评判器权值解析导出控制输入，降低了在线计算开销与网络逼近误差叠加。",
+      "explanation": "第一步建立理想单评判器神经网络表示：\n针对第 $\\iota$ 个子系统的局部最优值函数 $V_\\iota^*(x_\\iota)$，利用神经网络的万能逼近性质写出式 29：\n$$V_\\iota^*(x_\\iota) = W_{c\\iota}^T \\phi_{c\\iota}(x_\\iota) + \\varsigma_{c\\iota}(x_\\iota),$$\n其中 $W_{c\\iota} \\in \\mathbb{R}^{n_{c\\iota}}$ 为未知理想权值向量，$n_{c\\iota}$ 为隐含层神经元个数，$\\phi_{c\\iota}(x_\\iota)$ 为激活函数向量，$\\varsigma_{c\\iota}(x_\\iota)$ 为神经网络逼近误差。对 $x_\\iota$ 求偏导数得到梯度展开式 30：\n$$\\nabla V_\\iota^*(x_\\iota) = \\nabla\\phi_{c\\iota}^T(x_\\iota) W_{c\\iota} + \\nabla\\varsigma_{c\\iota}(x_\\iota).$$\n将式 30 代入事件驱动加密最优控制律式 18，得到理想加密控制律展开式 31：\n$$u_\\iota^*(\\tilde{x}_\\iota) = u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota(t_\\iota^r h))\\nabla\\phi_{c\\iota}^T(\\tilde{x}_\\iota(t_\\iota^r h))W_{c\\iota} - \\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota(t_\\iota^r h))\\nabla\\varsigma_{c\\iota}(\\tilde{x}_\\iota(t_\\iota^r h)).$$\n\n第二步构造可在线实现的估计值函数与近似加密控制律：\n因为理想权值 $W_{c\\iota}$ 未知且逼近残差 $\\varsigma_{c\\iota}$ 不可测，引入在线估计权值向量 $\\hat{W}_{c\\iota}$，建立式 32 与式 33：\n$$\\hat{V}_\\iota^*(x_\\iota) = \\hat{W}_{c\\iota}^T \\phi_{c\\iota}(x_\\iota), \\qquad \\nabla\\hat{V}_\\iota^*(x_\\iota) = \\nabla\\phi_{c\\iota}^T(x_\\iota)\\hat{W}_{c\\iota}.$$\n将式 33 代入式 18，即可直接由同一评判器权值 $\\hat{W}_{c\\iota}$ 导出可执行的近似事件驱动加密控制律式 34：\n$$\\hat{u}_\\iota(\\tilde{x}_\\iota) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota(t_\\iota^r h))\\nabla\\hat{V}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h)) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota(t_\\iota^r h))\\nabla\\phi_{c\\iota}^T(\\tilde{x}_\\iota(t_\\iota^r h))\\hat{W}_{c\\iota}.$$\n\n第三步推导近似 Hamiltonian 与线性化残差 $\\epsilon_{H\\iota}$：\n参考式 19，将 $\\hat{V}_\\iota(x_\\iota)$ 与 $\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))$ 代入局部 Hamiltonian，得到式 35：\n$$\\hat{H}_\\iota(x_\\iota, \\hat{V}_\\iota(x_\\iota), \\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))) = \\nabla\\hat{V}_\\iota^T(x_\\iota)\\left(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))\\right) - b_\\iota\\hat{V}_\\iota(x_\\iota) + x_\\iota^T P_\\iota x_\\iota + \\hat{u}_\\iota^T(\\tilde{x}_\\iota(t_\\iota^r h))R_\\iota\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h)) + \\sigma_\\iota\\alpha_\\iota^2(x_\\iota).$$\n由于理想 HJBE 满足 $H_\\iota(x_\\iota, V_\\iota^*(x_\\iota), u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))) = 0$，定义 Hamiltonian 逼近误差 $\\epsilon_{H\\iota} = \\hat{H}_\\iota - H_\\iota = \\hat{H}_\\iota$。把 $\\hat{V}_\\iota = \\hat{W}_{c\\iota}^T\\phi_{c\\iota}(x_\\iota)$ 与梯度表达代入并提取公共因子 $\\hat{W}_{c\\iota}^T$，得到式 36 的回归形式：\n$$\\epsilon_{H\\iota} = \\hat{W}_{c\\iota}^T \\wp_\\iota + \\theta_\\iota,$$\n其中回归向量 $\\wp_\\iota$ 与已知代价项 $\\theta_\\iota$ 分别为\n$$\\wp_\\iota = \\nabla\\phi_{c\\iota}(x_\\iota(t_\\iota^r h))\\left(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))\\right) - b_\\iota\\phi_{c\\iota}(x_\\iota),$$\n$$\\theta_\\iota = x_\\iota^T P_\\iota x_\\iota + \\hat{u}_\\iota^T(\\tilde{x}_\\iota(t_\\iota^r h))R_\\iota\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h)) + \\sigma_\\iota\\alpha_\\iota^2(x_\\iota).$$\n当 $\\epsilon_{H\\iota} \\to 0$ 时，近似控制律 $\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))$ 趋近于理想加密最优控制律 $u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))$。\n\n第四步总结单评判器架构的结构优势：\n在传统执行器-评判器架构中，需分别维护评判器权值与执行器权值两套网络，带来更高的计算负担和双网络误差耦合；而论文利用已知输入增益 $g_\\iota(x_\\iota)$ 与控制权阵 $R_\\iota$ 直接通过式 34 由评判器权值 $\\hat{W}_{c\\iota}$ 解析计算控制律，仅需更新一套权值向量，与 AED-Paillier 降低计算与通信开销的目标一致。",
+      "keyTakeaway": "单评判器架构仅用一套权值 $\\hat{W}_{c\\iota}$ 同时构造值函数估计与加密控制律，并将 Hamiltonian 残差写成关于 $\\hat{W}_{c\\iota}$ 的线性回归形式 $\\epsilon_{H\\iota} = \\hat{W}_{c\\iota}^T\\wp_\\iota + \\theta_\\iota$。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-A · Local Critic Neural Network",
+        "verbatimQuote": "Since the unavailability of weight vector Wcι, obtaining the control law u∗ ι(˜xι) in (31) presents significant challenge. Thus, we approximate the value function (29) as follows: ˆV ∗ ι (xι) = ˆ WT cιφcι(xι) (32) where ˆ Wcι stands the estimation of weight vector Wcι. Following (30) yields that ∇ˆV ∗ ι (xι) = ∇φT cι(xι) ˆ Wcι. (33) Substituting (33) into (18), it follows: ˆuι(˜xι) = −1 2R−1 ι gT ι (xι(tr ιh))∇ˆVι(˜xι(tr ιh)) = −1 2R−1 ι gT ι (xι(tr ιh))∇φT cι(˜xι(tr ιh)) ˆ Wcι. (34) Noting from (19) and plaintext message in Algorithm 1, the local approximate Hamiltonian gives",
+        "highlightAnchors": [
+          "Since the unavailability of weight vector",
+          "we approximate the value function",
+          "the local approximate Hamiltonian gives"
+        ],
+        "highlightKeywords": [
+          "unavailability of weight vector",
+          "approximate the value function",
+          "local approximate Hamiltonian"
+        ],
+        "image": "evidence/P31/P31-Q10.webp",
+        "fullPageImage": "pages/P31/p06.webp",
+        "highlightLines": 37
+      }
+    },
+    {
+      "id": "P31-Q11",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对事件驱动采样和 Paillier 加密导致的可用实时数据减少与精度损失问题，论文在式 37 至式 40 中引入历史记录数据构造并发学习权值更新律。请完整写出目标函数 $\\tilde{E}_\\iota$、归一化梯度下降学习律 $\\dot{\\hat{W}}_{c\\iota}$ 以及权值估计误差 $\\tilde{W}_{c\\iota} = W_{c\\iota} - \\hat{W}_{c\\iota}$ 的动力学推导，并深入分析指数遗忘因子 $\\mathrm{e}^{t_{\\iota s}h - t}$、归一化分母 $(1 + \\wp_\\iota^T\\wp_\\iota)^2$ 与持续激励条件放宽之间的内在机制。",
+      "answer": "融合历史数据的目标函数为 $\\tilde{E}_\\iota = \\frac{1}{2}\\epsilon_{H\\iota}^T\\epsilon_{H\\iota} + \\frac{1}{2}\\sum_{s=1}^{N_\\iota(t)} \\mathrm{e}^{t_{\\iota s}h - t}\\epsilon_{H\\iota,s}^T\\epsilon_{H\\iota,s}$；归一化梯度下降更新律为 $\\dot{\\hat{W}}_{c\\iota} = -\\frac{\\kappa_\\iota \\wp_\\iota}{(1 + \\wp_\\iota^T\\wp_\\iota)^2}\\epsilon_{H\\iota} - \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota \\wp_{\\iota,s}\\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\epsilon_{H\\iota,s}$；对应权值估计误差 $\\tilde{W}_{c\\iota} = W_{c\\iota} - \\hat{W}_{c\\iota}$ 满足 $\\dot{\\tilde{W}}_{c\\iota} = -\\left[\\frac{\\kappa_\\iota \\wp_\\iota\\wp_\\iota^T}{(1 + \\wp_\\iota^T\\wp_\\iota)^2} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota \\wp_{\\iota,s}\\wp_{\\iota,s}^T \\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\right]\\tilde{W}_{c\\iota} + \\frac{\\kappa_\\iota \\wp_\\iota}{(1 + \\wp_\\iota^T\\wp_\\iota)^2}\\varrho_{c\\iota} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota \\wp_{\\iota,s}\\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\varrho_{c\\iota,s}$。引入 $N_\\iota(t)$ 组历史回归向量使秩 1 实时矩阵 $\\wp_\\iota\\wp_\\iota^T$ 叠加为满秩正定矩阵 $\\mathcal{H}_\\iota$，从而将难以满足的实时持续激励条件放宽为历史数据充分丰富条件。",
+      "explanation": "第一步构造融合历史数据的经验回放目标函数：\n在事件驱动与 Paillier 量化加密机制下，仅靠当前单一时刻的实时数据更新权值面临有效数据稀疏、量化精度损失以及难以满足持续激励条件的问题。借鉴文献 [42] 的并发学习思路，利用过去记录的 $N_\\iota(t)$ 组历史数据，在式 37 与式 38 中定义增广目标函数：\n$$\\tilde{E}_\\iota = E_\\iota + \\sum_{s=1}^{N_\\iota(t)} \\mathrm{e}^{t_{\\iota s}h - t} E_{\\iota,s} = \\frac{1}{2}\\epsilon_{H\\iota}^T \\epsilon_{H\\iota} + \\frac{1}{2}\\sum_{s=1}^{N_\\iota(t)} \\mathrm{e}^{t_{\\iota s}h - t}\\epsilon_{H\\iota,s}^T \\epsilon_{H\\iota,s},$$\n其中第 $s$ 条历史数据对应的 Hamiltonian 误差为\n$$\\epsilon_{H\\iota,s} = \\hat{W}_{c\\iota}^T \\wp_{\\iota,s} + \\theta_{\\iota,s},$$\n且\n$$\\wp_{\\iota,s} = -b_\\iota\\phi_{c\\iota}(x_{\\iota,s}) + \\nabla\\phi_{c\\iota}(x_{\\iota,s}(t_\\iota^r h))\\left(f_\\iota(x_{\\iota,s}) + g_\\iota(x_{\\iota,s})\\hat{u}_{\\iota,s}(\\tilde{x}_\\iota(t_\\iota^r h))\\right),$$\n$$\\theta_{\\iota,s} = x_{\\iota,s}^T P_\\iota x_{\\iota,s} + \\hat{u}_\\iota^T(\\tilde{x}_\\iota(t_\\iota^r h))R_\\iota\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h)) + \\sigma_{\\iota,s}\\alpha_{\\iota,s}^2(x_{\\iota,s}).$$\n这里指数时间衰减因子 $\\mathrm{e}^{t_{\\iota s}h - t} \\in (0, 1]$ 随历史时刻 $t_{\\iota s}h$ 距当前时刻 $t$ 越远而指数衰减，赋予近期数据更高权重、自动削弱陈旧历史记录对当前策略估计的滞后影响。\n\n第二步推导归一化梯度下降更新律式 39：\n对 $E_\\iota = \\frac{1}{2}\\epsilon_{H\\iota}^2$ 与 $E_{\\iota,s} = \\frac{1}{2}\\epsilon_{H\\iota,s}^2$ 分别关于 $\\hat{W}_{c\\iota}$ 求偏导，结合 $\\epsilon_{H\\iota} = \\hat{W}_{c\\iota}^T\\wp_\\iota + \\theta_\\iota$ 得 $\\frac{\\partial E_\\iota}{\\partial \\hat{W}_{c\\iota}} = \\wp_\\iota \\epsilon_{H\\iota}$ 与 $\\frac{\\partial E_{\\iota,s}}{\\partial \\hat{W}_{c\\iota}} = \\wp_{\\iota,s}\\epsilon_{H\\iota,s}$。引入学习率 $\\kappa_\\iota > 0$ 与归一化分母 $(1 + \\wp_\\iota^T\\wp_\\iota)^2$、$(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2$，得到式 39：\n$$\\dot{\\hat{W}}_{c\\iota} = -\\frac{\\kappa_\\iota}{(1 + \\wp_\\iota^T\\wp_\\iota)^2}\\frac{\\partial E_\\iota}{\\partial \\hat{W}_{c\\iota}} - \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota \\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\frac{\\partial E_{\\iota,s}}{\\partial \\hat{W}_{c\\iota}} = -\\frac{\\kappa_\\iota \\wp_\\iota}{(1 + \\wp_\\iota^T\\wp_\\iota)^2}\\epsilon_{H\\iota} - \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota \\wp_{\\iota,s}\\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\epsilon_{H\\iota,s}.$$\n\n第三步推导权值估计误差动力学式 40：\n定义权值估计误差 $\\tilde{W}_{c\\iota} = W_{c\\iota} - \\hat{W}_{c\\iota}$。因理想权值 $W_{c\\iota}$ 为常向量，有 $\\dot{\\tilde{W}}_{c\\iota} = -\\dot{\\hat{W}}_{c\\iota}$。将 $\\hat{W}_{c\\iota} = W_{c\\iota} - \\tilde{W}_{c\\iota}$ 代入 $\\epsilon_{H\\iota}$：\n$$\\epsilon_{H\\iota} = (W_{c\\iota} - \\tilde{W}_{c\\iota})^T \\wp_\\iota + \\theta_\\iota = -\\tilde{W}_{c\\iota}^T \\wp_\\iota + \\varrho_{c\\iota},$$\n其中 $\\varrho_{c\\iota} = W_{c\\iota}^T\\wp_\\iota + \\theta_\\iota$ 代表由神经网络逼近残差 $\\varsigma_{c\\iota}$、事件采样误差与量化误差引起的理想残余项，同理历史数据满足 $\\epsilon_{H\\iota,s} = -\\tilde{W}_{c\\iota}^T\\wp_{\\iota,s} + \\varrho_{c\\iota,s}$。代入 $\\dot{\\tilde{W}}_{c\\iota} = -\\dot{\\hat{W}}_{c\\iota}$ 得：\n$$\\dot{\\tilde{W}}_{c\\iota} = -\\left[\\frac{\\kappa_\\iota \\wp_\\iota\\wp_\\iota^T}{(1 + \\wp_\\iota^T\\wp_\\iota)^2} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota \\wp_{\\iota,s}\\wp_{\\iota,s}^T \\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\right]\\tilde{W}_{c\\iota} + \\frac{\\kappa_\\iota \\wp_\\iota}{(1 + \\wp_\\iota^T\\wp_\\iota)^2}\\varrho_{c\\iota} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota \\wp_{\\iota,s}\\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\varrho_{c\\iota,s}.$$\n注：原文式 40 左侧印刷记号误作 $\\dot{\\hat{W}}_{c\\iota}$，但由紧接上文定义的 $\\tilde{W}_{c\\iota} = W_{c\\iota} - \\hat{W}_{c\\iota}$ 及第 7 页式 48 计算 $\\dot{L}_{\\iota,3} = \\tilde{W}_{c\\iota}^T\\dot{\\tilde{W}}_{c\\iota}$ 可确认该式右侧正是 $\\dot{\\tilde{W}}_{c\\iota}$ 的准确表达式。\n\n第四步剖析归一化因子与持续激励放宽机理：\n1. 归一化分母 $(1 + \\wp_\\iota^T\\wp_\\iota)^2$ 保证了回归项满足 $\\frac{\\|\\wp_\\iota\\|}{1 + \\wp_\\iota^T\\wp_\\iota} \\le \\frac{1}{2}$ 且 $\\frac{1}{(1 + \\wp_\\iota^T\\wp_\\iota)^2} \\le 1$，避免大状态激励导致梯度更新发散，并在后续 Theorem 2 证明式 49 中使残差项获得统一常上界；\n2. 若仅用当前单一时刻回归向量 $\\wp_\\iota$，外积矩阵 $\\frac{\\wp_\\iota\\wp_\\iota^T}{(1 + \\wp_\\iota^T\\wp_\\iota)^2}$ 的秩至多为 1，最小特征值恒为 0，必须持续注入探索噪声才能迫使权值收敛；加入 $N_\\iota(t)$ 组线性无关的历史回归向量 $\\wp_{\\iota,s}$ 后，叠加矩阵 $\\mathcal{H}_\\iota = \\frac{\\wp_\\iota\\wp_\\iota^T}{(1 + \\wp_\\iota^T\\wp_\\iota)^2} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\wp_{\\iota,s}\\wp_{\\iota,s}^T \\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}$ 变为满秩正定矩阵，直接提供 $\\lambda_{\\min}(\\mathcal{H}_\\iota) > 0$，从而放宽传统持续激励条件。",
+      "keyTakeaway": "带指数遗忘因子的并发学习通过累加 $N_\\iota(t)$ 组历史外积矩阵使 $\\mathcal{H}_\\iota$ 满秩正定以放宽持续激励条件，而平方归一化分母 $(1 + \\wp_\\iota^T\\wp_\\iota)^2$ 保障了梯度更新的有界性与稳定性。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-A · Concurrent Learning Weight Update Law",
+        "verbatimQuote": "As stated in [11], forcing ˆuι(˜xι(tr ιh)) towards u∗ ι(˜xι(tr ιh))(i.e., ϵHι →0) is the purpose of this article. Furthermore, to tackle the problems of reduced available data and precision loss caused by Paillier and sampling mechanisms, motivated by [42], the historical data is utilized. Thus, the objective function ˜Eι is updated as follows:",
+        "highlightAnchors": [
+          "is the purpose of this article",
+          "tackle the problems of reduced available data",
+          "motivated by [42], the historical data is utilized"
+        ],
+        "highlightKeywords": [
+          "reduced available data and precision loss",
+          "historical data is utilized"
+        ],
+        "image": "evidence/P31/P31-Q11.webp",
+        "fullPageImage": "pages/P31/p06.webp",
+        "highlightLines": 18
+      }
+    },
+    {
+      "id": "P31-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在 Theorem 1 中，全系统在理想 AED-Paillier 控制律下实现一致最终有界稳定性的充分条件由式 20 给出，最终有界集合 $\\mathcal{C}_{x_\\iota}$ 由式 28 确定。关于式 20 与式 28 中各参数的数学关系，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "因为分子 $b_\\iota\\zeta_{\\iota,m} + N + \\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2 > 0$，式 20 成立要求分母 $\\lambda_{\\min}(P_\\iota) - \\bar{\\vartheta}_\\iota\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)} > 0$；增大 $\\lambda_{\\min}(P_\\iota)$、减小事件阈值上界 $\\bar{\\vartheta}_\\iota$、降低 $\\Omega_\\iota$ 条件数 $\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)}$ 或减小量化步长 $\\ell_\\iota$，均有助于满足稳定条件并缩小最终有界半径。"
+        },
+        {
+          "key": "B",
+          "text": "量化步长 $\\ell_\\iota$ 同时出现在式 20 的分子与分母中，增大 $\\ell_\\iota$ 可以显著扩大分母正值裕度并缩小最终有界集合 $\\mathcal{C}_{x_\\iota}$。"
+        },
+        {
+          "key": "C",
+          "text": "式 20 的分母取决于动态阈值下界 $\\underline{\\vartheta}_\\iota$ 而与上界 $\\bar{\\vartheta}_\\iota$ 无关，且互联子系统个数 $N$ 不会出现在式 28 的有界集合半径中。"
+        },
+        {
+          "key": "D",
+          "text": "当状态落入集合 $\\mathcal{C}_{x_\\iota}$ 内部时必然满足 $\\dot{L} < 0$，当状态位于 $\\mathcal{C}_{x_\\iota}$ 外部时则无法保证 $\\dot{L} \\le 0$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "查阅第 5 页式 20 与式 28 可知，Theorem 1 的充分条件为\n$$\\frac{b_\\iota\\zeta_{\\iota,m} + N + \\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2}{\\lambda_{\\min}(P_\\iota) - \\bar{\\vartheta}_\\iota\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)}} \\ge 0,$$\n最终有界集合 $\\mathcal{C}_{x_\\iota}$ 的半径正好是该分式的平方根。由于各项参数 $b_\\iota, \\zeta_{\\iota,m}, N, \\zeta_{\\iota,em}, g_{\\iota,M}, K_{u^*}, \\ell_\\iota$ 均非负且 $N \\ge 1$，分子严格大于 0，因此分式非负且有界集合存在要求分母严格为正。分母中起制约作用的是动态阈值上界 $\\bar{\\vartheta}_\\iota$，因为证明中利用了 $\\vartheta_\\iota(\\cdot) \\le \\bar{\\vartheta}_\\iota$ 放缩采样误差；分子中包含量化误差贡献项 $\\frac{1}{8}K_{u^*}^2\\ell_\\iota^2$、折扣残差 $b_\\iota\\zeta_{\\iota,m}$ 与互联处理常数 $N$。当 $x_\\iota \\notin \\mathcal{C}_{x_\\iota}$ 即状态位于集合外部时有 $\\dot{L} \\le 0$，迫使轨迹进入并最终停留在有界集合中。由此可知选项 A 完全正确，选项 B、C、D 均错误。",
+      "keyTakeaway": "Theorem 1 中稳定分母的正定性由状态加权 $\\lambda_{\\min}(P_\\iota)$ 压制事件采样误差系数 $\\bar{\\vartheta}_\\iota\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)}$ 来保证，而量化步长 $\\ell_\\iota$ 与折扣因子 $b_\\iota$ 直接决定分子残差半径。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section II-D · Theorem 1 Sufficient Condition & UUB Set",
+        "verbatimQuote": "which further indicates ˙L ≤ N i=ι bιζι,m + N + ζ2 ι,emg2 ι,M + 1 8K2 u∗ℓ2 ι + (¯ϑιλmax(Rι)K2 u∗λmax(Ωι) λmin(Ωι) −λmin(Pι))||xι||2 . (27) Therefore, when (20) holds, ˙L ≤0 can be achieved while xι /∈ Cxι, where Cxι is governed by the following: Cxι = ⎧ ⎨ ⎩xι :||xι||≤ bιζι,m + N + ζ2ι,emg2 ι,M + 1 8K2 u∗ℓ2ι λmin(Pι) −¯ϑιλmax(Rι)K2 u∗λmax(Ωι) λmin(Ωι) ⎫ ⎬ ⎭. (28) By virtue of the Lyapunov approach, the considered NISs are guaranteed to be UUB stability. This completes the proof.",
+        "highlightAnchors": [
+          "Therefore, when (20) holds",
+          "can be achieved while",
+          "guaranteed to be UUB stability. This completes the proof."
+        ],
+        "highlightKeywords": [
+          "when (20) holds",
+          "guaranteed to be UUB stability"
+        ],
+        "image": "evidence/P31/P31-Q12.webp",
+        "fullPageImage": "pages/P31/p05.webp",
+        "highlightLines": 23
+      }
+    },
+    {
+      "id": "P31-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于第 6 页 Section III-B 中的 Assumption 4、Theorem 2 充分条件式 41 以及混合 Lyapunov 函数式 42，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "Assumption 4 仅限制神经网络逼近误差 $\\varsigma_{c\\iota}(x_\\iota)$ 范数有界，允许梯度 $\\nabla\\varsigma_{c\\iota}(x_\\iota)$ 与激活函数梯度 $\\nabla\\phi_{c\\iota}(x_\\iota)$ 无界。"
+        },
+        {
+          "key": "B",
+          "text": "在非触发连续区间 $t \\in [t_\\iota^r h, t_\\iota^{r+1}h)$ 内，因为 $x_\\iota(t_\\iota^r h)$ 随时间连续变化，所以 $\\dot{L}_{\\iota,2} = \\dot{L}_{\\iota,1} \\neq 0$。"
+        },
+        {
+          "key": "C",
+          "text": "在非触发连续区间内 $x_\\iota(t_\\iota^r h)$ 保持常值，故 $\\dot{L}_{\\iota,2} = 0$ 且 $\\dot{L}_\\iota = \\dot{L}_{\\iota,1} + \\dot{L}_{\\iota,3}$；由于 $\\varepsilon_{\\iota,1} > 0$，充分条件式 41 要求 $\\varepsilon_{\\iota,2} > 0$ 且 $\\varepsilon_{\\iota,3} > 0$，其中 $\\varepsilon_{\\iota,3} > 0$ 要求并发学习矩阵最小特征值满足 $\\frac{\\kappa_\\iota}{2}\\lambda_{\\min}(\\mathcal{H}_\\iota) > \\frac{3}{4}\\lambda_{\\max}(R_\\iota)\\lambda_{\\min}^{-2}(R_\\iota)g_{\\iota,M}^2\\nabla\\phi_{c\\iota,M}^2$。"
+        },
+        {
+          "key": "D",
+          "text": "增大评判器学习率 $\\kappa_\\iota$ 只会增大 $\\varepsilon_{\\iota,3}$ 而完全不影响 $\\varepsilon_{\\iota,1}$，因此令 $\\kappa_\\iota \\to \\infty$ 可将权值误差有界半径严格压缩为 0。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "查阅第 6 页 Section III-B 可知：Assumption 4 要求逼近误差 $\\varsigma_{c\\iota}(x_\\iota)$、误差梯度 $\\nabla\\varsigma_{c\\iota}(x_\\iota)$ 与激活函数梯度 $\\nabla\\phi_{c\\iota}(x_\\iota)$ 三者同时满足范数有界，即 $\\|\\varsigma_{c\\iota}(x_\\iota)\\| \\le \\varsigma_{c\\iota,M}$、$\\|\\nabla\\varsigma_{c\\iota}(x_\\iota)\\| \\le \\nabla\\varsigma_{c\\iota,M}$ 与 $\\|\\nabla\\phi_{c\\iota}(x_\\iota)\\| \\le \\nabla\\phi_{c\\iota,M}$。式 42 构造的混合 Lyapunov 函数为 $L_\\iota = L_{\\iota,1} + L_{\\iota,2} + L_{\\iota,3} = V_\\iota^*(x_\\iota) + V_\\iota^*(x_\\iota(t_\\iota^r h)) + \\frac{1}{2}\\operatorname{tr}\\{\\tilde{W}_{c\\iota}^T\\tilde{W}_{c\\iota}\\}$。在非触发区间 $t \\in [t_\\iota^r h, t_\\iota^{r+1}h)$ 内，释放时刻采样状态 $x_\\iota(t_\\iota^r h)$ 保持不变，故 $\\dot{L}_{\\iota,2} = 0$，总导数退化为 $\\dot{L}_\\iota = \\dot{L}_{\\iota,1} + \\dot{L}_{\\iota,3}$。由式 41 定义可知 $\\varepsilon_{\\iota,1}$ 恒大于 0 且自身包含学习率项 $\\frac{\\kappa_\\iota}{2}(1 + N_\\iota(t)\\varrho_{\\iota m}^2)$，因此令 $\\kappa_\\iota \\to \\infty$ 时分子与分母同阶增长，有界半径不会收敛至 0；同时 $\\frac{\\varepsilon_{\\iota,1}}{\\varepsilon_{\\iota,2}} \\ge 0$ 与 $\\frac{\\varepsilon_{\\iota,1}}{\\varepsilon_{\\iota,3}} \\ge 0$ 要求 $\\varepsilon_{\\iota,2} > 0$ 与 $\\varepsilon_{\\iota,3} > 0$，后者等价于 $\\frac{\\kappa_\\iota}{2}\\lambda_{\\min}(\\mathcal{H}_\\iota) > \\frac{3}{4}\\lambda_{\\max}(R_\\iota)\\lambda_{\\min}^{-2}(R_\\iota)g_{\\iota,M}^2\\nabla\\phi_{c\\iota,M}^2$。因此选项 C 正确。",
+      "keyTakeaway": "混合 Lyapunov 函数中的采样状态项 $L_{\\iota,2}$ 在连续保持期导数为 0 而在事件跳变时刻产生负差分；并发学习矩阵最小特征值 $\\lambda_{\\min}(\\mathcal{H}_\\iota)$ 必须满足 $\\varepsilon_{\\iota,3} > 0$ 的下界要求。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-B · Assumption 4 & Theorem 2 Statement",
+        "verbatimQuote": "In what follows, the stability in the sense of UUB for NISs with an event-driven Paillier mechanism is first presented. Furthermore, we give the following assumption for simplicity of analysis. Assumption 4: ςcι(xι), ∇ςcι(xι), and ∇φcι(xι), are norm-bounded as ||ςcι(xι)|| ≤ςcι,M, ||∇ςcι(xι)|| ≤∇ςcι,M, and ||∇φcι(xι)|| ≤∇φcι,M, where ςcι,M, ∇ςcι,M, and ∇φcι,M, are positive constants. Theorem 2: Consider the ιth nominal subsystem with event-driven Paillier strategy under Assumptions 1–4. The UUB stability of the subsystem can be achieved if",
+        "highlightAnchors": [
+          "stability in the sense of UUB for NISs",
+          "give the following assumption for simplicity of analysis",
+          "of the subsystem can be achieved if"
+        ],
+        "highlightKeywords": [
+          "stability in the sense of UUB",
+          "norm-bounded",
+          "UUB stability of the subsystem"
+        ],
+        "image": "evidence/P31/P31-Q13.webp",
+        "fullPageImage": "pages/P31/p06.webp",
+        "highlightLines": 38
+      }
+    },
+    {
+      "id": "P31-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "给出 Theorem 1 证明的第一阶段完整数学推导：从全局 Lyapunov 候选函数 $L = \\sum_{\\iota=1}^N V_\\iota^*(x_\\iota)$ 出发，沿真实匹配互联非线性系统式 1 求导，利用局部 HJBE 式 8 与最优控制律式 10 将加密控制偏差拆分为事件采样偏差与量化偏差，再结合配方法、Young 不等式、Assumptions 2-3 以及量化误差上界 $\\|x_{q\\iota}\\| \\le \\frac{1}{2}\\ell_\\iota$，逐步证出式 23。",
+      "answer": "经过加减理想连续最优控制律 $u_\\iota^*(x_\\iota)$ 与未量化采样最优控制律 $u_\\iota^*(x_\\iota(t_\\iota^r h))$、利用 $(\\nabla V_\\iota^*)^T g_\\iota = -2(u_\\iota^*)^T R_\\iota$ 完成平方配凑，并对互联交叉项与量化偏差交叉项分别应用 Young 不等式 $2ab \\le a^2 + b^2$ 及 $\\|x_{q\\iota}\\| \\le \\frac{1}{2}\\ell_\\iota$，最终证得式 23：$\\dot{L} \\le \\sum_{\\iota=1}^N \\left\\{b_\\iota\\zeta_{\\iota,m} - \\lambda_{\\min}(P_\\iota)\\|x_\\iota\\|^2 + \\zeta_{\\iota,em}^2 g_{\\iota,M}^2 - (\\sigma_\\iota\\alpha_\\iota^2(x_\\iota) - \\frac{1}{2}\\chi_\\iota^T(x)\\chi_\\iota(x)) + \\lambda_{\\max}(R_\\iota)K_{u^*}^2\\|\\nu_\\iota\\|^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2\\right\\}$。",
+      "explanation": "第一步选取全系统 Lyapunov 候选函数并沿真实互联动力学求导：\n选取\n$$L = \\sum_{\\iota=1}^N V_\\iota^*(x_\\iota).$$\n将事件驱动加密最优控制律 $u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))$ 代入真实匹配互联系统式 1，对 $L$ 求时间导数得式 21：\n$$\\dot{L} = \\sum_{\\iota=1}^N (\\nabla V_\\iota^*(x_\\iota))^T \\left(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)) + g_\\iota(x_\\iota)\\chi_\\iota(x)\\right).$$\n\n第二步代入局部 HJBE 等式并拆分控制偏差：\n由式 7 与式 8，在连续最优律 $u_\\iota^*(x_\\iota)$ 处满足 $H_\\iota(x_\\iota, V_\\iota^*, u_\\iota^*) = 0$，从而得到式 22：\n$$(\\nabla V_\\iota^*(x_\\iota))^T\\left(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)u_\\iota^*(x_\\iota)\\right) = b_\\iota V_\\iota^*(x_\\iota) - x_\\iota^T P_\\iota x_\\iota - (u_\\iota^*(x_\\iota))^T R_\\iota u_\\iota^*(x_\\iota) - \\sigma_\\iota\\alpha_\\iota^2(x_\\iota).$$\n在式 21 中添加并减去 $g_\\iota(x_\\iota)u_\\iota^*(x_\\iota)$，再将差值 $u_\\iota^*(x_\\iota) - u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))$ 拆分为“事件采样偏差”与“量化偏差”两项之和：\n$$u_\\iota^*(x_\\iota) - u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)) = \\left[u_\\iota^*(x_\\iota) - u_\\iota^*(x_\\iota(t_\\iota^r h))\\right] + \\left[u_\\iota^*(x_\\iota(t_\\iota^r h)) - u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))\\right].$$\n代入式 21 与式 22 得到式 23 第一步等式：\n$$\\dot{L} = \\sum_{\\iota=1}^N \\Big\\{b_\\iota V_\\iota^*(x_\\iota) - \\sigma_\\iota\\alpha_\\iota^2(x_\\iota) - x_\\iota^T P_\\iota x_\\iota - (u_\\iota^*)^T R_\\iota u_\\iota^* + (\\nabla V_\\iota^*(x_\\iota))^T g_\\iota(x_\\iota)\\chi_\\iota(x)$$\n$$- (\\nabla V_\\iota^*(x_\\iota))^T g_\\iota(x_\\iota)\\left[u_\\iota^*(x_\\iota) - u_\\iota^*(x_\\iota(t_\\iota^r h)) + u_\\iota^*(x_\\iota(t_\\iota^r h)) - u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))\\right]\\Big\\}.$$\n\n第三步利用最优控制律式 10 对事件采样偏差项配方：\n由式 10 知 $u_\\iota^*(x_\\iota) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota)\\nabla V_\\iota^*(x_\\iota)$，移项得关键恒等式\n$$-(\\nabla V_\\iota^*(x_\\iota))^T g_\\iota(x_\\iota) = 2(u_\\iota^*(x_\\iota))^T R_\\iota.$$\n记 $u_\\iota^* = u_\\iota^*(x_\\iota)$ 且 $u_{\\iota,r}^* = u_\\iota^*(x_\\iota(t_\\iota^r h))$，则控制二次项与事件采样交叉项合并后精确满足代数恒等式：\n$$-(u_\\iota^*)^T R_\\iota u_\\iota^* + 2(u_\\iota^*)^T R_\\iota(u_\\iota^* - u_{\\iota,r}^*) = (u_\\iota^* - u_{\\iota,r}^*)^T R_\\iota(u_\\iota^* - u_{\\iota,r}^*) - (u_{\\iota,r}^*)^T R_\\iota u_{\\iota,r}^* \\le (u_\\iota^* - u_{\\iota,r}^*)^T R_\\iota(u_\\iota^* - u_{\\iota,r}^*),$$\n因为 $R_\\iota > 0$ 使 $-(u_{\\iota,r}^*)^T R_\\iota u_{\\iota,r}^* \\le 0$。由此得到式 23 中间不等式：\n$$\\dot{L} \\le \\sum_{\\iota=1}^N \\Big\\{b_\\iota V_\\iota^*(x_\\iota) - x_\\iota^T P_\\iota x_\\iota - \\sigma_\\iota\\alpha_\\iota^2(x_\\iota) + (\\nabla V_\\iota^*(x_\\iota))^T g_\\iota(x_\\iota)\\chi_\\iota(x)$$\n$$+ (u_\\iota^*(x_\\iota) - u_\\iota^*(x_\\iota(t_\\iota^r h)))^T R_\\iota(u_\\iota^*(x_\\iota) - u_\\iota^*(x_\\iota(t_\\iota^r h))) - (\\nabla V_\\iota^*(x_\\iota))^T g_\\iota(x_\\iota)(u_\\iota^*(x_\\iota(t_\\iota^r h)) - u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)))\\Big\\}.$$\n\n第四步应用 Young 不等式与 Assumptions 2-3 逐项定界：\n1. 折扣值函数项与状态二次项：由 Assumption 2 得 $b_\\iota V_\\iota^*(x_\\iota) \\le b_\\iota\\zeta_{\\iota,m}$，且 $-x_\\iota^T P_\\iota x_\\iota \\le -\\lambda_{\\min}(P_\\iota)\\|x_\\iota\\|^2$；\n2. 互联交叉项：应用 Young 不等式 $a^T b \\le \\frac{1}{2}\\|a\\|^2 + \\frac{1}{2}\\|b\\|^2$ 及 Assumption 2 得\n$$(\\nabla V_\\iota^*(x_\\iota))^T g_\\iota(x_\\iota)\\chi_\\iota(x) \\le \\frac{1}{2}\\|\\nabla V_\\iota^*(x_\\iota)\\|^2\\|g_\\iota(x_\\iota)\\|^2 + \\frac{1}{2}\\chi_\\iota^T(x)\\chi_\\iota(x) \\le \\frac{1}{2}\\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\frac{1}{2}\\chi_\\iota^T(x)\\chi_\\iota(x);$$\n3. 事件采样控制偏差项：由 Assumption 3 的 Lipschitz 条件及采样误差 $\\nu_\\iota = x_\\iota - x_\\iota(t_\\iota^r h)$ 得\n$$(u_\\iota^*(x_\\iota) - u_\\iota^*(x_\\iota(t_\\iota^r h)))^T R_\\iota(u_\\iota^*(x_\\iota) - u_\\iota^*(x_\\iota(t_\\iota^r h))) \\le \\lambda_{\\max}(R_\\iota)K_{u^*}^2\\|\\nu_\\iota\\|^2;$$\n4. 量化偏差交叉项：再次应用 Young 不等式、Assumption 2、Assumption 3 与量化误差严格上界 $\\|x_{q\\iota}\\| = \\|x_\\iota(t_\\iota^r h) - \\tilde{x}_\\iota(t_\\iota^r h)\\| \\le \\frac{1}{2}\\ell_\\iota$ 得\n$$-(\\nabla V_\\iota^*(x_\\iota))^T g_\\iota(x_\\iota)\\left(u_\\iota^*(x_\\iota(t_\\iota^r h)) - u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))\\right) \\le \\frac{1}{2}\\|\\nabla V_\\iota^*\\|^2\\|g_\\iota\\|^2 + \\frac{1}{2}K_{u^*}^2\\|x_{q\\iota}\\|^2 \\le \\frac{1}{2}\\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\frac{1}{2}K_{u^*}^2\\left(\\frac{1}{2}\\ell_\\iota\\right)^2 = \\frac{1}{2}\\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2.$$\n\n将两项 $\\frac{1}{2}\\zeta_{\\iota,em}^2 g_{\\iota,M}^2$ 合并为 $\\zeta_{\\iota,em}^2 g_{\\iota,M}^2$，代入即严格证得式 23：\n$$\\dot{L} \\le \\sum_{\\iota=1}^N \\left\\{b_\\iota\\zeta_{\\iota,m} - \\lambda_{\\min}(P_\\iota)\\|x_\\iota\\|^2 + \\zeta_{\\iota,em}^2 g_{\\iota,M}^2 - \\left(\\sigma_\\iota\\alpha_\\iota^2(x_\\iota) - \\frac{1}{2}\\chi_\\iota^T(x)\\chi_\\iota(x)\\right) + \\lambda_{\\max}(R_\\iota)K_{u^*}^2\\|\\nu_\\iota\\|^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2\\right\\}.$$",
+      "keyTakeaway": "Theorem 1 前半段证明通过精确配方法消去 $-(u_\\iota^*)^T R_\\iota u_\\iota^*$，并借助两次 Young 不等式与 $\\|x_{q\\iota}\\| \\le \\frac{1}{2}\\ell_\\iota$ 精确分离出采样误差项 $\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\|\\nu_\\iota\\|^2$ 与量化常数项 $\\frac{1}{8}K_{u^*}^2\\ell_\\iota^2$。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section II-D · Theorem 1 Proof (Part I)",
+        "verbatimQuote": "Proof: First, choose a Lyapunov function as L = N ι=1 V ∗ ι (xι). Next, its time-derivative is as follows: ˙L = N ι=1 {(∇V ∗ ι (xι))T (fι(xι) + gι(xι)u∗ ι(˜xι(tr ιh)) + gι(xι)χι(x))}. (21) According to (8), we can deduce (∇V ∗ ι (xι))T (fι(xι) + gι(xι)u∗ ι(xι)) = bιV ∗ ι (xι) −xT ι Pιxι −(u∗ ι)T Rιu∗ ι −σια2 ι (xι). (22) Therefore, from (10), we can further derive that",
+        "highlightAnchors": [
+          "First, choose a Lyapunov function as",
+          "According to (8), we can deduce",
+          "Therefore, from (10), we can further derive that"
+        ],
+        "highlightKeywords": [
+          "choose a Lyapunov function",
+          "According to (8), we can deduce",
+          "from (10), we can further derive"
+        ],
+        "image": "evidence/P31/P31-Q14.webp",
+        "fullPageImage": "pages/P31/p05.webp",
+        "highlightLines": 32
+      }
+    },
+    {
+      "id": "P31-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "接续式 23，完成 Theorem 1 证明的第二阶段完整推导：构造增广向量 $\\vec{\\alpha}(x)$ 与分块矩阵 $\\tilde{X}$ 处理匹配互联项 $\\sigma_\\iota\\alpha_\\iota^2(x_\\iota) - \\frac{1}{2}\\chi_\\iota^T(x)\\chi_\\iota(x)$ 以导出式 24 至式 26；再结合 AED 非触发判据与动态阈值上界 $\\bar{\\vartheta}_\\iota$ 导出采样误差范数上界、式 27、充分条件式 20 及最终一致有界集合 $\\mathcal{C}_{x_\\iota}$ 式 28。",
+      "answer": "通过定义对角阵 $\\tilde{\\sigma} = \\operatorname{diag}\\{\\sigma_1, \\dots, \\sigma_N\\}$、$\\tilde{1} = \\operatorname{diag}\\{1_1, \\dots, 1_N\\}$、增广向量 $\\vec{\\alpha}(x) = [-\\alpha_1(x_1), \\dots, -\\alpha_N(x_N), 1_1, \\dots, 1_N]^T$、互联系数阵 $X = [\\tilde{\\chi}_{\\iota k}]_{N \\times N}$ 及分块矩阵 $\\tilde{X} = \\begin{bmatrix}\\tilde{\\sigma} & * \\\\ \\frac{1}{4}X^T X & \\tilde{1}\\end{bmatrix}$，消去非正二次型 $-\\vec{\\alpha}^T(x)\\tilde{X}\\vec{\\alpha}(x)$ 得到常数项 $+N$；再利用 $\\Psi_\\iota(\\nu_\\iota, x_\\iota) \\le 0$ 推出 $\\|\\nu_\\iota\\|^2 \\le \\bar{\\vartheta}_\\iota\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)}\\|x_\\iota\\|^2$ 并代入得式 27，当充分条件式 20 成立且 $x_\\iota \\notin \\mathcal{C}_{x_\\iota}$ 时 $\\dot{L} \\le 0$，其中 $\\mathcal{C}_{x_\\iota} = \\left\\{x_\\iota : \\|x_\\iota\\| \\le \\sqrt{\\frac{b_\\iota\\zeta_{\\iota,m} + N + \\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2}{\\lambda_{\\min}(P_\\iota) - \\bar{\\vartheta}_\\iota\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)}}}\\right\\}$，全系统实现 UUB 稳定。",
+      "explanation": "第一步利用增广二次型处理匹配互联耦合项：\n由 Assumption 1 式 3 可知，每个子系统的匹配互联项满足 $\\|\\chi_\\iota(x(t))\\| \\le \\sum_{k=1}^N \\tilde{\\chi}_{\\iota k}\\alpha_k(x_k(t))$。记互联系数矩阵\n$$X = \\begin{bmatrix} \\tilde{\\chi}_{11} & \\tilde{\\chi}_{12} & \\cdots & \\tilde{\\chi}_{1N} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ \\tilde{\\chi}_{N1} & \\tilde{\\chi}_{N2} & \\cdots & \\tilde{\\chi}_{NN} \\end{bmatrix},$$\n并记类 $\\mathcal{K}$ 函数向量 $\\alpha(x) = [\\alpha_1(x_1), \\dots, \\alpha_N(x_N)]^T$，则全部子系统的互联能量之和满足\n$$\\frac{1}{2}\\sum_{\\iota=1}^N \\chi_\\iota^T(x)\\chi_\\iota(x) \\le \\frac{1}{2}\\|X\\alpha(x)\\|^2 = \\frac{1}{2}\\alpha^T(x) X^T X \\alpha(x).$$\n为结合 Young 不等式 $2ab \\le a^2 + b^2$ 统一消去该互联上界，论文在式 24 中定义：\n$$\\tilde{\\sigma} = \\operatorname{diag}\\{\\sigma_1, \\sigma_2, \\dots, \\sigma_N\\}, \\quad \\tilde{1} = \\operatorname{diag}\\{1_1, 1_2, \\dots, 1_N\\},$$\n$$\\vec{\\alpha}(x) = \\left[-\\alpha_1(x_1), -\\alpha_2(x_2), \\dots, -\\alpha_N(x_N), 1_1, 1_2, \\dots, 1_N\\right]^T,$$\n并构造分块对称矩阵\n$$\\tilde{X} = \\begin{bmatrix} \\tilde{\\sigma} & * \\\\ \\frac{1}{4}X^T X & \\tilde{1} \\end{bmatrix}.$$\n展开二次型 $\\vec{\\alpha}^T(x)\\tilde{X}\\vec{\\alpha}(x)$，注意其右下角分块贡献 $\\sum_{\\iota=1}^N 1_\\iota^2 = N$，因而减去常数 $N$ 后与局部补偿项 $\\sum_{\\iota=1}^N \\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$ 形成对应关系，从而由式 23 导出式 25 形式的放缩。通过适当选取局部补偿权重 $\\sigma_\\iota > 0$ 使 $\\tilde{X}$ 满足半正定条件，即 $\\vec{\\alpha}^T(x)\\tilde{X}\\vec{\\alpha}(x) \\ge 0$，于是有 $-(\\vec{\\alpha}^T(x)\\tilde{X}\\vec{\\alpha}(x) - N) \\le N$。舍去非正二次型并整理得式 26：\n$$\\dot{L} \\le \\sum_{\\iota=1}^N \\left\\{b_\\iota\\zeta_{\\iota,m} - \\lambda_{\\min}(P_\\iota)\\|x_\\iota\\|^2 + N + \\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\lambda_{\\max}(R_\\iota)K_{u^*}^2\\|\\nu_\\iota\\|^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2\\right\\}.$$\n\n第二步代入 AED 非触发不等式消去采样误差范数 $\\|\\nu_\\iota\\|^2$：\n在两个相邻事件释放时刻之间，判据式 11 满足 $\\Psi_\\iota(\\nu_\\iota, x_\\iota) \\le 0$，使用记号 $\\Omega_\\iota > 0$ 表示事件加权对称正定阵，有\n$$\\nu_\\iota^T \\Omega_\\iota \\nu_\\iota \\le \\vartheta_\\iota(\\cdot) x_\\iota^T \\Omega_\\iota x_\\iota.$$\n由式 12 知动态阈值满足 $0 < \\underline{\\vartheta}_\\iota \\le \\vartheta_\\iota(\\cdot) \\le \\bar{\\vartheta}_\\iota$，结合 Rayleigh 商不等式 $\\lambda_{\\min}(\\Omega_\\iota)\\|\\nu_\\iota\\|^2 \\le \\nu_\\iota^T\\Omega_\\iota\\nu_\\iota$ 与 $x_\\iota^T\\Omega_\\iota x_\\iota \\le \\lambda_{\\max}(\\Omega_\\iota)\\|x_\\iota\\|^2$，可得采样误差平方上界：\n$$\\lambda_{\\min}(\\Omega_\\iota)\\|\\nu_\\iota\\|^2 \\le \\bar{\\vartheta}_\\iota\\lambda_{\\max}(\\Omega_\\iota)\\|x_\\iota\\|^2 \\implies \\|\\nu_\\iota\\|^2 \\le \\bar{\\vartheta}_\\iota\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)}\\|x_\\iota\\|^2.$$\n\n第三步合并同类项并导出充分条件式 20 与有界集合式 28：\n将 $\\|\\nu_\\iota\\|^2$ 的上界代入式 26，合并 $\\|x_\\iota\\|^2$ 的系数即得式 27：\n$$\\dot{L} \\le \\sum_{\\iota=1}^N \\left\\{b_\\iota\\zeta_{\\iota,m} + N + \\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2 + \\left(\\bar{\\vartheta}_\\iota\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)} - \\lambda_{\\min}(P_\\iota)\\right)\\|x_\\iota\\|^2\\right\\}.$$\n当式 20 所示充分条件\n$$\\frac{b_\\iota\\zeta_{\\iota,m} + N + \\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2}{\\lambda_{\\min}(P_\\iota) - \\bar{\\vartheta}_\\iota\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)}} \\ge 0$$\n成立且分母严格大于 0 时，只要状态 $x_\\iota$ 落在式 28 定义的紧集\n$$\\mathcal{C}_{x_\\iota} = \\left\\{x_\\iota : \\|x_\\iota\\| \\le \\sqrt{\\frac{b_\\iota\\zeta_{\\iota,m} + N + \\zeta_{\\iota,em}^2 g_{\\iota,M}^2 + \\frac{1}{8}K_{u^*}^2\\ell_\\iota^2}{\\lambda_{\\min}(P_\\iota) - \\bar{\\vartheta}_\\iota\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\frac{\\lambda_{\\max}(\\Omega_\\iota)}{\\lambda_{\\min}(\\Omega_\\iota)}}}\\right\\}$$\n之外，就有 $\\dot{L} \\le 0$。依据 Lyapunov 一致最终有界稳定性定理，整个非线性互联系统在 AED-Paillier 分散最优控制律作用下实现一致最终有界稳定。",
+      "keyTakeaway": "Theorem 1 后半段证明通过增广矩阵 $\\tilde{X}$ 吸收匹配互联项、利用 $\\Psi_\\iota \\le 0$ 与 $\\vartheta_\\iota \\le \\bar{\\vartheta}_\\iota$ 将采样误差归并到状态二次项，最终以正定分母与有界分子直接刻画出 UUB 紧集 $\\mathcal{C}_{x_\\iota}$。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section II-D · Theorem 1 Proof (Part II)",
+        "verbatimQuote": "Furthermore, with the aid of Young’s inequality, i.e., 2ab ≤ a2 + b2, we handle the interconnection item σια2 ι (xι) − 1 2χT ι (x)χι(x) by defining as follows: ⎧ ⎪ ⎪ ⎨ ⎪ ⎪ ⎩ ˜σ = diag{σ1, σ2, . . . , σN} ˜1 = diag{11, 12, . . . , 1N}⃗ α(x) = [−α1(x1), −α2(x2) · · · , −αN(xN), 11, 12, . . . , 1N]T . (24) Then, we further derive ˙L ≤ N ι=1 bιζι,m −λmin(Pι)||xι||2 −(⃗αT (x) ˜X⃗α(x) −N) + 1 2ζ2 ι,emg2 ι,M + λmax(Rι)K2 u∗||νι||2 + 1 8K2 u∗ℓ2 ι (25)",
+        "highlightAnchors": [
+          "with the aid of Young’s inequality",
+          "we handle the interconnection item",
+          "Then, we further derive"
+        ],
+        "highlightKeywords": [
+          "Young’s inequality",
+          "handle the interconnection item"
+        ],
+        "image": "evidence/P31/P31-Q15.webp",
+        "fullPageImage": "pages/P31/p05.webp",
+        "highlightLines": 19
+      }
+    },
+    {
+      "id": "P31-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "给出 Theorem 2 情形 1 即非触发连续区间 $t \\in [t_\\iota^r h, t_\\iota^{r+1}h)$ 的完整数学证明：基于混合 Lyapunov 函数式 42，详细推导 $\\dot{L}_{\\iota,1}$ 的三项控制误差分解式 44 至式 47 与并发学习权值误差导数 $\\dot{L}_{\\iota,3}$ 的放缩过程式 48 至式 49，并合并证出式 50 与状态及权值误差的 UUB 集合式 51。",
+      "answer": "在非触发区间内 $\\dot{L}_{\\iota,2} = 0$，故 $\\dot{L}_\\iota = \\dot{L}_{\\iota,1} + \\dot{L}_{\\iota,3}$。对 $\\dot{L}_{\\iota,1}$ 利用三项范数平方不等式将控制总误差 $u_\\iota^*(x_\\iota) - \\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))$ 分解为事件采样误差、量化误差与单评判器网络逼近误差，证得式 46 与式 47；对 $\\dot{L}_{\\iota,3}$ 代入权值误差动力学式 40 并对当前项和 $N_\\iota(t)$ 项历史残差交叉项应用 Young 不等式，证得 $\\dot{L}_{\\iota,3} \\le -\\frac{\\kappa_\\iota}{2}(\\lambda_{\\min}(\\mathcal{H}_\\iota)\\|\\tilde{W}_{c\\iota}\\|^2 - (1 + N_\\iota(t)\\varrho_{\\iota m}^2))$。合并后得 $\\dot{L}_\\iota \\le \\varepsilon_{\\iota,1} - \\varepsilon_{\\iota,2}\\|x_\\iota\\|^2 - \\varepsilon_{\\iota,3}\\|\\tilde{W}_{c\\iota}\\|^2$，从而当 $x_\\iota \\notin \\hat{\\Omega}_{x_\\iota} = \\{x_\\iota : \\|x_\\iota\\| \\le \\sqrt{\\varepsilon_{\\iota,1}/\\varepsilon_{\\iota,2}}\\}$ 或 $\\tilde{W}_{c\\iota} \\notin \\hat{\\Omega}_{\\tilde{W}_{c\\iota}} = \\{\\tilde{W}_{c\\iota} : \\|\\tilde{W}_{c\\iota}\\| \\le \\sqrt{\\varepsilon_{\\iota,1}/\\varepsilon_{\\iota,3}}\\}$ 时恒有 $\\dot{L}_\\iota \\le 0$。",
+      "explanation": "第一步在非触发区间 $t \\in [t_\\iota^r h, t_\\iota^{r+1}h)$ 内简化总导数：\n混合 Lyapunov 函数由式 42 定义为\n$$L_\\iota = L_{\\iota,1} + L_{\\iota,2} + L_{\\iota,3} = V_\\iota^*(x_\\iota) + V_\\iota^*(x_\\iota(t_\\iota^r h)) + \\frac{1}{2}\\operatorname{tr}\\{\\tilde{W}_{c\\iota}^T\\tilde{W}_{c\\iota}\\}.$$\n当 $\\Psi_\\iota(\\nu_\\iota, x_\\iota) < 0$ 时采样状态 $x_\\iota(t_\\iota^r h)$ 保持恒定，因此 $\\dot{L}_{\\iota,2} = \\frac{\\mathrm{d}}{\\mathrm{d}t}V_\\iota^*(x_\\iota(t_\\iota^r h)) = 0$，总导数为式 43 即 $\\dot{L}_\\iota = \\dot{L}_{\\iota,1} + \\dot{L}_{\\iota,3}$。\n\n第二步推导 $\\dot{L}_{\\iota,1}$ 并实施三项控制误差分解：\n沿名义子系统闭环动态 $\\dot{x}_\\iota(t) = f_\\iota(x_\\iota) + g_\\iota(x_\\iota)\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))$ 求导得式 44：\n$$\\dot{L}_{\\iota,1} = (\\nabla V_\\iota^*(x_\\iota))^T\\left(f_\\iota(x_\\iota) + g_\\iota(x_\\iota)\\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))\\right).$$\n添加并减去 $g_\\iota(x_\\iota)u_\\iota^*(x_\\iota)$，利用 HJBE 式 8 以及最优律关系 $-(\\nabla V_\\iota^*(x_\\iota))^T g_\\iota(x_\\iota) = 2(u_\\iota^*(x_\\iota))^T R_\\iota$ 进行平方配凑，得到式 45：\n$$\\dot{L}_{\\iota,1} = b_\\iota V_\\iota^*(x_\\iota) - x_\\iota^T P_\\iota x_\\iota - \\sigma_\\iota\\alpha_\\iota^2(x_\\iota) - (u_\\iota^*)^T R_\\iota u_\\iota^* + 2(u_\\iota^*)^T R_\\iota\\left(u_\\iota^*(x_\\iota) - \\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))\\right)$$\n$$= b_\\iota V_\\iota^*(x_\\iota) - x_\\iota^T P_\\iota x_\\iota - \\sigma_\\iota\\alpha_\\iota^2(x_\\iota) - \\hat{u}_\\iota^T R_\\iota\\hat{u}_\\iota + \\left(u_\\iota^*(x_\\iota) - \\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))\\right)^T R_\\iota\\left(u_\\iota^*(x_\\iota) - \\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))\\right).$$\n对于最后一项中的控制总偏差，插入中间项 $u_\\iota^*(x_\\iota(t_\\iota^r h))$ 与 $u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))$，并应用 Cauchy-Schwarz 推论 $\\|a + b + c\\|^2 \\le 3(\\|a\\|^2 + \\|b\\|^2 + \\|c\\|^2)$ 得式 46：\n$$\\|u_\\iota^*(x_\\iota) - \\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))\\|^2 \\le 3\\Big(\\|u_\\iota^*(x_\\iota) - u_\\iota^*(x_\\iota(t_\\iota^r h))\\|^2 + \\|u_\\iota^*(x_\\iota(t_\\iota^r h)) - u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))\\|^2 + \\|u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)) - \\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h))\\|^2\\Big).$$\n分别放缩三个误差源：\n1. 事件采样误差：由 Assumption 3 得 $3\\|u_\\iota^*(x_\\iota) - u_\\iota^*(x_\\iota(t_\\iota^r h))\\|^2 \\le 3K_{u^*}^2\\|\\nu_\\iota\\|^2$；\n2. 量化误差：由 Assumption 3 与 $\\|x_{q\\iota}\\| \\le \\frac{1}{2}\\ell_\\iota$ 得 $3\\|u_\\iota^*(x_\\iota(t_\\iota^r h)) - u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h))\\|^2 \\le 3K_{u^*}^2(\\frac{1}{2}\\ell_\\iota)^2 = \\frac{3}{4}K_{u^*}^2\\ell_\\iota^2$；\n3. 单评判器网络逼近误差：由式 31 与式 34 得 $u_\\iota^*(\\tilde{x}_\\iota(t_\\iota^r h)) - \\hat{u}_\\iota(\\tilde{x}_\\iota(t_\\iota^r h)) = -\\frac{1}{2}R_\\iota^{-1}g_\\iota^T(x_\\iota(t_\\iota^r h))(\\nabla\\phi_{c\\iota}^T\\tilde{W}_{c\\iota} + \\nabla\\varsigma_{c\\iota})$，结合 Assumptions 2 与 4 得该项上界为 $\\frac{3}{4}\\lambda_{\\min}^{-2}(R_\\iota)g_{\\iota,M}^2(\\nabla\\phi_{c\\iota,M}^2\\|\\tilde{W}_{c\\iota}\\|^2 + \\nabla\\varsigma_{c\\iota,M}^2)$。\n乘以 $\\lambda_{\\max}(R_\\iota)$ 并舍去非正项 $-\\sigma_\\iota\\alpha_\\iota^2(x_\\iota) - \\hat{u}_\\iota^T R_\\iota\\hat{u}_\\iota \\le 0$，即得式 47：\n$$\\dot{L}_{\\iota,1} \\le b_\\iota\\zeta_{\\iota,m} - \\lambda_{\\min}(P_\\iota)\\|x_\\iota\\|^2 + 3\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\|\\nu_\\iota\\|^2 + \\frac{3}{4}\\lambda_{\\max}(R_\\iota)K_{u^*}^2\\ell_\\iota^2 + \\frac{3}{4}\\lambda_{\\max}(R_\\iota)\\lambda_{\\min}^{-2}(R_\\iota)g_{\\iota,M}^2\\left(\\nabla\\phi_{c\\iota,M}^2\\|\\tilde{W}_{c\\iota}\\|^2 + \\nabla\\varsigma_{c\\iota,M}^2\\right).$$\n\n第三步推导并发学习权值误差导数 $\\dot{L}_{\\iota,3}$：\n将权值误差动力学式 40 代入 $\\dot{L}_{\\iota,3} = \\tilde{W}_{c\\iota}^T\\dot{\\tilde{W}}_{c\\iota}$，得到式 48：\n$$\\dot{L}_{\\iota,3} \\le -\\tilde{W}_{c\\iota}^T\\left[\\frac{\\kappa_\\iota \\wp_\\iota\\wp_\\iota^T}{(1 + \\wp_\\iota^T\\wp_\\iota)^2} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota \\wp_{\\iota,s}\\wp_{\\iota,s}^T\\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\right]\\tilde{W}_{c\\iota} + \\tilde{W}_{c\\iota}^T\\left[\\frac{\\kappa_\\iota\\wp_\\iota}{(1 + \\wp_\\iota^T\\wp_\\iota)^2}\\varrho_{c\\iota} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota\\wp_{\\iota,s}\\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\varrho_{c\\iota,s}\\right].$$\n对当前时刻交叉项与全部 $N_\\iota(t)$ 组历史数据交叉项分别使用 Young 不等式 $a^T b \\le \\frac{1}{2}a^T a + \\frac{1}{2}b^T b$，把一半负二次型吸收掉交叉项中的 $\\tilde{W}_{c\\iota}^T\\wp_\\iota$ 因子，得到式 49 第一行：\n$$\\dot{L}_{\\iota,3} \\le -\\frac{1}{2}\\tilde{W}_{c\\iota}^T\\left[\\frac{\\kappa_\\iota \\wp_\\iota\\wp_\\iota^T}{(1 + \\wp_\\iota^T\\wp_\\iota)^2} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota \\wp_{\\iota,s}\\wp_{\\iota,s}^T\\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}\\right]\\tilde{W}_{c\\iota} + \\frac{\\kappa_\\iota\\varrho_{c\\iota}^T\\varrho_{c\\iota}}{2(1 + \\wp_\\iota^T\\wp_\\iota)^2} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\kappa_\\iota\\varrho_{c\\iota,s}^T\\varrho_{c\\iota,s}\\mathrm{e}^{t_{\\iota s}h - t}}{2(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}.$$\n记并发学习对称矩阵为 $\\mathcal{H}_\\iota = \\frac{\\wp_\\iota\\wp_\\iota^T}{(1 + \\wp_\\iota^T\\wp_\\iota)^2} + \\sum_{s=1}^{N_\\iota(t)}\\frac{\\wp_{\\iota,s}\\wp_{\\iota,s}^T\\mathrm{e}^{t_{\\iota s}h - t}}{(1 + \\wp_{\\iota,s}^T\\wp_{\\iota,s})^2}$，利用 $\\mathrm{e}^{t_{\\iota s}h - t} \\le 1$、归一化分母下界与残差上界 $\\varrho_{\\iota m}$，得到式 49 最终上界：\n$$\\dot{L}_{\\iota,3} \\le -\\frac{\\kappa_\\iota}{2}\\left(\\lambda_{\\min}(\\mathcal{H}_\\iota)\\|\\tilde{W}_{c\\iota}\\|^2 - (1 + N_\\iota(t)\\varrho_{\\iota m}^2)\\right).$$\n\n第四步合并 $\\dot{L}_{\\iota,1} + \\dot{L}_{\\iota,3}$ 并导出 UUB 紧集式 51：\n联立式 47 与式 49，代入 AED 非触发区间内的采样误差放缩并按原文式 41 定义常数 $\\varepsilon_{\\iota,1}, \\varepsilon_{\\iota,2}, \\varepsilon_{\\iota,3}$，得到式 50：\n$$\\dot{L}_\\iota = \\dot{L}_{\\iota,1} + \\dot{L}_{\\iota,3} \\le \\varepsilon_{\\iota,1} - \\varepsilon_{\\iota,2}\\|x_\\iota\\|^2 - \\varepsilon_{\\iota,3}\\|\\tilde{W}_{c\\iota}\\|^2.$$\n当充分条件式 41 满足即 $\\varepsilon_{\\iota,2} > 0$ 且 $\\varepsilon_{\\iota,3} > 0$ 时，只要状态 $x_\\iota \\notin \\hat{\\Omega}_{x_\\iota}$ 或权值误差 $\\tilde{W}_{c\\iota} \\notin \\hat{\\Omega}_{\\tilde{W}_{c\\iota}}$，其中式 51 定义\n$$\\hat{\\Omega}_{x_\\iota} = \\left\\{x_\\iota : \\|x_\\iota\\| \\le \\sqrt{\\frac{\\varepsilon_{\\iota,1}}{\\varepsilon_{\\iota,2}}}\\right\\}, \\qquad \\hat{\\Omega}_{\\tilde{W}_{c\\iota}} = \\left\\{\\tilde{W}_{c\\iota} : \\|\\tilde{W}_{c\\iota}\\| \\le \\sqrt{\\frac{\\varepsilon_{\\iota,1}}{\\varepsilon_{\\iota,3}}}\\right\\},$$\n即保证 $\\dot{L}_\\iota \\le 0$。",
+      "keyTakeaway": "情形 1 证明的核心在于用三项误差分解同时量化事件采样、Paillier 量化与神经网络逼近三种误差，并通过并发学习矩阵 $\\mathcal{H}_\\iota$ 提供权值误差负定阻尼项 $-\\frac{\\kappa_\\iota}{2}\\lambda_{\\min}(\\mathcal{H}_\\iota)\\|\\tilde{W}_{c\\iota}\\|^2$。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-B · Theorem 2 Proof (Situation 1)",
+        "verbatimQuote": "For the first term of the right, bearing the ˙xι(t) = fι(xι) + gι(xι)ˆuι(˜xι(tr ιh)) in mind, ˙Lι,1 can be continued as follows: ˙Lι,1 = (∇V ∗ ι (xι))T (fι(xι) + gι(xι)ˆuι(˜xι(tr ιh))). (44) Recalling (8) and (10), one achieves ˙Lι,1 ≤bιV ∗ ι (xι)−xT ι Pιxι −(u∗ ι(xι))T Rιu∗ ι(xι) −σια2 ι (xι) −((∇V ∗ ι (xι))T gι(xι)(u∗ ι(xι) −ˆuι(˜xι(tr ιh))) ≤bιV ∗ ι (xι) −xT ι Pιxι −σια2 ι (xι) −(ˆuι(˜xι(tr ιh)))T × Rιˆuι(˜xι(tr ιh))+(u∗ ι(xι)−ˆuι(˜xι(tr ιh)))T Rι(u∗ ι(xι) −ˆuι(˜xι(tr ιh)). (45) For the last term, by using (34), we present",
+        "highlightAnchors": [
+          "For the first term of the right",
+          "Recalling (8) and (10), one achieves",
+          "For the last term, by using (34), we present"
+        ],
+        "highlightKeywords": [
+          "Recalling (8) and (10), one achieves",
+          "by using (34), we present"
+        ],
+        "image": "evidence/P31/P31-Q16.webp",
+        "fullPageImage": "pages/P31/p07.webp",
+        "highlightLines": 32
+      }
+    },
+    {
+      "id": "P31-Q17",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "给出 Theorem 2 情形 2 即事件触发跳变时刻 $t = t_\\iota^{r+1}h$ 的完整数学证明：写出混合 Lyapunov 函数一阶差分 $\\Delta L_\\iota$ 表达式 52，说明右极限 $x_\\iota^+(t_\\iota^r h)$ 的定义，分步证明式 53 至式 56 两个核心不等式，并综合情形 1 与情形 2 阐述单评判器网络驱动下名义子系统实现 UUB 稳定性的完整逻辑。",
+      "answer": "在触发跳变时刻 $t = t_\\iota^{r+1}h$，混合 Lyapunov 函数一阶差分为 $\\Delta L_\\iota = [V_\\iota^*(x_\\iota^+(t_\\iota^r h)) - V_\\iota^*(x_\\iota(t_\\iota^r h))] + [V_\\iota^*(x_\\iota(t_\\iota^{r+1}h)) - V_\\iota^*(x_\\iota(t_\\iota^r h))] + \\frac{1}{2}\\operatorname{tr}\\{\\tilde{W}_{c\\iota}^T(x_\\iota^+(t_\\iota^r h))\\tilde{W}_{c\\iota}(x_\\iota^+(t_\\iota^r h))\\} - \\frac{1}{2}\\operatorname{tr}\\{\\tilde{W}_{c\\iota}^T(x_\\iota(t_\\iota^r h))\\tilde{W}_{c\\iota}(x_\\iota(t_\\iota^r h))\\}$。由情形 1 在区间 $[t_\\iota^r h, t_\\iota^{r+1}h)$ 上的严格递减性并取右极限 $\\lambda \\to 0^+$，证得 $L_{\\iota,1}(t_\\iota^{r+}h) + L_{\\iota,3}(t_\\iota^{r+}h) < L_{\\iota,1}(t_\\iota^r h) + L_{\\iota,3}(t_\\iota^r h)$ 即式 55，同时采样状态项满足 $V_\\iota^*(x_\\iota(t_\\iota^{r+1}h)) < V_\\iota^*(x_\\iota(t_\\iota^r h))$ 即式 56；两项叠加确保跳变差分严格为负，联立情形 1 的连续负定导数即可保证系统状态与评判器权值误差均实现一致最终有界稳定。",
+      "explanation": "第一步写出事件触发跳变时刻的混合 Lyapunov 差分式 52：\n当式 11 触发判据满足 $\\Psi_\\iota(\\nu_\\iota, x_\\iota) > 0$ 即到达新的事件释放时刻 $t = t_\\iota^{r+1}h$ 时，采样保持状态由 $x_\\iota(t_\\iota^r h)$ 跳变更新为 $x_\\iota(t_\\iota^{r+1}h)$，从而引起混合 Lyapunov 函数式 42 发生离散跳变。定义右极限记号 $x_\\iota^+(t_\\iota^r h) = \\lim_{\\lambda \\to 0^+} x_\\iota(t_\\iota^r h + \\lambda)$，写出式 52 所示的一阶差分：\n$$\\Delta L_\\iota = \\left[V_\\iota^*(x_\\iota^+(t_\\iota^r h)) - V_\\iota^*(x_\\iota(t_\\iota^r h))\\right] + \\left[V_\\iota^*(x_\\iota(t_\\iota^{r+1}h)) - V_\\iota^*(x_\\iota(t_\\iota^r h))\\right]$$\n$$+ \\frac{1}{2}\\operatorname{tr}\\left\\{\\tilde{W}_{c\\iota}^T(x_\\iota^+(t_\\iota^r h))\\tilde{W}_{c\\iota}(x_\\iota^+(t_\\iota^r h))\\right\\} - \\frac{1}{2}\\operatorname{tr}\\left\\{\\tilde{W}_{c\\iota}^T(x_\\iota(t_\\iota^r h))\\tilde{W}_{c\\iota}(x_\\iota(t_\\iota^r h))\\right\\}.$$\n\n第二步证明连续部分 $L_{\\iota,1} + L_{\\iota,3}$ 在右极限意义下不增即式 53 至式 55：\n由情形 1 的推导结论可知，当状态或权值误差位于 UUB 紧集之外时，在开区间 $(t_\\iota^r h, t_\\iota^{r+1}h)$ 内有 $\\dot{L}_{\\iota,1}(t) + \\dot{L}_{\\iota,3}(t) < 0$，即和函数 $L_{\\iota,1}(t) + L_{\\iota,3}(t)$ 严格单调递减。于是对任意 $\\lambda \\in (0, t_\\iota^{r+1}h - t_\\iota^r h)$，成立式 53：\n$$L_{\\iota,1}(t_\\iota^r h) + L_{\\iota,3}(t_\\iota^r h) > L_{\\iota,1}(t_\\iota^r h + \\lambda) + L_{\\iota,3}(t_\\iota^r h + \\lambda).$$\n令 $\\lambda \\to 0^+$ 取右侧极限，得到式 54：\n$$L_{\\iota,1}(t_\\iota^r h) + L_{\\iota,3}(t_\\iota^r h) > \\lim_{\\lambda \\to 0^+}\\left[L_{\\iota,1}(t_\\iota^r h + \\lambda) + L_{\\iota,3}(t_\\iota^r h + \\lambda)\\right] = L_{\\iota,1}(t_\\iota^{r+}h) + L_{\\iota,3}(t_\\iota^{r+}h).$$\n代回 $L_{\\iota,1}$ 与 $L_{\\iota,3}$ 的定义式 42，即得式 55：\n$$V_\\iota^*(x_\\iota^+(t_\\iota^r h)) + \\frac{1}{2}\\operatorname{tr}\\left\\{\\tilde{W}_{c\\iota}^T(x_\\iota^+(t_\\iota^r h))\\tilde{W}_{c\\iota}(x_\\iota^+(t_\\iota^r h))\\right\\} < V_\\iota^*(x_\\iota(t_\\iota^r h)) + \\frac{1}{2}\\operatorname{tr}\\left\\{\\tilde{W}_{c\\iota}^T(x_\\iota(t_\\iota^r h))\\tilde{W}_{c\\iota}(x_\\iota(t_\\iota^r h))\\right\\}.$$\n这表明 $\\Delta L_\\iota$ 中的第一项与第三、四项之和严格小于 0。\n\n第三步证明采样状态保持项 $L_{\\iota,2}$ 在触发跳变瞬间严格下降即式 56：\n再次依据情形 1 在整个区间 $[t_\\iota^r h, t_\\iota^{r+1}h)$ 上的递减性质，区间终点时刻 $t_\\iota^{r+1}h$ 处的状态最优值函数严格小于上一触发时刻 $t_\\iota^r h$ 处的值，即式 56：\n$$V_\\iota^*(x_\\iota(t_\\iota^{r+1}h)) < V_\\iota^*(x_\\iota(t_\\iota^r h)),$$\n因此跳变项 $\\Delta L_{\\iota,2} = V_\\iota^*(x_\\iota(t_\\iota^{r+1}h)) - V_\\iota^*(x_\\iota(t_\\iota^r h)) < 0$。\n\n第四步综合情形 1 与情形 2 完成脉冲混合系统的 UUB 稳定性结论：\n联立式 55 与式 56 可得，在每一个触发跳变时刻均有 $\\Delta L_\\iota < 0$，原文式 56 下文记作能量递减性质；再结合情形 1 中非触发区间内的连续导数满足 $\\dot{L}_\\iota \\le 0$，说明在紧集 $\\hat{\\Omega}_{x_\\iota} \\times \\hat{\\Omega}_{\\tilde{W}_{c\\iota}}$ 之外，混合 Lyapunov 函数 $L_\\iota(t)$ 既在连续保持期内单调下降、又在离散触发更新瞬间严格下降，不会因事件切换或量化更新引发能量反弹。因此名义子系统状态 $x_\\iota$ 与评判器权值误差 $\\tilde{W}_{c\\iota}$ 均保持一致最终有界稳定，定理证明完毕。",
+      "keyTakeaway": "混合脉冲 Lyapunov 分析必须同时检验非触发连续区间导数与触发瞬间差分：情形 2 借助右极限不等式式 55 与采样值严格下降式 56 排除了事件跳变引起的能量反弹。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-B · Theorem 2 Proof (Situation 2)",
+        "verbatimQuote": "Furthermore, in the light of the analysis in Situation 1 for t ∈ [tr ιh, tr+1 ι h), we conclude V ∗ ι (xι(tr+1 ι h) < V ∗ ι (xι(tr ιh)). (56) Together with (55), it can be derived that ˙Lι < 0. Thus, the UUB stability can be guaranteed. Based on the aforementioned analysis in Situations 1 and 2, the nominal dynamics can be UUB stability under the event-driven Paillier mechanism. The proof is completed.",
+        "highlightAnchors": [
+          "in the light of the analysis in Situation",
+          "Together with (55), it can be derived",
+          "Based on the aforementioned analysis in Situations"
+        ],
+        "highlightKeywords": [
+          "in the light of the analysis in Situation 1",
+          "UUB stability can be guaranteed",
+          "nominal dynamics can be UUB stability"
+        ],
+        "image": "evidence/P31/P31-Q17.webp",
+        "fullPageImage": "pages/P31/p07.webp",
+        "highlightLines": 15
+      }
+    },
+    {
+      "id": "P31-Q18",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在 Section IV 的两子系统数值仿真实验中，作者针对局部价值函数、单评判器网络、AED 机制与 Paillier 加密配置了具体参数。下列说法与原文设置完全一致的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "单评判器网络采用 6 维径向基高斯激活函数，学习率取 $\\kappa_1 = \\kappa_2 = 0.5$，权值初值设为全 0 向量。"
+        },
+        {
+          "key": "B",
+          "text": "两子系统初值为 $x_1(0) = [-3.5, -0.5]^T$ 与 $x_2(0) = [-6.5, -1.5]^T$；单评判器激活函数取 5 维多项式向量 $\\phi_{c\\iota}(\\tilde{x}_\\iota) = [x_{\\iota 1}^2, x_{\\iota 2}^2, x_{\\iota 1}x_{\\iota 2}, x_{\\iota 1}x_{\\iota 2}^2, x_{\\iota 1}^2 x_{\\iota 2}]^T$，学习率 $\\kappa_1 = \\kappa_2 = 0.01$；Paillier 素数位长为 $52\\text{ bits}$ 与 $58\\text{ bits}$ 对应 $110\\text{ bits}$ 公私钥，量化参数 $\\ell_\\iota = 1$ 使区间 $(-0.5, 0.5)$ 内的状态值被量化为 $0$。"
+        },
+        {
+          "key": "C",
+          "text": "AED 阈值参数设为下界 $\\underline{\\vartheta}_1 = \\underline{\\vartheta}_2 = 0.005$、上界 $\\bar{\\vartheta}_1 = \\bar{\\vartheta}_2 = 0.001$，加权阵取 $\\Omega_1 = \\Omega_2 = \\operatorname{diag}\\{1, 1\\}$，Paillier 公钥长度为 $256\\text{ bits}$。"
+        },
+        {
+          "key": "D",
+          "text": "价值函数折扣因子取 $b_1 = b_2 = 0$，控制加权矩阵取 $R_1 = R_2 = 100$，互联权重取 $\\sigma_1 = \\sigma_2 = 1$，量化参数取 $\\ell_\\iota = 0.01$。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "核对第 8 页 Section IV 原文参数配置：初始状态为 $x_1 = [-3.5, -0.5]^T$、$x_2 = [-6.5, -1.5]^T$；局部价值函数参数为 $P_1 = 100\\operatorname{diag}\\{0.45, 0.63\\}$、$P_2 = 100\\operatorname{diag}\\{0.54, 0.35\\}$、$R_1 = R_2 = 10$、$b_1 = b_2 = 0.2$、$\\sigma_1 = \\sigma_2 = 9$；单评判器网络激活函数为 5 维多项式 $\\phi_{c\\iota}(\\tilde{x}_\\iota) = [x_{\\iota 1}^2, x_{\\iota 2}^2, x_{\\iota 1}x_{\\iota 2}, x_{\\iota 1}x_{\\iota 2}^2, x_{\\iota 1}^2 x_{\\iota 2}]^T$，学习率 $\\kappa_1 = \\kappa_2 = 0.01$，权值初值 $\\hat{W}_{c1} = \\hat{W}_{c2} = [1, 1, 1, 1, 1]^T$；AED 参数为 $\\bar{h}_1 = 0.2$、$\\underline{\\vartheta}_1 = \\underline{\\vartheta}_2 = 0.001$、$\\bar{\\vartheta}_1 = \\bar{\\vartheta}_2 = 0.005$、$\\Omega_1 = \\operatorname{diag}\\{0.4, 0.6\\}$、$\\Omega_2 = \\operatorname{diag}\\{1.5, 0.6\\}$；参考 [45] 的 Paillier 素数位长为 $52\\text{ bits}$ 与 $58\\text{ bits}$，公私钥均为 $110\\text{ bits}$；量化步长 $\\ell_\\iota = 1$，最大误差不超过 $\\ell_\\iota/2 = 0.5$，例如区间 $(-0.5, 0.5)$ 内的值均被量化为 $0$。因此选项 B 完全准确。",
+      "keyTakeaway": "仿真采用 5 维多项式单评判器网络、$110\\text{ bits}$ Paillier 密钥对与步长 $\\ell_\\iota = 1$ 的均匀量化器，并配置较大的 $P_1, P_2$ 与极小的 $\\bar{\\vartheta}_\\iota = 0.005$ 以轻松满足 Theorem 1 与 Theorem 2 稳定条件。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV · Simulation Parameters",
+        "verbatimQuote": "Let xι = [xι1, xι2]T and then, the initial values of states are chosen as x1 = [−3.5; −0.5]T and x2 = [−6.5; −1.5]T . The matrices and scales related local value function are selected: P1 = 100diag{0.45, 0.63}, P2 = 100diag{0.54, 0.35}, R1 = R2 = 10, b1 = b2 = 0.2, and σ1 = σ2 = 9. Furthermore, critic-only neural network (32) is employed to address the AED Paillier-based HJBE, where the activation function for ιth subsystem is governed by φcι(˜xι) = [x2 ι1, x2 ι2, xι1xι2, xι1x2 ι2, x2 ι1xι2]T .",
+        "highlightAnchors": [
+          "the initial values of states are chosen as",
+          "scales related local value function are selected",
+          "employed to address the AED"
+        ],
+        "highlightKeywords": [
+          "initial values of states",
+          "local value function",
+          "critic-only neural network (32)"
+        ],
+        "image": "evidence/P31/P31-Q18.webp",
+        "fullPageImage": "pages/P31/p08.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P31-Q19",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "完整写出 Section IV 数值仿真中两子系统非线性匹配互联对象的动力学方程，验证其为何满足 Assumption 1 的匹配互联上界结构，并结合图 2 至图 8 系统分析状态收敛时刻、量化阶梯特征、评判器权值收敛数值、控制输入演化及 AED 事件释放与动态阈值行为。",
+      "answer": "仿真对象为参考 [10] 构造的两子系统二阶匹配互联模型，$g_1 = [0, \\cos(x_{11}) + 2]^T$、$g_2 = [0, \\sin(x_{21}) + 1]^T$，匹配互联项 $\\chi_1(x) = (x_{11} + x_{22})\\sin^2(x_{12})\\cos(2x_{21})$ 与 $\\chi_2(x) = 0.5(x_{12} + x_{22})\\cos(\\mathrm{e}^{x_{12}} + 0.5x_{21}^2)$ 均满足线性范数类 $\\mathcal{K}$ 上界即 Assumption 1。仿真结果显示：图 2 与图 3 中两子系统状态分别在约 $3.5\\text{ s}$ 与 $4.5\\text{ s}$ 达到稳定，量化轨迹 $\\tilde{x}_\\iota(t)$ 呈现步长为 $1$、误差不超过 $0.5$ 的舍入阶梯特征；图 4 与图 5 中评判器权值分别收敛至 $\\hat{W}_1 = [0.99983, 1.00272, 0.99978, 1.00013, 1.00004]^T$ 与 $\\hat{W}_2 = [1.00281, 1.03449, 0.99016, 0.99218, 1.00227]^T$；图 6 中最优控制输入 $\\hat{u}_1(t), \\hat{u}_2(t)$ 最终趋近于 $0$；图 7 与图 8 表明仅当式 11 满足时才触发 Algorithm 1 加密广播，且动态阈值 $\\vartheta_1(t), \\vartheta_2(t)$ 随误差自适应调节。",
+      "explanation": "第一步完整写出两子系统匹配互联仿真对象方程：\n参考 [10] 构造的二维状态两子系统非线性互联模型如第 8 页所示，其中 $x_\\iota = [x_{\\iota 1}, x_{\\iota 2}]^T$：\n$$f_1(x_1) = \\begin{bmatrix} 10x_{12} - 10x_{11} \\\\ 0.5x_{12}(\\cos(x_{11} + 2))^2 - 5(x_{11} + x_{12}) \\end{bmatrix}, \\qquad g_1(x_1) = \\begin{bmatrix} 0 \\\\ \\cos(x_{11}) + 2 \\end{bmatrix},$$\n$$f_2(x_2) = \\begin{bmatrix} 10x_{22} \\\\ 0.5x_{22}(\\sin(x_{21} + 1))^2 - 5x_{22} - 10x_{21} \\end{bmatrix}, \\qquad g_2(x_2) = \\begin{bmatrix} 0 \\\\ \\sin(x_{21}) + 1 \\end{bmatrix},$$\n匹配互联耦合项为\n$$\\chi_1(x(t)) = (x_{11} + x_{22})\\sin^2(x_{12})\\cos(2x_{21}), \\qquad \\chi_2(x(t)) = 0.5(x_{12} + x_{22})\\cos\\left(\\mathrm{e}^{x_{12}} + 0.5x_{21}^2\\right).$$\n\n第二步验证模型满足 Assumption 1 与 Assumption 2 的结构特性：\n1. 因为三角函数满足 $|\\sin^2(x_{12})\\cos(2x_{21})| \\le 1$ 与 $|\\cos(\\mathrm{e}^{x_{12}} + 0.5x_{21}^2)| \\le 1$，由三角不等式立得\n$$|\\chi_1(x(t))| \\le |x_{11}| + |x_{22}| \\le \\|x_1\\| + \\|x_2\\|, \\qquad |\\chi_2(x(t))| \\le 0.5(|x_{12}| + |x_{22}|) \\le 0.5\\|x_1\\| + 0.5\\|x_2\\|,$$\n取类 $\\mathcal{K}$ 函数 $\\alpha_1(x_1) = \\|x_1\\|$、$\\alpha_2(x_2) = \\|x_2\\|$ 即严格满足 Assumption 1 的式 2 与式 3，且耦合项均乘以 $g_\\iota(x_\\iota)$ 进入第二状态通道，属于标准匹配互联；\n2. 输入增益矩阵满足 $\\|g_1(x_1)\\| = |\\cos(x_{11}) + 2| \\le 3$、$\\|g_2(x_2)\\| = |\\sin(x_{21}) + 1| \\le 2$，自然满足 Assumption 2 的全局有界性假设。\n\n第三步结合图 2 至图 8 逐项解读定量仿真结果：\n1. 状态收敛与量化关系即图 2 与图 3：在分散 AED-Paillier 最优控制律作用下，子系统 1 状态 $x_1(t)$ 在约 $3.5\\text{ s}$ 达到稳定，子系统 2 状态 $x_2(t)$ 在约 $4.5\\text{ s}$ 达到稳定。对比原始状态 $x_\\iota(t)$ 与解密后的量化值 $\\tilde{x}_\\iota(t)$ 可见，式 16 表现为步长 $\\ell_\\iota = 1$ 的均匀舍入阶梯曲线，任意时刻偏差不超过 $\\ell_\\iota/2 = 0.5$，当状态进入区间 $(-0.5, 0.5)$ 后量化输出稳定在 $0$；\n2. 单评判器权值向量收敛即图 4 与图 5：从初值 $[1, 1, 1, 1, 1]^T$ 出发，两子系统评判器权值迅速收敛并保持平稳，稳态收敛数值分别为\n$$\\hat{W}_1 = [0.99983, 1.00272, 0.99978, 1.00013, 1.00004]^T,$$\n$$\\hat{W}_2 = [1.00281, 1.03449, 0.99016, 0.99218, 1.00227]^T,$$\n需要指出原文第 8 页右栏文字处将第二个权值向量误印为 $\\hat{W}_3$，结合图 5 标题与两子系统设定可知该向量对应第二个子系统的权值 $\\hat{W}_2$；\n3. 加密控制输入演化即图 6：在 AED-Paillier 机制驱动下，分散最优控制输入 $\\hat{u}_1(t)$ 与 $\\hat{u}_2(t)$ 在瞬态调节后最终均趋向于 $0$，且无高频抖振；\n4. 事件释放与动态阈值即图 7 与图 8：图 7 展示了两子系统稀疏的 AED 触发释放时刻，图 8 给出了在区间 $[0.001, 0.005]$ 内随采样误差动态调节的阈值曲线 $\\vartheta_1(t)$ 与 $\\vartheta_2(t)$。仅当判据式 11 成立时，状态数据才经由 Algorithm 1 加密并广播到受限网络中，其余时间不发送数据，从而有效降低了通信与加密计算负担，同时通过调节参数确保了充分条件式 20 与式 41 成立。",
+      "keyTakeaway": "仿真结果在约 3.5 s 与 4.5 s 内实现了两耦合非线性子系统的 UUB 稳定、5 维评判器权值平稳收敛及稀疏密文广播，直接印证了 Theorem 1 与 Theorem 2 的理论判据。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV · Simulation Result Analysis",
+        "verbatimQuote": "Meanwhile, under decentralized optimal control law, the two subsystems are stable around 3.5 s and 4.5 s, which can be depicted in Figs. 2 and 3. In addition, the effectiveness of sufficient conditions (20) and (41) can be ensured by adjusting the values of related parameters. Moreover, Fig. 6 depicts the decentralized optimal control inputs for two subsystems with the AED-Paillier encryption scheme. Eventually, the curves of control inputs ˆu1 and ˆu2 tend toward zero.",
+        "highlightAnchors": [
+          "the two subsystems are stable around",
+          "effectiveness of sufficient conditions (20) and (41)",
+          "Eventually, the curves of control inputs"
+        ],
+        "highlightKeywords": [
+          "stable around 3.5 s and 4.5 s",
+          "effectiveness of sufficient conditions (20) and (41)",
+          "tend toward zero"
+        ],
+        "image": "evidence/P31/P31-Q19.webp",
+        "fullPageImage": "pages/P31/p09.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P31-Q20",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文 Section V 结论部分，关于全文研究成果总结与作者明确提出的未来研究方向，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "论文通过差分隐私噪声注入机制解决了通信带宽受限问题，未来计划移除所有事件驱动机制以改用连续时间全状态广播。"
+        },
+        {
+          "key": "B",
+          "text": "论文通过无量化实数加密证明了系统全局指数渐近稳定，未来工作仅限于将该算法简化为线性单输入系统。"
+        },
+        {
+          "key": "C",
+          "text": "论文在强化学习框架下提出通信信道中的 AED-Paillier 密码系统以缓解网络负担并实现隐私保护，为各名义子系统构造含量化参数的局部价值函数并求解局部 HJBE，借助 Lyapunov 理论保证了整体动态的 UUB 稳定；作者明确将“如何将加密最优控制算法拓展至存在网络攻击的复杂系统”列为未来工作。"
+        },
+        {
+          "key": "D",
+          "text": "论文结论声称已在密文空间内同时防御了周期性拒绝服务攻击与隐蔽欺骗攻击，因此后续无需再考虑网络攻击问题。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "查阅第 9 页 Section V Conclusion 可知，论文总结了四项核心成果：在强化学习框架下解决互联系统的分散可靠性控制问题；在通信信道中引入 AED-Paillier 密码系统缓解网络负担并实现数据映射到密文空间与特定解密恢复的隐私保护；为每个名义子系统构造含量化参数的局部价值函数并求得局部 HJBE 解；利用 Lyapunov 理论保证整体动态的 UUB 稳定性并由仿真验证安全性与有效性。在段末最后一句，作者明确提出未来工作方向：如何扩展加密最优控制算法，使其适用于存在网络攻击的复杂系统。因此选项 C 与原文完全一致，选项 A、B、D 均与结论不符。",
+      "keyTakeaway": "论文实现了无主动网络攻击假设下的密文隐私保护与 UUB 可靠性控制，并将含主动网络攻击的复杂系统加密最优控制明确列为下一步研究重点。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Conclusion and Future Work",
+        "verbatimQuote": "Furthermore, to enhance the security of interconnected systems and achieve privacy-preserving, an AED-Paillier scheme that maps transmitted data to ciphertext space and restores plaintext through a specific decryption procedure is adopted. With the aid of Lyapunov theory, the UUB stability of the whole dynamics is guaranteed. According to simulation results, the security and effectiveness of the provided AED-Paillier cryptosystem and control algorithm are verified. How to extend the encrypted optimal control algorithm and make it suitable for sophisticated systems with cyberattacks is future work.",
+        "highlightAnchors": [
+          "enhance the security of interconnected systems",
+          "UUB stability of the whole dynamics is guaranteed",
+          "suitable for sophisticated systems with cyberattacks is future work"
+        ],
+        "highlightKeywords": [
+          "UUB stability of the whole dynamics is guaranteed",
+          "sophisticated systems with cyberattacks is future work"
+        ],
+        "image": "evidence/P31/P31-Q20.webp",
+        "fullPageImage": "pages/P31/p09.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P31-Q21",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合 Section V 的全文总结以及各章节的理论假设与设计细节，系统梳理论文从建模到验证的完整方法链条，深入分析该方案在理论假设与工程部署中的主要局限，并围绕作者提出的“面向含网络攻击复杂系统的加密最优控制”未来方向给出具体的技术拓展思路。",
+      "answer": "完整方法链条由“匹配互联系统分解为局部名义子系统、含补偿项折扣局部 HJBE 建模、无稳定性依赖的分散 AED 采样筛选、均匀量化与 Paillier 加法同态加解密、单评判器经验回放并发学习求解、双层 Lyapunov 一致最终有界证明及两子系统数值验证”七个环节构成。主要理论与工程局限包括：仅覆盖匹配互联且要求已知名义多项式动力学 $(f_\\iota, g_\\iota)$；均匀量化与折扣因子必然引入不为 0 的残差从而仅达 UUB 稳定；110 位模幂加解密带来额外时延与算力开销；未将主动网络攻击纳入闭环动力学。面向含网络攻击复杂系统的拓展思路包括：将 Paillier 加密与弹性事件驱动机制结合应对非周期 DoS 攻击、利用密文域同态运算或完整性校验抵御欺骗攻击、引入观测器与无模型离线策略学习拓展至非匹配互联与未知动态系统。",
+      "explanation": "第一步串联全文完整的七步技术链条：\n1. 分散解耦建模：针对含匹配互联项的非线性互联系统式 1，基于 Assumption 1 的统一类 $\\mathcal{K}$ 函数上界剥离互联项，构造局部名义子系统式 4；\n2. 局部最优指标设计：在折扣价值函数式 5 中嵌入互联补偿项 $\\sigma_\\iota\\alpha_\\iota^2(x_\\iota)$，由 Bellman 最优性理论导出局部 HJBE 式 7-8 与最优律式 10；\n3. 通信减负设计：构造不依赖稳定性推导的离散检测分散 AED 机制式 11-13，通过指数型自适应阈值 $\\vartheta_\\iota \\in [\\underline{\\vartheta}_\\iota, \\bar{\\vartheta}_\\iota]$ 平衡通信频次与采样精度，并自然排除 Zeno 行为；\n4. 隐私加密与量化：为满足 Paillier 整数加密要求引入均匀量化器式 16，证明误差严格受限 $\\|x_{q\\iota}\\| \\le \\frac{1}{2}\\ell_\\iota$，经 Algorithm 1 公钥加密与私钥解密形成变换 HJBE 式 19；\n5. 在线强化学习求解：采用单评判器网络与带指数时间衰减的经验回放并发学习律式 37-40，在线逼近最优值函数并放宽持续激励条件；\n6. 双层稳定性证明：Theorem 1 证明理想加密最优律下全互联系统的 UUB 稳定，Theorem 2 通过非触发连续区间与触发跳变时刻混合 Lyapunov 分析证明单评判器驱动下名义子系统的 UUB 稳定；\n7. 仿真验证：在两子系统匹配互联模型上验证了状态稳定、权重收敛、量化舍入误差与稀疏加密传输效果。\n\n第二步客观剖析当前框架的理论与实际局限：\n1. 动力学与互联结构限制：式 1 仅考虑匹配互联项，尚未覆盖非匹配互联耦合；且式 34 与式 36 在计算控制律与回归向量 $\\wp_\\iota$ 时依赖已知的局部名义动态 $f_\\iota(x_\\iota)$ 与输入增益 $g_\\iota(x_\\iota)$，难以直接部署于完全无模型或含未建模扰动的被控对象；\n2. 稳定性等级与精度折中：受量化步长 $\\ell_\\iota$、折扣因子 $b_\\iota$ 与评判器逼近残差 $\\nabla\\varsigma_{c\\iota,M}$ 影响，Theorem 1 与 Theorem 2 只能保证一致最终有界稳定而无法消除稳态残差；若大幅缩小 $\\ell_\\iota$ 以提升精度，则会增加量化整数位宽与模幂计算量；\n3. 加密计算时延与硬件开销：Algorithm 1 在每次事件触发时均需执行大整数模幂运算与私钥解密，论文建模中未计入加解密计算引起的网络诱导时延；\n4. 安全防护范围限制：当前 Paillier 加密主要防御通信信道中的被动窃听与明文泄露，尚未防御会主动丢弃或篡改密文包的主动网络攻击。\n\n第三步围绕 Section V 明确的未来工作提出具体拓展路径：\n1. 抵御拒绝服务即 DoS 攻击：将 AED 机制升级为弹性事件驱动机制，在切换 Lyapunov 分析中引入攻击持续时间与频率约束，结合驻留时间方法在周期或非周期 DoS 阻塞下保障 UUB 稳定；\n2. 抵御欺骗与重放攻击：结合 Paillier 加法同态特性与消息认证码或动态水印检测机制，在解密前识别被篡改或重放的异常密文包，避免恶意数据污染经验回放历史库与评判器权值更新；\n3. 拓展至未知动态与非匹配互联：引入辅助子系统或滑模观测器处理非匹配互联，结合无模型离线策略积分强化学习替代对精确多项式模型 $(f_\\iota, g_\\iota)$ 的依赖，从而适应更复杂的网络攻击与工程不确定性场景。",
+      "keyTakeaway": "论文构建了“名义解耦—AED 筛选—量化加密—并发学习—混合 UUB 证明”的闭环框架，未来从被动隐私保护迈向主动抗网络攻击安全控制须同时攻克 DoS 阻塞、密文篡改污染经验池及未知动力学建模问题。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Conclusion",
+        "verbatimQuote": "This article addresses the decentralized reliability control problem for interconnected systems within the framework of RL. To mitigate network burdens and achieve security, the AED-Paillier cryptosystem is provided in the communication channel. Furthermore, for each nominal subsystem, the local value function incorporating quantization parameters is constructed and the solutions to corresponding local HJBE are derived.",
+        "highlightAnchors": [
+          "addresses the decentralized reliability control problem",
+          "To mitigate network burdens and achieve security",
+          "solutions to corresponding local HJBE are derived"
+        ],
+        "highlightKeywords": [
+          "decentralized reliability control problem",
+          "AED-Paillier cryptosystem",
+          "solutions to corresponding local HJBE"
+        ],
+        "image": "evidence/P31/P31-Q21.webp",
+        "fullPageImage": "pages/P31/p09.webp",
+        "highlightLines": 7
+      }
+    }
+  ]
+}

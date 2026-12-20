@@ -1,0 +1,21 @@
+{
+  "name": "互联非线性系统强化学习 · 论文精读题库工作台",
+  "short_name": "RL论文工作台",
+  "description": "34 篇 IEEE 旗舰汇刊与控制顶会论文全覆盖题库：701 道选择题与完整数学证明题，附原文金橙色高亮截图与整页原稿。",
+  "start_url": "./?view=mockbank",
+  "display": "standalone",
+  "background_color": "#FFF6E6",
+  "theme_color": "#FFF6E6",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

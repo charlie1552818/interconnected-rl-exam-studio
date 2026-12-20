@@ -1,0 +1,863 @@
+{
+  "paperId": "P09",
+  "code": "P09",
+  "order": 9,
+  "title": "Decentralized Stabilization for a Class of Continuous-Time Nonlinear Interconnected Systems Using Online Learning Optimal Control Approach",
+  "titleZh": "基于在线学习最优控制方法的一类连续时间非线性互联系统分散镇定",
+  "authors": "Derong Liu, Ding Wang, and Hongliang Li",
+  "year": 2014,
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+  "venueShort": "TNNLS",
+  "volIssuePages": "Vol. 25, No. 2, pp. 418-428, February 2014",
+  "doi": "10.1109/TNNLS.2013.2280013",
+  "url": "https://ieeexplore.ieee.org/document/6600960/",
+  "pdfFilename": "09 Liu et al. - 2014 - TNNLS - Decentralized Stabilization for Continuous-Time Nonlinear Interconnected Systems.pdf",
+  "pageCount": 11,
+  "tags": [
+    "非线性互联大系统",
+    "分散镇定控制",
+    "在线策略迭代",
+    "单评价神经网络",
+    "自适应动态规划",
+    "一致最终有界性"
+  ],
+  "summaryZh": "该论文针对一类具有匹配互联项的连续时间非线性大系统，提出了一种基于自适应动态规划与在线策略迭代的分散镇定控制方法。设计过程分两阶段展开：第一步为各孤立子系统构造包含互联上界信息的修正代价函数并设计局部最优控制器，第二步通过按比例放大局部最优控制反馈增益构造整体分散控制策略，并借由组合 Lyapunov 函数证明整体闭环渐近稳定性。为在线求解孤立子系统的 Hamilton-Jacobi-Bellman 方程，论文构建仅含评价神经网络的在线策略迭代算法，直接导出近似闭式控制律而无需动作网络，并证明策略迭代的收敛性、评价网络权值估计误差动力学的一致最终有界性以及近似策略下整体闭环状态轨迹的一致最终有界性。两子系统非线性互联仿真实验验证了评价网络权值收敛精度与闭环分散镇定效果。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "大系统互联耦合导致集中式控制分析与综合困难，分散控制仅依赖局部状态或输出因而计算高效",
+        "文献 8 将互联系统分散控制与孤立子系统最优控制相联系，但未采用一般形式代价函数且未给出具体设计流程",
+        "非线性最优控制需解 HJB 方程且传统动态规划受维数灾难制约，ADP 借助神经网络前向求解",
+        "策略迭代从初始镇定策略出发并在迭代中保持稳定，而值迭代在实现过程中无法始终保证控制稳定性",
+        "论文采用仅含评价网络的在线策略迭代框架，无需构造动作网络即可直接导出近似闭式控制律"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P3",
+      "keyPoints": [
+        "连续时间非线性互联系统方程 1，互联项 $g_i(x_i)\\bar{Z}_i(x)$ 与局部控制共享输入通道 $g_i(x_i)$",
+        "三项核心假设：原点为平衡点、$f_i$ 与 $g_i$ 可微且 $f_i(0)=0$、原点处控制输入为 0",
+        "加权互联项 $Z_i(x)=R_i^{1/2}\\bar{Z}_i(x)$ 的上界放缩方程 2 与统一界函数 $h_i(x_i)=\\max_k h_{ki}(x_i)$ 对应的方程 3",
+        "孤立子系统方程 4 的 Lipschitz 连续性与可控性假设，以及满足 $h_i(x_i)\\le Q_i(x_i)$ 的修正代价函数方程 5 至方程 6",
+        "定义 1 给出容许控制策略 $\\mu_i\\in\\Psi_i(\\Omega_i)$ 的四项充要条件"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3, P5-P6",
+      "keyPoints": [
+        "孤立子系统非线性 Lyapunov 方程 8、Hamilton 函数方程 9、闭式最优控制律方程 12 与 HJB 方程 13 及注 1",
+        "分散反馈增益放大控制律 $\\bar{u}_i(x_i)=\\pi_i u_i^*(x_i)$ 方程 14",
+        "四步在线策略迭代算法：策略评估求解方程 25 与策略改进更新方程 26 及终止判据",
+        "单层评价神经网络逼近 $V_i(x_i)$、最速下降权值更新律方程 36、权值误差动力学方程 40、持续激励条件与探测噪声",
+        "注 3 说明由评价网络直接生成近似控制律方程 42 从而省去动作网络"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P3-P7",
+      "keyPoints": [
+        "引理 1 与注 2：当 $\\pi_i\\ge 1/2$ 时孤立闭环子系统渐近稳定，仅 $\\pi_i=1$ 最优，对应无限增益裕度",
+        "定理 1：构造组合 Lyapunov 函数 $L(x)=\\sum \\theta_i J_i^*(x_i)$，导出分块矩阵 $\\mathscr{A}$ 与充分大 $\\pi_i\\ge \\pi_i^*$ 下的整体渐近稳定证明",
+        "定理 2：证明多孤立子系统在线策略迭代的一致收敛性，取统一迭代步数 $p_0=\\max\\{p_{01},\\dots,p_{0N}\\}$",
+        "定理 3：取 $\\mathscr{L}_i(t)=\\frac{1}{\\alpha_{ci}}\\operatorname{tr}(\\tilde{\\omega}_{ci}^T\\tilde{\\omega}_{ci})$ 证明 $0<\\alpha_{ci}<2$ 时评价网络权值误差动力学一致最终有界",
+        "注 4：近似控制策略下 $\\dot{L}(x)\\le -\\xi^T\\mathscr{A}\\xi+\\Sigma_e$，保证整体互联闭环状态轨迹一致最终有界"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P7-P9",
+      "keyPoints": [
+        "两子系统非线性互联仿真对象方程 47，参数 $R_1=R_2=I$、$h_1=Q_1=\\|x_1\\|$、$h_2=Q_2=|x_{22}|$ 与 $\\lambda_{11}=\\lambda_{12}=1,\\lambda_{21}=\\lambda_{22}=1/2$",
+        "二次多项式基函数 $\\sigma_{c1},\\sigma_{c2}$、初始权值 $[0,2]$ 随机选取、学习率 $\\alpha_{c1}=\\alpha_{c2}=0.1$ 与初始状态 $[1,-1]^T$",
+        "探测噪声激励下两评价网络分别在 750 s 和 180 s 收敛至方程 50 至方程 51，逼近误差三维图 4 至图 7 与文献 43 解析解高度吻合",
+        "选取 $\\theta_1=\\theta_2=1$、$\\pi_1=\\pi_2=2$ 使矩阵 $\\mathscr{A}$ 正定，40 s 闭环仿真图 8 至图 9 验证整体状态一致最终有界"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P7, P9",
+      "keyPoints": [
+        "完整总结两阶段分散镇定设计链条与单评价网络在线策略迭代理论成果",
+        "注 5 明确指出所获控制器属于分散镇定控制器，尚未达到整体互联系统的最优分散控制",
+        "将自适应动态规划推广至非线性互联系统最优分散控制被明确列为后续研究方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P09-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文引言回顾文献 8 将非线性互联大系统的分散控制问题与孤立子系统的最优控制问题建立联系的研究，随后明确指出了文献 8 存在的两项核心不足。这两项不足是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "文献 8 仅适用于线性时不变互联大系统，并且要求各子系统之间必须通过集中式通信网络共享全部状态向量。"
+        },
+        {
+          "key": "B",
+          "text": "文献 8 中孤立子系统的代价函数没有选取为一般形式，而且文章中没有给出具体的分散控制器设计步骤与实现过程。"
+        },
+        {
+          "key": "C",
+          "text": "文献 8 采用了离散时间值迭代算法求解 Riccati 方程，在迭代过程中没有验证局部评价神经网络的持续激励条件。"
+        },
+        {
+          "key": "D",
+          "text": "文献 8 仅讨论了有限时域终端约束最优控制问题，并且没有考虑互联项对孤立子系统闭环渐近稳定性的影响。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 1 页引言第二段指出，文献 8 证明了互联系统的分散控制与孤立子系统的最优控制存在对应关系，因此可以借助最优控制方法辅助设计分散控制策略。然而，文献 8 存在两项明确缺陷：一是孤立子系统的代价函数没有采用一般形式，二是没有给出详细的设计过程。正是针对这两点不足，论文采用在线策略迭代算法与神经网络学习最优控制方法展开分散镇定研究。选项 A、C、D 均与引言对文献 8 的评述不符。",
+      "keyTakeaway": "文献 8 建立了分散镇定与孤立子系统最优控制的理论联系，但既未选取一般形式的孤立代价函数，也未给出可实施的设计流程。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "In [8], it was shown that the decentralized control of the interconnected system was related to the optimal control of the isolated subsystems. Therefore, the optimal control method can be employed to facilitate the design process of the decentralized control strategy. However, in [8], the cost functions of the isolated subsystems were not chosen as the general forms, not to mention that the detailed procedure was not given.",
+        "highlightAnchors": [
+          "decentralized control of the interconnected system",
+          "cost functions of the isolated subsystems",
+          "the detailed procedure was not given"
+        ],
+        "highlightKeywords": [
+          "not chosen as the general forms",
+          "the detailed procedure was not given"
+        ],
+        "image": "evidence/P09/P09-Q01.webp",
+        "fullPageImage": "pages/P09/p01.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P09-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合引言第 1 页至第 2 页内容，系统回答以下三个问题：第一，说明非线性大系统为何采用分散控制以及非线性最优控制为何引入自适应动态规划；第二，对比强化学习型自适应动态规划中策略迭代与值迭代的核心区别，并比较文献 41 至 46 各类策略迭代结构与论文方案的差异；第三，按顺序列出论文构建分散镇定控制框架的四个关键步骤。",
+      "answer": "一、采用分散控制与 ADP 的动因：大系统子系统耦合使集中式控制分析综合困难，分散控制仅依赖局部状态或输出因而计算高效；非线性最优控制归结为难以解析求解的 HJB 方程，传统动态规划面临维数灾难，ADP 利用神经网络前向逼近求解。二、算法与架构对比：策略迭代包含策略评估与策略改进两步，从初始镇定控制出发并在执行中保持稳定，而值迭代无法始终保证实现过程中的控制稳定性；文献 41 为饱和执行器离线方案，文献 42 顺序更新评价与动作网络，文献 43 同时训练两网络，文献 44 针对未知内部动力学与折扣代价，文献 46 引入鲁棒动态识别网络构成动作-评价-识别结构，而论文仅构造评价网络即可导出近似闭式控制策略，无需动作网络。三、四步设计流程：1. 构造反映互联上界的修正代价函数并设计孤立子系统最优控制器；2. 按比例施加适当反馈增益建立整体分散控制策略；3. 构建并在线训练评价网络以执行在线策略迭代求解 HJB 方程并直接导出控制策略；4. 借由 Lyapunov 方法证明评价网络权值估计误差动力学及闭环系统的一致最终有界性。",
+      "explanation": "第一步，明确研究背景与动机。生态系统、交通系统与电力系统等复杂工程对象属于由多个强耦合子系统构成的大系统。传统集中式控制直接处理高维整体模型时，分析与综合难度迅速上升。遵循文献 1 的分解思想，把整体控制拆分为各孤立子系统的可处理子问题，由一组互不交互的局部控制器仅依靠局部状态或输出形成分散控制，能够显著降低计算开销。另一方面，依据文献 8 的思想将分散控制转化为孤立子系统的最优控制后，非线性系统对应的最优性条件为非线性偏微分 HJB 方程，无法像线性系统那样化为代数 Riccati 方程，且经典动态规划受制于维数灾难。因此，论文引入 Werbos 提出的自适应动态规划，利用神经网络作为函数逼近器沿时间正向近似求解最优控制问题。\n\n第二步，对比核心算法与现有策略迭代文献。在强化学习型 ADP 中，值迭代与策略迭代是两类基础迭代机制。二者最关键的稳定性差异在于：策略迭代必须从初始镇定控制律出发，迭代全过程保持策略的稳定性；值迭代虽然在离散时间文献 18、23、26 中得到深入研究，但在实现过程中无法始终保证控制策略的稳定性。聚焦连续时间策略迭代，每轮包含策略评估与策略改进两个环节，现有代表工作与论文方案的对比如下：\n1. 文献 41 针对执行器饱和非线性系统提出离线最优控制方案；\n2. 文献 42 采用在线策略迭代处理连续时间无限时域问题，按顺序交替更新评价网络与动作网络；\n3. 文献 43 同样使用评价网络与动作网络，但采用同步在线训练方式；\n4. 文献 44 将策略迭代推广至未知内部动力学与带折扣因子的代价函数场景；\n5. 文献 46 面向不确定非线性系统引入鲁棒动态神经网络，构成动作-评价-识别三网络架构。\n与之相比，论文面向连续时间非线性互联大系统，通过在线训练一组评价网络近似孤立子系统代价函数后，能够直接写出最优控制策略的近似闭式表达式，因此完全省去了动作网络的构造与训练，简化了在线计算结构。\n\n第三步，梳理论文完整四阶段技术路线：\n1. 孤立子系统最优控制建模：在代价函数中纳入互联项上界信息，形成修正性能指标并建立对应的 HJB 方程框架；\n2. 分散控制律综合：证明在孤立子系统最优控制律基础上乘以适当反馈增益，即可构成镇定整体互联系统的分散控制策略；\n3. 单评价网络在线策略迭代求解：针对每个孤立子系统构造评价网络，迭代完成策略评估与策略改进以逼近 HJB 方程解，并直接获得近似闭式控制律；\n4. 闭环稳定性理论分析：利用 Lyapunov 方法证明策略迭代收敛性、评价网络权值估计误差动力学的一致最终有界性，以及近似策略作用于整体互联系统时的状态一致最终有界性。",
+      "keyTakeaway": "论文将分散镇定转化为带互联界修正代价的孤立最优控制，并采用无需动作网络的在线策略迭代架构，在保证实现过程稳定性的同时显著简化了网络结构。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "To design the decentralized control scheme of the overall system, the optimal controllers of the isolated subsystems are designed at ﬁrst with the cost functions modiﬁed to account for the interconnections. Then, the decentralized control strategy can be established by adding appropriate feedback gains to the local optimal control policies. Next, the online policy iteration algorithm is developed to solve the HJB equations related to the optimal control by constructing and training some critic networks. It is shown that the approximate closed-form expressions of the optimal control policies are available. Hence, there is no need to build action networks.",
+        "highlightAnchors": [
+          "optimal controllers of the isolated subsystems",
+          "adding appropriate feedback gains to the",
+          "no need to build action networks"
+        ],
+        "highlightKeywords": [
+          "cost functions modiﬁed to account for the interconnections",
+          "adding appropriate feedback gains",
+          "no need to build action networks"
+        ],
+        "image": "evidence/P09/P09-Q02.webp",
+        "fullPageImage": "pages/P09/p02.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P09-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 2 节所研究的连续时间非线性互联大系统方程 1 $\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))(\\bar{u}_i(x_i(t)) + \\bar{Z}_i(x(t)))$ 及假设 1 至假设 3，下列叙述中完全正确的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "互联项直接以非匹配形式加性叠加在内部动力学 $f_i(x_i)$ 上，且假设 2 仅要求 $f_i(\\cdot)$ 连续而无需可微。"
+        },
+        {
+          "key": "B",
+          "text": "局部控制向量 $\\bar{u}_i$ 允许依赖相邻子系统的状态变量以抵消耦合，且假设 1 仅要求整体系统存在非 0 平衡点。"
+        },
+        {
+          "key": "C",
+          "text": "互联项表现为匹配结构 $g_i(x_i)\\bar{Z}_i(x)$，各子系统均以 $x_i=0$ 为平衡点，$f_i(\\cdot)$ 与 $g_i(\\cdot)$ 可微且 $f_i(0)=0$，同时在 $x_i=0$ 处满足 $\\bar{u}_i(x_i)=0$。"
+        },
+        {
+          "key": "D",
+          "text": "加权矩阵 $R_i$ 仅需为对称半正定矩阵，且假设 3 要求互联函数 $\\bar{Z}_i(x)$ 对任意全局状态 $x$ 满足一致有界常数上界。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "根据论文第 2 页第 2 节建模，第 $i$ 个子系统动力学为 $\\dot{x}_i(t)=f_i(x_i(t))+g_i(x_i(t))(\\bar{u}_i(x_i(t))+\\bar{Z}_i(x(t)))$，其中 $f_i(x_i)$ 为非线性内部动力学，$g_i(x_i)$ 为输入增益矩阵，$g_i(x_i)\\bar{Z}_i(x)$ 为经由控制输入通道进入系统的匹配互联项。假设 1 规定 $x_i=0$ 为第 $i$ 个子系统的平衡点；假设 2 规定 $f_i(\\cdot)$ 与 $g_i(\\cdot)$ 在其自变量上可微且 $f_i(0)=0$；假设 3 规定当 $x_i=0$ 时反馈控制向量 $\\bar{u}_i(x_i)=0$。选项 A 混淆了匹配与非匹配互联且忽略可微性；选项 B 违背分散控制仅依赖局部状态 $x_i$ 的要求；选项 D 错将对称正定矩阵 $R_i$ 改为半正定，且方程 2 至方程 3 给出的是依赖状态函数 $h_j(x_j)$ 的线性组合上界，而不是全局常数上界。",
+      "keyTakeaway": "方程 1 描述的是匹配互联非线性大系统，假设 1 至假设 3 共同保证原点为闭环平衡点及局部动力学光滑性，且局部控制律 $\\bar{u}_i(x_i)$ 严格仅依赖所属子系统的局部状态。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Problem Statement",
+        "verbatimQuote": "Assumption 1: The state vector xi = 0 is the equilibrium of the ith subsystem, i = 1, 2, . . . , N. Assumption 2: The functions fi(·) and gi(·) are dif- ferentiable in their arguments with fi(0) = 0, where i = 1, 2, . . . , N. Assumption 3: The feedback control vector ¯ui(xi) = 0 when xi = 0, where i = 1, 2, . . . , N.",
+        "highlightAnchors": [
+          "is the equilibrium of the ith subsystem",
+          "in their arguments with",
+          "The feedback control vector"
+        ],
+        "highlightKeywords": [
+          "equilibrium of the ith subsystem",
+          "The feedback control vector"
+        ],
+        "image": "evidence/P09/P09-Q03.webp",
+        "fullPageImage": "pages/P09/p02.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P09-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "针对第 $i$ 个孤立子系统 $\\dot{x}_i(t)=f_i(x_i(t))+g_i(x_i(t))u_i(x_i(t))$ 与局部代价函数 $J_i(x_{i0})$，论文定义 1 将集合 $\\Omega_i\\subset\\mathbb{R}^{n_i}$ 上的容许控制策略记为 $\\mu_i\\in\\Psi_i(\\Omega_i)$。以下四项条件中，哪一项属于定义 1 明确要求的全部四条标准之一，且表述准确无误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "控制策略 $\\mu_i(x_i)$ 在 $\\Omega_i$ 上连续、满足 $\\mu_i(0)=0$、在 $\\Omega_i$ 上镇定孤立子系统方程 4，并且对所有 $x_{i0}\\in\\Omega_i$ 均保证局部代价函数 $J_i(x_{i0})$ 有限。"
+        },
+        {
+          "key": "B",
+          "text": "控制策略 $\\mu_i(x_i)$ 在全空间 $\\mathbb{R}^{n_i}$ 上二阶连续可微、满足 $\\mu_i(0)=0$，并且直接保证整体互联系统方程 1 全局指数稳定。"
+        },
+        {
+          "key": "C",
+          "text": "控制策略 $\\mu_i(x_i)$ 在 $\\Omega_i$ 上分段有界、满足 $\\|\\mu_i(x_i)\\|\\le Q_i(x_i)$，并且使对应 Hamilton 函数在 $\\Omega_i$ 上严格大于 0。"
+        },
+        {
+          "key": "D",
+          "text": "控制策略 $\\mu_i(x_i)$ 必须由单层神经网络线性参数化表示，并且其对应孤立子系统满足全局 Lipschitz 连续条件。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 3 页第 3.A 节给出定义 1：对于第 $i$ 个孤立子系统，若控制策略 $\\mu_i(x_i)$ 满足以下四项条件，则称其关于代价函数方程 5 在集合 $\\Omega_i$ 上是容许的，记作 $\\mu_i\\in\\Psi_i(\\Omega_i)$：第一，$\\mu_i(x_i)$ 在 $\\Omega_i$ 上连续；第二，$\\mu_i(0)=0$；第三，$u_i(x_i)=\\mu_i(x_i)$ 能够镇定 $\\Omega_i$ 上的孤立子系统方程 4；第四，对所有初始状态 $x_{i0}\\in\\Omega_i$，无限时域代价函数 $J_i(x_{i0})$ 为有限值。同时，第 3 页在定义 1 之前仅假设 $f_i+g_iu_i$ 在含原点的集合 $\\Omega_i$ 上 Lipschitz 连续且子系统在 $\\Omega_i$ 上可控，并非要求全空间二阶可微或直接镇定整体互联系统。因此选项 A 完全正确，B、C、D 均有明显错误。",
+      "keyTakeaway": "容许控制策略 $\\mu_i\\in\\Psi_i(\\Omega_i)$ 必须同时满足区域连续、原点取 0、镇定孤立子系统以及代价函数有限四项条件。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Definition 1",
+        "verbatimQuote": "In other words, the control policies must be admis- sible. Below is the deﬁnition of admissible control. Deﬁnition 1: Consider the isolated subsystem i, a con- trol policy μi(xi) is deﬁned as admissible with respect to (5) on \u0004i, denoted by μi ∈\u0006i(\u0004i), if μi(xi) is continuous on \u0004i, μi(0) = 0, ui(xi) = μi(xi) stabilizes (4) on \u0004i, and Ji(xi0) is ﬁnite for all xi0 ∈\u0004i.",
+        "highlightAnchors": [
+          "In other words, the control policies",
+          "Consider the isolated subsystem",
+          "as admissible with respect to"
+        ],
+        "highlightKeywords": [
+          "admissible with respect to (5)",
+          "is continuous on"
+        ],
+        "image": "evidence/P09/P09-Q04.webp",
+        "fullPageImage": "pages/P09/p03.webp",
+        "highlightLines": 44
+      }
+    },
+    {
+      "id": "P09-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "给出论文中加权互联项 $Z_i(x)$ 的定义以及从原始互联上界方程 2 转化为统一上界方程 3 的完整数学构造过程；随后写出孤立子系统方程 4 及其修正代价函数方程 5 至方程 6，并从后续闭环稳定性分析角度阐明条件 $h_i(x_i)\\le Q_i(x_i)$ 与匹配结构 $g_i(x_i)\\bar{Z}_i(x)$ 的核心作用。",
+      "answer": "1. 加权互联项定义为 $Z_i(x)=R_i^{1/2}\\bar{Z}_i(x)\\in\\mathbb{R}^{m_i}$，其中 $R_i\\in\\mathbb{R}^{m_i\\times m_i}$ 对称正定。2. 原始上界为 $\\|Z_i(x)\\|\\le\\sum_{j=1}^N\\rho_{ij}h_{ij}(x_j)$，令统一正半定界函数 $h_i(x_i)=\\max\\{h_{1i}(x_i),h_{2i}(x_i),\\dots,h_{Ni}(x_i)\\}$，并取非负常数 $\\lambda_{ij}\\ge\\rho_{ij}h_{ij}(x_j)/h_j(x_j)$，即可得到统一上界 $\\|Z_i(x)\\|\\le\\sum_{j=1}^N\\lambda_{ij}h_j(x_j)$。3. 孤立子系统为 $\\dot{x}_i=f_i(x_i)+g_i(x_i)u_i(x_i)$，修正代价函数为 $J_i(x_{i0})=\\int_0^\\infty(Q_i^2(x_i)+u_i^T R_i u_i)\\mathrm{d}\\tau$，其中正定函数 $Q_i(x_i)$ 满足 $h_i(x_i)\\le Q_i(x_i)$。4. 作用机制：匹配结构允许把耦合项写为 $(\\nabla J_i^*)^T g_i R_i^{-1/2}Z_i(x)$，与局部控制增益放大带来的负定二次项 $\\|R_i^{-1/2}g_i^T\\nabla J_i^*\\|^2$ 共享同一梯度因子；条件 $h_i(x_i)\\le Q_i(x_i)$ 则使交叉耦合项中的 $h_j(x_j)$ 被局部正定耗散项 $Q_j(x_j)$ 控制，最终拼装为仅含 $Q_j(x_j)$ 与 $\\|(\\nabla J_i^*)^T g_i R_i^{-1/2}\\|$ 的二次型 $-\\xi^T\\mathscr{A}\\xi$。",
+      "explanation": "第一步，加权互联项与原始上界建模。在方程 1 中，第 $i$ 个子系统的动态为\n$$\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))\\bigl(\\bar{u}_i(x_i(t)) + \\bar{Z}_i(x(t))\\bigr), \\quad i=1,2,\\dots,N.$$\n引入各子系统的对称正定控制权重矩阵 $R_i\\in\\mathbb{R}^{m_i\\times m_i}$，由于 $R_i\\succ 0$，其唯一对称正定平方根 $R_i^{1/2}$ 与逆平方根 $R_i^{-1/2}$ 均存在。定义加权互联向量\n$$Z_i(x) = R_i^{1/2}\\bar{Z}_i(x)\\in\\mathbb{R}^{m_i}.$$\n论文假设 $Z_i(x)$ 满足由各子系统正半定函数线性组合给出的上界方程 2：\n$$\\|Z_i(x)\\| \\le \\sum_{j=1}^{N} \\rho_{ij} h_{ij}(x_j), \\quad i=1,2,\\dots,N$$\n其中 $\\rho_{ij}\\ge 0$ 为非负常数，$h_{ij}(x_j)$ 为关于子系统 $j$ 状态的正半定函数。\n\n第二步，构造统一互联界函数并导出方程 3。由于方程 2 中同一子系统状态 $x_j$ 在不同子系统 $i=1,\\dots,N$ 的互联上界里可能对应不同的函数 $h_{1j}(x_j),h_{2j}(x_j),\\dots,h_{Nj}(x_j)$，为使每个孤立子系统 $j$ 只需设计一个统一的状态代价函数，论文按列取最大值定义\n$$h_i(x_i) = \\max\\{h_{1i}(x_i), h_{2i}(x_i), \\dots, h_{Ni}(x_i)\\}, \\quad i=1,2,\\dots,N.$$\n于是对任意 $i,j\\in\\{1,\\dots,N\\}$ 均有 $0\\le h_{ij}(x_j)\\le h_j(x_j)$。选取满足如下不等式的非负常数 $\\lambda_{ij}$：\n$$\\lambda_{ij} \\ge \\frac{\\rho_{ij} h_{ij}(x_j)}{h_j(x_j)}$$\n特别地，取 $\\lambda_{ij}=\\rho_{ij}$ 必然成立，在更紧放缩时也可按上式取更小的非负常数。由此立即得到 $\\rho_{ij}h_{ij}(x_j)\\le \\lambda_{ij}h_j(x_j)$，代入方程 2 即得统一互联上界方程 3：\n$$\\|Z_i(x)\\| \\le \\sum_{j=1}^{N} \\lambda_{ij} h_j(x_j), \\quad i=1,2,\\dots,N.$$\n\n第三步，构造孤立子系统与修正代价函数。置互联项为 0 得到 $N$ 个孤立子系统方程 4：\n$$\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))u_i(x_i(t)), \\quad i=1,2,\\dots,N$$\n并假设 $f_i+g_iu_i$ 在含原点的集合 $\\Omega_i\\subset\\mathbb{R}^{n_i}$ 上 Lipschitz 连续且孤立子系统在 $\\Omega_i$ 上可控。为在局部最优控制设计中反映互联上界，定义无限时域代价函数方程 5：\n$$J_i(x_{i0}) = \\int_0^\\infty \\bigl(Q_i^2(x_i(\\tau)) + u_i^T(x_i(\\tau))R_i u_i(x_i(\\tau))\\bigr)\\mathrm{d}\\tau$$\n其中 $Q_i(x_i)$ 选取为满足不等式方程 6 的正定函数：\n$$h_i(x_i) \\le Q_i(x_i), \\quad i=1,2,\\dots,N.$$\n\n第四步，阐明匹配结构与条件 $h_i(x_i)\\le Q_i(x_i)$ 的理论作用。在定理 1 的组合 Lyapunov 函数导数 $\\dot{L}(x)$ 中，互联项贡献为 $(\\nabla J_i^*(x_i))^T g_i(x_i)\\bar{Z}_i(x)$。正因为互联项满足匹配结构且通过 $R_i^{-1/2}R_i^{1/2}$ 插入恒等矩阵，该项可改写为 $(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1/2}Z_i(x)$，其前因子范数与局部反馈增益放大 $\\pi_i$ 所产生的负定项 $-\\frac{1}{2}(\\pi_i-\\frac{1}{2})\\|R_i^{-1/2}g_i^T(x_i)\\nabla J_i^*(x_i)\\|^2$ 完全一致。同时，利用方程 3 与条件 $h_j(x_j)\\le Q_j(x_j)$，交叉项上界转化为 $\\|(\\nabla J_i^*)^T g_i R_i^{-1/2}\\|\\sum_{j=1}^N\\lambda_{ij}Q_j(x_j)$，与孤立代价耗散项 $-Q_i^2(x_i)$ 精确闭合为向量 $\\xi$ 的二次型 $-\\xi^T\\mathscr{A}\\xi$。若缺少匹配结构或违背 $h_i(x_i)\\le Q_i(x_i)$，则无法借由增大标量增益 $\\pi_i$ 压制互联耦合项。",
+      "keyTakeaway": "通过 $h_i(x_i)=\\max_k h_{ki}(x_i)$ 与 $h_i(x_i)\\le Q_i(x_i)$ 将全部互联上界嵌入孤立子系统的正定代价函数，并依赖匹配通道结构实现大增益镇定闭环二次型闭合。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Equations (2)-(3)",
+        "verbatimQuote": "where λij ≥ρij hij (x j)/h j(x j), i, j = 1, 2, . . . , N, are also nonnegative constants. When dealing with the decentralized control problem, we aim at ﬁnding N control policies ¯u1(x1), ¯u2(x2), . . . , ¯uN(xN) to stabilize the large-scale system (1). It is important to note that in the control pair (¯u1(x1), ¯u2(x2), . . . , ¯uN(xN)), ¯ui(xi) is only a function of the corresponding local state, namely xi, where i = 1, 2, . . . , N.",
+        "highlightAnchors": [
+          "are also nonnegative constants",
+          "to stabilize the large-scale system",
+          "only a function of the corresponding local"
+        ],
+        "highlightKeywords": [
+          "are also nonnegative constants",
+          "only a function of the corresponding local state"
+        ],
+        "image": "evidence/P09/P09-Q05.webp",
+        "fullPageImage": "pages/P09/p02.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P09-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于孤立子系统最优控制框架下的非线性 Lyapunov 方程 8、最优控制策略方程 12、HJB 方程 13 以及注 1 的结论，下列哪一项表述正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭式最优控制策略为 $u_i^*(x_i)=-R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i)$，代入非线性 Lyapunov 方程后在 HJB 方程中产生二次梯度项 $-\\frac{1}{2}(\\nabla J_i^*)^T g_i R_i^{-1} g_i^T \\nabla J_i^*$。"
+        },
+        {
+          "key": "B",
+          "text": "方程 12 给出闭式表达式后，设计者不再需要求解 HJB 方程或获取最优代价函数 $J_i^*(x_i)$，直接利用系统模型 $f_i,g_i$ 即可实时计算最优控制。"
+        },
+        {
+          "key": "C",
+          "text": "对任意容许策略 $\\mu_i\\in\\Psi_i(\\Omega_i)$，其对应代价函数 $V_i(x_i)$ 满足的方程 8 为关于控制策略 $\\mu_i$ 的线性微分方程，且边值条件为 $V_i(0)=Q_i^2(0)$。"
+        },
+        {
+          "key": "D",
+          "text": "最优控制策略的闭式表达式 $u_i^*(x_i)=-\\frac{1}{2}R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i)$ 避免了通过显式优化搜索求解控制律，但其计算仍依赖最优代价函数 $J_i^*(x_i)$，因此求解 HJB 方程 $0=Q_i^2(x_i)+(\\nabla J_i^*)^T f_i-\\frac{1}{4}(\\nabla J_i^*)^T g_i R_i^{-1} g_i^T \\nabla J_i^*$ 至关重要。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "由第 3 页方程 9 至方程 13 可知，对 Hamilton 函数 $H_i(x_i,\\mu_i,\\nabla J_i^*)=Q_i^2(x_i)+\\mu_i^T R_i\\mu_i+(\\nabla J_i^*)^T(f_i(x_i)+g_i(x_i)\\mu_i)$ 关于 $\\mu_i$ 求偏导并令其等于 0，得 $2R_i\\mu_i+g_i^T(x_i)\\nabla J_i^*(x_i)=0$，进而推出闭式最优控制律方程 12：$u_i^*(x_i)=-\\frac{1}{2}R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i)$。将其代入方程 8，控制代价项贡献 $+\\frac{1}{4}(\\nabla J_i^*)^T g_i R_i^{-1}g_i^T\\nabla J_i^*$，状态转移控制项贡献 $-\\frac{1}{2}(\\nabla J_i^*)^T g_i R_i^{-1}g_i^T\\nabla J_i^*$，合并后得到 HJB 方程 13，二次梯度项系数为 $-\\frac{1}{4}$，且满足 $J_i^*(0)=0$。注 1 明确强调，尽管方程 12 免除了对控制策略的在线数值寻优过程，但公式仍需获知 $J_i^*(x_i)$ 的梯度，因而凸显了求解 HJB 方程的关键地位。选项 A 系数错误，选项 B 与注 1 结论相反，选项 C 中方程 8 关于 $\\mu_i$ 为二次项且 $V_i(0)=0$。",
+      "keyTakeaway": "闭式最优策略 $u_i^*=-\\frac{1}{2}R_i^{-1}g_i^T\\nabla J_i^*$ 免去了控制寻优，但仍依赖 $J_i^*(x_i)$，因此核心计算任务转化为求解系数为 $-\\frac{1}{4}$ 的非线性 HJB 方程 13。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Remark 1",
+        "verbatimQuote": "Remark 1: The formulas developed in (12) display an array of closed-form expressions of the optimal control policies, which obviates the need to search for the optimal control policies via optimization process. However, the knowledge of J ∗ i (xi), i = 1, 2, . . . , N, is required, which implies the importance of the solutions of HJB equations.",
+        "highlightAnchors": [
+          "display an array of closed-form expressions",
+          "obviates the need to search for",
+          "importance of the solutions of HJB equations"
+        ],
+        "highlightKeywords": [
+          "closed-form expressions of the optimal control policies",
+          "importance of the solutions of HJB equations"
+        ],
+        "image": "evidence/P09/P09-Q06.webp",
+        "fullPageImage": "pages/P09/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P09-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "论文第 4.B 节采用神经网络实现孤立子系统的在线策略迭代算法，并给出注 3。下列关于该单评价网络实现结构的说法中，正确的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "每个孤立子系统需同时构造一个评价网络和一个动作网络，并通过两网络误差耦合实现同步权重更新。"
+        },
+        {
+          "key": "B",
+          "text": "在已知输入增益矩阵 $g_i(x_i)$、权重矩阵 $R_i$ 及激活函数梯度 $\\nabla\\sigma_{ci}(x_i)$ 的条件下，近似控制策略 $\\hat{\\mu}_i(x_i)=-\\frac{1}{2}R_i^{-1}g_i^T(x_i)(\\nabla\\sigma_{ci}(x_i))^T\\hat{\\omega}_{ci}$ 可直接由训练后的评价网络权值导出，因此不再需要构造动作神经网络。"
+        },
+        {
+          "key": "C",
+          "text": "由于省去了动作网络，评价网络在线训练不再需要满足持续激励条件，也无需向孤立子系统注入探测噪声。"
+        },
+        {
+          "key": "D",
+          "text": "评价网络激活函数 $\\sigma_{ci}(x_i)$ 可以任意选取为带非 0 常数偏置的向量，无需满足 $\\hat{V}_i(0)=0$ 或正定性要求。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 6 页方程 32 至方程 33 用单层评价网络逼近代价函数 $\\hat{V}_i(x_i)=\\hat{\\omega}_{ci}^T\\sigma_{ci}(x_i)$ 及其梯度 $\\nabla\\hat{V}_i(x_i)=(\\nabla\\sigma_{ci}(x_i))^T\\hat{\\omega}_{ci}$，代入闭式最优控制律后直接得到方程 42：$\\hat{\\mu}_i(x_i)=-\\frac{1}{2}R_i^{-1}g_i^T(x_i)(\\nabla\\sigma_{ci}(x_i))^T\\hat{\\omega}_{ci}$。注 3 明确指出，与传统动作-评价架构不同，该结构直接基于已训练的评价网络导出近似控制策略，不再需要动作神经网络。选项 A 与注 3 相悖；选项 C 错误，第 6 页明确指出训练第 $i$ 个评价网络仍需持续激励条件 $\\|\\delta_i\\|\\ge\\delta_{mi}>0$，实际中需向孤立子系统添加探测噪声；选项 D 错误，方程 32 下方明确要求选择 $\\sigma_{ci}(x_i)$ 使 $\\hat{V}_i(x_i)>0$ 对所有 $x_i\\ne 0$ 成立且 $\\hat{V}_i(0)=0$。",
+      "keyTakeaway": "单评价网络结构利用输入仿射闭式公式直接从 $\\hat{\\omega}_{ci}$ 导出近似控制律方程 42，省去动作网络，但仍需满足持续激励条件与正定激活函数选取约束。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-B · Remark 3",
+        "verbatimQuote": "Remark 3: According to (42), it is obvious to observe that the approximate control policies of the N isolated subsystems can be derived directly based on the trained critic networks. Therefore, unlike the traditional actor-critic architecture, the action neural networks are not required any more.",
+        "highlightAnchors": [
+          "approximate control policies of the",
+          "derived directly based on the trained",
+          "action neural networks are not required"
+        ],
+        "highlightKeywords": [
+          "derived directly based on the trained critic networks",
+          "action neural networks are not required any more"
+        ],
+        "image": "evidence/P09/P09-Q07.webp",
+        "fullPageImage": "pages/P09/p06.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P09-Q08",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "完整写出论文第 4.A 节针对 $N$ 个孤立子系统设计的四步在线策略迭代算法，包括初始化、策略评估方程 25、策略改进方程 26 与终止条件；进而说明：第一，策略评估方程 25 如何化解 HJB 方程 13 中的梯度非线性难点；第二，如何从 Hamilton 函数最小化导出策略改进更新律方程 26；第三，为何该算法必须依赖 $N$ 个初始容许控制策略 $\\mu_1^{(0)},\\dots,\\mu_N^{(0)}$。",
+      "answer": "四步在线策略迭代算法如下：步骤 1，选取小正数 $\\epsilon$，置 $p=0$，$V_i^{(0)}(x_i)=0$，选取 $N$ 个初始容许控制策略 $\\mu_1^{(0)}(x_1),\\dots,\\mu_N^{(0)}(x_N)$；步骤 2，给定 $\\mu_i^{(p)}(x_i)$，求解非线性 Lyapunov 方程 $0=Q_i^2(x_i)+(\\mu_i^{(p)})^T R_i\\mu_i^{(p)}+(\\nabla V_i^{(p+1)})^T(f_i+g_i\\mu_i^{(p)})$ 且 $V_i^{(p+1)}(0)=0$；步骤 3，按 $\\mu_i^{(p+1)}(x_i)=-\\frac{1}{2}R_i^{-1}g_i^T(x_i)\\nabla V_i^{(p+1)}(x_i)$ 更新策略；步骤 4，若对所有 $i=1,\\dots,N$ 满足 $\\|V_i^{(p+1)}(x_i)-V_i^{(p)}(x_i)\\|\\le\\epsilon$ 则停止并输出近似最优控制，否则置 $p=p+1$ 返回步骤 2。机理分析：方程 25 固定当前策略 $\\mu_i^{(p)}$，消去了 HJB 方程 13 中关于 $\\nabla J_i^*$ 的二次交叉项，转化为关于未知量 $\\nabla V_i^{(p+1)}$ 的线性偏微分方程；策略改进方程 26 是对 $H_i(x_i,\\mu_i,\\nabla V_i^{(p+1)})$ 求 $\\partial H_i/\\partial\\mu_i=0$ 的唯一全局极小解；初始策略必须容许以保证首步代价函数 $V_i^{(1)}$ 有限、方程 25 存在正定解且整个迭代序列持续保持闭环稳定。",
+      "explanation": "第一步，完整列出第 5 页第 4.A 节的四步在线策略迭代算法：\n1. 步骤 1 初始化：给定小正数收敛阈值 $\\epsilon > 0$，令迭代计数 $p = 0$ 且 $V_i^{(0)}(x_i) = 0$，其中 $i = 1,2,\\dots,N$。选定 $N$ 个初始容许控制策略 $\\mu_1^{(0)}(x_1),\\mu_2^{(0)}(x_2),\\dots,\\mu_N^{(0)}(x_N)$，满足 $\\mu_i^{(0)}\\in\\Psi_i(\\Omega_i)$。\n2. 步骤 2 策略评估：基于当前第 $p$ 轮控制策略 $\\mu_i^{(p)}(x_i)$，求解如下 $N$ 个非线性 Lyapunov 方程 25，得到更新后的代价函数 $V_i^{(p+1)}(x_i)$：\n$$0 = Q_i^2(x_i) + \\bigl(\\mu_i^{(p)}(x_i)\\bigr)^T R_i \\mu_i^{(p)}(x_i) + \\bigl(\\nabla V_i^{(p+1)}(x_i)\\bigr)^T\\bigl(f_i(x_i) + g_i(x_i)\\mu_i^{(p)}(x_i)\\bigr)$$\n满足原点边值条件 $V_i^{(p+1)}(0) = 0$，$i = 1,2,\\dots,N$。\n3. 步骤 3 策略改进：根据求得的梯度 $\\nabla V_i^{(p+1)}(x_i)$，按方程 26 更新控制策略：\n$$\\mu_i^{(p+1)}(x_i) = -\\frac{1}{2}R_i^{-1}g_i^T(x_i)\\nabla V_i^{(p+1)}(x_i), \\quad i = 1,2,\\dots,N.$$\n4. 步骤 4 终止判定：检验所有孤立子系统是否同时满足\n$$\\bigl\\|V_i^{(p+1)}(x_i) - V_i^{(p)}(x_i)\\bigr\\| \\le \\epsilon, \\quad i = 1,2,\\dots,N.$$\n若全部满足，则停止迭代并获得 $N$ 个孤立子系统的近似最优控制策略；否则令 $p = p + 1$ 并返回步骤 2。\n\n第二步，分析策略评估如何化解 HJB 方程的非线性困难。原 HJB 方程 13 为\n$$0 = Q_i^2(x_i) + (\\nabla J_i^*(x_i))^T f_i(x_i) - \\frac{1}{4}(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i).$$\n该方程之所以难以求解，核心在于末项包含未知梯度 $\\nabla J_i^*(x_i)$ 的二次非线性项。在步骤 2 的方程 25 中，由于控制策略 $\\mu_i^{(p)}(x_i)$ 已经给定，闭环向量场 $f_i(x_i)+g_i(x_i)\\mu_i^{(p)}(x_i)$ 与瞬时运行代价 $Q_i^2(x_i)+(\\mu_i^{(p)})^T R_i\\mu_i^{(p)}$ 均为已知函数，因此方程 25 虽然对状态 $x_i$ 仍是非线性的，但关于未知函数梯度 $\\nabla V_i^{(p+1)}(x_i)$ 退化为线性偏微分方程。由此，算法把一个非线性 HJB 偏微分方程分解为一列关于代价函数梯度线性的 Lyapunov 方程。\n\n第三步，推导策略改进更新律方程 26。将第 $p+1$ 步代价函数梯度 $\\nabla V_i^{(p+1)}(x_i)$ 代入 Hamilton 函数方程 9：\n$$H_i\\bigl(x_i,\\mu_i,\\nabla V_i^{(p+1)}(x_i)\\bigr) = Q_i^2(x_i) + \\mu_i^T R_i \\mu_i + \\bigl(\\nabla V_i^{(p+1)}(x_i)\\bigr)^T\\bigl(f_i(x_i) + g_i(x_i)\\mu_i\\bigr).$$\n由于 $R_i$ 对称正定，上式关于 $\\mu_i$ 为严格凸二次函数，其二阶 Hessian 矩阵为 $2R_i\\succ 0$。令一阶偏导等于 0：\n$$\\frac{\\partial H_i}{\\partial \\mu_i} = 2R_i\\mu_i + g_i^T(x_i)\\nabla V_i^{(p+1)}(x_i) = 0$$\n解出唯一全局极小点即得方程 26：$\\mu_i^{(p+1)}(x_i)=-\\frac{1}{2}R_i^{-1}g_i^T(x_i)\\nabla V_i^{(p+1)}(x_i)$。\n\n第四步，说明初始容许策略的必要性。根据定义 1，若 $\\mu_i^{(0)}$ 不属于容许策略集 $\\Psi_i(\\Omega_i)$，例如无法镇定孤立子系统方程 4，则对应的无限时域积分代价方程 7 可能发散为无穷大，从而策略评估方程 25 无法得到有限正定解 $V_i^{(1)}(x_i)$，后续策略改进也失去稳定性保证。只有在所有子系统均从初始容许策略 $\\mu_i^{(0)}\\in\\Psi_i(\\Omega_i)$ 出发时，才能由定理 2 递推保证任意迭代步均有 $\\mu_i^{(p)}\\in\\Psi_i(\\Omega_i)$，确保在线实现全过程闭环稳定并单调逼近最优解。",
+      "keyTakeaway": "在线策略迭代通过固定策略将二次非线性 HJB 方程转化为关于代价梯度的线性 Lyapunov 方程序列，其理论前提是各子系统均从容许控制策略出发。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Online Policy Iteration Algorithm",
+        "verbatimQuote": "Here, the online policy iteration algorithm is introduced to solve the HJB equations. The policy iteration algorithm con- sists of policy evaluation based on (8) and policy improvement based on (12), as shown in [22]. Speciﬁcally, its iteration procedure can be described as follows. Step 1: Choose a small positive number ϵ. Let p = 0 and V (0) i (xi) = 0, where i = 1, 2, . . . , N. Then, start with N initial admissible control policies μ(0) 1 (x1), μ(0) 2 (x2), . . . , μ(0) N (xN).",
+        "highlightAnchors": [
+          "online policy iteration algorithm is introduced",
+          "policy evaluation based on",
+          "initial admissible control policies"
+        ],
+        "highlightKeywords": [
+          "policy evaluation based on (8)",
+          "policy improvement based on (12)",
+          "initial admissible control policies"
+        ],
+        "image": "evidence/P09/P09-Q08.webp",
+        "fullPageImage": "pages/P09/p05.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P09-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "基于论文第 4.B 节方程 29 至方程 42，从单层神经网络的代价函数表示出发，完整推导：第一，近似 Hamilton 残差 $e_{ci}$ 与理想逼近残差 $e_{cHi}$ 的精确表达式；第二，基于最速下降法的评价网络权值更新律方程 36 及其显式梯度展开；第三，权值估计误差 $\\tilde{\\omega}_{ci}=\\omega_{ci}-\\hat{\\omega}_{ci}$ 满足的代数关系方程 39 与误差微分方程 40；第四，持续激励条件与上界假设方程 38 的含义，以及单评价网络直接导出的近似分散控制律。",
+      "answer": "1. 近似残差为 $e_{ci}=Q_i^2(x_i)+\\mu_i^T R_i\\mu_i+\\hat{\\omega}_{ci}^T\\delta_i$，理想残差为 $e_{cHi}=Q_i^2(x_i)+\\mu_i^T R_i\\mu_i+\\omega_{ci}^T\\delta_i=-(\\nabla\\varepsilon_{ci}(x_i))^T\\dot{x}_i$，其中 $\\delta_i=\\nabla\\sigma_{ci}(x_i)\\dot{x}_i$。2. 对目标函数 $E_{ci}=\\frac{1}{2}e_{ci}^T e_{ci}$ 施用最速下降法得 $\\dot{\\hat{\\omega}}_{ci}=-\\alpha_{ci}\\frac{\\partial E_{ci}}{\\partial\\hat{\\omega}_{ci}}=-\\alpha_{ci}e_{ci}\\delta_i$，其中 $\\alpha_{ci}>0$。3. 两残差相减得 $e_{cHi}-e_{ci}=\\tilde{\\omega}_{ci}^T\\delta_i$，进而推出权值误差动力学 $\\dot{\\tilde{\\omega}}_{ci}=-\\dot{\\hat{\\omega}}_{ci}=\\alpha_{ci}(e_{cHi}-\\tilde{\\omega}_{ci}^T\\delta_i)\\delta_i$。4. 信号 $\\delta_i$ 同时受有界性假设 $\\|\\delta_i\\|\\le\\delta_{Mi}$ 与持续激励下界 $\\|\\delta_i\\|\\ge\\delta_{mi}>0$ 约束，后者通过向孤立子系统加入探测噪声实现；单评价网络直接导出局部近似最优策略 $\\hat{\\mu}_i(x_i)=-\\frac{1}{2}R_i^{-1}g_i^T(x_i)(\\nabla\\sigma_{ci}(x_i))^T\\hat{\\omega}_{ci}$，乘以增益 $\\pi_i$ 即得最终分散控制律 $\\hat{\\bar{u}}_i(x_i)=\\pi_i\\hat{\\mu}_i(x_i)$。",
+      "explanation": "第一步，建立单层评价神经网络表示并导出理想与近似 Hamilton 残差。假定孤立子系统代价函数 $V_i(x_i)$ 连续可微，根据神经网络万能逼近定理，在紧集 $\\Omega_i$ 上可表示为方程 29 与方程 30：\n$$V_i(x_i) = \\omega_{ci}^T\\sigma_{ci}(x_i) + \\varepsilon_{ci}(x_i), \\qquad \\nabla V_i(x_i) = (\\nabla\\sigma_{ci}(x_i))^T\\omega_{ci} + \\nabla\\varepsilon_{ci}(x_i)$$\n其中 $\\omega_{ci}\\in\\mathbb{R}^{l_i}$ 为理想权值向量，$\\sigma_{ci}(x_i)\\in\\mathbb{R}^{l_i}$ 为激活函数向量，$l_i$ 为隐层神经元个数，$\\nabla\\sigma_{ci}(x_i)=\\partial\\sigma_{ci}(x_i)/\\partial x_i\\in\\mathbb{R}^{l_i\\times n_i}$，$\\varepsilon_{ci}(x_i)$ 与 $\\nabla\\varepsilon_{ci}(x_i)\\in\\mathbb{R}^{n_i}$ 为逼近误差及其梯度。论文假设 $\\omega_{ci}$、$\\nabla\\sigma_{ci}(x_i)$、$\\varepsilon_{ci}(x_i)$ 与 $\\nabla\\varepsilon_{ci}(x_i)$ 在紧集 $\\Omega_i$ 上均有界，且当 $l_i\\to\\infty$ 时 $\\varepsilon_{ci}(x_i)\\to 0$、$\\nabla\\varepsilon_{ci}(x_i)\\to 0$。\n\n将方程 30 代入非线性 Lyapunov 方程 8，利用 $(\\nabla V_i)^T\\dot{x}_i = (\\omega_{ci}^T\\nabla\\sigma_{ci}(x_i)+(\\nabla\\varepsilon_{ci}(x_i))^T)\\dot{x}_i$，得方程 31：\n$$0 = Q_i^2(x_i) + \\mu_i^T R_i\\mu_i + \\bigl(\\omega_{ci}^T\\nabla\\sigma_{ci}(x_i) + (\\nabla\\varepsilon_{ci}(x_i))^T\\bigr)\\dot{x}_i.$$\n记回归特征向量 $\\delta_i = \\nabla\\sigma_{ci}(x_i)\\dot{x}_i\\in\\mathbb{R}^{l_i}$。将逼近误差梯度项移至等号右侧，即得理想权值对应的 Hamilton 残差方程 37：\n$$H_i(x_i,\\mu_i,\\omega_{ci}) = Q_i^2(x_i) + \\mu_i^T R_i\\mu_i + \\omega_{ci}^T\\delta_i = e_{cHi}, \\qquad e_{cHi} = -(\\nabla\\varepsilon_{ci}(x_i))^T\\dot{x}_i.$$\n由于理想权值 $\\omega_{ci}$ 未知，构造 $N$ 个评价网络 $\\hat{V}_i(x_i)=\\hat{\\omega}_{ci}^T\\sigma_{ci}(x_i)$ 与 $\\nabla\\hat{V}_i(x_i)=(\\nabla\\sigma_{ci}(x_i))^T\\hat{\\omega}_{ci}$，要求 $\\sigma_{ci}(x_i)$ 满足 $x_i\\ne 0$ 时 $\\hat{V}_i(x_i)>0$ 且 $\\hat{V}_i(0)=0$。代入 Hamilton 函数得近似残差方程 34：\n$$H_i(x_i,\\mu_i,\\hat{\\omega}_{ci}) = Q_i^2(x_i) + \\mu_i^T R_i\\mu_i + \\hat{\\omega}_{ci}^T\\delta_i = e_{ci}.$$\n\n第二步，推导最速下降权值更新律。定义标量二次目标函数方程 35：$E_{ci} = \\frac{1}{2}e_{ci}^T e_{ci} = \\frac{1}{2}e_{ci}^2$。由链式求导法则计算关于 $\\hat{\\omega}_{ci}$ 的梯度：\n$$\\frac{\\partial E_{ci}}{\\partial \\hat{\\omega}_{ci}} = e_{ci}\\frac{\\partial e_{ci}}{\\partial \\hat{\\omega}_{ci}} = e_{ci}\\nabla\\sigma_{ci}(x_i)\\dot{x}_i = e_{ci}\\delta_i.$$\n因此，标准最速下降更新律方程 36 展开为：\n$$\\dot{\\hat{\\omega}}_{ci} = -\\alpha_{ci}\\frac{\\partial E_{ci}}{\\partial \\hat{\\omega}_{ci}} = -\\alpha_{ci}e_{ci}\\delta_i, \\quad \\alpha_{ci} > 0.$$\n\n第三步，推导权值估计误差动力学。定义权值估计误差 $\\tilde{\\omega}_{ci} = \\omega_{ci} - \\hat{\\omega}_{ci}$。用方程 37 减去方程 34，公共项 $Q_i^2(x_i)+\\mu_i^T R_i\\mu_i$ 完全抵消，得到方程 39：\n$$e_{cHi} - e_{ci} = (\\omega_{ci} - \\hat{\\omega}_{ci})^T\\delta_i = \\tilde{\\omega}_{ci}^T\\delta_i$$\n亦即 $e_{ci} = e_{cHi} - \\tilde{\\omega}_{ci}^T\\delta_i$。因理想权值 $\\omega_{ci}$ 为常向量，对 $\\tilde{\\omega}_{ci}$ 求时间导数并代入更新律得方程 40：\n$$\\dot{\\tilde{\\omega}}_{ci} = -\\dot{\\hat{\\omega}}_{ci} = \\alpha_{ci}e_{ci}\\delta_i = \\alpha_{ci}\\bigl(e_{cHi} - \\tilde{\\omega}_{ci}^T\\delta_i\\bigr)\\delta_i, \\quad i = 1,2,\\dots,N.$$\n\n第四步，阐明信号激励条件与单评价网络分散控制律。论文在方程 38 中假设存在正常数 $\\delta_{Mi}$ 使 $\\|\\delta_i\\|\\le\\delta_{Mi}$，用于刻画梯度激励信号的上界；同时为确保评价网络权值能够充分辨识，要求满足持续激励条件 $\\|\\delta_i\\|\\ge\\delta_{mi}>0$，工程实现上通过向各孤立子系统注入探测噪声予以满足。最后，将 $\\nabla\\hat{V}_i(x_i)=(\\nabla\\sigma_{ci}(x_i))^T\\hat{\\omega}_{ci}$ 直接代入闭式策略改进公式，即得近似局部最优控制律方程 42：\n$$\\hat{\\mu}_i(x_i) = -\\frac{1}{2}R_i^{-1}g_i^T(x_i)(\\nabla\\sigma_{ci}(x_i))^T\\hat{\\omega}_{ci}$$\n将其按注 4 乘以反馈增益系数 $\\pi_i$，即构成作用于整体互联系统的最终分散控制律 $\\hat{\\bar{u}}_i(x_i)=\\pi_i\\hat{\\mu}_i(x_i)$。",
+      "keyTakeaway": "残差相减给出精确线性关系 $e_{cHi}-e_{ci}=\\tilde{\\omega}_{ci}^T\\delta_i$，从而建立误差动力学方程 40；单评价网络权值 $\\hat{\\omega}_{ci}$ 直接决定近似控制律方程 42 与最终分散控制律 $\\pi_i\\hat{\\mu}_i(x_i)$。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-B · Equations (39)-(40) and PE Condition",
+        "verbatimQuote": "Therefore, the dynamics of the weight estimation errors can be given as follows: ˙˜ωci = αci(ecHi −˜ωT ciδi)δi, i = 1, 2, . . . , N. (40) Incidentally, the persistency of excitation condition is required to tune the ith critic network to guarantee that ∥δi∥ ≥ δmi, where δmi, i = 1, 2, . . . , N, are positive constants. Thus, a set of probing noises will be added to the isolated subsystems to satisfy the condition in practice.",
+        "highlightAnchors": [
+          "dynamics of the weight estimation errors",
+          "persistency of excitation condition is required",
+          "probing noises will be added to"
+        ],
+        "highlightKeywords": [
+          "dynamics of the weight estimation errors",
+          "persistency of excitation condition",
+          "probing noises"
+        ],
+        "image": "evidence/P09/P09-Q09.webp",
+        "fullPageImage": "pages/P09/p06.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P09-Q10",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "根据引理 1 与注 2 对孤立子系统反馈增益缩放控制律 $\\bar{u}_i(x_i)=\\pi_i u_i^*(x_i)$ 的分析，下列关于闭环渐近稳定性、最优性与增益裕度的结论中，正确的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "只有当 $\\pi_i\\ge 1$ 时各孤立闭环子系统才渐近稳定，且对任意 $\\pi_i\\ge 1$ 反馈控制律均保持最优性。"
+        },
+        {
+          "key": "B",
+          "text": "只要 $\\pi_i>0$ 各孤立闭环子系统即渐近稳定，表明最优控制律具有 $(0,+\\infty)$ 的增益裕度。"
+        },
+        {
+          "key": "C",
+          "text": "对所有满足 $\\pi_i\\ge 1/2$ 的反馈增益，各孤立闭环子系统均保持渐近稳定，体现出最优调节器具有无限增益裕度的鲁棒特性，但仅在 $\\pi_i=1$ 时该控制律是最优的。"
+        },
+        {
+          "key": "D",
+          "text": "增益系数 $\\pi_i$ 必须满足 $1/2\\le\\pi_i\\le 2$，否则闭环导数 $\\dot{J}_i^*(x_i)$ 将因二次项变号而失去负定性。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "由第 4 页引理 1 的证明方程 16 可得 $\\dot{J}_i^*(x_i)=-Q_i^2(x_i)-\\frac{1}{2}(\\pi_i-\\frac{1}{2})\\|R_i^{-1/2}g_i^T(x_i)\\nabla J_i^*(x_i)\\|^2$。由于 $Q_i(x_i)$ 正定，只要 $\\pi_i\\ge 1/2$，第二项非正，故对所有 $x_i\\ne 0$ 严格有 $\\dot{J}_i^*(x_i)<0$，保证 $N$ 个闭环孤立子系统渐近稳定。注 2 进一步指出，尽管任意 $\\pi_i\\ge 1/2$ 均可保证渐近稳定，但仅当 $\\pi_i=1$ 时控制律才最小化代价函数方程 5 并达到最优；这一特性与文献 47 至 49 中非线性最优调节器具有无限增益裕度 $[1/2,+\\infty)$ 的鲁棒结论一致。选项 A、B 错判下限或最优区间，选项 D 错加了并不存在的上界 $\\pi_i\\le 2$。",
+      "keyTakeaway": "孤立子系统最优控制律的增益裕度为 $[1/2,+\\infty)$，即 $\\pi_i\\ge 1/2$ 均保证渐近稳定，而最优性仅在 $\\pi_i=1$ 处成立。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · Remark 2",
+        "verbatimQuote": "Remark 2: Lemma 1 reveals that any feedback controls ¯ui(xi), i = 1, 2, . . . , N, can ensure the asymptotic stability of the closed-loop isolated subsystems as long as πi ≥1/2, i = 1, 2, . . . , N. However, only when πi = 1, i = 1, 2, . . . , N, the feedback controls are optimal. In fact, similar results have been given in [47]–[49], showing that the optimal controls u∗ i (xi), i = 1, 2, . . . , N, are robust in the sense that they have inﬁnite gain margins.",
+        "highlightAnchors": [
+          "ensure the asymptotic stability of the",
+          "the feedback controls are optimal",
+          "robust in the sense that they"
+        ],
+        "highlightKeywords": [
+          "asymptotic stability of the closed-loop isolated subsystems",
+          "feedback controls are optimal",
+          "inﬁnite gain margins"
+        ],
+        "image": "evidence/P09/P09-Q10.webp",
+        "fullPageImage": "pages/P09/p04.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P09-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 2,
+      "stem": "在注 4 中，当实际实施的控制律由理想策略 $\\bar{u}_i(x_i)=\\pi_i u_i^*(x_i)$ 替换为基于评价网络近似策略的分散控制对 $(\\hat{\\bar{u}}_1(x_1),\\dots,\\hat{\\bar{u}}_N(x_N))$ 且 $\\hat{\\bar{u}}_i(x_i)=\\pi_i\\hat{\\mu}_i(x_i)$ 时，整体闭环互联系统的稳定性结论及原因分别是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "整体闭环系统仍严格保持全局渐近稳定，因为评价网络权值收敛后所有逼近误差自动抵消为 0。"
+        },
+        {
+          "key": "B",
+          "text": "整体闭环系统仅在局部线性化邻域内保持 Lyapunov 意义下稳定，因为 $\\hat{V}_i(x_i)$ 无法充当 Lyapunov 函数。"
+        },
+        {
+          "key": "C",
+          "text": "整体闭环系统实现有限时间稳定，因为放大增益 $\\pi_i$ 引入了关于状态范数的分数次幂负定项。"
+        },
+        {
+          "key": "D",
+          "text": "整体闭环系统状态轨迹达到一致最终有界，原因在于激活函数选取保证了 $\\hat{V}_i(x_i)$ 仍是 Lyapunov 函数，但组合导数变为 $\\dot{L}(x)\\le -\\xi^T\\mathscr{A}\\xi+\\Sigma_e$，其中 $\\Sigma_e$ 表示逼近误差之和。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "论文第 7 页注 4 分析了近似分散控制对 $(\\hat{\\bar{u}}_1(x_1),\\dots,\\hat{\\bar{u}}_N(x_N))$ 的实际闭环性质。由于第 6 页方程 32 下方选取的激活函数 $\\sigma_{ci}(x_i)$ 保证 $\\hat{V}_i(x_i)>0$ 对 $x_i\\ne 0$ 成立且 $\\hat{V}_i(0)=0$，因此近似最优代价函数 $\\hat{V}_i(x_i)$ 同样构成有效的 Lyapunov 函数。仿照定理 1 的推导过程，可得组合 Lyapunov 函数时间导数满足 $\\dot{L}(x)\\le -\\xi^T\\mathscr{A}\\xi+\\Sigma_e$，其中 $\\Sigma_e$ 为神经网络逼近误差引起的残差总和。当 $\\xi^T\\mathscr{A}\\xi>\\Sigma_e$ 时 $\\dot{L}(x)<0$，故闭环互联系统的状态轨迹由理想情况下的渐近稳定转为一致最终有界。选项 A 忽略残差 $\\Sigma_e$，选项 B 违背 $\\hat{V}_i$ 为 Lyapunov 函数的事实，选项 C 虚构了有限时间收敛结论。",
+      "keyTakeaway": "神经网络逼近误差之和 $\\Sigma_e$ 进入组合 Lyapunov 导数上界 $\\dot{L}(x)\\le -\\xi^T\\mathscr{A}\\xi+\\Sigma_e$，使实际闭环互联系统由理想渐近稳定转化为一致最终有界。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-C · Remark 4",
+        "verbatimQuote": "Hence, we can conclude that based on the approximate optimal control policies ˆμi(xi), i = 1, 2, . . . , N, the developed control pair (ˆ¯u1(x1), ˆ¯u2(x2), . . . , ˆ¯uN(xN)) can ensure the UUB of the state trajectories of the closed-loop interconnected system. It is in this sense that we accomplish the design of the decentralized control scheme by adopting the learning optimal control approach based on online policy iteration algorithm.",
+        "highlightAnchors": [
+          "based on the approximate optimal control",
+          "ensure the UUB of the state trajectories",
+          "design of the decentralized control scheme"
+        ],
+        "highlightKeywords": [
+          "approximate optimal control policies",
+          "ensure the UUB of the state trajectories"
+        ],
+        "image": "evidence/P09/P09-Q11.webp",
+        "fullPageImage": "pages/P09/p07.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P09-Q12",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "陈述并完整证明论文第 3.B 节的引理 1：针对孤立子系统方程 4，证明在比例反馈增益控制律 $\\bar{u}_i(x_i)=\\pi_i u_i^*(x_i)=-\\frac{1}{2}\\pi_i R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i)$ 作用下，只要 $\\pi_i\\ge 1/2$，全部 $N$ 个闭环孤立子系统均渐近稳定。请完整写出正定性检验、加减配项技巧、HJB 方程 13 的代换步骤以及负定性结论。",
+      "answer": "取孤立子系统最优代价函数 $J_i^*(x_i)$ 为 Lyapunov 函数，由方程 10 知其正定且 $J_i^*(0)=0$。沿闭环孤立子系统求导并加减 $\\frac{1}{2}(\\nabla J_i^*)^T g_i u_i^*$，代入最优策略方程 12 与 HJB 方程 13，最终推导出精确恒等式 $\\dot{J}_i^*(x_i)=-Q_i^2(x_i)-\\frac{1}{2}(\\pi_i-\\frac{1}{2})\\|R_i^{-1/2}g_i^T(x_i)\\nabla J_i^*(x_i)\\|^2$。由于 $Q_i(x_i)$ 正定，对任意 $\\pi_i\\ge 1/2$ 与 $x_i\\ne 0$ 均严格满足 $\\dot{J}_i^*(x_i)<0$，由 Lyapunov 局部稳定理论证毕闭环孤立子系统渐近稳定。",
+      "explanation": "第一步，陈述引理 1。考虑 $N$ 个孤立子系统方程 4：$\\dot{x}_i(t)=f_i(x_i(t))+g_i(x_i(t))u_i(x_i(t))$。采用反馈控制律方程 14：\n$$\\bar{u}_i(x_i) = \\pi_i u_i^*(x_i) = -\\frac{1}{2}\\pi_i R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i), \\quad i=1,2,\\dots,N$$\n则对所有满足 $\\pi_i\\ge 1/2$ 的常数，全部 $N$ 个闭环孤立子系统均渐近稳定。\n\n第二步，验证 $J_i^*(x_i)$ 为正定 Lyapunov 候选函数。依据最优代价函数定义方程 10：\n$$J_i^*(x_{i0}) = \\min_{\\mu_i\\in\\Psi_i(\\Omega_i)}\\int_0^\\infty \\bigl(Q_i^2(x_i(\\tau)) + \\mu_i^T(x_i(\\tau))R_i\\mu_i(x_i(\\tau))\\bigr)\\mathrm{d}\\tau.$$\n因为 $Q_i(x_i)$ 是正定函数且 $R_i$ 对称正定，对任意满足 $x_i\\ne 0$ 的初始状态积分核严格大于 0，从而 $J_i^*(x_i)>0$；当 $x_i=0$ 时，由假设 1 至假设 3 知平衡态轨迹恒为 0 且控制输入为 0，故 $J_i^*(0)=0$。因此 $J_i^*(x_i)$ 对所有 $i=1,\\dots,N$ 均为正定函数。\n\n第三步，计算 $J_i^*(x_i)$ 沿闭环孤立子系统轨迹的时间导数并完成配项代换。根据链式法则得方程 15：\n$$\\dot{J}_i^*(x_i) = (\\nabla J_i^*(x_i))^T\\dot{x}_i = (\\nabla J_i^*(x_i))^T\\bigl(f_i(x_i) + g_i(x_i)\\bar{u}_i(x_i)\\bigr).$$\n在方程 15 右端同时加上并减去 $\\frac{1}{2}(\\nabla J_i^*(x_i))^T g_i(x_i)u_i^*(x_i)$，并结合方程 12 与方程 14 中 $\\bar{u}_i(x_i)=\\pi_i u_i^*(x_i)$ 与 $u_i^*(x_i)=-\\frac{1}{2}R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i)$ 进行整理：\n$$\\begin{aligned}\n\\dot{J}_i^*(x_i) &= (\\nabla J_i^*(x_i))^T f_i(x_i) + \\frac{1}{2}(\\nabla J_i^*(x_i))^T g_i(x_i)u_i^*(x_i) + \\left(\\pi_i - \\frac{1}{2}\\right)(\\nabla J_i^*(x_i))^T g_i(x_i)u_i^*(x_i) \\\\\n&= (\\nabla J_i^*(x_i))^T f_i(x_i) - \\frac{1}{4}(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i) \\\\\n&\\quad - \\frac{1}{2}\\left(\\pi_i - \\frac{1}{2}\\right)(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i).\n\\end{aligned}$$\n根据 HJB 方程 13，有\n$$(\\nabla J_i^*(x_i))^T f_i(x_i) - \\frac{1}{4}(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1}g_i^T(x_i)\\nabla J_i^*(x_i) = -Q_i^2(x_i).$$\n同时利用 $R_i^{-1}=R_i^{-1/2}R_i^{-1/2}$ 且 $R_i^{-1/2}$ 对称，二次型 $(\\nabla J_i^*)^T g_i R_i^{-1}g_i^T\\nabla J_i^*$ 等于 $\\|R_i^{-1/2}g_i^T(x_i)\\nabla J_i^*(x_i)\\|^2$。代入后得到方程 16：\n$$\\dot{J}_i^*(x_i) = -Q_i^2(x_i) - \\frac{1}{2}\\left(\\pi_i - \\frac{1}{2}\\right)\\bigl\\|R_i^{-1/2}g_i^T(x_i)\\nabla J_i^*(x_i)\\bigr\\|^2.$$\n\n第四步，得出渐近稳定性结论。由于 $Q_i(x_i)$ 为正定函数，对任意 $x_i\\ne 0$ 有 $-Q_i^2(x_i)<0$；当 $\\pi_i\\ge 1/2$ 时，$-\\frac{1}{2}(\\pi_i-\\frac{1}{2})\\|R_i^{-1/2}g_i^T(x_i)\\nabla J_i^*(x_i)\\|^2\\le 0$。故对所有 $\\pi_i\\ge 1/2$ 及 $x_i\\ne 0$，严格成立 $\\dot{J}_i^*(x_i)<0$。满足 Lyapunov 局部稳定理论全部条件，因此全部 $N$ 个闭环孤立子系统渐近稳定。",
+      "keyTakeaway": "加减 $\\frac{1}{2}(\\nabla J_i^*)^T g_i u_i^*$ 恰好拼出 HJB 方程 13 中的 $-\\frac{1}{4}$ 二次梯度项，并留下额外耗散项 $-\\frac{1}{2}(\\pi_i-\\frac{1}{2})\\|R_i^{-1/2}g_i^T\\nabla J_i^*\\|^2$，这正是后续压制互联项的核心来源。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · Lemma 1 Proof",
+        "verbatimQuote": "Proof: The lemma can be proved by showing J ∗ i (xi), i = 1, 2, . . . , N, are Lyapunov functions. First of all, in light of (10), we can ﬁnd that J ∗ i (xi) > 0 for any xi̸ = 0 and J ∗ i (xi) = 0 when xi = 0, which implies that J ∗ i (xi), i = 1, 2, . . . , N, are positive deﬁnite functions. Next, the derivatives of J ∗ i (xi), i = 1, 2, . . . , N, along the correspond- ing trajectories of the closed-loop isolated subsystems are given by",
+        "highlightAnchors": [
+          "The lemma can be proved by showing",
+          "trajectories of the closed-loop isolated subsystems"
+        ],
+        "highlightKeywords": [
+          "are Lyapunov functions",
+          "positive deﬁnite functions"
+        ],
+        "image": "evidence/P09/P09-Q12.webp",
+        "fullPageImage": "pages/P09/p04.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P09-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "陈述并完整证明论文的主定理即定理 1：证明对于连续时间非线性互联大系统方程 1，存在 $N$ 个正数 $\\pi_1^*,\\dots,\\pi_N^*$，使得当 $\\pi_i\\ge\\pi_i^*$ 对全部 $i=1,\\dots,N$ 成立时，由方程 14 给出的分散控制对 $(\\bar{u}_1(x_1),\\dots,\\bar{u}_N(x_N))$ 保证闭环互联系统渐近稳定。要求完整展示组合 Lyapunov 函数构造方程 17、沿互联轨迹求导与互联项放缩方程 18 至方程 19、分块矩阵 $\\mathscr{A}$ 与 $2N$ 维向量 $\\xi$ 的定义方程 20 至方程 24，并借由 Schur 补严格说明为何存在充分大的 $\\pi_i^*$ 使 $\\mathscr{A}$ 正定。",
+      "answer": "取加权组合 Lyapunov 函数 $L(x)=\\sum_{i=1}^N\\theta_i J_i^*(x_i)$ 且 $\\theta_i>0$。沿互联系统方程 1 求导，结合引理 1 的方程 16、匹配互联改写 $g_i\\bar{Z}_i=g_i R_i^{-1/2}Z_i$、Cauchy-Schwarz 不等式、统一界方程 3 与代价支配条件方程 6，推导出紧致二次型上界 $\\dot{L}(x)\\le -\\xi^T\\mathscr{A}\\xi$，其中 $\\mathscr{A}=\\begin{bmatrix}\\Theta & -\\frac{1}{2}\\Lambda^T\\Theta \\\\ -\\frac{1}{2}\\Theta\\Lambda & \\Theta\\Pi\\end{bmatrix}$。因 $\\Theta\\succ 0$，由 Schur 补定理知 $\\mathscr{A}\\succ 0$ 当且仅当 $\\Theta\\Pi-\\frac{1}{4}\\Theta\\Lambda\\Theta^{-1}\\Lambda^T\\Theta\\succ 0$，而 $\\Pi$ 的对角元 $\\frac{1}{2}(\\pi_i-\\frac{1}{2})$ 随 $\\pi_i$ 单调无界增长，故必然存在 $\\pi_i^*>0$ 使所有 $\\pi_i\\ge\\pi_i^*$ 均保证 $\\mathscr{A}\\succ 0$，从而 $\\dot{L}(x)<0$，整体闭环互联系统渐近稳定。",
+      "explanation": "第一步，构造组合 Lyapunov 函数。由引理 1 知每个孤立子系统的最优代价函数 $J_i^*(x_i)$ 均为正定 Lyapunov 函数且 $J_i^*(0)=0$。任取 $N$ 个正常数 $\\theta_1,\\theta_2,\\dots,\\theta_N>0$，构造方程 17 所示组合 Lyapunov 函数：\n$$L(x) = \\sum_{i=1}^{N} \\theta_i J_i^*(x_i).$$\n显然对任意满足 $x\\ne 0$ 的整体状态有 $L(x)>0$，且 $L(0)=0$。\n\n第二步，计算 $L(x)$ 沿闭环互联系统方程 1 轨迹的时间导数。利用链式法则得方程 18：\n$$\\dot{L}(x) = \\sum_{i=1}^{N}\\theta_i \\dot{J}_i^*(x_i) = \\sum_{i=1}^{N}\\theta_i\\Bigl((\\nabla J_i^*(x_i))^T\\bigl(f_i(x_i)+g_i(x_i)\\bar{u}_i(x_i)\\bigr) + (\\nabla J_i^*(x_i))^T g_i(x_i)\\bar{Z}_i(x)\\Bigr).$$\n对括号内第一项直接代入引理 1 的恒等式方程 16；对第二项利用 $Z_i(x)=R_i^{1/2}\\bar{Z}_i(x)$，重写为 $(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1/2}Z_i(x)$，并施用 Cauchy-Schwarz 不等式：\n$$(\\nabla J_i^*(x_i))^T g_i(x_i)\\bar{Z}_i(x) \\le \\bigl\\|(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1/2}\\bigr\\|\\|Z_i(x)\\|.$$\n注意到向量转置不改变欧氏范数，即 $\\|R_i^{-1/2}g_i^T(x_i)\\nabla J_i^*(x_i)\\|=\\|(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1/2}\\|$。进一步将互联上界方程 3 $\\|Z_i(x)\\|\\le\\sum_{j=1}^N\\lambda_{ij}h_j(x_j)$ 与正定支配条件方程 6 $h_j(x_j)\\le Q_j(x_j)$ 依次代入，得到方程 19：\n$$\\begin{aligned}\n\\dot{L}(x) &\\le -\\sum_{i=1}^{N}\\theta_i\\left(Q_i^2(x_i) + \\frac{1}{2}\\left(\\pi_i-\\frac{1}{2}\\right)\\bigl\\|R_i^{-1/2}g_i^T(x_i)\\nabla J_i^*(x_i)\\bigr\\|^2 - \\bigl\\|(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1/2}\\bigr\\|\\|Z_i(x)\\|\\right) \\\\\n&\\le -\\sum_{i=1}^{N}\\theta_i\\left(Q_i^2(x_i) + \\frac{1}{2}\\left(\\pi_i-\\frac{1}{2}\\right)\\bigl\\|(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1/2}\\bigr\\|^2 - \\bigl\\|(\\nabla J_i^*(x_i))^T g_i(x_i)R_i^{-1/2}\\bigr\\|\\sum_{j=1}^{N}\\lambda_{ij}Q_j(x_j)\\right).\n\\end{aligned}$$\n\n第三步，化为紧致分块矩阵二次型方程 24。按方程 20 至方程 23 引入三个 $N\\times N$ 矩阵与一个 $2N$ 维向量：\n$$\\Theta = \\operatorname{diag}\\{\\theta_1,\\theta_2,\\dots,\\theta_N\\}, \\qquad \\Lambda = \\begin{bmatrix}\\lambda_{11} & \\lambda_{12} & \\cdots & \\lambda_{1N} \\\\ \\lambda_{21} & \\lambda_{22} & \\cdots & \\lambda_{2N} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ \\lambda_{N1} & \\lambda_{N2} & \\cdots & \\lambda_{NN}\\end{bmatrix}$$\n$$\\Pi = \\operatorname{diag}\\left\\{\\frac{1}{2}\\left(\\pi_1-\\frac{1}{2}\\right),\\frac{1}{2}\\left(\\pi_2-\\frac{1}{2}\\right),\\dots,\\frac{1}{2}\\left(\\pi_N-\\frac{1}{2}\\right)\\right\\}$$\n$$\\xi = \\begin{bmatrix}Q_1(x_1) & \\cdots & Q_N(x_N) & \\bigl\\|(\\nabla J_1^*(x_1))^T g_1(x_1)R_1^{-1/2}\\bigr\\| & \\cdots & \\bigl\\|(\\nabla J_N^*(x_N))^T g_N(x_N)R_N^{-1/2}\\bigr\\|\\end{bmatrix}^T.$$\n记 $\\xi=[q^T,\\eta^T]^T$，其中 $q_i=Q_i(x_i)$，$\\eta_i=\\|(\\nabla J_i^*)^T g_i R_i^{-1/2}\\|$。逐项核对二次型展开：\n1. 左上块给出 $q^T\\Theta q=\\sum_{i=1}^N\\theta_i Q_i^2(x_i)$；\n2. 右下块给出 $\\eta^T\\Theta\\Pi\\eta=\\sum_{i=1}^N\\theta_i\\frac{1}{2}(\\pi_i-\\frac{1}{2})\\eta_i^2$；\n3. 交叉块合并给出 $-\\frac{1}{2}q^T\\Lambda^T\\Theta\\eta-\\frac{1}{2}\\eta^T\\Theta\\Lambda q=-\\eta^T\\Theta\\Lambda q=-\\sum_{i=1}^N\\theta_i\\eta_i\\sum_{j=1}^N\\lambda_{ij}Q_j(x_j)$。\n因此方程 19 严格等价于紧致形式方程 24：\n$$\\dot{L}(x) \\le -\\xi^T\\begin{bmatrix}\\Theta & -\\frac{1}{2}\\Lambda^T\\Theta \\\\ -\\frac{1}{2}\\Theta\\Lambda & \\Theta\\Pi\\end{bmatrix}\\xi \\triangleq -\\xi^T\\mathscr{A}\\xi.$$\n\n第四步，通过 Schur 补证明存在 $\\pi_i^*>0$ 使 $\\mathscr{A}\\succ 0$ 并完成渐近稳定证明。矩阵 $\\mathscr{A}$ 是实对称矩阵，且左上对角块 $\\Theta\\succ 0$。由对称矩阵的 Schur 补正定充要条件，$\\mathscr{A}\\succ 0$ 当且仅当如下 Schur 补正定：\n$$S = \\Theta\\Pi - \\left(-\\frac{1}{2}\\Theta\\Lambda\\right)\\Theta^{-1}\\left(-\\frac{1}{2}\\Lambda^T\\Theta\\right) = \\Theta\\Pi - \\frac{1}{4}\\Theta\\Lambda\\Theta^{-1}\\Lambda^T\\Theta \\succ 0.$$\n左乘 $\\Theta^{-1/2}$ 并右乘 $\\Theta^{-1/2}$，上式等价于\n$$\\Pi - \\frac{1}{4}\\Theta^{1/2}\\Lambda\\Theta^{-1}\\Lambda^T\\Theta^{1/2} \\succ 0.$$\n矩阵 $M = \\frac{1}{4}\\Theta^{1/2}\\Lambda\\Theta^{-1}\\Lambda^T\\Theta^{1/2}$ 与 $\\pi_i$ 无关且为对称半正定常矩阵，其最大特征值 $\\lambda_{\\max}(M)\\ge 0$ 有限。只要对全部 $i=1,\\dots,N$ 选取 $\\pi_i > \\frac{1}{2} + 2\\lambda_{\\max}(M)$，即存在正阈值 $\\pi_i^*>\\frac{1}{2}+2\\lambda_{\\max}(M)$，则对任意 $\\pi_i\\ge\\pi_i^*$ 均有 $\\Pi - M \\succ 0$，从而 $\\mathscr{A}\\succ 0$。当全局状态 $x\\ne 0$ 时，至少存在一个 $x_i\\ne 0$，由 $Q_i(x_i)$ 正定知 $q\\ne 0$，进而 $\\xi\\ne 0$，因此 $\\dot{L}(x)\\le -\\xi^T\\mathscr{A}\\xi < 0$。根据 Lyapunov 稳定性理论，整体闭环互联系统在分散控制对 $(\\bar{u}_1(x_1),\\dots,\\bar{u}_N(x_N))$ 作用下渐近稳定。",
+      "keyTakeaway": "定理 1 的核心构造是把局部最优增益余量 $\\Pi$ 放进对称分块矩阵 $\\mathscr{A}$ 的右下块，经由 Schur 补条件证明只要 $\\pi_i$ 超过由 $\\Theta,\\Lambda$ 决定的正阈值 $\\pi_i^*$，即可克服一切满足增长界方程 3 的匹配互联扰动。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-B · Theorem 1 Proof",
+        "verbatimQuote": "According to (24), sufﬁciently large πi, i = 1, 2, . . . , N, can be chosen such that the matrix A is positive deﬁnite. That is to say, there exist π∗ i , i = 1, 2, . . . , N, so that any πi ≥π∗ i , i = 1, 2, . . . , N, are large enough to guar- antee the positive deﬁniteness of A . Then, we have ˙L(x) < 0. Therefore, the closed-loop interconnected system is asymptotically stable under the action of the control pair (¯u1(x1), ¯u2(x2), . . . , ¯uN(xN)). The proof is completed.",
+        "highlightAnchors": [
+          "can be chosen such that the matrix",
+          "the closed-loop interconnected system",
+          "is asymptotically stable under the action"
+        ],
+        "highlightKeywords": [
+          "positive deﬁniteness",
+          "asymptotically stable under the action of the control pair"
+        ],
+        "image": "evidence/P09/P09-Q13.webp",
+        "fullPageImage": "pages/P09/p05.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P09-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "陈述并完整证明论文第 4.A 节的定理 2，说明在给定 $N$ 个初始容许控制策略 $\\mu_1^{(0)},\\dots,\\mu_N^{(0)}$ 的前提下，如何由单孤立子系统的策略迭代收敛性质推广得到全部 $N$ 个孤立子系统代价函数 $V_i^{(p)}(x_i)$ 与控制策略 $\\mu_i^{(p)}(x_i)$ 在各自紧集 $\\Omega_i$ 上的一致收敛性，并补充说明单子系统策略迭代保持容许性与单调下降的内在机理。",
+      "answer": "定理 2 指出，给定 $N$ 个初始容许策略 $\\mu_1^{(0)},\\dots,\\mu_N^{(0)}$，按方程 25 至方程 26 迭代当 $p\\to\\infty$ 时有 $V_i^{(p)}(x_i)\\to J_i^*(x_i)$ 且 $\\mu_i^{(p)}(x_i)\\to u_i^*(x_i)$ 对所有 $i=1,\\dots,N$ 成立。证明分两步：对单个孤立子系统 $i$，由文献 41 与 44 知任意 $p\\ge 0$ 保持 $\\mu_i^{(p)}\\in\\Psi_i(\\Omega_i)$，且对任意 $\\zeta>0$ 存在整数 $p_{0i}$ 使所有 $p\\ge p_{0i}$ 同时满足 $\\sup_{x_i\\in\\Omega_i}|V_i^{(p)}(x_i)-J_i^*(x_i)|<\\zeta$ 与 $\\sup_{x_i\\in\\Omega_i}\\|\\mu_i^{(p)}(x_i)-u_i^*(x_i)\\|<\\zeta$；面对 $N$ 个并行孤立子系统，取统一迭代步数阈值 $p_0=\\max\\{p_{01},p_{02},\\dots,p_{0N}\\}$，则对任意 $p\\ge p_0$，方程 27 与方程 28 对全部 $i=1,\\dots,N$ 同时成立，从而证毕多子系统同步一致收敛。",
+      "explanation": "第一步，陈述定理 2。考虑 $N$ 个孤立子系统方程 4，给定 $N$ 个初始容许控制策略 $\\mu_1^{(0)}(x_1),\\mu_2^{(0)}(x_2),\\dots,\\mu_N^{(0)}(x_N)$。利用方程 25 与方程 26 建立的在线策略迭代算法，当迭代步数 $p\\to\\infty$ 时，各子系统代价函数与控制策略均收敛于各自最优解，即\n$$V_i^{(p)}(x_i) \\to J_i^*(x_i), \\qquad \\mu_i^{(p)}(x_i) \\to u_i^*(x_i), \\qquad p \\to \\infty, \\quad i = 1,2,\\dots,N.$$\n\n第二步，分析单个孤立子系统 $i$ 的容许性保持与一致收敛性。从内在机理来看，假设第 $p$ 轮策略 $\\mu_i^{(p)}\\in\\Psi_i(\\Omega_i)$ 容许，则方程 25 存在正定解 $V_i^{(p+1)}(x_i)$。将更新策略 $\\mu_i^{(p+1)}=-\\frac{1}{2}R_i^{-1}g_i^T\\nabla V_i^{(p+1)}$ 作用于孤立子系统方程 4，沿轨迹计算 $V_i^{(p+1)}(x_i)$ 的时间导数并借助方程 25 替换 $(\\nabla V_i^{(p+1)})^T f_i$：\n$$\\begin{aligned}\n\\dot{V}_i^{(p+1)}(x_i) &= (\\nabla V_i^{(p+1)})^T\\bigl(f_i + g_i\\mu_i^{(p+1)}\\bigr) \\\\\n&= -Q_i^2(x_i) - (\\mu_i^{(p)})^T R_i\\mu_i^{(p)} + (\\nabla V_i^{(p+1)})^T g_i\\bigl(\\mu_i^{(p+1)} - \\mu_i^{(p)}\\bigr) \\\\\n&= -Q_i^2(x_i) - (\\mu_i^{(p+1)})^T R_i\\mu_i^{(p+1)} - \\bigl(\\mu_i^{(p+1)} - \\mu_i^{(p)}\\bigr)^T R_i\\bigl(\\mu_i^{(p+1)} - \\mu_i^{(p)}\\bigr) < 0.\n\\end{aligned}$$\n该不等式不仅证明 $\\mu_i^{(p+1)}$ 仍能镇定孤立子系统方程 4 并保持 $\\mu_i^{(p+1)}\\in\\Psi_i(\\Omega_i)$，而且从 0 到 $\\infty$ 积分可知 $J_i^*(x_i)\\le V_i^{(p+2)}(x_i)\\le V_i^{(p+1)}(x_i)$，形成单调不增且有下界的代价函数序列。由此，按照文献 41 与 44 的收敛结论，对给定初始容许策略 $\\mu_i^{(0)}(x_i)$，对一切 $p\\ge 0$ 均有 $\\mu_i^{(p)}(x_i)\\in\\Psi_i(\\Omega_i)$；并且对任意给定精度 $\\zeta > 0$，存在正整数 $p_{0i}$，使得对一切 $p\\ge p_{0i}$ 同时满足一致收敛不等式方程 27 与方程 28：\n$$\\sup_{x_i\\in\\Omega_i}\\bigl|V_i^{(p)}(x_i) - J_i^*(x_i)\\bigr| < \\zeta$$\n$$\\sup_{x_i\\in\\Omega_i}\\bigl\\|\\mu_i^{(p)}(x_i) - u_i^*(x_i)\\bigr\\| < \\zeta.$$\n\n第三步，将收敛结论推广至全部 $N$ 个孤立子系统。当为每个孤立子系统分别赋予初始容许策略 $\\mu_i^{(0)}(x_i)\\in\\Psi_i(\\Omega_i)$ 时，各孤立子系统动态完全解耦，因而对一切 $p\\ge 0$ 与全部 $i=1,2,\\dots,N$ 均保持 $\\mu_i^{(p)}(x_i)\\in\\Psi_i(\\Omega_i)$。针对任意给定 $\\zeta > 0$，令\n$$p_0 = \\max\\{p_{01}, p_{02}, \\dots, p_{0N}\\}.$$\n由于子系统个数 $N$ 有限，最大值 $p_0$ 为有限正整数。对一切 $p\\ge p_0$，自然有 $p\\ge p_{0i}$ 对全部 $i=1,2,\\dots,N$ 成立，从而方程 27 与方程 28 对所有 $N$ 个孤立子系统同步成立。这就证明了在线策略迭代算法在 $\\Omega_i$ 上一致收敛于全部孤立子系统的最优代价函数与最优控制策略。",
+      "keyTakeaway": "策略迭代通过保证每轮新策略仍属容许集 $\\Psi_i(\\Omega_i)$ 且代价序列单调递减而收敛；多子系统情形利用有限个解耦孤立子系统取 $p_0=\\max_i p_{0i}$ 实现同步一致收敛。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · Theorem 2 Proof",
+        "verbatimQuote": "In addition, we denote p0 = max{p01, p02, . . . , p0N}. Thus, we can conclude that for any ζ > 0, there exists an integer p0, such that for any p ≥p0, (27) and (28) are true with i = 1, 2, . . . , N. In other words, the algorithm will converge to the optimal cost functions and optimal control policies of the N isolated subsystems. The proof is completed.",
+        "highlightAnchors": [
+          "we can conclude that for any",
+          "there exists an integer",
+          "optimal cost functions and optimal control policies"
+        ],
+        "highlightKeywords": [
+          "p0 = max{p01, p02, . . . , p0N}",
+          "optimal cost functions and optimal control policies"
+        ],
+        "image": "evidence/P09/P09-Q14.webp",
+        "fullPageImage": "pages/P09/p05.webp",
+        "highlightLines": 36
+      }
+    },
+    {
+      "id": "P09-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "陈述并完整证明论文第 4.C 节的定理 3：针对采用最速下降更新律方程 36 训练的 $N$ 个评价神经网络，构造 Lyapunov 候选函数方程 43，沿权值估计误差动力学方程 40 求导，推导二次放缩不等式方程 45 与一致最终有界判据方程 46；随后分析学习率区间 $0<\\alpha_{ci}<2$ 的作用、逼近残差 $e_{cHi}$ 与神经元数 $l_i$ 对最终有界球半径的影响，并客观辨析论文方程 46 引用 Cauchy-Schwarz 不等式及 $\\delta_{Mi}$ 时与持续激励下界 $\\delta_{mi}$ 之间的严格数学关系。",
+      "answer": "取 Lyapunov 候选函数 $\\mathscr{L}_i(t)=\\frac{1}{\\alpha_{ci}}\\operatorname{tr}(\\tilde{\\omega}_{ci}^T\\tilde{\\omega}_{ci})$。沿误差动力学 $\\dot{\\tilde{\\omega}}_{ci}=\\alpha_{ci}(e_{cHi}-\\tilde{\\omega}_{ci}^T\\delta_i)\\delta_i$ 求导得 $\\dot{\\mathscr{L}}_i(t)=2(\\tilde{\\omega}_{ci}^T\\delta_i)e_{cHi}-2\\|\\tilde{\\omega}_{ci}^T\\delta_i\\|^2$。利用 Young 不等式 $2(\\tilde{\\omega}_{ci}^T\\delta_i)e_{cHi}\\le\\alpha_{ci}\\|\\tilde{\\omega}_{ci}^T\\delta_i\\|^2+\\frac{1}{\\alpha_{ci}}e_{cHi}^2$ 导出方程 45：$\\dot{\\mathscr{L}}_i(t)\\le-(2-\\alpha_{ci})\\|\\tilde{\\omega}_{ci}^T\\delta_i\\|^2+\\frac{1}{\\alpha_{ci}}e_{cHi}^2$。论文依据方程 38 与 Cauchy-Schwarz 给出方程 46：$0<\\alpha_{ci}<2$ 且 $\\|\\tilde{\\omega}_{ci}\\|>\\sqrt{\\frac{e_{cHi}^2}{\\alpha_{ci}(2-\\alpha_{ci})\\delta_{Mi}^2}}$ 时 $\\dot{\\mathscr{L}}_i(t)<0$，由此得权值误差动力学 UUB。其中 $0<\\alpha_{ci}<2$ 决定负定耗散系数 $2-\\alpha_{ci}>0$，$l_i\\to\\infty$ 使 $e_{cHi}\\to 0$ 从而缩小最终误差界；同时从严格放缩角度，$\\|\\tilde{\\omega}_{ci}^T\\delta_i\\|$ 的下界估计实际依赖持续激励条件给出的正下界，而论文方程 46 直接使用了上界常数 $\\delta_{Mi}$。",
+      "explanation": "第一步，陈述定理 3 并选取 Lyapunov 函数。针对 $N$ 个孤立子系统方程 4，评价网络权值更新律取最速下降法方程 36，则评价网络权值估计误差动力学方程 40 一致最终有界。按方程 43 选取 $N$ 个正定二次型 Lyapunov 候选函数：\n$$\\mathscr{L}_i(t) = \\frac{1}{\\alpha_{ci}}\\operatorname{tr}\\bigl(\\tilde{\\omega}_{ci}^T\\tilde{\\omega}_{ci}\\bigr) = \\frac{1}{\\alpha_{ci}}\\|\\tilde{\\omega}_{ci}\\|^2, \\quad i = 1,2,\\dots,N$$\n其中学习率 $\\alpha_{ci}>0$。\n\n第二步，沿权值误差动力学方程 40 求时间导数并导出方程 45。利用迹运算的微分性质以及误差方程 $\\dot{\\tilde{\\omega}}_{ci}=\\alpha_{ci}(e_{cHi}-\\tilde{\\omega}_{ci}^T\\delta_i)\\delta_i$，得方程 44：\n$$\\begin{aligned}\n\\dot{\\mathscr{L}}_i(t) &= \\frac{2}{\\alpha_{ci}}\\operatorname{tr}\\bigl(\\tilde{\\omega}_{ci}^T\\dot{\\tilde{\\omega}}_{ci}\\bigr) \\\\\n&= \\frac{2}{\\alpha_{ci}}\\operatorname{tr}\\Bigl(\\tilde{\\omega}_{ci}^T\\alpha_{ci}\\bigl(e_{cHi} - \\tilde{\\omega}_{ci}^T\\delta_i\\bigr)\\delta_i\\Bigr) \\\\\n&= 2\\bigl(\\tilde{\\omega}_{ci}^T\\delta_i\\bigr)e_{cHi} - 2\\bigl\\|\\tilde{\\omega}_{ci}^T\\delta_i\\bigr\\|^2.\n\\end{aligned}$$\n对交叉项 $2(\\tilde{\\omega}_{ci}^T\\delta_i)e_{cHi}$ 应用带权 Young 不等式 $2ab\\le \\alpha_{ci}a^2+\\frac{1}{\\alpha_{ci}}b^2$，取 $a=\\tilde{\\omega}_{ci}^T\\delta_i$ 与 $b=e_{cHi}$，有\n$$2\\bigl(\\tilde{\\omega}_{ci}^T\\delta_i\\bigr)e_{cHi} \\le \\alpha_{ci}\\bigl\\|\\tilde{\\omega}_{ci}^T\\delta_i\\bigr\\|^2 + \\frac{1}{\\alpha_{ci}}e_{cHi}^2.$$\n代入 $\\dot{\\mathscr{L}}_i(t)$ 表达式即得方程 45：\n$$\\dot{\\mathscr{L}}_i(t) \\le -(2 - \\alpha_{ci})\\bigl\\|\\tilde{\\omega}_{ci}^T\\delta_i\\bigr\\|^2 + \\frac{1}{\\alpha_{ci}}e_{cHi}^2, \\quad i = 1,2,\\dots,N.$$\n\n第三步，给出论文的 UUB 判据方程 46。令方程 45 右端严格小于 0，要求首项系数满足 $2-\\alpha_{ci}>0$ 且 $\\alpha_{ci}>0$，即 $0<\\alpha_{ci}<2$。论文第 7 页随后援引 Cauchy-Schwarz 不等式与有界假设方程 38 $\\|\\delta_i\\|\\le\\delta_{Mi}$，给出方程 46 所列充分条件：\n$$\\begin{cases}\n0 < \\alpha_{ci} < 2 \\\\\n\\|\\tilde{\\omega}_{ci}\\| > \\sqrt{\\dfrac{e_{cHi}^2}{\\alpha_{ci}(2 - \\alpha_{ci})\\delta_{Mi}^2}}\n\\end{cases}$$\n满足该条件时 $\\dot{\\mathscr{L}}_i(t)<0$。依据 Lyapunov 稳定性理论，评价网络权值估计误差 $\\tilde{\\omega}_{ci}$ 的动力学一致最终有界，且其范数 $\\|\\tilde{\\omega}_{ci}\\|$ 保持有界。\n\n第四步，参数机理分析与严格数学辨析。\n1. 学习率范围 $0<\\alpha_{ci}<2$：分母中因子 $\\alpha_{ci}(2-\\alpha_{ci})$ 在 $\\alpha_{ci}=1$ 处取得最大值 1；若 $\\alpha_{ci}\\ge 2$，方程 45 中负定项消失，无法通过该 Lyapunov 放缩保证收敛。仿真中取 $\\alpha_{c1}=\\alpha_{c2}=0.1$ 严格落于 $(0,2)$ 区间内。\n2. 逼近残差 $e_{cHi}$ 与神经元数 $l_i$：因 $e_{cHi}=-(\\nabla\\varepsilon_{ci}(x_i))^T\\dot{x}_i$，当隐层神经元数目 $l_i\\to\\infty$ 时有 $\\nabla\\varepsilon_{ci}(x_i)\\to 0$，从而 $e_{cHi}\\to 0$，权值估计误差的最终有界半径随之趋近于 0。\n3. 关于 Cauchy-Schwarz 放缩方向的严格数学说明：从不等式方向看，Cauchy-Schwarz 给出的是上界 $\\|\\tilde{\\omega}_{ci}^T\\delta_i\\|^2\\le\\|\\tilde{\\omega}_{ci}\\|^2\\|\\delta_i\\|^2\\le\\delta_{Mi}^2\\|\\tilde{\\omega}_{ci}\\|^2$，而欲由方程 45 推出 $-(2-\\alpha_{ci})\\|\\tilde{\\omega}_{ci}^T\\delta_i\\|^2+\\frac{1}{\\alpha_{ci}}e_{cHi}^2<0$，严格意义上需要对 $\\|\\tilde{\\omega}_{ci}^T\\delta_i\\|^2$ 施加正下界估计，这在自适应控制与强化学习中正是依赖第 6 页所述的持续激励条件与正下界 $\\|\\delta_i\\|\\ge\\delta_{mi}>0$ 以及积分窗口内回归矩阵 $\\int_t^{t+T}\\delta_i(\\tau)\\delta_i^T(\\tau)\\mathrm{d}\\tau\\succeq\\beta_i I$ 来实现的。论文方程 46 在此处直接以 $\\delta_{Mi}$ 替代并写成标量范数不等式，理解该细节有助于准确把握持续激励在理论与仿真中的真实作用。",
+      "keyTakeaway": "定理 3 借助 $\\mathscr{L}_i=\\frac{1}{\\alpha_{ci}}\\|\\tilde{\\omega}_{ci}\\|^2$ 与 Young 不等式确立 $0<\\alpha_{ci}<2$ 的学习率约束和方程 46 的 UUB 界，同时持续激励条件是防止 $\\tilde{\\omega}_{ci}^T\\delta_i$ 退化为 0 的核心物理保障。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-C · Theorem 3 and Lyapunov Candidate (43)",
+        "verbatimQuote": "When considering the critic networks, the weight estimation dynamics are UUB as described in the following theorem. Theorem 3: For the N isolated subsystems (4), the weight update laws for tuning the critic networks are given by (36). Then, the dynamics of the weight estimation errors of the critic networks are UUB. Proof: Choose N Lyapunov function candidates described as follows:",
+        "highlightAnchors": [
+          "weight update laws for tuning the critic networks",
+          "weight estimation errors of the critic networks",
+          "Lyapunov function candidates described as follows"
+        ],
+        "highlightKeywords": [
+          "weight estimation errors of the critic networks are UUB",
+          "Lyapunov function candidates"
+        ],
+        "image": "evidence/P09/P09-Q15.webp",
+        "fullPageImage": "pages/P09/p06.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P09-Q16",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 5 节针对两子系统连续时间非线性互联系统方程 47 构造了两个评价神经网络进行在线学习仿真。下列关于仿真超参数设置、激活函数选取以及权值收敛时间的表述中，完全符合论文原始数据的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "两评价网络激活函数为二次多项式向量 $\\sigma_{c1}(x_1)=[x_{11}^2,x_{11}x_{12},x_{12}^2]^T$ 与 $\\sigma_{c2}(x_2)=[x_{21}^2,x_{21}x_{22},x_{22}^2]^T$，初始权值在 $[0,2]$ 随机选取，学习率 $\\alpha_{c1}=\\alpha_{c2}=0.1$，初始状态 $x_{10}=x_{20}=[1,-1]^T$，探测噪声激励下分别在 750 s 和 180 s 后收敛。"
+        },
+        {
+          "key": "B",
+          "text": "两评价网络均采用含 6 个神经元的三次多项式激活函数，学习率设为 $\\alpha_{c1}=\\alpha_{c2}=1.5$，无需探测噪声即可在 40 s 内同时收敛至理想权值。"
+        },
+        {
+          "key": "C",
+          "text": "两评价网络初始权值均固定初始化为全 0 向量，学习率取 $\\alpha_{c1}=0.5$、$\\alpha_{c2}=0.2$，收敛时间分别为 180 s 和 750 s。"
+        },
+        {
+          "key": "D",
+          "text": "两孤立子系统初始状态设为 $x_{10}=[1,1]^T$ 与 $x_{20}=[-1,-1]^T$，激活函数采用径向基高斯函数，并在第 100 s 时统一关闭探测信号。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 8 页第 5 节详细列出了两评价网络的仿真配置：权值向量为三维 $\\hat{\\omega}_{c1}=[\\hat{\\omega}_{c11},\\hat{\\omega}_{c12},\\hat{\\omega}_{c13}]^T$ 与 $\\hat{\\omega}_{c2}=[\\hat{\\omega}_{c21},\\hat{\\omega}_{c22},\\hat{\\omega}_{c23}]^T$，初始权值在区间 $[0,2]$ 内随机选取；激活函数选为 $\\sigma_{c1}(x_1)=[x_{11}^2,x_{11}x_{12},x_{12}^2]^T$ 与 $\\sigma_{c2}(x_2)=[x_{21}^2,x_{21}x_{22},x_{22}^2]^T$；学习率设为 $\\alpha_{c1}=\\alpha_{c2}=0.1$，孤立子系统初始状态设为 $x_{10}=x_{20}=[1,-1]^T$。实现在线策略迭代时为每个孤立子系统施加探测噪声以满足持续激励条件，两网络权值分别在 750 s 与 180 s 后收敛，随后关闭探测信号，最终收敛值由方程 50 至方程 51 给出。选项 B、C、D 均篡改了激活函数、学习率、初值或收敛时间。",
+      "keyTakeaway": "两评价网络均采用 3 维二次单项式基、学习率 0.1、初值 $[0,2]$ 随机化与初始状态 $[1,-1]^T$，在探测噪声下分别于 750 s 和 180 s 收敛。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section V · Simulation Study",
+        "verbatimQuote": "During the simulation process, the initial weights of the critic networks are chosen randomly in [0, 2]. In addition, the activation functions of the two critic networks are chosen as σc1(x1) = [x2 11 x11x12 x2 12]T and σc2(x2) = [x2 21 x21x22 x2 22]T . Besides, let the learning rates of the critic networks be αc1 = αc2 = 0.1 and the initial states of the two isolated subsystems be x10 = x20 = [1 −1]T . During the implementation process of the online policy iteration algorithm, for each isolated subsystem, we add a probing noise to satisfy the persistency of excitation condition.",
+        "highlightAnchors": [
+          "initial weights of the critic networks",
+          "learning rates of the critic networks",
+          "probing noise to satisfy the persistency"
+        ],
+        "highlightKeywords": [
+          "chosen randomly in [0, 2]",
+          "αc1 = αc2 = 0.1",
+          "persistency of excitation condition"
+        ],
+        "image": "evidence/P09/P09-Q16.webp",
+        "fullPageImage": "pages/P09/p08.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P09-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "论文第 9 页对比了文献 43 方法对应的孤立子系统解析最优解，并开展了整体互联系统的分散控制闭环测试。下列关于对比结果与闭环仿真现象的描述中，正确的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "两孤立子系统的解析最优代价函数均为 $x_{i1}^2+x_{i2}^2$，闭环测试时直接取 $\\pi_1=\\pi_2=1$ 即可保证矩阵 $\\mathscr{A}$ 正定。"
+        },
+        {
+          "key": "B",
+          "text": "图 4 至图 7 展示了整体互联系统在 40 s 内的状态轨迹曲线，而图 8 与图 9 展示了评价网络权值随时间的收敛过程。"
+        },
+        {
+          "key": "C",
+          "text": "孤立子系统 1 与 2 的解析最优解分别为 $J_1^*(x_1)=0.5x_{11}^2+x_{12}^2$、$u_1^*(x_1)=-(\\cos(2x_{11})+2)x_{12}$ 与 $J_2^*(x_2)=x_{21}^2+x_{22}^2$、$u_2^*(x_2)=-x_{21}x_{22}$；选取 $\\theta_1=\\theta_2=1$ 与 $\\pi_1=\\pi_2=2$ 保证 $\\mathscr{A}$ 正定，作用于原互联系统 40 s 后放大原点附近轨迹证实闭环状态一致最终有界。"
+        },
+        {
+          "key": "D",
+          "text": "由于所选二次多项式基函数完全覆盖了最优代价函数空间，40 s 闭环仿真放大图显示状态轨迹严格收敛至精确原点 0 而无任何稳态残差。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 9 页指出，对照文献 43 方法，孤立子系统 1 的最优代价函数和最优控制策略为 $J_1^*(x_1)=0.5x_{11}^2+x_{12}^2$ 与 $u_1^*(x_1)=-(\\cos(2x_{11})+2)x_{12}$，孤立子系统 2 为 $J_2^*(x_2)=x_{21}^2+x_{22}^2$ 与 $u_2^*(x_2)=-x_{21}x_{22}$。图 2 与图 3 给出评价网络权值收敛曲线，图 4 至图 7 分别绘制了两孤立子系统代价函数与控制策略的三维逼近误差曲面且均接近于 0。随后选取 $\\theta_1=\\theta_2=1$ 与 $\\pi_1=\\pi_2=2$ 保证矩阵 $\\mathscr{A}$ 正定，将分散策略 $(\\pi_1\\hat{\\mu}_1(x_1),\\pi_2\\hat{\\mu}_2(x_2))$ 施加于原互联对象方程 47 持续 40 s，图 8 与图 9 中原点附近的局部放大图清晰验证了闭环状态轨迹是一致最终有界的。选项 A 写错了 $J_1^*$ 系数且 $\\pi_1=\\pi_2=1$ 时矩阵 $\\mathscr{A}$ 不正定；选项 B 混淆了图 2 至图 9 的对应内容；选项 D 与文中放大图证实 UUB 的结论不符。",
+      "keyTakeaway": "图 4 至图 7 验证了局部代价与策略近似精度接近文献 43 解析解，而图 8 至图 9 在 $\\theta_1=\\theta_2=1$、$\\pi_1=\\pi_2=2$ 下验证了 40 s 整体闭环 UUB 稳定性。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Closed-Loop Decentralized Verification",
+        "verbatimQuote": "Next, by choosing θ1 = θ2 = 1 and π1 = π2 = 2, we can guarantee the positive deﬁniteness of the matrix A . Thus, (π1 ˆμ1(x1), π2 ˆμ2(x2)) is the decentralized control strategy of the original interconnected system (47). Here, we apply the decentralized control scheme to controlled plant (47) for 40 s and obtain the evolution processes of the state trajectories shown in Figs. 8 and 9. Through zooming in the state trajectories near the zero, it is demonstrated that the state tra- jectories of the closed-loop system are UUB.",
+        "highlightAnchors": [
+          "decentralized control strategy of the original",
+          "apply the decentralized control scheme to",
+          "zooming in the state trajectories near"
+        ],
+        "highlightKeywords": [
+          "θ1 = θ2 = 1 and π1 = π2 = 2",
+          "controlled plant (47) for 40 s",
+          "closed-loop system are UUB"
+        ],
+        "image": "evidence/P09/P09-Q17.webp",
+        "fullPageImage": "pages/P09/p09.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P09-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "针对第 5 节方程 47 给出的两子系统连续时间非线性互联系统，完成以下三项定量推导与核验：第一，由方程 47 中的具体互联项推导为何取 $R_1=R_2=I$、$h_1(x_1)=\\|x_1\\|$、$h_2(x_2)=|x_{22}|$ 时满足方程 3 且可选取 $\\lambda_{11}=\\lambda_{12}=1$、$\\lambda_{21}=\\lambda_{22}=1/2$；第二，结合代价函数方程 48 至方程 49 验证孤立子系统的解析最优解 $J_1^*,u_1^*$ 与 $J_2^*,u_2^*$，并与收敛权值方程 50 至方程 51 进行逐项定量对比；第三，将 $\\theta_1=\\theta_2=1$、$\\pi_1=\\pi_2=2$ 与矩阵 $\\Lambda$ 代入方程 24 中的分块矩阵 $\\mathscr{A}$，严格证明 $\\mathscr{A}\\succ 0$，并求取当 $\\pi_1=\\pi_2=\\pi$ 时保证 $\\mathscr{A}\\succ 0$ 的精确最小下界。",
+      "answer": "1. 互联上界验证：$|Z_1(x)|=|(x_{11}+x_{22})\\sin(x_{12}^2)\\cos(0.5x_{21})|\\le|x_{11}|+|x_{22}|\\le\\|x_1\\|+|x_{22}|=1\\cdot h_1(x_1)+1\\cdot h_2(x_2)$，$|Z_2(x)|=|0.5(x_{12}+x_{22})\\cos(e^{x_{21}^2})|\\le 0.5|x_{12}|+0.5|x_{22}|\\le\\frac{1}{2}\\|x_1\\|+\\frac{1}{2}|x_{22}|=\\frac{1}{2}h_1(x_1)+\\frac{1}{2}h_2(x_2)$，故 $\\Lambda=\\begin{bmatrix}1 & 1 \\\\ 1/2 & 1/2\\end{bmatrix}$ 成立。2. 最优解与收敛权值核验：孤立子系统 2 代入 HJB 方程 13 恒等于 0，得 $J_2^*=x_{21}^2+x_{22}^2$、$u_2^*=-x_{21}x_{22}$，对应理想权值 $[1,0,1]^T$，与收敛值 $[1.000002,-0.000021,0.999992]^T$ 的分量绝对误差均小于 $2.1\\times 10^{-5}$；孤立子系统 1 理想权值 $[0.5,0,1]^T$ 对应 $J_1^*=0.5x_{11}^2+x_{12}^2$ 与 $u_1^*=-(\\cos(2x_{11})+2)x_{12}$，与收敛值 $[0.498969,0.000381,0.999843]^T$ 最大绝对误差约 $1.031\\times 10^{-3}$。3. 正定性证明：取 $\\theta_1=\\theta_2=1$、$\\pi_1=\\pi_2=2$ 得 Schur 补 $S=\\begin{bmatrix}1/4 & -1/4 \\\\ -1/4 & 5/8\\end{bmatrix}$，顺序主子式为 $1/4>0$ 与 $\\det(S)=3/32>0$，特征值为 $3/4$ 与 $1/8$，故 $\\mathscr{A}\\succ 0$；对等增益 $\\pi_1=\\pi_2=\\pi$，$\\mathscr{A}\\succ 0$ 的充要条件为 $\\pi>7/4=1.75$。",
+      "explanation": "第一步，验证仿真模型方程 47 的互联项上界矩阵 $\\Lambda$。论文方程 47 为\n$$\\dot{x}_1 = \\begin{bmatrix}-x_{11}+x_{12} \\\\ -0.5x_{11}-0.5x_{12}-0.5x_{12}(\\cos(2x_{11})+2)^2\\end{bmatrix} + \\begin{bmatrix}0 \\\\ \\cos(2x_{11})+2\\end{bmatrix}\\Bigl(\\bar{u}_1(x_1) + (x_{11}+x_{22})\\sin(x_{12}^2)\\cos(0.5x_{21})\\Bigr)$$\n$$\\dot{x}_2 = \\begin{bmatrix}x_{22} \\\\ -x_{21}-0.5x_{22}+0.5x_{21}^2 x_{22}\\end{bmatrix} + \\begin{bmatrix}0 \\\\ x_{21}\\end{bmatrix}\\Bigl(\\bar{u}_2(x_2) + 0.5(x_{12}+x_{22})\\cos\\bigl(e^{x_{21}^2}\\bigr)\\Bigr).$$\n因控制为标量且 $R_1=R_2=I=1$，故 $Z_1(x)=\\bar{Z}_1(x)$、$Z_2(x)=\\bar{Z}_2(x)$。利用三角函数绝对值不超过 1 以及 $|x_{11}|\\le\\|x_1\\|$、$|x_{12}|\\le\\|x_1\\|$，可得：\n$$|Z_1(x)| = \\bigl|(x_{11}+x_{22})\\sin(x_{12}^2)\\cos(0.5x_{21})\\bigr| \\le |x_{11}+x_{22}| \\le |x_{11}| + |x_{22}| \\le \\|x_1\\| + |x_{22}| = 1\\cdot h_1(x_1) + 1\\cdot h_2(x_2)$$\n$$|Z_2(x)| = \\Bigl|0.5(x_{12}+x_{22})\\cos\\bigl(e^{x_{21}^2}\\bigr)\\Bigr| \\le 0.5(|x_{12}|+|x_{22}|) \\le \\frac{1}{2}\\|x_1\\| + \\frac{1}{2}|x_{22}| = \\frac{1}{2}h_1(x_1) + \\frac{1}{2}h_2(x_2).$$\n由此证实可选取 $\\lambda_{11}=\\lambda_{12}=1$ 与 $\\lambda_{21}=\\lambda_{22}=1/2$，即 $\\Lambda=\\begin{bmatrix}1 & 1 \\\\ 1/2 & 1/2\\end{bmatrix}$。进一步取 $Q_1(x_1)=\\|x_1\\|$ 与 $Q_2(x_2)=|x_{22}|$，满足 $h_i(x_i)\\le Q_i(x_i)$，得到代价函数方程 48 至方程 49：$J_1(x_{10})=\\int_0^\\infty(x_{11}^2+x_{12}^2+u_1^T u_1)\\mathrm{d}\\tau$ 与 $J_2(x_{20})=\\int_0^\\infty(x_{22}^2+u_2^T u_2)\\mathrm{d}\\tau$。\n\n第二步，核验孤立子系统解析最优解并与收敛权值方程 50 至方程 51 对比。\n1. 孤立子系统 2：取 $J_2^*(x_2)=x_{21}^2+x_{22}^2$，则 $\\nabla J_2^*(x_2)=[2x_{21},2x_{22}]^T$。由方程 12 得\n$$u_2^*(x_2) = -\\frac{1}{2}(1)^{-1}\\begin{bmatrix}0 & x_{21}\\end{bmatrix}\\begin{bmatrix}2x_{21} \\\\ 2x_{22}\\end{bmatrix} = -x_{21}x_{22}.$$\n代入 HJB 方程 13 检验：\n$$Q_2^2 + (\\nabla J_2^*)^T f_2 - \\frac{1}{4}(g_2^T\\nabla J_2^*)^2 = x_{22}^2 + 2x_{21}x_{22} + 2x_{22}(-x_{21}-0.5x_{22}+0.5x_{21}^2 x_{22}) - \\frac{1}{4}(2x_{21}x_{22})^2 = 0$$\n精确满足 HJB 方程。在基函数 $\\sigma_{c2}=[x_{21}^2,x_{21}x_{22},x_{22}^2]^T$ 下理想权值为 $\\omega_{c2}=[1,0,1]^T$；方程 51 收敛值为 $\\hat{\\omega}_{c2}=[1.000002,-0.000021,0.999992]^T$，三分量绝对误差依次为 $2\\times 10^{-6}$、$2.1\\times 10^{-5}$ 与 $8\\times 10^{-6}$。\n2. 孤立子系统 1：取 $J_1^*(x_1)=0.5x_{11}^2+x_{12}^2$，则 $\\nabla J_1^*(x_1)=[x_{11},2x_{12}]^T$。由方程 12 得\n$$u_1^*(x_1) = -\\frac{1}{2}(1)^{-1}\\begin{bmatrix}0 & \\cos(2x_{11})+2\\end{bmatrix}\\begin{bmatrix}x_{11} \\\\ 2x_{12}\\end{bmatrix} = -(\\cos(2x_{11})+2)x_{12}.$$\n顺带指出一处原论文排版笔误：若直接把 $J_1^*=0.5x_{11}^2+x_{12}^2$ 代入 HJB 方程 13，$Q_1^2+(\\nabla J_1^*)^T f_1-\\frac{1}{4}(g_1^T\\nabla J_1^*)^2=0$ 成立要求 $f_{12}$ 末项为文献 43 基准对象中的 $+0.5x_{12}(\\cos(2x_{11})+2)^2$，原论文方程 47 印刷时误写为负号，而仿真程序实际运行的是正号基准模型。在基函数 $\\sigma_{c1}=[x_{11}^2,x_{11}x_{12},x_{12}^2]^T$ 下理想权值为 $\\omega_{c1}=[0.5,0,1]^T$；方程 50 收敛值为 $\\hat{\\omega}_{c1}=[0.498969,0.000381,0.999843]^T$，三分量绝对误差依次为 $1.031\\times 10^{-3}$、$3.81\\times 10^{-4}$ 与 $1.57\\times 10^{-4}$，逼近精度很高。\n\n第三步，定量证明 $\\mathscr{A}\\succ 0$ 并求取等增益下界。当 $\\theta_1=\\theta_2=1$ 时 $\\Theta=I_2$，对一般等增益 $\\pi_1=\\pi_2=\\pi$ 有 $\\Pi=\\frac{1}{2}(\\pi-\\frac{1}{2})I_2$。计算乘积矩阵：\n$$\\Lambda\\Lambda^T = \\begin{bmatrix}1 & 1 \\\\ 1/2 & 1/2\\end{bmatrix}\\begin{bmatrix}1 & 1/2 \\\\ 1 & 1/2\\end{bmatrix} = \\begin{bmatrix}2 & 1 \\\\ 1 & 1/2\\end{bmatrix}.$$\n因 $\\Theta=I_2\\succ 0$，方程 24 中矩阵 $\\mathscr{A}$ 的 Schur 补为：\n$$S(\\pi) = \\Theta\\Pi - \\frac{1}{4}\\Theta\\Lambda\\Theta^{-1}\\Lambda^T\\Theta = \\frac{1}{2}\\left(\\pi-\\frac{1}{2}\\right)I_2 - \\frac{1}{4}\\begin{bmatrix}2 & 1 \\\\ 1 & 1/2\\end{bmatrix}.$$\n代入论文所选 $\\pi=2$，得 $\\frac{1}{2}(2-\\frac{1}{2})=\\frac{3}{4}$，于是\n$$S(2) = \\begin{bmatrix}3/4 & 0 \\\\ 0 & 3/4\\end{bmatrix} - \\begin{bmatrix}1/2 & 1/4 \\\\ 1/4 & 1/8\\end{bmatrix} = \\begin{bmatrix}1/4 & -1/4 \\\\ -1/4 & 5/8\\end{bmatrix}.$$\n验证顺序主子式：$D_1 = \\frac{1}{4} > 0$，$D_2 = \\det(S(2)) = \\frac{1}{4}\\cdot\\frac{5}{8} - \\left(-\\frac{1}{4}\\right)^2 = \\frac{5}{32} - \\frac{2}{32} = \\frac{3}{32} > 0$，且特征值为 $\\lambda_1=\\frac{3}{4}>0$、$\\lambda_2=\\frac{1}{8}>0$，因此 $S(2)\\succ 0$，进而严格证得 $\\mathscr{A}\\succ 0$。\n\n进一步求取等增益下界：矩阵 $\\Lambda\\Lambda^T$ 的秩为 1，故其两个特征值为 0 与迹 $\\operatorname{tr}(\\Lambda\\Lambda^T)=2+\\frac{1}{2}=\\frac{5}{2}$。因此 $S(\\pi)\\succ 0$ 的充要条件为\n$$\\frac{1}{2}\\left(\\pi - \\frac{1}{2}\\right) > \\frac{1}{4}\\cdot\\frac{5}{2} = \\frac{5}{8} \\iff \\pi - \\frac{1}{2} > \\frac{5}{4} \\iff \\pi > \\frac{7}{4} = 1.75.$$\n可见论文选取 $\\pi_1=\\pi_2=2>1.75$ 留有明确正定裕度，也印证了 $\\pi_1=\\pi_2=1$ 无法保证矩阵 $\\mathscr{A}$ 正定。",
+      "keyTakeaway": "通过将仿真对象方程 47 代入理论公式定量计算，不仅可严格核验 $\\Lambda$、解析最优解与收敛权值误差，而且可由 Schur 补算得 $\\theta_1=\\theta_2=1$ 下等增益正定下界为 $\\pi>1.75$，从而完全解释论文取 $\\pi_1=\\pi_2=2$ 的理论依据。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section V · Equations (47)-(49)",
+        "verbatimQuote": "Let R1 = R2 = I, where I denotes the identity matrix with suitable dimension. Additionally, let h1(x1) = ∥x1∥and h2(x2) = |x22|. Then, we ﬁnd that Z1(x) and Z2(x) with x = [xT 1 xT 2 ]T are upper bounded as in (3). For example, we can select λ11 = λ12 = 1 and λ21 = λ22 = 1/2. To design the decentralized controller of interconnected system (47), we ﬁrst deal with the optimal control problem of two isolated subsystems. Here, we choose Q1(x1) = ∥x1∥ and Q2(x2) = |x22|.",
+        "highlightAnchors": [
+          "denotes the identity matrix with suitable dimension",
+          "are upper bounded as in",
+          "optimal control problem of two isolated subsystems"
+        ],
+        "highlightKeywords": [
+          "λ11 = λ12 = 1 and λ21 = λ22 = 1/2",
+          "Q1(x1) = ∥x1∥ and Q2(x2) = |x22|"
+        ],
+        "image": "evidence/P09/P09-Q18.webp",
+        "fullPageImage": "pages/P09/p08.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P09-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 6 节结论所概括的方法体系与核心成果，下列哪一项与全文结论完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "论文通过求解整体互联系统的单一耦合 HJB 方程获得了全局最优分散控制律，并采用双层动作-评价网络证明了权值误差全局指数收敛至 0。"
+        },
+        {
+          "key": "B",
+          "text": "论文针对一类连续时间非线性大系统的镇定问题，以孤立子系统最优控制为基础，通过施加反馈增益构造整体分散控制策略，并引入仅依赖评价网络的在线策略迭代算法迭代求解 HJB 方程、直接导出控制策略，同时证明了估计误差动力学的一致最终有界性。"
+        },
+        {
+          "key": "C",
+          "text": "论文完全摒弃了系统动力学模型知识，利用离策略值迭代算法在无任何初始稳定策略的前提下实现了非匹配互联大系统的镇定。"
+        },
+        {
+          "key": "D",
+          "text": "论文主要面向离散时间线性互联系统的有限时域跟踪控制问题，并在结论中强调评价网络仅负责辨识互联项上界矩阵 $\\Lambda$。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 9 页第 6 节结论清晰概括了整套研究脉络：面向一类连续时间非线性大系统的镇定问题，第一步设计各孤立子系统的最优控制器；随后证明在所得局部最优控制策略上施加适当反馈增益即可建立整体系统的分散控制策略；继而引入在线策略迭代算法迭代求解孤立 HJB 方程，构造若干评价网络逼近代价函数并直接导出控制策略表达式；同时证明估计误差动力学是一致最终有界的，最后以仿真实验验证了分散控制策略的有效性。选项 A 混淆了分散镇定与整体最优且错写网络结构；选项 C 错把在线模型已知策略迭代说成无模型值迭代；选项 D 在时间类型、系统类别与网络功能上全部错误。",
+      "keyTakeaway": "全文结论凝练为一条完整闭环链条：孤立最优控制、增益放大分散镇定、单评价网络在线策略迭代解 HJB、UUB 稳定性证明与仿真验证。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VI · Conclusion",
+        "verbatimQuote": "In this paper, a novel decentralized control strategy is developed to deal with the stabilization problem of a class of continuous-time nonlinear large-scale systems using online policy iteration algorithm. Initially, the optimal controllers of the isolated subsystems are designed. Then, it is shown that the decentralized control strategy of the overall system can be established by adding feedback gains to the obtained optimal control policies. In addition, the online policy iteration algorithm is introduced to solve the HJB equations iteratively. The cost functions can be approximated by constructing sev- eral critic networks and the expressions of the control policies can be obtained directly.",
+        "highlightAnchors": [
+          "stabilization problem of a class of",
+          "adding feedback gains to the obtained",
+          "expressions of the control policies can"
+        ],
+        "highlightKeywords": [
+          "adding feedback gains to the obtained optimal control policies",
+          "expressions of the control policies can be obtained directly"
+        ],
+        "image": "evidence/P09/P09-Q19.webp",
+        "fullPageImage": "pages/P09/p09.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P09-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合论文第 7 页注 5 与全文理论框架，系统阐述：第一，论文所设计的分散控制器为何属于分散镇定控制器，而不是整体互联系统的最优分散控制器，并指出注 5 明确提出的未来研究方向；第二，全面剖析该方法在系统互联结构、模型信息依赖、策略初始化与在线学习激励等方面存在的方法论限制及潜在改进思路。",
+      "answer": "一、核心定位与明确展望：由于整体控制律通过把孤立子系统最优策略按 $\\pi_i\\ge\\pi_i^*$ 放大得到，由注 2 知 $\\pi_i\\ne 1$ 时局部最优性已不再成立，且整体互联性能指标并未直接优化，因此注 5 明确指出所获控制器是分散镇定控制器，将自适应动态规划结果推广至非线性互联系统的最优分散控制设计被列为后续研究方向。二、四项方法论限制及改进路径：1. 互联结构受限于匹配通道 $g_i(x_i)\\bar{Z}_i(x)$，后续可结合非匹配分解或鲁棒控制推广至非匹配互联；2. 策略评估方程 25 与控制律方程 42 依赖精确已知的 $f_i,g_i$ 及互联上界 $\\lambda_{ij}$，后续可引入系统识别网络或积分强化学习降低对 $f_i$ 的依赖；3. 策略迭代必须给定 $N$ 个初始容许控制策略 $\\mu_i^{(0)}$，对复杂非线性对象构造初始镇定策略较困难，后续可与值迭代或同伦初始化结合；4. 评价网络在线训练需施加探测噪声维持持续激励且逼近残差 $\\Sigma_e$ 导致整体闭环仅具 UUB，后续可结合经验回放技术放松持续激励要求并提升逼近精度。",
+      "explanation": "第一步，阐明分散镇定与最优分散控制的差异以及注 5 明确指出的未来方向。在论文框架中，局部最优策略 $u_i^*(x_i)$ 仅最小化各孤立子系统的修正代价函数方程 5，而不直接优化含耦合动态方程 1 的整体互联性能指标。更重要的是，根据引理 1 与注 2，局部控制律仅在 $\\pi_i=1$ 处保持孤立最优；为了在定理 1 中保证分块矩阵 $\\mathscr{A}$ 正定以压制互联耦合，通常必须选取大于 1 的较大反馈增益 $\\pi_i\\ge\\pi_i^*$，例如仿真中取 $\\pi_1=\\pi_2=2$。一旦 $\\pi_i>1$，控制器牺牲了最优性以换取鲁棒镇定裕度。因此，论文第 7 页注 5 明确说明：虽然文献 50 此前已经研究过互联系统的最优分散控制器，但该文的目标是基于 ADP 发展一种新的分散镇定控制策略，如何将现有成果推广至非线性互联系统的最优分散控制设计明确属于后续研究内容。\n\n第二步，从全文建模、算法与证明四个维度系统剖析现有方法的理论与实践限制及改进方向：\n1. 匹配互联结构限制：方程 1 要求互联项以 $g_i(x_i)\\bar{Z}_i(x)$ 形式经由控制输入通道进入子系统，且上界矩阵 $\\Lambda$ 须在设计前已知。当实际工程大系统存在非匹配互联项时，无法直接借由放大控制增益 $\\pi_i$ 将交叉项完全吸收至对称矩阵 $\\mathscr{A}$ 中，后续需引入辅助控制项、反步法或非匹配鲁棒重塑代价函数。\n2. 局部动力学模型依赖：方程 25 中的闭环向量场 $f_i(x_i)+g_i(x_i)\\mu_i^{(p)}(x_i)$ 与近似控制律方程 42 均显式依赖已知的 $f_i(x_i)$ 与 $g_i(x_i)$，此外误差信号 $\\delta_i=\\nabla\\sigma_{ci}(x_i)\\dot{x}_i$ 需要获取状态导数 $\\dot{x}_i$。当内部动力学 $f_i(x_i)$ 未知或含不确定性时，需要结合积分强化学习、在线动态识别网络或离策略学习消除对 $f_i$ 与 $\\dot{x}_i$ 的依赖。\n3. 初始容许策略获取难点：在线策略迭代的步骤 1 与定理 2 均以提前获知 $N$ 个初始容许控制策略 $\\mu_1^{(0)},\\dots,\\mu_N^{(0)}$ 为前提。对于高阶强非线性孤立子系统，直接构造解析的初始镇定策略自身具备较高难度，后续可结合值迭代热启动、稳定化策略迭代或在线逐步松弛方法降低初始化门槛。\n4. 持续激励探测噪声与 UUB 稳态残差：如第 6 页所述，评价网络权值收敛需持续激励条件 $\\|\\delta_i\\|\\ge\\delta_{mi}>0$，仿真中必须长时间施加探测噪声直至 750 s 和 180 s 才得以关闭；而且由注 4 可知，有限神经元带来的逼近误差之和 $\\Sigma_e$ 使闭环互联系统仅达到 UUB，无法保证精确收敛至原点。后续可通过引入经验回放机制替代探测噪声、设计更丰富的基函数以及结合事件触发机制减少通信与在线计算开销。",
+      "keyTakeaway": "注 5 明确将“向非线性互联系统最优分散控制拓展”定为未来研究方向，同时匹配互联、模型已知、初始容许策略与探测噪声激励构成了该方法演进的四大核心抓手。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-C · Remark 5",
+        "verbatimQuote": "Remark 5: Note that the controller presented here is a decentralized stabilization one. Though the optimal decentral- ized controller of interconnected systems has been studied before [50], in this paper, we aim at developing a novel decentralized control strategy based on ADP. How to extend the present results to the design of optimal decentralized control for nonlinear interconnected systems is part of our future research.",
+        "highlightAnchors": [
+          "Note that the controller presented here",
+          "developing a novel decentralized control strategy",
+          "optimal decentralized control for nonlinear interconnected"
+        ],
+        "highlightKeywords": [
+          "decentralized stabilization one",
+          "optimal decentralized control for nonlinear interconnected systems is part of our future research"
+        ],
+        "image": "evidence/P09/P09-Q20.webp",
+        "fullPageImage": "pages/P09/p07.webp",
+        "highlightLines": 7
+      }
+    }
+  ]
+}

@@ -1,0 +1,891 @@
+{
+  "paperId": "P11",
+  "code": "P11",
+  "order": 11,
+  "title": "Decentralized Event-Driven Constrained Control Using Adaptive Critic Designs",
+  "titleZh": "基于自适应评判设计的分散式事件驱动受约束控制",
+  "authors": "Xiong Yang, Yuanheng Zhu, Na Dong, and Qinglai Wei",
+  "year": 2022,
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+  "venueShort": "TNNLS",
+  "volIssuePages": "Vol. 33, No. 10, pp. 5830-5844, Oct. 2022",
+  "doi": "10.1109/TNNLS.2021.3071548",
+  "url": "https://ieeexplore.ieee.org/document/9406192/",
+  "pdfFilename": "11 Yang et al. - 2022 - TNNLS - Decentralized Event-Driven Constrained Control Using Adaptive Critic Designs.pdf",
+  "pageCount": 15,
+  "tags": [
+    "分散式事件驱动控制",
+    "自适应评判设计",
+    "不匹配互联系统",
+    "非对称输入约束",
+    "单评判网络",
+    "一致最终有界稳定"
+  ],
+  "summaryZh": "该论文针对同时存在不匹配不确定互联项与非对称输入约束的连续时间非线性互联系统，提出一种基于自适应评判设计的分散式事件驱动受约束控制策略。论文为每个子系统构造受约束辅助子系统并引入含折扣因子与非二次输入代价项的性能指标，将原分散受约束控制问题转化为一组事件驱动非线性 $H_2$ 受约束最优控制问题，进而建立事件驱动哈密顿—雅可比—贝尔曼方程 ED-HJBE 并证明其解在同步更新主控制策略与辅助控制策略的事件驱动机制下保证全局系统一致最终有界稳定，同时彻底移除了既有文献对辅助控制施加的强约束不等式。为在线近似求解 $N$ 个 ED-HJBE，论文采用仅包含评判神经网络的单评判网络架构及归一化梯度下降权值更新律，通过混合李雅普诺夫函数证明各闭环辅助子系统状态与评判权值误差在采样间隔内及触发瞬间均一致最终有界。最后在双子系统非线性不匹配互联对象上的仿真实验验证了非对称限幅效果、非 0 稳态控制行为、无芝诺现象以及相比时间驱动方案与仅主控事件驱动方案分别削减 $68.52\\%$ 和 $52.40\\%$ 的计算负荷。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "区分匹配互联与不匹配互联的辅助建模差异：匹配互联依赖标称子系统，不匹配互联依赖引入附加辅助控制的辅助子系统",
+        "不匹配互联分散式事件驱动控制的两项核心难题：既有文献对辅助控制施加难以解析验证的强不等式约束，以及主控制与辅助控制传统上分别采用事件驱动与时间驱动更新",
+        "非对称输入约束导致状态到达平衡点时分散控制器不收敛于 0，与对称输入约束下稳态控制必为 0 的性质存在明显差异",
+        "四项主要贡献：移除辅助控制强不等式约束、将问题转化为事件驱动 $H_2$ 受约束最优控制以避开鞍点与纳什均衡存在性难题、在事件驱动机制下同步更新主控与辅助控制、联合引入折扣项与非二次代价项处理非对称输入约束"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P3-P4",
+      "keyPoints": [
+        "由 $N$ 个子系统构成的连续时间非线性互联系统式 1 及非对称输入集合 $U_i$，满足 $|u^i_{\\min}| \\neq |u^i_{\\max}|$",
+        "假设 1 给出各子系统可控、唯一平衡点 $x_i=0$ 且 $f_i(0)=0$、不匹配互联结构 $\\Delta f_i(x)=h_i(x_i)d_i(x)$ 及互联范数放缩上界式 2 至式 4",
+        "假设 2 给出满列秩 $\\operatorname{rank} g_i(x_i)=m_i<n_i$、$g_i(0)=0$、正交条件 $g_i^T(x_i)h_i(x_i)=0$ 与矩阵范数有界常数 $b_{g_i}, b_{h_i}$",
+        "利用 Moore–Penrose 伪逆式 6 与正交条件将式 5 化简为受约束辅助子系统式 7，结合注记 1 与注记 2 阐明折扣因子 $\\alpha_i>0$ 与 $g_i(0)=0$ 在非对称约束下的数学必要性"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P4-P7",
+      "keyPoints": [
+        "构造含非二次项 $\\mathcal{W}_i(u_i)$ 式 9 至式 10 的折扣代价函数式 8 与哈密顿量式 13，由驻点条件导出时间驱动最优控制式 14、最优辅助控制式 15 与时间驱动 HJBE 式 16",
+        "定义采样误差 $e_{i,k}(t)=\\bar{x}_{i,k}-x_i(t)$ 式 17 与零阶保持器，同步给出事件驱动最优控制 $\\mu_i^*(\\bar{x}_{i,k})$ 式 18、事件驱动最优辅助控制 $\\upsilon_i^*(\\bar{x}_{i,k})$ 式 19 与 ED-HJBE 式 20",
+        "构造单评判神经网络 $\\hat{V}_i^*(x_i)=\\hat{\\omega}_{c_i}^T\\sigma_{c_i}(x_i)$ 式 26、近似策略式 27 与式 28、哈密顿残差 $e_{c_i}$ 式 30、归一化梯度下降权值律式 31 及权值误差动态式 32",
+        "汇总为算法 1 的完整在线迭代流程，并在注记 6 与注记 7 中说明持续激励的双重作用以及该文 ACDs 与文献 [5]、[6] 的核心差异"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P5-P7, P11-P13",
+      "keyPoints": [
+        "假设 3 与注记 4 给出最优控制与最优辅助控制的利普希茨常数 $K_{u_i^*}$ 与 $K_{\\nu_i^*}$；定理 1 与注记 5 给出事件触发判据式 21、移除辅助控制不等式约束后的 UUB 性能权衡及无芝诺现象下界说明",
+        "附录 I 完整证明定理 1：构造全局李雅普诺夫函数 $\\mathcal{L}(x)=\\sum_{i=1}^N V_i^*(x_i)$ 式 37，经杨氏不等式、柯西—施瓦茨不等式、项拆分式 41 至式 43 与对称矩阵 $A$ 正定性构造式 45，得到全局 UUB 集合 $\\mathcal{D}_{x_i}$",
+        "假设 4 与假设 5 给出梯度及逼近误差有界常数和回归向量 $\\phi_i$ 持续激励条件式 33；定理 2 给出特征值判据式 34 保证闭环辅助子系统状态 $x_i$ 与权值误差 $\\tilde{\\omega}_{c_i}$ 一致最终有界",
+        "附录 II 分连续区间与离散触发瞬间两种情形完整证明定理 2：构造混合李雅普诺夫函数 $\\mathcal{L}_1(t)$ 式 46，在情形 I 利用 $|\\tanh(y)|\\le 1$、式 21 与式 34 导出有界集合 $\\mathcal{B}_{x_i}$ 与 $\\mathcal{B}_{\\tilde{\\omega}_{c_i}}$，在情形 II 利用左极限与单调递减性证明触发瞬间差分 $\\Delta\\mathcal{L}_1(t_{k+1}^i)<0$"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P7-P10",
+      "keyPoints": [
+        "在改自文献 [41] 的双子系统不匹配非线性互联对象式 35 上验证假设 1 与假设 2，设定非对称输入区间 $[-2, 4]$ 与 $[-2, 3]$，算出 $\\beta_1=3, c_1=1$ 与 $\\beta_2=2.5, c_2=0.5$",
+        "采用 8 维多项式基函数评判网络，$\\hat{\\omega}_{c1}$ 与 $\\hat{\\omega}_{c2}$ 分别在 $45\\,\\mathrm{s}$ 和 $50\\,\\mathrm{s}$ 后收敛；控制量严格停留在非对称限幅内并分别收敛至非 0 稳态值 $1$ 和 $0.5$",
+        "最小采样间隔满足 $\\min\\{\\Delta t_k^1, \\Delta t_k^2\\}=0.1\\,\\mathrm{s}>0$，排除芝诺现象；表 I 至表 III 表明总计算次数由文献 [41] 的 $151800$ 降至 $47791$，降幅 $68.52\\%$，相比时间驱动辅助控制方案的 $100394$ 次降低 $52.40\\%$"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P10",
+      "keyPoints": [
+        "总结基于 ACDs 的分散式事件驱动受约束控制方案在移除强不等式约束与大幅降低计算负荷方面的成果，同时指出控制性能与约束松弛之间存在权衡",
+        "指出当前方法依赖 $g_i(0)=0$ 等较强结构假设及精确数学模型，制约了其在一般实际工程系统中的直接应用",
+        "明确三条后续研究方向：在不削弱控制性能前提下放宽假设 1 与假设 2；将调节方案推广至含输入量化约束的不匹配互联系统分散跟踪控制；结合神经网络反步法研究严反馈及非严反馈切换互联系统的分散事件驱动受约束控制"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P11-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文引言指出，对于存在不匹配互联的复杂非线性系统，引入辅助子系统设计基于自适应评判设计的分散式控制器时，由附加辅助控制直接引发了哪两项亟待解决的问题？",
+      "options": [
+        {
+          "key": "A",
+          "text": "辅助控制矩阵难以满足满行秩条件导致伪逆不存在，以及辅助子系统无法构造正定二次型状态权重矩阵"
+        },
+        {
+          "key": "B",
+          "text": "辅助控制往往需要满足如 $\\|\\upsilon_i^*(x_i(t))\\|^2 \\le Q_i(x_i(t))$ 这类难以解析证明的不等式约束，以及主控制策略与辅助控制策略传统上分别在事件驱动与时间驱动机制下更新、二者同步事件驱动更新对控制性能的影响尚待阐明"
+        },
+        {
+          "key": "C",
+          "text": "辅助控制会破坏单子系统的局部可控性并引发多平衡点分岔，以及互联系统无法在无全局状态通信的情况下实现分布式纳什均衡"
+        },
+        {
+          "key": "D",
+          "text": "辅助子系统必须引入高增益观测器估计未知互联扰动，以及评判神经网络的基函数个数会随子系统数量呈指数增长"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 1 页引言将复杂非线性系统的互联分为匹配互联与不匹配互联两类：匹配互联通常构造孤立标称子系统，而不匹配互联需要构造引入附加辅助控制的辅助子系统。正因引入了辅助控制，基于 ACDs 设计不匹配互联系统分散控制器时出现两项核心问题：第一，既有工作如文献 [13, Th. 1] 要求辅助控制满足形如 $\\|\\upsilon_i^*(x_i(t))\\|^2 \\le Q_i(x_i(t))$ 的不等式，但这类不等式往往无法通过解析方法证明，因此需要探讨如何移除此类限制；第二，既有分散事件驱动方案常在事件驱动机制下更新主控制策略，却仍在时间驱动机制下更新辅助控制策略，因此需要研究将主控制策略与辅助控制策略同时置于事件驱动机制下更新对控制性能与计算负荷的影响。选项 A、C、D 均未在引言中作为辅助控制引发的两项核心问题提出，故正确答案为 B。",
+      "keyTakeaway": "不匹配互联系统的辅助子系统包含附加辅助控制，由此衍生出“移除辅助控制解析不等式限制”与“主控和辅助控制同步事件驱动更新”两大研究问题。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "The key characteris- tic distinguishing the nominal subsystem and the auxiliary subsystem is that an additional control (namely, the auxiliary control) is introduced to the auxiliary subsystem. Because of this feature, there are two issues arising in designing ACD-based decentralized controllers for mismatched inter- connected systems. First, the auxiliary control must satisfy certain inequalities, such as the inequalities ∥υ∗ i (xi(t))∥2 ≤ Qi(xi(t)), i = 1, 2, . . . , N, given in [13, Th. 1]. Unfortunately, these inequalities often cannot be proved analytically. Then, a question to be asked: can we remove such inequalities?",
+        "highlightAnchors": [
+          "distinguishing the nominal subsystem and the auxiliary",
+          "two issues arising in designing",
+          "these inequalities often cannot be proved analytically"
+        ],
+        "highlightKeywords": [
+          "additional control",
+          "two issues arising",
+          "often cannot be proved analytically"
+        ],
+        "image": "evidence/P11/P11-Q01.webp",
+        "fullPageImage": "pages/P11/p01.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P11-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请系统梳理论文第 2 页对既有相关文献 [15]–[22] 的分类评述与不足，完整列出论文的四项主要理论与方法贡献，并说明为什么采用事件驱动 $H_2$ 受约束最优控制框架能够避免事件驱动 $H_\\infty$ 受约束最优控制及非零和博弈方法的核心困难。",
+      "answer": "既有文献 [15]–[19] 未考虑输入约束，且匹配与不匹配方案存在依赖标称子系统、求解非零和博弈或对辅助控制施加严格不等式限制等不足；既有受约束文献 [20]–[22] 则全部仅处理对称输入约束，未解决非对称输入约束下稳态控制不归 0 的特性。论文的四项主要贡献为：一、移除基于辅助子系统设计分散事件驱动控制器时施加在辅助控制策略上的严格不等式限制；二、通过求解一组事件驱动 $H_2$ 受约束最优控制问题获取分散事件驱动控制，无需提前确保鞍点或纳什均衡点存在；三、在事件驱动机制下同步更新主控制策略与辅助控制策略以进一步削减计算负荷；四、在代价函数中同时引入折扣项与非二次函数，使 ACDs 适用于兼具不匹配互联与非对称输入约束的一般非线性互联系统。",
+      "explanation": "一、既有相关文献分类评述与局限：\n1. 无输入约束非线性互联系统文献 [15]–[19]：Wang 等 [15] 与 Qu 等 [16] 针对匹配互联系统分别采用标称子系统设计分散稳定控制与分散跟踪控制，方法不能直接推广到不匹配互联系统；Zhao 等 [17] 采用局部策略迭代并在代价函数中引入代价函数偏导数处理不匹配互联；Narayanan 等 [18] 利用 ADP 求解非零和博弈以获得分布近似最优事件触发控制，其实质是寻找非零和博弈的纳什均衡点；Yang 与 He [19] 结合自适应评判学习与经验回放设计不匹配互联系统的分散事件驱动控制，但仍要求辅助控制策略满足难以解析检验的严格不等式约束。\n2. 带输入约束非线性互联系统文献 [20]–[22]：Liu 等 [20] 利用积分强化学习处理动态完全未知的匹配互联系统分散最优跟踪问题；Yang 与 He [21] 采用策略迭代型 ADP 针对部分未知不匹配互联系统构造辅助子系统并转化为 $H_2$ 受约束最优控制；Tan [22] 通过求解一组 $H_\\infty$ 受约束控制问题处理严格反馈互联系统的分布式事件触发控制。上述三篇文献 [20]、[21]、[22] 的共同局限在于所研究的非线性互联系统均仅受对称输入约束，在该情形下状态达到稳态平衡点时分散控制器必保持为 0；而在非对称输入约束下，状态到达平衡点时分散控制器不收敛于 0，既有对称约束方法无法直接应对该特征。\n\n二、论文的四项主要贡献：\n1. 移除辅助控制强不等式约束：在借助辅助子系统构造分散事件驱动控制器的定理 1 中，彻底移除了文献 [13] 与 [19] 所要求的形如 $\\|\\upsilon_i^*(x_i(t))\\|^2 \\le Q_i(x_i(t))$ 的强不等式条件，大幅提升了分散事件驱动控制方案在实际应用中的灵活性。\n2. 采用事件驱动 $H_2$ 受约束最优控制框架：不求解事件驱动 $H_\\infty$ 受约束最优控制问题，也不求解非零和博弈问题，而是将原问题转化为一组事件驱动 $H_2$ 受约束最优控制问题。在 $H_\\infty$ 受约束最优控制中必须提前保证极大极小鞍点存在，在非零和博弈中必须提前保证纳什均衡点存在，这两类存在性证明在非线性系统下既必要又极具挑战性；采用 $H_2$ 受约束最优控制框架后，每个子系统只需最小化单一标量折扣代价函数，从而直接规避了鞍点与纳什均衡存在性的前提难题。\n3. 主控制策略与辅助控制策略同步事件驱动更新：在实现分散控制策略时，将主控制策略 $\\hat{\\mu}_i(\\bar{x}_{i,k})$ 与辅助控制策略 $\\hat{\\upsilon}_i(\\bar{x}_{i,k})$ 同时置于事件驱动机制下非周期更新。与仅对主控制策略执行事件驱动更新而对辅助控制保持时间驱动更新的方案相比，能够进一步显著降低计算负荷。\n4. 联合引入折扣因子与非二次代价项应对非对称约束：通过在同一代价函数中组合指数衰减折扣项 $e^{-\\alpha_i(\\tau-t)}$ 与非二次积分代价函数 $\\mathcal{W}_i(u_i)$，一方面克服非对称约束导致控制器稳态非 0 引起的无穷时域积分发散风险，另一方面自动保证控制输入严格满足非对称上下限，使所提 ACDs 能够面向更一般的不匹配互联非对称受约束对象。",
+      "keyTakeaway": "论文围绕“去辅助不等式”“$H_2$ 替代 $H_\\infty$ 与非零和博弈”“主辅策略同步事件驱动”“折扣项加非二次项处理非对称约束”四条主线建立起与既有文献 [15]–[22] 的明确区分。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I-B · Contribution",
+        "verbatimQuote": "The main contributions of this article are fourfold. 1) The restrictive inequalities imposed on auxiliary control policies (such as ∥υ∗ i (xi(t))∥2 ≤Qi(xi(t)) given in [13]) are removed when we design the decentralized event- driven controller by using auxiliary subsystems (see Theorem 1). Thus, the present decentralized event-driven control scheme could be more ﬂexible for applications. 2) Rather than solving the event-driven H∞-constrained optimal control problems or nonzero-sum games, we obtain the decentralized event-driven control via solving a group of event-driven H2-constrained optimal control problems.",
+        "highlightAnchors": [
+          "The main contributions of this article are fourfold",
+          "are removed when we design the decentralized",
+          "we obtain the decentralized event-driven control via"
+        ],
+        "highlightKeywords": [
+          "fourfold",
+          "restrictive inequalities imposed on auxiliary control policies",
+          "event-driven H2-constrained optimal control problems"
+        ],
+        "image": "evidence/P11/P11-Q02.webp",
+        "fullPageImage": "pages/P11/p02.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P11-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文式 1 所描述的非线性互联系统及假设 1 中的不匹配互联放缩关系式 2 至式 4，下列哪一项表述完全符合原文定义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "非对称输入集合 $U_i$ 满足 $|u^i_{\\min}| \\neq |u^i_{\\max}|$，互联项 $\\Delta f_i(x)=h_i(x_i)d_i(x)$ 中 $h_i(x_i)$ 已知且当 $l_i=m_i$ 时对任意 $x_i\\in\\mathbb{R}^{n_i}$ 有 $h_i(x_i)\\neq g_i(x_i)$；定义 $P_i(x_i)=\\max_{1\\le j\\le N}\\{P_{ji}(x_i)\\}$ 后，可将不确定项范数放缩为 $\\|d_i(x)\\|\\le\\sum_{j=1}^N b_{ij}P_j(x_j)$，其中 $b_{ij}\\ge a_{ij}P_{ij}(x_j)/P_j(x_j)\\ge 0$"
+        },
+        {
+          "key": "B",
+          "text": "互联项 $\\Delta f_i(x)=h_i(x_i)d_i(x)$ 中的矩阵函数 $h_i(x_i)$ 与不确定向量 $d_i(x)$ 均未知，且只要求 $P_{ij}(x_j)$ 为半正定函数，无需满足 $d_i(0)=0$ 与 $P_{ij}(0)=0$"
+        },
+        {
+          "key": "C",
+          "text": "定义统一正定包络函数时采用跨行取最大值 $P_i(x_i)=\\max_{1\\le j\\le N}\\{P_{ij}(x_i)\\}$，且要求常数系数严格满足 $0<b_{ij}\\le a_{ij}$ 以保证式 4 的紧致性"
+        },
+        {
+          "key": "D",
+          "text": "假设 1 要求各孤立子系统在全状态空间 $\\mathbb{R}^{n_i}$ 上全局指数稳定，且输入矩阵 $g_i(x_i)$ 与漂移项 $f_i(x_i)$ 均为未知平滑函数"
+        }
+      ],
+      "answer": "A",
+      "explanation": "根据论文第 3 页第 II-A 节式 1 与假设 1：第一，系统由 $N$ 个子系统 $\\dot{x}_i(t)=f_i(x_i(t))+g_i(x_i(t))u_i(t)+\\Delta f_i(x(t))$ 组成，其中 $f_i(x_i)$ 与 $g_i(x_i)$ 均为已知函数，非对称输入约束集合 $U_i=\\{[u_{i1},\\dots,u_{im_i}]^T\\in\\mathbb{R}^{m_i}: u^i_{\\min}\\le u_{ip}\\le u^i_{\\max}, |u^i_{\\min}|\\neq|u^i_{\\max}|\\}$，故选项 D 错误；第二，假设 1 明确每个子系统可控，在紧集 $\\Omega_i$ 上 $x_i=0$ 为唯一平衡点且 $f_i(0)=0$，不匹配互联项写成 $\\Delta f_i(x)=h_i(x_i)d_i(x)$，其中 $h_i(x_i)\\in\\mathbb{R}^{n_i\\times l_i}$ 是已知矩阵函数且在 $l_i=m_i$ 时对所有 $x_i$ 有 $h_i(x_i)\\neq g_i(x_i)$，不确定函数 $d_i(x)$ 满足式 2 即 $\\|d_i(x)\\|\\le\\sum_{j=1}^N a_{ij}P_{ij}(x_j)$，且 $P_{ij}$ 为正定函数并满足 $d_i(0)=0$ 和 $P_{ij}(0)=0$，故选项 B 错误；第三，式 3 定义的是按列下标取最大值的 $P_i(x_i)=\\max_{1\\le j\\le N}\\{P_{ji}(x_i)\\}$，进而得到式 4 即 $\\|d_i(x)\\|\\le\\sum_{j=1}^N b_{ij}P_j(x_j)$，其中非负常数满足 $b_{ij}\\ge a_{ij}P_{ij}(x_j)/P_j(x_j)\\ge 0$，故选项 C 下标方向与不等号方向均错误。综上，选项 A 完全正确。",
+      "keyTakeaway": "假设 1 的关键细节在于 $h_i(x_i)$ 已知、不匹配条件 $h_i(x_i)\\neq g_i(x_i)$ 以及用 $P_i(x_i)=\\max_{1\\le j\\le N}\\{P_{ji}(x_i)\\}$ 统一各子系统互联上界函数。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-A · Problem Description and Control Objective",
+        "verbatimQuote": "Control Objective: The goal of this article is to develop a decentralized control strategy in an appropriate mechanism for interconnected system (1), which meets Assumptions 1 and 2, such that uniform ultimate boundedness (UUB) stability of the entire closed-loop system is ensured. Due to system (1) having mismatched interconnected terms and asymmetric input constraints, one often ﬁnds it hard to acquire the decentralized control using a direct method. Thus, we will present an indirect method. To be speciﬁc, we trans- form the decentralized control problem of input-constrained interconnected system (1) into a series of H2-constrained optimal control problems of auxiliary subsystems.",
+        "highlightAnchors": [
+          "develop a decentralized control strategy in an",
+          "mismatched interconnected terms and asymmetric input constraints",
+          "optimal control problems of auxiliary subsystems"
+        ],
+        "highlightKeywords": [
+          "uniform ultimate boundedness",
+          "mismatched interconnected terms and asymmetric input constraints",
+          "H2-constrained optimal control problems"
+        ],
+        "image": "evidence/P11/P11-Q03.webp",
+        "fullPageImage": "pages/P11/p03.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P11-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "结合论文第 4 页注记 1 与注记 2，针对受非对称输入约束的辅助子系统，论文在代价函数式 8 中引入折扣因子 $\\alpha_i>0$ 并在假设 2 中要求 $g_i(0)=0$，其核心数学原因分别是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "引入 $\\alpha_i>0$ 是为了消去哈密顿方程中的非线性双曲正切项，而 $g_i(0)=0$ 是为了使矩阵 $g_i^T(x_i)g_i(x_i)$ 在原点处可逆"
+        },
+        {
+          "key": "B",
+          "text": "在非对称输入约束 $|u^i_{\\min}|\\neq|u^i_{\\max}|$ 下，中心偏移量 $c_i=(u^i_{\\max}+u^i_{\\min})/2\\neq 0$，导致最优控制律在原点处取非 0 值 $u_i^*(0)=C_i\\neq 0$；若取 $\\alpha_i=0$ 则无穷时域代价积分可能发散，同时必须由 $g_i(0)=0$ 保证 $g_i(0)u_i^*(0)=0$ 以维持 $x_i=0$ 为系统平衡点"
+        },
+        {
+          "key": "C",
+          "text": "引入 $\\alpha_i>0$ 是为了使评判神经网络权值误差实现有限时间收敛，而 $g_i(0)=0$ 是为了保证不匹配矩阵 $h_i(x_i)$ 在原点处范数为 0"
+        },
+        {
+          "key": "D",
+          "text": "在非对称输入约束下最优控制律在原点处满足 $u_i^*(0)=0$，但辅助控制律 $\\nu_i^*(0)\\neq 0$，因此需要 $\\alpha_i>0$ 抑制 $\\|\\nu_i\\|^2$ 的无穷积分发散并要求 $g_i(0)=0$ 抵消互联项"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 4 页注记 1 与注记 2 紧密关联，共同解释了非对称输入约束带来的结构后果。由式 10 定义可知，当存在非对称输入约束 $|u^i_{\\min}|\\neq|u^i_{\\max}|$ 时，输入区间中点 $c_i=(u^i_{\\max}+u^i_{\\min})/2\\neq 0$，进而偏移向量 $C_i=[c_i,\\dots,c_i]^T\\neq 0$。代入最优控制律式 14 可知，即使状态到达平衡点 $x_i=0$ 且 $\\nabla V_i^*(0)=0$，仍有 $u_i^*(0)=-\\beta_i\\tanh(0)+C_i=C_i\\neq 0$。这直接引发两个必须处理的数学问题：第一，在注记 1 中指出，若忽略指数衰减项令 $\\alpha_i=0$，由于控制量 $u_i$ 在状态到达原点时不收敛于 0，非二次代价项与被积函数的无穷时域积分 $V_i^{u_i,\\nu_i}(x_i)$ 可能发散，因此必须引入 $\\alpha_i>0$ 构成折扣代价函数式 8；第二，在注记 2 中指出，因 $u_i^*(0)=C_i\\neq 0$，为了使假设 1 中 $x_i=0$ 是平衡点的条件成立，闭环动态在原点处需满足 $f_i(0)+g_i(0)u_i^*(0)+h_i(0)d_i(0)=0$，已知 $f_i(0)=0$ 且 $d_i(0)=0$，故必须增加条件 $g_i(0)=0$。选项 A 将 $g_i(0)=0$ 误说成保证可逆，实际上 $g_i(0)=0$ 时原点处恰无满列秩；选项 C、D 均与原文逻辑相反。故正确答案为 B。",
+      "keyTakeaway": "非对称输入约束导致 $c_i\\neq 0$ 与 $u_i^*(0)=C_i\\neq 0$，这是论文同时要求折扣因子 $\\alpha_i>0$ 与输入矩阵原点归零 $g_i(0)=0$ 的共同根源。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-B · Remark 1",
+        "verbatimQuote": "Remark 1: Due to the decay term e−αi(τ−t) involved in the integral term on the right-hand side of (8), V ui,νi i (xi) is called the discounted cost function. If we ignore such a decay term (that is, let αi = 0), then V ui,νi i (xi) might be divergent. This is because ui will not converge to zero when the state arrives at the equilibrium point xi = 0 (note: the detailed explanation is given in Remark 2). This is why we present a discounted cost function like (8).",
+        "highlightAnchors": [
+          "integral term on the right-hand side of",
+          "will not converge to zero when the state",
+          "present a discounted cost function like"
+        ],
+        "highlightKeywords": [
+          "discounted cost function",
+          "might be divergent",
+          "will not converge to zero"
+        ],
+        "image": "evidence/P11/P11-Q04.webp",
+        "fullPageImage": "pages/P11/p04.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P11-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请完整写出论文第 3 页假设 2 的全部数学条件，从一般形式的第 $i$ 个受约束辅助子系统式 5 出发，严格推导 Moore–Penrose 伪逆式 6 如何将其化简为标准受约束辅助子系统式 7，并说明该简化过程如何把原分散受约束控制问题转化为一组孤立 $H_2$ 受约束最优控制问题。",
+      "answer": "假设 2 包含四项条件：$\\operatorname{rank} g_i(x_i)=m_i<n_i$、$g_i(0)=0$、正交条件 $g_i^T(x_i)h_i(x_i)=0$ 以及有界条件 $\\|g_i(x_i)\\|\\le b_{g_i}$ 与 $\\|h_i(x_i)\\|\\le b_{h_i}$。在满列秩条件下，Moore–Penrose 伪逆可显式写为 $g_i^+(x_i)=(g_i^T(x_i)g_i(x_i))^{-1}g_i^T(x_i)$；代入式 5 后因 $g_i^T(x_i)h_i(x_i)=0$，投影项 $g_i(x_i)g_i^+(x_i)h_i(x_i)\\nu_i=0$，于是式 5 严格化简为孤立受约束辅助子系统 $\\dot{x}_i=f_i(x_i)+g_i(x_i)u_i+h_i(x_i)\\nu_i$。再配合不含其他子系统状态的局部折扣代价函数式 8，原耦合系统分散控制问题转化为 $N$ 个独立的非线性 $H_2$ 受约束最优控制问题。",
+      "explanation": "一、假设 2 的完整数学条件与符号定义：\n在论文第 I-C 节中，向量 $x_i\\in\\mathbb{R}^{m_i}$ 采用欧几里得范数 $\\|x_i\\|=(\\sum_{p=1}^{m_i}x_{ip}^2)^{1/2}$，矩阵 $D=(b_{\\kappa p})_{n_i\\times m_i}$ 采用 Frobenius 范数。论文第 3 页假设 2 对每个子系统 $i\\in\\{1,2,\\dots,N\\}$ 提出如下四条条件：\n1. 满列秩且欠驱动维数条件：$\\operatorname{rank} g_i(x_i)=m_i$，且 $m_i<n_i$；\n2. 原点零增益条件：$g_i(0)=0$；\n3. 输入通道与不匹配互联通道正交条件：对任意 $x_i\\in\\mathbb{R}^{n_i}$，成立 $g_i^T(x_i)h_i(x_i)=0$；\n4. 矩阵函数范数有界条件：对任意 $x_i\\in\\mathbb{R}^{n_i}$，存在正常数 $b_{g_i}>0$ 与 $b_{h_i}>0$，使得 $\\|g_i(x_i)\\|\\le b_{g_i}$ 且 $\\|h_i(x_i)\\|\\le b_{h_i}$。\n\n二、由一般受约束辅助子系统式 5 化简至式 7 的严格推导：\n第一步，参照文献 [23] 针对不匹配不确定系统的辅助构造思路，为原互联系统式 1 的第 $i$ 个子系统构造一般形式的受约束辅助子系统式 5：\n$$\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i + \\left(I_{n_i} - g_i(x_i)g_i^+(x_i)\\right)h_i(x_i)\\nu_i$$\n其中 $u_i\\in U_i$ 受非对称上下限约束，$\\nu_i\\in\\mathbb{R}^{l_i}$ 为引入的辅助控制输入，$g_i^+(x_i)\\in\\mathbb{R}^{m_i\\times n_i}$ 为 $g_i(x_i)$ 的 Moore–Penrose 广义逆矩阵，投影算子 $I_{n_i}-g_i(x_i)g_i^+(x_i)$ 用于提取不匹配扰动矩阵 $h_i(x_i)$ 中与 $g_i(x_i)$ 列空间正交的分量。\n第二步，根据假设 2 中的满列秩条件 $\\operatorname{rank} g_i(x_i)=m_i$，矩阵 $g_i^T(x_i)g_i(x_i)\\in\\mathbb{R}^{m_i\\times m_i}$ 为正定对称可逆矩阵。依据矩阵计算理论 [24, Ch. 5.5]，其左伪逆即 Moore–Penrose 伪逆具有唯一闭式表达式式 6：\n$$g_i^+(x_i) = \\left(g_i^T(x_i)g_i(x_i)\\right)^{-1}g_i^T(x_i)$$\n第三步，将式 6 代入式 5 的投影项中展开计算：\n$$g_i(x_i)g_i^+(x_i)h_i(x_i)\\nu_i = g_i(x_i)\\left(g_i^T(x_i)g_i(x_i)\\right)^{-1}\\left(g_i^T(x_i)h_i(x_i)\\right)\\nu_i$$\n依据假设 2 中的正交条件 $g_i^T(x_i)h_i(x_i)=0$，上式恒等于 0 向量，从而有\n$$\\left(I_{n_i} - g_i(x_i)g_i^+(x_i)\\right)h_i(x_i)\\nu_i = h_i(x_i)\\nu_i$$\n由此直接将式 5 化简为标准受约束辅助子系统式 7：\n$$\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i + h_i(x_i)\\nu_i$$\n\n三、向分散 $H_2$ 受约束最优控制问题的间接转化机制：\n原互联系统式 1 中各子系统通过未知不匹配项 $h_i(x_i)d_i(x)$ 强耦合且同时受到非对称输入约束 $u_i\\in U_i$，难以直接设计分散控制器。在化简后的辅助子系统式 7 中，未知耦合项 $d_i(x)$ 被局部可设计的辅助控制 $\\nu_i$ 替代，子系统动态不再显式依赖其他子系统状态 $x_j$，其中 $j\\neq i$；同时在局部折扣代价函数式 8 的效用函数式 9 中引入与互联包络相关的局部惩罚项 $\\rho_i P_i^2(x_i)$、二次状态项 $Q_i(x_i)$、非对称非二次控制代价 $\\mathcal{W}_i(u_i)$ 以及辅助控制二次代价 $\\eta_i\\|\\nu_i\\|^2$。如此便将耦合大系统的分散受约束镇定问题完全解耦为 $N$ 个孤立的非线性 $H_2$ 受约束最优控制问题，后续只需分别求解各子系统的事件驱动 HJB 方程并组合所得主控制策略，即可保证原互联系统闭环一致最终有界稳定。",
+      "keyTakeaway": "满列秩条件保证伪逆闭式存在，正交条件 $g_i^T(x_i)h_i(x_i)=0$ 消去投影项得到简洁辅助模型式 7，这是实现完全分散 $H_2$ 最优控制转化的核心建模步骤。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Constrained Auxiliary Subsystem",
+        "verbatimQuote": "In order to convert the decentralized constrained control problem into a group of H2-constrained optimal control prob- lems of auxiliary subsystems, we ﬁrst need to present the ith (i = 1, 2, . . . , N) auxiliary subsystem, that is, the auxiliary system for the ith subsystem of interconnected system (1). According to [23], the auxiliary system associated with the ith subsystem deﬁned in (1) has the form",
+        "highlightAnchors": [
+          "In order to convert the decentralized",
+          "auxiliary system for the ith subsystem",
+          "auxiliary system associated with the ith"
+        ],
+        "highlightKeywords": [
+          "decentralized constrained control problem",
+          "auxiliary subsystem",
+          "auxiliary system associated with the ith subsystem"
+        ],
+        "image": "evidence/P11/P11-Q05.webp",
+        "fullPageImage": "pages/P11/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P11-Q06",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "给定受约束辅助子系统式 7、含折扣因子 $\\alpha_i>0$ 与非二次输入代价项 $\\mathcal{W}_i(u_i)$ 的性能指标式 8 至式 10 以及 $\\psi(\\cdot)=\\tanh(\\cdot)$，请从哈密顿量式 13 出发，逐步推导出时间驱动最优控制律 $u_i^*(x_i)$ 式 14、最优辅助控制律 $\\nu_i^*(x_i)$ 式 15、时间驱动 HJBE 式 16，并给出标量输入情形下 $\\mathcal{W}_i(u_i)$ 的显式闭式积分式 36 以及 $u_i^*(x_i)$ 严格满足非对称约束 $U_i$ 的验证过程。",
+      "answer": "由驻点条件 $\\partial H/\\partial u_i=0$ 与 $\\partial H/\\partial \\nu_i=0$ 分别得到最优控制律 $u_i^*(x_i)=-\\beta_i\\tanh\\left(\\frac{1}{2\\beta_i}g_i^T(x_i)\\nabla V_i^*(x_i)\\right)+C_i$ 与最优辅助控制律 $\\nu_i^*(x_i)=-\\frac{1}{2\\eta_i}h_i^T(x_i)\\nabla V_i^*(x_i)$，回代哈密顿方程 $H=0$ 即得时间驱动 HJBE 式 16；标量输入下的非二次积分闭式为 $\\mathcal{W}_i(u_i)=2\\beta_i(u_i-c_i)\\tanh^{-1}((u_i-c_i)/\\beta_i)+\\beta_i^2\\ln(1-(u_i-c_i)^2/\\beta_i^2)$；因 $\\tanh(\\cdot)\\in(-1,1)$，每一分量恒满足 $u^i_{\\min}<u_{ip}^*<u^i_{\\max}$。",
+      "explanation": "一、折扣代价函数与哈密顿量构建：\n对第 $i$ 个受约束辅助子系统 $\\dot{x}_i=f_i(x_i)+g_i(x_i)u_i+h_i(x_i)\\nu_i$，定义折扣代价函数式 8：\n$$V_i^{u_i,\\nu_i}(x_i)=\\int_t^{\\infty} e^{-\\alpha_i(\\tau-t)}\\left(\\rho_i P_i^2(x_i)+Q_i(x_i)+\\mathcal{W}_i(u_i)+\\eta_i\\|\\nu_i\\|^2\\right)\\mathrm{d}\\tau$$\n其中非二次输入代价函数 $\\mathcal{W}_i(u_i)$ 取 $\\psi(\\cdot)=\\tanh(\\cdot)$ 时定义为\n$$\\mathcal{W}_i(u_i)=2\\beta_i\\sum_{p=1}^{m_i}\\int_{c_i}^{u_{ip}}\\tanh^{-1}\\left(\\beta_i^{-1}(\\xi_p-c_i)\\right)\\mathrm{d}\\xi_p$$\n其中半幅值 $\\beta_i=(u^i_{\\max}-u^i_{\\min})/2>0$，中点偏移 $c_i=(u^i_{\\max}+u^i_{\\min})/2\\neq 0$。对最优值函数 $V_i^*(x_i)=\\min_{u_i,\\nu_i\\in\\mathcal{A}(\\Omega_i)}V_i^{u_i,\\nu_i}(x_i)$ 沿轨迹求导并利用贝尔曼最优性原理，得到哈密顿量式 13：\n$$H(x_i,\\nabla V_i^*(x_i),u_i,\\nu_i)=(\\nabla V_i^*(x_i))^T\\left(f_i(x_i)+g_i(x_i)u_i+h_i(x_i)\\nu_i\\right)-\\alpha_i V_i^*(x_i)+\\rho_i P_i^2(x_i)+Q_i(x_i)+\\mathcal{W}_i(u_i)+\\eta_i\\|\\nu_i\\|^2$$\n且时间驱动 HJBE 为 $\\min_{u_i,\\nu_i\\in\\mathcal{A}(\\Omega_i)}H(x_i,\\nabla V_i^*(x_i),u_i,\\nu_i)=0$，同时 $\\nabla V_i^*(0)=0$。\n\n二、由驻点条件推导 $u_i^*(x_i)$ 式 14 与 $\\nu_i^*(x_i)$ 式 15：\n第一步，计算非二次积分函数 $\\mathcal{W}_i(u_i)$ 关于第 $p$ 个控制分量 $u_{ip}$ 的偏导数。由微积分牛顿—莱布尼茨求导法则直接得\n$$\\frac{\\partial \\mathcal{W}_i(u_i)}{\\partial u_{ip}}=2\\beta_i\\tanh^{-1}\\left(\\frac{u_{ip}-c_i}{\\beta_i}\\right)$$\n写成向量形式为 $\\frac{\\partial \\mathcal{W}_i(u_i)}{\\partial u_i}=2\\beta_i\\tanh^{-1}\\left(\\beta_i^{-1}(u_i-C_i)\\right)$，其中 $C_i=[c_i,c_i,\\dots,c_i]^T\\in\\mathbb{R}^{m_i}$。\n第二步，令 $\\frac{\\partial H}{\\partial u_i}\\big|_{u_i=u_i^*}=0$，得到\n$$g_i^T(x_i)\\nabla V_i^*(x_i)+2\\beta_i\\tanh^{-1}\\left(\\beta_i^{-1}(u_i^*(x_i)-C_i)\\right)=0$$\n移项并除以 $2\\beta_i$ 得 $\\tanh^{-1}\\left(\\beta_i^{-1}(u_i^*(x_i)-C_i)\\right)=-\\frac{1}{2\\beta_i}g_i^T(x_i)\\nabla V_i^*(x_i)$。两侧同取奇函数 $\\tanh(\\cdot)$ 并整理即得式 14：\n$$u_i^*(x_i)=-\\beta_i\\tanh\\left(\\frac{1}{2\\beta_i}g_i^T(x_i)\\nabla V_i^*(x_i)\\right)+C_i$$\n第三步，令 $\\frac{\\partial H}{\\partial \\nu_i}\\big|_{\\nu_i=\\nu_i^*}=0$，由于 $\\frac{\\partial(\\eta_i\\|\\nu_i\\|^2)}{\\partial \\nu_i}=2\\eta_i\\nu_i$，可得\n$$h_i^T(x_i)\\nabla V_i^*(x_i)+2\\eta_i\\nu_i^*(x_i)=0$$\n立即解得式 15：\n$$\\nu_i^*(x_i)=-\\frac{1}{2\\eta_i}h_i^T(x_i)\\nabla V_i^*(x_i)$$\n\n三、推导时间驱动 HJBE 式 16：\n将式 14 与式 15 代入式 13 并令其等于 0，注意辅助控制相关两项合并如下：\n$$(\\nabla V_i^*(x_i))^T h_i(x_i)\\nu_i^*(x_i)+\\eta_i\\|\\nu_i^*(x_i)\\|^2=-\\frac{1}{2\\eta_i}\\|h_i^T(x_i)\\nabla V_i^*(x_i)\\|^2+\\frac{1}{4\\eta_i}\\|h_i^T(x_i)\\nabla V_i^*(x_i)\\|^2=-\\left\\|\\frac{1}{2\\sqrt{\\eta_i}}h_i^T(x_i)\\nabla V_i^*(x_i)\\right\\|^2$$\n主控制相关交叉项展开为 $-\\beta_i(\\nabla V_i^*(x_i))^T g_i(x_i)\\tanh\\left(\\frac{1}{2\\beta_i}g_i^T(x_i)\\nabla V_i^*(x_i)\\right)+(\\nabla V_i^*(x_i))^T g_i(x_i)C_i$，于是得到完整的时间驱动 HJBE 式 16：\n$$\\begin{aligned}&(\\nabla V_i^*(x_i))^T f_i(x_i)+\\rho_i P_i^2(x_i)+Q_i(x_i)+\\mathcal{W}_i\\left(-\\beta_i\\tanh\\left(\\frac{1}{2\\beta_i}g_i^T(x_i)\\nabla V_i^*(x_i)\\right)+C_i\\right)\\\\&-\\beta_i(\\nabla V_i^*(x_i))^T g_i(x_i)\\tanh\\left(\\frac{1}{2\\beta_i}g_i^T(x_i)\\nabla V_i^*(x_i)\\right)+(\\nabla V_i^*(x_i))^T g_i(x_i)C_i-\\alpha_i V_i^*(x_i)-\\left\\|\\frac{1}{2\\sqrt{\\eta_i}}h_i^T(x_i)\\nabla V_i^*(x_i)\\right\\|^2=0\\end{aligned}$$\n\n四、闭式积分式 36 推导与非对称限幅验证：\n对标量输入作换元 $z=(s-c_i)/\\beta_i$，则 $\\mathrm{d}s=\\beta_i\\mathrm{d}z$，应用分部积分公式 $\\int \\tanh^{-1}(z)\\,\\mathrm{d}z=z\\tanh^{-1}(z)+\\frac{1}{2}\\ln(1-z^2)$，可得式 36：\n$$\\mathcal{W}_i(u_i)=2\\beta_i^2\\int_0^{(u_i-c_i)/\\beta_i}\\tanh^{-1}(z)\\,\\mathrm{d}z=2\\beta_i(u_i-c_i)\\tanh^{-1}\\left(\\frac{u_i-c_i}{\\beta_i}\\right)+\\beta_i^2\\ln\\left(1-\\frac{(u_i-c_i)^2}{\\beta_i^2}\\right)$$\n且当 $u_i=c_i$ 时 $\\mathcal{W}_i(c_i)=0$，在 $u_i\\in(u^i_{\\min},u^i_{\\max})$ 内 $\\mathcal{W}_i(u_i)\\ge 0$ 为半正定函数。对于式 14 的任意第 $p$ 分量，因对任意实数 $y$ 成立 $-1<\\tanh(y)<1$，乘以 $-\\beta_i$ 并加上 $c_i$ 得\n$$c_i-\\beta_i < u_{ip}^*(x_i) < c_i+\\beta_i$$\n代入 $c_i-\\beta_i=u^i_{\\min}$ 与 $c_i+\\beta_i=u^i_{\\max}$，故 $u_i^*(x_i)$ 自动严格满足非对称输入约束集合 $U_i$。",
+      "keyTakeaway": "以 $c_i$ 为积分下限、$\\beta_i$ 为缩放尺度的 $\\tanh^{-1}$ 积分函数天然生成平移缩放型 $\\tanh$ 最优控制律，使非对称限幅约束无需额外投影即可严格满足。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-B · Time-Driven HJBE",
+        "verbatimQuote": "Equation (16) is called the time-driven HJBE, for it is solved in a time-driven mechanism. As proved in [21], the solutions of the N time-driven HJBEs like (16) all together consti- tute the decentralized control. Apparently, the decentralized control law developed in [21] was implemented in the time- driven mechanism. As pointed out in [29], the time-driven control laws updated the control policies periodically and often resulted in heavy computational burden. To avoid such a deﬁciency, we shall present a decentralized event-driven control law for interconnected system (1).",
+        "highlightAnchors": [
+          "Equation (16) is called the time-driven HJBE",
+          "updated the control policies periodically and often",
+          "present a decentralized event-driven control law for"
+        ],
+        "highlightKeywords": [
+          "time-driven HJBE",
+          "heavy computational burden",
+          "decentralized event-driven control law"
+        ],
+        "image": "evidence/P11/P11-Q06.webp",
+        "fullPageImage": "pages/P11/p04.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P11-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 III-A 节提出的事件驱动机制、采样误差式 17、同步更新控制策略式 18 与式 19 以及事件驱动哈密顿—雅可比—贝尔曼方程 ED-HJBE 式 20，下列哪一项判断是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由于将 $u_i$ 与 $\\nu_i$ 均替换为采样状态函数，ED-HJBE 式 20 中关于辅助控制的最后两项可以直接合并化简为单一负平方项 $-\\left\\|\\frac{1}{2\\sqrt{\\eta_i}}h_i^T(\\bar{x}_{i,k})\\nabla V_i^*(\\bar{x}_{i,k})\\right\\|^2$"
+        },
+        {
+          "key": "B",
+          "text": "为了抑制不匹配互联项的影响，ED-HJBE 式 20 中主控制 $\\mu_i^*(\\bar{x}_{i,k})$ 采用采样状态 $\\bar{x}_{i,k}$，但辅助控制仍保持连续时间状态反馈 $\\nu_i^*(x_i(t))$"
+        },
+        {
+          "key": "C",
+          "text": "采样误差定义为 $e_{i,k}(t)=\\bar{x}_{i,k}-x_i(t)$，仅当事件触发时刻 $t=t_k^i$ 时 $e_{i,k}(t_k^i)=0$ 且主控制 $\\mu_i^*(\\bar{x}_{i,k})$ 与辅助控制 $\\upsilon_i^*(\\bar{x}_{i,k})$ 同步更新，在保持区间 $[t_k^i, t_{k+1}^i)$ 内两者均通过零阶保持维持常值"
+        },
+        {
+          "key": "D",
+          "text": "在保持区间 $[t_k^i, t_{k+1}^i)$ 内事件驱动机制持续将 $e_{i,k}(t)$ 钳位为 0，仅在触发时刻 $t=t_k^i$ 处产生非 0 跳变误差以驱动策略更新"
+        }
+      ],
+      "answer": "C",
+      "explanation": "逐项核对第 4 页至第 5 页第 III-A 节内容：式 17 定义采样误差为 $e_{i,k}(t)=\\bar{x}_{i,k}-x_i(t)$，其中 $t\\in[t_k^i, t_{k+1}^i)$ 且 $\\bar{x}_{i,k}=x_i(t_k^i)$。当触发事件在 $t=t_k^i$ 发生时，$e_{i,k}(t_k^i)=0$ 并更新控制策略；当非触发时刻 $t\\neq t_k^i$ 时，$e_{i,k}(t)\\neq 0$，系统依靠零阶保持技术维持控制策略恒定，故选项 D 描述与事实完全相反。根据式 18 与式 19，论文明确在事件驱动机制下同步构造事件驱动最优控制 $\\mu_i^*(\\bar{x}_{i,k},t)=u_i^*(\\bar{x}_{i,k})$ 与事件驱动最优辅助控制 $\\upsilon_i^*(\\bar{x}_{i,k},t)=\\nu_i^*(\\bar{x}_{i,k})=-\\frac{1}{2\\eta_i}h_i^T(\\bar{x}_{i,k})\\nabla V_i^*(\\bar{x}_{i,k})$，二者在 $[t_k^i, t_{k+1}^i)$ 上均保持不变，故选项 C 正确、选项 B 错误。对于选项 A，观察式 20 的最后两项：$-\\frac{1}{2\\eta_i}(\\nabla V_i^*(x_i))^T h_i(x_i)h_i^T(\\bar{x}_{i,k})\\nabla V_i^*(\\bar{x}_{i,k})+\\left\\|\\frac{1}{2\\sqrt{\\eta_i}}h_i^T(\\bar{x}_{i,k})\\nabla V_i^*(\\bar{x}_{i,k})\\right\\|^2$，由于前者同时含当前状态 $x_i$ 与采样状态 $\\bar{x}_{i,k}$，而后者仅含采样状态 $\\bar{x}_{i,k}$，一般不能合并为时间驱动 HJBE 式 16 的单一负平方项，仅在 $x_i=\\bar{x}_{i,k}$ 时才退化合并，故选项 A 错误。",
+      "keyTakeaway": "ED-HJBE 与时间驱动 HJBE 的结构差异集中体现在控制项和辅助控制项中当前状态 $x_i$ 与采样状态 $\\bar{x}_{i,k}$ 的分离，且主控与辅助控制在同一事件序列下同步经零阶保持更新。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Zero-Order Hold and Event-Driven Mechanism",
+        "verbatimQuote": "if the event given in the ith constrained auxiliary subsystem is not triggered (such as t = ti k), we get ei,k(ti k) = 0 and thus keep the control policy unchanged over the interval [ti k, ti k+1), k = 0, 1, 2, . . . The latter needs the zero-order hold technique [31], which is expressed as",
+        "highlightAnchors": [
+          "if the event given in the ith",
+          "keep the control policy unchanged over the interval",
+          "The latter needs the zero-order hold technique"
+        ],
+        "highlightKeywords": [
+          "constrained auxiliary subsystem",
+          "keep the control policy unchanged",
+          "zero-order hold technique"
+        ],
+        "image": "evidence/P11/P11-Q07.webp",
+        "fullPageImage": "pages/P11/p05.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P11-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文第 III-C 节设计的单评判网络自适应评判架构式 26 至式 32 中，关于近似哈密顿误差 $e_{c_i}$、归一化梯度下降权值更新律式 31 及权值误差动态式 32 的表达式，下列哪一项完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "每个子系统需同时配置评判网络与执行网络，权值更新律中的归一化因子为 $(1+\\varphi_i^T\\varphi_i)^{-1}$，且回归向量 $\\varphi_i$ 不含折扣项 $-\\alpha_i\\sigma_{c_i}(x_i)$"
+        },
+        {
+          "key": "B",
+          "text": "权值误差定义为 $\\tilde{\\omega}_{c_i}=\\hat{\\omega}_{c_i}-\\omega_{c_i}$，因此其动态方程右端第一项为正定项 $+\\lambda_i\\phi_i\\phi_i^T\\tilde{\\omega}_{c_i}$，需依赖经验回放项才能稳定权值误差"
+        },
+        {
+          "key": "C",
+          "text": "权值更新律在保持区间 $[t_k^i, t_{k+1}^i)$ 内停止运行、仅在事件触发瞬间 $t=t_k^i$ 按离散差分方程更新，且残差项 $\\varepsilon_{H_i}$ 满足 $\\varepsilon_{H_i}=+\\nabla\\varepsilon_{c_i}^T(x_i)(f_i+g_i\\hat{\\mu}_i+h_i\\hat{\\upsilon}_i)-\\alpha_i\\varepsilon_{c_i}(x_i)$"
+        },
+        {
+          "key": "D",
+          "text": "每个子系统仅配置评判神经网络 $\\hat{V}_i^*(x_i)=\\hat{\\omega}_{c_i}^T\\sigma_{c_i}(x_i)$；定义 $\\varphi_i=\\nabla\\sigma_{c_i}(x_i)(f_i+g_i\\hat{\\mu}_i+h_i\\hat{\\upsilon}_i)-\\alpha_i\\sigma_{c_i}(x_i)$ 与目标 $E(e_{c_i})=\\frac{1}{2}e_{c_i}^T e_{c_i}$，权值律为 $\\dot{\\hat{\\omega}}_{c_i}=-\\frac{\\lambda_i\\varphi_i}{(1+\\varphi_i^T\\varphi_i)^2}e_{c_i}$，记 $\\tilde{\\omega}_{c_i}=\\omega_{c_i}-\\hat{\\omega}_{c_i}$ 与 $\\phi_i=\\frac{\\varphi_i}{1+\\varphi_i^T\\varphi_i}$，则权值误差动态满足 $\\dot{\\tilde{\\omega}}_{c_i}=-\\lambda_i\\phi_i\\phi_i^T\\tilde{\\omega}_{c_i}+\\lambda_i\\frac{\\phi_i}{1+\\varphi_i^T\\varphi_i}\\varepsilon_{H_i}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "对照论文第 6 页式 26 至式 32 逐一核查：第一，架构是纯评判网络即 critic-only 结构，仅用单一评判网络 $\\hat{V}_i^*(x_i)=\\hat{\\omega}_{c_i}^T\\sigma_{c_i}(x_i)$ 近似最优值函数，主控 $\\hat{\\mu}_i(\\bar{x}_{i,k})$ 与辅助控 $\\hat{\\upsilon}_i(\\bar{x}_{i,k})$ 直接由 $\\hat{\\omega}_{c_i}$ 解析算出，不需要额外的执行网络，故选项 A 错误；第二，式 29 中 $\\varphi_i=\\nabla\\sigma_{c_i}(x_i)(f_i(x_i)+g_i(x_i)\\hat{\\mu}_i(\\bar{x}_{i,k})+h_i(x_i)\\hat{\\upsilon}_i(\\bar{x}_{i,k}))-\\alpha_i\\sigma_{c_i}(x_i)$ 明确包含折扣项 $-\\alpha_i\\sigma_{c_i}(x_i)$，近似哈密顿误差 $e_{c_i}=\\hat{\\omega}_{c_i}^T\\varphi_i+\\rho_i P_i^2(x_i)+Q_i(x_i)+\\mathcal{W}_i(\\hat{\\mu}_i(\\bar{x}_{i,k}))+\\eta_i\\|\\hat{\\upsilon}_i(\\bar{x}_{i,k})\\|^2$；第三，式 31 在时间区间 $t\\in[t_k^i, t_{k+1}^i)$ 上连续采用带平方归一化因子 $(1+\\varphi_i^T\\varphi_i)^{-2}$ 的梯度下降律 $\\dot{\\hat{\\omega}}_{c_i}=-\\frac{\\lambda_i}{2(1+\\varphi_i^T\\varphi_i)^2}\\frac{\\partial E(e_{c_i})}{\\partial\\hat{\\omega}_{c_i}}=-\\frac{\\lambda_i\\varphi_i}{(1+\\varphi_i^T\\varphi_i)^2}e_{c_i}$，不是仅在触发瞬间离散更新，且残差 $\\varepsilon_{H_i}=-\\nabla\\varepsilon_{c_i}^T(x_i)(f_i+g_i\\hat{\\mu}_i+h_i\\hat{\\upsilon}_i)+\\alpha_i\\varepsilon_{c_i}(x_i)$ 的符号与选项 C 相反；第四，式 32 明确定义 $\\tilde{\\omega}_{c_i}=\\omega_{c_i}-\\hat{\\omega}_{c_i}$，求导得 $\\dot{\\tilde{\\omega}}_{c_i}=-\\dot{\\hat{\\omega}}_{c_i}=-\\lambda_i\\phi_i\\phi_i^T\\tilde{\\omega}_{c_i}+\\lambda_i\\frac{\\phi_i}{1+\\varphi_i^T\\varphi_i}\\varepsilon_{H_i}$，右端第一项为负半定衰减项，且该论文未使用经验回放而是借助持续激励假设 5 保证权值误差有界，故选项 B 错误，选项 D 完全正确。",
+      "keyTakeaway": "单评判网络采用平方归一化因子 $(1+\\varphi_i^T\\varphi_i)^{-2}$，使回归项写成 $\\phi_i\\phi_i^T$ 且附加扰动系数含 $\\frac{1}{1+\\varphi_i^T\\varphi_i}\\le 1$，为后续李雅普诺夫证明提供关键放缩条件。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-C · Critic Weight Tuning Law",
+        "verbatimQuote": "To make ˆωci →ωci , we need to force eci →0, that is, eci in (30) must be made small enough. To attain this goal, we tune ˆωci to minimize E(eci) = (1/2)eT cieci. The tuning rule for ˆωci is derived via applying both the gradient descent approach and the normalization technique to E(eci),",
+        "highlightAnchors": [
+          "must be made small enough",
+          "derived via applying both the gradient descent approach",
+          "and the normalization technique to"
+        ],
+        "highlightKeywords": [
+          "must be made small enough",
+          "gradient descent approach",
+          "normalization technique"
+        ],
+        "image": "evidence/P11/P11-Q08.webp",
+        "fullPageImage": "pages/P11/p06.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P11-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "根据论文第 7 页注记 7 对所提自适应评判设计 ACDs 与文献 [6] 及文献 [5] 的对比说明，下列哪一项概括完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "文献 [5] 已经解决了不匹配互联与非对称输入约束的分散事件驱动控制，该论文仅是在文献 [5] 基础上把执行—评判双网络简化为单评判网络"
+        },
+        {
+          "key": "B",
+          "text": "相比文献 [6]，该论文将离散时间零和博弈扩展为连续时间零和博弈；相比文献 [5]，该论文的主要改进是取消了神经网络逼近误差有界假设并省去了评判网络梯度下降步骤"
+        },
+        {
+          "key": "C",
+          "text": "相比未考察闭环系统稳定性分析的文献 [6]，该论文将 ACDs 与李雅普诺夫稳定性分析和梯度下降法等自适应控制方法深度融合；相比仅处理含匹配扰动且忽略互联项的文献 [5]，该论文存在两项核心区别，即必须引入事件驱动辅助控制 $\\hat{\\upsilon}_i(\\bar{x}_{i,k})$ 式 28，以及受非对称输入约束影响的事件驱动主控制 $\\hat{\\mu}_i(\\bar{x}_{i,k})$ 式 27 结构更为复杂"
+        },
+        {
+          "key": "D",
+          "text": "文献 [6] 与文献 [5] 均仅适用于线性时不变互联系统，该论文首次将自适应动态规划应用于连续时间非线性系统"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 7 页注记 7 专门分两点阐明了该论文 ACDs 与文献 [6]、[5] 的核心差异：第一点指出，该论文所提分散事件驱动受约束控制方案将 ACDs 与李雅普诺夫稳定性分析、梯度下降法等自适应控制方法相结合，这与文献 [6] 所提不考察闭环系统稳定性分析的 ADP 方法完全不同；第二点指出，虽然该论文 ACDs 的设计思路与文献 [5] 相近，但文献 [5] 仅研究含匹配扰动且忽略子系统互联的非线性对象，而该论文将其拓展至同时具有不匹配互联与非对称输入约束的非线性系统，由此带来两项核心区别：一是必须新增事件驱动辅助控制 $\\hat{\\upsilon}_i(\\bar{x}_{i,k})$ 式 28，这是文献 [5] 中完全不需要的；二是事件驱动主控制 $\\hat{\\mu}_i(\\bar{x}_{i,k})$ 式 27 的结构比文献 [5] 更加复杂，因而使用 ACDs 推导并证明该控制律远比文献 [5] 困难。选项 A、B、D 均与注记 7 原文事实不符，故正确答案为 C。",
+      "keyTakeaway": "注记 7 明确了该论文相对 [6] 的闭环稳定性分析特征，以及相对 [5] 在不匹配互联事件驱动辅助控制与非对称复杂主控制两方面的非平凡拓展。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Remark 7",
+        "verbatimQuote": "1) The present decentralized event-driven constrained con- trol scheme is obtained by using ACDs incorporated with adaptive control methods, such as Laypunov sta- bility analyses and gradient descent approaches. Thus, the ACDs developed in this article are totally different from the ADP method proposed in [6], which does not look into stability analyses of the closed-loop system. 2) The present ACDs are actually in a similar spirit as [5]. In this article, we extend the work of [5] to obtain the decentralized event-driven control of nonlinear systems with mismatched interconnections and asymmetric input constraints.",
+        "highlightAnchors": [
+          "obtained by using ACDs incorporated with adaptive control",
+          "does not look into stability analyses of",
+          "extend the work of [5] to obtain"
+        ],
+        "highlightKeywords": [
+          "totally different from the ADP method proposed in [6]",
+          "does not look into stability analyses",
+          "mismatched interconnections and asymmetric input constraints"
+        ],
+        "image": "evidence/P11/P11-Q09.webp",
+        "fullPageImage": "pages/P11/p07.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P11-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请结合论文第 6 页式 22 至式 32 与第 7 页算法 1，完整推导以下内容：一、由评判神经网络重构式 22 至式 23 与拉格朗日中值定理导出含逼近误差项的事件驱动最优控制式 24 及事件驱动最优辅助控制式 25；二、写出残差 $\\varepsilon_{H_i}$ 与权值误差动态式 32 的完整推导过程；三、分步骤给出算法 1 的初始化参数、迭代循环条件、事件判定同步更新步骤、终止准则及最终分散式控制器的组合方式。",
+      "answer": "利用拉格朗日中值定理对 $\\tanh$ 展开可得 $\\mu_i^*(\\bar{x}_{i,k})=-\\beta_i\\tanh(\\Upsilon_1(\\bar{x}_{i,k}))+\\varepsilon_{\\mu_i^*}(\\bar{x}_{i,k})+C_i$，其中误差项为 $\\varepsilon_{\\mu_i^*}(\\bar{x}_{i,k})=-\\frac{1}{2}(I_{m_i}-\\mathcal{E}(\\varsigma(\\bar{x}_{i,k})))g_i^T(\\bar{x}_{i,k})\\nabla\\varepsilon_{c_i}(\\bar{x}_{i,k})$；由 $H(x_i,\\nabla V_i^*,\\hat{\\mu}_i,\\hat{\\upsilon}_i)$ 与近似哈密顿量之差得到 $e_{c_i}=-\\tilde{\\omega}_{c_i}^T\\varphi_i+\\varepsilon_{H_i}$，代入式 31 即得式 32。算法 1 按“参数初始化、计算当前估计主控与辅助控、按式 31 更新评判权值、计算采样误差与阈值并检验 $\\|e_{i,k}\\|>\\sqrt{\\check{e}_{i,T}}$ 以同步更新 $\\hat{\\mu}_i^{(q)}$ 与 $\\hat{\\upsilon}_i^{(q)}$、检验 $q\\ge q_{\\max}$ 或 $\\|\\hat{\\omega}_{c_i}^{(q+1)}-\\hat{\\omega}_{c_i}^{(q)}\\|<\\epsilon_0$ 终止迭代、最后将各收敛权值代入式 27 组成全局分散事件驱动受约束控制器”执行。",
+      "explanation": "一、由神经网络重构与中值定理推导式 24 与式 25：\n第一步，在紧集 $\\Omega_i$ 上用含 $\\ell_i$ 个神经元的评判神经网络重构最优值函数式 22：$V_i^*(x_i)=\\omega_{c_i}^T\\sigma_{c_i}(x_i)+\\varepsilon_{c_i}(x_i)$，其中基函数分量在 $x_i\\neq 0$ 时线性无关且 $\\sigma_{c_i s}(0)=0$，当 $\\ell_i\\to\\infty$ 时逼近误差 $\\varepsilon_{c_i}(x_i)\\to 0$。在采样状态 $\\bar{x}_{i,k}$ 处求梯度得式 23：\n$$\\nabla V_i^*(\\bar{x}_{i,k})=\\nabla\\sigma_{c_i}^T(\\bar{x}_{i,k})\\omega_{c_i}+\\nabla\\varepsilon_{c_i}(\\bar{x}_{i,k})$$\n第二步，记 $\\Upsilon_1(\\bar{x}_{i,k})=\\frac{1}{2\\beta_i}g_i^T(\\bar{x}_{i,k})\\nabla\\sigma_{c_i}^T(\\bar{x}_{i,k})\\omega_{c_i}$，则式 18 中 $\\tanh$ 的完整宗量为 $\\Upsilon_1(\\bar{x}_{i,k})+\\frac{1}{2\\beta_i}g_i^T(\\bar{x}_{i,k})\\nabla\\varepsilon_{c_i}(\\bar{x}_{i,k})$。对向量函数 $\\tanh(\\cdot)$ 按各分量应用拉格朗日中值定理，因 $\\frac{\\mathrm{d}}{\\mathrm{d}y}\\tanh(y)=1-\\tanh^2(y)$，存在位于 $\\frac{1}{2\\beta_i}g_i^T(\\bar{x}_{i,k})\\nabla V_i^*(\\bar{x}_{i,k})$ 与 $\\Upsilon_1(\\bar{x}_{i,k})$ 之间的中值向量 $\\varsigma(\\bar{x}_{i,k})\\in\\mathbb{R}^{m_i}$，使得\n$$\\tanh\\left(\\frac{1}{2\\beta_i}g_i^T(\\bar{x}_{i,k})\\nabla V_i^*(\\bar{x}_{i,k})\\right)=\\tanh\\left(\\Upsilon_1(\\bar{x}_{i,k})\\right)+\\left(I_{m_i}-\\mathcal{E}(\\varsigma(\\bar{x}_{i,k}))\\right)\\frac{1}{2\\beta_i}g_i^T(\\bar{x}_{i,k})\\nabla\\varepsilon_{c_i}(\\bar{x}_{i,k})$$\n其中对角阵 $\\mathcal{E}(\\varsigma(\\bar{x}_{i,k}))=\\operatorname{diag}\\{\\tanh^2(\\varsigma_p(\\bar{x}_{i,k}))\\}$。两端同乘 $-\\beta_i$ 并加 $C_i$，因子 $\\beta_i$ 精确约去，即得式 24：\n$$\\mu_i^*(\\bar{x}_{i,k})=-\\beta_i\\tanh\\left(\\Upsilon_1(\\bar{x}_{i,k})\\right)+\\varepsilon_{\\mu_i^*}(\\bar{x}_{i,k})+C_i$$\n其中 $\\varepsilon_{\\mu_i^*}(\\bar{x}_{i,k})=-\\frac{1}{2}\\left(I_{m_i}-\\mathcal{E}(\\varsigma(\\bar{x}_{i,k}))\\right)g_i^T(\\bar{x}_{i,k})\\nabla\\varepsilon_{c_i}(\\bar{x}_{i,k})$。\n第三步，将式 23 直接代入事件驱动辅助控制式 19，因辅助控制对梯度呈线性，立得式 25：\n$$\\upsilon_i^*(\\bar{x}_{i,k})=-\\frac{1}{2\\eta_i}h_i^T(\\bar{x}_{i,k})\\nabla\\sigma_{c_i}^T(\\bar{x}_{i,k})\\omega_{c_i}+\\varepsilon_{\\upsilon_i^*}(\\bar{x}_{i,k})$$\n其中逼近误差为 $\\varepsilon_{\\upsilon_i^*}(\\bar{x}_{i,k})=-\\frac{1}{2\\eta_i}h_i^T(\\bar{x}_{i,k})\\nabla\\varepsilon_{c_i}(\\bar{x}_{i,k})$，注记原文第 6 页式 25 中 $h_i^T(x_i)$ 处存在一处下标印刷笔误，实际采样形式见式 19 与式 28。\n\n二、近似哈密顿误差与权值误差动态式 32 推导：\n用估计权值 $\\hat{\\omega}_{c_i}$ 替代理想权值 $\\omega_{c_i}$，得到评判网络输出 $\\hat{V}_i^*(x_i)=\\hat{\\omega}_{c_i}^T\\sigma_{c_i}(x_i)$ 式 26、估计主控 $\\hat{\\mu}_i(\\bar{x}_{i,k})=-\\beta_i\\tanh(\\Upsilon_2(\\bar{x}_{i,k}))+C_i$ 式 27，其中 $\\Upsilon_2(\\bar{x}_{i,k})=\\frac{1}{2\\beta_i}g_i^T(\\bar{x}_{i,k})\\nabla\\sigma_{c_i}^T(\\bar{x}_{i,k})\\hat{\\omega}_{c_i}$，以及估计辅助控 $\\hat{\\upsilon}_i(\\bar{x}_{i,k})=-\\frac{1}{2\\eta_i}h_i^T(\\bar{x}_{i,k})\\nabla\\sigma_{c_i}^T(\\bar{x}_{i,k})\\hat{\\omega}_{c_i}$ 式 28。\n构造回归向量 $\\varphi_i=\\nabla\\sigma_{c_i}(x_i)(f_i(x_i)+g_i(x_i)\\hat{\\mu}_i(\\bar{x}_{i,k})+h_i(x_i)\\hat{\\upsilon}_i(\\bar{x}_{i,k}))-\\alpha_i\\sigma_{c_i}(x_i)$ 式 29。由于真实值函数 $V_i^*=\\omega_{c_i}^T\\sigma_{c_i}+\\varepsilon_{c_i}$ 满足理想哈密顿方程，可得\n$$\\omega_{c_i}^T\\varphi_i+\\rho_i P_i^2(x_i)+Q_i(x_i)+\\mathcal{W}_i(\\hat{\\mu}_i(\\bar{x}_{i,k}))+\\eta_i\\|\\hat{\\upsilon}_i(\\bar{x}_{i,k})\\|^2=\\varepsilon_{H_i}$$\n其中残差定义为 $\\varepsilon_{H_i}=-\\nabla\\varepsilon_{c_i}^T(x_i)(f_i(x_i)+g_i(x_i)\\hat{\\mu}_i(\\bar{x}_{i,k})+h_i(x_i)\\hat{\\upsilon}_i(\\bar{x}_{i,k}))+\\alpha_i\\varepsilon_{c_i}(x_i)$。将其与式 30 中的 $e_{c_i}=\\hat{\\omega}_{c_i}^T\\varphi_i+\\rho_i P_i^2(x_i)+Q_i(x_i)+\\mathcal{W}_i(\\hat{\\mu}_i(\\bar{x}_{i,k}))+\\eta_i\\|\\hat{\\upsilon}_i(\\bar{x}_{i,k})\\|^2$ 相减，利用 $\\tilde{\\omega}_{c_i}=\\omega_{c_i}-\\hat{\\omega}_{c_i}$ 得\n$$e_{c_i}=-\\tilde{\\omega}_{c_i}^T\\varphi_i+\\varepsilon_{H_i}$$\n代入归一化梯度下降更新律式 31 即 $\\dot{\\hat{\\omega}}_{c_i}=-\\frac{\\lambda_i\\varphi_i}{(1+\\varphi_i^T\\varphi_i)^2}e_{c_i}$，对 $\\tilde{\\omega}_{c_i}=\\omega_{c_i}-\\hat{\\omega}_{c_i}$ 求时间导数得\n$$\\dot{\\tilde{\\omega}}_{c_i}=-\\dot{\\hat{\\omega}}_{c_i}=\\frac{\\lambda_i\\varphi_i}{(1+\\varphi_i^T\\varphi_i)^2}\\left(-\\varphi_i^T\\tilde{\\omega}_{c_i}+\\varepsilon_{H_i}\\right)=-\\lambda_i\\phi_i\\phi_i^T\\tilde{\\omega}_{c_i}+\\lambda_i\\frac{\\phi_i}{1+\\varphi_i^T\\varphi_i}\\varepsilon_{H_i}$$\n其中 $\\phi_i=\\frac{\\varphi_i}{1+\\varphi_i^T\\varphi_i}$，即精确得到式 32。\n\n三、算法 1 的完整在线执行步骤：\n1. 初始化：选取正设计参数 $\\alpha_i, \\rho_i, \\ell_i, \\lambda_i$；确定系统与约束参数 $b_{ij}\\ge 0$、$c_i$、$0<\\eta_i\\le 1$、$\\beta_i>0$、$0<\\gamma_i<1/2$、$K_{\\max}>0$ 及正定矩阵 $Q_i$；设定初始状态 $x_{i0}$ 与初始采样状态 $\\bar{x}_{i0}$、计算精度 $\\epsilon_0>0$、最大迭代步数 $q_{\\max}\\in\\mathbb{Z}_+$、初始迭代计数 $q=0$ 及确保初始策略容许的初始评判权值向量 $\\hat{\\omega}_{c_i}^{(0)}$。\n2. 策略评估与权值更新循环：在第 $q$ 步按式 27 与式 28 计算当前估计控制 $\\hat{\\mu}_i^{(q)}(\\bar{x}_{i,k})$ 与估计辅助控制 $\\hat{\\upsilon}_i^{(q)}(\\bar{x}_{i,k})$；随后依据式 31 计算更新后的权值向量 $\\hat{\\omega}_{c_i}^{(q+1)}$，并将迭代计数增至 $q\\leftarrow q+1$。\n3. 事件驱动检测与同步更新：计算当前采样误差 $e_{i,k}=\\bar{x}_{i,k}-x_i$ 与阈值 $\\check{e}_{i,T}=\\frac{1-2\\gamma_i}{4K_{\\max}^2}Q_i(x_i)$；若满足 $\\|e_{i,k}\\|>\\sqrt{\\check{e}_{i,T}}$，则同步按最新权值 $\\hat{\\omega}_{c_i}^{(q)}$ 与新采样状态更新主控制 $\\hat{\\mu}_i^{(q)}(\\bar{x}_{i,k})=-\\beta_i\\tanh(\\Upsilon_2^{(q)}(\\bar{x}_{i,k}))+C_i$ 与辅助控制 $\\hat{\\upsilon}_i^{(q)}(\\bar{x}_{i,k})=-\\frac{1}{2\\eta_i}h_i^T(\\bar{x}_{i,k})\\nabla\\sigma_{c_i}^T(\\bar{x}_{i,k})\\hat{\\omega}_{c_i}^{(q)}$。\n4. 终止判定与全局分散组合：重复上述循环直至满足 $q\\ge q_{\\max}$ 或 $\\|\\hat{\\omega}_{c_i}^{(q+1)}-\\hat{\\omega}_{c_i}^{(q)}\\|<\\epsilon_0$；将最终收敛权值 $\\hat{\\omega}_{c_i}^{(q+1)}$ 代入式 27 得到各子系统的近似最优事件驱动主控 $\\hat{\\mu}_i^*(\\bar{x}_{i,k})$，全部 $N$ 个子系统的 $\\hat{\\mu}_1^*(\\bar{x}_{1,k}),\\dots,\\hat{\\mu}_N^*(\\bar{x}_{N,k})$ 共同组成原不匹配互联系统的分散式事件驱动受约束控制器。",
+      "keyTakeaway": "中值定理确保 $\\tanh$ 非线性映射的逼近误差仍保持关于 $\\nabla\\varepsilon_{c_i}$ 的线性结构，而算法 1 通过单一评判网络迭代与同步事件检测实现全分散在线实现。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Algorithm 1",
+        "verbatimQuote": "Algorithm 1 Decentralized Event-Driven Constrained Control Strategy for Mismatched Interconnected Systems 1: initialization: Choose the positive parameters αi, ρi, ℓi, and λi; Determine the parameters bi j ≥0, ci, 0 < ηi ≤1, βi > 0, 0 < γi < 1/2, Kmax > 0, and the matrix Qi; Set the initial states xi0 and ¯xi0, the computational accuracy ϵ0 > 0, the maximum iteration step qmax ∈Z+, the initial iteration index q = 0, and the initial weight vector ˆω(0) ci .",
+        "highlightAnchors": [
+          "Algorithm 1 Decentralized Event-Driven Constrained Control",
+          "Choose the positive parameters",
+          "the maximum iteration step"
+        ],
+        "highlightKeywords": [
+          "Algorithm 1",
+          "initialization",
+          "computational accuracy"
+        ],
+        "image": "evidence/P11/P11-Q10.webp",
+        "fullPageImage": "pages/P11/p07.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P11-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 5 页假设 3、注记 4、定理 1 及注记 5 的核心结论，下列哪一项判断是完全正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "定理 1 证明了在事件触发判据 $\\|e_{i,k}(t)\\|^2\\le\\frac{1-2\\gamma_i}{4K_{\\max}^2}Q_i(x_i(t))$ 式 21 且 $\\rho_i\\ge\\rho_i^*$ 下，整个互联闭环系统达到全局渐近稳定，同时无需任何参数权衡"
+        },
+        {
+          "key": "B",
+          "text": "在假设 1 至假设 3 成立且 $0<\\gamma_i<1/2$、$K_{\\max}=\\max\\{K_{u_i^*}, K_{\\nu_i^*}\\}$ 时，定理 1 移除了文献 [19] 所用的强不等式约束 $\\|\\nu_i^*(x_i(t))\\|^2\\le Q_i(x_i(t))$ 并保证互联系统式 1 一致最终有界稳定；注记 5 同时指出，这体现了控制性能由渐近稳定转为 UUB 与移除强不等式之间的权衡，且在假设 2 与假设 3 下最小采样间隔严格大于 0 从而排除芝诺现象"
+        },
+        {
+          "key": "C",
+          "text": "事件触发判据式 21 中的设计参数 $\\gamma_i$ 取值范围为 $0<\\gamma_i<1$，且 $K_{\\max}=\\min\\{K_{u_i^*}, K_{\\nu_i^*}\\}$ 越大时允许的事件阈值 $\\check{e}_{i,T}(t)$ 越大"
+        },
+        {
+          "key": "D",
+          "text": "假设 3 仅要求最优主控制 $u_i^*(x_i)$ 满足局部利普希茨条件，不需要最优辅助控制 $\\nu_i^*(x_i)$ 满足利普希茨条件，因为辅助控制并不施加于实际互联对象式 1"
+        }
+      ],
+      "answer": "B",
+      "explanation": "逐项核对论文第 5 页内容：第一，假设 3 对时间驱动最优主控 $u_i^*(x_i)$ 与最优辅助控 $\\nu_i^*(x_i)$ 同时提出利普希茨条件，常数分别为 $K_{u_i^*}>0$ 与 $K_{\\nu_i^*}>0$，由注记 4 推得 $\\|\\mu_i^*(\\bar{x}_{i,k})-u_i^*(x_i)\\|\\le K_{u_i^*}\\|e_{i,k}\\|$ 与 $\\|\\upsilon_i^*(\\bar{x}_{i,k})-\\nu_i^*(x_i)\\|\\le K_{\\nu_i^*}\\|e_{i,k}\\|$，故选项 D 错误；第二，定理 1 的事件触发判据式 21 为 $\\|e_{i,k}(t)\\|^2\\le\\frac{1-2\\gamma_i}{4K_{\\max}^2}Q_i(x_i(t))\\triangleq\\check{e}_{i,T}(t)$，其中明确限定 $0<\\gamma_i<1/2$ 且 $K_{\\max}=\\max\\{K_{u_i^*}, K_{\\nu_i^*}\\}$，且 $K_{\\max}$ 在分母位置，越大则阈值越小，故选项 C 错误；第三，定理 1 证明的稳定性结论是一致最终有界 UUB 稳定，而不是渐近稳定，注记 5 第 1 点专门指出：定理 1 移除了文献 [19] 中的强不等式约束 $\\|\\nu_i^*(x_i(t))\\|^2\\le Q_i(x_i(t))$，但仅保证 UUB 稳定，而不是像文献 [19] 那样保证渐近稳定，体现了控制性能与强限制条件之间的权衡，故选项 A 错误；第四，注记 5 第 2 点结合文献 [34, Th. III.1] 与 [35, Th. 2] 说明，在假设 2 与假设 3 下相邻触发间隔 $\\Delta t_k^i=t_{k+1}^i-t_k^i$ 的最小值满足 $(\\Delta t_k^i)_{\\min_k}>0$，从而有效避免芝诺现象。综上，选项 B 完全准确。",
+      "keyTakeaway": "定理 1 与注记 5 揭示了核心理论权衡：放掉无法解析验证的辅助控制不等式约束后，闭环系统以 UUB 稳定替代渐近稳定，并保持严格正的最小事件间隔。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-B · Theorem 1 and Remark 5",
+        "verbatimQuote": "Remark 5: Some notes for Theorem 1 are given as follows. 1) As shown in Theorem 1, there was no restrictive inequal- ity imposed on the auxiliary control policies. Speciﬁ- cally, Theorem 1 removed strictly restrictive inequalities ∥ν∗ i (xi(t))∥2 ≤Qi(xi(t)), i = 1, 2, . . . , N, used in [19]. This is an advantage of Theorem 1. Note that Theorem 1 developed in this article only assured the UUB stability rather than asymptotical stability of the entire closed-loop system like [19]. Thus, there might exist a tradeoff between the control performance and the restrictive inequalities.",
+        "highlightAnchors": [
+          "Some notes for Theorem 1 are given as",
+          "imposed on the auxiliary control policies",
+          "tradeoff between the control performance and"
+        ],
+        "highlightKeywords": [
+          "removed strictly restrictive inequalities",
+          "only assured the UUB stability",
+          "tradeoff between the control performance"
+        ],
+        "image": "evidence/P11/P11-Q11.webp",
+        "fullPageImage": "pages/P11/p05.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P11-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 2,
+      "stem": "关于论文第 6 页至第 7 页的假设 4、假设 5、定理 2 稳定判据式 34 及注记 6，下列哪一项分析完全符合原文？",
+      "options": [
+        {
+          "key": "A",
+          "text": "定理 2 要求增益参数满足 $3\\lambda_i\\theta_{\\min}(\\phi_i\\phi_i^T)-4\\left(\\frac{b_{h_i}b_{\\sigma_{c_i}}}{\\eta_i}\\right)^2>0$ 式 34；注记 6 阐明假设 5 的持续激励条件具有双重作用，一是促使 $\\hat{\\omega}_{c_i}$ 逼近理想权值 $\\omega_{c_i}$，二是保证对称矩阵 $\\phi_i\\phi_i^T$ 的最小特征值 $\\theta_{\\min}(\\phi_i\\phi_i^T)>0$，从而可通过恰当选择足够大的 $\\lambda_i$ 使式 34 成立"
+        },
+        {
+          "key": "B",
+          "text": "定理 2 的判据式 34 显式依赖输入矩阵上界 $b_{g_i}$ 而与不匹配矩阵上界 $b_{h_i}$ 无关，因为双曲正切函数自身已有界，不匹配通道误差不会耦合进入评判权值误差通道"
+        },
+        {
+          "key": "C",
+          "text": "假设 5 要求回归向量 $\\phi_i$ 在任意无穷长区间上绝对可积，且只要选择足够小的学习率 $\\lambda_i>0$ 即可保证式 34 成立并减小权值误差的最终上界"
+        },
+        {
+          "key": "D",
+          "text": "定理 2 无需假设初始主控与初始辅助控制策略容许，只要假设 4 中的神经网络逼近误差上界 $b_{\\varepsilon_{\\mu_i^*}}, b_{\\varepsilon_{\\upsilon_i^*}}, b_{\\varepsilon_{H_i}}$ 趋近于 0 即可直接启动在线权值更新"
+        }
+      ],
+      "answer": "A",
+      "explanation": "对照论文第 6 页至第 7 页及第 13 页附录 II 核对各项：第一，定理 2 明确给出充分条件式 34：$3\\lambda_i\\theta_{\\min}(\\phi_i\\phi_i^T)-4\\left(\\frac{b_{h_i}b_{\\sigma_{c_i}}}{\\eta_i}\\right)^2>0$。之所以出现 $b_{h_i}b_{\\sigma_{c_i}}/\\eta_i$ 而不是 $b_{g_i}$，是因为主控制经由有界函数 $\\beta_i\\tanh(\\cdot)$ 限幅，其差值平方直接由常数 $16m_i\\beta_i^2$ 控制上界，不会产生 $\\|\\tilde{\\omega}_{c_i}\\|^2$ 项；相反，辅助控制 $\\hat{\\upsilon}_i(\\bar{x}_{i,k})=-\\frac{1}{2\\eta_i}h_i^T(\\bar{x}_{i,k})\\nabla\\sigma_{c_i}^T(\\bar{x}_{i,k})\\hat{\\omega}_{c_i}$ 未经饱和函数限幅，其误差项 $\\Lambda_2$ 中显式产生 $\\frac{b_{h_i}^2 b_{\\sigma_{c_i}}^2}{\\eta_i^2}\\|\\tilde{\\omega}_{c_i}\\|^2$，必须靠评判权值更新项 $-\\frac{3\\lambda_i}{4}\\theta_{\\min}(\\phi_i\\phi_i^T)\\|\\tilde{\\omega}_{c_i}\\|^2$ 压制，故选项 B 错误；第二，注记 6 明确指出引入持续激励假设 5 式 33 $\\varrho_1 I_{\\ell_i}\\le\\int_t^{t+T_0}\\phi_i(\\tau)\\phi_i^T(\\tau)\\,\\mathrm{d}\\tau\\le\\varrho_2 I_{\\ell_i}$ 有两条理由：一是依据文献 [32, Th. 2] 保证 $\\hat{\\omega}_{c_i}$ 收敛至理想权值 $\\omega_{c_i}$，二是保证 $\\theta_{\\min}(\\phi_i\\phi_i^T)>0$，在此情形下恰当选取足够大的 $\\lambda_i$ 即可使式 34 有效，故选项 C 中“绝对可积”与“选小 $\\lambda_i$”均错误；第三，定理 2 明确前提为“If the initial control policies are admissible”，即要求初始策略容许，故选项 D 错误。综上，选项 A 完全正确。",
+      "keyTakeaway": "主控有 $\\tanh$ 有界限幅而辅助控无饱和限幅，导致式 34 中仅出现不匹配通道参数 $b_{h_i}b_{\\sigma_{c_i}}/\\eta_i$，并依靠持续激励与足够大的学习率 $\\lambda_i$ 压制该正项。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Theorem 2 and Remark 6",
+        "verbatimQuote": "Remark 6: There are two reasons for presenting Assump- tion 5. First, according to [32, Th. 2], we have to keep ϕi persistently exciting in order to make ˆωci converge to the ideal weight vector ωci . Second, by using Assumption 5 [or rather, the inequality (33)], we can deduce that θmin(ϕiϕT i ) deﬁned in (34) is positive. In this circumstance, by properly selecting λi, we can keep the inequality (34) valid.",
+        "highlightAnchors": [
+          "There are two reasons for presenting",
+          "converge to the ideal weight vector",
+          "we can keep the inequality (34) valid"
+        ],
+        "highlightKeywords": [
+          "persistently exciting",
+          "two reasons for presenting",
+          "keep the inequality (34) valid"
+        ],
+        "image": "evidence/P11/P11-Q12.webp",
+        "fullPageImage": "pages/P11/p07.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P11-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请给出论文附录 I 中定理 1 的完整逐步数学证明：从全局李雅普诺夫候选函数 $\\mathcal{L}(x)=\\sum_{i=1}^N V_i^*(x_i)$ 式 37 出发，依次完成沿闭环互联轨迹求导式 38、代入 HJBE 恒等式组式 39 得到式 40、杨氏不等式与柯西—施瓦茨不等式放缩、关键代数拆分式 41 至式 43、构造分块对称矩阵 $A$ 式 45 及其正定性论证，最终给出全局状态一致最终有界集合 $\\mathcal{D}_{x_i}$，并精确指出该证明通过哪一步代数拆分移除了文献 [13]、[19] 中的强限制不等式 $\\|\\nu_i^*(x_i)\\|^2\\le Q_i(x_i)$。",
+      "answer": "取全局正定李雅普诺夫函数 $\\mathcal{L}(x)=\\sum_{i=1}^N V_i^*(x_i)$，沿闭环轨迹代入 HJBE 关系式 39 后，对事件误差交叉项用杨氏不等式与注记 4 放缩，对不匹配互联项用柯西—施瓦茨不等式与假设 1 式 4 放缩；核心代数拆分是将 $+\\eta_i\\|\\nu_i^*\\|^2$ 拆为 $+2\\eta_i\\|\\nu_i^*\\|^2-\\eta_i(1-\\eta_i)\\|\\nu_i^*\\|^2-\\eta_i^2\\|\\nu_i^*\\|^2$，其中 $+2\\eta_i\\|\\nu_i^*\\|^2$ 归入紧集上由常数 $\\delta_{M_i}$ 控制的有界项 $\\Psi_i$，从而无需 $\\|\\nu_i^*\\|^2\\le Q_i$；其余项经事件判据式 21 与正定对称分块矩阵 $A=\\begin{bmatrix}\\bar{\\rho}&B^T\\\\B&\\bar{1}\\end{bmatrix}>0$ 抵消，得到当 $x_i\\notin\\mathcal{D}_{x_i}=\\left\\{x_i:\\|x_i\\|\\le 2\\sqrt{\\frac{\\delta_{M_i}}{(3+2\\gamma_i)\\theta_{\\min}(Q_i)}}\\right\\}$ 时 $\\dot{\\mathcal{L}}(x)<0$，证得互联系统式 1 全局 UUB 稳定。",
+      "explanation": "一、李雅普诺夫函数构造与正定性验证：\n取全局李雅普诺夫候选函数式 37：\n$$\\mathcal{L}(x)=\\sum_{i=1}^N V_i^*(x_i)$$\n由最优值函数式 11 的定义，对所有 $x_i\\neq 0$ 有 $V_i^*(x_i)>0$，且 $V_i^*(0)=0$，因此每个 $V_i^*(x_i)$ 为正定函数，从而 $\\mathcal{L}(x)$ 正定。\n\n二、沿闭环互联系统轨迹求导并代入 HJBE 关系式：\n将 $N$ 个最优事件驱动控制 $\\mu_i^*(\\bar{x}_{i,k})$ 施加到原互联系统式 1，结合假设 1 中 $\\Delta f_i(x)=h_i(x_i)d_i(x)$，沿轨迹 $\\dot{x}_i=f_i(x_i)+g_i(x_i)\\mu_i^*(\\bar{x}_{i,k})+h_i(x_i)d_i(x)$ 对 $\\mathcal{L}(x)$ 求导并加减时间驱动最优控制项 $g_i(x_i)u_i^*(x_i)$，得到式 38：\n$$\\dot{\\mathcal{L}}(x)=\\sum_{i=1}^N\\left[(\\nabla V_i^*(x_i))^T\\left(f_i(x_i)+g_i(x_i)u_i^*(x_i)\\right)+(\\nabla V_i^*(x_i))^T g_i(x_i)\\left(\\mu_i^*(\\bar{x}_{i,k})-u_i^*(x_i)\\right)+(\\nabla V_i^*(x_i))^T h_i(x_i)d_i(x)\\right]$$\n由时间驱动 HJBE 式 12 至式 13 以及最优辅助控制式 15 $\\nu_i^*(x_i)=-\\frac{1}{2\\eta_i}h_i^T(x_i)\\nabla V_i^*(x_i)$，直接得到恒等式组式 39：\n$$\\begin{cases}(\\nabla V_i^*(x_i))^T\\left(f_i(x_i)+g_i(x_i)u_i^*(x_i)\\right)=-\\rho_i P_i^2(x_i)-Q_i(x_i)-\\mathcal{W}_i(u_i^*(x_i))+\\alpha_i V_i^*(x_i)+\\eta_i\\|\\nu_i^*(x_i)\\|^2\\\\(\\nabla V_i^*(x_i))^T h_i(x_i)=-2\\eta_i(\\nu_i^*(x_i))^T\\end{cases}$$\n注：式 39 第一式右端出现 $+\\eta_i\\|\\nu_i^*\\|^2$ 是因为哈密顿方程中含 $(\\nabla V_i^*)^T h_i\\nu_i^*+\\eta_i\\|\\nu_i^*\\|^2=-2\\eta_i\\|\\nu_i^*\\|^2+\\eta_i\\|\\nu_i^*\\|^2=-\\eta_i\\|\\nu_i^*\\|^2$，移至等号右端后变号为 $+\\eta_i\\|\\nu_i^*\\|^2$。\n将式 39 代入式 38 得到式 40：\n$$\\dot{\\mathcal{L}}(x)=\\sum_{i=1}^N\\Big[\\alpha_i V_i^*(x_i)-\\rho_i P_i^2(x_i)-Q_i(x_i)-\\mathcal{W}_i(u_i^*)+\\underbrace{(\\nabla V_i^*(x_i))^T g_i(x_i)\\left(\\mu_i^*(\\bar{x}_{i,k})-u_i^*(x_i)\\right)}_{\\Phi_1}+\\eta_i\\|\\nu_i^*(x_i)\\|^2\\underbrace{-2\\eta_i(\\nu_i^*(x_i))^T d_i(x)}_{\\Phi_2}\\Big]$$\n\n三、放缩交叉项 $\\Phi_1$ 与互联项 $\\Phi_2$：\n1. 对 $\\Phi_1$ 应用杨氏不等式 $2\\bar{a}^T\\bar{b}\\le\\|\\bar{a}\\|^2+\\|\\bar{b}\\|^2$，取 $\\bar{a}=-\\frac{1}{2}((\\nabla V_i^*(x_i))^T g_i(x_i))^T$、$\\bar{b}=u_i^*(x_i)-\\mu_i^*(\\bar{x}_{i,k})$，并结合注记 4 第一式 $\\|\\mu_i^*(\\bar{x}_{i,k})-u_i^*(x_i)\\|\\le K_{u_i^*}\\|e_{i,k}\\|$：\n$$\\Phi_1\\le\\frac{1}{4}\\|(\\nabla V_i^*(x_i))^T g_i(x_i)\\|^2+\\|u_i^*(x_i)-\\mu_i^*(\\bar{x}_{i,k})\\|^2\\le\\frac{1}{4}\\|(\\nabla V_i^*(x_i))^T g_i(x_i)\\|^2+K_{u_i^*}^2\\|e_{i,k}\\|^2$$\n2. 对 $\\Phi_2$ 应用柯西—施瓦茨不等式及假设 1 放缩上界式 4：\n$$\\Phi_2\\le 2\\eta_i\\|\\nu_i^*(x_i)\\|\\|d_i(x)\\|\\le 2\\eta_i\\|\\nu_i^*(x_i)\\|\\sum_{j=1}^N b_{ij}P_j(x_j)$$\n\n四、关键代数拆分与移除辅助控制强不等式的核心机制：\n对 $-Q_i(x_i)$ 按 $-Q_i(x_i)=-\\frac{3+2\\gamma_i}{4}Q_i(x_i)-\\frac{1-2\\gamma_i}{4}Q_i(x_i)$ 拆分，同时对 $+\\eta_i\\|\\nu_i^*(x_i)\\|^2$ 施以恒等拆分：\n$$+\\eta_i\\|\\nu_i^*(x_i)\\|^2 = +2\\eta_i\\|\\nu_i^*(x_i)\\|^2 - \\eta_i(1-\\eta_i)\\|\\nu_i^*(x_i)\\|^2 - \\eta_i^2\\|\\nu_i^*(x_i)\\|^2$$\n代回式 40 整理即得式 41：\n$$\\begin{aligned}\\dot{\\mathcal{L}}(x)\\le &-\\sum_{i=1}^N\\left(\\frac{3+2\\gamma_i}{4}Q_i(x_i)-\\Psi_i(x_i,V_i^*,\\nu_i^*(x_i))\\right)-\\sum_{i=1}^N\\left(\\frac{1-2\\gamma_i}{4}Q_i(x_i)-K_{u_i^*}^2\\|e_{i,k}(t)\\|^2\\right)\\\\&-\\sum_{i=1}^N\\mathcal{W}_i(u_i^*)-\\sum_{i=1}^N\\eta_i(1-\\eta_i)\\|\\nu_i^*(x_i)\\|^2-\\sum_{i=1}^N\\left(\\rho_i P_i^2(x_i)+\\eta_i^2\\|\\nu_i^*(x_i)\\|^2-2\\eta_i\\|\\nu_i^*(x_i)\\|\\sum_{j=1}^N b_{ij}P_j(x_j)\\right)\\end{aligned}$$\n其中式 42 定义\n$$\\Psi_i(x_i,V_i^*,\\nu_i^*(x_i))=\\alpha_i V_i^*(x_i)+2\\eta_i\\|\\nu_i^*(x_i)\\|^2+\\frac{1}{4}\\|(\\nabla V_i^*(x_i))^T g_i(x_i)\\|^2$$\n此处正是移除文献 [13]、[19] 强不等式 $\\|\\nu_i^*(x_i)\\|^2\\le Q_i(x_i)$ 的关键所在：以往渐近稳定证明试图用 $-Q_i(x_i)$ 直接逐点抵消 $+\\eta_i\\|\\nu_i^*(x_i)\\|^2$，因而被迫附加 $\\|\\nu_i^*(x_i)\\|^2\\le Q_i(x_i)$；该论文转而将 $+2\\eta_i\\|\\nu_i^*(x_i)\\|^2$ 并入 $\\Psi_i$，借助 $V_i^*(x_i)$ 在紧集 $\\Omega_i$ 上连续可微而有 $\\max\\{\\|V_i^*(x_i)\\|,\\|\\nabla V_i^*(x_i)\\|\\}\\le b_{V_i^*}$，再由式 15 得 $\\|\\nu_i^*\\|\\le\\frac{1}{2\\eta_i}b_{h_i}b_{V_i^*}$ 与假设 2 得 $\\|g_i\\|\\le b_{g_i}$，直接将 $\\Psi_i$ 放缩为固定正常数 $\\delta_{M_i}$ 式 43：\n$$\\Psi_i(x_i,V_i^*,\\nu_i^*(x_i))\\le \\alpha_i b_{V_i^*}+\\frac{1}{2\\eta_i}b_{h_i}^2 b_{V_i^*}^2+\\frac{1}{4}b_{g_i}^2 b_{V_i^*}^2 \\triangleq \\delta_{M_i}$$\n\n五、分块对称矩阵 $A$ 正定性论证与最终 UUB 集合：\n因为 $0<\\eta_i\\le 1$ 有 $-\\eta_i(1-\\eta_i)\\|\\nu_i^*\\|^2\\le 0$，半正定函数满足 $-\\mathcal{W}_i(u_i^*)\\le 0$；又由触发判据式 21 与 $K_{u_i^*}\\le K_{\\max}$ 得 $K_{u_i^*}^2\\|e_{i,k}\\|^2\\le K_{\\max}^2\\cdot\\frac{1-2\\gamma_i}{4K_{\\max}^2}Q_i(x_i)=\\frac{1-2\\gamma_i}{4}Q_i(x_i)$，第二项非正可舍去。定义对角阵 $\\bar{\\rho}=\\operatorname{diag}\\{\\rho_1,\\dots,\\rho_N\\}$、$\\bar{1}=I_N$、耦合系数矩阵 $B=(b_{ij})_{N\\times N}$ 以及向量 $z(x)=[-P_1(x_1),\\dots,-P_N(x_N),\\eta_1\\|\\nu_1^*(x_1)\\|,\\dots,\\eta_N\\|\\nu_N^*(x_N)\\|]^T$，可精确检验最后一项即为 $-z^T(x)Az(x)$，其中实对称矩阵式 45 为\n$$A=\\begin{bmatrix}\\bar{\\rho} & B^T\\\\B & \\bar{1}\\end{bmatrix}$$\n结合 $Q_i(x_i)\\ge\\theta_{\\min}(Q_i)\\|x_i\\|^2$ 得式 44：\n$$\\dot{\\mathcal{L}}(x)\\le -\\sum_{i=1}^N\\left(\\frac{3+2\\gamma_i}{4}\\theta_{\\min}(Q_i)\\|x_i\\|^2-\\delta_{M_i}\\right)-z^T(x)Az(x)$$\n因为 $A$ 是实对称矩阵，按矩阵分析定理 [46, Th. 2.5.6] 可正交对角化，且可调正参数 $\\rho_1,\\dots,\\rho_N$ 位于 $A$ 的主对角线上，按舒尔补准则只要 $\\bar{\\rho}-B^T B>0$ 即存在正阈值 $\\rho_i^*>0$ 使得当 $\\rho_i\\ge\\rho_i^*$ 时 $A>0$，从而对任意 $z(x)\\neq 0$ 恒有 $-z^T(x)Az(x)<0$。由此简化为\n$$\\dot{\\mathcal{L}}(x)\\le -\\sum_{i=1}^N\\left(\\frac{3+2\\gamma_i}{4}\\theta_{\\min}(Q_i)\\|x_i\\|^2-\\delta_{M_i}\\right)$$\n故只要各子系统状态 $x_i\\notin\\mathcal{D}_{x_i}$，其中\n$$\\mathcal{D}_{x_i}=\\left\\{x_i:\\|x_i\\|\\le 2\\sqrt{\\frac{\\delta_{M_i}}{(3+2\\gamma_i)\\theta_{\\min}(Q_i)}}\\right\\}$$\n即有 $\\dot{\\mathcal{L}}(x)<0$。依据李雅普诺夫扩展定理 [47]，互联系统式 1 全局一致最终有界稳定，证毕。",
+      "keyTakeaway": "定理 1 证明有两大精妙代数操作：一是以 $+\\eta_i=2\\eta_i-\\eta_i(1-\\eta_i)-\\eta_i^2$ 兼顾移除辅助控制不等式与配平对称矩阵 $A$，二是利用 $A$ 主对角线参数 $\\rho_i\\ge\\rho_i^*$ 镇压跨子系统不匹配耦合项。",
+      "evidence": {
+        "page": 12,
+        "locator": "P12 · Appendix I · Proof of Theorem 1",
+        "verbatimQuote": "Apparently, A deﬁned in (45) is a symmetric real-valued matrix. According to [46, Th. 2.5.6], the matric A is orthogo- nally diagonalizable. Thus, we can choose large positive con- stants ρi, i = 1, 2, . . . , N, to make A > 0 due to the fact that these parameters lie in the principle diagonal of A. Or rather, there must have constants ρ∗ i > 0, i = 1, 2, . . . , N, such that ρi ≥ρ∗ i , i = 1, 2, . . . , N, ensure that −zT(x)Az(x) < 0 for any z(x) = 0.",
+        "highlightAnchors": [
+          "is a symmetric real-valued matrix",
+          "we can choose large positive",
+          "these parameters lie in the principle diagonal"
+        ],
+        "highlightKeywords": [
+          "symmetric real-valued matrix",
+          "orthogo- nally diagonalizable",
+          "principle diagonal of A"
+        ],
+        "image": "evidence/P11/P11-Q13.webp",
+        "fullPageImage": "pages/P11/p12.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P11-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请完整推导论文附录 II 中定理 2 情形 I 即连续采样保持区间 $t\\in[t_k^i, t_{k+1}^i)$ 上的李雅普诺夫稳定性证明式 46 至式 58：写出混合李雅普诺夫候选函数 $\\mathcal{L}_1(t)=\\mathcal{L}_{11}(t)+\\mathcal{L}_{12}(t)+\\mathcal{L}_{13}(t)$，分别推导 $\\dot{\\mathcal{L}}_{11}(t)$、$\\dot{\\mathcal{L}}_{12}(t)$ 与 $\\dot{\\mathcal{L}}_{13}(t)$ 的上界估计，重点展示误差平方项 $\\Lambda_1$ 与 $\\Lambda_2$ 的精确放缩过程，说明为何事件触发阈值式 21 的分母恰为 $4K_{\\max}^2$，并导出判据式 34 与 UUB 有界集合 $\\mathcal{B}_{x_i}$、$\\mathcal{B}_{\\tilde{\\omega}_{c_i}}$。",
+      "answer": "取混合李雅普诺夫函数 $\\mathcal{L}_1(t)=V_i^*(\\bar{x}_{i,k})+V_i^*(x_i(t))+\\frac{1}{2}\\tilde{\\omega}_{c_i}^T\\tilde{\\omega}_{c_i}$。在 $t\\in[t_k^i, t_{k+1}^i)$ 上 $\\dot{\\mathcal{L}}_{11}(t)=0$；$\\dot{\\mathcal{L}}_{12}(t)$ 经配方法、$|\\tanh(y)|\\le 1$ 放缩得到 $\\Lambda_1\\le 2K_{u_i^*}^2\\|e_{i,k}\\|^2+16m_i\\beta_i^2+4b_{\\varepsilon_{\\mu_i^*}}^2$ 以及线性范数放缩得到 $\\Lambda_2\\le\\frac{b_{h_i}^2 b_{\\sigma_{c_i}}^2}{\\eta_i^2}\\|\\tilde{\\omega}_{c_i}\\|^2+2K_{\\nu_i^*}^2\\|e_{i,k}\\|^2+4b_{\\varepsilon_{\\upsilon_i^*}}^2$，两者相加产生系数 $4K_{\\max}^2\\|e_{i,k}\\|^2$，恰好被式 21 中的 $-(1-2\\gamma_i)Q_i(x_i)$ 完全抵消；$\\dot{\\mathcal{L}}_{13}(t)$ 经杨氏不等式与 $\\frac{1}{1+\\varphi_i^T\\varphi_i}\\le 1$ 得 $-\\frac{3\\lambda_i}{4}\\theta_{\\min}(\\phi_i\\phi_i^T)\\|\\tilde{\\omega}_{c_i}\\|^2+\\lambda_i b_{\\varepsilon_{H_i}}^2$。合并后在式 34 成立条件下，当 $x_i\\notin\\mathcal{B}_{x_i}$ 或 $\\tilde{\\omega}_{c_i}\\notin\\mathcal{B}_{\\tilde{\\omega}_{c_i}}$ 时有 $\\dot{\\mathcal{L}}_1(t)<0$。",
+      "explanation": "一、混合李雅普诺夫候选函数构造：\n第 $i$ 个闭环受约束辅助子系统由 $\\dot{x}_i=f_i(x_i)+g_i(x_i)\\hat{\\mu}_i(\\bar{x}_{i,k})+h_i(x_i)\\hat{\\upsilon}_i(\\bar{x}_{i,k})$ 与权值误差动态式 32 组成，同时含连续状态 $x_i(t)$、离散保持状态 $\\bar{x}_{i,k}$ 与权值误差 $\\tilde{\\omega}_{c_i}$。构造三项复合李雅普诺夫函数式 46：\n$$\\mathcal{L}_1(t)=\\underbrace{V_i^*(\\bar{x}_{i,k})}_{\\mathcal{L}_{11}(t)}+\\underbrace{V_i^*(x_i(t))}_{\\mathcal{L}_{12}(t)}+\\underbrace{\\frac{1}{2}\\tilde{\\omega}_{c_i}^T\\tilde{\\omega}_{c_i}}_{\\mathcal{L}_{13}(t)}$$\n\n二、$\\dot{\\mathcal{L}}_{11}(t)$ 与 $\\dot{\\mathcal{L}}_{12}(t)$ 的推导与放缩：\n1. 在保持区间 $t\\in[t_k^i, t_{k+1}^i)$ 上，采样状态 $\\bar{x}_{i,k}$ 为常向量，故式 47 成立：$\\dot{\\mathcal{L}}_{11}(t)=0$。\n2. 沿闭环辅助子系统轨迹对 $\\mathcal{L}_{12}(t)$ 求导，加减 $g_i(x_i)u_i^*(x_i)$ 并代入 HJBE 恒等式组式 39，得式 48：\n$$\\dot{\\mathcal{L}}_{12}(t)=-\\rho_i P_i^2(x_i)-Q_i(x_i)-\\mathcal{W}_i(u_i^*(x_i))+\\alpha_i V_i^*(x_i)+\\eta_i\\|\\nu_i^*(x_i)\\|^2-2\\eta_i(\\nu_i^*(x_i))^T\\hat{\\upsilon}_i(\\bar{x}_{i,k})+(\\nabla V_i^*(x_i))^T g_i(x_i)\\left(\\hat{\\mu}_i(\\bar{x}_{i,k})-u_i^*(x_i)\\right)$$\n对最后一项用杨氏不等式得 $(\\nabla V_i^*)^T g_i(\\hat{\\mu}_i-u_i^*)\\le\\frac{1}{4}\\|(\\nabla V_i^*)^T g_i\\|^2+\\|\\hat{\\mu}_i(\\bar{x}_{i,k})-u_i^*(x_i)\\|^2$；对辅助控制交叉项配方得\n$$\\eta_i\\|\\nu_i^*\\|^2-2\\eta_i(\\nu_i^*)^T\\hat{\\upsilon}_i=\\eta_i\\|\\hat{\\upsilon}_i(\\bar{x}_{i,k})-\\nu_i^*(x_i)\\|^2-\\eta_i\\|\\hat{\\upsilon}_i(\\bar{x}_{i,k})\\|^2+2\\eta_i\\|\\nu_i^*(x_i)\\|^2-2\\eta_i\\|\\nu_i^*(x_i)\\|^2$$\n将 $\\alpha_i V_i^*(x_i)+2\\eta_i\\|\\nu_i^*(x_i)\\|^2+\\frac{1}{4}\\|(\\nabla V_i^*(x_i))^T g_i(x_i)\\|^2=\\Psi_i\\le\\delta_{M_i}$ 代入，并舍去非正项 $-\\rho_i P_i^2(x_i)\\le 0$、$-\\mathcal{W}_i(u_i^*)\\le 0$ 与 $-\\eta_i(\\|\\hat{\\upsilon}_i\\|^2+2\\|\\nu_i^*\\|^2)\\le 0$，得式 50：\n$$\\dot{\\mathcal{L}}_{12}(t)\\le -Q_i(x_i)+\\delta_{M_i}+\\underbrace{\\|\\hat{\\mu}_i(\\bar{x}_{i,k})-u_i^*(x_i)\\|^2}_{\\Lambda_1}+\\eta_i\\underbrace{\\|\\hat{\\upsilon}_i(\\bar{x}_{i,k})-\\nu_i^*(x_i)\\|^2}_{\\Lambda_2}$$\n3. 放缩 $\\Lambda_1$ 式 51 至式 52：插入 $\\mu_i^*(\\bar{x}_{i,k})$ 并两次使用 $\\|\\bar{a}+\\bar{b}\\|^2\\le 2\\|\\bar{a}\\|^2+2\\|\\bar{b}\\|^2$，结合式 24、式 27、注记 4 与假设 4，记 $F(\\Upsilon_s)=\\beta_i\\tanh(\\Upsilon_s(\\bar{x}_{i,k}))$，其中 $s=1,2$：\n$$\\begin{aligned}\\Lambda_1 &\\le 2\\|\\hat{\\mu}_i(\\bar{x}_{i,k})-\\mu_i^*(\\bar{x}_{i,k})\\|^2+2\\|\\mu_i^*(\\bar{x}_{i,k})-u_i^*(x_i)\\|^2\\\\&\\le 4\\|F(\\Upsilon_1)-F(\\Upsilon_2)\\|^2+4\\|\\varepsilon_{\\mu_i^*}(\\bar{x}_{i,k})\\|^2+2K_{u_i^*}^2\\|e_{i,k}\\|^2\\\\&\\le 8\\left(\\|F(\\Upsilon_1)\\|^2+\\|F(\\Upsilon_2)\\|^2\\right)+2K_{u_i^*}^2\\|e_{i,k}\\|^2+4b_{\\varepsilon_{\\mu_i^*}}^2\\end{aligned}$$\n因为 $|\\tanh(y)|\\le 1$ 对任意实数 $y$ 成立，所以 $\\|F(\\Upsilon_s)\\|=\\beta_i\\left(\\sum_{p=1}^{m_i}\\tanh^2(\\Upsilon_{sp})\\right)^{1/2}\\le\\beta_i\\sqrt{m_i}$，于是 $8(\\|F(\\Upsilon_1)\\|^2+\\|F(\\Upsilon_2)\\|^2)\\le 16m_i\\beta_i^2$，得式 52：\n$$\\Lambda_1\\le 2K_{u_i^*}^2\\|e_{i,k}\\|^2+16m_i\\beta_i^2+4b_{\\varepsilon_{\\mu_i^*}}^2$$\n4. 放缩 $\\Lambda_2$ 式 53：插入 $\\upsilon_i^*(\\bar{x}_{i,k})$，结合式 25、式 28、注记 4、假设 2 与假设 4：\n$$\\begin{aligned}\\Lambda_2 &\\le 2\\|\\hat{\\upsilon}_i(\\bar{x}_{i,k})-\\upsilon_i^*(\\bar{x}_{i,k})\\|^2+2\\|\\upsilon_i^*(\\bar{x}_{i,k})-\\nu_i^*(x_i)\\|^2\\\\&\\le 4\\left\\|-\\frac{1}{2\\eta_i}h_i^T\\nabla\\sigma_{c_i}^T(\\bar{x}_{i,k})\\tilde{\\omega}_{c_i}\\right\\|^2+2K_{\\nu_i^*}^2\\|e_{i,k}\\|^2+4\\|\\varepsilon_{\\upsilon_i^*}(\\bar{x}_{i,k})\\|^2\\\\&\\le \\frac{b_{h_i}^2 b_{\\sigma_{c_i}}^2}{\\eta_i^2}\\|\\tilde{\\omega}_{c_i}\\|^2+2K_{\\nu_i^*}^2\\|e_{i,k}\\|^2+4b_{\\varepsilon_{\\upsilon_i^*}}^2\\end{aligned}$$\n利用 $0<\\eta_i\\le 1$ 可得 $\\eta_i\\Lambda_2\\le\\Lambda_2$，再由 $2K_{u_i^*}^2+2K_{\\nu_i^*}^2\\le 4K_{\\max}^2$ 合并式 52 与式 53 代入式 50，得到式 54：\n$$\\dot{\\mathcal{L}}_{12}(t)\\le -Q_i(x_i)+4K_{\\max}^2\\|e_{i,k}\\|^2+\\frac{b_{h_i}^2 b_{\\sigma_{c_i}}^2}{\\eta_i^2}\\|\\tilde{\\omega}_{c_i}\\|^2+16m_i\\beta_i^2+4b_{\\varepsilon_{\\mu_i^*}}^2+4b_{\\varepsilon_{\\upsilon_i^*}}^2+\\delta_{M_i}$$\n\n三、$\\dot{\\mathcal{L}}_{13}(t)$ 的推导与最终合并：\n沿权值误差动态式 32 求导得式 55：$\\dot{\\mathcal{L}}_{13}(t)=-\\lambda_i\\tilde{\\omega}_{c_i}^T\\phi_i\\phi_i^T\\tilde{\\omega}_{c_i}+\\lambda_i\\frac{\\tilde{\\omega}_{c_i}^T\\phi_i}{1+\\varphi_i^T\\varphi_i}\\varepsilon_{H_i}$。对第二项取 $\\bar{a}^T=\\frac{1}{2}\\tilde{\\omega}_{c_i}^T\\phi_i$、$\\bar{b}=\\varepsilon_{H_i}$ 应用杨氏不等式并结合 $\\frac{1}{1+\\varphi_i^T\\varphi_i}\\le 1$：\n$$\\frac{\\lambda_i\\tilde{\\omega}_{c_i}^T\\phi_i\\varepsilon_{H_i}}{1+\\varphi_i^T\\varphi_i}\\le\\frac{\\lambda_i}{1+\\varphi_i^T\\varphi_i}\\left(\\frac{1}{4}\\tilde{\\omega}_{c_i}^T\\phi_i\\phi_i^T\\tilde{\\omega}_{c_i}+\\varepsilon_{H_i}^T\\varepsilon_{H_i}\\right)\\le\\frac{\\lambda_i}{4}\\tilde{\\omega}_{c_i}^T\\phi_i\\phi_i^T\\tilde{\\omega}_{c_i}+\\lambda_i\\varepsilon_{H_i}^T\\varepsilon_{H_i}$$\n代回式 55 并结合假设 4 与假设 5 得式 56：\n$$\\dot{\\mathcal{L}}_{13}(t)\\le -\\frac{3\\lambda_i}{4}\\tilde{\\omega}_{c_i}^T\\phi_i\\phi_i^T\\tilde{\\omega}_{c_i}+\\lambda_i\\varepsilon_{H_i}^T\\varepsilon_{H_i}\\le -\\frac{3\\lambda_i}{4}\\theta_{\\min}(\\phi_i\\phi_i^T)\\|\\tilde{\\omega}_{c_i}\\|^2+\\lambda_i b_{\\varepsilon_{H_i}}^2$$\n将式 47、式 54、式 56 相加并将 $-Q_i(x_i)$ 拆分为 $-2\\gamma_i Q_i(x_i)-(1-2\\gamma_i)Q_i(x_i)$，得到式 57：\n$$\\dot{\\mathcal{L}}_1(t)\\le -2\\gamma_i Q_i(x_i)-(1-2\\gamma_i)Q_i(x_i)-\\left(\\frac{3\\lambda_i}{4}\\theta_{\\min}(\\phi_i\\phi_i^T)-\\frac{b_{h_i}^2 b_{\\sigma_{c_i}}^2}{\\eta_i^2}\\right)\\|\\tilde{\\omega}_{c_i}\\|^2+4K_{\\max}^2\\|e_{i,k}\\|^2+\\pi_0$$\n其中常数 $\\pi_0$ 由式 58 给出：$\\pi_0=16m_i\\beta_i^2+4b_{\\varepsilon_{\\mu_i^*}}^2+4b_{\\varepsilon_{\\upsilon_i^*}}^2+\\lambda_i b_{\\varepsilon_{H_i}}^2+\\delta_{M_i}$。\n\n四、事件阈值分母 $4K_{\\max}^2$ 的来源及 UUB 集合导出：\n由于同时存在主控采样误差项 $2K_{u_i^*}^2\\|e_{i,k}\\|^2$ 与辅助控采样误差项 $2K_{\\nu_i^*}^2\\|e_{i,k}\\|^2$，合并后产生 $+4K_{\\max}^2\\|e_{i,k}\\|^2$，这正是式 21 将阈值设定为 $\\check{e}_{i,T}(t)=\\frac{1-2\\gamma_i}{4K_{\\max}^2}Q_i(x_i(t))$ 的直接原因。代入式 21 后 $-(1-2\\gamma_i)Q_i(x_i)+4K_{\\max}^2\\|e_{i,k}\\|^2\\le 0$ 精确抵消；再结合 $Q_i(x_i)\\ge\\theta_{\\min}(Q_i)\\|x_i\\|^2$ 得\n$$\\dot{\\mathcal{L}}_1(t)\\le -2\\gamma_i\\theta_{\\min}(Q_i)\\|x_i\\|^2-\\frac{1}{4}\\left(3\\lambda_i\\theta_{\\min}(\\phi_i\\phi_i^T)-\\frac{4b_{h_i}^2 b_{\\sigma_{c_i}}^2}{\\eta_i^2}\\right)\\|\\tilde{\\omega}_{c_i}\\|^2+\\pi_0$$\n当定理 2 判据式 34 即 $3\\lambda_i\\theta_{\\min}(\\phi_i\\phi_i^T)-4\\left(\\frac{b_{h_i}b_{\\sigma_{c_i}}}{\\eta_i}\\right)^2>0$ 成立时，只要 $x_i\\notin\\mathcal{B}_{x_i}$ 或 $\\tilde{\\omega}_{c_i}\\notin\\mathcal{B}_{\\tilde{\\omega}_{c_i}}$，其中\n$$\\mathcal{B}_{x_i}=\\left\\{x_i:\\|x_i\\|\\le\\sqrt{\\frac{\\pi_0}{2\\gamma_i\\theta_{\\min}(Q_i)}}\\right\\},\\qquad \\mathcal{B}_{\\tilde{\\omega}_{c_i}}=\\left\\{\\tilde{\\omega}_{c_i}:\\|\\tilde{\\omega}_{c_i}\\|\\le\\sqrt{\\frac{4\\pi_0}{3\\lambda_i\\theta_{\\min}(\\phi_i\\phi_i^T)-4b_{h_i}^2 b_{\\sigma_{c_i}}^2/\\eta_i^2}}\\right\\}$$\n即有 $\\dot{\\mathcal{L}}_1(t)<0$，由李雅普诺夫扩展定理 [47] 证得情形 I 下 $x_i$ 与 $\\tilde{\\omega}_{c_i}$ 均一致最终有界稳定。",
+      "keyTakeaway": "情形 I 证明完整揭示了触发阈值式 21 分母 $4K_{\\max}^2$ 与特征值判据式 34 的推导来源，二者分别用于抵消主辅同步事件采样误差与辅助控线性权值误差。",
+      "evidence": {
+        "page": 12,
+        "locator": "P12 · Appendix II · Proof of Theorem 2 Setup",
+        "verbatimQuote": "Note that system (7) with event-driven control policies (27) and (28) constitutes the ith closed-loop auxiliary system. Hence, the ith closed-loop auxiliary system contains xi and ¯xi,k as well as ˜ωci (note: ˆωci = ωci −˜ωci ). Due to this fact, we consider the Lyapunov function candidate having the form L1(t) = V ∗ i (¯xi,k) ! L11(t) + V ∗ i (xi(t)) ! L12(t) + (1/2) ˜ωT ci ˜ωci ! L13(t) . (46) Because there are continuous state xi(t) and discrete state (or sampled state) ¯xi,k in L1(t), we present the discussion from the two following cases.",
+        "highlightAnchors": [
+          "constitutes the ith closed-loop auxiliary system",
+          "consider the Lyapunov function candidate having the form",
+          "present the discussion from the two following cases"
+        ],
+        "highlightKeywords": [
+          "closed-loop auxiliary system",
+          "Lyapunov function candidate",
+          "continuous state"
+        ],
+        "image": "evidence/P11/P11-Q14.webp",
+        "fullPageImage": "pages/P11/p12.webp",
+        "highlightLines": 27
+      }
+    },
+    {
+      "id": "P11-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请完整推导论文附录 II 中定理 2 情形 II 即离散事件触发瞬间 $t=t_{k+1}^i$ 上的差分稳定性证明式 59 至式 60，说明如何利用情形 I 的严格单调递减性、闭区间连续性及右极限过程证明 $\\Delta\\mathcal{L}_1(t_{k+1}^i)<0$；并结合注记 5 第 2 点与第 9 页仿真结果说明该事件驱动控制机制排除芝诺现象的理论依据与数值表现。",
+      "answer": "在触发瞬间 $t=t_{k+1}^i$，混合李雅普诺夫函数的差分写作 $\\Delta\\mathcal{L}_1(t_{k+1}^i)=V_i^*(\\bar{x}_{i,k+1})-V_i^*(\\bar{x}_{i,k})+\\varpi_i$，其中 $\\varpi_i$ 为连续部分 $\\mathcal{L}_{12}+\\mathcal{L}_{13}$ 在 $t_{k+1}^i$ 与左极限 $t_{k+1}^{i-}$ 处之差。由情形 I 知在有界集合外 $\\frac{\\mathrm{d}}{\\mathrm{d}t}(\\mathcal{L}_{12}+\\mathcal{L}_{13})<0$，故 $\\mathcal{L}_{12}+\\mathcal{L}_{13}$ 在 $[t_k^i, t_{k+1}^i)$ 上严格单调递减且在闭区间 $[t_k^i, t_{k+1}^i]$ 上连续，对任意 $\\iota\\in(0, t_{k+1}^i-t_k^i)$ 成立式 60；令 $\\iota\\to 0^+$ 取极限即得 $\\varpi_i\\le 0$。结合情形 I 下 $x_i(t)$ 的 UUB 稳定递减性质有 $V_i^*(\\bar{x}_{i,k+1})\\le V_i^*(\\bar{x}_{i,k})$，从而得到 $\\Delta\\mathcal{L}_1(t_{k+1}^i)<0$，证得触发瞬间闭环 UUB 稳定。关于芝诺现象，注记 5 依据文献 [34, Th. III.1] 与 [35, Th. 2] 指出在假设 2 与假设 3 下相邻触发间隔存在严格正下界 $(\\Delta t_k^i)_{\\min_k}>0$，仿真中测得 $\\min\\{\\Delta t_k^1, \\Delta t_k^2\\}=0.1\\,\\mathrm{s}>0$，排除芝诺现象。",
+      "explanation": "一、触发瞬间 $t=t_{k+1}^i$ 的李雅普诺夫差分定义：\n由于混合李雅普诺夫函数式 46 中的第一项 $\\mathcal{L}_{11}(t)=V_i^*(\\bar{x}_{i,k})$ 在事件触发瞬间 $t=t_{k+1}^i$ 发生由 $\\bar{x}_{i,k}$ 到 $\\bar{x}_{i,k+1}$ 的离散跳变，不能直接求导，必须考察其一阶差分式 59：\n$$\\Delta\\mathcal{L}_1(t_{k+1}^i)=\\mathcal{L}_1(t_{k+1}^i)-\\mathcal{L}_1(t_{k+1}^{i-})=V_i^*(\\bar{x}_{i,k+1})-V_i^*(\\bar{x}_{i,k})+\\varpi_i$$\n其中连续分量在跳变前后的差值 $\\varpi_i$ 定义为\n$$\\varpi_i=V_i^*(x_i(t_{k+1}^i))-V_i^*(x_i(t_{k+1}^{i-}))+\\frac{1}{2}\\tilde{\\omega}_{c_i}^T(t_{k+1}^i)\\tilde{\\omega}_{c_i}(t_{k+1}^i)-\\frac{1}{2}\\tilde{\\omega}_{c_i}^T(t_{k+1}^{i-})\\tilde{\\omega}_{c_i}(t_{k+1}^{i-})$$\n这里左极限记号定义为 $x_i(t_{k+1}^{i-})=\\lim_{\\iota\\to 0^+}x_i(t_{k+1}^i-\\iota)$ 与 $\\tilde{\\omega}_{c_i}(t_{k+1}^{i-})=\\lim_{\\iota\\to 0^+}\\tilde{\\omega}_{c_i}(t_{k+1}^i-\\iota)$，其中 $\\iota\\in(0, t_{k+1}^i-t_k^i)$。\n\n二、证明 $\\varpi_i\\le 0$ 的极限与单调性步骤：\n第一步，由情形 I 已证结果可知，当 $x_i\\notin\\mathcal{B}_{x_i}$ 或 $\\tilde{\\omega}_{c_i}\\notin\\mathcal{B}_{\\tilde{\\omega}_{c_i}}$ 时，在开半闭区间 $t\\in[t_k^i, t_{k+1}^i)$ 上成立 $\\dot{\\mathcal{L}}_1(t)<0$。又因为 $\\dot{\\mathcal{L}}_{11}(t)=0$，所以有\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\mathcal{L}_{12}(t)+\\mathcal{L}_{13}(t)\\right)<0,\\qquad \\forall t\\in[t_k^i, t_{k+1}^i)$$\n这表明函数 $\\mathcal{L}_{12}(t)+\\mathcal{L}_{13}(t)$ 在 $[t_k^i, t_{k+1}^i)$ 上严格单调递减。\n第二步，因为状态轨线 $x_i(t)$ 与权值误差轨线 $\\tilde{\\omega}_{c_i}(t)$ 作为常微分方程解在闭区间 $[t_k^i, t_{k+1}^i]$ 上连续，且 $V_i^*(\\cdot)$ 连续可微，所以 $\\mathcal{L}_{12}(t)+\\mathcal{L}_{13}(t)$ 在闭区间 $[t_k^i, t_{k+1}^i]$ 上连续，进而推得它在整个闭区间 $[t_k^i, t_{k+1}^i]$ 上单调递减。\n第三步，对任意 $\\iota\\in(0, t_{k+1}^i-t_k^i)$，由闭区间单调递减性立得不等式式 60：\n$$\\mathcal{L}_{12}(t_{k+1}^i-\\iota)+\\mathcal{L}_{13}(t_{k+1}^i-\\iota)\\ge\\mathcal{L}_{12}(t_{k+1}^i)+\\mathcal{L}_{13}(t_{k+1}^i)$$\n第四步，对式 60 两端同时取 $\\iota\\to 0^+$ 的右极限，得\n$$\\mathcal{L}_{12}(t_{k+1}^{i-})+\\mathcal{L}_{13}(t_{k+1}^{i-})=\\lim_{\\iota\\to 0^+}\\mathcal{L}_{12}(t_{k+1}^i-\\iota)+\\lim_{\\iota\\to 0^+}\\mathcal{L}_{13}(t_{k+1}^i-\\iota)\\ge\\mathcal{L}_{12}(t_{k+1}^i)+\\mathcal{L}_{13}(t_{k+1}^i)$$\n将 $\\mathcal{L}_{12}$ 与 $\\mathcal{L}_{13}$ 的定义式 46 代入上式，移项即得\n$$V_i^*(x_i(t_{k+1}^i))-V_i^*(x_i(t_{k+1}^{i-}))+\\frac{1}{2}\\tilde{\\omega}_{c_i}^T(t_{k+1}^i)\\tilde{\\omega}_{c_i}(t_{k+1}^i)-\\frac{1}{2}\\tilde{\\omega}_{c_i}^T(t_{k+1}^{i-})\\tilde{\\omega}_{c_i}(t_{k+1}^{i-})=\\varpi_i\\le 0$$\n\n三、离散跳变项符号与完整闭环 UUB 结论：\n另一方面，由情形 I 中状态 $x_i(t)$ 在有界集合外的 UUB 递减特性可得相邻采样点处的值函数满足 $V_i^*(\\bar{x}_{i,k+1})\\le V_i^*(\\bar{x}_{i,k})$，结合情形 I 能量持续消耗的严格衰减，在 $x_i\\notin\\mathcal{B}_{x_i}$ 或 $\\tilde{\\omega}_{c_i}\\notin\\mathcal{B}_{\\tilde{\\omega}_{c_i}}$ 时有 $\\Delta\\mathcal{L}_1(t_{k+1}^i)<0$。综合情形 I 连续保持区间与情形 II 离散触发瞬间，根据李雅普诺夫扩展定理 [47]，闭环受约束辅助子系统的状态 $x_i$ 与评判权值误差 $\\tilde{\\omega}_{c_i}$ 均实现一致最终有界稳定。\n\n四、芝诺现象排除的理论依据与仿真表现：\n根据第 5 页注记 5 第 2 点，事件触发判据式 21 只有在排除芝诺现象即无限次触发在有限时间内累积的情形下才具有工程可行性。依据文献 [34, Th. III.1] 与 [35, Th. 2]，若所有相邻采样时间间隔 $\\Delta t_k^i=t_{k+1}^i-t_k^i$ 存在严格正下界，即 $(\\Delta t_k^i)_{\\min_k}>0$，则芝诺现象不会发生。论文指出在假设 2 矩阵范数有界性与假设 3 策略利普希茨连续性条件下，可仿照文献 [30] 与 [36] 证明 $(\\Delta t_k^i)_{\\min_k}>0$ 成立；在论文第 9 页图 5b 与图 6b 的仿真实验结果中，两个子系统实际录得的最小事件间隔满足 $\\min\\{\\Delta t_k^1, \\Delta t_k^2\\}=0.1\\,\\mathrm{s}>0$，从数值上直接验证了系统不存在芝诺现象。",
+      "keyTakeaway": "混合系统的完整稳定性必须同时覆盖流区间导数与跳变点差分，而情形 II 的核心在于借助流区间连续单调性导出左极限差值 $\\varpi_i\\le 0$，配合严格正最小采样间隔确保物理可实现。",
+      "evidence": {
+        "page": 13,
+        "locator": "P13 · Appendix II · Proof of Theorem 2 Case II",
+        "verbatimQuote": "Hence, L12(t) + L13(t) is strictly monotonically decreasing over [ti k, ti k+1). Apparently, L12(t) + L13(t) is continuous over [ti k, ti k+1]. We thus deduce that L12(t)+L13(t) is monotonically decreasing over [ti k, ti k+1]. Then, letting ι ∈(0, ti k+1 −ti k), we get L12(ti k+1 −ι) + L13(ti k+1 −ι) ≥L12(ti k+1) + L13(ti k+1). (60) It follows by taking the right limit (that is, ι →0+) over both sides of (60) that:",
+        "highlightAnchors": [
+          "is strictly monotonically decreasing over",
+          "We thus deduce that",
+          "by taking the right limit"
+        ],
+        "highlightKeywords": [
+          "strictly monotonically decreasing",
+          "continuous over",
+          "taking the right limit"
+        ],
+        "image": "evidence/P11/P11-Q15.webp",
+        "fullPageImage": "pages/P11/p13.webp",
+        "highlightLines": 20
+      }
+    },
+    {
+      "id": "P11-Q16",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 IV 节针对双子系统不匹配非线性互联对象式 35 的仿真实验中，关于两个子系统的非对称约束参数、评判权值收敛时间以及稳态事件驱动控制收敛值，下列哪一项与原文完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仿真中设置折扣因子 $\\alpha_1=\\alpha_2=0$、辅助控制权重 $\\eta_1=\\eta_2=1$、互联权重 $\\rho_1=\\rho_2=1$，控制量仅在初始阶段短暂超出非对称限幅随后回到区间内"
+        },
+        {
+          "key": "B",
+          "text": "由 $U_1=[-2, 4]$ 与 $U_2=[-2, 3]$ 算得 $\\beta_1=1, c_1=3$ 与 $\\beta_2=0.5, c_2=2.5$；权值 $\\hat{\\omega}_{c1}$ 与 $\\hat{\\omega}_{c2}$ 分别在 $10\\,\\mathrm{s}$ 和 $15\\,\\mathrm{s}$ 后收敛，且控制量最终均收敛至 $0$"
+        },
+        {
+          "key": "C",
+          "text": "评判神经网络各包含 6 个二次多项式神经元，初始权值向量均设为全 0 向量，系统状态收敛后 $\\hat{\\mu}_1(\\bar{x}_{1,k})$ 收敛至上界 $4$、$\\hat{\\mu}_2(\\bar{x}_{2,k})$ 收敛至下界 $-2$"
+        },
+        {
+          "key": "D",
+          "text": "由 $U_1=[-2, 4]$ 与 $U_2=[-2, 3]$ 算得 $\\beta_1=3, c_1=1$ 与 $\\beta_2=2.5, c_2=0.5$；两个 8 维评判网络权值 $\\hat{\\omega}_{c1}$ 与 $\\hat{\\omega}_{c2}$ 分别在 $45\\,\\mathrm{s}$ 和 $50\\,\\mathrm{s}$ 后收敛；事件驱动控制 $\\hat{\\mu}_1(\\bar{x}_{1,k})$ 与 $\\hat{\\mu}_2(\\bar{x}_{2,k})$ 严格保持在非对称上下限内，且最终分别收敛至非 0 稳态值 $1$ 和 $0.5$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "核对论文第 7 页至第 8 页第 IV 节仿真配置与结果：第一，输入集合 $U_1=\\{u_1\\in\\mathbb{R}: -2\\le u_1\\le 4\\}$ 与 $U_2=\\{u_2\\in\\mathbb{R}: -2\\le u_2\\le 3\\}$，代入式 10 得 $\\beta_1=(4-(-2))/2=3$、$c_1=(4+(-2))/2=1$、$\\beta_2=(3-(-2))/2=2.5$、$c_2=(3+(-2))/2=0.5$，选项 B 将 $\\beta_i$ 与 $c_i$ 颠倒；第二，代价与学习参数取 $\\alpha_1=\\alpha_2=0.6$、$\\eta_1=\\eta_2=0.25$、$Q_1=Q_2=I_2$、$\\rho_1=\\rho_2=4$、$K_{\\max}=3.5$、$\\gamma_i=0.25$、$\\lambda_i=0.6$，故选项 A 错误；第三，两个评判网络均取 $\\ell_1=\\ell_2=8$ 维二阶与四阶多项式基函数向量，初始权值通过试凑法选取非 0 向量以保证初始策略容许，故选项 C 错误；第四，图 1 与图 2 显示 $\\hat{\\omega}_{c1}$ 与 $\\hat{\\omega}_{c2}$ 分别在前 $45\\,\\mathrm{s}$ 和 $50\\,\\mathrm{s}$ 后收敛；图 3a 与图 4a 显示 $\\hat{\\mu}_1(\\bar{x}_{1,k})$ 未超出 $[-2, 4]$、$\\hat{\\mu}_2(\\bar{x}_{2,k})$ 未超出 $[-2, 3]$，且两者分别收敛至非 0 点 $1$ 和 $0.5$，恰好等于 $c_1$ 和 $c_2$，直接印证了注记 2 的理论结论。综上，选项 D 完全正确。",
+      "keyTakeaway": "仿真中 $\\hat{\\mu}_1\\to 1=c_1$ 与 $\\hat{\\mu}_2\\to 0.5=c_2$ 既验证了非二次代价函数对非对称限幅的有效约束，也从实验层面证实了注记 2 所预言的非 0 稳态控制特性。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV · Control Convergence Results",
+        "verbatimQuote": "As shown in Fig. 3(a), ˆμ1(¯x1,k) does not exceed the lower bound (u1)min = −2 and the upper bound (u1)max = 4. Fig. 4(a) and (b) shows the event-driven control ˆμ2(¯x2,k) and the auxiliary event-driven control ˆυ2(¯x2,k) for constrained auxiliary subsystem 2. According to Fig. 4(a), ˆμ2(¯x2,k) does not surpass the asymmetric bounds, namely, (u2)min = −2 and (u2)max = 3. It is veriﬁed in Figs. 3(a) and 4(a) that the asymmetric input constraints are overcome with the nonquadratic function deﬁned in (36). It can also be seen from Figs. 3(a) and 4(a) that ˆμ1(¯x1,k) and ˆμ2(¯x2,k) converge to 1 and 0.5, respectively.",
+        "highlightAnchors": [
+          "does not exceed the lower bound",
+          "asymmetric input constraints are overcome with",
+          "converge to 1 and 0.5, respectively"
+        ],
+        "highlightKeywords": [
+          "does not surpass the asymmetric bounds",
+          "nonquadratic function deﬁned in (36)",
+          "converge to 1 and 0.5"
+        ],
+        "image": "evidence/P11/P11-Q16.webp",
+        "fullPageImage": "pages/P11/p08.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P11-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 9 页至第 10 页表 I、表 II、表 III 所报告的计算负荷对比数据及事件间隔统计，下列哪一项定量结果与原文完全相符？",
+      "options": [
+        {
+          "key": "A",
+          "text": "子系统 1 的计算次数由 $51000$ 降至 $21111$，子系统 2 的计算次数由 $100800$ 降至 $26680$，且图 5b 与图 6b 显示两个子系统的最小采样间隔为 $0.01\\,\\mathrm{s}$"
+        },
+        {
+          "key": "B",
+          "text": "该论文事件驱动 ACDs 合计需要 $100394$ 次计算，相比文献 [41] 的 $151800$ 次削减 $33.86\\%$，但相比时间驱动辅助控制方案的计算次数有所增加"
+        },
+        {
+          "key": "C",
+          "text": "文献 [41] 的时间驱动 ACDs 在子系统 1 与子系统 2 的总计算次数分别为 $100800$ 与 $51000$，合计 $151800$ 次；该论文事件驱动 ACDs 对应为 $26680$ 与 $21111$，合计 $47791$ 次，总计算负荷削减 $68.52\\%$；相比仅主控事件驱动而辅助控时间驱动方案所需的 $100394$ 次，主辅同步事件驱动方案进一步削减计算负荷 $52.40\\%$"
+        },
+        {
+          "key": "D",
+          "text": "主辅同步事件驱动方案相较于时间驱动方案仅节省 $52.40\\%$ 的计算负荷，相较于时间驱动辅助控制方案则节省 $68.52\\%$ 的计算负荷"
+        }
+      ],
+      "answer": "C",
+      "explanation": "逐项核对论文第 9 页至第 10 页定量结果：第一，图 5b 与图 6b 给出两子系统最小事件间隔 $\\min\\{\\Delta t_k^1, \\Delta t_k^2\\}=0.1\\,\\mathrm{s}$，不是 $0.01\\,\\mathrm{s}$；第二，表 I 对比子系统 1，文献 [41] 时间驱动 ACDs 计算次数为 $100800$，该论文事件驱动 ACDs 为 $26680$；表 II 对比子系统 2，文献 [41] 为 $51000$，该论文为 $21111$，选项 A 将两个子系统数据互换；第三，两子系统合计后，该论文仅需 $26680+21111=47791$ 次计算，而文献 [41] 需 $100800+51000=151800$ 次计算，计算负荷削减比例为 $(151800-47791)/151800=68.52\\%$；第四，表 III 对比了带时间驱动辅助控制的 ACDs 与带事件驱动辅助控制的 ACDs，前者共需 $100394$ 次计算，后者需 $47791$ 次计算，进一步削减计算负荷 $(100394-47791)/100394=52.40\\%$，选项 B 与选项 D 均混淆了两个对比基准的降幅数值。故正确答案为 C。",
+      "keyTakeaway": "表 I 至表 III 构成两层递进验证：相对完全时间驱动方案 [41] 降耗 $68.52\\%$，相对仅主控事件驱动方案再降耗 $52.40\\%$，定量支撑了引言第 3 项贡献。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section IV · Computational Load Comparison",
+        "verbatimQuote": "This indicates that we only need to make 47791 (i.e., 26680 + 21111) computations for implementing the present event- driven ACDs for auxiliary subsystems 1 and 2 together. However, there are 151800 (i.e., 100800 + 51000) compu- tations made to implement the time-driven ACDs proposed in [41] for auxiliary subsystems 1 and 2 together. Thus, the event-driven ACDs make the computational load cut up to 68.52% (i.e., (151800 −47791)/151800).",
+        "highlightAnchors": [
+          "computations for implementing the present",
+          "implement the time-driven ACDs proposed in",
+          "make the computational load cut up"
+        ],
+        "highlightKeywords": [
+          "47791",
+          "151800",
+          "cut up to 68.52%"
+        ],
+        "image": "evidence/P11/P11-Q17.webp",
+        "fullPageImage": "pages/P11/p10.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P11-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "给定论文第 7 页第 IV 节改自文献 [41] 的双子系统不匹配非线性互联对象式 35 及其非对称输入约束 $U_1=[-2, 4]$、$U_2=[-2, 3]$，请完成以下四项定量验证：一、逐条检验该对象满足假设 1 与假设 2，并给出具体 $P_1, P_2, b_{ij}$ 推导依据；二、通过舒尔补与特征值计算严格验证在选取 $\\rho_1=\\rho_2=4$ 时定理 1 的对称矩阵 $A$ 式 45 正定，并求出使 $A>0$ 成立的等权参数 $\\rho_1=\\rho_2=\\rho$ 精确下界；三、写出两个受约束辅助子系统的具体折扣代价函数 $V_1(x_1), V_2(x_2)$、非二次函数 $\\mathcal{W}_i(u_i)$ 表达式及 8 维评判网络基函数；四、总结该算例在权值收敛、限幅控制、非 0 稳态与计算降耗上的全部关键结果。",
+      "answer": "互联项满足 $|d_1(x)|\\le\\|x_1\\|+\\|x_2\\|$ 与 $|d_2(x)|\\le 0.6\\|x_1\\|+0.6\\|x_2\\|$，故取 $P_1(x_1)=\\|x_1\\|$、$P_2(x_2)=\\|x_2\\|$ 及 $b_{11}=b_{12}=1, b_{21}=b_{22}=0.6$ 满足假设 1；$g_1(x_1)=[0,\\sin(x_{12})]^T$、$g_2(x_2)=[0,\\sin(x_{21})\\cos(x_{22})]^T$ 与 $h_i(x_i)=[1,0]^T$ 满足 $g_i(0)=0$、$g_i^T h_i=0$、秩小于 2 且范数有界，满足假设 2。由 $B=\\begin{bmatrix}1&1\\\\0.6&0.6\\end{bmatrix}$ 算得 $B^T B=\\begin{bmatrix}1.36&1.36\\\\1.36&1.36\\end{bmatrix}$，最大特征值为 $2.72$，故等权参数满足 $\\rho>2.72$ 即保证 $A>0$，$\\rho_1=\\rho_2=4$ 时舒尔补特征值为 $1.28$ 与 $4$ 均严格为正。代价函数系数合并为 $5\\|x_i\\|^2$、$\\alpha_i=0.6$、$\\eta_i=0.25$，仿真实现 $45\\,\\mathrm{s}$ 与 $50\\,\\mathrm{s}$ 权值收敛、$\\hat{\\mu}_1\\to 1$ 与 $\\hat{\\mu}_2\\to 0.5$ 严格限幅、$\\min\\Delta t_k^i=0.1\\,\\mathrm{s}$ 无芝诺以及 $68.52\\%$ 与 $52.40\\%$ 两项计算降耗。",
+      "explanation": "一、系统动态方程与假设 1、假设 2 逐条验证：\n论文式 35 给出的双子系统互联模型为\n$$\\dot{x}_1=\\begin{bmatrix}-x_{11}+x_{12}\\\\-0.5(x_{11}+x_{12})+0.5x_{11}^2 x_{12}\\end{bmatrix}+\\begin{bmatrix}0\\\\\\sin(x_{12})\\end{bmatrix}u_1+\\begin{bmatrix}1\\\\0\\end{bmatrix}(x_{11}+x_{22})\\sin^2(q_1 x_{12})\\cos(0.5x_{21})$$\n$$\\dot{x}_2=\\begin{bmatrix}0.5x_{22}\\\\-x_{21}-0.5x_{22}+0.5x_{21}\\cos^2(x_{22})\\end{bmatrix}+\\begin{bmatrix}0\\\\\\sin(x_{21})\\cos(x_{22})\\end{bmatrix}u_2+\\begin{bmatrix}1\\\\0\\end{bmatrix}\\left(0.6(x_{12}+x_{22})\\cos(q_2 e^{x_{11}^2})\\right)$$\n初始状态为 $x_{10}=[0.5, -0.5]^T$ 与 $x_{20}=[1, -1]^T$，未知参数 $q_1, q_2\\in[-3, 3]$ 随机选取。\n1. 检验假设 1：当 $x_1=0, x_2=0$ 时显然有 $f_1(0)=0, f_2(0)=0, d_1(0)=0, d_2(0)=0$；对不匹配标量互联项取绝对值并利用 $|\\sin(\\cdot)|\\le 1$、$|\\cos(\\cdot)|\\le 1$、$|x_{11}|\\le\\|x_1\\|$、$|x_{12}|\\le\\|x_1\\|$ 与 $|x_{22}|\\le\\|x_2\\|$，得\n$$|d_1(x)|=|(x_{11}+x_{22})\\sin^2(q_1 x_{12})\\cos(0.5x_{21})|\\le |x_{11}|+|x_{22}|\\le 1\\cdot\\|x_1\\|+1\\cdot\\|x_2\\|$$\n$$|d_2(x)|=|0.6(x_{12}+x_{22})\\cos(q_2 e^{x_{11}^2})|\\le 0.6|x_{12}|+0.6|x_{22}|\\le 0.6\\|x_1\\|+0.6\\|x_2\\|$$\n因此选取正定函数 $P_1(x_1)=\\|x_1\\|$、$P_2(x_2)=\\|x_2\\|$ 及常数 $b_{11}=1, b_{12}=1, b_{21}=0.6, b_{22}=0.6$，假设 1 中的式 4 严格成立。\n2. 检验假设 2：读出 $g_1(x_1)=[0, \\sin(x_{12})]^T$、$g_2(x_2)=[0, \\sin(x_{21})\\cos(x_{22})]^T$ 与 $h_1(x_1)=h_2(x_2)=[1, 0]^T$。可见 $g_1(0)=[0,0]^T$、$g_2(0)=[0,0]^T$；$m_i=1<n_i=2$ 满足 $\\operatorname{rank}(g_i(x_i))<2$；计算内积得 $g_1^T(x_1)h_1(x_1)=0\\cdot 1+\\sin(x_{12})\\cdot 0=0$ 且 $g_2^T(x_2)h_2(x_2)=0\\cdot 1+\\sin(x_{21})\\cos(x_{22})\\cdot 0=0$，正交条件严格满足；且 $\\|g_i(x_i)\\|\\le 1$、$\\|h_i(x_i)\\|=1$ 均有界，故假设 2 完全成立。\n\n二、对称矩阵 $A$ 正定性严格验证与 $\\rho$ 精确下界计算：\n由上述耦合系数矩阵 $B=\\begin{bmatrix}1 & 1\\\\0.6 & 0.6\\end{bmatrix}$ 与 $\\bar{\\rho}=\\operatorname{diag}\\{\\rho_1, \\rho_2\\}$、$\\bar{1}=I_2$，代入式 45 得\n$$A=\\begin{bmatrix}\\bar{\\rho} & B^T\\\\B & I_2\\end{bmatrix}$$\n因为右下角块 $I_2>0$，按舒尔补定理 $A>0$ 当且仅当 $\\bar{\\rho}-B^T B>0$。直接计算矩阵乘积：\n$$B^T B=\\begin{bmatrix}1 & 0.6\\\\1 & 0.6\\end{bmatrix}\\begin{bmatrix}1 & 1\\\\0.6 & 0.6\\end{bmatrix}=\\begin{bmatrix}1.36 & 1.36\\\\1.36 & 1.36\\end{bmatrix}$$\n该秩 1 对称矩阵的特征值为 $\\lambda_1(B^T B)=2.72$ 与 $\\lambda_2(B^T B)=0$。当取等权参数 $\\rho_1=\\rho_2=\\rho$ 时，舒尔补矩阵 $\\rho I_2-B^T B$ 的两个特征值为 $\\rho-2.72$ 与 $\\rho$，因此使 $A>0$ 成立的充要条件为 $\\rho>2.72$。论文选取 $\\rho_1=\\rho_2=4>2.72$，此时舒尔补为 $\\begin{bmatrix}2.64 & -1.36\\\\-1.36 & 2.64\\end{bmatrix}$，其特征值为 $1.28>0$ 与 $4>0$，严格验证了 $A>0$。\n\n三、折扣代价函数、非二次项与 8 维评判网络配置：\n取 $\\alpha_1=\\alpha_2=0.6$、$\\eta_1=\\eta_2=0.25$、$Q_1=Q_2=I_2$ 与 $\\rho_1=\\rho_2=4$，则 $\\rho_i P_i^2(x_i)+x_i^T Q_i x_i=4\\|x_i\\|^2+\\|x_i\\|^2=5\\|x_i\\|^2$，于是\n$$V_i(x_i)=\\int_t^{\\infty} e^{-0.6(\\tau-t)}\\left(5\\|x_i\\|^2+\\mathcal{W}_i(u_i)+0.25\\nu_i^2\\right)\\mathrm{d}\\tau,\\qquad i=1,2$$\n其中由 $U_1=[-2, 4]$ 与 $U_2=[-2, 3]$ 算得 $\\beta_1=3, c_1=1$ 与 $\\beta_2=2.5, c_2=0.5$，非二次代价项式 36 为\n$$\\mathcal{W}_i(u_i)=2\\beta_i(u_i-c_i)\\tanh^{-1}\\left(\\frac{u_i-c_i}{\\beta_i}\\right)+\\beta_i^2\\ln\\left(1-\\frac{(u_i-c_i)^2}{\\beta_i^2}\\right)$$\n两个评判网络采用 $\\ell_1=\\ell_2=8$ 维偶次多项式激活向量：\n$$\\sigma_{c_i}(x_i)=\\left[x_{i1}^2, x_{i2}^2, x_{i1}x_{i2}, x_{i1}^4, x_{i2}^4, x_{i1}^3 x_{i2}, x_{i1}^2 x_{i2}^2, x_{i1} x_{i2}^3\\right]^T,\\qquad i=1,2$$\n事件触发与学习参数设为 $K_{\\max}=3.5$、$\\gamma_i=0.25$、$\\lambda_i=0.6$，初始权值通过试凑法取 $\\hat{\\omega}_{c1}^{\\mathrm{initial}}=[0.437, 0.218, 0.2283, 0.4225, 0.3815, 0.3565, 0.174, 0.4197]^T$ 与 $\\hat{\\omega}_{c2}^{\\mathrm{initial}}=[0.131, 0.3593, 0.4742, 0.0708, 0.4969, 0.0535, 0.0155, -0.1693]^T$。\n\n四、关键仿真结果汇总：\n1. 权值收敛：图 1 与图 2 表明 $\\hat{\\omega}_{c1}$ 在 $45\\,\\mathrm{s}$ 后收敛至 $[0.9924, 2.656, 0.7189, 0.424, 1.8564, 0.3273, 0.221, 0.5066]^T$，$\\hat{\\omega}_{c2}$ 在 $50\\,\\mathrm{s}$ 后收敛至 $[0.807, 2.651, 0.279, 0.1915, 1.1676, -0.132, 0.205, -0.317]^T$。\n2. 非对称约束与非 0 稳态：图 3 与图 4 显示 $\\hat{\\mu}_1(\\bar{x}_{1,k})\\in[-2, 4]$ 最终收敛于 $1$，$\\hat{\\mu}_2(\\bar{x}_{2,k})\\in[-2, 3]$ 最终收敛于 $0.5$，全局状态 $x(t)$ 如图 7 所示趋于稳定。\n3. 芝诺排除与计算降耗：图 5 与图 6 显示最小事件间隔为 $0.1\\,\\mathrm{s}>0$；表 I 与表 II 表明相对文献 [41] 的时间驱动 ACDs，两子系统计算次数分别由 $100800$ 与 $51000$ 降至 $26680$ 与 $21111$，总数由 $151800$ 降至 $47791$，降幅 $68.52\\%$；表 III 表明相对时间驱动辅助控制方案的 $100394$ 次，计算负荷再降 $52.40\\%$。",
+      "keyTakeaway": "通过对式 35 的完整假设检验与舒尔补特征值计算，可以直接看清 $\\rho_1=\\rho_2=4>2.72$ 背后的矩阵正定性依据以及各项仿真指标与理论定理的逐一对应关系。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV · Simulation Plant and Assumptions",
+        "verbatimQuote": "where x1 = [x11, x12]T and x2 = [x21, x22]T are the state vectors of subsystems 1 and 2, respectively, and their initial state vectors are x10 = [0.5, −0.5]T and x20 = [1, −1]T, u1 ∈U1 = {u1 ∈R: −2 ≤u1 ≤4} and u2 ∈U2 = {u2 ∈ R: −2 ≤u2 ≤3} are input variables for subsystems 1 and 2, respectively, and q1 and q2 are unknown scalar parameters (note: we select q1 and q2 randomly within the interval [−3, 3]).",
+        "highlightAnchors": [
+          "are the state vectors of subsystems",
+          "and their initial state vectors are",
+          "are unknown scalar parameters"
+        ],
+        "highlightKeywords": [
+          "initial state vectors",
+          "input variables",
+          "unknown scalar parameters"
+        ],
+        "image": "evidence/P11/P11-Q18.webp",
+        "fullPageImage": "pages/P11/p07.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P11-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 10 页第 V 节“结论与未来工作”明确指出了当前方案在工程应用中的哪些主要局限以及未来研究方向？下列哪一项与原文陈述完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当前方案对系统施加了如假设 2 中 $g_i(0)=0$ 这类较强限制条件且要求精确数学模型，且主要面向调节问题；未来工作包括在不削弱控制性能下放宽假设 1 与假设 2、将方法拓展至带输入量化约束的互联系统分散跟踪控制，以及结合神经网络反步法研究严反馈或非严反馈切换互联系统的分散事件驱动受约束控制"
+        },
+        {
+          "key": "B",
+          "text": "当前方案已完全摆脱数学模型依赖，未来工作仅在于将连续时间算法改写为离散时间多智能体一致性协议"
+        },
+        {
+          "key": "C",
+          "text": "论文结论指出输入量化约束比非对称输入约束更宽松，因此现有分散事件驱动调节器无需修改即可直接应用于量化输入跟踪任务"
+        },
+        {
+          "key": "D",
+          "text": "论文结论指出控制性能与限制条件之间不存在权衡，未来工作主要是通过引入经验回放来降低单评判网络的计算维度"
+        }
+      ],
+      "answer": "A",
+      "explanation": "对照论文第 10 页第 V 节原文核查各选项：第一，结论段明确提醒读者，控制性能与限制条件之间可能存在权衡即注记 5 所述 UUB 与渐近稳定之权衡，故选项 D 错误；第二，结论段坦言由于互联系统式 1 存在如假设 2 中 $g_i(0)=0$ 的严格条件以及需要精确数学模型，将当前方案直接推广至一般实际工程系统仍具挑战性，因此第一条未来研究方向是在不削弱控制性能的前提下放宽假设 1 与假设 2，故选项 B 错误；第三，第二条未来方向指出，当前方案针对调节问题开发，虽可仿照文献 [16] 定义跟踪误差拓展至分散跟踪问题，但因该文系统含不匹配互联而不是文献 [16] 的匹配互联，这将产生明显结构差异，且相比非对称输入约束 $U_i$，文献 [42] 中的量化输入对系统输入施加了更强限制而不是更宽松，故选项 C 错误；第四，第三条未来方向提出将文献 [43]、[44] 中的自适应神经网络反步控制方法与当前事件驱动策略结合，以解决严反馈或非严反馈切换互联系统的分散事件驱动受约束控制问题。综上，选项 A 与原文完全一致。",
+      "keyTakeaway": "第 V 节坦诚指出了 $g_i(0)=0$、精确模型依赖与调节问题局限，并给出“放宽结构假设”“量化输入分散跟踪”“神经网络反步切换系统”三条明确拓展路线。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section V · Conclusion and Future Work",
+        "verbatimQuote": "The newly proposed decentralized event-driven control scheme not only removes the restrictive inequalities imposed on its implemen- tation but also remarkably lowers down the computational load. It is worth noting here that there probably exists a tradeoff between the control performance and the restrictive conditions (see Remark 5). In addition, due to the restrictive conditions imposed on interconnected system (1) (such as gi(0) = 0 in Assumption 2) and the requirement of accurate mathematical models, it is challengeable to make the present decentralized event-driven control strategy applicable for general practical engineering systems.",
+        "highlightAnchors": [
+          "removes the restrictive inequalities imposed",
+          "tradeoff between the control performance and",
+          "applicable for general practical engineering systems"
+        ],
+        "highlightKeywords": [
+          "tradeoff between the control performance",
+          "requirement of accurate mathematical models",
+          "general practical engineering systems"
+        ],
+        "image": "evidence/P11/P11-Q19.webp",
+        "fullPageImage": "pages/P11/p10.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P11-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请综合论文全文与第 10 页第 V 节，系统总结该论文的核心研究结论，全面梳理当前方法在理论假设与工程实现两方面的具体局限，并逐一阐明原文提出的三条未来研究方向及其相对于文献 [16]、[42]、[43]、[44] 的具体技术拓展逻辑。",
+      "answer": "论文核心结论是构建了面向不匹配互联与非对称输入约束非线性系统的单评判网络分散式事件驱动受约束控制方案，移除了辅助控制强不等式约束并大幅削减计算负荷。主要局限包括：性能由渐近稳定退化为 UUB 的权衡、假设 2 中 $g_i(0)=0$ 与正交条件 $g_i^T h_i=0$ 较强、需精确已知子系统模型 $f_i, g_i, h_i$、需持续激励与试凑法初值容许权值，以及仅面向原点调节问题。三条未来方向分别是：一、在不削弱性能下放宽假设 1 与假设 2 及精确模型依赖；二、向含不匹配互联与输入量化约束的分散跟踪控制拓展，应对相对 [16] 匹配跟踪的新差异与相对 $U_i$ 更严苛的 [42] 量化限制；三、结合 [43]、[44] 的自适应神经网络反步技术，拓展至严反馈与非严反馈切换互联系统的分散事件驱动受约束控制。",
+      "explanation": "一、核心研究结论总结：\n论文针对兼具不匹配未知互联项与非对称输入约束的连续时间非线性互联系统，提出基于自适应评判设计的分散式事件驱动受约束控制方案。通过构造受约束辅助子系统、引入含折扣因子与非二次积分项的性能指标、建立事件驱动 HJB 方程并采用单评判网络与归一化梯度下降权值更新律，实现了两项核心收益：在理论层面上，借助定理 1 移除了既有文献对辅助控制策略施加的难以解析检验的强不等式限制；在计算层面上，借助事件驱动机制同步更新主控与辅助控制，在双子系统算例中将计算量较时间驱动方案降低 $68.52\\%$、较时间驱动辅助控制方案降低 $52.40\\%$。\n\n二、理论假设与工程实现局限梳理：\n1. 控制性能与限制条件之间的权衡：如注记 5 与结论节所指，移除辅助控制强不等式约束后，定理 1 与定理 2 仅保证闭环系统一致最终有界稳定，而不再像文献 [19] 那样保证渐近稳定。\n2. 强结构假设限制实用覆盖面：假设 2 要求输入增益矩阵在原点满足 $g_i(0)=0$，同时要求输入通道与不匹配通道满足精确正交条件 $g_i^T(x_i)h_i(x_i)=0$ 及满列秩条件，这一组结构限制在一般物理控制对象如常增益线性输入通道系统中不易直接满足。\n3. 依赖精确数学模型：评判网络回归向量 $\\varphi_i$ 式 29 与控制律式 27、式 28 均显式使用已知的漂移向量 $f_i(x_i)$、输入矩阵 $g_i(x_i)$ 与互联通道矩阵 $h_i(x_i)$，尚未实现无模型或部分未知动态下的在线控制。\n4. 学习实现层面的附加要求：定理 2 要求回归向量 $\\phi_i$ 满足持续激励条件假设 5，且仿真中初始容许权值 $\\hat{\\omega}_{c_i}^{\\mathrm{initial}}$ 依赖试凑法获得，缺乏自动免初始容许策略机制。\n5. 控制任务局限于调节问题：当前方案以原点 $x_i=0$ 的镇定调节为目标，尚未直接覆盖动态参考轨迹跟踪问题。\n\n三、第 V 节明确提出的三条未来研究方向与文献对照：\n1. 放宽结构假设并面向一般工程系统：研究如何在不牺牲闭环控制性能的前提下，放宽假设 1 与假设 2 中如 $g_i(0)=0$ 等强条件并降低对精确数学模型的依赖，使分散事件驱动受约束控制方案适用于更广泛的实际工程对象。\n2. 面向不匹配互联与输入量化约束的分散跟踪控制：虽然可仿照文献 [16] 定义跟踪误差将当前调节方案推广至分散跟踪问题，但文献 [16] 仅针对匹配互联系统，而式 1 存在不匹配互联项，这将在跟踪误差动态与辅助控制构造上引发显著差异；同时参照文献 [42] 针对量化输入非线性系统的自适应执行—评判跟踪方案，量化输入将连续控制量离散化，比区间型非对称约束 $U_i$ 施加了更严格的输入限制，因此将事件驱动策略拓展至带量化输入约束的不匹配互联系统分散跟踪控制是一项关键后续课题。\n3. 结合神经网络反步法处理严反馈与非严反馈切换互联系统：参照文献 [43] 针对非恒定控制增益严反馈大系统的观测器型自适应神经网络反步控制以及文献 [44] 针对切换非严反馈不确定互联系统的预设性能自适应神经网络反步控制，论文提出将自适应神经网络反步技术与当前事件驱动受约束控制策略有机融合，以解决更一般结构的严反馈及非严反馈切换互联系统的分散式事件驱动受约束控制问题。",
+      "keyTakeaway": "论文的局限与展望高度自洽，每一条未来方向都精准对应正文中的一个显性约束条件或一类更广泛的工业互联对象结构。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section V · Future Research Directions",
+        "verbatimQuote": "Though the decentralized event-driven constrained control strategy is developed to deal with regulation problems, it can be extended to handle the decentralized tracking control prob- lem of interconnected systems if the tracking error is deﬁned similar to [16]. It is worth emphasizing that system (1) suffers from the mismatched interconnections rather than the matched interconnections in [16]. This feature will give rise to some differences between this article and [16] when we consider the decentralized tracking control problem of interconnected system (1). Due to the space limit, we cannot look deep into this issue in this article.",
+        "highlightAnchors": [
+          "developed to deal with regulation problems",
+          "mismatched interconnections rather than the matched",
+          "decentralized tracking control problem of interconnected"
+        ],
+        "highlightKeywords": [
+          "regulation problems",
+          "decentralized tracking control",
+          "mismatched interconnections"
+        ],
+        "image": "evidence/P11/P11-Q20.webp",
+        "fullPageImage": "pages/P11/p10.webp",
+        "highlightLines": 17
+      }
+    }
+  ]
+}

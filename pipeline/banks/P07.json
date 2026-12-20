@@ -1,0 +1,943 @@
+{
+  "paperId": "P07",
+  "code": "P07",
+  "order": 7,
+  "title": "Adaptive Critic Nonlinear Robust Control: A Survey",
+  "titleZh": "自适应评判非线性鲁棒控制综述",
+  "authors": "Ding Wang, Haibo He, and Derong Liu",
+  "year": 2017,
+  "venue": "IEEE Transactions on Cybernetics",
+  "venueShort": "TCYB",
+  "volIssuePages": "Vol. 47, No. 10, pp. 3429-3451, Oct. 2017",
+  "doi": "10.1109/TCYB.2017.2712188",
+  "url": "https://ieeexplore.ieee.org/document/7967695/",
+  "pdfFilename": "07 Wang et al. - 2017 - TCYB - Adaptive Critic Nonlinear Robust Control A Survey.pdf",
+  "pageCount": 23,
+  "tags": [
+    "自适应动态规划",
+    "非线性鲁棒控制",
+    "保性能控制",
+    "分散控制",
+    "事件触发控制"
+  ],
+  "summaryZh": "该综述系统梳理了面向连续时间不确定非线性系统的自适应评判与自适应动态规划鲁棒控制理论与设计方法。文章从连续时间非线性最优调节与单评判神经网络近似框架出发，依次展开匹配不确定系统的鲁棒镇定与鲁棒最优控制、非匹配不确定系统的保性能控制以及大尺度互联系统的分散镇定控制，并将上述主题与事件触发通信节省机制、免初始稳定控制器的改进评判学习律以及非线性 $H_\\infty$ 零和博弈控制进行统一剖析与比较。论文通过微电网电力系统事件触发最优调节与桥式起重机匹配不确定鲁棒镇定两个工程实例验证了理论结果，并指出了广义迭代算法、数据与事件混合驱动控制、多智能体分布式协同优化以及深度强化学习结合等后续研究方向。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P4",
+      "keyPoints": [
+        "经典动态规划的维数灾难与逆向搜索缺陷限制了实时控制，强化学习与自适应动态规划通过在线前向近似求解最优控制",
+        "值迭代易于初始化但迭代过程难以保证稳定，策略迭代依赖初始容许控制律，广义迭代算法综合两者优势",
+        "既有 ADP 文献多忽略动态不确定性，通过问题转化、滑模融合、鲁棒 ADP、保性能控制与分散控制将鲁棒性与最优性建立联系"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P4-P13",
+      "keyPoints": [
+        "涵盖标称仿射非线性系统、匹配不确定系统、含未测动态不确定系统、非匹配不确定系统与大尺度匹配互联系统五类模型",
+        "严格给出容许控制律定义 1 与一致最终有界稳定定义 2，明确持久激励条件与四条核心假设",
+        "通过互联上界解耦不等式将大尺度互联系统镇定转化为若干孤立子系统的局部最优控制问题"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P5-P15",
+      "keyPoints": [
+        "完整呈现经典策略迭代算法 1、无模型积分策略迭代算法 2 与两阶段分离的事件触发鲁棒控制算法 3",
+        "构造单评判神经网络归一化最速下降更新律，并借助李雅普诺夫负梯度强化项构造免初始稳定控制器的改进学习律",
+        "建立非线性 $H_\\infty$ 零和微分博弈 HJI 框架，并从设计目标、效用函数与控制律结构三个维度比较 ADP 鲁棒控制与 $H_\\infty$ 控制"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P6-P13",
+      "keyPoints": [
+        "证明引理 1、定理 1 与定理 2，明确近似最优控制律下的 UUB 稳定性以及匹配不确定鲁棒镇定参数条件 $\\rho > \\lambda_{\\max}(R)$",
+        "证明定理 3 与表 I 增益分级规律，利用配方法导出 $\\bar{Q}(x)$ 正定下界与鲁棒最优增益阈值 $\\pi > \\pi^*$",
+        "证明非匹配保性能控制引理 2 与定理 4、互联系统分散镇定定理 5 以及事件触发鲁棒稳定定理 6 与无芝诺现象下界"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P15-P17",
+      "keyPoints": [
+        "微电网电力系统采用 3 维状态模型与 6 项二次评判网络，事件触发机制将采样更新次数由 4000 次降至 1571 次，降幅 60.73%",
+        "桥式起重机由欧拉拉格朗日方程化为 4 维控制仿射系统，施加匹配不确定项并采用改进学习律，10 项评判网络在 450 秒收敛并实现鲁棒镇定"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P17-P18",
+      "keyPoints": [
+        "总结有限时域与折扣最优控制、离散与连续广义值迭代和策略迭代、克服神经网络近似局限实现全局最优以及抽象动态规划理论",
+        "提出数据驱动鲁棒最优控制、数据与事件混合驱动控制、多智能体分布式协同与分散控制结合以及深度强化学习与类脑智能方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P07-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 I 节在分析经典动态规划用于非线性最优控制时的局限性时，明确指出了阻碍其直接应用于高维在线控制系统的两项核心缺陷。下列哪一项准确概括了这两项缺陷？",
+      "options": [
+        {
+          "key": "A",
+          "text": "经典动态规划要求逆向数值搜索，在高维优化问题中遭遇维数灾难导致计算不可行，且逆向搜索方向使其无法用于实时控制。"
+        },
+        {
+          "key": "B",
+          "text": "经典动态规划仅适用于无约束线性离散系统，对连续时间标称系统既不存在最优性原理，也无法在离线状态下求解任何代价函数。"
+        },
+        {
+          "key": "C",
+          "text": "经典动态规划只能采用单层评判神经网络近似值函数，因此会因为持久激励条件缺失而造成离线迭代必然发散。"
+        },
+        {
+          "key": "D",
+          "text": "经典动态规划要求系统状态维度必须小于控制输入维度，且不能在无限时域代价函数中引入二次型控制权重矩阵。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 1 页第 I-A 节指出，动态规划采用从终端时刻逆向追踪的搜索过程并依赖贝尔曼最优性原理求取最优策略；但在处理高维优化问题时，逆向数值计算会引发维数灾难导致计算上不可行，同时逆向搜索的方向特征直接排除了将经典动态规划用于实时在线控制的可能性。此外，经典动态规划算法还依赖精确环境模型和巨大计算开销，这正是引入强化学习、执行者评判者架构与自适应动态规划以实现在线前向近似优化的直接动因。选项 B、C、D 均与原文所述事实不符。",
+      "keyTakeaway": "经典动态规划受限于逆向搜索导致的维数灾难与无法实时控制两大瓶颈，ADP 通过前向在线近似克服上述缺陷。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I-A · Reinforcement Learning and Adaptive Critic Designs",
+        "verbatimQuote": "Prescribing a search tracking backward from the final step and employing the principle of optimality thereby finding the optimal policy, dynamic programming is a useful computational technique to solve optimal control problems [14], [15]. However, due to the defect of backward numerical process when coping with the high-dimensional optimization problems, it is computationally untenable to run dynamic programming to obtain the optimal solution (i.e., the well-known “curse of dimensionality” [14]). What is worse, the backward direction of the search process precludes the use of dynamic programming in real-time control.",
+        "highlightAnchors": [
+          "is a useful computational technique to solve optimal",
+          "untenable to run dynamic programming to obtain",
+          "precludes the use of dynamic programming in"
+        ],
+        "highlightKeywords": [
+          "curse of dimensionality",
+          "backward numerical process",
+          "real-time control"
+        ],
+        "image": "evidence/P07/P07-Q01.webp",
+        "fullPageImage": "pages/P07/p01.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P07-Q02",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于强化学习框架下自适应动态规划中的值迭代、策略迭代及其广义形式，下列说法中与论文第 I-B 节论述完全一致的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "值迭代在任意初始代价下均能确保迭代过程中的每一步控制律都渐近稳定，但寻找初始值函数极其困难。"
+        },
+        {
+          "key": "B",
+          "text": "策略迭代无需任何稳定初始控制器即可启动，而值迭代在连续时间系统中绝对不能推广为广义迭代算法。"
+        },
+        {
+          "key": "C",
+          "text": "值迭代易于初始化但实现过程中不一定总能保证迭代控制律的稳定性，策略迭代从稳定控制器出发但在许多场景下难以获取初始容许控制律，因此广义迭代算法因融合两者优势并规避缺陷而受到广泛关注。"
+        },
+        {
+          "key": "D",
+          "text": "自适应动态规划基础架构仅包含评判网络与动作网络两个模块，模型网络不属于传统三模块框架组成部分。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 2 页第 I-B 节明确比较了值迭代与策略迭代：传统上值迭代常用于离散时间系统自学习最优控制，其优点是容易初始化，缺陷是在执行过程中不能总是保证迭代控制律的稳定性；策略迭代常用于连续时间系统自适应最优控制，其从稳定控制器起步，但在许多实际情形下难以找到初始容许控制律。为了结合两者优点并避免各自不足，广义值迭代与广义策略迭代近期受到高度关注。选项 A 与 B 颠倒了值迭代和策略迭代的性质；选项 D 错误，第 2 页明确指出 ADP 基础框架由评判、模型与动作三个组件构成，分别承担评估、预测与决策功能。",
+      "keyTakeaway": "值迭代易初始化但中间稳定性难保，策略迭代依赖初始容许控制律，广义迭代算法用于融合二者优势。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I-B · Adaptive Critic Optimal Control Design",
+        "verbatimQuote": "In general, value and policy iterations are fundamental algorithms of reinforcement learning-based ADP in optimal control. It is easy to initialize the value iteration, but one cannot always guarantee stability of iterative control laws during the implementation process. Policy iteration starts with a stabilizing controller, but it is difficult to find the initial admissible control law in many situations. As a result, the generalized version of these two algorithms has received great attention [60], [63], [87]–[89], [96] recently, for integrating their advantages and avoiding the weaknesses.",
+        "highlightAnchors": [
+          "value and policy iterations are fundamental algorithms",
+          "guarantee stability of iterative control laws during the",
+          "initial admissible control law in many situations"
+        ],
+        "highlightKeywords": [
+          "easy to initialize the value iteration",
+          "initial admissible control law",
+          "generalized version of these two algorithms"
+        ],
+        "image": "evidence/P07/P07-Q02.webp",
+        "fullPageImage": "pages/P07/p02.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P07-Q03",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合论文第 I-C 节、第 III 节与表 II 的综述内容，系统阐述将自适应动态规划扩展至不确定非线性系统鲁棒控制的研究动机、早期方法的局限性，以及综述所划分的五类 ADP 鲁棒控制策略各自处理的不确定项类型与核心技术特点，并说明保性能控制与分散控制在该统一框架中的定位。",
+      "answer": "1. 研究动机与早期局限：多数既有 ADP 结果假设受控对象无动态不确定性，而实际系统必然存在模型不确定性与外部扰动，直接按标称模型设计会引起闭环性能恶化。Lin 等人虽建立了标称最优控制与不确定系统鲁棒控制的理论联系，但未给出面向一般非线性系统的详尽算法；Adhyaru 等人采用离线最小二乘法近似求解 HJB 方程，缺少完整闭环稳定性分析。\n2. 五类 ADP 鲁棒控制方法如表 II 所示：基于最小二乘的问题转化法处理匹配或非匹配项，采用最小二乘法与神经网络近似；基于自适应设计的问题转化法处理匹配或非匹配项，采用自适应设计、持久激励与评判网络；基于数据的问题转化法处理匹配项，采用积分强化学习与评判网络；结合滑模控制的方法处理匹配项，采用积分滑模控制、评判与动作网络；鲁棒 ADP 方法处理匹配或非匹配项，融合反步法、鲁棒重设计与非线性小增益定理。\n3. 统一框架定位：针对多数鲁棒 ADP 仅考虑标称最优性与不确定稳定性的不足，保性能控制为不确定对象的代价函数提供可优化的上界，解决非匹配不确定下的性能退化约束问题；分散控制针对大尺度互联系统，将耦合项视为匹配不确定并转化为孤立子系统的局部最优镇定问题，从而使鲁棒镇定、保性能控制与分散控制在自适应评判框架下形成统一联系。",
+      "explanation": "第一步，明确研究动机与既有文献瓶颈。论文第 2 至 3 页指出，大多数既有 ADP 成果建立在受控对象不存在动态不确定性的前提下。然而实际工程对象在运行周期内普遍面临模型参数摄动、未建模动态和外部干扰，如果控制器设计忽略这些不确定因素，标称闭环性能将会显著退化。在早期探索中，Lin 等人提出了通过标称系统最优控制解决不确定系统鲁棒控制的重要思想，沟通了最优控制与鲁棒控制两个方向，但未能对一般非线性系统给出具体可实施的构造过程；随后 Adhyaru 等人提出了基于 HJB 方程解的鲁棒控制方案，利用离线最小二乘法构造近似解，既不能在线实现，也未对闭环稳定性展开充分分析。\n\n第二步，梳理 2013 年以来发展的五类 ADP 鲁棒控制方法，对应第 3 页、第 6 页与第 9 页表 II：\n1. 基于最小二乘的问题转化法：可应对匹配或非匹配不确定项，核心技术为最小二乘法与神经网络函数近似，特点是离线构造近似 HJB 解。\n2. 基于自适应设计的问题转化法：可应对匹配或非匹配不确定项，核心技术包括在线自适应设计、持久激励条件与评判神经网络，通过修改标称系统的效用函数将鲁棒镇定转化为标称最优控制问题，并可扩展至未知动态、输入受限、离散时间系统与含外部扰动情形，在线神经网络实现下闭环通常证明为一致最终有界稳定。\n3. 基于数据的问题转化法：针对匹配不确定项，利用积分强化学习与评判神经网络，借助探测信号构建不含系统内部动态 $f(x)$ 与输入矩阵 $g(x)$ 的积分策略迭代方程，在减弱模型依赖的同时讨论不确定系统的鲁棒最优性。\n4. 结合滑模控制的方法：针对匹配不确定项，将控制器分解为 $u = u_a + u_s$，核心技术为积分滑模控制搭配评判与动作双网络，其中 $u_a$ 由 ADP 生成以镇定滑动模态并确保近似最优性能，$u_s$ 为不连续切换控制律以削弱扰动影响并保证滑模面可达性。\n5. 鲁棒 ADP 方法：面向含未测动态不确定性 $\\dot{\\varsigma} = \\delta_\\varsigma(\\varsigma, x)$ 的真非线性系统，可覆盖匹配与非匹配不确定项及大尺度电力系统，核心技术融合反步法、鲁棒重设计与非线性小增益定理，使闭环具备任意小增益的输入状态稳定性，并且仅依靠在线状态与输入数据即可完成计算，在无动态不确定时退化为标称最优控制律。\n\n第三步，阐明保性能控制与分散控制在自适应评判体系中的承接关系。多数传统 ADP 鲁棒控制只关注不确定系统的稳定性与标称系统的最优性，直接优化不确定对象的代价函数极为困难。为此，保性能控制引入代价函数上界 $\\Phi(u)$，确保由不确定性引起的性能退化不超过该上界，再通过 ADP 极小化该上界即可得到自学习最优保性能控制。对于由多个互联子系统构成的大尺度复杂系统，集中式设计维数过高且难以实现；将各子系统受到的匹配互联项视作有界不确定扰动，即可借助同样的自适应评判转化机制，把全局镇定转化为各个孤立子系统的低维局部最优反馈控制设计，实现自学习分散镇定。",
+      "keyTakeaway": "综述围绕标称最优到不确定鲁棒的转化主线，将五类鲁棒 ADP 方法与保性能控制、分散控制纳入统一自适应评判框架。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section I-C · Adaptive-Critic-Based Nonlinear Robust Control Design",
+        "verbatimQuote": "Since 2013, there gradually appeared some publications of ADP-based robust control designs [118]–[127]. In general, the problem transformation is conducted to build a close relationship between the robustness and optimality. Moreover, the closed-loop system is always proven to be uniformly ultimately bounded (UUB) that will be defined later. In [118], a policy iteration algorithm was developed to solve the robust control problem of continuous-time nonlinear systems with matched uncertainties and the algorithm was improved in [119]. This method was extended to deal with the robust stabilization of matched nonlinear systems with unknown dynamics [120] and with constrained inputs [121].",
+        "highlightAnchors": [
+          "build a close relationship between the robustness and optimality",
+          "always proven to be uniformly ultimately bounded",
+          "extended to deal with the robust stabilization of matched"
+        ],
+        "highlightKeywords": [
+          "problem transformation",
+          "uniformly ultimately bounded (UUB)",
+          "matched uncertainties"
+        ],
+        "image": "evidence/P07/P07-Q03.webp",
+        "fullPageImage": "pages/P07/p03.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P07-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文第 II-A 节给出的定义 1，对于连续时间非线性系统 $\\dot{x} = f(x) + g(x)u$ 与无穷时域代价函数 $J(x_0, u)$，反馈控制律 $u(x)$ 被称为紧集 $\\Omega$ 上的容许控制律，即 $u \\in \\mathcal{A}(\\Omega)$，必须同时满足哪四项条件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$u(x)$ 在 $\\Omega$ 上连续、$u(0) = 0$、$u(x)$ 在 $\\Omega$ 上能镇定系统、且对任意 $x_0 \\in \\Omega$ 均有 $J(x_0, u)$ 有限。"
+        },
+        {
+          "key": "B",
+          "text": "$u(x)$ 在 $\\mathbb{R}^n$ 上线性、$u(0) = 0$、$u(x)$ 满足输入饱和约束、且对任意 $x_0 \\in \\Omega$ 均有 $J(x_0, u) = 0$。"
+        },
+        {
+          "key": "C",
+          "text": "$u(x)$ 在 $\\Omega$ 上分段常值、$u(0) \\neq 0$、$u(x)$ 仅需使系统状态有界、且闭环满足 $L_2$ 增益小于给定正数 $\\varrho$。"
+        },
+        {
+          "key": "D",
+          "text": "$u(x)$ 在 $\\Omega$ 上二阶可微、$u(0) = 0$、$u(x)$ 使评判网络权重误差严格收敛为零、且无需对代价函数有界性作要求。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 4 页定义 1 明确规定，控制律 $u(x)$ 关于无穷时域代价函数在紧集 $\\Omega$ 上容许，记作 $u \\in \\mathcal{A}(\\Omega)$，当且仅当满足四个条件：其一，$u(x)$ 在 $\\Omega$ 上连续；其二，$u(0) = 0$ 以保持原点为闭环平衡点；其三，$u(x)$ 在 $\\Omega$ 上镇定系统 $\\dot{x} = f(x) + g(x)u$；其四，对所有初始状态 $x_0 \\in \\Omega$，相应的无穷时域代价函数 $J(x_0, u)$ 取有限值。选项 B 将连续曲解为全局线性且错误要求代价为零；选项 C 与 D 均违背容许控制律的标准定义。",
+      "keyTakeaway": "容许控制律四要素缺一不可：紧集连续、原点取零、闭环镇定以及任意紧集初值下的代价函数有限。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-A · Definition 1",
+        "verbatimQuote": "Definition 1 [26], [28], [66], [77]: A control law u(x) is said to be admissible with respect to (3) on Ω, denoted by u ∈ A(Ω), if u(x) is continuous on Ω, u(0) = 0, u(x) stabilizes system (1) on Ω, and J(x0, u) is finite for all x0 ∈ Ω. For an admissible control law u(x) ∈ A(Ω), if the related cost function (3) is continuously differentiable, then the infinitesimal version is the nonlinear Lyapunov equation",
+        "highlightAnchors": [
+          "A control law u(x) is said to be admissible",
+          "related cost function (3) is continuously differentiable",
+          "version is the nonlinear Lyapunov equation"
+        ],
+        "highlightKeywords": [
+          "admissible with respect to (3)",
+          "stabilizes system (1)",
+          "nonlinear Lyapunov equation"
+        ],
+        "image": "evidence/P07/P07-Q04.webp",
+        "fullPageImage": "pages/P07/p04.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P07-Q05",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "论文针对不同控制问题共提出了四条核心假设。下列关于假设 1 至假设 4 数学内容的表述中，存在错误的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "假设 1 要求控制矩阵 $g(x)$ 满足 $\\|g(x)\\| \\le \\lambda_g$，且在紧集 $\\Omega$ 上激活函数梯度、重构误差梯度与神经网络残差分别满足 $\\|\\nabla\\sigma_c(x)\\| \\le \\lambda_\\sigma$、$\\|\\nabla\\varepsilon_c(x)\\| \\le \\lambda_\\varepsilon$ 与 $|e_{cH}| \\le \\lambda_e$。"
+        },
+        {
+          "key": "B",
+          "text": "假设 2 将非匹配动态不确定项分解为 $\\Delta f(x) = G(x) f_G(\\phi(x))$，其中 $G(\\cdot)$ 与 $\\phi(\\cdot)$ 为已知函数且 $\\phi(0)=0$，未知函数 $f_G(\\cdot)$ 满足 $f_G(0)=0$ 以及二次型上界 $f_G^T(\\phi(x)) f_G(\\phi(x)) \\le y^T(\\phi(x)) y(\\phi(x))$。"
+        },
+        {
+          "key": "C",
+          "text": "假设 3 要求控制律 $u(x)$ 关于事件采样误差 $e_j(t) = \\hat{x}_j - x(t)$ 满足李普希茨连续条件 $\\|u(x(t)) - u(x(t) + e_j(t))\\| \\le L_u \\|e_j(t)\\|$，其中 $L_u$ 为正常数。"
+        },
+        {
+          "key": "D",
+          "text": "假设 4 要求存在连续可微李雅普诺夫候选函数 $J_s(x)$ 与正定矩阵 $\\Xi$，使得在任意未经训练的随机控制律 $\\hat{u}(x)$ 作用下都恒有 $(\\nabla J_s(x))^T(f(x)+g(x)\\hat{u}(x)) = -(\\nabla J_s(x))^T \\Xi \\nabla J_s(x) < 0$。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "逐项核对四条假设：选项 A 与第 6 页假设 1 完全一致；选项 B 与第 8 至 9 页假设 2 的公式 37a 和 37b 完全一致；选项 C 与第 12 页假设 3 的公式 64 完全一致。选项 D 错误，因为第 13 页假设 4 中的公式 69 与 70 是针对标称系统在最优反馈控制律 $u^*(x)$ 作用下的闭环动态提出的，即 $(\\nabla J_s(x))^T(f(x) + g(x)u^*(x)) = -(\\nabla J_s(x))^T \\Xi \\nabla J_s(x) \\le -\\lambda_{\\min}(\\Xi)\\|\\nabla J_s(x)\\|^2 < 0$；而在采用近似控制律 $\\hat{u}^*(x)$ 时，系统可能出现 $(\\nabla J_s(x))^T(f(x)+g(x)\\hat{u}^*(x)) > 0$ 的不稳定情形，这正是公式 72 引入负梯度强化项以消除不稳定性的原因。",
+      "keyTakeaway": "假设 4 的负定条件针对最优控制律 u* 成立，近似控制律可能破坏负定性，从而引出强化学习稳定项。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV · System (36) and Assumption 2",
+        "verbatimQuote": "In guaranteed cost control design, we not only concern with the robustness, but also pay attention to the boundedness of the corresponding cost function. Based on [137]–[141], we revisit ADP method for nonlinear guaranteed cost control design in this section. Consider a class of continuous-time uncertain nonlinear dynamical systems given by ẋ(t) = f(x(t)) + g(x(t))u(t) + Δf(x(t)) (36) where Δf(x(t)) is the nonlinear perturbation of the corresponding nominal system formed as (1). Before proceeding, we give an assumption to the system uncertainty as used in [137], [138], [150], and [151]. Assumption 2: The dynamical uncertainty Δf(x) satisfies Δf(x) = G(x)fG(ϕ(x)) (37a) fG^T(ϕ(x))fG(ϕ(x)) ≤ y^T(ϕ(x))y(ϕ(x)) (37b)",
+        "highlightAnchors": [
+          "boundedness of the corresponding cost function",
+          "we revisit ADP method for nonlinear guaranteed cost",
+          "give an assumption to the system uncertainty as used"
+        ],
+        "highlightKeywords": [
+          "guaranteed cost control design",
+          "Assumption 2",
+          "boundedness of the corresponding cost function"
+        ],
+        "image": "evidence/P07/P07-Q05.webp",
+        "fullPageImage": "pages/P07/p08.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P07-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "写出论文中所研究的五类连续时间非线性受控对象数学模型，包括标称系统、匹配不确定系统、含未测动态不确定系统、非匹配不确定系统以及大尺度匹配互联系统，明确各类不确定项的假设结构与平衡点条件，并详细推导第 V 节中互联上界从耦合形式转化为各子系统独立函数线性组合的解耦过程及其设计意义。",
+      "answer": "1. 五类系统模型：\n- 标称系统：$\\dot{x}(t) = f(x(t)) + g(x(t))u(t)$，其中 $f(0) = 0$，$f(x)$ 在含原点的紧集 $\\Omega \\subset \\mathbb{R}^n$ 上李普希茨连续，系统可控。\n- 匹配不确定系统：$\\dot{x}(t) = f(x(t)) + g(x(t))[u(t) + d(x(t))]$，满足 $d(0)=0$ 且 $\\|d(x)\\| \\le d_M(x)$，$d_M(0)=0$。\n- 含未测动态不确定系统：$\\dot{\\varsigma} = \\delta_\\varsigma(\\varsigma, x)$，$\\dot{x} = f(x) + g(x)[u + \\delta(\\varsigma, x)]$，其中 $\\varsigma$ 为不可测状态，$\\delta_\\varsigma$ 与 $\\delta$ 为未知局部李普希茨函数。\n- 非匹配不确定系统：$\\dot{x}(t) = f(x(t)) + g(x(t))u(t) + \\Delta f(x(t))$，满足假设 2：$\\Delta f(x) = G(x) f_G(\\phi(x))$，$f_G^T(\\phi(x)) f_G(\\phi(x)) \\le y^T(\\phi(x)) y(\\phi(x))$，且 $\\phi(0)=0, f_G(0)=0, y(0)=0$。\n- 大尺度匹配互联系统：由 $N$ 个子系统构成，$\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))[\\bar{u}_i(t) + I_i(X(t))],\\, i \\in \\mathbb{N}_+$，全局状态 $X = [x_1^T, \\dots, x_N^T]^T \\in \\mathbb{R}^{\\mathcal{N}}$，$\\mathcal{N} = \\sum_{i=1}^N n_i$。\n2. 互联上界解耦：由原始上界 $\\|I_i(X)\\| \\le \\sum_{\\ell=1}^N \\beta_{i\\ell} \\hbar_{i\\ell}(x_\\ell)$，定义统一子系统函数 $\\hbar_\\ell(x_\\ell) = \\max\\{\\hbar_{1\\ell}(x_\\ell), \\dots, \\hbar_{N\\ell}(x_\\ell)\\}$ 并选取非负常数 $\\bar{\\beta}_{i\\ell}$ 满足 $\\bar{\\beta}_{i\\ell}\\hbar_\\ell(x_\\ell) \\ge \\beta_{i\\ell}\\hbar_{i\\ell}(x_\\ell)$，可得解耦上界 $\\|I_i(X)\\| \\le \\sum_{\\ell=1}^N \\bar{\\beta}_{i\\ell} \\hbar_\\ell(x_\\ell)$。该式使每个子系统仅需基于自身局部状态选取满足 $\\hbar_i(x_i) \\le Q_i(x_i)$ 的局部效用函数即可独立完成最优控制设计。",
+      "explanation": "第一步，完整列写论文中五类连续时间非线性动力学模型与对应假设。\n1. 标称仿射非线性系统，对应公式 1：\n$$\\dot{x}(t) = f(x(t)) + g(x(t))u(t)$$\n其中 $x(t) \\in \\Omega \\subset \\mathbb{R}^n$ 为状态向量，$u(t) \\in \\Omega_u \\subset \\mathbb{R}^m$ 为控制输入，$f(\\cdot)$ 与 $g(\\cdot)$ 可微且满足 $f(0) = 0$，保证 $x=0$ 为平衡点；同时假设 $f(x)$ 在含原点的紧集 $\\Omega$ 上满足李普希茨连续条件，且标称对象可控。\n\n2. 匹配不确定非线性系统，对应公式 24：\n$$\\dot{x}(t) = f(x(t)) + g(x(t))[u(t) + d(x(t))]$$\n不确定项 $g(x)d(x)$ 位于控制输入矩阵 $g(x)$ 的像空间内，属于匹配不确定性。为保持原点 $x=0$ 仍为受控对象平衡点，假设 $d(0)=0$；同时存在已知非负有界函数 $d_M(x)$ 满足 $\\|d(x)\\| \\le d_M(x)$ 且 $d_M(0)=0$。\n\n3. 含未测动态不确定性的真非线性系统，对应鲁棒 ADP 公式 35a 与 35b：\n$$\\dot{\\varsigma} = \\delta_\\varsigma(\\varsigma, x), \\qquad \\dot{x} = f(x) + g(x)[u + \\delta(\\varsigma, x)]$$\n其中 $\\varsigma$ 表示无法直接测量的动态不确定子系统状态，$\\delta_\\varsigma$ 与 $\\delta$ 为未知局部李普希茨函数。当 $\\delta=0$ 且 $\\varsigma$ 子系统不存在时，该模型退化为标称系统。\n\n4. 非匹配不确定非线性系统，对应保性能控制公式 36：\n$$\\dot{x}(t) = f(x(t)) + g(x(t))u(t) + \\Delta f(x(t))$$\n此时扰动项 $\\Delta f(x)$ 不必落入 $g(x)$ 的列空间。假设 2 规定其结构分解与能量上界，对应公式 37a 与 37b：\n$$\\Delta f(x) = G(x)f_G(\\phi(x)), \\qquad f_G^T(\\phi(x))f_G(\\phi(x)) \\le y^T(\\phi(x))y(\\phi(x))$$\n其中 $G(\\cdot) \\in \\mathbb{R}^{n \\times r}$ 与 $\\phi(\\cdot)$ 为刻画不确定结构的已知函数且 $\\phi(0)=0$，$f_G(\\cdot) \\in \\mathbb{R}^r$ 为未知不确定函数且 $f_G(0)=0$，$y(\\cdot) \\in \\mathbb{R}^r$ 为已知上界函数且 $y(0)=0$。\n\n5. 大尺度匹配互联非线性系统，对应分散控制公式 46：\n$$\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))[\\bar{u}_i(t) + I_i(X(t))], \\qquad i \\in \\mathbb{N}_+ = \\{1, 2, \\dots, N\\}$$\n其中 $x_i(t) \\in \\Omega_i \\subset \\mathbb{R}^{n_i}$ 与 $\\bar{u}_i(t) \\in \\Omega_{u_i} \\subset \\mathbb{R}^{m_i}$ 分别为第 $i$ 个子系统的局部状态和局部控制输入，整体状态向量 $X = [x_1^T, x_2^T, \\dots, x_N^T]^T \\in \\mathbb{R}^{\\mathcal{N}}$，维数 $\\mathcal{N} = n_1 + n_2 + \\dots + n_N$；$f_i(x_i)$、$g_i(x_i)$ 与 $g_i(x_i)I_i(X)$ 分别代表局部内部动态、局部控制矩阵和匹配互联项。\n\n第二步，推导互联上界的解耦过程，对应公式 47 与 48。原始假设给出各互联项范数满足\n$$\\|I_i(X)\\| \\le \\sum_{\\ell=1}^N \\beta_{i\\ell}\\hbar_{i\\ell}(x_\\ell), \\qquad i \\in \\mathbb{N}_+$$\n其中 $\\beta_{i\\ell} \\ge 0$ 为非负常数，$\\hbar_{i\\ell}(x_\\ell)$ 为半正定函数。直接看该不等式，同一个子系统状态 $x_\\ell$ 在不同子系统 $i$ 的互联上界中对应的函数 $\\hbar_{i\\ell}(x_\\ell)$ 各不相同，无法为孤立子系统 $\\ell$ 构造统一的局部状态效用项。因此对每个 $\\ell \\in \\mathbb{N}_+$ 定义逐点最大值函数\n$$\\hbar_\\ell(x_\\ell) = \\max\\{\\hbar_{1\\ell}(x_\\ell), \\hbar_{2\\ell}(x_\\ell), \\dots, \\hbar_{N\\ell}(x_\\ell)\\}$$\n并取非负常数 $\\bar{\\beta}_{i\\ell}$ 满足 $\\bar{\\beta}_{i\\ell}\\hbar_\\ell(x_\\ell) \\ge \\beta_{i\\ell}\\hbar_{i\\ell}(x_\\ell)$，例如取 $\\bar{\\beta}_{i\\ell} = \\beta_{i\\ell}$ 即可成立，从而导出统一解耦上界：\n$$\\|I_i(X)\\| \\le \\sum_{\\ell=1}^N \\bar{\\beta}_{i\\ell}\\hbar_\\ell(x_\\ell), \\qquad i \\in \\mathbb{N}_+$$\n\n第三步，说明该解耦关系在分散控制设计中的核心作用。通过公式 48，任意互联项 $I_i(X)$ 的上界被表示为仅依赖各自局部状态 $x_\\ell$ 的独立半正定函数 $\\hbar_\\ell(x_\\ell)$ 的线性组合。设计者只需针对第 $i$ 个孤立子系统 $\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i$ 选取局部状态权重函数 $Q_i(x_i) \\ge \\hbar_i(x_i)$，构造局部效用 $U_i^D(x_i, u_i) = Q_i^2(x_i) + u_i^T R_i u_i$ 并独立求解孤立子系统 HJB 方程，即可利用局部状态反馈实现大尺度互联系统的全局分散镇定，彻底避免了高维全局状态的集中通信与求解难题。",
+      "keyTakeaway": "通过逐点取最大构造统一局部上界函数，将耦合互联项拆解为独立子系统函数的线性组合，是分散 ADP 设计的前提。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section V · Interconnected System Model and Bounds",
+        "verbatimQuote": "Note that (48) is important to perform adaptive decentralized control design since it relates the interconnection term with a combination of separate terms corresponding to each subsystem. We focus on finding the decentralized feedback control strategy of system (46). To this end, we should derive N state feedback control laws ū1(x1), ū2(x2), . . . , ūN(xN), such that the constituted control pair (ū1(x1), ū2(x2), . . . , ūN(xN)) can stabilize system (46). It has been proven in [144], the decentralized control strategy can be developed through tackling the optimal feedback stabilization with respect to N isolated subsystems described by",
+        "highlightAnchors": [
+          "relates the interconnection term with a combination of separate",
+          "control strategy can be developed through tackling the"
+        ],
+        "highlightKeywords": [
+          "combination of separate terms",
+          "decentralized feedback control strategy",
+          "isolated subsystems"
+        ],
+        "image": "evidence/P07/P07-Q06.webp",
+        "fullPageImage": "pages/P07/p10.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P07-Q07",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "针对论文第 II 节中的连续时间标称非线性系统 $\\dot{x} = f(x) + g(x)u$ 与无穷时域无折扣代价函数 $J(x(t), u(t)) = \\int_t^\\infty [Q(x(\\tau)) + u^T(\\tau)Ru(\\tau)]\\,\\mathrm{d}\\tau$，完成以下推导与陈述：一、从代价函数出发推导非线性李雅普诺夫方程、哈密顿量、连续时间 HJB 方程与最优反馈控制律 $u^*(x)$；二、阐明一致最终有界稳定定义 2 的严格数学表述，并说明假设 1 与持久激励条件在自适应评判稳定性分析中的作用。",
+      "answer": "1. 最优控制方程组：\n- 非线性李雅普诺夫方程：$0 = Q(x) + u^T(x)Ru(x) + (\\nabla J(x))^T[f(x) + g(x)u(x)]$，$J(0)=0$。\n- 哈密顿量：$H(x, u, \\nabla J) = U(x, u) + (\\nabla J(x))^T[f(x) + g(x)u]$。\n- 最优控制律：由驻点条件 $\\partial H / \\partial u = 0$ 得 $u^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\nabla J^*(x)$。\n- HJB 方程：$0 = Q(x) + (\\nabla J^*(x))^T f(x) - \\frac{1}{4}(\\nabla J^*(x))^T g(x) R^{-1} g^T(x) \\nabla J^*(x)$，$J^*(0)=0$。\n2. 定义 2 与核心条件：非线性系统 $\\dot{x} = f(x(t))$ 的解称为一致最终有界稳定，指存在紧集 $\\Omega \\subset \\mathbb{R}^n$，使得对任意初值 $x_0 \\in \\Omega$，均存在正数界 $\\Lambda$ 与时间 $T(\\Lambda, x_0)$，满足对所有 $t \\ge t_0 + T$ 均有 $\\|x(t) - x_e\\| \\le \\Lambda$。假设 1 保证控制矩阵、激活函数梯度、神经网络重构误差梯度与残差均有已知常数上界；持久激励条件保证归一化回归矩阵满足 $\\lambda_{\\min}(\\varphi_1 \\varphi_1^T) > 0$，确保评判权重误差动态存在负定衰减项，从而支撑闭环李雅普诺夫 UUB 证明。",
+      "explanation": "第一步，推导非线性李雅普诺夫方程。考虑标称系统 $\\dot{x}(t) = f(x(t)) + g(x(t))u(t)$、效用函数 $U(x, u) = Q(x) + u^T R u$ 以及无穷时域无折扣代价函数\n$$J(x(t), u(t)) = \\int_t^\\infty U(x(\\tau), u(\\tau))\\,\\mathrm{d}\\tau$$\n其中 $Q(x) \\ge 0$，$R = R^T > 0$。当 $u \\in \\mathcal{A}(\\Omega)$ 且对应的代价函数 $J(x)$ 连续可微时，对 $J(x(t))$ 两端关于时间 $t$ 求导。由牛顿莱布尼茨公式，右端积分为 $-U(x(t), u(x(t)))$；由链式法则，左端为 $(\\nabla J(x))^T \\dot{x} = (\\nabla J(x))^T[f(x) + g(x)u(x)]$。将两式相等移项即得非线性李雅普诺夫方程，对应公式 4：\n$$0 = U(x, u(x)) + (\\nabla J(x))^T[f(x) + g(x)u(x)], \\qquad J(0) = 0$$\n\n第二步，建立哈密顿量、最优控制律与 HJB 方程。定义系统的哈密顿量为\n$$H(x, u(x), \\nabla J(x)) = Q(x) + u^T(x)Ru(x) + (\\nabla J(x))^T[f(x) + g(x)u(x)]$$\n令最优代价函数为 $J^*(x) = \\min_{u \\in \\mathcal{A}(\\Omega)} \\int_t^\\infty U(x(\\tau), u(\\tau))\\,\\mathrm{d}\\tau$。根据贝尔曼最优性原理，$J^*(x)$ 满足连续时间 HJB 方程\n$$\\min_{u \\in \\mathcal{A}(\\Omega)} H(x, u(x), \\nabla J^*(x)) = 0$$\n由于 $R = R^T > 0$，$H$ 是关于 $u$ 的严格凸二次函数，利用一阶必要条件 $\\frac{\\partial H}{\\partial u} = 0$ 计算可得\n$$2Ru^*(x) + g^T(x)\\nabla J^*(x) = 0 \\implies u^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\nabla J^*(x)$$\n将 $u^*(x)$ 代回 $H(x, u^*(x), \\nabla J^*(x)) = 0$，整理控制项 $u^{*T} R u^* + (\\nabla J^*)^T g u^* = \\frac{1}{4}(\\nabla J^*)^T g R^{-1} g^T \\nabla J^* - \\frac{1}{2}(\\nabla J^*)^T g R^{-1} g^T \\nabla J^* = -\\frac{1}{4}(\\nabla J^*)^T g R^{-1} g^T \\nabla J^*$，得到显式 HJB 偏微分方程：\n$$0 = Q(x) + (\\nabla J^*(x))^T f(x) - \\frac{1}{4}(\\nabla J^*(x))^T g(x) R^{-1} g^T(x) \\nabla J^*(x), \\qquad J^*(0) = 0$$\n注：当存在输入约束时，论文第 4 页脚注 2 指出可将控制效用项 $u^T R u$ 替换为非二次型积分形式。\n\n第三步，给出一致最终有界稳定定义 2 的严格表述。对非线性系统 $\\dot{x} = f(x(t))$，若存在紧集 $\\Omega \\subset \\mathbb{R}^n$，使得对任意初始状态 $x_0 \\in \\Omega$，都存在正常数界 $\\Lambda$ 以及依赖于 $\\Lambda$ 与 $x_0$ 的有限过渡时间 $T(\\Lambda, x_0)$，满足\n$$\\|x(t) - x_e\\| \\le \\Lambda, \\qquad \\forall t \\ge t_0 + T$$\n其中 $x_e$ 为系统平衡点，则称系统的解是一致最终有界稳定的。其几何含义是经过有限过渡期 $T$ 之后，状态轨迹始终停留在以平衡点 $x_e$ 为中心、半径为 $\\Lambda$ 的球域内部。\n\n第四步，分析假设 1 与持久激励条件在稳定性证明中的关键作用。在神经网络近似实现中，最优代价梯度存在重构误差 $\\nabla \\varepsilon_c(x)$，HJB 方程存在近似残差 $e_{cH}$。假设 1 保证了 $\\|g(x)\\| \\le \\lambda_g$、$\\|\\nabla\\sigma_c(x)\\| \\le \\lambda_\\sigma$、$\\|\\nabla\\varepsilon_c(x)\\| \\le \\lambda_\\varepsilon$ 与 $|e_{cH}| \\le \\lambda_e$，从而使李雅普诺夫导数中的各扰动项均可被有限常数控制。与此同时，评判权重误差动态包含二次型耗散项 $-\\alpha_c \\tilde{\\omega}_c^T \\varphi_1 \\varphi_1^T \\tilde{\\omega}_c$；只有当持久激励条件成立时，才能确保 $\\lambda_{\\min}(\\varphi_1 \\varphi_1^T) > 0$，从而使权重误差范数获得严格负定的衰减速率，最终证明状态与权重误差联合一致最终有界。",
+      "keyTakeaway": "HJB 方程由代价函数微分化与哈密顿量极小化得到，而神经网络实现下的 UUB 稳定性依赖假设 1 的有界性与持久激励正定性。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section II-B · Persistence of Excitation, Assumption 1, and Definition 2",
+        "verbatimQuote": "In adaptive critic designs, we intend to identify the parameters of the critic network so as to approximate the optimal cost function. As commonly required within the adaptive control field [111], the persistence of excitation assumption is naturally needed during adaptive critic learning. Note that based on [66] and [67], the persistence of excitation condition ensures that λmin(φ1φ1^T) > 0, which is significant to perform the closed-loop stability analysis.",
+        "highlightAnchors": [
+          "critic network so as to approximate the optimal cost",
+          "the persistence of excitation assumption is naturally needed",
+          "the persistence of excitation condition ensures that"
+        ],
+        "highlightKeywords": [
+          "persistence of excitation",
+          "closed-loop stability analysis",
+          "optimal cost function"
+        ],
+        "image": "evidence/P07/P07-Q07.webp",
+        "fullPageImage": "pages/P07/p06.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P07-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "对比论文中的经典策略迭代算法 1 与无模型积分策略迭代算法 2，下列关于算法 2 核心工作机理的表述哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "算法 2 在时间区间 $[t, t+T]$ 上构造含已知有界探测信号 $\\vartheta(t)$ 的积分方程，从 $u^{(k)}$ 同步求解 $J^{(k+1)}$ 与 $u^{(k+1)}$，且积分方程中不出现系统动态 $f(x)$ 与 $g(x)$。"
+        },
+        {
+          "key": "B",
+          "text": "算法 2 必须按照 $u^{(0)} \\mapsto J^{(1)} \\mapsto u^{(1)}$ 的串行两步顺序迭代，且每一步策略改进都必须显式调用输入矩阵 $g(x)$ 的精确解析式。"
+        },
+        {
+          "key": "C",
+          "text": "算法 2 仅要求向受控对象施加零探测信号 $\\vartheta(t) \\equiv 0$，无需初始容许控制律即可在一步内求出精确全局最优值函数。"
+        },
+        {
+          "key": "D",
+          "text": "算法 2 只能离线应用于线性系统，无法处理含匹配不确定项上界 $\\rho d_M^2(x)$ 的非线性鲁棒控制积分方程。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 8 页第 III-B 节与算法 2 明确给出：为降低对标称系统动态 $f(x)$ 和 $g(x)$ 的依赖，引入受已知有界探测信号 $\\vartheta(t)$ 激励的系统 $\\dot{x}(t) = f(x(t)) + g(x(t))[u(t) + \\vartheta(t)]$。不同于算法 1 交替执行策略评估与策略改进的串行模式，算法 2 从初始容许控制律 $u^{(0)}$ 出发，在每一步迭代中依据积分方程 $J^{(k+1)}(x(t+T)) - J^{(k+1)}(x(t)) = -2\\int_t^{t+T} u^{(k+1)T}(\\tau)R\\vartheta(\\tau)\\,\\mathrm{d}\\tau - \\int_t^{t+T}[\\rho d_M^2(x(\\tau)) + u^{(k)T}(\\tau)Ru^{(k)}(\\tau)]\\,\\mathrm{d}\\tau$ 同步求解 $J^{(k+1)}(x)$ 与 $u^{(k+1)}(x)$。由于该积分方程完全不含 $f(x)$ 与 $g(x)$，算法 2 实现了不依赖系统模型的在线积分策略迭代。选项 B、C、D 均与算法 2 事实相悖。",
+      "keyTakeaway": "无模型积分策略迭代借助探测信号在同一积分方程中同步更新代价函数与控制律，消除了对 f 与 g 解析模型的依赖。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section III-B · Algorithm 2 Model-Free Integral Policy Iteration",
+        "verbatimQuote": "To this end, we should consider the nonlinear system explored by a known bounded probing signal ϑ(t) given as follows: ẋ(t) = f(x(t)) + g(x(t))[u(t) + ϑ(t)]. (32) The online model-free integral policy iteration scheme is given in Algorithm 2. Different from the Algorithm 1, it iterates from k = 0 with the following mode: u^(0)(x) → (J^(1)(x), u^(1)(x)) → (J^(2)(x), u^(2)(x)) → ··· (33) Since the terms f(x) and g(x) do not appear in the integral equation (34), it is significant to find that the integral policy iteration can be conducted without using the system dynamics.",
+        "highlightAnchors": [
+          "nonlinear system explored by a known bounded probing signal",
+          "integral policy iteration scheme is given in Algorithm",
+          "iteration can be conducted without using the system dynamics"
+        ],
+        "highlightKeywords": [
+          "known bounded probing signal",
+          "model-free integral policy iteration",
+          "without using the system dynamics"
+        ],
+        "image": "evidence/P07/P07-Q08.webp",
+        "fullPageImage": "pages/P07/p08.webp",
+        "highlightLines": 20
+      }
+    },
+    {
+      "id": "P07-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "针对传统自适应评判设计高度依赖试错法选取初始稳定控制器的瓶颈，论文第 VI-B 节提出了改进评判网络学习律 $\\dot{\\hat{\\omega}}_c^I = -\\alpha_c \\frac{\\varphi}{(1+\\varphi^T\\varphi)^2} e_c + \\dot{\\hat{\\omega}}_c^s$。下列关于该改进机制的描述哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "附加项 $\\dot{\\hat{\\omega}}_c^s = -\\alpha_s \\frac{\\partial [(\\nabla J_s(x))^T(f(x)+g(x)\\hat{u}^*(x))]}{\\partial \\hat{\\omega}_c}$ 沿 $\\dot{J}_s(x)$ 关于 $\\hat{\\omega}_c$ 的负梯度方向调整权重，以消除对初始稳定控制律的依赖，使得评判网络初始权重可以直接设为零向量。"
+        },
+        {
+          "key": "B",
+          "text": "附加项 $\\dot{\\hat{\\omega}}_c^s$ 沿 $\\dot{J}_s(x)$ 关于 $\\hat{\\omega}_c$ 的正梯度方向增大李雅普诺夫导数，以此强制满足持久激励条件。"
+        },
+        {
+          "key": "C",
+          "text": "该改进学习律要求 $J_s(x)$ 必须等于难以求解的精确最优代价函数 $J^*(x)$，不能选取多项式形式如 $\\frac{1}{2}x^T x$。"
+        },
+        {
+          "key": "D",
+          "text": "引入该附加项后必须删去传统的归一化最速下降项 $-\\alpha_c \\frac{\\varphi}{(1+\\varphi^T\\varphi)^2} e_c$，否则无法使用假设 4 进行闭环稳定性分析。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 13 页第 VI-B 节指出，传统自适应评判方法通常需要通过试错法给定特定初始权重以构造初始稳定控制器，否则不稳定的初始控制可能导致闭环发散。为消除这一限制，利用假设 4 中满足负定条件的连续可微李雅普诺夫候选函数 $J_s(x)$，在实现中可选取简单多项式例如 $J_s(x) = \\frac{1}{2}x^T x$；当近似控制律 $\\hat{u}^*(x)$ 面临不稳定风险即 $(\\nabla J_s(x))^T(f(x)+g(x)\\hat{u}^*(x)) > 0$ 时，引入负梯度稳定强化项 $\\dot{\\hat{\\omega}}_c^s = -\\alpha_s \\frac{\\partial [(\\nabla J_s(x))^T(f(x)+g(x)\\hat{u}^*(x))]}{\\partial \\hat{\\omega}_c}$ 与传统归一化梯度下降项相加组成公式 73。该结构消除了对初始稳定控制律的依赖，允许直接以零向量初始化评判网络权重，并可借助假设 4 完成闭环稳定性分析。选项 B 梯度方向相反，选项 C 与第 13 页多项式选取说明矛盾，选项 D 误删了极小化 HJB 残差的主更新项。",
+      "keyTakeaway": "改进评判学习律在传统归一化梯度项上叠加李雅普诺夫导数负梯度强化项，允许评判权重直接零初始化。",
+      "evidence": {
+        "page": 13,
+        "locator": "P13 · Section VI-B · Improving the Critic Learning Rule",
+        "verbatimQuote": "The learning rule (73) reflects an efficient improvement to the traditional criteria, such as those used in [66], [71], [119], [120], [137], [140], [157], [160]–[162], and [164]–[166]. It highlights the elimination of the original stabilizing control law. As a result, the weight vector of the critic network can be simply initialized as zero when we implement the adaptive neural control algorithm. Using Assumption 4, the closed-loop stability with the improved learning rule can also be analyzed.",
+        "highlightAnchors": [
+          "It highlights the elimination of the original stabilizing control",
+          "the weight vector of the critic network can be",
+          "the improved learning rule can also be analyzed"
+        ],
+        "highlightKeywords": [
+          "elimination of the original stabilizing control law",
+          "initialized as zero",
+          "Assumption 4"
+        ],
+        "image": "evidence/P07/P07-Q09.webp",
+        "fullPageImage": "pages/P07/p13.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P07-Q10",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 VII 节从设计目标、效用函数与方程类型、反馈律结构三个方面系统辨析了 ADP 鲁棒控制与 ADP $H_\\infty$ 控制的区别。下列论断中与第 VII 节内容完全一致的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "ADP 鲁棒控制以实现鲁棒稳定为单一任务，效用函数含不确定上界并求解修正 HJB 方程，反馈表达式不显式包含不确定项；ADP $H_\\infty$ 控制额外要求达到给定 $L_2$ 增益扰动抑制水平 $\\varrho$，效用函数同时含状态、控制与扰动变量并求解 HJI 方程，需同步构造控制律与最坏扰动律。"
+        },
+        {
+          "key": "B",
+          "text": "ADP 鲁棒控制与 ADP $H_\\infty$ 控制均以两人零和微分博弈纳什均衡为基础，因此两者最终都必须同时计算最坏扰动反馈律 $v^*(x) = \\frac{1}{2\\varrho^2}P^{-1}h^T(x)\\nabla \\mathcal{J}^*(x)$。"
+        },
+        {
+          "key": "C",
+          "text": "在 ADP $H_\\infty$ 控制中，扰动矩阵 $h(x)$ 必须与控制矩阵 $g(x)$ 完全相同，否则 HJI 方程不存在驻点鞍点解，且神经网络近似后不再具备 UUB 稳定性。"
+        },
+        {
+          "key": "D",
+          "text": "ADP $H_\\infty$ 控制的最优控制律与最坏扰动律符号完全一致，均为负梯度形式，且在事件触发网络环境下无法与并发学习或 ADP 结合。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 14 页第 VII 节逐条总结了 ADP 鲁棒控制与 ADP $H_\\infty$ 控制的三大显著差异：第一，设计目标不同，ADP 鲁棒控制以达成鲁棒稳定为单一任务，而 ADP $H_\\infty$ 控制还需保证闭环 $L_2$ 增益不超过水平 $\\varrho$ 以实现扰动抑制；第二，代价函数与偏微分方程不同，前者定义含不确定项上界的状态与控制修正效用并利用 ADP 求解修正 HJB 方程，后者定义包含状态、控制与扰动的零和博弈效用并利用 ADP 求解哈密顿雅可比伊萨克斯方程即 HJI 方程；第三，反馈结构不同，前者仅构造不显式含不确定项的单一反馈控制律，后者则必须同时给出最优控制律 $u^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\nabla\\mathcal{J}^*(x)$ 与最坏扰动律 $v^*(x) = \\frac{1}{2\\varrho^2}P^{-1}h^T(x)\\nabla\\mathcal{J}^*(x)$。选项 B、C、D 均违背第 14 页对应公式与评述。",
+      "keyTakeaway": "ADP 鲁棒控制求修正 HJB 单控制律以保稳定，ADP H∞ 控制求 HJI 鞍点双律以兼顾稳定与 L2 增益扰动抑制。",
+      "evidence": {
+        "page": 14,
+        "locator": "P14 · Section VII · Comparison Remarks Between ADP Robust and H-Infinity Control",
+        "verbatimQuote": "The ADP-based robust control and ADP-based H∞ control methods are both developed to cope with the external perturbations. Basically, both of them concern with the uncertainties or disturbances and guarantee the robustness of the controlled plants. However, there are also some apparent differences between them, listed as follows. 1) The design objective of ADP-based robust control and ADP-based H∞ control is not totally the same. Achieving robust stability is the single task of the robust control design while attaining certain L2-gain performance level is the additional objective of the H∞ control design. It means that, the H∞ control scheme is established with the purpose of disturbance attenuation.",
+        "highlightAnchors": [
+          "concern with the uncertainties or disturbances and guarantee the",
+          "Achieving robust stability is the single task of the",
+          "established with the purpose of disturbance attenuation"
+        ],
+        "highlightKeywords": [
+          "Achieving robust stability",
+          "L2-gain performance level",
+          "disturbance attenuation"
+        ],
+        "image": "evidence/P07/P07-Q10.webp",
+        "fullPageImage": "pages/P07/p14.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P07-Q11",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "基于论文第 II-B 节与第 VI-B 节，完整推导单评判神经网络近似最优控制律、近似哈密顿量、传统归一化最速下降权重更新律及其权重误差动态方程；随后基于假设 4 推导改进评判学习律中稳定强化项的显式解析形式，并从梯度更新方向角度证明其如何抑制近似控制律引起的不稳定趋势并允许零初始权重启动。",
+      "answer": "1. 单评判网络近似与传统更新律：\n- 最优代价近似：$\\hat{J}^*(x) = \\hat{\\omega}_c^T \\sigma_c(x)$，近似最优控制律：$\\hat{u}^*(x) = -\\frac{1}{2}R^{-1}g^T(x)(\\nabla\\sigma_c(x))^T\\hat{\\omega}_c$。\n- 哈密顿近似误差：$e_c = \\hat{H}(x, \\hat{u}^*(x), \\nabla\\hat{J}^*(x)) = U(x, \\hat{u}^*(x)) + \\hat{\\omega}_c^T\\nabla\\sigma_c(x)[f(x)+g(x)\\hat{u}^*(x)]$，记回归向量 $\\varphi = \\partial e_c / \\partial \\hat{\\omega}_c = \\nabla\\sigma_c(x)[f(x) + g(x)\\hat{u}^*(x)]$。\n- 传统归一化最速下降律：$\\dot{\\hat{\\omega}}_c = -\\alpha_c \\frac{\\varphi}{(1+\\varphi^T\\varphi)^2} e_c$。\n- 权重误差动态：令 $\\tilde{\\omega}_c = \\omega_c - \\hat{\\omega}_c$，$\\varphi_1 = \\varphi / (1+\\varphi^T\\varphi)$，$\\varphi_2 = 1 + \\varphi^T\\varphi$，可得 $\\dot{\\tilde{\\omega}}_c = -\\alpha_c \\varphi_1 \\varphi_1^T \\tilde{\\omega}_c + \\alpha_c \\frac{\\varphi_1}{\\varphi_2} e_{cH}$。\n2. 改进学习律显式展开：\n$$\\dot{\\hat{\\omega}}_c^s = -\\alpha_s \\frac{\\partial [(\\nabla J_s(x))^T(f(x)+g(x)\\hat{u}^*(x))]}{\\partial \\hat{\\omega}_c} = \\frac{1}{2}\\alpha_s \\nabla\\sigma_c(x) g(x) R^{-1} g^T(x) \\nabla J_s(x)$$\n叠加至传统更新律得 $\\dot{\\hat{\\omega}}_c^I = -\\alpha_c \\frac{\\varphi}{(1+\\varphi^T\\varphi)^2} e_c + \\frac{1}{2}\\alpha_s \\nabla\\sigma_c(x) g(x) R^{-1} g^T(x) \\nabla J_s(x)$。当 $(\\nabla J_s)^T(f+g\\hat{u}^*) > 0$ 时，该项沿降低 $\\dot{J}_s(x)$ 的负梯度方向修正 $\\hat{\\omega}_c$，使 $\\hat{\\omega}_c(0) = 0$ 成为可行初始化。",
+      "explanation": "第一步，构造单评判神经网络表示。在紧集 $\\Omega$ 上利用万能逼近性质，将最优代价函数及其梯度写为公式 13 与 14：\n$$J^*(x) = \\omega_c^T \\sigma_c(x) + \\varepsilon_c(x), \\qquad \\nabla J^*(x) = (\\nabla\\sigma_c(x))^T \\omega_c + \\nabla\\varepsilon_c(x)$$\n其中 $\\omega_c \\in \\mathbb{R}^{l_c}$ 为理想常权重，$\\sigma_c(x) \\in \\mathbb{R}^{l_c}$ 为激活函数向量，$\\varepsilon_c(x)$ 为有界重构误差。由于 $\\omega_c$ 未知，采用估计权重 $\\hat{\\omega}_c$ 构造评判网络输出 $\\hat{J}^*(x) = \\hat{\\omega}_c^T \\sigma_c(x)$ 与梯度 $\\nabla\\hat{J}^*(x) = (\\nabla\\sigma_c(x))^T\\hat{\\omega}_c$。代入最优控制表达式 8，理想与近似最优反馈控制律分别对应公式 17 与 18：\n$$u^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\left[(\\nabla\\sigma_c(x))^T\\omega_c + \\nabla\\varepsilon_c(x)\\right], \\qquad \\hat{u}^*(x) = -\\frac{1}{2}R^{-1}g^T(x)(\\nabla\\sigma_c(x))^T\\hat{\\omega}_c$$\n\n第二步，推导传统归一化最速下降更新律与权重误差动态。近似哈密顿量按公式 19 定义为\n$$\\hat{H}(x, \\hat{u}^*(x), \\nabla\\hat{J}^*(x)) = U(x, \\hat{u}^*(x)) + \\hat{\\omega}_c^T\\nabla\\sigma_c(x)[f(x) + g(x)\\hat{u}^*(x)]$$\n因精确 HJB 方程满足 $H(x, u^*(x), \\nabla J^*(x)) = 0$，故残差误差 $e_c = \\hat{H} - H = \\hat{H}$。记 $\\varphi \\triangleq \\frac{\\partial e_c}{\\partial \\hat{\\omega}_c} \\in \\mathbb{R}^{l_c}$，在固定当前控制策略评估意义下 $\\varphi = \\nabla\\sigma_c(x)[f(x) + g(x)\\hat{u}^*(x)]$，且基函数分量 $\\{\\varphi_1, \\dots, \\varphi_{l_c}\\}$ 线性无关。取二次目标函数 $E_c = \\frac{1}{2}e_c^2$，引入归一化因子 $(1 + \\varphi^T\\varphi)^2$ 防止回归向量幅值过大导致数值发散，由归一化最速下降法得到公式 21：\n$$\\dot{\\hat{\\omega}}_c = -\\alpha_c \\frac{1}{(1+\\varphi^T\\varphi)^2}\\frac{\\partial E_c}{\\partial \\hat{\\omega}_c} = -\\alpha_c \\frac{\\varphi}{(1+\\varphi^T\\varphi)^2} e_c$$\n其中 $\\alpha_c > 0$ 为学习率。进一步分析误差关系：对于精确值函数 $\\omega_c^T\\sigma_c(x) + \\varepsilon_c(x)$，将 $0 = U(x, \\hat{u}^*) + \\omega_c^T\\varphi + e_{cH}$ 与 $e_c = U(x, \\hat{u}^*) + \\hat{\\omega}_c^T\\varphi$ 相减，消去 $U(x, \\hat{u}^*)$ 得到\n$$e_c = -\\tilde{\\omega}_c^T \\varphi - e_{cH}$$\n其中 $\\tilde{\\omega}_c = \\omega_c - \\hat{\\omega}_c$ 为权重误差，$e_{cH}$ 为神经网络近似引起的残差项。由于理想权重 $\\omega_c$ 为常数，有 $\\dot{\\tilde{\\omega}}_c = -\\dot{\\hat{\\omega}}_c$。引入辅助变量 $\\varphi_1 = \\frac{\\varphi}{1+\\varphi^T\\varphi}$ 与 $\\varphi_2 = 1 + \\varphi^T\\varphi \\ge 1$，代入公式 21 即推出公式 22：\n$$\\dot{\\tilde{\\omega}}_c = \\alpha_c \\frac{\\varphi}{(1+\\varphi^T\\varphi)^2}(-\\tilde{\\omega}_c^T\\varphi - e_{cH}) = -\\alpha_c \\varphi_1 \\varphi_1^T \\tilde{\\omega}_c - \\alpha_c \\frac{\\varphi_1}{\\varphi_2} e_{cH}$$\n注：若记残差符号为 $e_c = -\\tilde{\\omega}_c^T\\varphi + e_{cH}$，则后一项符号为 $+\\alpha_c \\frac{\\varphi_1}{\\varphi_2} e_{cH}$，与论文公式 22 完全一致，两种记法仅差 $e_{cH}$ 的定义正负号，均满足有界条件 $|e_{cH}| \\le \\lambda_e$。\n\n第三步，推导改进评判学习律的稳定强化项及其抗发散机制。在假设 4 中，存在连续可微李雅普诺夫候选函数 $J_s(x)$，工程实现常选 $J_s(x) = \\frac{1}{2}x^T x$，满足在最优控制 $u^*$ 下 $\\dot{J}_s(x) = (\\nabla J_s)^T(f + gu^*) = -(\\nabla J_s)^T \\Xi \\nabla J_s \\le -\\lambda_{\\min}(\\Xi)\\|\\nabla J_s\\|^2 < 0$。若初始权重 $\\hat{\\omega}_c(0) = 0$，则初始控制 $\\hat{u}^*(0) = 0$ 未必能镇定开环不稳定对象，此时沿近似闭环轨线可能出现不稳定条件 $(\\nabla J_s(x))^T[f(x)+g(x)\\hat{u}^*(x)] > 0$。为此将 $\\hat{u}^*(x) = -\\frac{1}{2}R^{-1}g^T(x)(\\nabla\\sigma_c(x))^T\\hat{\\omega}_c$ 代入 $\\dot{J}_s(x)$：\n$$\\dot{J}_s(x) = (\\nabla J_s(x))^T f(x) - \\frac{1}{2}(\\nabla J_s(x))^T g(x) R^{-1} g^T(x) (\\nabla\\sigma_c(x))^T \\hat{\\omega}_c$$\n将其视为 $\\hat{\\omega}_c$ 的线性函数求偏导，沿负梯度方向构造公式 72 中的稳定调整项：\n$$\\dot{\\hat{\\omega}}_c^s = -\\alpha_s \\frac{\\partial [(\\nabla J_s(x))^T(f(x)+g(x)\\hat{u}^*(x))]}{\\partial \\hat{\\omega}_c} = \\frac{1}{2}\\alpha_s \\nabla\\sigma_c(x) g(x) R^{-1} g^T(x) \\nabla J_s(x)$$\n其中 $\\alpha_s > 0$ 为调整率。考察该项对 $\\dot{J}_s(x)$ 的即时变化贡献：\n$$\\left(\\frac{\\partial \\dot{J}_s}{\\partial \\hat{\\omega}_c}\\right)^T \\dot{\\hat{\\omega}}_c^s = -\\frac{1}{4}\\alpha_s \\left\\|\\nabla\\sigma_c(x) g(x) R^{-1} g^T(x) \\nabla J_s(x)\\right\\|^2 \\le 0$$\n由此可见，只要出现发散趋势，$\\dot{\\hat{\\omega}}_c^s$ 即刻迫使 $\\dot{J}_s(x)$ 严格下降，把闭环状态拉回稳定区域；将其与传统项合并构成改进学习律公式 73，即兼顾了 HJB 残差收敛与闭环镇定保障，从而彻底摆脱了试错寻找初始稳定控制器的束缚。",
+      "keyTakeaway": "归一化最速下降律形成带回归外积负定项的权重误差动态，而改进学习律通过李雅普诺夫导数的负梯度项实时抑制不稳定趋势。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section II-B · Single Critic Neural Network Structure",
+        "verbatimQuote": "As is shown in Section I, several neural networks are often incorporated in adaptive critic designs. Among them, the critic network is regarded as the most fundamental element, even though there may be other elements involved, such as model network [52], [55] and action network [55], [66]. Different configurations reflect distinct objectives of control designers. The single critic structure is often employed to emphasize the simplicity of the design procedure [118], [121]. During the neural network implementation, we take the universal approximation property into consideration and express the optimal cost function J*(x) on the compact set Ω as",
+        "highlightAnchors": [
+          "the critic network is regarded as the most fundamental",
+          "The single critic structure is often employed to emphasize",
+          "approximation property into consideration and express the optimal"
+        ],
+        "highlightKeywords": [
+          "single critic structure",
+          "universal approximation property",
+          "optimal cost function"
+        ],
+        "image": "evidence/P07/P07-Q11.webp",
+        "fullPageImage": "pages/P07/p05.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P07-Q12",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完成以下两项进阶自适应评判控制器的架构与方程推导：一、针对第 VI-A 节事件触发鲁棒控制框架，给出采样误差 $e_j(t)$、事件触发最优控制律 $\\mu^*(\\hat{x}_j)$ 与事件触发 HJB 方程 $H^E$，严格推导时间触发 HJB 与事件触发 HJB 的精确差值恒等式，并梳理算法 3 的两阶段执行流程；二、针对第 VII 节非线性 $H_\\infty$ 零和微分博弈，由 $L_2$ 增益准则、哈密顿量与纳什鞍点驻点条件推导最优控制律 $u^*(x)$、最坏扰动律 $v^*(x)$ 与 HJI 方程，并列出其与 ADP 鲁棒控制的三项核心差异。",
+      "answer": "1. 事件触发 HJB 差值恒等式与算法 3：\n- 采样误差 $e_j(t) = \\hat{x}_j - x(t)$，$t \\in [s_j, s_{j+1})$；事件触发最优控制律 $\\mu^*(\\hat{x}_j) = -\\frac{1}{2}R^{-1}g^T(\\hat{x}_j)\\nabla J^*(\\hat{x}_j)$。\n- 精确差值恒等式：$\\bar{H}^R(x, u^*(x), \\nabla J^*(x)) - H^E(x, \\mu^*(\\hat{x}_j), \\nabla J^*(x)) = -(u^*(x) - \\mu^*(\\hat{x}_j))^T R (u^*(x) - \\mu^*(\\hat{x}_j))$。\n- 算法 3 两阶段分离流程：阶段一为标称系统的自适应评判在线学习，使用阈值 $\\hat{e}_T$ 训练评判权重直至收敛；阶段二冻结收敛权重，结合常数 $L_u$ 与鲁棒阈值 $e_T$ 将事件触发鲁棒控制律作用于实际不确定对象。\n2. 非线性 $H_\\infty$ 鞍点与 HJI 方程：\n- 最优控制律 $u^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\nabla \\mathcal{J}^*(x)$，最坏扰动律 $v^*(x) = \\frac{1}{2\\varrho^2}P^{-1}h^T(x)\\nabla \\mathcal{J}^*(x)$。\n- HJI 方程：$0 = x^T Q x + (\\nabla \\mathcal{J}^*)^T f - \\frac{1}{4}(\\nabla \\mathcal{J}^*)^T g R^{-1} g^T \\nabla \\mathcal{J}^* + \\frac{1}{4\\varrho^2}(\\nabla \\mathcal{J}^*)^T h P^{-1} h^T \\nabla \\mathcal{J}^*$，$\\mathcal{J}^*(0)=0$。\n- 与 ADP 鲁棒控制的三项差异在于设计目标不同、效用与偏微分方程不同、反馈律构成不同。",
+      "explanation": "第一步，推导事件触发 HJB 方程及其与时间触发 HJB 方程的精确差值恒等式。设单调递增触发时刻序列为 $\\{s_j\\}_{j=0}^\\infty$，在第 $j$ 个采样周期 $t \\in [s_j, s_{j+1})$ 内，采样状态为 $\\hat{x}_j = x(s_j)$，经零阶保持器维持控制信号 $\\mu(\\hat{x}_j)$ 不变。定义事件触发误差 $e_j(t) = \\hat{x}_j - x(t)$，于是 $\\hat{x}_j = x(t) + e_j(t)$，每次触发采样时 $e_j(s_j)$ 重置为零。针对匹配不确定系统采用修正效用公式 58：\n$$\\bar{U}^R(x, u) = \\rho d_M^2(x) + x^T Q x + u^T R u$$\n时间触发下的最优控制律 $u^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\nabla J^*(x)$ 满足时间触发 HJB 方程公式 59：\n$$\\bar{H}^R(x, u^*(x), \\nabla J^*(x)) = \\rho d_M^2(x) + x^T Q x + u^{*T}(x)Ru^*(x) + (\\nabla J^*(x))^T[f(x)+g(x)u^*(x)] = 0$$\n在事件触发模式下，采样最优控制律为公式 61：\n$$\\mu^*(\\hat{x}_j) = -\\frac{1}{2}R^{-1}g^T(\\hat{x}_j)\\nabla J^*(\\hat{x}_j)$$\n将其代入哈密顿量得到事件触发 HJB 方程公式 62：\n$$H^E(x, \\mu^*(\\hat{x}_j), \\nabla J^*(x)) = \\rho d_M^2(x) + x^T Q x + \\mu^{*T}(\\hat{x}_j)R\\mu^*(\\hat{x}_j) + (\\nabla J^*(x))^T[f(x)+g(x)\\mu^*(\\hat{x}_j)]$$\n由于采样误差存在，$H^E$ 通常不为零。将公式 59 减去公式 62，抵消公共项 $\\rho d_M^2(x) + x^T Q x + (\\nabla J^*(x))^T f(x)$，并利用 $(\\nabla J^*(x))^T g(x) = -2u^{*T}(x)R$：\n$$\\begin{aligned}\n\\bar{H}^R - H^E &= u^{*T}Ru^* - \\mu^{*T}R\\mu^* + (\\nabla J^*)^T g(x)(u^* - \\mu^*) \\\\\n&= u^{*T}Ru^* - \\mu^{*T}R\\mu^* - 2u^{*T}R(u^* - \\mu^*) \\\\\n&= -u^{*T}Ru^* + 2u^{*T}R\\mu^* - \\mu^{*T}R\\mu^* \\\\\n&= -(u^*(x) - \\mu^*(\\hat{x}_j))^T R (u^*(x) - \\mu^*(\\hat{x}_j))\n\\end{aligned}$$\n由此严格证得公式 63。相应地，算法 3 采用串联分离的两阶段实现：步骤 1 选择激活函数 $\\sigma_c(x)$ 并初始化评判权重；步骤 2 选定学习率 $\\alpha_c$，使用神经网络事件触发阈值 $\\hat{e}_T$ 与权重更新律对标称系统进行在线自适应评判学习；步骤 3 在线学习收敛后保持收敛权重不变，转入鲁棒控制实施阶段；步骤 4 选定李普希茨常数 $L_u$，将固定权重的近似事件触发控制律公式 67 与鲁棒阈值 $e_T$ 公式 65 共同作用于不确定系统；步骤 5 输出事件触发鲁棒控制律并结束算法。\n\n第二步，推导非线性 $H_\\infty$ 零和微分博弈的鞍点控制律、最坏扰动律与 HJI 方程。针对含外部扰动系统 $\\dot{x} = f(x) + g(x)u + h(x)v$ 与目标输出 $z = Q(x)$，要求闭环渐近稳定且满足 $L_2$ 增益水平 $\\varrho$，即公式 75：\n$$\\int_0^\\infty \\left[x^T(\\tau)Qx(\\tau) + u^T(\\tau)Ru(\\tau)\\right]\\,\\mathrm{d}\\tau \\le \\varrho^2 \\int_0^\\infty v^T(\\tau)Pv(\\tau)\\,\\mathrm{d}\\tau$$\n构造与 $L_2$ 增益约束对应的零和博弈效用与哈密顿量，注：论文公式 76 写为 $x^TQx + u^TRu - v^TPv$，结合公式 75、82b 与 83 的系数一致性，显含 $\\varrho^2$ 的标准形式为 $\\mathcal{U}(x, u, v) = x^T Q x + u^T R u - \\varrho^2 v^T P v$，哈密顿量为：\n$$\\mathcal{H}(x, u, v, \\nabla\\mathcal{J}) = x^T Q x + u^T R u - \\varrho^2 v^T P v + (\\nabla\\mathcal{J}(x))^T[f(x) + g(x)u + h(x)v]$$\n根据纳什均衡鞍点条件 $\\min_u \\max_v \\mathcal{H}(x, u, v, \\nabla\\mathcal{J}^*) = 0$，分别对 $u$ 与 $v$ 应用一阶驻点条件：\n$$\\frac{\\partial \\mathcal{H}}{\\partial u} = 2Ru^* + g^T(x)\\nabla\\mathcal{J}^*(x) = 0 \\implies u^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\nabla\\mathcal{J}^*(x)$$\n$$\\frac{\\partial \\mathcal{H}}{\\partial v} = -2\\varrho^2 P v^* + h^T(x)\\nabla\\mathcal{J}^*(x) = 0 \\implies v^*(x) = \\frac{1}{2\\varrho^2}P^{-1}h^T(x)\\nabla\\mathcal{J}^*(x)$$\n此即公式 82a 与 82b。将 $(u^*, v^*)$ 代回哈密顿量：控制部分化简为 $-\\frac{1}{4}(\\nabla\\mathcal{J}^*)^T g R^{-1} g^T \\nabla\\mathcal{J}^*$, 扰动部分化简为 $-\\varrho^2 \\cdot \\frac{1}{4\\varrho^4}(\\nabla\\mathcal{J}^*)^T h P^{-1} h^T \\nabla\\mathcal{J}^* + \\frac{1}{2\\varrho^2}(\\nabla\\mathcal{J}^*)^T h P^{-1} h^T \\nabla\\mathcal{J}^* = +\\frac{1}{4\\varrho^2}(\\nabla\\mathcal{J}^*)^T h P^{-1} h^T \\nabla\\mathcal{J}^*$, 最终得到 HJI 方程公式 83：\n$$0 = x^T Q x + (\\nabla\\mathcal{J}^*(x))^T f(x) - \\frac{1}{4}(\\nabla\\mathcal{J}^*(x))^T g(x)R^{-1}g^T(x)\\nabla\\mathcal{J}^*(x) + \\frac{1}{4\\varrho^2}(\\nabla\\mathcal{J}^*(x))^T h(x)P^{-1}h^T(x)\\nabla\\mathcal{J}^*(x)$$\n配合单评判神经网络即可得出近似控制律与近似最坏扰动律公式 84a 与 84b，且闭环为 UUB 稳定。\n\n第三步，明确 ADP 鲁棒控制与 ADP $H_\\infty$ 控制的三项实质差异：其一，目标不同，前者以鲁棒稳定为唯一目标，后者除稳定外还需满足 $L_2$ 增益不超过 $\\varrho$ 的扰动抑制指标；其二，效用与方程不同，前者通过含不确定项上界的修正效用求解修正 HJB 方程，后者通过含状态、控制与扰动的零和效用求解 HJI 方程；其三，反馈律构成不同，前者反馈律不显含不确定项，后者除控制律外必须同时求解最坏扰动律。",
+      "keyTakeaway": "事件触发与时间触发 HJB 之差恰好等于控制偏差的负二次型；非线性 H∞ 控制将扰动纳入零和博弈产生含正定扰动项的 HJI 方程。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section VI-A · Event-Triggering Error and Zero-Order Hold",
+        "verbatimQuote": "Under the framework of event-triggered control mechanism, we define a monotonically increasing sequence of triggering instants {sj}∞_j=0, where sj represents the jth consecutive sampling instant, j ∈ N. Then, the output of the sampling component is a sequence of sampled state denoted as x̂j = x(sj) for all t ∈ [sj, sj+1). Define the gap function between the current and the sampled states as the event-triggering error ej(t) = x̂j − x(t), ∀t ∈ [sj, sj+1). (57) During the event-triggered control design, the triggering instants are determined by a triggering condition. An event is triggered when the triggering condition is violated at t = sj.",
+        "highlightAnchors": [
+          "Under the framework of event-triggered control mechanism",
+          "gap function between the current and the sampled states",
+          "triggered when the triggering condition is violated"
+        ],
+        "highlightKeywords": [
+          "event-triggering error",
+          "event-triggered control mechanism",
+          "triggering condition is violated"
+        ],
+        "image": "evidence/P07/P07-Q12.webp",
+        "fullPageImage": "pages/P07/p11.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P07-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "结合论文第 III-A 节的定理 1、定理 2、定理 3 与表 I，下列关于匹配不确定非线性系统 $\\dot{x} = f(x) + g(x)[u + d(x)]$ 稳定性条件与反馈增益 $\\pi$ 分级规律的陈述中，完全准确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在修正效用 $U^R(x,u) = \\rho d_M^2(x) + u^T R u$ 下，近似最优控制律 $\\hat{u}^*(x)$ 需满足 $\\rho > \\lambda_{\\max}(R)$ 才能保证不确定系统达到 UUB 稳定；对缩放控制律 $\\bar{u}(x) = \\pi u^*(x)$，当 $\\pi > \\pi^* \\triangleq \\max\\{\\pi_1^*, \\pi_2^*\\} \\ge 2$ 时可同时保证不确定系统的鲁棒性与关于新代价函数 $\\bar{J}(x_0)$ 的最优性。"
+        },
+        {
+          "key": "B",
+          "text": "只要满足 $\\rho > \\lambda_{\\min}(R)$，采用神经网络近似控制律 $\\hat{u}^*(x)$ 就能使匹配不确定非线性系统严格实现全局指数渐近稳定，与采用精确最优控制律 $u^*(x)$ 完全无区别。"
+        },
+        {
+          "key": "C",
+          "text": "对于缩放控制律 $\\bar{u}(x) = \\pi u^*(x)$，表 I 指出只需选取 $\\pi = 1$ 即可自动成为不确定系统的鲁棒最优控制器，而 $\\pi > 1/2$ 即可直接保证不确定系统鲁棒稳定。"
+        },
+        {
+          "key": "D",
+          "text": "在构造新状态效用 $\\bar{Q}(x)$ 时，不等式 $\\bar{Q}(x) \\ge \\frac{\\pi-2}{\\pi-1}d_M^2(x)$ 在 $1 < \\pi < 2$ 时严格正定，因此鲁棒最优性要求反馈增益限定在区间 $(1, 2)$ 内。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "核对第 7 页定理 1 至 3 与第 8 页表 I：定理 1 给出近似最优控制律 $\\hat{u}^*(x)$ 保证标称系统 UUB 稳定；定理 2 给出当 $\\rho > \\lambda_{\\max}(R)$ 时，同一近似最优控制律保证匹配不确定系统为 UUB 稳定，且论文特别提醒由于神经网络重构误差存在，近似控制下得到的是 UUB 稳定，区别于精确最优控制律下的渐近稳定，故选项 B 错误。对缩放控制律 $\\bar{u}(x) = \\pi u^*(x)$，表 I 的四档分级为：$\\pi > 1/2$ 对应标称系统镇定控制器，正文指出 $\\pi \\ge 1/2$；$\\pi = 1$ 对应标称系统最优控制器；$\\pi > \\pi_1^* \\ge 1$ 对应不确定系统鲁棒控制器；$\\pi > \\pi^* \\ge 2$ 其中 $\\pi^* = \\max\\{\\pi_1^*, \\pi_2^*\\}$ 且 $\\pi_2^* \\ge 2$，此时 $\\frac{\\pi-2}{\\pi-1} > 0$ 确保 $\\bar{Q}(x)$ 正定，对应不确定系统鲁棒最优控制器。因此选项 C 与 D 均错误，选项 A 完全正确。",
+      "keyTakeaway": "匹配不确定鲁棒 UUB 要求 ρ 大于 R 的最大特征值，而缩放控制律获得不确定系统鲁棒最优性需增益 π 大于阈值 π* 且至少大于 2。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-A · Theorems 1 and 2",
+        "verbatimQuote": "Theorem 1 [118]: For the nominal system (1) and cost function (3) with modified utility function (25), the approximate optimal control law obtained by (18) guarantees that the closed-loop system state is UUB. Then, we show how to guarantee the robust stabilization of the matched uncertain system (24) based on the designed near-optimal control law. Theorem 2 [123]: For the nominal system (1) and cost function (3) with modified utility function (25), the approximate optimal control obtained by (18) guarantees that the closed-loop form of the uncertain nonlinear plant (24) possesses UUB stability if ρ > λmax(R).",
+        "highlightAnchors": [
+          "For the nominal system (1) and cost function",
+          "guarantee the robust stabilization of the matched uncertain system",
+          "form of the uncertain nonlinear plant (24)"
+        ],
+        "highlightKeywords": [
+          "Theorem 1",
+          "Theorem 2",
+          "possesses UUB stability"
+        ],
+        "image": "evidence/P07/P07-Q13.webp",
+        "fullPageImage": "pages/P07/p07.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P07-Q14",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于非匹配不确定保性能控制定理 4、互联系统分散镇定定理 5 以及事件触发鲁棒稳定定理 6 的核心结论，下列哪一项表述完全符合论文理论结果？",
+      "options": [
+        {
+          "key": "A",
+          "text": "定理 4 表明对任意容许控制 $u \\in \\mathcal{A}(\\Omega)$，非匹配不确定系统的代价函数满足上界 $J(x_0, u) \\le \\Phi(u) \\triangleq \\breve{J}^*(x_0) + \\int_0^\\infty (u - u^*)^T R (u - u^*)\\,\\mathrm{d}\\tau$，因此最优保性能代价为 $\\Phi^* = \\breve{J}^*(x_0)$ 且最优保性能控制律即为标称修正问题的最优控制律 $u^*$。"
+        },
+        {
+          "key": "B",
+          "text": "定理 4 表明最优保性能代价函数 $\\Phi^*$ 严格小于标称修正最优代价 $\\breve{J}^*(x_0)$，且最优保性能控制律 $\\breve{u}^*$ 必须附加一个与未知函数 $f_G(\\phi(x))$ 成正比的补偿项。"
+        },
+        {
+          "key": "C",
+          "text": "定理 5 要求所有孤立子系统必须采用完全相同的固定缩放因子 $\\zeta_1 = \\dots = \\zeta_N = 1/4$，且不需要各子系统之间的互联上界函数 $\\hbar_i(x_i) \\le Q_i(x_i)$。"
+        },
+        {
+          "key": "D",
+          "text": "定理 6 指出当设计参数 $\\eta$ 逐渐趋近于 $0$ 时，事件触发控制器会渐近逼近连续时间触发最优控制器的性能，但最小采样间隔 $\\Delta s_{\\min}$ 必然降为零从而出现芝诺现象。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项检验三条定理：第 10 页定理 4 明确指出，若修正 HJB 方程 44 存在连续可微解 $\\breve{J}^*(x)$，则对任意 $u \\in \\mathcal{A}(\\Omega)$ 有 $J(x_0, u) \\le \\Phi(u) \\triangleq \\breve{J}^*(x_0) + \\int_0^\\infty (u - u^*)^T R (u - u^*)\\,\\mathrm{d}\\tau$，由于二次型积分非负且仅在 $u = u^*$ 处取零，立即得出 $\\Phi^* = \\Phi(u^*) = \\breve{J}^*(x_0)$ 且 $\\breve{u}^* = u^*$，因此选项 A 正确，选项 B 错误。选项 C 错误，第 10 页定理 5 要求存在 $N$ 个适当选取的正增益 $\\zeta_1, \\dots, \\zeta_N$ 构成 $\\bar{u}_i = \\zeta_i u_i^*$ 并依赖 $\\hbar_i(x_i) \\le Q_i(x_i)$，且由稳定性分析知增益需大于 $1/2$ 而不是 $1/4$。选项 D 存在两处错误：第 12 页指出是增大 $\\eta$ 趋近于 $1$ 时事件触发性能渐近逼近时间触发控制器，且借助比较引理可证最小采样间隔 $\\Delta s_{\\min}$ 存在严格正下界，从而避免了芝诺现象。",
+      "keyTakeaway": "非匹配最优保性能控制律与修正标称最优律重合，且最优保性能上界恰好等于修正最优值函数初值。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section IV · Theorem 4 Optimal Guaranteed Cost Control",
+        "verbatimQuote": "Theorem 4 [137], [138]: Consider the uncertain system (36) with cost function (3) and the corresponding nominal system (1) with cost function (40). Suppose that the modified HJB equation (44) has a continuously differentiable solution J̆*(x). Then, for any u ∈ A(Ω), the cost function (3) satisfies J(x0, u) ≤ Φ(u), where Φ(u) ≜ J̆*(x0) + ∫0^∞ (u − u*)^T R (u − u*) dτ. (45) Furthermore, the optimal guaranteed cost function of the original nonlinear system is Φ* = Φ(u*) = J̆*(x0). Meanwhile, the optimal guaranteed cost control law is just ŭ* = u*.",
+        "highlightAnchors": [
+          "nominal system (1) with cost function (40)",
+          "has a continuously differentiable solution",
+          "the optimal guaranteed cost control law is just"
+        ],
+        "highlightKeywords": [
+          "Theorem 4",
+          "optimal guaranteed cost function",
+          "optimal guaranteed cost control law"
+        ],
+        "image": "evidence/P07/P07-Q14.webp",
+        "fullPageImage": "pages/P07/p10.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P07-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "给出论文中引理 1、定理 1 与定理 2 的完整逐步数学证明：一、在假设 1 与持久激励条件下证明标称系统状态与单评判网络权重误差联合一致最终有界，并导出近似控制律误差上界公式 23；二、针对修正效用 $U^R(x, u) = \\rho d_M^2(x) + u^T R u$，以最优代价函数 $J^*(x)$ 为李雅普诺夫候选函数，分别证明标称系统闭环 UUB 稳定性即定理 1，以及当 $\\rho > \\lambda_{\\max}(R)$ 时匹配不确定系统闭环 UUB 稳定性即定理 2，同时严格说明精确最优控制下渐近稳定与近似控制下 UUB 稳定的数学根源。",
+      "answer": "1. 引理 1：选取复合李雅普诺夫函数 $L(x, \\tilde{\\omega}_c) = J^*(x) + \\frac{1}{2\\alpha_c}\\tilde{\\omega}_c^T \\tilde{\\omega}_c$，利用 HJB 方程、假设 1、杨氏不等式与持久激励条件 $\\lambda_{\\min}(\\varphi_1\\varphi_1^T) > 0$，求导可得 $\\dot{L} \\le -Q(x) - c_1 \\|\\tilde{\\omega}_c\\|^2 + \\varepsilon_L$，从而推出状态 $x$ 与权重误差 $\\tilde{\\omega}_c$ 均一致最终有界；进而由公式 17 与 18 作差得到控制近似误差满足 $\\|u^*(x) - \\hat{u}^*(x)\\| = \\frac{1}{2}\\|R^{-1}g^T(x)[(\\nabla\\sigma_c(x))^T\\tilde{\\omega}_c + \\nabla\\varepsilon_c(x)]\\| \\le \\frac{1}{2}\\|R^{-1}\\|\\lambda_g(\\lambda_\\sigma\\|\\tilde{\\omega}_c\\| + \\lambda_\\varepsilon)$ 为有限上界。\n2. 定理 1：对标称系统施用修正效用 $U^R$ 对应的近似最优控制 $\\hat{u}^*$，沿轨迹对 $V(x)=J^*(x)$ 求导得 $\\dot{J}^*(x) = -\\rho d_M^2(x) - \\hat{u}^{*T}R\\hat{u}^* + (u^* - \\hat{u}^*)^T R (u^* - \\hat{u}^*)$，由于 $\\|u^* - \\hat{u}^*\\|$ 一致最终有界，在紧集内状态在有界球域外严格衰减，故标称闭环 UUB。\n3. 定理 2：沿匹配不确定系统 $\\dot{x} = f + g(\\hat{u}^* + d)$ 求导并利用配方法消去交叉项 $-2\\hat{u}^{*T} R d$ 与 $-2(u^* - \\hat{u}^*)^T R d$，当 $\\rho > \\lambda_{\\max}(R)$ 时得 $\\dot{J}^*(x) \\le -(\\rho - \\lambda_{\\max}(R) - \\delta) d_M^2(x) + C_{\\text{err}}\\|u^* - \\hat{u}^*\\|^2$，其中适当取 $\\delta \\in (0, \\rho - \\lambda_{\\max}(R))$ 使主导不确定耗散系数严格为负；若采用精确 $u^*$ 则 $u^* - \\hat{u}^* \\equiv 0$，立即退化为 $\\dot{J}^* \\le -(\\rho - \\lambda_{\\max}(R)) d_M^2(x) < 0$ 实现渐近稳定，而神经网络近似残差导致右端保留有界正常数项，从而产生 UUB 稳定性。",
+      "explanation": "第一部分，证明引理 1 并导出控制误差界公式 23。\n由于 $J^*(x) > 0$ 对任意 $x \\neq 0$ 成立且 $J^*(0) = 0$，选取复合李雅普诺夫候选函数\n$$L(x, \\tilde{\\omega}_c) = J^*(x) + \\frac{1}{2\\alpha_c}\\tilde{\\omega}_c^T \\tilde{\\omega}_c$$\n沿标称闭环系统 $\\dot{x} = f(x) + g(x)\\hat{u}^*(x)$ 与权重误差动态公式 22 $\\dot{\\tilde{\\omega}}_c = -\\alpha_c \\varphi_1 \\varphi_1^T \\tilde{\\omega}_c + \\alpha_c \\frac{\\varphi_1}{\\varphi_2} e_{cH}$ 计算时间导数 $\\dot{L} = \\dot{J}^*(x) + \\frac{1}{\\alpha_c}\\tilde{\\omega}_c^T\\dot{\\tilde{\\omega}}_c$。\n\n第一步，化简状态项 $\\dot{J}^*(x)$。由最优控制律公式 8 得 $(\\nabla J^*(x))^T g(x) = -2u^{*T}(x)R$，再结合 HJB 方程公式 9 有 $(\\nabla J^*(x))^T f(x) = -Q(x) - u^{*T}(x)Ru^*(x) - (\\nabla J^*(x))^T g(x) u^*(x) = -Q(x) + u^{*T}(x)Ru^*(x)$。因此：\n$$\\begin{aligned}\n\\dot{J}^*(x) &= (\\nabla J^*(x))^T[f(x) + g(x)\\hat{u}^*(x)] \\\\\n&= -Q(x) + u^{*T}(x)Ru^*(x) - 2u^{*T}(x)R\\hat{u}^*(x) \\\\\n&= -Q(x) - \\hat{u}^{*T}(x)R\\hat{u}^*(x) + (u^*(x) - \\hat{u}^*(x))^T R (u^*(x) - \\hat{u}^*(x))\n\\end{aligned}$$\n由公式 17 与 18 作差得到控制近似偏差：\n$$u^*(x) - \\hat{u}^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\left[(\\nabla\\sigma_c(x))^T\\tilde{\\omega}_c + \\nabla\\varepsilon_c(x)\\right]$$\n取范数即得公式 23：\n$$\\|u^*(x) - \\hat{u}^*(x)\\| = \\frac{1}{2}\\left\\|R^{-1}g^T(x)\\left[(\\nabla\\sigma_c(x))^T\\tilde{\\omega}_c + \\nabla\\varepsilon_c(x)\\right]\\right\\|$$\n由假设 1 知 $\\|g(x)\\| \\le \\lambda_g$、$\\|\\nabla\\sigma_c(x)\\| \\le \\lambda_\\sigma$、$\\|\\nabla\\varepsilon_c(x)\\| \\le \\lambda_\\varepsilon$，利用均值不等式 $(a+b)^2 \\le 2a^2 + 2b^2$ 可放缩二次控制误差项：\n$$(u^* - \\hat{u}^*)^T R (u^* - \\hat{u}^*) \\le \\frac{1}{2}\\lambda_{\\max}(R^{-1})\\lambda_g^2\\lambda_\\sigma^2 \\|\\tilde{\\omega}_c\\|^2 + \\frac{1}{2}\\lambda_{\\max}(R^{-1})\\lambda_g^2\\lambda_\\varepsilon^2$$\n\n第二步，化简权重误差项 $\\frac{1}{\\alpha_c}\\tilde{\\omega}_c^T\\dot{\\tilde{\\omega}}_c$。因 $\\varphi_2 = 1 + \\varphi^T\\varphi \\ge 1$ 且 $\\|\\varphi_1\\| = \\frac{\\|\\varphi\\|}{1+\\|\\varphi\\|^2} \\le \\frac{1}{2}$，结合假设 1 中 $|e_{cH}| \\le \\lambda_e$ 与杨氏不等式对任意 $\\kappa > 0$ 有：\n$$\\begin{aligned}\n\\frac{1}{\\alpha_c}\\tilde{\\omega}_c^T\\dot{\\tilde{\\omega}}_c &= -\\tilde{\\omega}_c^T \\varphi_1 \\varphi_1^T \\tilde{\\omega}_c + \\tilde{\\omega}_c^T \\frac{\\varphi_1}{\\varphi_2} e_{cH} \\\\\n&\\le -\\lambda_{\\min}(\\varphi_1\\varphi_1^T)\\|\\tilde{\\omega}_c\\|^2 + \\frac{\\kappa}{2}\\|\\tilde{\\omega}_c\\|^2 + \\frac{1}{2\\kappa}\\frac{\\|\\varphi_1\\|^2}{\\varphi_2^2}\\lambda_e^2 \\\\\n&\\le -\\left(\\lambda_{\\min}(\\varphi_1\\varphi_1^T) - \\frac{\\kappa}{2}\\right)\\|\\tilde{\\omega}_c\\|^2 + \\frac{\\lambda_e^2}{8\\kappa}\n\\end{aligned}$$\n合并两项并选用适当权重系数或放缩系数 $k_w > 0$ 构造 $L = J^* + \\frac{k_w}{2\\alpha_c}\\tilde{\\omega}_c^T\\tilde{\\omega}_c$，使\n$$\\mu_w \\triangleq k_w\\left(\\lambda_{\\min}(\\varphi_1\\varphi_1^T) - \\frac{\\kappa}{2}\\right) - \\frac{1}{2}\\lambda_{\\max}(R^{-1})\\lambda_g^2\\lambda_\\sigma^2 > 0$$\n在持久激励条件 $\\lambda_{\\min}(\\varphi_1\\varphi_1^T) > 0$ 保证下该正参数 $k_w$ 与 $\\kappa$ 必然存在。于是\n$$\\dot{L} \\le -Q(x) - \\mu_w\\|\\tilde{\\omega}_c\\|^2 + \\varepsilon_L, \\qquad \\varepsilon_L \\triangleq \\frac{1}{2}\\lambda_{\\max}(R^{-1})\\lambda_g^2\\lambda_\\varepsilon^2 + \\frac{k_w\\lambda_e^2}{8\\kappa}$$\n只要 $Q(x) > \\varepsilon_L$ 或 $\\|\\tilde{\\omega}_c\\| > \\sqrt{\\varepsilon_L / \\mu_w}$，即有 $\\dot{L} < 0$。根据李雅普诺夫扩张定理，闭环状态 $x(t)$ 与评判权重误差 $\\tilde{\\omega}_c(t)$ 均一致最终有界，进而由公式 23 立得 $\\|u^*(x) - \\hat{u}^*(x)\\|$ 具有有限最终上界，引理 1 证毕。\n\n第二部分，证明定理 1。将标称系统的状态效用指定为 $Q(x) = \\rho d_M^2(x)$，对应修正效用 $U^R(x, u) = \\rho d_M^2(x) + u^T R u$ 与修正 HJB 方程公式 27。沿标称系统 $\\dot{x} = f(x) + g(x)\\hat{u}^*(x)$ 对正定候选函数 $V(x) = J^*(x)$ 求导，重复上述恒等变形得：\n$$\\dot{J}^*(x) = -\\rho d_M^2(x) - \\hat{u}^{*T}(x)R\\hat{u}^*(x) + (u^*(x) - \\hat{u}^*(x))^T R (u^*(x) - \\hat{u}^*(x))$$\n由引理 1，控制误差 $u^* - \\hat{u}^*$ 一致最终有界，存在有限常数 $B_u > 0$ 使 $(u^* - \\hat{u}^*)^T R (u^* - \\hat{u}^*) \\le B_u$。于是当 $\\rho d_M^2(x) > B_u$ 时 $\\dot{J}^*(x) < 0$，故标称系统闭环状态在有限时间后一致最终有界，定理 1 证毕。\n\n第三部分，证明定理 2 并辨析 UUB 与渐近稳定性。对匹配不确定系统公式 24 $\\dot{x} = f(x) + g(x)[\\hat{u}^*(x) + d(x)]$，仍取 $V(x) = J^*(x)$ 求导，利用修正 HJB 方程公式 27 与 $(\\nabla J^*)^T g = -2u^{*T} R$：\n$$\\begin{aligned}\n\\dot{J}^*(x) &= (\\nabla J^*(x))^T[f(x) + g(x)\\hat{u}^*(x) + g(x)d(x)] \\\\\n&= -\\rho d_M^2(x) + u^{*T}Ru^* - 2u^{*T}R\\hat{u}^* - 2u^{*T}R d(x) \\\\\n&= -\\rho d_M^2(x) - \\hat{u}^{*T}R\\hat{u}^* + (u^* - \\hat{u}^*)^T R (u^* - \\hat{u}^*) - 2\\hat{u}^{*T} R d(x) - 2(u^* - \\hat{u}^*)^T R d(x)\n\\end{aligned}$$\n第一步对 $-\\hat{u}^{*T}R\\hat{u}^* - 2\\hat{u}^{*T} R d(x)$ 配方：\n$$-\\hat{u}^{*T}R\\hat{u}^* - 2\\hat{u}^{*T} R d(x) = -(\\hat{u}^* + d)^T R (\\hat{u}^* + d) + d^T R d \\le d^T R d \\le \\lambda_{\\max}(R)\\|d(x)\\|^2 \\le \\lambda_{\\max}(R) d_M^2(x)$$\n其次针对交叉误差项 $-2(u^* - \\hat{u}^*)^T R d(x)$，任取正数 $\\gamma > 0$ 应用矩阵杨氏不等式：\n$$-2(u^* - \\hat{u}^*)^T R d(x) \\le \\gamma d^T R d + \\frac{1}{\\gamma}(u^* - \\hat{u}^*)^T R (u^* - \\hat{u}^*) \\le \\gamma \\lambda_{\\max}(R) d_M^2(x) + \\frac{1}{\\gamma}(u^* - \\hat{u}^*)^T R (u^* - \\hat{u}^*)$$\n将两项代回 $\\dot{J}^*(x)$ 得：\n$$\\dot{J}^*(x) \\le -\\left[\\rho - (1 + \\gamma)\\lambda_{\\max}(R)\\right] d_M^2(x) + \\left(1 + \\frac{1}{\\gamma}\\right)(u^* - \\hat{u}^*)^T R (u^* - \\hat{u}^*)$$\n因为定理 2 给定 $\\rho > \\lambda_{\\max}(R)$，故必可取足够小的正数 $\\gamma \\in \\left(0, \\frac{\\rho}{\\lambda_{\\max}(R)} - 1\\right)$ 使系数 $\\rho_{\\text{eff}} \\triangleq \\rho - (1+\\gamma)\\lambda_{\\max}(R) > 0$。令 $B_{\\text{err}} \\triangleq (1 + \\frac{1}{\\gamma})B_u$，则只要 $d_M^2(x) > B_{\\text{err}} / \\rho_{\\text{eff}}$ 即有 $\\dot{J}^*(x) < 0$，由此证明匹配不确定系统闭环状态是一致最终有界稳定的，定理 2 证毕。\n\n对比精确最优控制律 $u^*$ 的情形：此时近似误差 $u^* - \\hat{u}^* \\equiv 0$，无需引入 $\\gamma$ 放缩，导数直接化简为\n$$\\dot{J}^*(x) = -\\rho d_M^2(x) - (u^* + d)^T R (u^* + d) + d^T R d \\le -(\\rho - \\lambda_{\\max}(R)) d_M^2(x) < 0, \\quad \\forall x \\neq 0$$\n因此精确最优控制律保证不确定闭环系统渐近稳定；而在神经网络近似实现下，非零残差 $\\|u^* - \\hat{u}^*\\|$ 使李雅普诺夫导数在原点附近保留有限正项，故稳定性由渐近稳定弱化为 UUB 稳定，并可通过调节学习率等参数将最终球域半径缩小至足够小。",
+      "keyTakeaway": "引理 1 靠持久激励与有界性证明状态和权重误差联合 UUB；定理 2 靠配方法抵消匹配不确定项，当 ρ 大于 R 的最大特征值时确保不确定闭环 UUB。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section II-B · Lemma 1 and Near-Optimal Control Bound",
+        "verbatimQuote": "Lemma 1 [66]: For system (1) and the constructed neural network (15), we suppose that Assumption 1 holds. The approximate optimal control law is given by (18) and the critic network is tuned based on (21). Then, the closed-loop system state and the critic weight error are UUB. The UUB stability actually implies that after a transition period T, the state vector remains within the ball of radius Λ around the equilibrium point. Note that the proof of such UUB stability is performed by employing the well-known Lyapunov approach. Based on Lemma 1, the critic weight error ω̃c is upper bounded by a finite constant.",
+        "highlightAnchors": [
+          "we suppose that Assumption 1 holds",
+          "system state and the critic weight error are UUB",
+          "proof of such UUB stability is performed by employing"
+        ],
+        "highlightKeywords": [
+          "Lemma 1",
+          "critic weight error are UUB",
+          "ball of radius Λ"
+        ],
+        "image": "evidence/P07/P07-Q15.webp",
+        "fullPageImage": "pages/P07/p06.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P07-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "针对第 III-A 节中引入反馈增益 $\\pi$ 的缩放控制律 $\\bar{u}(x) = \\pi u^*(x) = -\\frac{1}{2}\\pi R^{-1} g^T(x) \\nabla J^*(x)$ 以及新代价函数 $\\bar{J}(x_0) = \\int_0^\\infty [\\bar{Q}(x) + \\frac{1}{\\pi}\\bar{u}^T R \\bar{u}]\\,\\mathrm{d}\\tau$，完整证明定理 3 与表 I 的全部四档增益性质：一、证明当 $\\pi \\ge 1/2$ 时 $\\bar{u}(x)$ 渐近镇定标称系统；二、证明存在 $\\pi_1^* \\ge 1$ 使 $\\pi > \\pi_1^*$ 时 $\\bar{u}(x)$ 渐近镇定匹配不确定系统；三、利用配方法严格推导式 31 的下界 $\\bar{Q}(x) \\ge \\frac{\\pi-2}{\\pi-1}d_M^2(x)$ 并说明 $\\pi_2^* \\ge 2$ 的来源；四、证明当 $\\pi > \\pi^* \\triangleq \\max\\{\\pi_1^*, \\pi_2^*\\}$ 时，$\\bar{u}(x)$ 恰好是匹配不确定系统关于新代价函数 $\\bar{J}(x_0)$ 的鲁棒最优控制律。",
+      "answer": "1. 标称镇定性：取 $V(x) = J^*(x)$ 沿标称系统求导得 $\\dot{J}^*(x) = -d_M^2(x) - (2\\pi - 1)u^{*T}Ru^*$，当 $\\pi \\ge 1/2$ 时 $2\\pi - 1 \\ge 0$，故 $\\dot{J}^*(x) \\le -d_M^2(x) < 0$ 对所有 $x \\neq 0$ 成立，标称闭环渐近稳定；特别当 $\\pi = 1$ 时退化为标称最优控制律。\n2. 不确定鲁棒镇定：对匹配不确定系统求导得 $\\dot{J}^*(x) = -d_M^2(x) - (2\\pi - 1)u^{*T}Ru^* - 2u^{*T}R\\bar{d}$，配方得 $\\dot{J}^*(x) \\le -\\left(1 - \\frac{1}{2\\pi - 1}\\right)d_M^2(x)$，只要 $\\pi > 1$ 则系数严格为正，因此存在 $\\pi_1^* \\ge 1$ 使 $\\pi > \\pi_1^*$ 时不确定闭环渐近稳定。\n3. 效用正定下界：利用 $d(x) = R^{1/2}\\bar{d}(x)$ 与 $\\|d(x)\\| \\le d_M(x)$，在式 30 中配出 $\\left\\|\\frac{\\sqrt{\\pi-1}}{2}R^{-1/2}g^T\\nabla J^* - \\frac{1}{\\sqrt{\\pi-1}}R^{1/2}\\bar{d}\\right\\|^2 \\ge 0$，可得 $\\bar{Q}(x) \\ge \\frac{\\pi-2}{\\pi-1}d_M^2(x)$，故存在 $\\pi_2^* \\ge 2$ 使 $\\pi > \\pi_2^*$ 时 $\\bar{Q}(x)$ 正定且新代价 $\\bar{J}(x_0)$ 良定义。\n4. 鲁棒最优性验证：将 $\\bar{u}(x) = \\pi u^*(x)$ 与 $J^*(x)$ 代入不确定系统的哈密顿量 $\\bar{H}(x, \\bar{u}, \\nabla J^*)$，一阶驻点条件恰给出 $\\bar{u}^* = -\\frac{1}{2}\\pi R^{-1}g^T\\nabla J^* = \\pi u^*$，且回代后扰动项 $(\\nabla J^*)^T g\\bar{d}$ 精确抵消，余项归结为标称修正 HJB 方程恒等于零，故当 $\\pi > \\pi^* = \\max\\{\\pi_1^*, \\pi_2^*\\} \\ge 2$ 时 $\\bar{u}(x)$ 为鲁棒最优控制律。",
+      "explanation": "按论文章节结构，标称系统修正效用取 $\\rho = 1$ 即 $U^R(x, u) = d_M^2(x) + u^T R u$，其标称最优代价 $J^*(x)$ 满足 HJB 方程\n$$0 = d_M^2(x) + (\\nabla J^*(x))^T f(x) - \\frac{1}{4}(\\nabla J^*(x))^T g(x) R^{-1} g^T(x) \\nabla J^*(x)$$\n且标称最优控制律满足 $u^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\nabla J^*(x)$，从而 $(\\nabla J^*(x))^T g(x) = -2u^{*T}(x)R$，以及\n$$(\\nabla J^*(x))^T f(x) = -d_M^2(x) + u^{*T}(x)Ru^*(x)$$\n缩放反馈控制律为公式 28：$\\bar{u}(x) = \\pi u^*(x) = -\\frac{1}{2}\\pi R^{-1}g^T(x)\\nabla J^*(x)$。\n\n第一步，证明标称系统的镇定性与 $\\pi = 1$ 的最优性。选取正定函数 $V(x) = J^*(x)$ 作为李雅普诺夫函数，沿标称闭环 $\\dot{x} = f(x) + g(x)\\bar{u}(x)$ 求导：\n$$\\begin{aligned}\n\\dot{J}^*(x) &= (\\nabla J^*(x))^T[f(x) + \\pi g(x)u^*(x)] \\\\\n&= -d_M^2(x) + u^{*T}(x)Ru^*(x) - 2\\pi u^{*T}(x)Ru^*(x) \\\\\n&= -d_M^2(x) - (2\\pi - 1)u^{*T}(x)Ru^*(x)\n\\end{aligned}$$\n因为 $R = R^T > 0$，当 $\\pi \\ge 1/2$ 时有 $2\\pi - 1 \\ge 0$，因此 $\\dot{J}^*(x) \\le -d_M^2(x) < 0$ 对所有非零状态成立，证明标称闭环渐近稳定，对应表 I 第一档 $\\pi > 1/2$；当 $\\pi = 1$ 时 $\\bar{u}(x) = u^*(x)$，直接实现标称系统最优控制，对应表 I 第二档。\n\n第二步，证明匹配不确定系统的鲁棒渐近稳定性并确定 $\\pi_1^* \\ge 1$。在论文公式 29 至 30 所对应的变换记法中，$d(x) = R^{1/2}\\bar{d}(x)$，于是 $\\bar{d}^T(x) R \\bar{d}(x) = d^T(x)d(x) = \\|d(x)\\|^2 \\le d_M^2(x)$。沿含不确定项的动态 $\\dot{x} = f(x) + g(x)[\\bar{u}(x) + \\bar{d}(x)]$ 计算 $\\dot{J}^*(x)$：\n$$\\dot{J}^*(x) = -d_M^2(x) - (2\\pi - 1)u^{*T}(x)Ru^*(x) - 2u^{*T}(x)R\\bar{d}(x)$$\n当 $\\pi > 1/2$ 时，对交叉项 $-2u^{*T}R\\bar{d}$ 应用完全平方配方：\n$$-(2\\pi - 1)u^{*T}Ru^* - 2u^{*T}R\\bar{d} = -\\left\\|\\sqrt{2\\pi - 1}\\,R^{1/2}u^* + \\frac{1}{\\sqrt{2\\pi - 1}}R^{1/2}\\bar{d}\\right\\|^2 + \\frac{1}{2\\pi - 1}\\bar{d}^T R \\bar{d} \\le \\frac{1}{2\\pi - 1}d_M^2(x)$$\n代回 $\\dot{J}^*(x)$ 可得：\n$$\\dot{J}^*(x) \\le -\\left(1 - \\frac{1}{2\\pi - 1}\\right)d_M^2(x) = -\\frac{2(\\pi - 1)}{2\\pi - 1}d_M^2(x)$$\n若取 $\\pi > 1$，则系数 $\\frac{2(\\pi - 1)}{2\\pi - 1} > 0$，故 $\\dot{J}^*(x) < 0$ 对所有 $x \\neq 0$ 成立，不确定系统闭环渐近稳定。在更一般范数权重下相应地存在 $\\pi_1^* \\ge 1$，使得只要 $\\pi > \\pi_1^*$ 即可保证鲁棒镇定，对应表 I 第三档。\n\n第三步，严格推导式 31 并确定 $\\pi_2^* \\ge 2$。考察公式 30 给出的新状态效用函数：\n$$\\bar{Q}(x) = d_M^2(x) - (\\nabla J^*(x))^T g(x)\\bar{d}(x) + \\frac{1}{4}(\\pi - 1)(\\nabla J^*(x))^T g(x)R^{-1}g^T(x)\\nabla J^*(x)$$\n在 $\\pi > 1$ 的条件下，向式 30 同时加上并减去 $\\frac{1}{\\pi - 1}d^T(x)d(x)$。由关系 $d(x) = R^{1/2}\\bar{d}(x)$ 知 $d^T(x)d(x) = \\bar{d}^T(x)R\\bar{d}(x) = \\|R^{1/2}\\bar{d}(x)\\|^2$，同时 $(\\nabla J^*)^T g\\bar{d} = (R^{-1/2}g^T\\nabla J^*)^T (R^{1/2}\\bar{d})$。由此可精确配成非负平方范数项：\n$$\\begin{aligned}\n\\bar{Q}(x) &= d_M^2(x) - \\frac{1}{\\pi - 1}d^T(x)d(x) + \\left[\\frac{\\pi - 1}{4}\\|R^{-1/2}g^T\\nabla J^*\\|^2 - (R^{-1/2}g^T\\nabla J^*)^T(R^{1/2}\\bar{d}) + \\frac{1}{\\pi - 1}\\|R^{1/2}\\bar{d}\\|^2\\right] \\\\\n&= d_M^2(x) - \\frac{1}{\\pi - 1}\\|d(x)\\|^2 + \\left\\|\\frac{\\sqrt{\\pi - 1}}{2}R^{-1/2}g^T(x)\\nabla J^*(x) - \\frac{1}{\\sqrt{\\pi - 1}}R^{1/2}\\bar{d}(x)\\right\\|^2 \\\\\n&\\ge d_M^2(x) - \\frac{1}{\\pi - 1}d_M^2(x) = \\frac{\\pi - 2}{\\pi - 1}d_M^2(x)\n\\end{aligned}$$\n此即公式 31。显然当 $\\pi > 2$ 时有 $\\frac{\\pi - 2}{\\pi - 1} > 0$，从而存在 $\\pi_2^* \\ge 2$，使只要 $\\pi > \\pi_2^*$ 即保证 $\\bar{Q}(x)$ 严格正定，新代价函数公式 29 良定义。\n\n第四步，验证鲁棒最优性完成定理 3 证明。令 $\\pi^* \\triangleq \\max\\{\\pi_1^*, \\pi_2^*\\} \\ge 2$，当 $\\pi > \\pi^*$ 时控制律 $\\bar{u}(x)$ 同时满足不确定闭环渐近稳定与 $\\bar{Q}(x) > 0$。针对不确定系统与代价函数 $\\bar{J}(x_0) = \\int_0^\\infty [\\bar{Q}(x) + \\frac{1}{\\pi}\\bar{u}^T R \\bar{u}]\\,\\mathrm{d}\\tau$，构造关于值函数 $J^*(x)$ 的哈密顿量：\n$$\\bar{H}(x, \\bar{u}, \\nabla J^*) = \\bar{Q}(x) + \\frac{1}{\\pi}\\bar{u}^T R \\bar{u} + (\\nabla J^*(x))^T[f(x) + g(x)\\bar{u} + g(x)\\bar{d}(x)]$$\n对 $\\bar{u}$ 求一阶偏导并令其为零：\n$$\\frac{\\partial \\bar{H}}{\\partial \\bar{u}} = \\frac{2}{\\pi}R\\bar{u} + g^T(x)\\nabla J^*(x) = 0 \\implies \\bar{u}^*(x) = -\\frac{1}{2}\\pi R^{-1}g^T(x)\\nabla J^*(x) = \\pi u^*(x)$$\n将 $\\bar{u}^* = \\pi u^*$ 代入 $\\bar{H}$，注意到 $\\frac{1}{\\pi}\\bar{u}^{*T}R\\bar{u}^* + (\\nabla J^*)^T g\\bar{u}^* = \\left(\\frac{\\pi}{4} - \\frac{\\pi}{2}\\right)(\\nabla J^*)^T g R^{-1} g^T \\nabla J^* = -\\frac{\\pi}{4}(\\nabla J^*)^T g R^{-1} g^T \\nabla J^*$，并与 $\\bar{Q}(x)$ 中的 $-(\\nabla J^*)^T g\\bar{d} + \\frac{\\pi - 1}{4}(\\nabla J^*)^T g R^{-1} g^T \\nabla J^*$ 相加，交叉项 $(\\nabla J^*)^T g\\bar{d}$ 精确相消，系数 $\\frac{\\pi - 1}{4} - \\frac{\\pi}{4} = -\\frac{1}{4}$：\n$$\\bar{H}(x, \\bar{u}^*, \\nabla J^*) = d_M^2(x) + (\\nabla J^*(x))^T f(x) - \\frac{1}{4}(\\nabla J^*(x))^T g(x)R^{-1}g^T(x)\\nabla J^*(x) = 0$$\n即 $J^*(x)$ 恰好是不确定系统关于新代价函数 $\\bar{J}(x_0)$ 的 HJB 精确解，且 $\\bar{u}(x) = \\pi u^*(x)$ 是相应的最优反馈控制律，故满足 $\\pi > \\pi^* \\ge 2$ 时实现不确定系统的鲁棒最优控制，定理 3 与表 I 第四档全部证毕。",
+      "keyTakeaway": "配方法同时证明了增益 π 大于 1 时的鲁棒镇定性与 π 大于 2 时新状态效用的正定性，且扰动交叉项在不确定 HJB 中恰好精确抵消。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-A · Theorem 3 and Inequality (31)",
+        "verbatimQuote": "By introducing (1/(π − 1))d^T(x)d(x) to (30) and considering the condition ||d(x)|| ≤ dM(x), we can obtain the inequality Q̄(x) ≥ (π − 2)/(π − 1) dM^2(x). (31) It is clear that there exists a positive number π2* ≥ 2 rendering the function Q̄(x) to be positive definite when π > π2*. In this sense, the cost function (29) for the uncertain system (24) is well defined. Theorem 3 [119], [120]: Considering system (24) and the new cost function (29), there exists a positive number π* ≜ max{π1*, π2*} such that the control law (28) achieves optimality if the feedback gain π > π*.",
+        "highlightAnchors": [
+          "we can obtain the inequality",
+          "the cost function (29) for the uncertain system",
+          "the control law (28) achieves optimality if the feedback"
+        ],
+        "highlightKeywords": [
+          "Theorem 3",
+          "positive definite",
+          "achieves optimality"
+        ],
+        "image": "evidence/P07/P07-Q16.webp",
+        "fullPageImage": "pages/P07/p07.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P07-Q17",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "针对论文第 IV 节中的非匹配不确定非线性系统 $\\dot{x} = f(x) + g(x)u + \\Delta f(x)$ 与假设 2，完成以下完整数学证明：一、验证上界函数 $\\Gamma(x) = y^T(\\phi(x))y(\\phi(x)) + \\frac{1}{4}(\\nabla V(x))^T G(x) G^T(x) \\nabla V(x)$ 满足不等式条件 38a；二、严格证明引理 2，给出闭环渐近稳定性与保性能上界关系 $J(x(t), u) \\le V(x(t)) = \\breve{J}(x(t), u)$；三、由修正 HJB 方程 44 严格证明定理 4，推导任意容许控制律 $u \\in \\mathcal{A}(\\Omega)$ 对应的保性能函数 $\\Phi(u) \\triangleq \\breve{J}^*(x_0) + \\int_0^\\infty (u - u^*)^T R (u - u^*)\\,\\mathrm{d}\\tau$，并证明 $\\Phi^* = \\breve{J}^*(x_0)$ 且 $\\breve{u}^* = u^*$。",
+      "answer": "1. 上界验证：由假设 2 有 $\\Delta f(x) = G(x)f_G(\\phi(x))$ 且 $\\|f_G(\\phi(x))\\|^2 \\le \\|y(\\phi(x))\\|^2$。展开非负平方 $\\left\\|\\frac{1}{2}G^T(x)\\nabla V(x) - f_G(\\phi(x))\\right\\|^2 \\ge 0$ 得 $(\\nabla V)^T G f_G \\le \\frac{1}{4}(\\nabla V)^T G G^T \\nabla V + f_G^T f_G \\le \\frac{1}{4}(\\nabla V)^T G G^T \\nabla V + y^T y = \\Gamma(x)$，即满足式 38a。\n2. 引理 2 证明：沿非匹配不确定系统求导，结合式 38a 与 38b 得 $\\dot{V}(x) = (\\nabla V)^T(f + gu) + (\\nabla V)^T\\Delta f \\le -U(x, u) - \\Gamma(x) + \\Gamma(x) = -U(x, u) < 0$，证得原点邻域内渐近稳定。对 $\\dot{V} \\le -U(x, u)$ 从 $t$ 到 $\\infty$ 积分并利用 $V(x(\\infty)) = 0$ 得 $J(x(t), u) \\le V(x(t))$；沿标称系统对式 38b 积分得 $V(x(t)) = \\int_t^\\infty [U(x, u) + \\Gamma(x)]\\,\\mathrm{d}\\tau = \\breve{J}(x(t), u)$。\n3. 定理 4 证明：沿非匹配不确定系统对修正最优值函数 $\\breve{J}^*(x)$ 求导，代入修正 HJB 方程 44、$(\\nabla\\breve{J}^*)^T g = -2u^{*T}R$ 与 $(\\nabla\\breve{J}^*)^T\\Delta f \\le \\Gamma^*(x)$，化简得 $\\dot{\\breve{J}}^*(x) \\le -U(x, u) + (u - u^*)^T R (u - u^*)$。在 $[0, \\infty)$ 上积分即得 $J(x_0, u) \\le \\breve{J}^*(x_0) + \\int_0^\\infty (u - u^*)^T R (u - u^*)\\,\\mathrm{d}\\tau = \\Phi(u)$。因 $R > 0$，极小值在 $u = u^*$ 处唯一取得，故 $\\Phi^* = \\Phi(u^*) = \\breve{J}^*(x_0)$ 且 $\\breve{u}^* = u^*$。",
+      "explanation": "第一步，验证公式 41 中 $\\Gamma(x)$ 满足条件 38a。依据假设 2 的公式 37a 与 37b，非匹配不确定项满足 $\\Delta f(x) = G(x)f_G(\\phi(x))$ 且 $f_G^T(\\phi(x))f_G(\\phi(x)) \\le y^T(\\phi(x))y(\\phi(x))$。考察向量差范数的平方非负性：\n$$\\left\\|\\frac{1}{2}G^T(x)\\nabla V(x) - f_G(\\phi(x))\\right\\|^2 \\ge 0$$\n展开左端内积可得：\n$$\\frac{1}{4}(\\nabla V(x))^T G(x)G^T(x)\\nabla V(x) - (\\nabla V(x))^T G(x)f_G(\\phi(x)) + f_G^T(\\phi(x))f_G(\\phi(x)) \\ge 0$$\n移项并结合假设 2 的二次型上界不等式 37b：\n$$(\\nabla V(x))^T \\Delta f(x) = (\\nabla V(x))^T G(x)f_G(\\phi(x)) \\le f_G^T(\\phi(x))f_G(\\phi(x)) + \\frac{1}{4}(\\nabla V(x))^T G(x)G^T(x)\\nabla V(x) \\le y^T(\\phi(x))y(\\phi(x)) + \\frac{1}{4}(\\nabla V(x))^T G(x)G^T(x)\\nabla V(x) = \\Gamma(x)$$\n同时因 $y^T y \\ge 0$ 与 $G G^T \\succeq 0$，显然有 $\\Gamma(x) \\ge 0$，从而条件 38a 严格成立。\n\n第二步，证明引理 2。已知 $V(x)$ 连续可微且满足 $V(x) > 0$ 对所有 $x \\neq 0$ 成立以及 $V(0) = 0$，以 $V(x)$ 为李雅普诺夫函数，沿非匹配不确定系统公式 36 $\\dot{x} = f(x) + g(x)u(x) + \\Delta f(x)$ 计算时间导数：\n$$\\dot{V}(x) = (\\nabla V(x))^T[f(x) + g(x)u(x)] + (\\nabla V(x))^T \\Delta f(x)$$\n由条件 38b 可知 $(\\nabla V(x))^T[f(x) + g(x)u(x)] = -U(x, u) - \\Gamma(x)$，联合条件 38a 的 $(\\nabla V(x))^T \\Delta f(x) \\le \\Gamma(x)$，代入后 $\\Gamma(x)$ 恰好抵消：\n$$\\dot{V}(x) \\le -U(x, u) - \\Gamma(x) + \\Gamma(x) = -U(x, u) = -Q(x) - u^T(x)Ru(x)$$\n因为 $Q(x) > 0$ 对非零状态成立且 $R > 0$，所以 $\\dot{V}(x) < 0$ 在原点邻域内对一切 $x \\neq 0$ 成立，由李雅普诺夫稳定性定理知非匹配不确定系统 36 在原点邻域内渐近稳定，因而 $\\lim_{\\tau \\to \\infty} x(\\tau) = 0$ 且 $\\lim_{\\tau \\to \\infty} V(x(\\tau)) = V(0) = 0$。\n接着对不等式 $\\dot{V}(x(\\tau)) \\le -U(x(\\tau), u(x(\\tau)))$ 两端从 $t$ 到 $\\infty$ 沿不确定系统轨线积分：\n$$V(x(\\infty)) - V(x(t)) \\le -\\int_t^\\infty U(x(\\tau), u(x(\\tau)))\\,\\mathrm{d}\\tau = -J(x(t), u)$$\n代入 $V(x(\\infty)) = 0$ 并整理得 $J(x(t), u) \\le V(x(t))$。另一方面，沿标称系统公式 1 $\\dot{x} = f(x) + g(x)u(x)$，式 38b 等价于 $\\frac{\\mathrm{d}}{\\mathrm{d}\\tau}V(x(\\tau)) = -[U(x(\\tau), u(x(\\tau))) + \\Gamma(x(\\tau))]$，从 $t$ 到 $\\infty$ 积分并利用标称系统同样渐近稳定即 $V(x(\\infty)) = 0$，立得：\n$$V(x(t)) = \\int_t^\\infty [U(x(\\tau), u(x(\\tau))) + \\Gamma(x(\\tau))]\\,\\mathrm{d}\\tau = \\breve{J}(x(t), u)$$\n这就完整证得了公式 39，即 $J(x(t), u) \\le V(x(t)) = \\breve{J}(x(t), u)$，引理 2 证毕。\n\n第三步，证明定理 4。记与最优解 $\\breve{J}^*(x)$ 对应的不确定上界函数为\n$$\\Gamma^*(x) \\triangleq y^T(\\phi(x))y(\\phi(x)) + \\frac{1}{4}(\\nabla\\breve{J}^*(x))^T G(x)G^T(x)\\nabla\\breve{J}^*(x)$$\n由第一步的推导立即有 $(\\nabla\\breve{J}^*(x))^T \\Delta f(x) \\le \\Gamma^*(x)$。修正 HJB 方程公式 44 写为：\n$$(\\nabla\\breve{J}^*(x))^T[f(x) + g(x)u^*(x)] = -U(x, u^*(x)) - \\Gamma^*(x)$$\n且标称修正最优控制律满足 $u^*(x) = -\\frac{1}{2}R^{-1}g^T(x)\\nabla\\breve{J}^*(x)$，从而 $(\\nabla\\breve{J}^*(x))^T g(x) = -2u^{*T}(x)R$。现考虑任意容许控制律 $u \\in \\mathcal{A}(\\Omega)$，沿非匹配不确定系统公式 36 对 $\\breve{J}^*(x)$ 求时间导数，并将 $g(x)u$ 拆分为 $g(x)u^* + g(x)(u - u^*)$：\n$$\\begin{aligned}\n\\frac{\\mathrm{d}\\breve{J}^*(x)}{\\mathrm{d}t} &= (\\nabla\\breve{J}^*(x))^T[f(x) + g(x)u^*(x)] + (\\nabla\\breve{J}^*(x))^T g(x)(u - u^*) + (\\nabla\\breve{J}^*(x))^T\\Delta f(x) \\\\\n&\\le -U(x, u^*) - \\Gamma^*(x) - 2u^{*T}R(u - u^*) + \\Gamma^*(x) \\\\\n&= -Q(x) - u^{*T}Ru^* - 2u^{*T}Ru + 2u^{*T}Ru^* \\\\\n&= -Q(x) - u^T Ru + (u^T Ru - 2u^{*T}Ru + u^{*T}Ru^*) \\\\\n&= -U(x, u) + (u - u^*)^T R (u - u^*)\n\\end{aligned}$$\n移项后在区间 $[0, \\infty)$ 上沿系统轨线积分，利用稳定闭环的终端条件 $\\breve{J}^*(x(\\infty)) = \\breve{J}^*(0) = 0$：\n$$J(x_0, u) = \\int_0^\\infty U(x(\\tau), u(\\tau))\\,\\mathrm{d}\\tau \\le \\breve{J}^*(x_0) + \\int_0^\\infty (u(\\tau) - u^*(\\tau))^T R (u(\\tau) - u^*(\\tau))\\,\\mathrm{d}\\tau \\triangleq \\Phi(u)$$\n这就证得了公式 45。由于 $R = R^T > 0$，积分项 $\\int_0^\\infty (u - u^*)^T R (u - u^*)\\,\\mathrm{d}\\tau \\ge 0$ 恒成立，且当且仅当 $u(x) \\equiv u^*(x)$ 时该非负积分项取最小值零。因此最优保性能函数为 $\\Phi^* = \\min_u \\Phi(u) = \\Phi(u^*) = \\breve{J}^*(x_0)$，相应的最优保性能控制律即为 $\\breve{u}^* = \\arg\\min_u \\Phi(u) = u^*$，定理 4 证毕。",
+      "keyTakeaway": "通过构造含梯度二次项的非负上界函数 Γ，可使非匹配不确定项在李雅普诺夫导数中精确抵消，并把任意容许控制的代价上界分解为修正最优值与控制偏差二次积分之和。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV · Lemma 2 and Guaranteed Cost Bound",
+        "verbatimQuote": "Lemma 2 [137], [138]: Assume that there exist a continuously differentiable cost function V(x) satisfying V(x) > 0 for all x ≠ 0 and V(0) = 0, a bounded function Γ(x) satisfying Γ(x) ≥ 0, as well as a feedback control function u(x) such that (∇V(x))^T Δf(x) ≤ Γ(x) (38a) U(x, u) + Γ(x) + (∇V(x))^T(f + gu) = 0. (38b) Then, under the action of the feedback control function u(x), there exists a neighborhood of the origin such that the original uncertain system (36) is asymptotically stable. Moreover J(x(t), u) ≤ V(x(t)) = J̆(x(t), u) (39)",
+        "highlightAnchors": [
+          "a feedback control function u(x) such that",
+          "under the action of the feedback control function",
+          "the original uncertain system (36) is asymptotically stable"
+        ],
+        "highlightKeywords": [
+          "Lemma 2",
+          "asymptotically stable",
+          "bounded function"
+        ],
+        "image": "evidence/P07/P07-Q17.webp",
+        "fullPageImage": "pages/P07/p09.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P07-Q18",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完成以下两项完整数学证明：一、证明第 V 节大尺度匹配互联非线性系统的分散镇定定理 5，构造整体李雅普诺夫函数并结合孤立子系统 HJB 方程 54、解耦互联上界 48 与杨氏不等式给出正增益 $\\zeta_1, \\dots, \\zeta_N$ 的充分存在条件；二、证明第 VI-A 节事件触发鲁棒镇定定理 6，在假设 3 与矩阵条件 $R = R^T R$ 下逐步推导式 65 中的精确阈值 $e_T$，并阐明利用比较引理排除芝诺现象的推导思路。",
+      "answer": "1. 定理 5 证明：构造全局李雅普诺夫函数 $V(X) = \\sum_{i=1}^N J_i^*(x_i)$，代入孤立 HJB 方程 54 与 $\\bar{u}_i = \\zeta_i u_i^*$ 得 $\\dot{V}(X) = \\sum_{i=1}^N [-Q_i^2(x_i) - (2\\zeta_i - 1)u_i^{*T}R_i u_i^* - 2u_i^{*T}R_i I_i(X)]$。对 $\\zeta_i > 1/2$ 配方消去交叉项并结合 $\\|I_i(X)\\|^2 \\le N\\sum_{\\ell=1}^N \\bar{\\beta}_{i\\ell}^2 Q_\\ell^2(x_\\ell)$，得 $\\dot{V}(X) \\le -\\sum_{\\ell=1}^N \\left[1 - \\sum_{i=1}^N \\frac{N\\lambda_{\\max}(R_i)\\bar{\\beta}_{i\\ell}^2}{2\\zeta_i - 1}\\right]Q_\\ell^2(x_\\ell)$。选取足够大的正数 $\\zeta_i$ 使每个括号内系数严格为正，即证得 $\\dot{V}(X) < 0$，整体互联系统实现分散镇定。\n2. 定理 6 证明：沿匹配不确定系统与采样控制律 $\\mu^*(\\hat{x}_j)$ 对 $J^*(x)$ 求导，借助时间触发 HJB 方程 59、$R = R^T R$ 以及假设 3 得 $\\dot{J}^*(x) \\le -\\eta\\lambda_{\\min}(Q)\\|x\\|^2 - (1-\\eta)\\lambda_{\\min}(Q)\\|x\\|^2 + (2\\|R\\|^2 - \\rho)d_M^2(x) + 2\\|R\\|^2 L_u^2 \\|e_j(t)\\|^2$。当事件采样误差满足式 65 即 $\\|e_j(t)\\|^2 \\le \\frac{(1-\\eta)\\lambda_{\\min}(Q)\\|x\\|^2 - (2\\|R\\|^2 - \\rho)d_M^2(x)}{2\\|R\\|^2 L_u^2} \\triangleq e_T$ 时，有 $\\dot{J}^*(x) \\le -\\eta\\lambda_{\\min}(Q)\\|x\\|^2 < 0$，从而保证不确定系统鲁棒镇定。\n3. 无芝诺现象分析：在相邻触发区间 $[s_j, s_{j+1})$ 上，依据 $\\dot{e}_j(t) = -\\dot{x}(t)$ 估计比值 $\\|e_j(t)\\| / \\|x(t)\\|$ 的时间导数上界并应用比较引理，可证其从零增长至触发阈值所需最短时间 $\\Delta s_{\\min} = \\min_{j \\in \\mathbb{N}}(s_{j+1} - s_j)$ 存在严格正下界，从而避免触发时刻无限累积。",
+      "explanation": "第一部分，证明定理 5。\n考虑大尺度匹配互联系统公式 46：$\\dot{x}_i = f_i(x_i) + g_i(x_i)[\\bar{u}_i + I_i(X)],\\, i \\in \\mathbb{N}_+$。针对每个孤立子系统公式 49，其局部最优代价函数 $J_i^*(x_i)$ 满足局部 HJB 方程公式 54：\n$$0 = Q_i^2(x_i) + (\\nabla J_i^*(x_i))^T f_i(x_i) - \\frac{1}{4}(\\nabla J_i^*(x_i))^T g_i(x_i) R_i^{-1} g_i^T(x_i) \\nabla J_i^*(x_i)$$\n且局部最优控制律满足 $u_i^*(x_i) = -\\frac{1}{2}R_i^{-1} g_i^T(x_i) \\nabla J_i^*(x_i)$，即 $(\\nabla J_i^*)^T g_i = -2u_i^{*T} R_i$ 与 $(\\nabla J_i^*)^T f_i = -Q_i^2(x_i) + u_i^{*T} R_i u_i^*$。\n构造整体正定李雅普诺夫函数 $V(X) = \\sum_{i=1}^N J_i^*(x_i)$，将分散控制律公式 55 $\\bar{u}_i(x_i) = \\zeta_i u_i^*(x_i)$ 代入互联系统公式 46 求时间导数：\n$$\\begin{aligned}\n\\dot{V}(X) &= \\sum_{i=1}^N (\\nabla J_i^*(x_i))^T \\left[f_i(x_i) + g_i(x_i)(\\zeta_i u_i^*(x_i) + I_i(X))\\right] \\\\\n&= \\sum_{i=1}^N \\left[-Q_i^2(x_i) + u_i^{*T}R_i u_i^* - 2\\zeta_i u_i^{*T}R_i u_i^* - 2u_i^{*T}R_i I_i(X)\\right] \\\\\n&= \\sum_{i=1}^N \\left[-Q_i^2(x_i) - (2\\zeta_i - 1)u_i^{*T}R_i u_i^* - 2u_i^{*T}R_i I_i(X)\\right]\n\\end{aligned}$$\n取 $\\zeta_i > 1/2$，对交叉项应用配方法或矩阵杨氏不等式：\n$$-2u_i^{*T}R_i I_i(X) \\le (2\\zeta_i - 1)u_i^{*T}R_i u_i^* + \\frac{1}{2\\zeta_i - 1}I_i^T(X) R_i I_i(X)$$\n两项相加恰好消去 $u_i^*$ 的二次项，余下：\n$$\\dot{V}(X) \\le -\\sum_{i=1}^N Q_i^2(x_i) + \\sum_{i=1}^N \\frac{\\lambda_{\\max}(R_i)}{2\\zeta_i - 1}\\|I_i(X)\\|^2$$\n利用解耦互联上界公式 48 及设计条件 $\\hbar_\\ell(x_\\ell) \\le Q_\\ell(x_\\ell)$，再应用柯西施瓦茨不等式：\n$$\\|I_i(X)\\|^2 \\le \\left(\\sum_{\\ell=1}^N \\bar{\\beta}_{i\\ell}\\hbar_\\ell(x_\\ell)\\right)^2 \\le \\left(\\sum_{\\ell=1}^N \\bar{\\beta}_{i\\ell} Q_\\ell(x_\\ell)\\right)^2 \\le N\\sum_{\\ell=1}^N \\bar{\\beta}_{i\\ell}^2 Q_\\ell^2(x_\\ell)$$\n代入 $\\dot{V}(X)$ 并交换关于 $i$ 与 $\\ell$ 的求和次序：\n$$\\dot{V}(X) \\le -\\sum_{\\ell=1}^N \\left[1 - \\sum_{i=1}^N \\frac{N\\lambda_{\\max}(R_i)\\bar{\\beta}_{i\\ell}^2}{2\\zeta_i - 1}\\right] Q_\\ell^2(x_\\ell)$$\n可见只需选取足够大的正增益 $\\zeta_i$，例如满足 $2\\zeta_i - 1 > N^2 \\lambda_{\\max}(R_i)\\max_{\\ell \\in \\mathbb{N}_+} \\bar{\\beta}_{i\\ell}^2$，即可保证对每个 $\\ell \\in \\mathbb{N}_+$ 都有\n$$1 - \\sum_{i=1}^N \\frac{N\\lambda_{\\max}(R_i)\\bar{\\beta}_{i\\ell}^2}{2\\zeta_i - 1} > 0$$\n由此对一切非零全局状态 $X \\neq 0$ 有 $\\dot{V}(X) < 0$，证明控制组 $(\\bar{u}_1(x_1), \\dots, \\bar{u}_N(x_N))$ 构成互联系统公式 46 的分散镇定方案，定理 5 证毕。\n\n第二部分，证明定理 6。\n针对匹配不确定系统公式 24，标称系统采用修正效用公式 58 $\\bar{U}^R(x, u) = \\rho d_M^2(x) + x^T Q x + u^T R u$，时间触发最优值函数 $J^*(x)$ 满足公式 59，由此解出\n$$(\\nabla J^*(x))^T f(x) = -\\rho d_M^2(x) - x^T Q x + u^{*T}(x)Ru^*(x)$$\n在采样周期 $t \\in [s_j, s_{j+1})$ 内，将事件触发最优控制律 $\\mu^*(\\hat{x}_j)$ 施加于匹配不确定系统公式 24，以 $J^*(x)$ 为李雅普诺夫候选函数求时间导数，并代入 $(\\nabla J^*)^T g = -2u^{*T}R$：\n$$\\begin{aligned}\n\\dot{J}^*(x) &= (\\nabla J^*(x))^T\\left[f(x) + g(x)\\mu^*(\\hat{x}_j) + g(x)d(x)\\right] \\\\\n&= -\\rho d_M^2(x) - x^T Q x + u^{*T}Ru^* - 2u^{*T}R\\mu^* - 2u^{*T}R d(x)\n\\end{aligned}$$\n利用代数恒等式 $u^{*T}Ru^* - 2u^{*T}R\\mu^* = (u^* - \\mu^*)^T R (u^* - \\mu^*) - \\mu^{*T}R\\mu^*$，同时把 $-2u^{*T}Rd$ 拆分为 $-2(u^* - \\mu^*)^T R d - 2\\mu^{*T}R d$，整理得：\n$$\\dot{J}^*(x) = -\\rho d_M^2(x) - x^T Q x + (u^* - \\mu^*)^T R (u^* - \\mu^*) - \\mu^{*T}R\\mu^* - 2(u^* - \\mu^*)^T R d - 2\\mu^{*T}R d$$\n此处定理 6 明确给定矩阵性质 $R = R^T R$，故对任意向量 $v_1, v_2$ 有 $v_1^T R v_2 = (Rv_1)^T (Rv_2)$ 且 $v_1^T R v_1 = \\|Rv_1\\|^2$。据此对上述后四项分别放缩：\n1. 对 $-\\mu^{*T}R\\mu^* - 2\\mu^{*T}Rd$ 配方：\n$$-\\|R\\mu^*\\|^2 - 2(R\\mu^*)^T(Rd) = -\\|R\\mu^* + Rd\\|^2 + \\|Rd\\|^2 \\le \\|Rd\\|^2$$\n2. 对 $-2(u^* - \\mu^*)^T R d$ 应用柯西与杨氏不等式：\n$$-2(R(u^* - \\mu^*))^T(Rd) \\le \\|R(u^* - \\mu^*)\\|^2 + \\|Rd\\|^2$$\n将两项估计代入 $\\dot{J}^*(x)$，结合假设 3 中的李普希茨条件 $\\|u^*(x(t)) - \\mu^*(\\hat{x}_j)\\| \\le L_u \\|e_j(t)\\|$ 与不确定上界 $\\|d(x)\\| \\le d_M(x)$：\n$$\\begin{aligned}\n\\dot{J}^*(x) &\\le -\\rho d_M^2(x) - x^T Q x + 2\\|R(u^* - \\mu^*)\\|^2 + 2\\|Rd\\|^2 \\\\\n&\\le -\\rho d_M^2(x) - \\lambda_{\\min}(Q)\\|x\\|^2 + 2\\|R\\|^2 L_u^2 \\|e_j(t)\\|^2 + 2\\|R\\|^2 d_M^2(x) \\\\\n&= -\\eta\\lambda_{\\min}(Q)\\|x\\|^2 - (1 - \\eta)\\lambda_{\\min}(Q)\\|x\\|^2 + (2\\|R\\|^2 - \\rho)d_M^2(x) + 2\\|R\\|^2 L_u^2 \\|e_j(t)\\|^2\n\\end{aligned}$$\n其中 $\\eta \\in (0, 1)$。因此只要事件采样误差满足公式 65：\n$$\\|e_j(t)\\|^2 \\le \\frac{(1 - \\eta)\\lambda_{\\min}(Q)\\|x\\|^2}{2\\|R\\|^2 L_u^2} - \\frac{(2\\|R\\|^2 - \\rho)d_M^2(x)}{2\\|R\\|^2 L_u^2} \\triangleq e_T$$\n即可保证 $\\dot{J}^*(x) \\le -\\eta\\lambda_{\\min}(Q)\\|x\\|^2 < 0$ 对一切 $x \\neq 0$ 成立，从而实现不确定系统公式 24 的事件触发鲁棒镇定，定理 6 证毕。当不考虑不确定项即 $d_M(x) \\equiv 0$ 时，式 65 自然退化为公式 66 中的标称阈值 $\\bar{e}_T$；且当 $\\eta$ 增大趋近于 $1$ 时，允许误差阈值收紧、采样加密，闭环性能渐近逼近连续时间触发最优控制器。\n\n第三部分，无芝诺现象证明思路。在相邻采样区间 $[s_j, s_{j+1})$ 上，由于采样状态 $\\hat{x}_j$ 为常值，误差动态满足 $\\dot{e}_j(t) = -\\dot{x}(t)$ 且初值 $e_j(s_j) = 0$。结合标称与不确定系统在紧集 $\\Omega$ 上的局部李普希茨性，闭环向量场范数满足线性增长上界 $\\|\\dot{x}(t)\\| \\le L_1 \\|x(t)\\| + L_2 \\|e_j(t)\\|$。考察相对误差 $r(t) = \\|e_j(t)\\| / \\|x(t)\\|$ 的时间导数：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\|e_j\\|}{\\|x\\|} \\le \\frac{\\|\\dot{e}_j\\|}{\\|x\\|} + \\frac{\\|e_j\\|\\|\\dot{x}\\|}{\\|x\\|^2} = \\left(1 + \\frac{\\|e_j\\|}{\\|x\\|}\\right)\\frac{\\|\\dot{x}\\|}{\\|x\\|} \\le (1 + r)(L_1 + L_2 r)$$\n根据比较引理，解出对应里卡蒂型常微分方程 $\\dot{\\psi} = (1+\\psi)(L_1 + L_2\\psi)$ 初值 $\\psi(0) = 0$ 的解曲线，可知 $r(t)$ 从 $0$ 增长至事件触发临界比值所需的时间具有严格大于零的常数下界，从而保证最小相邻触发间隔 $\\Delta s_{\\min} = \\min_{j \\in \\mathbb{N}}(s_{j+1} - s_j) > 0$，有效排除了芝诺现象。",
+      "keyTakeaway": "分散镇定依靠足够大增益 ζi 压制柯西放缩后的解耦耦合项；事件触发鲁棒稳定在 R = R^T R 条件下通过两次配方导出精确阈值 eT，并由比较引理保证最小触发间隔严格为正。",
+      "evidence": {
+        "page": 12,
+        "locator": "P12 · Section VI-A · Theorem 6 Event-Triggered Robust Stabilization",
+        "verbatimQuote": "Theorem 6 [160]: Suppose that Assumption 3 holds. For the uncertain nonlinear system (24), consider its nominal system (1) with cost function (3), utility (58), and the sampled-data system (60). The sampled-data control law is developed by (61) for all t ∈ [sj, sj+1), j ∈ N. If the triggering condition is defined as ||ej(t)||^2 ≤ (1−η)λmin(Q)||x||^2/(2||R||^2Lu^2) − (2||R||^2−ρ)dM^2(x)/(2||R||^2Lu^2) ≜ eT (65) where the matrix R satisfies R = R^TR, eT is the threshold, and η ∈ (0, 1) is a design parameter of the sample frequency, then, with the event-triggered control law (61), the system (24) achieves robust stabilization.",
+        "highlightAnchors": [
+          "Suppose that Assumption 3 holds",
+          "a design parameter of the sample frequency",
+          "the system (24) achieves robust stabilization"
+        ],
+        "highlightKeywords": [
+          "Theorem 6",
+          "design parameter of the sample frequency",
+          "achieves robust stabilization"
+        ],
+        "image": "evidence/P07/P07-Q18.webp",
+        "fullPageImage": "pages/P07/p12.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P07-Q19",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "论文第 VIII 节通过微电网电力系统事件触发最优调节与桥式起重机匹配不确定鲁棒镇定两个实例验证理论方法。下列关于这两个仿真实验参数与定量结果的描述中，完全准确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "电力系统实例采用 6 项二次评判网络、$\\eta = 0.5$、采样周期 $0.1\\,\\mathrm{s}$ 与 $\\alpha_c = 1.8$，权重在 $t = 350\\,\\mathrm{s}$ 收敛；学习阶段时间触发需 4000 次状态采样而事件触发仅需 1571 次，控制器更新次数减少了 $60.73\\%$。"
+        },
+        {
+          "key": "B",
+          "text": "电力系统实例采用 10 项二次评判网络，在 $t = 100\\,\\mathrm{s}$ 完成学习收敛，事件触发仅比时间触发减少不到 $15\\%$ 的采样更新次数。"
+        },
+        {
+          "key": "C",
+          "text": "桥式起重机实例为 3 维状态、2 维控制输入系统，采用传统梯度更新律 $\\alpha_s = 0$，其 6 项评判权重在 $t = 25\\,\\mathrm{s}$ 即完成训练收敛。"
+        },
+        {
+          "key": "D",
+          "text": "桥式起重机实例中施加的是非匹配不确定扰动，不确定参数取 $\\varpi = 1.5$，最终状态轨迹无法收敛至原点。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "对照第 15 至 17 页第 VIII 节的精确数值：在电力系统实例第 VIII-A 节中，系统为 3 维状态 $x = [\\xi_f, \\xi_g, \\xi_G]^T$，采用 6 项二次型基函数构造评判网络公式 86，选定 $\\eta = 0.5$、采样步长 $0.1\\,\\mathrm{s}$、学习率 $\\alpha_c = 1.8$，加入探测噪声后权重向量在 $t = 350\\,\\mathrm{s}$ 收敛至 $[2.8392, 0.1313, 2.0318, 4.0852, 2.6303, 1.3715]^T$；在整个学习会话中时间触发控制器需要 4000 次状态采样，事件触发控制器仅需 1571 次，更新次数减少 $(4000 - 1571)/4000 = 60.725\\% \\approx 60.73\\%$，随后在 $t = 100\\,\\mathrm{s}$ 区间验证了三维状态收敛轨迹，因此选项 A 完全正确，选项 B 错误。在桥式起重机实例第 VIII-B 节中，对象是 4 维状态、1 维控制的强非线性系统，施加匹配不确定项 $d(x) = 2\\varpi x_1\\sin(x_2^2 x_3)\\cos(x_3 x_4^2)$ 其中 $\\varpi \\in [-0.5, 0.5]$，采用 10 项二次评判网络与改进学习律参数 $\\alpha_c = 2.9, \\alpha_s = 0.1$，权重在 $t = 450\\,\\mathrm{s}$ 收敛，并在 $\\varpi = 0.5$ 下运行 $t = 25\\,\\mathrm{s}$ 验证全部状态收敛至零，故选项 C 与 D 均错误。",
+      "keyTakeaway": "电力系统事件触发 ADP 将采样更新由 4000 次降为 1571 次，降幅 60.73%；桥式起重机采用 10 项评判网络与改进学习律在 450 秒收敛并实现鲁棒镇定。",
+      "evidence": {
+        "page": 15,
+        "locator": "P15 · Section VIII-A · Power System Simulation Results",
+        "verbatimQuote": "Choosing η = 0.5 and adding a probing noise for persistence of excitation, we perform the simulation with the sampling time being set as 0.1 s. After the critic learning stage with αc = 1.8, the weight vector converges to [2.8392, 0.1313, 2.0318, 4.0852, 2.6303, 1.3715]^T, showing in Fig. 4. It is found that the convergence has occurred at t = 350 s and after that we remove the probing signal. The time-based controller uses 4000 samples of state while the event-based control law only requires 1571 samples, showing in Fig. 5, which reduces the controller updates by 60.73% during the learning session.",
+        "highlightAnchors": [
+          "adding a probing noise for persistence of excitation",
+          "and after that we remove the probing signal",
+          "reduces the controller updates by 60.73% during the learning"
+        ],
+        "highlightKeywords": [
+          "t = 350 s",
+          "1571 samples",
+          "60.73%"
+        ],
+        "image": "evidence/P07/P07-Q19.webp",
+        "fullPageImage": "pages/P07/p15.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P07-Q20",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对论文第 VIII 节的两个工程仿真算例完成详细建模与验证分析：一、写出微电网电力系统的 3 维状态空间方程、表 V 参数取值、效用函数、6 项评判网络结构及事件触发通信节省率的定量核验；二、从桥式起重机的二阶动力学方程 87a 与 87b 出发，逐步推导出 4 维控制仿射状态空间模型公式 88，验证匹配不确定项 $d(x) = 2\\varpi x_1 \\sin(x_2^2 x_3)\\cos(x_3 x_4^2)$ 在 $\\varpi \\in [-0.5, 0.5]$ 下满足上界 $d_M(x) = \\|x\\|$，说明修正效用 $U^R(x, u) = 2\\|x\\|^2 + u^T u$ 如何满足定理 2 的鲁棒稳定条件，并列出 10 项评判网络的训练与鲁棒测试结果。",
+      "answer": "1. 电力系统模型与结果：状态 $x = [\\xi_f, \\xi_g, \\xi_G]^T$，动力学为式 85，参数 $T_G=5, T_t=10, T_g=10, F_r=0.5, K_t=1, K_g=1$，效用 $U(x, u) = 1.5x^T x + u^T u$，初值 $x_0 = [0.2, -0.2, 0.1]^T$，6 项评判网络在 $\\alpha_c = 1.8, \\eta = 0.5$ 下于 $t = 350\\,\\mathrm{s}$ 收敛至 $[2.8392, 0.1313, 2.0318, 4.0852, 2.6303, 1.3715]^T$，采样次数由 4000 次降至 1571 次，更新降幅 $\\frac{4000-1571}{4000} = 60.725\\% \\approx 60.73\\%$。\n2. 桥式起重机推导与验证：联立消元式 87a 与 87b 可得控制仿射模型 88；由 $|2\\varpi| \\le 1$、$|\\sin(x_2^2 x_3)\\cos(x_3 x_4^2)| \\le 1$ 与 $|x_1| \\le \\|x\\|$ 得 $|d(x)| \\le \\|x\\| = d_M(x)$；在修正效用 $U^R = 2\\|x\\|^2 + u^T u$ 中 $\\rho = 2$、$R = 1$，满足定理 2 要求的 $\\rho = 2 > \\lambda_{\\max}(R) = 1$；参数 $M_t=1.2\\,\\mathrm{kg}, M_l=0.8\\,\\mathrm{kg}, L_r=0.5\\,\\mathrm{m}, g_a=9.8\\,\\mathrm{m/s}^2$，$x_0 = [2.5, 0, 0, 0]^T$，改进学习律参数 $\\alpha_c = 2.9, \\alpha_s = 0.1$ 下 10 项权重于 $t = 450\\,\\mathrm{s}$ 收敛至 $[3.4771, 5.5064, 0.1333, 1.0377, 4.7870, 0.0116, 1.5098, 0.0620, -0.7923, 0.2821]^T$，在 $\\varpi = 0.5$ 下仿真 $25\\,\\mathrm{s}$ 全部状态收敛至零。",
+      "explanation": "第一部分，微电网电力系统事件触发最优调节算例分析。\n考虑由汽轮发电机、系统负荷与自动发电控制组成的电力系统，状态变量定义为 $x = [x_1, x_2, x_3]^T = [\\xi_f, \\xi_g, \\xi_G]^T$，依次代表频率偏差增量、发电机出力增量与调速器阀门位置增量，控制输入 $u$ 代表正向偏差的速度增量。由表 V 及式 85 给出精确状态空间描述：\n$$\\dot{x} = \\begin{bmatrix} -\\frac{1}{T_G} & 0 & -\\frac{1}{F_r T_G} \\\\ \\frac{K_t}{T_t} & -\\frac{1}{T_t} & 0 \\\\ 0 & \\frac{K_g}{T_g} & -\\frac{1}{T_g} \\end{bmatrix} x + \\begin{bmatrix} \\frac{1}{T_G} \\\\ 0 \\\\ 0 \\end{bmatrix} u$$\n表 V 中各物理参数取值分别为：调速器时间常数 $T_G = 5$，汽轮机时间常数 $T_t = 10$，发电机时间常数 $T_g = 10$，反馈调差常数 $F_r = 0.5$，汽轮机增益 $K_t = 1$，发电机增益 $K_g = 1$。代入后系统矩阵为\n$$A = \\begin{bmatrix} -0.2 & 0 & -0.4 \\\\ 0.1 & -0.1 & 0 \\\\ 0 & 0.1 & -0.1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 0.2 \\\\ 0 \\\\ 0 \\end{bmatrix}$$\n选定效用函数 $U(x, u) = 1.5x^T x + u^T u$，初始状态 $x_0 = [0.2, -0.2, 0.1]^T$。由于标称系统为线性且代价二次型，构造由 6 个二次单项式组成的激活向量 $\\sigma_c(x) = [x_1^2, x_1 x_2, x_1 x_3, x_2^2, x_2 x_3, x_3^2]^T$ 与评判网络公式 86：\n$$\\hat{J}^*(x) = \\hat{\\omega}_{c1}x_1^2 + \\hat{\\omega}_{c2}x_1 x_2 + \\hat{\\omega}_{c3}x_1 x_3 + \\hat{\\omega}_{c4}x_2^2 + \\hat{\\omega}_{c5}x_2 x_3 + \\hat{\\omega}_{c6}x_3^2$$\n取触发频率设计参数 $\\eta = 0.5$、采样步长 $0.1\\,\\mathrm{s}$、学习率 $\\alpha_c = 1.8$ 并注入探测噪声保证持久激励。在 $400\\,\\mathrm{s}$ 学习窗口即 4000 个离散采样点中，权重在 $t = 350\\,\\mathrm{s}$ 收敛至 $[2.8392, 0.1313, 2.0318, 4.0852, 2.6303, 1.3715]^T$ 后撤去探测信号。对比统计表明，时间触发需更新 4000 次，事件触发仅更新 1571 次，节省比例为：\n$$\\frac{4000 - 1571}{4000} \\times 100\\% = \\frac{2429}{4000} \\times 100\\% = 60.725\\% \\approx 60.73\\%$$\n随后将收敛控制律作用于对象运行 $t = 100\\,\\mathrm{s}$，三维状态轨线平滑收敛至原点。\n\n第二部分，桥式起重机非线性模型推导与鲁棒镇定验证。\n依据表 VI，参数含义与取值为：小车总质量 $M_t = 1.2\\,\\mathrm{kg}$，负载质量 $M_l = 0.8\\,\\mathrm{kg}$，绳长 $L_r = 0.5\\,\\mathrm{m}$，重力加速度 $g_a = 9.8\\,\\mathrm{m/s}^2$，$\\chi$ 为小车相对原点位移，$\\theta$ 为负载相对竖直线摆角，$f_t$ 为施加于小车的水平驱动力。忽略绳索质量与刚度并将负载视作质点，原耦合二阶动力学方程为公式 87a 与 87b：\n$$(M_t + M_l)\\ddot{\\chi} + M_l L_r \\left(\\ddot{\\theta}\\cos\\theta - \\dot{\\theta}^2\\sin\\theta\\right) = f_t$$\n$$\\ddot{\\chi}\\cos\\theta + L_r\\ddot{\\theta} + g_a\\sin\\theta = 0$$\n定义控制输入 $u = f_t$ 与 4 维状态 $x = [x_1, x_2, x_3, x_4]^T = [\\chi, \\dot{\\chi}, \\theta, \\dot{\\theta}]^T$，显然 $\\dot{x}_1 = x_2$、$\\dot{x}_3 = x_4$。由式 87b 解出 $L_r\\ddot{\\theta} = -\\ddot{\\chi}\\cos\\theta - g_a\\sin\\theta$，代入式 87a 消去 $\\ddot{\\theta}$：\n$$(M_t + M_l)\\ddot{\\chi} + M_l\\left(-\\ddot{\\chi}\\cos^2\\theta - g_a\\sin\\theta\\cos\\theta - L_r\\dot{\\theta}^2\\sin\\theta\\right) = u$$\n利用 $1 - \\cos^2\\theta = \\sin^2\\theta$ 合并 $\\ddot{\\chi}$ 系数得 $(M_t + M_l\\sin^2\\theta)\\ddot{\\chi} = M_l L_r\\dot{\\theta}^2\\sin\\theta + M_l g_a\\sin\\theta\\cos\\theta + u$，因此：\n$$\\dot{x}_2 = \\frac{M_l L_r x_4^2\\sin(x_3) + M_l g_a\\sin(x_3)\\cos(x_3)}{M_t + M_l\\sin^2(x_3)} + \\frac{1}{M_t + M_l\\sin^2(x_3)}u$$\n再将 $\\ddot{\\chi}$ 代回 $L_r\\ddot{\\theta} = -\\ddot{\\chi}\\cos\\theta - g_a\\sin\\theta$ 并通分，利用 $M_l\\cos^2\\theta + M_l\\sin^2\\theta = M_l$ 化简：\n$$\\begin{aligned}\nL_r(M_t + M_l\\sin^2\\theta)\\ddot{\\theta} &= -\\cos\\theta\\left(M_l L_r\\dot{\\theta}^2\\sin\\theta + M_l g_a\\sin\\theta\\cos\\theta + u\\right) - g_a\\sin\\theta(M_t + M_l\\sin^2\\theta) \\\\\n&= -(M_t + M_l)g_a\\sin\\theta - M_l L_r\\dot{\\theta}^2\\sin\\theta\\cos\\theta - u\\cos\\theta\n\\end{aligned}$$\n两边同除以 $(M_t + M_l\\sin^2 x_3)L_r$ 即完整推导出控制仿射状态方程公式 88：\n$$\\dot{x}_4 = -\\frac{(M_t + M_l)g_a\\sin(x_3) + M_l L_r x_4^2\\sin(x_3)\\cos(x_3)}{(M_t + M_l\\sin^2(x_3))L_r} - \\frac{\\cos(x_3)}{(M_t + M_l\\sin^2(x_3))L_r}u$$\n\n第三部分，核验不确定上界、定理 2 鲁棒条件与仿真收敛结果。向式 88 的控制通道施加匹配不确定项 $d(x) = 2\\varpi x_1\\sin(x_2^2 x_3)\\cos(x_3 x_4^2)$，其中 $\\varpi \\in [-0.5, 0.5]$。逐项估计其绝对值：\n$$|d(x)| = |2\\varpi|\\cdot |x_1|\\cdot |\\sin(x_2^2 x_3)|\\cdot |\\cos(x_3 x_4^2)| \\le 1 \\cdot |x_1| \\cdot 1 \\cdot 1 = |x_1| \\le \\sqrt{x_1^2 + x_2^2 + x_3^2 + x_4^2} = \\|x\\|$$\n故上界函数可取 $d_M(x) = \\|x\\|$ 且满足 $d_M(0) = 0$。设计修正效用函数 $U^R(x, u) = 2\\|x\\|^2 + u^T u = \\rho d_M^2(x) + u^T R u$，对应参数 $\\rho = 2$ 与 $R = 1$，严格满足定理 2 给出的充分条件 $\\rho = 2 > \\lambda_{\\max}(R) = 1$。针对 4 维状态构建 10 项全二次基函数评判网络公式 89：\n$$\\hat{J}^*(x) = \\hat{\\omega}_{c1}x_1^2 + \\hat{\\omega}_{c2}x_1 x_2 + \\hat{\\omega}_{c3}x_1 x_3 + \\hat{\\omega}_{c4}x_1 x_4 + \\hat{\\omega}_{c5}x_2^2 + \\hat{\\omega}_{c6}x_2 x_3 + \\hat{\\omega}_{c7}x_2 x_4 + \\hat{\\omega}_{c8}x_3^2 + \\hat{\\omega}_{c9}x_3 x_4 + \\hat{\\omega}_{c10}x_4^2$$\n初始状态设为 $x_0 = [2.5, 0, 0, 0]^T$，采用第 VI-B 节的改进评判学习律并取学习率 $\\alpha_c = 2.9$ 与稳定调整率 $\\alpha_s = 0.1$，叠加探测噪声进行在线学习。权重向量在 $t = 450\\,\\mathrm{s}$ 收敛至 $[3.4771, 5.5064, 0.1333, 1.0377, 4.7870, 0.0116, 1.5098, 0.0620, -0.7923, 0.2821]^T$ 后撤除探测信号。最后取极限扰动参数 $\\varpi = 0.5$ 对不确定系统测试 $25\\,\\mathrm{s}$，全部状态变量随时间平稳收敛至零，充分验证了改进学习律与 ADP 鲁棒控制框架对强非线性欠驱动机械系统的有效性。",
+      "keyTakeaway": "桥式起重机经消元化为 4 维控制仿射系统，所选修正效用中 ρ = 2 大于 R = 1，直接满足定理 2 的鲁棒镇定条件。",
+      "evidence": {
+        "page": 16,
+        "locator": "P16 · Section VIII-B · Overhead Crane Dynamics and State-Space Model",
+        "verbatimQuote": "For obtaining the state space description of plant (87), we define u = ft as the control input and x = [x1, x2, x3, x4]^T as the system state, where x1 = χ, x2 is the trolley velocity, x3 = θ, and x4 is the angular velocity of the load. Then, the dynamics (87) can be rewritten as (88), shown at the bottom of this page. Clearly, it is a nonlinear system with 4-D state variable and 1-D control variable. For the simulation purpose, we set Mt = 1.2 kg, Ml = 0.8 kg, and Lr = 0.5 m and choose ga = 9.8 m/s^2",
+        "highlightAnchors": [
+          "obtaining the state space description of plant",
+          "the angular velocity of the load",
+          "For the simulation purpose, we set"
+        ],
+        "highlightKeywords": [
+          "4-D state variable",
+          "1-D control variable",
+          "angular velocity of the load"
+        ],
+        "image": "evidence/P07/P07-Q20.webp",
+        "fullPageImage": "pages/P07/p16.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P07-Q21",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 IX 节与第 X 节提出的未来研究方向与总结观点，下列哪一项准确反映了作者的展望内容？",
+      "options": [
+        {
+          "key": "A",
+          "text": "作者建议将基于数据的无模型方法与事件触发机制结合以发展数据与事件混合驱动鲁棒最优控制，将分布式协同优化与分散 ADP 结合以应对不确定环境下的多智能体系统，并把深度学习感知能力与强化学习及 ADP 决策能力融合以构建更高层次的类脑智能系统。"
+        },
+        {
+          "key": "B",
+          "text": "作者指出值迭代永远只能用于离散时间系统、策略迭代永远只能用于连续时间系统，今后不需要研究连续时间值迭代或离散时间广义策略迭代。"
+        },
+        {
+          "key": "C",
+          "text": "作者认为神经网络函数逼近已经彻底解决了全局最优镇定和 HJB 解唯一性问题，因此无需再借助抽象动态规划理论开展进一步分析。"
+        },
+        {
+          "key": "D",
+          "text": "作者总结指出 ADP 仅适用于低维离线线性仿真，不能用于包含大数据的信息物理系统或知识自动化场景。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 17 至 18 页第 IX 节与第 X 节明确提出了多项后续研究方向：第一，突破离散时间仅用值迭代、连续时间仅用策略迭代的传统局限，发展离散与连续两类系统的广义值迭代和广义策略迭代，同时研究有限时域与折扣最优控制的稳定性与鲁棒性、克服神经网络近似局限以实现全局最优镇定、借助抽象动态规划研究 HJB 解唯一性与迭代收敛性；第二，发展融合并行计算控制、迭代神经动态规划、积分强化学习与并发学习的数据驱动鲁棒最优控制；第三，结合数据驱动方法与事件触发机制构造数据与事件混合驱动鲁棒最优控制，同步降低对动态模型的依赖并节省通信资源；第四，在多智能体系统中将考虑通信因素的分布式协同优化与分散 ADP 结合；第五，在人工智能、大数据、云计算、信息物理系统与知识自动化背景下，将深度学习的感知能力与强化学习和 ADP 的决策能力结合，向更高层次的类脑智能推进。选项 B、C、D 均与原文展望完全相反。",
+      "keyTakeaway": "未来展望聚焦广义迭代理论、数据与事件混合驱动控制、多智能体分布式与分散融合以及深度强化学习与类脑智能。",
+      "evidence": {
+        "page": 18,
+        "locator": "P18 · Section IX · Mixed Data/Event Driven and Multiagent Perspectives",
+        "verbatimQuote": "How to combine data-based approach [46], [54], [55], [76], [78], [80], [81], [93], [105]–[109] with event-triggered mechanism [155]–[162] to conduct the mixed data/event driven control [201], [202] also should be considered. With this new formulation and by virtue of the discussion on robustness [116]–[133], an effective robust optimal control methodology of complex nonlinear systems with dynamical uncertainties can be developed, which reduces the requirement of the dynamical model and saves the communication resource simultaneously. Thus, it is beneficial to study the mixed data/event driven control design for complex nonlinear systems.",
+        "highlightAnchors": [
+          "effective robust optimal control methodology of complex nonlinear systems",
+          "of the dynamical model and saves the communication",
+          "saves the communication resource simultaneously"
+        ],
+        "highlightKeywords": [
+          "mixed data/event driven control",
+          "reduces the requirement of the dynamical model",
+          "saves the communication resource simultaneously"
+        ],
+        "image": "evidence/P07/P07-Q21.webp",
+        "fullPageImage": "pages/P07/p18.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P07-Q22",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "综合论文表 IV、第 IX 节与第 X 节的内容，系统总结自适应评判非线性鲁棒控制当前仍存在哪些理论与工程局限，并逐项归纳论文提出的五大未来研究方向以及结论部分对 ADP 与类脑智能关系的总体判断。",
+      "answer": "1. 当前理论与工程局限：其一，如表 IV 所示，现阶段 ADP 鲁棒控制与分散控制对不确定对象或互联整体仅在特定条件下达成最优性，且含非匹配互联项的分散控制尚待深入研究；其二，有限时域与折扣最优控制下的稳定性与鲁棒性理论仍不完善；其三，神经网络近似通常局限于紧集上的局部 UUB 稳定，克服网络近似缺陷以达成全局最优镇定以及确立 HJB 解唯一性仍是公开难题；其四，评判网络隐含层神经元数目的选择尚缺乏系统化理论准则；其五，如何在可控计算与通信开销下同时确保稳定性、收敛性、最优性与鲁棒性仍需持续突破。\n2. 五大未来研究方向：\n- 基础理论与广义迭代算法：深化有限时域与折扣最优控制稳定性与鲁棒性研究，突破离散值迭代与连续策略迭代的传统划分，发展两类系统的广义值迭代与策略迭代，并结合抽象动态规划研究 HJB 解唯一性与全局最优镇定。\n- 面向不确定性的无模型数据驱动鲁棒最优控制：充分挖掘在线运行数据，结合并行计算控制、迭代神经动态规划、积分强化学习与并发学习技术。\n- 数据与事件混合驱动鲁棒最优控制：融合数据驱动建模削减与事件触发采样更新机制，同步降低模型依赖并节约网络通信资源。\n- 多智能体分布式协同优化与分散 ADP 融合：在网络化复杂系统中综合通信约束、分布式协同机制与分散镇定策略应对不确定环境。\n- 深度学习与 ADP 及强化学习融合：结合深度学习感知与强化学习决策，面向大数据、云计算、信息物理系统与知识自动化，推进高层次类脑智能系统构建。\n3. 总体结论判断：ADP 旨在以在线方式实现含不确定与未知动态复杂系统的最优决策与控制；引用 Werbos 观点，越来越多证据显示最优性是理解大脑智能的组织原则，ADP 有望为脑科学与类脑智能研究作出重要贡献。",
+      "explanation": "第一步，梳理综述明确指出的当前理论与工程局限性。\n1. 最优性与非匹配扩展缺口：第 11 页表 IV 与相关讨论指出，现阶段 ADP 鲁棒控制对不确定系统以及 ADP 分散控制对整体互联系统只能做到部分情形下的最优性，尚未建立普适直接最优框架；同时第 V 节仅解决了匹配互联情形，非匹配互联系统的分散自适应评判控制有待进一步研究。\n2. 神经网络结构与局部性限制：第 5 页指出确定评判网络所需隐含层神经元数量仍属于经验性选择且为开放难题；此外神经网络万能逼近仅在紧集 $\\Omega$ 上成立，带来的重构误差使闭环通常仅获局部 UUB 稳定，距离全局最优镇定尚有差距。\n3. 理论完备性缺口：第 17 页指出迭代算法收敛性、受控系统稳定性以及反馈控制律的最优性与鲁棒性仍需更严密的理论支撑，特别是有限时域与折扣最优控制的鲁棒稳定性、HJB 方程解的唯一性以及大范围全局镇定问题。\n4. 工程落地与资源权衡：面向高经济价值的复杂工业应用需求迫切，如何在可承受的计算量与通信资源范围内同时满足稳定、收敛、最优与鲁棒四项要求，仍是核心挑战。\n\n第二步，逐项归纳第 IX 节规划的五大未来研究方向。\n1. 新型迭代算法与抽象动态规划理论：加强有限时域最优控制和折扣最优控制结合新型学习机制时的稳定性与鲁棒性分析；打破传统认为值迭代对应离散系统、策略迭代对应连续系统的固有分工，重点研究离散时间与连续时间系统的广义值迭代和广义策略迭代算法；克服神经网络近似缺陷以实现全局最优镇定，并运用抽象动态规划工具严格证明 HJB 解的唯一性与迭代收敛性。\n2. 高效数据驱动的无模型鲁棒最优控制：利用强化学习与 ADP 共同的无模型优势，依托在线数据信息发展更高效的数据驱动控制架构，包括并行计算控制、迭代神经动态规划、积分强化学习与并发学习算法，并重点攻克不确定环境下的高效数据驱动鲁棒最优控制策略。\n3. 数据与事件混合驱动控制设计：将基于数据的控制方法与事件触发控制机制有机结合，并融入前述鲁棒控制分析成果，构建面向含动态不确定性复杂非线性系统的数据与事件混合驱动鲁棒最优控制方法，从而在减少对精确动力学模型依赖的同时节省网络通信带宽。\n4. 多智能体系统的分布式协同优化与分散控制结合：将现有单对象与分散成果推广至多智能体网络系统，在控制设计中显式考虑通信拓扑与交互因素，把分布式协同优化与基于 ADP 的分散控制结合起来，以应对不确定环境下的大型网络化复杂系统智能控制问题。\n5. 深度强化学习与 ADP 深度融合：顺应人工智能、大数据、云计算、信息物理系统与知识自动化的发展趋势，利用深度强化学习直接由输入图像生成控制信号的能力，综合深度学习的环境感知优势与强化学习及 ADP 的优化决策优势，推动人工智能更接近人类思维机制，进而构建更高层次的类脑智能控制系统。\n\n第三步，总结第 X 节的总体结论。该综述从动机、方法、分析、设计与应用五个层面系统总结了连续时间非线性系统自适应评判鲁棒控制的代表性成果，涵盖匹配不确定鲁棒镇定、非匹配不确定保性能控制、大尺度互联系统分散控制、事件触发鲁棒设计、改进评判学习律以及非线性 $H_\\infty$ 控制比较。作者强调，ADP 的核心目标是在在线前向模式下实现对含未知与不确定动态复杂系统的最优决策与控制；援引 Werbos 的研究观点，最优性是理解大脑智能的一条核心组织原则，ADP 不仅是解决高维不确定控制问题的重要方法，也将在脑科学研究与类脑智能构建中发挥关键作用。",
+      "keyTakeaway": "论文指明在可控计算与通信开销下同时保障稳定、收敛、最优与鲁棒仍是核心目标，并勾勒了广义迭代、数据事件混合驱动、多智能体协同与深度强化学习五大前沿方向。",
+      "evidence": {
+        "page": 17,
+        "locator": "P17 · Section IX · Future Perspectives on ADP Theory",
+        "verbatimQuote": "Although there are many excellent results in terms of ADP-based intelligent control design at present, further studies on various fundamental issues are still needed, such as convergence of the iterative algorithm, stability of the controlled system, as well as optimality and robustness of the feedback controller. For instance, the stability and robustness of finite horizon optimal control [59], [62] and discounted optimal control [82], [197], [198] are important to improve the existing ADP-related control design when combining with advanced learning mechanisms and iterative algorithms.",
+        "highlightAnchors": [
+          "convergence of the iterative algorithm, stability of the",
+          "important to improve the existing",
+          "combining with advanced learning mechanisms and iterative algorithms"
+        ],
+        "highlightKeywords": [
+          "finite horizon optimal control",
+          "discounted optimal control",
+          "advanced learning mechanisms"
+        ],
+        "image": "evidence/P07/P07-Q22.webp",
+        "fullPageImage": "pages/P07/p17.webp",
+        "highlightLines": 8
+      }
+    }
+  ]
+}

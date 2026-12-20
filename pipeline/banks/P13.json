@@ -1,0 +1,917 @@
+{
+  "paperId": "P13",
+  "code": "P13",
+  "order": 13,
+  "title": "Adaptive Interleaved Reinforcement Learning: Robust Stability of Affine Nonlinear Systems With Unknown Uncertainty",
+  "titleZh": "自适应交替强化学习：具有未知不确定性的仿射非线性系统鲁棒稳定性",
+  "authors": "Jinna Li, Jinliang Ding, Tianyou Chai, Frank L. Lewis, and Sarangapani Jagannathan",
+  "year": 2022,
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+  "venueShort": "TNNLS",
+  "volIssuePages": "Vol. 33, No. 1, pp. 270-280, January 2022",
+  "doi": "10.1109/TNNLS.2020.3027653",
+  "url": "https://ieeexplore.ieee.org/document/9241753/",
+  "pdfFilename": "13 Li et al. - 2021 - TNNLS - Adaptive Interleaved RL Robust Stability of Affine Nonlinear Systems.pdf",
+  "pageCount": 11,
+  "tags": [
+    "离散时间仿射非线性系统",
+    "匹配与非匹配不确定性",
+    "简化HJB方程",
+    "自适应交替强化学习",
+    "评判执行神经网络",
+    "一致最终有界稳定"
+  ],
+  "summaryZh": "该论文面向存在未知有界匹配或非匹配不确定性的离散时间仿射非线性系统，提出基于简化哈密顿-雅可比-贝尔曼方程与自适应交替强化学习的鲁棒控制方法。方法借助含不确定性上界信息的增广效用函数，将不确定系统鲁棒控制转化为标称系统最优控制问题，分别导出匹配与非匹配情形下不含梯度项 $\\nabla V(x_k)$ 的简化 HJB 方程，并利用评判神经网络与执行神经网络在每个采样时刻按迭代索引交替更新权值以逼近鲁棒控制策略。理论方面依次证明理想策略下的鲁棒稳定性、交替强化学习算法的权值与策略误差有界性，以及学习策略作用下闭环不确定系统的一致最终有界稳定性。最后通过离散扭摆系统、时变匹配不确定系统与非匹配不确定系统三组仿真算例验证算法有效性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "梳理最优控制转化鲁棒控制的发展脉络，对比需测量或估计不确定性的方案与仅利用上界信息的增广效用方案",
+        "指出既有鲁棒自适应动态规划成果主要限于连续时间系统，难以直接服务于数字嵌入式硬件上的离散时间控制需求",
+        "对比文献 20 的广义 HJB 方法，阐明提出简化 HJB 方程以兼顾匹配与非匹配不确定性并降低计算负担的动机与贡献"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2, P6",
+      "keyPoints": [
+        "建立离散时间不确定仿射非线性系统式 1 与标称系统式 2，区分匹配不确定性 $D(x_k)=g(x_k)$ 与非匹配不确定性",
+        "给出未知不确定项平方上界 $d^T(\\phi(x_k))d(\\phi(x_k)) \\le h^T(x_k)h(x_k)$ 与控制目标",
+        "完整陈述假设 1、假设 2 以及定义 1 鲁棒可镇定性与定义 2 一致最终有界稳定性"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P2-P6",
+      "keyPoints": [
+        "构造控制权重取单位阵且含补偿项的增广性能指标式 3 与最优控制律式 5，导出匹配与非匹配简化 HJB 方程式 8 和式 14",
+        "结合注释 1 至注释 4 说明简化 HJB 去除 $\\nabla V(x_k)$ 的计算优势、泰勒截断误差权衡与李雅普诺夫函数构造机制",
+        "构建输入层权值固定的评判-执行双神经网络逼近式 21 至式 29，设计交替强化学习算法 1 及注释 5 至注释 7 扩展"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P3-P4, P6-P7",
+      "keyPoints": [
+        "定理 1：基于二阶泰勒展开与不等式 $a^T b \\le a^T a + \\frac{1}{4}b^T b$ 证明匹配不确定系统理想鲁棒稳定性",
+        "定理 2：建立值函数与代价函数等价关系式 16 至式 19，并以 $u_k = -\\frac{1}{2}D^T(x_k)\\nabla V(x_{k+1})$ 证明非匹配不确定系统鲁棒稳定性",
+        "定理 3：在假设 2 下通过三项三角不等式分解证明评判权值误差与执行策略误差满足有界收敛式 32 至式 38",
+        "定理 4：以简化 HJB 精确解 $V(x_k)$ 为李雅普诺夫候选函数，放缩交叉海森项并导出闭环一致最终有界判据式 47"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P7-P10",
+      "keyPoints": [
+        "算例 1：扭摆系统经采样周期 $\\Delta t = 0.1\\ \\mathrm{s}$ 离散化后施加匹配不确定性，验证 2-8-1 评判网与 2-2-1 执行网收敛及状态稳定",
+        "算例 2：二阶仿射非线性系统在分段跳变与正负交替参数 $p$ 下的匹配不确定鲁棒控制验证",
+        "算例 3：非匹配不确定矩阵 $D(x_k)=[1, x_1^2(k)]^T$ 下的 3-10-1 评判网与 2-2-1 执行网学习收敛与时变不确定镇定效果"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P9-P10",
+      "keyPoints": [
+        "总结动态规划、李雅普诺夫理论与泰勒级数展开融合形成简化 HJB 方程及交替强化学习求解框架",
+        "明确区分无不确定性线性二次调节器情形下的近似最优控制器与不确定非线性情形下的一致最终有界鲁棒控制器",
+        "归纳泰勒高阶项截断权衡、已知标称模型与不确定上界依赖，以及利用非二次效用处理执行器死区、间隙与饱和约束的扩展路径"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P13-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 I 节引言对既有鲁棒自适应动态规划文献的梳理以及论文开展离散时间鲁棒控制研究的动机，下列哪一项表述准确符合原文？",
+      "options": [
+        {
+          "key": "A",
+          "text": "文献 12 至文献 16 同样需要在线测量或精确估计未知不确定项，才能将其转化为标称系统的最优控制问题"
+        },
+        {
+          "key": "B",
+          "text": "文献 12 至文献 16 仅利用不确定性上界信息，通过选取合适效用函数将鲁棒控制转化为标称系统最优控制，但文献 2 至 6 以及文献 10 至 16 均仅适用于连续时间系统，而离散时间控制器可直接部署于数字嵌入式硬件"
+        },
+        {
+          "key": "C",
+          "text": "文献 2、文献 10 与文献 11 在设计非线性小增益与积分滑模鲁棒控制器时完全不需要测量或估计不确定性，并且已经直接适用于离散时间仿射非线性系统"
+        },
+        {
+          "key": "D",
+          "text": "离散时间系统与连续时间系统在鲁棒最优控制设计中具有完全一致的代数结构，因此可将连续时间 HJB 结论直接平移而不产生额外难度"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 1 页第 I 节指出，与文献 2、文献 10、文献 11 中需要测量或估计不确定性的做法不同，文献 12 至文献 16 仅利用不确定性上界信息，其核心策略是通过选取合适效用函数将不确定系统的鲁棒控制转化为标称非线性系统的最优控制问题。然而，文献 2 至文献 6 以及文献 10 至文献 16 的成果全部仅适用于连续时间线性或非线性系统；鉴于离散时间控制器能够以数字形式直接运行在现代嵌入式硬件上，且离散时间系统与连续时间系统存在固有差异并叠加非线性复杂性，直接面向离散时间非线性系统开展鲁棒自适应动态规划控制设计构成了论文的研究动机。选项 A 与文献 12 至 16 事实相反，选项 C 与文献 2、10、11 事实相反，选项 D 否定了离散与连续系统的固有差异。",
+      "keyTakeaway": "引言明确区分了需估计不确定性的方案与仅用上界信息的增广效用转化方案，并指出将后者推进至离散时间非线性系统是满足数字嵌入式实现需求的关键缺口。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "The key strategy of designing a robust controller for nonlinear systems proposed in [12]–[16] is to convert the robust control problem into the optimal control problem of nominal nonlinear systems via selecting appropriate utility functions. Albeit the signiﬁcant amount of research results in the ﬁeld of robust control, it is still an interesting issue to develop robust controllers for nonlinear systems from the perspective of discrete-time (DT) sampling. Note that the abovementioned results on the robust control [2]–[6], [10]–[16] are applicable only for continuous-time linear or nonlinear systems.",
+        "highlightAnchors": [
+          "convert the robust control problem into the optimal",
+          "develop robust controllers for nonlinear systems from the",
+          "only for continuous-time linear or nonlinear systems"
+        ],
+        "highlightKeywords": [
+          "convert the robust control problem into the optimal control problem",
+          "appropriate utility functions",
+          "applicable only for continuous-time linear or nonlinear systems"
+        ],
+        "image": "evidence/P13/P13-Q01.webp",
+        "fullPageImage": "pages/P13/p01.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P13-Q02",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "对比第 2 页第 I 节中提及的文献 20 所采用的广义 HJB 离散鲁棒控制方法，该论文提出的鲁棒控制方案具有哪两项核心突破？",
+      "options": [
+        {
+          "key": "A",
+          "text": "以简化 HJB 方程替代广义 HJB 方程以降低计算负担，同时使方法统一适用于未知匹配与非匹配两类不确定性，并给出交替强化学习收敛性与闭环 UUB 稳定性的严格证明"
+        },
+        {
+          "key": "B",
+          "text": "保留广义 HJB 方程中的高阶梯度项 $\\nabla V(x_k)$ 以提升数值精度，并限定仅处理匹配不确定性情形"
+        },
+        {
+          "key": "C",
+          "text": "完全摒弃神经网络逼近，通过解析求解离散时间广义 HJB 方程获得精确闭式最优控制律"
+        },
+        {
+          "key": "D",
+          "text": "在无需标称系统模型 $f(x_k)$ 与 $g(x_k)$ 的完全无模型前提下，利用在线策略迭代实现未知无界扰动的渐近镇定"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 2 页第 I 节明确指出，文献 20 通过求解广义 HJB 方程研究离散时间非线性系统的鲁棒控制，但仅面向匹配不确定性且计算量较高。受此启发，论文围绕两方面展开突破：第一，在自适应动态规划框架下首次提出一种简化 HJB 方程，使离散时间仿射非线性系统鲁棒控制同时适用于未知匹配与非匹配不确定性，且借助交替强化学习实现更低计算负担；第二，严格给出了交替强化学习算法的收敛性证明以及所设计控制器下有界不确定闭环系统的 UUB 稳定性证明。选项 B、C、D 均与原文设计思路不符。",
+      "keyTakeaway": "简化 HJB 方程兼顾匹配与非匹配未知不确定性并配合交替强化学习降耗，辅以算法收敛与闭环 UUB 严格证明，构成论文的核心贡献。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "The primary advantage of the proposed method in this article is that a kind of simpliﬁed HJB equation for the ﬁrst time developed for ﬁnding the robust controller for DT afﬁne nonlinear systems, which is more general in the sense of suitability of both unknown matched and unmatched uncertainties. Moreover, the rigorous proofs of convergence of the proposed interleaved RL algorithm and the uniformly ultimately bounded (UUB) stability of the closed-loop systems with bounded uncertainty under the designed controller are presented, which is another contribution of this article.",
+        "highlightAnchors": [
+          "primary advantage of the proposed method in this",
+          "both unknown matched and unmatched uncertainties",
+          "rigorous proofs of convergence of the proposed interleaved"
+        ],
+        "highlightKeywords": [
+          "simpliﬁed HJB equation",
+          "both unknown matched and unmatched uncertainties",
+          "rigorous proofs of convergence"
+        ],
+        "image": "evidence/P13/P13-Q02.webp",
+        "fullPageImage": "pages/P13/p02.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P13-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 II 节问题描述中，离散时间仿射非线性系统 $x_{k+1} = f(x_k) + g(x_k)u_k + \\Delta f(x_k)$ 的一般结构不确定性表示为 $\\Delta f(x_k) = D(x_k)d(\\phi(x_k))$。下列关于匹配与非匹配不确定性以及上界约束的判断哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当 $D(x_k) = f(x_k)$ 时称 $\\Delta f(x_k)$ 为匹配不确定性，且 $d(\\phi(x_k))$ 必须为已知函数"
+        },
+        {
+          "key": "B",
+          "text": "当 $D(x_k) = g(x_k)$ 时称 $\\Delta f(x_k)$ 为匹配不确定性，否则视为非匹配不确定性；其中 $D(x_k)$ 为有界函数，未知项 $d(\\phi(x_k))$ 满足 $d^T(\\phi(x_k))d(\\phi(x_k)) \\le h^T(x_k)h(x_k)$ 且 $h(x_k)$ 为已知函数矩阵"
+        },
+        {
+          "key": "C",
+          "text": "匹配与非匹配不确定性的唯一区别在于原点处是否满足 $\\Delta f(0) = 0$，匹配情形要求 $\\Delta f(0) = 0$ 但非匹配情形允许 $\\Delta f(0) \\ne 0$"
+        },
+        {
+          "key": "D",
+          "text": "系统不要求 $D(x_k)$ 有界，仅要求 $h(x_k)$ 为常值正定对角矩阵且满足 $d^T(\\phi(x_k))d(\\phi(x_k)) \\ge h^T(x_k)h(x_k)$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 2 页第 II 节对式 1 中的不确定项 $\\Delta f(x_k)$ 给出明确数学刻画：满足 $\\Delta f(0) = 0$，聚焦一般结构形式 $\\Delta f(x_k) = D(x_k)d(\\phi(x_k))$，其中 $D(x_k)$ 是有界函数矩阵。若 $D(x_k) = g(x_k)$，即不确定性与控制输入通过相同通道进入系统，则称为匹配不确定性；否则视为非匹配不确定性。未知向量函数 $d(\\phi(x_k))$ 满足二次上界 $d^T(\\phi(x_k))d(\\phi(x_k)) \\le h^T(x_k)h(x_k)$，其中 $h(x_k) \\in \\mathbb{R}^{m \\times n}$ 是已知函数矩阵。选项 A 错将匹配条件写成 $D(x_k) = f(x_k)$ 且误称 $d$ 已知；选项 C 混淆了平衡点条件与通道匹配条件；选项 D 颠倒了上界不等号且忽略了 $D(x_k)$ 有界性。",
+      "keyTakeaway": "不确定通道矩阵 $D(x_k)$ 是否等于输入矩阵 $g(x_k)$ 决定不确定性是否匹配，而已知上界矩阵 $h(x_k)$ 为增广效用函数提供唯一必需的不确定性量化信息。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Problem Statement",
+        "verbatimQuote": "Here, one kind of general uncertainties with the form of f (xk) = D(xk)d(ϕ(xk)) is focused for system (1), where D(xk) is a bounded func- tion. If D(xk) = g(xk), then f (xk) is called the matched uncertainty; otherwise, it is viewed as the unmatched uncer- tainty, where d(ϕ(xk)) is an unknown term bounded by dT (ϕ(xk))d(ϕ(xk)) ≤hT (xk)h(xk), and h(xk) ∈Rm×n is a known functional matrix.",
+        "highlightAnchors": [
+          "is called the matched uncertainty; otherwise, it is",
+          "is an unknown term bounded by",
+          "is a known functional matrix"
+        ],
+        "highlightKeywords": [
+          "matched uncertainty",
+          "unmatched uncer- tainty",
+          "known functional matrix"
+        ],
+        "image": "evidence/P13/P13-Q03.webp",
+        "fullPageImage": "pages/P13/p02.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P13-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 II 节给出的假设 1、定义 1 与定义 2，下列哪一项表述准确无误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "假设 1 允许标称动态 $f(x_k)$ 与 $g(x_k)$ 未知，只要它们在全空间 $\\mathbb{R}^n$ 上全局利普希茨连续即可"
+        },
+        {
+          "key": "B",
+          "text": "定义 1 将鲁棒控制器定义为在所有不确定性下仅需使系统保持有界的控制策略，而定义 2 要求状态在有限步 $N$ 后严格等于零"
+        },
+        {
+          "key": "C",
+          "text": "假设 1 要求系统无漂移即 $f(0)=0$ 且 $g(0)=0$，$f(x_k)$ 与 $g(x_k)$ 已知且有界，并且 $f(x_k)+g(x_k)u_k$ 在含原点的紧集 $\\Omega \\subset \\mathbb{R}^n$ 上利普希茨连续；定义 1 对应所有不确定性下的渐近稳定，定义 2 对应紧集内存在 $M>0$ 和正整数 $N$ 使对一切 $k \\ge N$ 均有 $\\|x_k\\| \\le M$"
+        },
+        {
+          "key": "D",
+          "text": "定义 2 要求对全部离散时刻 $k \\ge 0$ 满足 $\\|x_k\\| \\le M$ 且不依赖初始状态所在紧集 $\\Omega$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 2 页明确列出假设 1、定义 1 与定义 2。假设 1 包含三项条件：系统无漂移，即 $f(0) = 0$ 且 $g(0) = 0$；函数 $f(x_k) \\in \\mathbb{R}^n$ 与 $g(x_k) \\in \\mathbb{R}^{n \\times m}$ 已知并且有界；$f(x_k) + g(x_k)u_k$ 在包含原点的紧集 $\\Omega \\subset \\mathbb{R}^n$ 上利普希茨连续。定义 1 指出若存在控制策略 $u_k$ 使系统 1 对一切不确定性 $\\Delta f(x_k)$ 均渐近稳定，则称系统 1 鲁棒可镇定且 $u_k$ 为鲁棒控制器。定义 2 指出若存在上界 $M > 0$ 与正整数时间步 $N$，使得在紧集 $x_k \\in \\Omega$ 上对所有 $k \\ge N$ 均有 $\\|x_k\\| \\le M$，则称系统 1 在原点处一致最终有界。选项 A 违背已知性与紧集条件，选项 B 颠倒了定义 1 与定义 2 的稳定性强弱，选项 D 忽略了 $k \\ge N$ 与紧集前提。",
+      "keyTakeaway": "定义 1 刻画理想简化 HJB 解带来的渐近鲁棒稳定性，定义 2 刻画存在神经网络逼近误差时实际闭环系统达到的一致最终有界稳定性。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Definitions 1 & 2",
+        "verbatimQuote": "Deﬁnition 1 [3], [4], [20]: If there exists a control policy uk under which system (1) is asymptotically stable for all uncer- tainties f (xk), then system (1) is called robustly stabilizable and the control policy uk is called the robust controller. Deﬁnition 2 [10], [14]: System (1) is called to be UUB at the origin, if there exist a bound M (M > 0) and a time step N (N is a positive integer) so that ∥xk∥≤M on the compact set xk ∈ for all k ≥N.",
+        "highlightAnchors": [
+          "If there exists a control policy",
+          "is called robustly stabilizable and the control policy",
+          "is called to be UUB at the origin"
+        ],
+        "highlightKeywords": [
+          "asymptotically stable for all uncer- tainties",
+          "robustly stabilizable",
+          "UUB at the origin"
+        ],
+        "image": "evidence/P13/P13-Q04.webp",
+        "fullPageImage": "pages/P13/p02.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P13-Q05",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在第 III 节推导的简化 HJB 方程式 8 与传统广义 HJB 方程的对比中，结合注释 1 与注释 2，下列哪一项说法是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "效用函数式 3 中控制加权阵 $R$ 必须随状态 $x_k$ 时变选取，且简化 HJB 方程保留了显式梯度项 $\\nabla V(x_k)$"
+        },
+        {
+          "key": "B",
+          "text": "令增广项 $\\beta(x_k)$ 取式 7 后，式 8 可视为常规 HJB 方程式 4 的特例；与文献 18 至 20 的广义 HJB 方程不同，式 8 中不再出现 $\\nabla V(x_k)$ 项，从而降低求解 $V^*(x_k)$ 时的计算负担"
+        },
+        {
+          "key": "C",
+          "text": "简化 HJB 方程之所以称为简化，是因为它直接删除了效用函数中的控制惩罚项 $(u_k^*)^T u_k^*$ 与状态惩罚项 $x_k^T Q x_k$"
+        },
+        {
+          "key": "D",
+          "text": "增广项 $\\beta(x_k)$ 中不依赖任何不确定性上界信息，仅由标称输入矩阵 $g(x_k)$ 决定"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 2 页至第 3 页指出，在标称系统性能指标式 3 中，增广效用函数取为 $r(x_k, u_k) = x_k^T Q x_k + u_k^T u_k + \\beta(x_k)$，其中为便于后续鲁棒控制器设计将传统控制权重阵 $R$ 取为单位矩阵。注释 1 明确说明，若将 $\\beta(x_k)$ 设为式 7，则式 8 可视为常规 HJB 方程式 4 的特殊形式；与文献 18 至文献 20 中面向离散时间仿射非线性系统的广义 HJB 方程相比，式 8 中不再包含 $\\nabla V(x_k)$ 项，因此在求解李雅普诺夫函数 $V^*(x_k)$ 时显著降低了计算负担，故命名为简化 HJB 方程。此外注释 2 强调 $\\beta(x_k)$ 包含未知不确定性 $d(\\phi(x_k))$ 的上界信息 $h^T(x_k)h(x_k)$。因此选项 B 正确，A、C、D 均错误。",
+      "keyTakeaway": "简化 HJB 方程一方面把不确定性上界与海森矩阵最大特征值嵌入 $\\beta(x_k)$，另一方面去除广义 HJB 中的 $\\nabla V(x_k)$ 项以减轻数值求解负担。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Remark 1",
+        "verbatimQuote": "Remark 1: Compared (7) and (8) with (4), one can ﬁnd that (8) could be regarded as a special case of HJB equation (4) if letting β(xk) to be (7). Moreover, different from GHJB obtained in [18]–[20] for DT afﬁne nonlinear systems, there is no the term of ∇V (xk) any longer in (8), resulting in less computational load when solving the Lyapunov function V ∗(xk). In this sense, the derived HJB equation (8) is called the simpliﬁed HJB equation.",
+        "highlightAnchors": [
+          "could be regarded as a special case of",
+          "resulting in less computational load when solving the",
+          "In this sense, the derived HJB equation"
+        ],
+        "highlightKeywords": [
+          "special case of HJB equation",
+          "less computational load",
+          "simpliﬁed HJB equation"
+        ],
+        "image": "evidence/P13/P13-Q05.webp",
+        "fullPageImage": "pages/P13/p03.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P13-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在第 IV 节设计的评判-执行双神经网络结构中，关于输入层至隐含层权值 $v_c, v_a$ 的处理方式以及引入执行神经网络的主要原因，依据式 23 至式 29 与注释 6，下列哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "输入层至隐含层权值 $v_c$ 与 $v_a$ 通过反向传播在线更新，而输出层权值 $w_{ci}(k)$ 与 $w_{ai}(k)$ 固定为常向量"
+        },
+        {
+          "key": "B",
+          "text": "引入执行神经网络主要是为了替代标称动力学函数 $f(x_k)$ 的系统辨识，与未来状态 $x_{k+1}$ 的可获得性无关"
+        },
+        {
+          "key": "C",
+          "text": "输入层至隐含层权值 $v_c^T$ 与 $v_a^T$ 选为常值向量，仅通过梯度下降更新输出层权值 $w_{ci}(k)$ 与 $w_{ai}(k)$；利用执行神经网络估计控制策略 $u_k$ 能够克服式 5 和式 15 中在时刻 $k$ 无法获取未来状态 $x_{k+1}$ 的困难"
+        },
+        {
+          "key": "D",
+          "text": "执行神经网络逼近误差式 29 中不需要评判网络权值 $w_{ci}(k)$，执行网络完全独立于评判网络训练"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 5 页指出，在评判网络式 23 与执行网络式 25 中，输入层至隐含层的权值 $v_c^T$ 与 $v_a^T$ 均选定为常值向量，仅对隐含层到输出层的权值 $w_{ci}(k)$ 与 $w_{ai}(k)$ 按式 27 与式 28 执行梯度下降训练。更为关键的是，理想控制律式 5 与式 15 均依赖下一时刻状态处的值函数梯度 $\\nabla V(x_{k+1})$，在当前离散时刻 $k$ 尚未施加控制输入前无法获得未来状态 $x_{k+1}$；注释 6 明确指出，采用执行神经网络直接以当前状态 $x_k$ 逼近控制策略 $u_k$ 成功克服了未来状态 $x_{k+1}$ 不可得的非因果困难。另外由式 29 可知，$e_{ai}(k)$ 显式依赖 $w_{ci}(k)$ 与 $\\nabla \\sigma(v_c^T x_{k+1})$，其中 $x_{k+1}$ 由上一时刻控制量 $\\hat{u}_{k-1}$ 生成。因此选项 C 正确。",
+      "keyTakeaway": "离散时间 HJB 最优控制律依赖未来状态梯度 $\\nabla V(x_{k+1})$，构造仅以当前状态 $x_k$ 为输入的执行神经网络是破解非因果依赖的核心设计。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV · Remarks 5 & 6",
+        "verbatimQuote": "Moreover, from (24), (26), and (27), one can ﬁnd that it is not hard to implement the training process of weight of critic NN via (27) by increasing the iteration index i at each time step k. Remark 6: Note that estimating the control policy uk using the actor NN can successfully overcome the difﬁculty caused by the unavailability of the future state xk+1 at time step k shown in (5) and (15).",
+        "highlightAnchors": [
+          "implement the training process of weight of critic",
+          "estimating the control policy",
+          "by the unavailability of the future state"
+        ],
+        "highlightKeywords": [
+          "increasing the iteration index",
+          "actor NN",
+          "unavailability of the future state"
+        ],
+        "image": "evidence/P13/P13-Q06.webp",
+        "fullPageImage": "pages/P13/p05.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P13-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 2,
+      "stem": "结合第 6 页关于算法 1 与文献 24、文献 25 中已有交替强化学习算法的对比分析，以下哪一项准确概括了算法 1 的两处实质区别？",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一，算法 1 面向不确定系统学习鲁棒控制器而不是文献 24 与 25 所关注的标称系统最优控制器，因而必须回答学习控制器能否在 UUB 意义下镇定全部有界不确定性；第二，算法 1 基于论文导出的简化 HJB 方程进行设计，因而需要重新建立算法收敛性证明"
+        },
+        {
+          "key": "B",
+          "text": "第一，算法 1 取消了时间步索引 $k$ 仅保留单层迭代；第二，算法 1 改用连续时间微分 Riccati 方程替代离散时间差分方程"
+        },
+        {
+          "key": "C",
+          "text": "第一，算法 1 仅使用单评判网络而删去了执行网络；第二，算法 1 直接套用文献 24 和 25 的收敛结论而无需额外理论分析"
+        },
+        {
+          "key": "D",
+          "text": "第一，算法 1 必须直接作用于真实不确定系统式 1 采集在线训练数据；第二，算法 1 采用策略迭代内循环将值函数求到精确无误差后才更新执行网一次"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 6 页明确指出算法 1 与文献 24、文献 25 中交替强化学习存在两处核心区别：其一，文献 24 与文献 25 关注的是标称系统的最优控制器学习，而算法 1 学习的是不确定系统的鲁棒控制器，由此引发的新理论问题是逼近控制器能否在一切有界不确定性下保证系统 1 的 UUB 稳定性；其二，算法 1 是围绕新提出的简化 HJB 方程构建的，不能直接照搬文献 24 与 25 的收敛性分析，必须重新证明算法 1 的收敛性，这两大问题正是第 V 节重点解决的内容。此外算法 1 步骤 3 是将 $\\hat{u}_k$ 施加到标称系统式 2 生成训练数据，且步骤 2 采用单步交替更新而不是标准策略迭代，故选项 B、C、D 均错误。",
+      "keyTakeaway": "面向不确定系统的 UUB 鲁棒镇定目标以及基于简化 HJB 方程的更新结构，决定了算法 1 必须在第 V 节独立证明收敛性与闭环稳定性。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV · Comparison With Prior Interleaved RL",
+        "verbatimQuote": "Actually, there are two differences in Algorithm 1 proposed in this article from the interleaved RL algorithms in [24] and [25]. One is that the controller is learned by Algorithm 1 for uncertain systems rather than the optimal controllers for nom- inal systems that are concerned in [24] and [25], and then, a question will be raised that is whether the approximated controller we learned here can stabilize system (1) for all uncertainties within the bound or not in the sense of UUB stability. The other one is that the simpliﬁed HJB equations are presented in this article for designing the robust controller of nonlinear DT systems.",
+        "highlightAnchors": [
+          "there are two differences in Algorithm 1 proposed",
+          "rather than the optimal controllers for",
+          "designing the robust controller of nonlinear DT systems"
+        ],
+        "highlightKeywords": [
+          "uncertain systems rather than the optimal controllers",
+          "UUB stability",
+          "simpliﬁed HJB equations"
+        ],
+        "image": "evidence/P13/P13-Q07.webp",
+        "fullPageImage": "pages/P13/p06.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P13-Q08",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在定理 1 的证明式 9 中，对 $V^*(x_{k+1})$ 在标称工作点 $f(x_k) + g(x_k)u_k^*$ 处作二阶泰勒级数展开时略去了高阶余项。结合第 3 页至第 4 页注释 2 的分析，下列哪一项结论正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无论最优值函数 $V^*(x_k)$ 具有何种函数形式，二阶泰勒展开都永远恒等成立且没有任何截断误差"
+        },
+        {
+          "key": "B",
+          "text": "忽略高阶项带来的截断误差可表为关于 $\\|g(x_k)d(\\phi(x_k))\\|^2$ 的高阶无穷小 $\\varepsilon(\\|g(x_k)d(\\phi(x_k))\\|^2)$；当李雅普诺夫函数 $V^*(x_k)$ 关于状态 $x_k$ 为二次型时，式 9 与鲁棒控制器式 5 严格成立且没有截断误差；保留更高阶项虽可能提升精度但会增加计算负担"
+        },
+        {
+          "key": "C",
+          "text": "只有当不确定性幅值 $\\|g(x_k)d(\\phi(x_k))\\|$ 趋于无穷大时，高阶余项才成为无穷小而可忽略"
+        },
+        {
+          "key": "D",
+          "text": "保留三阶及以上泰勒项不仅能够提高逼近精度，而且可以进一步减小简化 HJB 方程的计算复杂度"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 3 页至第 4 页注释 2 对式 9 中忽略高阶泰勒项的影响进行了详细分析：截断误差可写作 $\\varepsilon(\\|g(x_k)d(\\phi(x_k))\\|^2)$，它是关于 $\\|g(x_k)d(\\phi(x_k))\\|^2$ 的高阶无穷小，意味着当 $\\|g(x_k)d(\\phi(x_k))\\|$ 较小时截断误差高阶趋零；特别地，若李雅普诺夫函数 $V^*(x_k)$ 关于状态 $x_k$ 为二次型，其三阶及以上偏导恒为零，此时式 9 与鲁棒控制器式 5 无任何误差地严格成立。同时，若在展开中保留高阶项虽然可能提高逼近精度，但代价是增加计算负担，工程实现中需要在精度与计算复杂度之间折中。选项 A、C、D 均与原文相反。",
+      "keyTakeaway": "二阶泰勒展开在二次型值函数情形下无截断误差，在一般非线性情形下以小幅值不确定性下的高阶无穷小误差换取较低计算复杂度。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Remark 2",
+        "verbatimQuote": "The error caused by the ignorance of higher order terms can be expressed by ε(∥g(xk)d(ϕ(xk)∥2), where ε is called inﬁnites- imal with respect to ∥g(xk)d(ϕ(xk)∥2. This means that when ∥g(xk)d(ϕ(xk)∥is small, then the error is an inﬁnitesimal of a higher order than ∥g(xk)d(ϕ(xk)∥2. Moreover, if the Lyapunov function V ∗(xk) is quadratic in xk, which had happened in many cases [18]–[20], then (9) together with the robust con- trollers in (5) holds without any error.",
+        "highlightAnchors": [
+          "The error caused by the ignorance of higher",
+          "is small, then the error is an",
+          "holds without any error"
+        ],
+        "highlightKeywords": [
+          "ignorance of higher order terms",
+          "quadratic in xk",
+          "holds without any error"
+        ],
+        "image": "evidence/P13/P13-Q08.webp",
+        "fullPageImage": "pages/P13/p03.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P13-Q09",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 2,
+      "stem": "在第 V 节理论分析中，关于假设 2 所规定的有界量集合以及定理 3 中控制策略误差上界 $\\lambda_u$ 的影响因素，下列哪一项准确符合第 6 页原文？",
+      "options": [
+        {
+          "key": "A",
+          "text": "假设 2 仅要求激活函数 $\\sigma(v_c^T x_k)$ 有界，并不要求梯度 $\\nabla V(x_k)$、海森矩阵 $\\nabla^2 V(x_k)$ 及神经网络重构误差有界"
+        },
+        {
+          "key": "B",
+          "text": "假设 2 要求 $\\sigma(v_c^T x_k)$、逼近误差 $\\varepsilon_a(x_k), \\varepsilon_c(x_k), \\varepsilon_{ci}(x_k), \\varepsilon_{ai}(x_k)$ 以及 $\\nabla V(x_k)$ 和 $\\nabla^2 V(x_k)$ 在紧集 $\\Omega \\subset \\mathbb{R}^n$ 上均有界；定理 3 指出当 $i$ 与 $k$ 充分大时 $\\|\\hat{u}_k - u_k\\| \\le \\lambda_u$，且 $\\lambda_u$ 取决于评判与执行神经网络的神经元数量、学习率以及初始权值"
+        },
+        {
+          "key": "C",
+          "text": "定理 3 证明了当迭代次数 $i$ 有限时即可使权值误差 $\\|w_c(k) - w_c^*\\|$ 与策略误差 $\\|\\hat{u}_k - u_k\\|$ 严格衰减至 0，且与神经元数量无关"
+        },
+        {
+          "key": "D",
+          "text": "假设 2 中 $\\nabla V(x_k)$ 与 $\\nabla^2 V(x_k)$ 的有界性是通过强制把值函数 $V(x_k)$ 限定为线性函数推出的"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 6 页指出，由于 $V(x_k)$ 在紧集 $\\Omega$ 上二阶连续可微且是镇定策略式 15 对应的代价函数式 17，因此 $\\nabla V(x_k)$ 与海森矩阵 $\\nabla^2 V(x_k)$ 在紧集 $\\Omega$ 上有界；同时选用合适的神经元数、学习率与初始权值可使神经网络逼近误差有界，由此给出假设 2：$\\sigma(v_c^T x_k)$、$\\varepsilon_a(x_k)$、$\\varepsilon_c(x_k)$、$\\varepsilon_{ci}(x_k)$、$\\varepsilon_{ai}(x_k)$、$\\nabla V(x_k)$ 与 $\\nabla^2 V(x_k)$ 均在紧集 $\\Omega \\subset \\mathbb{R}^n$ 上有界。在此前提下，定理 3 证明当 $i$ 与 $k$ 充分大时存在正数 $\\lambda_w, \\lambda_u$ 满足 $\\|w_c(k) - w_c^*\\| \\le \\lambda_w$ 与 $\\|\\hat{u}_k - u_k\\| \\le \\lambda_u$，并明确说明 $\\lambda_u$ 依赖于评判与执行网络的神经元数量、学习率与初始权值。选项 A、C、D 均不符合原文。",
+      "keyTakeaway": "假设 2 将紧集上值函数光滑性与神经网络逼近误差有界性合为一体，为定理 3 的三段误差分解和定理 4 的全局残差上界 $\\kappa$ 提供前置条件。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section V · Assumption 2",
+        "verbatimQuote": "In addition, the research results have demonstrated that functions can be approximated as accurately as possible if the proper number of neurons, learning rate, and the initial weights for NNs can be selected [9], [14], [27], which implies that εa(xk), εc(xk), εci(xk), and εai(xk) could be bounded. Assumption 2: The terms σ(vT c xk), εa(xk), εc(xk), εci(xk), εai(xk), ∇V (xk), and ∇V 2(xk) are bounded on the compact set ⊂Rn. The following theorem is presented to show that the weights wc(k) and ˆuk learned by Algorithm 1 are bounded.",
+        "highlightAnchors": [
+          "Assumption 2: The terms",
+          "are bounded on the compact set",
+          "learned by Algorithm 1 are bounded"
+        ],
+        "highlightKeywords": [
+          "proper number of neurons, learning rate, and the initial weights",
+          "Assumption 2",
+          "bounded on the compact set"
+        ],
+        "image": "evidence/P13/P13-Q09.webp",
+        "fullPageImage": "pages/P13/p06.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P13-Q10",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "对比第 VI 节三组仿真算例的网络结构与训练参数设置，下列关于算例 3 非匹配不确定系统配置以及三组算例共同激励设置的说法哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "算例 3 仍沿用与算例 1 和算例 2 完全相同的 2-8-1 评判网络结构以及 $l_c = 0.1, l_a = 0.3$ 的学习率，且不添加任何探测噪声"
+        },
+        {
+          "key": "B",
+          "text": "算例 3 的评判网络与执行网络结构分别设为 3-10-1 与 2-2-1，学习率分别取 0.5 与 0.1；并且三组算例均加入探测噪声 $e_k = 0.2\\operatorname{rand}(1,1)$ 以满足持续激励即 PE 条件"
+        },
+        {
+          "key": "C",
+          "text": "算例 3 的未知参数取值区间为 $p \\in [-10, 10]$，不确定性满足 $d^T(x_k)d(x_k) \\le 100\\|x_k\\|^2$"
+        },
+        {
+          "key": "D",
+          "text": "三组算例中仅算例 1 加入了探测噪声满足持续激励条件，算例 2 与算例 3 均使用经验回放代替探测噪声"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 7 页至第 9 页完整给出了三组仿真算例的参数：算例 1 扭摆系统与算例 2 均属于匹配不确定系统，参数 $p \\in [-10, 10]$，评判网络与执行网络结构分别为 2-8-1 与 2-2-1，学习率分别为 $l_c = 0.1$ 与 $l_a = 0.3$；算例 3 面向非匹配不确定系统，未知参数 $p \\in [-0.5, 0.5]$，满足 $d^T(x_k)d(x_k) \\le 0.25\\|x_k\\|^2$，评判网络与执行网络结构分别调整为 3-10-1 与 2-2-1，学习率分别调整为 0.5 与 0.1。三组算例均选取相同的探测噪声 $e_k = 0.2\\operatorname{rand}(1,1)$ 来满足持续激励即 PE 条件。因此选项 B 正确，A、C、D 均有参数错误。",
+      "keyTakeaway": "面对非匹配不确定性，算例 3 将评判网络扩大至 3-10-1 并调整学习率为 0.5 与 0.1，且全部三组算例均依赖探测噪声 $e_k = 0.2\\operatorname{rand}(1,1)$ 保障持续激励。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VI · Example 3",
+        "verbatimQuote": "Then, one has dT (xk)d(xk) ≤0.25 ∥xk∥2. The NNs structure of critic and actor are, respectively, set to be 3-10-1 and 2-2-1, and the learning rates of these two networks are chosen as 0.5 and 0.1, respectively, by computer simulations. The probing noise is chosen as ek = 0.2rand(1, 1) for satisfying the PE condition. The weights from the input layer to the hidden layer of the critic NN and the actor NN are, respectively, chosen as the following vector and a unit vector vc, as shown at the top of the next page.",
+        "highlightAnchors": [
+          "The NNs structure of critic and actor are",
+          "learning rates of these two networks are chosen",
+          "probing noise is chosen as"
+        ],
+        "highlightKeywords": [
+          "3-10-1 and 2-2-1",
+          "0.5 and 0.1",
+          "satisfying the PE condition"
+        ],
+        "image": "evidence/P13/P13-Q10.webp",
+        "fullPageImage": "pages/P13/p09.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P13-Q11",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据第 VII 节结论所述，论文构建简化 HJB 方程所融合的三项理论工具是什么，且算法在不考虑不确定性的线性二次调节器问题与不确定仿射非线性问题上所得控制器的性质有何区别？",
+      "options": [
+        {
+          "key": "A",
+          "text": "融合动态规划、滑模控制与小增益定理；在两类问题中均可学得全局精确最优控制器"
+        },
+        {
+          "key": "B",
+          "text": "融合动态规划、李雅普诺夫理论与泰勒级数展开；对于不考虑不确定性的线性二次调节器问题可学得近似最优控制器，否则学得能够保证不确定离散时间仿射非线性系统实现 UUB 稳定的控制器"
+        },
+        {
+          "key": "C",
+          "text": "融合模糊逻辑、事件触发控制与拉格朗日乘子法；仅在线性二次调节器问题下才能保证有界稳定性"
+        },
+        {
+          "key": "D",
+          "text": "融合反步法、李雅普诺夫理论与蒙特卡洛采样；在存在非匹配不确定性时仅能保证名义系统稳定而无法保证不确定系统 UUB 稳定"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 9 页至第 10 页第 VII 节明确总结：简化 HJB 方程是通过融合动态规划、李雅普诺夫理论与泰勒级数展开导出的，求解该方程所得控制器能够保证具有未知匹配与非匹配不确定性的离散时间仿射非线性系统达到 UUB 稳定。结论进一步指出：对于不考虑不确定性的线性二次调节器问题，所提交替强化学习算法能够学习到近似最优控制器；而在存在未知不确定性的离散时间仿射非线性系统情形下，该算法学得的是能够保证闭环系统 UUB 稳定的鲁棒控制器。选项 A、C、D 均与原文结论不符。",
+      "keyTakeaway": "简化 HJB 方程源自“动态规划 + 李雅普诺夫理论 + 泰勒展开”三者结合，所提算法在无不确定性 LQR 下给出近似最优律，在不确定非线性系统下给出 UUB 鲁棒律。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VII · Conclusion",
+        "verbatimQuote": "In this article, the simpliﬁed HJB equations are presented by integrating dynamic programming, Lyapunov theory, and Taylor series expansion such that solving it renders the con- trollers that guarantee the UUB stability of afﬁne nonlinear DT systems subject to unknown matched and unmatched uncer- tainties.",
+        "highlightAnchors": [
+          "by integrating dynamic programming, Lyapunov theory, and",
+          "subject to unknown matched and unmatched"
+        ],
+        "highlightKeywords": [
+          "dynamic programming, Lyapunov theory, and Taylor series expansion",
+          "UUB stability",
+          "unknown matched and unmatched uncer- tainties"
+        ],
+        "image": "evidence/P13/P13-Q11.webp",
+        "fullPageImage": "pages/P13/p09.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P13-Q12",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "系统梳理论文第 I 节引言的文献脉络与研究动机：分类评述现有基于最优控制和自适应动态规划的鲁棒控制方法及其局限，阐明面向离散时间不确定非线性系统设计鲁棒控制器的核心挑战，并完整概括论文针对文献 20 等既有工作提出的创新方案与主要贡献。",
+      "answer": "引言将既有工作分为四类：早期线性系统最优转化鲁棒方法文献 3 至 6、需测量或估计不确定性的非线性小增益与滑模 ADP 方法文献 2、10、11、仅利用不确定性上界信息的连续时间增广效用 ADP 方法文献 12 至 16，以及求解广义 HJB 方程的离散时间匹配不确定鲁棒方法文献 20。核心瓶颈在于连续时间方案无法直接用于数字嵌入式离散控制，而文献 20 仅适用于匹配不确定性且广义 HJB 含梯度项导致计算量大。论文对此提出三项核心贡献：首次导出不含 $\\nabla V(x_k)$ 的简化 HJB 方程并统一覆盖匹配与非匹配不确定性；设计结合评判-执行神经网络的自适应交替强化学习算法降低计算负担；严格证明算法收敛性与闭环系统 UUB 稳定性。",
+      "explanation": "第一步，梳理既有鲁棒控制与自适应动态规划研究路线及其局限。\n1. 线性不确定系统的最优控制转化路线：文献 3 与文献 4 开创性地借助最优控制途径解决含时变不确定参数线性系统的鲁棒稳定问题；文献 5 与文献 6 将该思想推广至同时含匹配与非匹配不确定性的线性系统镇定与跟踪控制。这类方法的局限在于仅适用于线性系统。\n2. 需显式估计或测量不确定性的非线性 ADP 路线：文献 10 将自适应动态规划与积分滑模控制结合，文献 2 与文献 11 将非线性小增益定理与自适应动态规划结合。这类方法的共同要求是在线测量或构造估计器去辨识未知不确定性。\n3. 仅利用上界信息的连续时间增广效用 ADP 路线：文献 12 至文献 16 仅使用不确定性的上界信息，通过在标称非线性系统的代价函数中选取合适的增广效用函数，把不确定系统鲁棒控制问题转化为标称系统最优控制问题。但文献 2 至 6 以及文献 10 至 16 的全部成果均仅适用于连续时间系统。\n4. 离散时间广义 HJB 鲁棒 ADP 路线：文献 20 针对离散时间非线性系统借助求解广义 HJB 方程设计了鲁棒控制策略。但该工作存在两大局限：一是仅适用于匹配不确定性，无法处理非匹配不确定性；二是文献 18 至文献 20 所用的广义 HJB 方程结构复杂、保留了 $\\nabla V(x_k)$ 项，计算负担较重。\n\n第二步，明确面向离散时间不确定非线性系统的工程动因与理论难题。\n1. 工程动因：离散时间控制器能够直接以数字算法形式运行在现代嵌入式硬件平台上，因此直接从离散时间采样视角设计非线性鲁棒控制器具有重要应用价值。\n2. 理论难题：离散时间系统与连续时间系统在动态演化和贝尔曼最优性方程形式上存在固有差异，例如离散最优控制律依赖未来状态处的值函数梯度 $\\nabla V(x_{k+1})$，叠加非线性动力学与未知不确定性后，直接构造李雅普诺夫函数和求解离散 HJB 方程更加困难。\n\n第三步，概括论文针对上述瓶颈提出的解决思路与主要贡献。\n1. 提出简化 HJB 方程并统一覆盖两类不确定性：首次导出适用于离散时间仿射非线性系统的简化 HJB 方程，相比广义 HJB 方程消去了 $\\nabla V(x_k)$ 项从而减轻计算负担，并且将适用对象从匹配不确定性扩展到未知匹配与非匹配两类不确定性。\n2. 构造结合神经网络逼近的自适应交替强化学习算法：在每个采样时刻按迭代索引交替执行值函数评价更新与控制策略改进更新，在收敛速度与控制更新之间取得平衡，克服未来状态不可得问题并高效逼近简化 HJB 方程解。\n3. 建立完整的收敛性与稳定性理论证明：严格证明了交替强化学习算法所得评判权值与执行策略的误差有界性，并严格证明了在学习控制策略作用下，离散时间仿射非线性闭环系统对所有有界不确定性实现一致最终有界稳定。",
+      "keyTakeaway": "论文的创新建立在对连续时间上界转化思想的离散化推广以及对文献 20 广义 HJB 局限的双重突破之上，同时解决了非匹配不确定性扩展与计算降耗问题。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "Inspired by [20], what shall be concerned about by us includes two aspects. One is to develop a robust control method under the architecture of ADP for DT non- linear systems, which is applicable for both cases of matched and unmatched unknown uncertainties. The other one is to investigate a simpliﬁed HJB equation instead of the GHJB equation [18]–[20] when addressing optimization problems using the ADP method such that the robust controller for DT afﬁne nonlinear systems can be learned using an interleaved RL approach with less computational load.",
+        "highlightAnchors": [
+          "what shall be concerned about by us includes",
+          "applicable for both cases of matched and unmatched",
+          "using an interleaved RL approach with less computational"
+        ],
+        "highlightKeywords": [
+          "matched and unmatched unknown uncertainties",
+          "simpliﬁed HJB equation instead of the GHJB equation",
+          "interleaved RL approach with less computational load"
+        ],
+        "image": "evidence/P13/P13-Q12.webp",
+        "fullPageImage": "pages/P13/p02.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P13-Q13",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整写出论文第 II 节与第 V 节的系统数学模型、不确定性分类及上界条件、全部假设即假设 1 与假设 2 以及全部定义即定义 1 与定义 2，并逐项分析每一条假设与定义在后续简化 HJB 推导、算法收敛证明和闭环 UUB 证明中的作用。",
+      "answer": "不确定离散时间仿射非线性系统为 $x_{k+1} = f(x_k) + g(x_k)u_k + \\Delta f(x_k)$，标称系统为 $x_{k+1} = f(x_k) + g(x_k)u_k$，其中 $\\Delta f(x_k) = D(x_k)d(\\phi(x_k))$ 且 $\\Delta f(0)=0$；当 $D(x_k)=g(x_k)$ 为匹配不确定性，否则为非匹配不确定性，未知项满足 $d^T(\\phi(x_k))d(\\phi(x_k)) \\le h^T(x_k)h(x_k)$。假设 1 规定无漂移、$f,g$ 已知有界与紧集利普希茨连续；假设 2 规定激活函数、四类神经网络重构误差以及 $\\nabla V(x_k)$、$\\nabla^2 V(x_k)$ 在紧集 $\\Omega$ 上有界；定义 1 给出渐近意义的鲁棒可镇定性，定义 2 给出原点处 UUB 稳定性。上述假设与定义共同保证标称系统最优控制与不确定系统鲁棒稳定的等价转化以及残差上界 $\\kappa$ 的存在性。",
+      "explanation": "第一步，写出不确定系统、标称系统与结构不确定性模型。\n1. 离散时间不确定仿射非线性系统式 1：\n$$x_{k+1} = f(x_k) + g(x_k)u_k + \\Delta f(x_k)$$\n其中状态 $x_k \\in \\mathbb{R}^n$，控制输入 $u_k \\in \\mathbb{R}^m$，不确定项 $\\Delta f(x_k)$ 由未建模动态、外部扰动或不精确系统辨识引起且满足平衡点条件 $\\Delta f(0) = 0$。\n2. 对应标称系统式 2：\n$$x_{k+1} = f(x_k) + g(x_k)u_k$$\n3. 不确定性分解与上界：论文研究一般结构不确定性 $\\Delta f(x_k) = D(x_k)d(\\phi(x_k))$，其中 $D(x_k)$ 是有界函数矩阵。若 $D(x_k) = g(x_k)$，则 $\\Delta f(x_k)$ 为匹配不确定性；若 $D(x_k) \\ne g(x_k)$，则视为非匹配不确定性。未知项 $d(\\phi(x_k))$ 满足已知二次上界：\n$$d^T(\\phi(x_k))d(\\phi(x_k)) \\le h^T(x_k)h(x_k)$$\n其中 $h(x_k) \\in \\mathbb{R}^{m \\times n}$ 为已知函数矩阵。\n\n第二步，准确陈述全部两条假设。\n1. 假设 1 见第 2 页：系统 1 无漂移，即 $f(0) = 0$ 且 $g(0) = 0$；函数 $f(x_k) \\in \\mathbb{R}^n$ 与 $g(x_k) \\in \\mathbb{R}^{n \\times m}$ 已知并且有界；$f(x_k) + g(x_k)u_k$ 在包含原点的紧集 $\\Omega \\subset \\mathbb{R}^n$ 上满足利普希茨连续性。\n2. 假设 2 见第 6 页：激活函数向量 $\\sigma(v_c^T x_k)$、理想与迭代阶段的四类神经网络逼近误差 $\\varepsilon_a(x_k)$、$\\varepsilon_c(x_k)$、$\\varepsilon_{ci}(x_k)$、$\\varepsilon_{ai}(x_k)$，以及值函数梯度 $\\nabla V(x_k)$ 和海森矩阵 $\\nabla^2 V(x_k)$ 在紧集 $\\Omega \\subset \\mathbb{R}^n$ 上均有界。原文在假设 2 前给出了合理性说明：一方面 $V(x_k)$ 在紧集 $\\Omega$ 上二阶连续可微且对应镇定控制策略式 15 下的代价函数式 17，从而其一阶梯度和二阶海森矩阵在紧集上有界；另一方面通过恰当选取神经元数、学习率和初始权值可使神经网络逼近误差有界。\n\n第三步，准确陈述全部两条定义与控制目标。\n1. 定义 1 见第 2 页：如果存在控制策略 $u_k$，使系统 1 对于一切允许不确定性 $\\Delta f(x_k)$ 均达到渐近稳定，则称系统 1 是鲁棒可镇定的，且称控制策略 $u_k$ 为鲁棒控制器。\n2. 定义 2 见第 2 页：如果存在正常数 $M > 0$ 和正整数时间步 $N$，使得在紧集 $x_k \\in \\Omega$ 上对所有 $k \\ge N$ 均有 $\\|x_k\\| \\le M$，则称系统 1 在原点处是一致最终有界即 UUB 的。\n3. 控制目标：设计基于强化学习的鲁棒自适应算法，使存在未知有界不确定性的离散时间非线性系统达到 UUB 稳定。\n\n第四步，分析各假设与定义在全篇理论链条中的具体作用。\n1. 原点条件 $f(0)=0, g(0)=0, \\Delta f(0)=0$ 保证原点是标称系统与不确定系统的共同平衡点，使李雅普诺夫稳定性和代价函数在原点取值为 0 具有意义。\n2. $f(x_k), g(x_k)$ 已知使算法 1 步骤 3 可以用标称系统式 2 生成学习数据 $x_{k+1}, x_{k+2}$，同时使定理 1 与定理 2 能把鲁棒控制转化为标称系统最优控制；$g(x_k)$ 与 $D(x_k)$ 有界则保证增广补偿项 $\\beta(x_k)$、$\\gamma(x_k)$ 以及定理 4 中的残差项 $h^T h \\lambda_{\\max}(D^T D)$ 与 $\\|g \\hat{\\varepsilon}_u\\|^2$ 有界。\n3. 假设 2 中的 $\\sigma(v_c^T x_k)$ 与 $\\varepsilon_{ci}, \\varepsilon_{ai}$ 有界性用于定理 3 推导权值误差上界 $\\lambda_w$ 与策略误差上界 $\\lambda_u$；$\\nabla V(x_k)$ 与 $\\nabla^2 V(x_k)$ 有界性用于定理 4 将式 46 全部逼近残差统一收束为正有界常数 $\\kappa$。\n4. 定义 1 对应第 III 节定理 1 与定理 2 的理想解析结果，即获得简化 HJB 精确解时系统渐近鲁棒稳定；定义 2 对应第 V 节定理 4 的实际学习结果，即引入神经网络逼近误差后闭环状态最终收敛至由 $\\sqrt{\\kappa / \\lambda_{\\min}(Q)}$ 决定的有界球内。",
+      "keyTakeaway": "假设 1 支撑标称转化与数据生成，假设 2 支撑误差收敛与残差封顶，定义 1 与定义 2 则精确划分了理想简化 HJB 稳定与神经网络逼近下 UUB 稳定的两层理论目标。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Assumption 1 & Definition 1",
+        "verbatimQuote": "Assumption 1: System (1) is drift free, i.e., f (0) = 0 and g(0) = 0. f (xk) ∈Rn and g(xk) ∈Rn×m are assumed to be known a priori and bounded, and f (xk)+g(xk)uk is Lipschitz continuous on the compact set ⊂ Rn containing the origin. Deﬁnition 1 [3], [4], [20]: If there exists a control policy uk under which system (1) is asymptotically stable for all uncer- tainties f (xk), then system (1) is called robustly stabilizable and the control policy uk is called the robust controller.",
+        "highlightAnchors": [
+          "known a priori and bounded",
+          "is Lipschitz continuous on the compact set",
+          "is asymptotically stable for all"
+        ],
+        "highlightKeywords": [
+          "drift free",
+          "known a priori and bounded",
+          "Lipschitz continuous on the compact set"
+        ],
+        "image": "evidence/P13/P13-Q13.webp",
+        "fullPageImage": "pages/P13/p02.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P13-Q14",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "系统推导第 III 节面向标称系统的增广最优控制问题式 3 至式 6，对比写出匹配不确定性简化 HJB 方程式 7 至式 8 与非匹配不确定性简化 HJB 方程式 13 至式 15，并结合注释 1、注释 3 与注释 4 阐明简化 HJB 的优势、如何为复杂不确定系统提供李雅普诺夫候选函数，以及定理 2 如何将定理 1 统一为特例。",
+      "answer": "为标称系统定义增广性能指标 $J(x_k) = \\sum_{k=0}^\\infty [x_k^T Q x_k + u_k^T u_k + \\beta(x_k)]$，常规离散 HJB 方程为 $V^*(x_k) = U(x_k, u_k^*) + \\beta(x_k) + V^*(f(x_k)+g(x_k)u_k^*)$，最优策略为 $u_k^* = -\\frac{1}{2}g^T(x_k)\\nabla V^*(x_{k+1})$。匹配情形在式 7 中用 $g^T g$ 构造 $\\beta(x_k)$，非匹配情形在式 13 中改用 $D^T D$ 构造 $\\gamma(x_k)$ 并取策略 $u_k = -\\frac{1}{2}D^T(x_k)\\nabla V(x_{k+1})$。简化 HJB 去除了广义 HJB 中的 $\\nabla V(x_k)$ 项以减轻计算量，同时将其解直接用作不确定系统的李雅普诺夫候选函数；当 $D(x_k) = g(x_k)$ 时，式 13 至式 15 与定理 2 自动退化为式 7、式 8、式 5 与定理 1。",
+      "explanation": "第一步，推导标称系统增广最优控制与常规离散 HJB 方程。\n针对标称系统式 2 即 $x_{k+1} = f(x_k) + g(x_k)u_k$，构造含非负增广项 $\\beta(x_k) \\ge 0$ 的无穷时域性能指标式 3：\n$$J(x_k) = \\sum_{k=0}^\\infty r(x_k, u_k), \\qquad r(x_k, u_k) = x_k^T Q x_k + u_k^T u_k + \\beta(x_k)$$\n其中 $Q > 0$，并且与传统效用 $x_k^T Q x_k + u_k^T R u_k$ 相比，论文将控制权重矩阵 $R$ 特别取为单位阵 $I$ 以简化后续不确定项抵消。定义最优值函数式 6：\n$$V^*(x_k) = \\min_u \\sum_{j=k}^\\infty \\left\\{ U(x_j, u_j) + \\beta(x_j) \\right\\}, \\qquad U(x_k, u_k^*) = x_k^T Q x_k + (u_k^*)^T u_k^*$$\n由贝尔曼最优性原理可得离散时间 HJB 方程式 4：\n$$V^*(x_k) = U(x_k, u_k^*) + \\beta(x_k) + V^*\\left(f(x_k) + g(x_k)u_k^*\\right)$$\n对右端关于 $u_k^*$ 求驻点条件 $\\frac{\\partial}{\\partial u_k^*}[(u_k^*)^T u_k^* + V^*(f(x_k) + g(x_k)u_k^*)] = 0$，即 $2u_k^* + g^T(x_k)\\nabla V^*(x_{k+1}) = 0$，得到最优控制律式 5：\n$$u_k^* = -\\frac{1}{2} g^T(x_k) \\nabla V^*(x_{k+1}), \\qquad x_{k+1} = f(x_k) + g(x_k)u_k^*$$\n\n第二步，对比写出匹配与非匹配两类不确定性下的简化 HJB 方程及控制律。\n1. 匹配不确定性情形即 $\\Delta f(x_k) = g(x_k)d(\\phi(x_k))$，式 7 与式 8：\n$$\\beta(x_k) = h^T(x_k)h(x_k) + h^T(x_k)h(x_k)\\lambda_{\\max}\\!\\left(g^T(x_k)g(x_k)\\right)\\left(1 + \\frac{1}{4}\\lambda_{\\max}\\!\\left((\\nabla^2 V^*(x_{k+1}))^T \\nabla^2 V^*(x_{k+1})\\right)\\right)$$\n$$V^*(x_k) = x_k^T Q x_k + (u_k^*)^T u_k^* + \\beta(x_k) + V^*\\left(f(x_k) + g(x_k)u_k^*\\right), \\qquad u_k^* = -\\frac{1}{2}g^T(x_k)\\nabla V^*(x_{k+1})$$\n2. 非匹配不确定性情形即 $\\Delta f(x_k) = D(x_k)d(\\phi(x_k))$，式 13 至式 15：\n$$\\gamma(x_k) = h^T(x_k)h(x_k) + h^T(x_k)h(x_k)\\lambda_{\\max}\\!\\left(D^T(x_k)D(x_k)\\right)\\left(1 + \\frac{1}{4}\\lambda_{\\max}\\!\\left((\\nabla^2 V(x_{k+1}))^T \\nabla^2 V(x_{k+1})\\right)\\right)$$\n$$V(x_k) = x_k^T Q x_k + u_k^T u_k + \\gamma(x_k) + V(x_{k+1}), \\qquad u_k = -\\frac{1}{2}D^T(x_k)\\nabla V(x_{k+1})$$\n两者在结构上的对应替换极为清晰：通道矩阵由 $g(x_k)$ 替换为一般不确定性通道矩阵 $D(x_k)$，增广项由 $\\beta(x_k)$ 替换为 $\\gamma(x_k)$，值函数由最优值函数 $V^*(x_k)$ 推广为满足简化 HJB 式 14 且等价于代价函数式 17 的 $V(x_k)$。\n\n第三步，结合注释 1、注释 3 与注释 4 阐明理论与工程意义。\n1. 注释 1 指出计算降耗优势：与文献 18 至文献 20 的广义 HJB 方程不同，式 8 与式 14 中不再显式出现 $\\nabla V(x_k)$ 项，因而数值求解值函数时计算负担更低。\n2. 注释 3 指出李雅普诺夫函数构造机制：为复杂不确定非线性系统人工构造李雅普诺夫函数十分困难，而定理 1 与定理 2 的证明表明，简化 HJB 方程式 8 和式 14 的解 $V^*(x_k)$ 与 $V(x_k)$ 天然可作为匹配与非匹配不确定离散仿射非线性系统的李雅普诺夫候选函数。\n3. 注释 4 总结与已有研究的两大差异：相比文献 13 至文献 16 将研究从连续时间推进至离散时间；相比文献 20，一是导出了更简洁的简化 HJB 方程代替广义 HJB，二是突破了文献 20 仅能处理匹配不确定性的限制，将充分条件推广至非匹配不确定系统。\n\n第四步，验证统一性。\n在非匹配模型 $\\Delta f(x_k) = D(x_k)d(\\phi(x_k))$ 中，只要令 $D(x_k) = g(x_k)$，就有 $\\lambda_{\\max}(D^T D) = \\lambda_{\\max}(g^T g)$，于是式 13 退化为式 7 即 $\\gamma(x_k) = \\beta(x_k)$，控制律式 15 退化为最优控制律式 5，式 14 退化为式 8，定理 2 直接归约为定理 1。因此论文在第 IV 节无需分情况讨论，不失一般性地直接设计求解式 14 的交替强化学习算法即可统一涵盖两类不确定性。",
+      "keyTakeaway": "通过把输入矩阵 $g(x_k)$ 一般化为不确定通道矩阵 $D(x_k)$，非匹配简化 HJB 方程式 14 将匹配情形完全包含在内，并同步解决了李雅普诺夫函数构造与降低计算负担两个难题。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III · Remark 4",
+        "verbatimQuote": "Remark 4: Unlike [13]–[16] that investigated the robust stability of continuous-time afﬁne nonlinear systems, two sufﬁcient conditions for robust controller design of DT afﬁne nonlinear systems are presented. In contrast to [20] where the GHJB equation was employed for solving the robust controller for uncertain DT afﬁne nonlinear systems, there are two differences: 1) a kind of simpliﬁed version of GHJB equation, named the simpliﬁed HJB equation in this article, is derived for designing the robust controllers and 2) the robust stabilization of systems with matched uncertainty was investigated in [20], which cannot work for the case of unmatched uncertain systems.",
+        "highlightAnchors": [
+          "that investigated the robust stability of",
+          "where the GHJB equation was employed for solving",
+          "cannot work for the case of unmatched uncertain"
+        ],
+        "highlightKeywords": [
+          "simpliﬁed HJB equation",
+          "matched uncertainty was investigated in [20]",
+          "cannot work for the case of unmatched uncertain systems"
+        ],
+        "image": "evidence/P13/P13-Q14.webp",
+        "fullPageImage": "pages/P13/p04.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P13-Q15",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整写出第 IV 节评判-执行神经网络逼近模型、误差定义、梯度下降权值更新律式 21 至式 29，分步详述自适应交替强化学习算法 1 的双层循环流程与停机判据，并结合注释 5、注释 6 与注释 7 解释交替更新与传统策略迭代和值迭代的区别、执行网克服未来状态不可得性的机理，以及处理执行器非线性约束的扩展方式。",
+      "answer": "双神经网络以固定输入层权值 $v_c, v_a$ 和 $\\tanh$ 激活函数分别构造评判网 $\\hat{V}^i(x_k) = w_{ci}^T(k)\\sigma(v_c^T x_k)$ 与执行网 $\\hat{u}_k^i = w_{ai}^T(k)\\sigma(v_a^T x_k)$；按式 26 至式 29 定义残差 $e_{ci}(k)$ 与 $e_{ai}(k)$ 并实施梯度下降更新 $w_{c(i+1)}(k) = w_{ci}(k) - l_c\\sigma_1(k)e_{ci}^T(k)$ 与 $w_{a(i+1)}(k) = w_{ai}(k) - l_a\\sigma(v_a^T x_k)e_{ai}^T(k)$。算法 1 在外层时间步 $k$ 内嵌内层迭代 $i$：内层单步交替更新评判与执行权值直至值函数与控制量增量均不超 $\\varepsilon$，随后将 $\\hat{u}_k$ 输入标称系统式 2 产生新数据，外层当相邻时刻权值变化均不超 $\\varepsilon$ 时收敛输出并部署至不确定系统式 1。注释 5 至 7 分别阐明了交替平衡优势、破解未来状态 $x_{k+1}$ 不可得机理，以及加入非二次效用函数处理死区、间隙与饱和约束的扩展路径。",
+      "explanation": "第一步，写出理想与迭代神经网络结构式 21 至式 25。\n光滑值函数 $V(x_k)$ 与控制策略 $u_k$ 的理想神经网络表示为式 21 和式 22：\n$$V(x_k) = (w_c^*)^T \\sigma(v_c^T x_k) + \\varepsilon_c(x_k), \\qquad u_k = (w_a^*)^T \\sigma(v_a^T x_k) + \\varepsilon_a(x_k)$$\n其中理想输出层权值 $w_c^* \\in \\mathbb{R}^{N_0}$、$w_a^* \\in \\mathbb{R}^{N_1 \\times m}$，输入层至隐含层权值 $v_c \\in \\mathbb{R}^{n \\times N_0}$、$v_a \\in \\mathbb{R}^{n \\times N_1}$ 固定为常值矩阵，激活函数选为 $\\sigma(\\cdot) = \\tanh(\\cdot)$，$\\varepsilon_c(x_k)$ 与 $\\varepsilon_a(x_k)$ 为逼近误差。\n在时间步 $k$ 的第 $i$ 次内部迭代中，评判网络与执行网络输出分别定义为式 23 至式 25：\n$$\\hat{V}^i(x_k) = w_{ci}^T(k)\\sigma(v_c^T x_k), \\qquad \\hat{V}^i(x_{k+1}) = w_{ci}^T(k)\\sigma(v_c^T x_{k+1}), \\qquad \\hat{u}_k^i = w_{ai}^T(k)\\sigma(v_a^T x_k)$$\n\n第二步，写出评判与执行误差及梯度下降权值更新律式 26 至式 29。\n1. 评判网络残差与更新律：依据简化 HJB 方程式 14 定义第 $i$ 步评判逼近误差式 26：\n$$e_{ci}(k) = \\rho^i(x_k) + \\hat{V}^i(x_{k+1}) - \\hat{V}^i(x_k)$$\n其中增广单步代价 $\\rho^i(x_k)$ 与当前估计补偿项 $\\gamma^i(x_k)$ 分别为：\n$$\\rho^i(x_k) = x_k^T Q x_k + (u_k^i)^T u_k^i + \\gamma^i(x_k)$$\n$$\\gamma^i(x_k) = h^T(x_k)h(x_k) + h^T(x_k)h(x_k)\\lambda_{\\max}(D^T(x_k)D(x_k))\\left(1 + \\frac{1}{4}\\lambda_{\\max}\\!\\left((\\nabla^2 \\hat{V}^i(x_{k+1}))^T \\nabla^2 \\hat{V}^i(x_{k+1})\\right)\\right)$$\n定义基函数差分 $\\sigma_1(k) = \\sigma(v_c^T x_k) - \\sigma(v_c^T x_{k+1})$，以学习率 $l_c$ 按式 27 更新评判权值：\n$$w_{c(i+1)}(k) = w_{ci}(k) - l_c \\sigma_1(k) e_{ci}^T(k)$$\n2. 执行网络残差与更新律：结合控制律式 15 与评判网络梯度表达，定义第 $i$ 步执行逼近误差式 29：\n$$e_{ai}(k) = \\hat{u}_k^i - u_k^i = w_{ai}^T(k)\\sigma(v_a^T x_k) + \\frac{1}{2} D^T(x_k)\\left(\\nabla \\sigma(v_c^T x_{k+1})\\right)^T w_{ci}(k)$$\n其中状态 $x_{k+1}$ 是利用上一时间步 $k-1$ 估计的控制量 $\\hat{u}_{k-1}$ 生成的。以学习率 $l_a$ 按式 28 更新执行权值：\n$$w_{a(i+1)}(k) = w_{ai}(k) - l_a \\sigma(v_a^T x_k) e_{ai}^T(k)$$\n评判与执行网络初始权值通常取随机小值，适当增加隐藏层神经元个数并选择合适学习率可以进一步缩小网络逼近误差。\n\n第三步，分步详述算法 1 的完整流程。\n- 步骤 1 初始化：设定外层时间步 $k = 1$ 与内层迭代索引 $i = 0$，给定初始状态 $x_1$ 与 $x_2$。\n- 步骤 2 内层交替迭代循环：固定常值权值 $v_c, v_a$，初始化评判与执行权值 $w_{ci}(k), w_{ai}(k)$ 并设定学习率 $l_c, l_a$；在循环体内依次按式 27 单步更新 $w_{ci}(k)$，再按式 28 单步更新 $w_{ai}(k)$；随后检验内层收敛判据：\n$$|\\hat{V}^{i+1}(x_k) - \\hat{V}^i(x_k)| \\le \\varepsilon \\quad \\text{且} \\quad \\|\\hat{u}_k^{i+1} - \\hat{u}_k^i\\| \\le \\varepsilon, \\qquad \\varepsilon > 0$$\n若同时满足则跳出内层循环，否则令 $i = i + 1$ 继续交替迭代。\n- 步骤 3 标称系统数据生成：记录内层收敛权值 $w_c(k) = w_{ci}(k)$ 与 $w_a(k) = w_{ai}(k)$，计算控制输入 $\\hat{u}_k = w_a^T(k)\\sigma(v_a^T x_k)$ 并施加于标称系统式 2，从而生成下一阶段状态数据 $x_{k+1}$ 与 $x_{k+2}$。\n- 步骤 4 外层收敛检验：判断相邻时间步权值变化是否同时满足：\n$$\\|w_a(k) - w_a(k-1)\\| \\le \\varepsilon \\quad \\text{且} \\quad \\|w_c(k) - w_c(k-1)\\| \\le \\varepsilon$$\n若满足则转入步骤 5，否则令 $k = k + 1$ 返回步骤 2。\n- 步骤 5 输出结果：获得理想权值 $w_c^*, w_a^*$ 的近似值 $w_c(k), w_a(k)$，得到学习后的鲁棒控制策略 $\\hat{u}_k = w_a^T(k)\\sigma(v_a^T x_k)$，最终部署于真实不确定系统式 1。\n\n第四步，结合注释 5、注释 6 与注释 7 解析关键机制与工程扩展。\n1. 注释 5 对比 PI 与 VI：标准策略迭代需要在策略固定时反复求解值函数直至收敛再更新策略，标准值迭代则往往收敛较慢；算法 1 在同一采样时刻 $k$ 对评判与执行权值执行单步交替迭代直至收敛，再把控制动作施加到标称系统生成下一时刻数据，在算法收敛速度与控制更新之间形成良好折中。\n2. 注释 6 破解非因果性：直接实现式 5 或式 15 需要已知下一时刻状态 $x_{k+1}$ 的梯度 $\\nabla V(x_{k+1})$，这在时刻 $k$ 不可得；借助执行网络以当前状态 $x_k$ 直接输出 $\\hat{u}_k$ 彻底消除了在线控制时对未来状态的依赖。\n3. 注释 7 处理执行器约束：实际工业系统中广泛存在死区、间隙、饱和等执行器非线性，可能恶化性能甚至破坏稳定；论文指出可参照文献 14、21、26 在效用函数式 3 中加入非二次控制泛函，从而在同一自适应动态规划框架下处理不确定系统的非线性输入约束。",
+      "keyTakeaway": "算法 1 用内层单步交替迭代逼近简化 HJB 解、用执行网化解未来状态非因果性，并在标称系统上生成数据完成离线或在线训练后再作用于真实不确定系统。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV · NN Updates & Algorithm 1",
+        "verbatimQuote": "The initial weights of critic NN and actor NN are usually set to be random small values that can be adjusted after each training process by the interleaved RL such that these weights can move in the direction of improving performance. Moreover, if properly increasing the number of neurons of the critic NN and the actor NN and choosing appropriate learning rates, then the estimation errors of NNs can be as small as possible [9], [14], [27]. Now, interleaving single-step updates of the weight wci(k) and the weight wai(k) at time step k will be employed, and thus, the following interleaved RL algorithm is developed.",
+        "highlightAnchors": [
+          "The initial weights of critic NN and actor",
+          "estimation errors of NNs can be as small",
+          "interleaving single-step updates of the weight"
+        ],
+        "highlightKeywords": [
+          "random small values",
+          "increasing the number of neurons",
+          "interleaving single-step updates"
+        ],
+        "image": "evidence/P13/P13-Q15.webp",
+        "fullPageImage": "pages/P13/p05.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P13-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整证明论文第 3 页的定理 1：在假设 1 下，针对含匹配不确定性 $\\Delta f(x_k) = g(x_k)d(\\phi(x_k))$ 的离散时间仿射非线性系统式 1，证明当 $\\beta(x_k)$ 取式 7 且存在二阶连续可微正定函数 $V^*(x_k)$ 满足简化 HJB 方程式 8 时，最优控制律式 5 能够保证系统 1 鲁棒稳定，并说明式 9 泰勒截断误差的性质。",
+      "answer": "因为 $h^T h \\ge 0$、$g^T g \\ge 0$ 且 $(\\nabla^2 V^*)^T \\nabla^2 V^* \\ge 0$，故 $\\beta(x_k) \\ge 0$，满足式 8 的 $V^*(x_k)$ 即标称系统最优值函数。沿匹配不确定系统式 1 的轨迹对 $V^*(x_{k+1})$ 在标称下一状态 $f(x_k)+g(x_k)u_k^*$ 处作二阶泰勒展开得式 9，反复应用向量不等式 $a^T b \\le a^T a + \\frac{1}{4}b^T b$ 结合 $u_k^* = -\\frac{1}{2}g^T\\nabla V^*$ 与 $d^T d \\le h^T h$，导出一次项上界 $h^T h + (u_k^*)^T u_k^*$ 式 10 以及二次项上界 $\\beta(x_k) - h^T h$ 式 11；代回式 9 并利用简化 HJB 式 8 消去项后得到 $V^*(x_{k+1}) - V^*(x_k) \\le -x_k^T Q x_k < 0$ 式 12，证明系统 1 对一切匹配不确定性鲁棒稳定。",
+      "explanation": "第一步，验证增广项非负性与最优值函数身份。\n由式 7 可知：\n$$\\beta(x_k) = h^T(x_k)h(x_k) + h^T(x_k)h(x_k)\\lambda_{\\max}\\!\\left(g^T(x_k)g(x_k)\\right)\\left(1 + \\frac{1}{4}\\lambda_{\\max}\\!\\left((\\nabla^2 V^*(x_{k+1}))^T \\nabla^2 V^*(x_{k+1})\\right)\\right)$$\n因为 $h^T(x_k)h(x_k) \\ge 0$，对称半正定矩阵 $g^T(x_k)g(x_k)$ 与 $(\\nabla^2 V^*(x_{k+1}))^T \\nabla^2 V^*(x_{k+1})$ 的最大特征值均非负，所以必然有 $\\beta(x_k) \\ge 0$。将式 8 与常规 HJB 方程式 4 对比，可知满足式 8 的正定函数 $V^*(x_k)$ 正是标称系统式 2 在增广性能指标式 3 下的最优值函数。\n\n第二步，沿匹配不确定系统轨迹执行二阶泰勒级数展开。\n选取 $V^*(x_k)$ 作为不确定系统式 1 的李雅普诺夫候选函数。在控制策略式 5 即 $u_k^* = -\\frac{1}{2}g^T(x_k)\\nabla V^*(x_{k+1}^{\\mathrm{nom}})$ 作用下，匹配不确定系统的下一步状态为 $x_{k+1} = f(x_k) + g(x_k)u_k^* + g(x_k)d(\\phi(x_k))$。以标称工作点 $x_{k+1}^{\\mathrm{nom}} = f(x_k) + g(x_k)u_k^*$ 为中心作二阶泰勒展开，略去三阶及以上高阶余项，得到差分表达式式 9：\n$$V^*(x_{k+1}) - V^*(x_k) = V^*\\!\\left(f(x_k) + g(x_k)u_k^*\\right) - V^*(x_k) + \\left(g(x_k)d(\\phi(x_k))\\right)^T \\nabla V^*\\!\\left(f(x_k) + g(x_k)u_k^*\\right)$$\n$$+ \\left(g(x_k)d(\\phi(x_k))\\right)^T \\nabla^2 V^*\\!\\left(f(x_k) + g(x_k)u_k^*\\right) g(x_k)d(\\phi(x_k))$$\n其中 $\\nabla V^*(x) = \\partial V^* / \\partial x$ 为梯度向量，$\\nabla^2 V^*(x) = [\\partial^2 V^* / \\partial x_{ij}]_{n \\times n}$ 为海森矩阵。\n\n第三步，放缩一次梯度扰动项得式 10。\n对于任意维数匹配的向量 $a, b$，利用文献 3 中的配方法不等式 $a^T b \\le a^T a + \\frac{1}{4}b^T b$，取 $a = d(\\phi(x_k))$、$b = g^T(x_k)\\nabla V^*(f(x_k) + g(x_k)u_k^*)$，并结合上界条件 $d^T(\\phi(x_k))d(\\phi(x_k)) \\le h^T(x_k)h(x_k)$ 与最优控制律式 5：\n$$\\left(g(x_k)d(\\phi(x_k))\\right)^T \\nabla V^*\\!\\left(f(x_k)+g(x_k)u_k^*\\right) \\le d^T(\\phi(x_k))d(\\phi(x_k)) + \\frac{1}{4}\\left(\\nabla V^*\\!\\left(f(x_k)+g(x_k)u_k^*\\right)\\right)^T g(x_k)g^T(x_k)\\nabla V^*\\!\\left(f(x_k)+g(x_k)u_k^*\\right)$$\n$$\\le h^T(x_k)h(x_k) + (u_k^*)^T u_k^*$$\n注意上式中 $\\frac{1}{4}(\\nabla V^*)^T g g^T \\nabla V^* = (-\\frac{1}{2}g^T\\nabla V^*)^T (-\\frac{1}{2}g^T\\nabla V^*) = (u_k^*)^T u_k^*$，这正是控制权重阵 $R$ 选为单位阵的原因。\n\n第四步，放缩二次海森扰动项得式 11。\n同样应用 $a^T b \\le a^T a + \\frac{1}{4}b^T b$，取 $a = g(x_k)d(\\phi(x_k))$、$b = \\nabla^2 V^*(x_{k+1}^{\\mathrm{nom}})g(x_k)d(\\phi(x_k))$，结合瑞利商特征值上界与 $d^T d \\le h^T h$，有：\n$$\\left(g(x_k)d(\\phi(x_k))\\right)^T \\nabla^2 V^*\\!\\left(f(x_k)+g(x_k)u_k^*\\right) g(x_k)d(\\phi(x_k))$$\n$$\\le d^T(\\phi(x_k))g^T(x_k)g(x_k)d(\\phi(x_k)) + \\frac{1}{4} d^T(\\phi(x_k))g^T(x_k)\\left(\\nabla^2 V^*(x_{k+1}^{\\mathrm{nom}})\\right)^T \\nabla^2 V^*(x_{k+1}^{\\mathrm{nom}}) g(x_k)d(\\phi(x_k))$$\n$$\\le \\left(1 + \\frac{1}{4}\\lambda_{\\max}\\!\\left((\\nabla^2 V^*(x_{k+1}^{\\mathrm{nom}}))^T \\nabla^2 V^*(x_{k+1}^{\\mathrm{nom}})\\right)\\right) h^T(x_k)h(x_k)\\lambda_{\\max}\\!\\left(g^T(x_k)g(x_k)\\right)$$\n\n第五步，联立简化 HJB 方程式 8 导出负定差分式 12。\n将式 10 与式 11 代入式 9，并对照式 7 中 $\\beta(x_k)$ 的定义，合并两项放缩结果恰好等于 $\\beta(x_k) + (u_k^*)^T u_k^*$：\n$$V^*(x_{k+1}) - V^*(x_k) \\le V^*\\!\\left(f(x_k)+g(x_k)u_k^*\\right) - V^*(x_k) + \\beta(x_k) + (u_k^*)^T u_k^*$$\n再将简化 HJB 方程式 8 改写为 $V^*(f(x_k)+g(x_k)u_k^*) - V^*(x_k) + \\beta(x_k) + (u_k^*)^T u_k^* = -x_k^T Q x_k$ 代入上式，立得式 12：\n$$V^*(x_{k+1}) - V^*(x_k) \\le -x_k^T Q x_k < 0, \\qquad \\forall x_k \\ne 0$$\n根据离散时间李雅普诺夫稳定性定理，$V^*(x_k)$ 为系统 1 的李雅普诺夫函数，控制策略式 5 保证系统 1 对一切有界匹配不确定性鲁棒稳定。\n\n第六步，说明泰勒截断误差性质。根据注释 2，式 9 忽略的高阶项误差为 $\\varepsilon(\\|g(x_k)d(\\phi(x_k))\\|^2)$，当 $\\|g d\\|$ 较小时属于关于 $\\|g d\\|^2$ 的高阶无穷小；当 $V^*(x_k)$ 为状态 $x_k$ 的二次型函数时，高阶偏导恒零，式 9 与定理 1 结论不带任何截断误差地严格成立。",
+      "keyTakeaway": "定理 1 借助同一不等式 $a^T b \\le a^T a + \\frac{1}{4}b^T b$ 将一次扰动归入 $(u_k^*)^T u_k^* + h^T h$、将二次扰动归入海森特征值项，再经简化 HJB 方程精准抵消全部不确定项。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Theorem 1 Proof",
+        "verbatimQuote": "Proof: From the notation of β(xk), it is not hard to know β(xk) ≥0 since hT (xk)h(xk), gT (xk)g(xk) and (∇2V *(xk))T ∇2V *(xk) are nonnegative. Then, the function V *(xk) satisﬁed with (8) is the optimal value function com- pared with the HJB equation (4) for the optimization problem of nominal system (2). Now, we employ the optimal value function V *(xk) satisﬁed with (8) and make the Taylor series expansion about the oper- ation point xk+1 generated along the trajectory of uncertain system (1) under the control policy (5).",
+        "highlightAnchors": [
+          "it is not hard to know",
+          "is the optimal value function",
+          "make the Taylor series expansion about the"
+        ],
+        "highlightKeywords": [
+          "β(xk) ≥0",
+          "optimal value function",
+          "Taylor series expansion"
+        ],
+        "image": "evidence/P13/P13-Q16.webp",
+        "fullPageImage": "pages/P13/p03.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P13-Q17",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整证明论文第 4 页的定理 2：针对含非匹配不确定性 $\\Delta f(x_k) = D(x_k)d(\\phi(x_k))$ 的系统 1，如何证明标称系统在控制律式 15 下稳定、证明满足简化 HJB 式 14 的 $V(x_k)$ 在初值相等时等于增广代价函数 $J(x_k, u_k)$ 式 17，并进一步证明控制律 $u_k = -\\frac{1}{2}D^T(x_k)\\nabla V(x_{k+1})$ 保证非匹配不确定系统 1 鲁棒稳定，同时解释为何式 15 采用 $D^T(x_k)$ 而不是 $g^T(x_k)$。",
+      "answer": "第一步由式 14 直接得标称系统差分 $V(x_{k+1})-V(x_k) = -x_k^T Q x_k - u_k^T u_k - \\gamma(x_k) < 0$，证实式 15 镇定标称系统，并构造无穷时域代价 $J(x_k,u_k) = \\sum_{i=k}^\\infty [x_i^T Q x_i + u_i^T u_i + \\gamma(x_i)]$，作差得 $V(x_{k+1})-V(x_k) = J(x_{k+1},u_{k+1})-J(x_k,u_k)$，故当 $V(x_0)=J(x_0,u_0)$ 时恒有 $V(x_k)=J(x_k,u_k)$。第二步以 $V(x_k)$ 为李雅普诺夫候选函数沿非匹配不确定系统作二阶泰勒展开，利用 $u_k = -\\frac{1}{2}D^T(x_k)\\nabla V(x_{k+1})$ 使一次非匹配扰动上界恰好包含 $u_k^T u_k$，二次海森扰动上界恰好为 $\\gamma(x_k)-h^T h$，代入式 14 得 $V(x_{k+1})-V(x_k) \\le -x_k^T Q x_k < 0$ 式 20，证毕。采用 $D^T(x_k)$ 正是为了与非匹配扰动通道 $D(x_k)$ 匹配以抵消一阶交叉项。",
+      "explanation": "第一步，证明标称系统镇定性与值函数等价性，对应式 16 至式 19。\n对于标称系统式 2 即 $x_{k+1} = f(x_k) + g(x_k)u_k$，由式 13 显然有 $\\gamma(x_k) \\ge 0$。将简化 HJB 方程式 14 移项得式 16：\n$$V(x_{k+1}) - V(x_k) = -x_k^T Q x_k - u_k^T u_k - \\gamma(x_k) < 0, \\qquad \\forall x_k \\ne 0$$\n因为 $V(x_k)$ 正定且沿标称轨迹严格递减，控制策略式 15 即 $u_k = -\\frac{1}{2}D^T(x_k)\\nabla V(x_{k+1})$ 是标称系统式 2 的镇定控制律。在该镇定控制律与 $\\gamma(x_k) \\ge 0$ 下，定义无穷时域代价函数式 17：\n$$J(x_k, u_k) = \\sum_{i=k}^\\infty \\left(x_i^T Q x_i + u_i^T u_i + \\gamma(x_i)\\right)$$\n计算相邻时刻代价函数之差得式 18：\n$$J(x_{k+1}, u_{k+1}) - J(x_k, u_k) = -x_k^T Q x_k - u_k^T u_k - \\gamma(x_k)$$\n将式 16 减去式 18 得式 19：\n$$V(x_{k+1}) - V(x_k) = J(x_{k+1}, u_{k+1}) - J(x_k, u_k)$$\n沿时间步递推可知，只要初始时刻满足 $V(x_0) = J(x_0, u_0)$，则对一切 $k \\ge 0$ 恒有 $V(x_k) = J(x_k, u_k)$，从而确认简化 HJB 方程式 14 的解即对应增广代价的值函数。\n\n第二步，证明非匹配不确定系统式 1 的鲁棒稳定性，对应式 20。\n选取式 14 的正定二阶连续可微解 $V(x_k)$ 作为不确定系统式 1 的李雅普诺夫候选函数。沿非匹配不确定系统轨迹 $x_{k+1} = f(x_k) + g(x_k)u_k + D(x_k)d(\\phi(x_k))$，记标称下一步状态 $w_{k+1} = f(x_k) + g(x_k)u_k$，在 $w_{k+1}$ 处作二阶泰勒展开：\n$$V(x_{k+1}) - V(x_k) = V(w_{k+1}) - V(x_k) + \\left(D(x_k)d(\\phi(x_k))\\right)^T \\nabla V(w_{k+1}) + \\left(D(x_k)d(\\phi(x_k))\\right)^T \\nabla^2 V(w_{k+1}) D(x_k)d(\\phi(x_k))$$\n1. 放缩一次扰动项：对 $a = d(\\phi(x_k))$ 与 $b = D^T(x_k)\\nabla V(w_{k+1})$ 应用不等式 $a^T b \\le a^T a + \\frac{1}{4}b^T b$，并代入控制律式 15 关系 $-\\frac{1}{2}D^T(x_k)\\nabla V(w_{k+1}) = u_k$ 及不确定上界 $d^T d \\le h^T h$：\n$$\\left(D(x_k)d(\\phi(x_k))\\right)^T \\nabla V(w_{k+1}) \\le d^T(\\phi(x_k))d(\\phi(x_k)) + \\frac{1}{4}\\left(\\nabla V(w_{k+1})\\right)^T D(x_k)D^T(x_k)\\nabla V(w_{k+1}) \\le h^T(x_k)h(x_k) + u_k^T u_k$$\n2. 放缩二次海森项：对 $a = D(x_k)d(\\phi(x_k))$ 与 $b = \\nabla^2 V(w_{k+1})D(x_k)d(\\phi(x_k))$ 再次应用 $a^T b \\le a^T a + \\frac{1}{4}b^T b$，得：\n$$\\left(D(x_k)d(\\phi(x_k))\\right)^T \\nabla^2 V(w_{k+1}) D(x_k)d(\\phi(x_k)) \\le d^T D^T D d + \\frac{1}{4}d^T D^T (\\nabla^2 V(w_{k+1}))^T \\nabla^2 V(w_{k+1}) D d$$\n$$\\le h^T(x_k)h(x_k)\\lambda_{\\max}(D^T(x_k)D(x_k))\\left(1 + \\frac{1}{4}\\lambda_{\\max}\\!\\left((\\nabla^2 V(w_{k+1}))^T \\nabla^2 V(w_{k+1})\\right)\\right) = \\gamma(x_k) - h^T(x_k)h(x_k)$$\n3. 合并并代入简化 HJB 式 14：将上述两个上界代回泰勒展开式，其中 $+h^T h$ 与 $-h^T h$ 抵消，即得式 20：\n$$V(x_{k+1}) - V(x_k) \\le V\\!\\left(f(x_k) + g(x_k)u_k\\right) - V(x_k) + \\gamma(x_k) + u_k^T u_k = -x_k^T Q x_k < 0, \\qquad \\forall x_k \\ne 0$$\n由此证明对上界范围内一切可能的非匹配不确定性实现，系统 1 均保持鲁棒稳定。\n\n第三步，解析式 15 采用 $D^T(x_k)$ 而不是 $g^T(x_k)$ 的结构原因。\n在非匹配不确定系统中，一阶泰勒扰动项为 $d^T D^T(x_k) \\nabla V(w_{k+1})$，经配方法放缩后产生二次型 $\\frac{1}{4}(\\nabla V)^T D(x_k)D^T(x_k)\\nabla V$。若控制律仍取 $-\\frac{1}{2}g^T(x_k)\\nabla V$，则简化 HJB 式 14 中的控制惩罚项 $u_k^T u_k = \\frac{1}{4}(\\nabla V)^T g g^T \\nabla V$ 与 $\\frac{1}{4}(\\nabla V)^T D D^T \\nabla V$ 无法相消。通过将控制律直接构造为 $u_k = -\\frac{1}{2}D^T(x_k)\\nabla V(x_{k+1})$，使式 14 中的 $u_k^T u_k$ 恰好等于 $\\frac{1}{4}(\\nabla V)^T D D^T \\nabla V$，同时利用式 16 保证该策略仍然镇定标称系统式 2，从而在一步代数消元中同步处理了非匹配扰动的一阶项。",
+      "keyTakeaway": "定理 2 的精巧之处在于将控制律显式改写为 $u_k = -\\frac{1}{2}D^T(x_k)\\nabla V(x_{k+1})$，并以式 16 至式 19 第一步确认该控制律满足值函数等价与标称镇定，再实现非匹配扰动的精准抵消。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III · Theorem 2 Proof",
+        "verbatimQuote": "The function V (xk) derived from (14) is considered as a Lyapunov functional candidate and we make the Taylor series expansion along the trajectory of system (1) at the operation point xk+1 similar to steps (9)–(11) in the proof of Theorem 1. Moreover, due to −(1/2)DT (x)∇V(xk+1) = uk, one has V (xk+1) −V(xk) ≤V ( f (xk) + g(xk)uk) −V (xk) + γ (xk) + (uk)T uk = −xT k Qxk < 0 (20) which indicates that system (1) is stable for all possible real- ization of uncertainty limited within the bound.",
+        "highlightAnchors": [
+          "considered as a Lyapunov functional candidate and we",
+          "make the Taylor series expansion along the trajectory",
+          "uncertainty limited within the bound"
+        ],
+        "highlightKeywords": [
+          "Lyapunov functional candidate",
+          "−(1/2)DT (x)∇V(xk+1) = uk",
+          "uncertainty limited within the bound"
+        ],
+        "image": "evidence/P13/P13-Q17.webp",
+        "fullPageImage": "pages/P13/p04.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P13-Q18",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "完整证明论文第 6 页的定理 3：引入迭代真实值函数与控制策略的神经网络精确表示式 30 与式 31，在假设 2 下构造三项三角不等式分解，逐步推导评判权值估计误差上界 $\\|w_c(k) - w_c^*\\| \\le \\lambda_w$ 与执行策略逼近误差上界 $\\|\\hat{u}_k - u_k\\| \\le \\lambda_u$，给出 $\\lambda_w$ 与 $\\lambda_u$ 的显式构成并说明各组成项的来源。",
+      "answer": "基于精确迭代表示 $V^i(x_k) = (w_{ci}^*(k))^T\\sigma(v_c^T x_k) + \\varepsilon_{ci}(x_k)$ 与 $u_k^i = (w_{ai}^*(k))^T\\sigma(v_a^T x_k) + \\varepsilon_{ai}(x_k)$，将总评判权值误差拆分为 $\\|w_c(k)-w_{ci}(k)\\| + \\|w_{ci}(k)-w_{ci}^*(k)\\| + \\|w_{ci}^*(k)-w_c^*\\|$，其中第一项不超 $\\varepsilon_w$、第三项不超 $\\tilde{\\varepsilon}_c$、第二项由残差关系式 34 得不超 $\\tilde{\\varepsilon}_w = \\|\\varepsilon_{ci}(x_k)/\\sigma_1(k)\\|$，合得 $\\lambda_w = \\varepsilon_w + \\tilde{\\varepsilon}_w + \\tilde{\\varepsilon}_c$。同理将策略总误差拆分为 $\\|\\hat{u}_k - \\hat{u}_k^i\\| + \\|\\hat{u}_k^i - u_k^i\\| + \\|u_k^i - u_k\\|$，三项分别受 $\\varepsilon_u$、$\\|\\varepsilon_{ai}(x_k)\\|$ 与 $\\tilde{\\varepsilon}_a$ 约束，合得 $\\lambda_u = \\varepsilon_u + \\|\\varepsilon_{ai}(x_k)\\| + \\tilde{\\varepsilon}_a$。",
+      "explanation": "第一步，建立第 $i$ 次迭代真实值函数与真实控制策略的神经网络精确表达式，对应式 30 与式 31。\n记第 $i$ 次迭代对应的真实值函数 $V^i(x_k)$ 与真实策略 $u_k^i$ 的理想神经网络表示分别为：\n$$V^i(x_k) = \\left(w_{ci}^*(k)\\right)^T \\sigma(v_c^T x_k) + \\varepsilon_{ci}(x_k)$$\n$$u_k^i = \\left(w_{ai}^*(k)\\right)^T \\sigma(v_a^T x_k) + \\varepsilon_{ai}(x_k)$$\n其中 $w_{ci}^*(k)$ 与 $w_{ai}^*(k)$ 为第 $i$ 步对应的理想权值向量，$\\varepsilon_{ci}(x_k)$ 与 $\\varepsilon_{ai}(x_k)$ 为该步的神经网络重构误差。由假设 2，在紧集 $\\Omega \\subset \\mathbb{R}^n$ 上，$\\sigma(v_c^T x_k)$、$\\varepsilon_a(x_k)$、$\\varepsilon_c(x_k)$、$\\varepsilon_{ci}(x_k)$、$\\varepsilon_{ai}(x_k)$、$\\nabla V(x_k)$ 与 $\\nabla^2 V(x_k)$ 全部有界。\n\n第二步，引用交替与迭代逼近的既有收敛界。\n1. 当内层迭代索引 $i$ 充分大时，依据文献 23 与文献 24 的收敛分析方法，算法 1 输出权值与第 $i$ 步权值、输出策略与第 $i$ 步策略之间存在正常数 $\\varepsilon_w > 0$ 和 $\\varepsilon_u > 0$ 满足：\n$$\\|w_c(k) - w_{ci}(k)\\| \\le \\varepsilon_w, \\qquad \\|\\hat{u}_k - \\hat{u}_k^i\\| \\le \\varepsilon_u$$\n2. 当隐藏层神经元个数 $N_0, N_1$ 足够大且选取合适学习率并令迭代索引 $i$ 充分大时，依据文献 11 与文献 13 的策略迭代类 ADP 收敛结果，存在较小的正常数 $\\tilde{\\varepsilon}_c > 0$ 与 $\\tilde{\\varepsilon}_a > 0$ 满足：\n$$\\|w_{ci}^*(k) - w_c^*\\| \\le \\tilde{\\varepsilon}_c, \\qquad \\|u_k^i - u_k\\| \\le \\tilde{\\varepsilon}_a$$\n\n第三步，推导评判权值总误差上界 $\\lambda_w$，对应式 33 至式 36。\n采用加减中间量 $w_{ci}(k)$ 与 $w_{ci}^*(k)$ 的三项三角不等式分解，写出式 33：\n$$\\|w_c(k) - w_c^*\\| = \\|w_c(k) - w_{ci}(k) + w_{ci}(k) - w_{ci}^*(k) + w_{ci}^*(k) - w_c^*\\|$$\n$$\\le \\|w_c(k) - w_{ci}(k)\\| + \\|w_{ci}(k) - w_{ci}^*(k)\\| + \\|w_{ci}^*(k) - w_c^*\\|$$\n为估计中间项 $\\|w_{ci}(k) - w_{ci}^*(k)\\|$，联合评判网络输出式 23 与式 24、贝尔曼残差式 26 以及精确迭代表示式 30，当内层迭代收敛使残差归零、近似值函数与精确迭代值函数对齐时，得到关系式 34：\n$$\\left(w_{ci}(k) - w_{ci}^*(k)\\right)^T \\left(\\sigma(v_c^T x_k) - \\sigma(v_c^T x_{k+1})\\right) = \\varepsilon_{ci}(x_k)$$\n记 $\\sigma_1(k) = \\sigma(v_c^T x_k) - \\sigma(v_c^T x_{k+1})$，从而导出中间项上界式 35：\n$$\\|w_{ci}(k) - w_{ci}^*(k)\\| \\le \\tilde{\\varepsilon}_w, \\qquad \\tilde{\\varepsilon}_w = \\left\\|\\frac{\\varepsilon_{ci}(x_k)}{\\sigma_1(k)}\\right\\|$$\n在假设 2 下 $\\varepsilon_{ci}(x_k)$ 与 $\\sigma_1(k)$ 均有界且非退化，将三项上界代回式 33，令 $\\lambda_w = \\varepsilon_w + \\tilde{\\varepsilon}_w + \\tilde{\\varepsilon}_c > 0$，即证得评判权值误差有界：\n$$\\|w_c(k) - w_c^*\\| \\le \\lambda_w$$\n\n第四步，推导执行策略总误差上界 $\\lambda_u$，对应式 37 至式 38。\n类似地，引入中间量 $\\hat{u}_k^i$ 与 $u_k^i$ 对 $\\|\\hat{u}_k - u_k\\|$ 进行三项三角不等式分解，写出式 37：\n$$\\|\\hat{u}_k - u_k\\| = \\|\\hat{u}_k - \\hat{u}_k^i + \\hat{u}_k^i - u_k^i + u_k^i - u_k\\| \\le \\|\\hat{u}_k - \\hat{u}_k^i\\| + \\|\\hat{u}_k^i - u_k^i\\| + \\|u_k^i - u_k\\|$$\n由执行网络输出式 25 与精确迭代策略式 31 相减并结合权值收敛关系，中间项满足 $\\|\\hat{u}_k^i - u_k^i\\| \\le \\|\\varepsilon_{ai}(x_k)\\|$。结合第一步与第二步中第一项 $\\|\\hat{u}_k - \\hat{u}_k^i\\| \\le \\varepsilon_u$ 以及第三项 $\\|u_k^i - u_k\\| \\le \\tilde{\\varepsilon}_a$，令：\n$$\\lambda_u = \\varepsilon_u + \\|\\varepsilon_{ai}(x_k)\\| + \\tilde{\\varepsilon}_a > 0$$\n即证得式 38：\n$$\\|\\hat{u}_k - u_k\\| \\le \\lambda_u$$\n\n第五步，总结误差界物理含义。定理 3 说明算法 1 在迭代步数 $i$ 与时间步 $k$ 充分大时能够得到有界逼近权值 $w_c(k)$ 与近似鲁棒控制策略 $\\hat{u}_k$；其中策略误差上界 $\\lambda_u$ 由内层截断误差 $\\varepsilon_u$、神经网络单步重构误差 $\\|\\varepsilon_{ai}(x_k)\\|$ 和迭代理想偏差 $\\tilde{\\varepsilon}_a$ 共同构成，取决于评判与执行神经网络的神经元数量、学习率及初始权值选择，并为定理 4 证明闭环 UUB 稳定提供核心前提。",
+      "keyTakeaway": "定理 3 采用“最终值减迭代估计、迭代估计减迭代真值、迭代真值减全局真值”的三段分解法，把算法截断误差、神经网络重构误差与迭代逼近误差统一整合进 $\\lambda_w$ 与 $\\lambda_u$。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section V · Theorem 3 Statement & Proof",
+        "verbatimQuote": "Theorem 3: For system (2), the weight wci(k) is updated in terms of (27) and the approximate control policy ˆui k is obtained by (25) in Algorithm 1. Then, when i and k are large enough, there exist λw > 0 and λu > 0 satisfying wc(k) −w∗ c ≤λw and ∥ˆuk −uk∥≤λu. (32) Proof: Using the similar way as in [23] and [24], one can prove that there exist εw > 0 and εu > 0 such that ∥wc(k) − wci(k)∥≤εw and ∥ˆuk −ˆui k∥≤εu, if the iteration index i is large enough.",
+        "highlightAnchors": [
+          "and the approximate control policy",
+          "when i and k are large enough",
+          "if the iteration index i is large enough"
+        ],
+        "highlightKeywords": [
+          "when i and k are large enough",
+          "wc(k) −w∗ c ≤λw",
+          "∥ˆuk −uk∥≤λu"
+        ],
+        "image": "evidence/P13/P13-Q18.webp",
+        "fullPageImage": "pages/P13/p06.webp",
+        "highlightLines": 21
+      }
+    },
+    {
+      "id": "P13-Q19",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "完整证明论文第 7 页的定理 4：在算法 1 学得的近似鲁棒控制策略 $\\hat{u}_k$ 作用下，选取简化 HJB 方程式 14 的解 $V(x_k)$ 为李雅普诺夫候选函数，写出闭环动力学式 39，引入策略误差 $\\hat{\\varepsilon}_u = \\hat{u}_k - u_k$ 进行二阶泰勒展开式 41，详细推导不确定项放缩式 42 至式 43、交叉海森项解耦式 45 以及残差统一上界 $\\kappa$ 式 46，最终导出差分判据式 47 并确定系统状态的一致最终有界半径。",
+      "answer": "将闭环系统写成 $x_{k+1} = w_{k+1} + g(x_k)\\hat{\\varepsilon}_u + \\Delta f(x_k)$，其中 $w_{k+1}=f(x_k)+g(x_k)u_k$ 且 $\\|\\hat{\\varepsilon}_u\\| \\le \\lambda_u$。沿该轨迹对 $V(x_{k+1})-V(x_k)$ 在 $w_{k+1}$ 处作二阶泰勒展开得式 41，利用纯不确定项放缩式 42 至式 43 及简化 HJB 式 14 消去标称与纯扰动项后得式 44，再将交叉海森项 $2(g\\hat{\\varepsilon}_u)^T\\nabla^2 V(w_{k+1})\\Delta f$ 解耦为式 45。依据假设 1、假设 2 与 $D(x_k)$ 有界性，紧集 $\\Omega$ 上存在正常数 $\\kappa$ 约束全部逼近残差式 46，从而得到 $V(x_{k+1})-V(x_k) \\le -(\\lambda_{\\min}(Q)\\|x_k\\|^2 - \\kappa)$ 式 47；当 $\\|x_k\\| > \\sqrt{\\kappa/\\lambda_{\\min}(Q)}$ 时李雅普诺夫函数严格递减，证明闭环系统状态一致最终有界且最终有界半径为 $\\sqrt{\\kappa/\\lambda_{\\min}(Q)}$。",
+      "explanation": "第一步，建立近似控制策略下的不确定闭环动力学并选取李雅普诺夫候选函数，对应式 39 至式 40。\n将算法 1 学习得到的控制策略 $\\hat{u}_k$ 施加至不确定系统式 1，得到闭环系统动力学式 39：\n$$x_{k+1} = f(x_k) + g(x_k)\\hat{u}_k + \\Delta f(x_k)$$\n选取简化 HJB 方程式 14 的正定二阶连续可微解 $V(x_k)$ 作为李雅普诺夫候选函数，其沿闭环轨迹式 39 的一阶前向差分为式 40：\n$$V(x_{k+1}) - V(x_k) = V\\!\\left(f(x_k) + g(x_k)\\hat{u}_k + \\Delta f(x_k)\\right) - V(x_k)$$\n\n第二步，引入控制逼近误差并作二阶泰勒展开，对应式 41。\n由定理 3 的结论式 38，定义控制策略逼近误差 $\\hat{\\varepsilon}_u = \\hat{u}_k - u_k$，满足 $\\|\\hat{\\varepsilon}_u\\| \\le \\lambda_u$，于是 $\\hat{u}_k = u_k + \\hat{\\varepsilon}_u$。记理想标称下一步状态为 $w_{k+1} = f(x_k) + g(x_k)u_k$，则闭环下一步状态可写为 $w_{k+1} + g(x_k)\\hat{\\varepsilon}_u + \\Delta f(x_k)$。以 $w_{k+1}$ 为展开点对 $V(x_{k+1})$ 作二阶泰勒展开，得式 41：\n$$V(x_{k+1}) - V(x_k) = V(w_{k+1}) - V(x_k) + \\left(g(x_k)\\hat{\\varepsilon}_u + \\Delta f(x_k)\\right)^T \\nabla V(w_{k+1})$$\n$$+ \\left(g(x_k)\\hat{\\varepsilon}_u + \\Delta f(x_k)\\right)^T \\nabla^2 V(w_{k+1}) \\left(g(x_k)\\hat{\\varepsilon}_u + \\Delta f(x_k)\\right)$$\n将右侧一次项与二次型按 $g(x_k)\\hat{\\varepsilon}_u$ 与 $\\Delta f(x_k)$ 展开，其中海森矩阵 $\\nabla^2 V(w_{k+1})$ 对称，共拆出六项：纯不确定项 $\\Delta f^T \\nabla V(w_{k+1})$ 与 $\\Delta f^T \\nabla^2 V(w_{k+1})\\Delta f$，纯策略误差项 $(g\\hat{\\varepsilon}_u)^T \\nabla V(w_{k+1})$ 与 $(g\\hat{\\varepsilon}_u)^T \\nabla^2 V(w_{k+1}) g\\hat{\\varepsilon}_u$，以及交叉耦合项 $2(g\\hat{\\varepsilon}_u)^T \\nabla^2 V(w_{k+1})\\Delta f$。\n\n第三步，放缩纯不确定项并利用简化 HJB 方程消元，对应式 42 至式 44。\n沿用定理 1 与定理 2 的放缩方式式 10 和式 11，结合 $u_k = -\\frac{1}{2}D^T(x_k)\\nabla V(w_{k+1})$ 与 $d^T d \\le h^T h$，两项纯不确定扰动分别满足式 42 与式 43：\n$$\\Delta f^T(x_k) \\nabla V(w_{k+1}) \\le h^T(x_k)h(x_k) + u_k^T u_k$$\n$$\\Delta f^T(x_k) \\nabla^2 V(w_{k+1}) \\Delta f(x_k) \\le \\gamma(x_k) - h^T(x_k)h(x_k)$$\n将式 42 与式 43 相加，得到两项纯不确定扰动之和不超过 $\\gamma(x_k) + u_k^T u_k$。将其代回式 41 并应用简化 HJB 方程式 14 即 $V(w_{k+1}) - V(x_k) + \\gamma(x_k) + u_k^T u_k = -x_k^T Q x_k$，整理得到式 44：\n$$V(x_{k+1}) - V(x_k) \\le -x_k^T Q x_k + (g(x_k)\\hat{\\varepsilon}_u)^T \\nabla V(w_{k+1}) + (g(x_k)\\hat{\\varepsilon}_u)^T \\nabla^2 V(w_{k+1}) g(x_k)\\hat{\\varepsilon}_u + 2(g(x_k)\\hat{\\varepsilon}_u)^T \\nabla^2 V(w_{k+1}) \\Delta f(x_k)$$\n\n第四步，解耦交叉海森项并构造残差统一上界 $\\kappa$，对应式 45 至式 46。\n对式 44 末项的交叉耦合项应用向量杨氏不等式 $2a^T b \\le a^T a + b^T b$，取 $a = \\Delta f(x_k) = D(x_k)d(\\phi(x_k))$ 与 $b = (\\nabla^2 V(w_{k+1}))^T g(x_k)\\hat{\\varepsilon}_u$，再利用 $\\Delta f^T \\Delta f = d^T D^T D d \\le h^T h \\lambda_{\\max}(D^T D)$ 及二次型特征值界，得到式 45：\n$$2(g(x_k)\\hat{\\varepsilon}_u)^T \\nabla^2 V(w_{k+1}) \\Delta f(x_k) \\le h^T(x_k)h(x_k)\\lambda_{\\max}\\!\\left(D^T(x_k)D(x_k)\\right) + \\|g(x_k)\\hat{\\varepsilon}_u\\|^2 \\lambda_{\\max}\\!\\left(\\nabla^2 V(w_{k+1})(\\nabla^2 V(w_{k+1}))^T\\right)$$\n由假设 1 知 $g(x_k)$ 有界，由建模条件知 $D(x_k)$ 与紧集上的 $h(x_k)$ 有界，由定理 3 知 $\\|\\hat{\\varepsilon}_u\\| \\le \\lambda_u$ 有界，由假设 2 知 $\\nabla V(w_{k+1})$ 与 $\\nabla^2 V(w_{k+1})$ 在紧集 $\\Omega$ 上有界。因此式 44 与式 45 合并后的全部非负定残差项之和在紧集 $\\Omega$ 上必然存在正有界常数 $\\kappa > 0$ 满足式 46：\n$$h^T(x_k)h(x_k)\\lambda_{\\max}\\!\\left(D^T(x_k)D(x_k)\\right) + \\|g(x_k)\\hat{\\varepsilon}_u\\|^2 \\lambda_{\\max}\\!\\left(\\nabla^2 V(w_{k+1})(\\nabla^2 V(w_{k+1}))^T\\right)$$\n$$+ (g(x_k)\\hat{\\varepsilon}_u)^T \\nabla V(w_{k+1}) + (g(x_k)\\hat{\\varepsilon}_u)^T \\nabla^2 V(w_{k+1}) g(x_k)\\hat{\\varepsilon}_u \\le \\kappa$$\n\n第五步，导出 UUB 判据与最终有界半径，对应式 47。\n将式 45 与式 46 代入式 44，并利用正定矩阵 $Q$ 的最小特征值下界 $x_k^T Q x_k \\ge \\lambda_{\\min}(Q)\\|x_k\\|^2$，得到式 47：\n$$V(x_{k+1}) - V(x_k) \\le -x_k^T Q x_k + \\kappa \\le -\\left(\\lambda_{\\min}(Q)\\|x_k\\|^2 - \\kappa\\right)$$\n由此可见，只要闭环状态满足：\n$$\\|x_k\\| > \\sqrt{\\frac{\\kappa}{\\lambda_{\\min}(Q)}}$$\n必有 $V(x_{k+1}) - V(x_k) < 0$，李雅普诺夫函数严格递减，状态轨迹向原点邻域收缩。因此根据定义 2，在算法 1 所学近似控制策略 $\\hat{u}_k$ 作用下，不确定闭环系统式 1 的状态轨迹是一致最终有界的，最终有界球半径由 $\\sqrt{\\kappa / \\lambda_{\\min}(Q)}$ 给出；增大权重阵 $Q$ 的最小特征值或缩小策略逼近误差 $\\lambda_u$ 均可缩小最终稳态误差区域。",
+      "keyTakeaway": "定理 4 把策略误差 $\\hat{\\varepsilon}_u$ 与未知不确定性 $\\Delta f$ 的交叉耦合通过一次二次解耦转化为紧集上的常值残差界 $\\kappa$，从而将渐近稳定条件严格推广为半径 $\\sqrt{\\kappa/\\lambda_{\\min}(Q)}$ 的 UUB 稳定条件。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section V · Theorem 4 Proof",
+        "verbatimQuote": "Due to Assumptions 1 and 2 and the boundedness of D(xk), the following form must be bounded on the compact set . Thus, there must exist a positive number κ satisfying hT (x)h(x)λmax(DT (xk)D(xk)) + ∥g(xk)ˆεu∥2λmax(∇2V (wk+1)(∇2V(wk+1))T ) + (g(xk)ˆεu)T ∇V (wk+1) + (g(xk)ˆεu)T ∇V 2(wk+1)g(xk)ˆεu ≤κ (46) and then, one has V (xk+1) −V(xk) ≤−xT k Qxk + κ ≤−(λmin(Q)∥xk∥2 −κ). (47) Thus, if ∥xk∥> (κ/(λmin(Q)))1/2, then V (xk+1)−V(xk) < 0. This shows that the control policy ˆuk learned by Algorithm 1 can guarantee the trajectory of system (1) to be UUB.",
+        "highlightAnchors": [
+          "Due to Assumptions 1 and 2 and the",
+          "there must exist a positive number",
+          "and then, one has"
+        ],
+        "highlightKeywords": [
+          "Assumptions 1 and 2",
+          "positive number κ",
+          "trajectory of system (1) to be UUB"
+        ],
+        "image": "evidence/P13/P13-Q19.webp",
+        "fullPageImage": "pages/P13/p07.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P13-Q20",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "全面汇总论文第 VI 节三组仿真算例的被控对象数学模型、不确定性类型与上界设定、神经网络拓扑与训练超参数、初始条件以及测试工况，并分析图 2 至图 7 分别验证了算法 1 的哪些性能特征。",
+      "answer": "第 VI 节通过三组递进算例全面验证算法 1：算例 1 为经 $\\Delta t = 0.1\\ \\mathrm{s}$ 离散化的扭摆系统匹配不确定模型式 48 至式 49，采用 2-8-1 评判网与 2-2-1 执行网、$l_c=0.1, l_a=0.3$，在 $p=10$ 下图 2 与图 3 验证权值收敛与状态镇定；算例 2 为含分段及高频正负交替参数 $p=(-1)^k 10$ 的匹配不确定非线性系统式 50，沿用相同网络与学习率，图 4 与图 5 验证强时变不确定性下的鲁棒镇定；算例 3 为非匹配通道 $D(x_k)=[1, x_1^2(k)]^T \\ne g(x_k)=[0,1]^T$ 的非线性系统式 51，将评判网增至 3-10-1 并调整学习率 $l_c=0.5, l_a=0.1$，在时变 $p \\in [-0.5, 0.5]$ 下图 6 与图 7 验证非匹配鲁棒控制有效性；三组算例均采用 $e_k = 0.2\\operatorname{rand}(1,1)$ 满足 PE 条件。",
+      "explanation": "第一步，详述算例 1 物理扭摆系统与匹配不确定性验证，对应第 7 页至第 8 页式 48 至式 49 与图 2、图 3。\n1. 连续时间物理方程与参数：扭摆系统动力学式 48 为\n$$\\frac{\\mathrm{d}\\theta}{\\mathrm{d}t} = \\omega, \\qquad J\\frac{\\mathrm{d}\\omega}{\\mathrm{d}t} = u - M g l \\sin\\theta - f_d \\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$$\n状态为转角 $\\theta$ 与角速度 $\\omega$，物理参数取为转动惯量 $J = \\frac{4}{3} M l^2$、摆杆质量 $M = \\frac{1}{3}\\ \\mathrm{kg}$、摆杆长度 $l = \\frac{2}{3}\\ \\mathrm{m}$、阻尼系数 $f_d = 2$、重力加速度 $g = 9.8\\ \\mathrm{m/s^2}$。\n2. 离散模型与匹配不确定性：采用欧拉法与梯形法按采样周期 $\\Delta t = 0.1\\ \\mathrm{s}$ 离散化后并计入输入扰动与量测误差，得式 49：\n$$x_{k+1} = \\begin{bmatrix} x_1(k) + 0.1 x_2(k) \\\\ -0.49\\sin(x_1(k)) + 0.98 x_2(k) \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ 0.1 \\end{bmatrix}\\left(u_k + p\\sin(x_1(k))x_2(k)\\right)$$\n其中未知有界参数 $p \\in [-10, 10]$，匹配不确定项 $d(\\phi(x_k)) = p\\sin(x_1(k))x_2(k)$，上界取 $h^T(x_k)h(x_k) = 10^2 x_k^T x_k$。\n3. 网络参数与结果：评判网络结构 2-8-1，执行网络结构 2-2-1；权重阵 $Q = \\operatorname{diag}(1,1)$；激活函数 $\\sigma(\\cdot) = \\tanh(\\cdot)$；学习率 $l_c = 0.1, l_a = 0.3$；输入层权值 $v_c$ 固定为第 8 页底部所给 $2 \\times 8$ 矩阵、执行网输入层取单位向量；初始输出权值给定为 $w_c^T = [0.1703, -0.1050, -1.1158, -0.3483, 0.0425, 0.0429, 0.0292, -0.1289]$ 与 $w_a^T = [-0.4140, -0.1992]$；探测噪声 $e_k = 0.2\\operatorname{rand}(1,1)$ 满足 PE 条件。测试时取极端值 $p = 10$ 与初值 $x_0 = [0.3, -0.3]^T$，图 2 表明评判与执行权值快速收敛至稳态，图 3 表明状态轨线在学习策略下平稳稳定。\n\n第二步，详述算例 2 强时变与正负交替匹配不确定性验证，对应第 8 页至第 9 页式 50 与图 4、图 5。\n1. 系统模型式 50：\n$$\\begin{bmatrix} x_1(k+1) \\\\ x_2(k+1) \\end{bmatrix} = \\begin{bmatrix} -0.5 x_1(k) + 0.2 x_2(k) \\\\ \\sin(x_1(k)) + 0.3 x_2(k) \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ 0.1 \\end{bmatrix}\\left(u_k + p\\sin^2(x_1(k))x_2(k)\\right)$$\n其中 $p \\in [-10, 10]$，$d(\\phi(x_k)) = p\\sin^2(x_1(k))x_2(k)$，上界同样为 $h^T(x_k)h(x_k) = 10^2 x_k^T x_k$。\n2. 网络参数与时变工况：评判网 2-8-1、执行网 2-2-1、$Q = \\operatorname{diag}(1,1)$、$\\sigma(\\cdot) = \\tanh(\\cdot)$、$l_c = 0.1, l_a = 0.3$、探测噪声 $e_k = 0.2\\operatorname{rand}(1,1)$、固定 $v_c$ 见第 9 页底部，初始权值 $w_c^T = [-0.0675, -0.2452, -0.3355, -0.4031, -0.5023, -0.1985, -0.1247, 0.2559]$ 与 $w_a^T = [0.0605, -0.1115]$。测试阶段构造分段与高频变号不确定参数：$k \\in [0, 20]$ 时 $p = 5$，$k \\in [21, 40]$ 时 $p = (-1)^k \\cdot 10$，其余时刻 $p = 5$，初始状态 $x_0 = [0.3, -0.3]^T$。图 4 显示两网络权值良好收敛，图 5 证实即便不确定参数剧烈跳变与正负振荡，所学习控制策略依然稳定系统。\n\n第三步，详述算例 3 非匹配不确定系统验证，对应第 8 页至第 10 页式 51 与图 6、图 7。\n1. 系统模型式 51 与非匹配结构：\n$$\\begin{bmatrix} x_1(k+1) \\\\ x_2(k+1) \\end{bmatrix} = \\begin{bmatrix} -\\sin(0.5 x_2(k)) \\\\ -\\cos(1.4 x_2(k))\\sin(0.9 x_1(k)) \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} u_k + \\begin{bmatrix} 1 \\\\ (x_1(k))^2 \\end{bmatrix} d(\\phi(x_k))$$\n其中 $D(x_k) = [1, (x_1(k))^2]^T \\ne g(x_k) = [0, 1]^T$，不确定性直接作用于无控制输入的第一状态通道，属于典型非匹配不确定性。未知参数 $p \\in [-0.5, 0.5]$，第 9 页给出 $d(\\phi(x_k)) = p\\sin(x_1(k))\\sin(x_2(k))$ 并满足上界 $d^T(x_k)d(x_k) \\le 0.25\\|x_k\\|^2$。\n2. 网络参数与结果：由于非匹配非线性更复杂，评判网络结构扩展为 3-10-1，执行网络保持 2-2-1；学习率调整为 $l_c = 0.5$ 与 $l_a = 0.1$；探测噪声仍为 $e_k = 0.2\\operatorname{rand}(1,1)$；固定 $v_c$ 见第 10 页顶部，初始权值 $w_c^T = [-0.0413, 0.0596, -0.0892, -0.1391, 0.1073, 0.0304, -0.0068, -0.0472, 0.0308, -0.0907]$ 与 $w_a^T = [-0.0259, -0.0802]$；测试初值取 $x_0 = [-0.5, 1]^T$ 与 $u_0 = -0.05$，并施加时变参数 $p \\in [-0.5, 0.5]$。图 6 验证了评判与执行权值收敛，图 7 验证了非匹配时变不确定性下闭环状态的稳定收敛与控制输入有界性。\n\n第四步，归纳三组仿真设计的递进逻辑：从具备物理背景的定常匹配不确定扭摆系统出发，过渡到强跳变高频正负振荡的匹配不确定系统，再扩展至控制通道无法直接抵消的非匹配时变不确定非线性系统，完整呼应了定理 1 至定理 4 的理论条件与算法 1 的通用性。",
+      "keyTakeaway": "三组仿真由物理匹配定常扰动递进到剧烈跳变匹配扰动与时变非匹配扰动，完整验证了算法 1 的权值收敛性、PE 激励配置规律与 UUB 镇定性能。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section VI · Example 1",
+        "verbatimQuote": "System (48) indeed has matched uncertainty caused by the input disturbance and measurement error represented by p sin(x1(k))x2(k). Observing system (48), one can ﬁnd that d(ϕ(xk) = p sin(x1(k))x2(k) that indicates hT (xk)h(xk) = 102xT (k)x(k). Before implementing Algorithm 1, we set the structures of the critic and actor NNs to be 2-8-1 and 2-2-1, respectively. Choose Q = diag(1, 1) and the NNs activation function σ(·) = tanh(·). Let the learning rates of the critic and action networks, respectively, be 0.1 and 0.3.",
+        "highlightAnchors": [
+          "indeed has matched uncertainty caused by the input",
+          "set the structures of the critic and actor",
+          "learning rates of the critic and action networks"
+        ],
+        "highlightKeywords": [
+          "matched uncertainty",
+          "2-8-1 and 2-2-1",
+          "0.1 and 0.3"
+        ],
+        "image": "evidence/P13/P13-Q20.webp",
+        "fullPageImage": "pages/P13/p07.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P13-Q21",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "综合论文第 VII 节结论以及正文注释 2、注释 7 和第 V 节理论分析，系统总结所提自适应交替强化学习鲁棒控制框架的核心结论，阐明无不确定性线性二次调节器与不确定非线性系统在控制结果性质上的区分，并客观归纳该方案在理论假设、截断误差与工程约束方面的局限与文中明确指出的扩展方向。",
+      "answer": "第 VII 节总结了三方面核心成果：通过融合动态规划、李雅普诺夫理论与泰勒级数展开导出简化 HJB 方程；借助采样步内按迭代索引反复交替更新值函数与控制策略的交替强化学习算法，求解同时适用于未知匹配与非匹配不确定性的鲁棒控制器；明确指出在不考虑不确定性的 LQR 问题中算法学得近似最优控制器，而在不确定离散仿射非线性系统中则提供保证闭环 UUB 稳定的控制器。方案的理论与工程局限包括依赖标称模型 $f, g$ 与不确定通道 $D(x_k)$ 及上界 $h(x_k)$ 已知、二阶泰勒展开截断误差与计算复杂度的权衡、以及 UUB 半径对神经网络结构、学习率、初始权值与持续激励探测噪声的依赖；针对工业界常见的死区、间隙与饱和等执行器非线性约束，文中明确指出可在效用函数式 3 中引入非二次控制泛函进行扩展。",
+      "explanation": "第一步，概括第 VII 节给出的核心方法论结论。\n1. 理论建模融合：论文将动态规划、李雅普诺夫稳定理论与泰勒级数展开相结合，导出了不含 $\\nabla V(x_k)$ 的简化 HJB 方程，将存在未知匹配与非匹配不确定性的离散时间仿射非线性系统鲁棒控制转化为标称系统的增广值函数求解问题。\n2. 交替强化学习机制：在每一个离散采样时刻 $k$，算法按迭代索引 $i$ 反复交替执行评判网络的值函数逼近更新与执行网络的控制策略更新，逐步逼近简化 HJB 方程的数值解，最终产出保证不确定闭环系统一致最终有界稳定的控制器。\n3. 理论完备性与仿真验证：论文系统给出了匹配与非匹配情形的充分条件、算法权值与策略误差有界性证明、闭环 UUB 稳定性证明，并通过三组仿真验证了方法有效性。\n\n第二步，解释无不确定性 LQR 与不确定非线性系统在控制器性质上的核心区分。\n论文第 9 页至第 10 页结论部分专门指出：针对不考虑不确定性的线性二次调节器即 LQR 问题，不确定补偿项 $\\beta(x_k)$ 或 $\\gamma(x_k)$ 为 0 且值函数呈二次型，二阶泰勒展开无截断误差，因此所提交替强化学习算法能够学习到近似最优控制器；反之，对于存在未知匹配或非匹配不确定性的离散时间仿射非线性系统，由于效用函数中嵌入了不确定性上界补偿项且受神经网络逼近误差与高阶泰勒余项影响，所得控制器定位为保证闭环系统实现一致最终有界稳定的鲁棒控制器，而不是原始标称代价下的最优控制器。\n\n第三步，客观梳理文中隐含或明确指出的理论与实践局限。\n1. 已知模型与不确定性结构信息依赖：假设 1 要求标称动态 $f(x_k)$、$g(x_k)$ 已知且有界，建模阶段要求已知不确定性通道矩阵 $D(x_k)$ 与上界函数矩阵 $h(x_k)$；当标称模型完全未知或不确定上界无法获知时，现有方案无法直接适用。\n2. 泰勒高阶项截断误差与计算复杂度权衡：注释 2 明确指出，除非 $V^*(x_k)$ 为二次型，否则式 9 忽略了三阶及以上高阶项，其截断误差 $\\varepsilon(\\|g(x_k)d(\\phi(x_k))\\|^2)$ 仅在不确定幅值较小时为高阶无穷小；若在展开中纳入更高阶项虽可能提升精度，却会提高计算复杂度，需要工程折中。\n3. 最终有界半径对训练超参数与激励条件的依赖：由定理 3 与定理 4 可知，最终有界球半径 $\\sqrt{\\kappa / \\lambda_{\\min}(Q)}$ 直接受策略逼近误差上界 $\\lambda_u$ 影响，而 $\\lambda_u$ 取决于神经元数目、学习率与初始权值；同时第 VI 节三组仿真均需外加探测噪声 $e_k = 0.2\\operatorname{rand}(1,1)$ 以满足持续激励条件。\n\n第四步，明确文中给出的直接工程扩展方向。\n注释 7 在第 5 页明确指出，实际工业过程普遍存在死区、间隙、饱和等执行器非线性特性，它们会显著削弱性能甚至引发失稳；针对这一问题，后续扩展可在效用函数式 3 中参照文献 14、文献 21 与文献 26 的思路引入非二次控制泛函，从而在不脱离该自适应动态规划框架的前提下，使所提交替强化学习方法同步处理带有非线性控制约束的离散时间不确定系统。",
+      "keyTakeaway": "结论精准区分了无不确定性 LQR 近似最优与不确定非线性系统 UUB 鲁棒稳定两类工作状态，而结合注释 2 与注释 7 可清晰把握泰勒截断权衡与非二次效用处理执行器约束的扩展路径。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VII · Conclusion",
+        "verbatimQuote": "Interleavedly implementing value function approxi- mation and control policy updating over and over again with the iteration index at each time step for successively approx- imating the solution to the simpliﬁed HJB equations yields the controllers, under which DT afﬁne nonlinear systems with matched and unmatched uncertainties can be UUB. The sys- tematic derivation and analysis of the proposed robust control method for general DT afﬁne nonlinear systems are pre- sented. For linear quadratic regulation without consideration of uncertainty, the proposed interleaved RL algorithm could learn the approximately optimal controller",
+        "highlightAnchors": [
+          "control policy updating over and over again with",
+          "For linear quadratic regulation without consideration",
+          "proposed interleaved RL algorithm could learn the approximately"
+        ],
+        "highlightKeywords": [
+          "matched and unmatched uncertainties can be UUB",
+          "linear quadratic regulation without consideration of uncertainty",
+          "approximately optimal controller"
+        ],
+        "image": "evidence/P13/P13-Q21.webp",
+        "fullPageImage": "pages/P13/p09.webp",
+        "highlightLines": 10
+      }
+    }
+  ]
+}

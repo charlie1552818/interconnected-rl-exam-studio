@@ -1,0 +1,880 @@
+{
+  "paperId": "P12",
+  "code": "P12",
+  "order": 12,
+  "title": "Robust Adaptive Dynamic Programming With an Application to Power Systems",
+  "titleZh": "鲁棒自适应动态规划及其在电力系统中的应用",
+  "authors": "Yu Jiang and Zhong-Ping Jiang",
+  "year": 2013,
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+  "venueShort": "TNNLS",
+  "volIssuePages": "Vol. 24, No. 7, pp. 1150-1156, July 2013",
+  "doi": "10.1109/TNNLS.2013.2249668",
+  "url": "https://ieeexplore.ieee.org/document/6484168/",
+  "pdfFilename": "12 Jiang and Jiang - 2013 - TNNLS - Robust Adaptive Dynamic Programming With Application to Power Systems.pdf",
+  "pageCount": 7,
+  "tags": [
+    "鲁棒自适应动态规划",
+    "动态不确定性",
+    "小增益定理",
+    "两阶段策略迭代",
+    "部分状态反馈",
+    "双机电力系统"
+  ],
+  "summaryZh": "该论文面向含未建模动态不确定性的部分线性复合互联系统，提出了将自适应动态规划与现代非线性控制理论相融合的鲁棒自适应动态规划框架。论文在不要求精确已知系统动力学矩阵、不确定子系统状态及系统阶次的前提下，结合反步设计、强无界可观测性、输入到输出稳定性以及 Lyapunov 与小增益方法，构造了可使扰动到输出的 $L_2$ 增益任意小且在无动态不确定性时对特定构造代价函数保持最优的鲁棒反馈控制律。进一步地，论文设计了基于 Kronecker 积向量化与在线积分数据的两阶段免模型学习算法，给出了保证各阶段线性方程解唯一的满列秩条件与收敛性定理，并证明了所学习近似控制律的全局渐近稳定性及闭环性能指标上界，最终在双机同步发电机互联电力系统仿真中验证了算法对机电振荡的抑制效果。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1",
+      "keyPoints": [
+        "传统模型依赖型自适应控制与非模型依赖型 ADP 的对比及各自特性",
+        "既有 ADP 文献普遍假设系统阶次与全状态量测完全已知这两项限制",
+        "生物学习在未知环境中依据部分状态信息提升鲁棒性的启发",
+        "基于反步实现任意小 L2 增益与无扰动最优性保持的双重特征",
+        "面向动态不确定性的 IOS、SUO、Lyapunov 与小增益融合路线及全文五节布局"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "部分线性复合系统式 1 至式 4 的状态、输出、未知矩阵与已知范数上界条件",
+        "连续时间线性系统 LQR 代价式 6、ARE 式 7 与 Kleinman 策略迭代式 8 至式 9",
+        "免模型在线策略迭代积分方程式 10 的结构与唯一性背景",
+        "针对动态不确定性子系统的 Assumption 1 无偏移 SUO 与 IOS 性质",
+        "Assumption 2 径向无界存储函数 $U(w)$ 与二次耗散不等式 11"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P2-P4",
+      "keyPoints": [
+        "Remark 1 向高维下三角系统推广及 Remark 2 相对博弈代数 Riccati 方程 GARE 的优势",
+        "第一阶段在线学习式 21 至式 23 与第二阶段在线学习式 24 至式 27 的免模型递推结构",
+        "基于第一阶段数据直接重构第二阶段 Kronecker 数据矩阵的五个恒等式",
+        "初始镇定控制律条件式 28、增益配置构造方法与探测噪声注入机制",
+        "Algorithm 1 鲁棒 ADP 两阶段迭代流程、收敛判据与近似控制律表达式"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P2-P6",
+      "keyPoints": [
+        "Theorem 3.1 小增益条件式 14、配方法导数放缩与 LaSalle 不变集全局渐近稳定证明",
+        "Proposition 1 无动态不确定性情形增广系统式 16 与增广 ARE 式 19 的最优性证明",
+        "Lemma 1 及附录 Lemma 4.1 满列秩条件式 29 与两阶段方程解唯一性证明式 37 至式 48",
+        "Theorem 4.1 两阶段迭代矩阵向理想 Riccati 解及反馈增益的收敛性证明",
+        "Theorem 4.2 近似控制律全局渐近稳定证明式 30 至式 31 与 Remark 3 次优性能上界式 32"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P5",
+      "keyPoints": [
+        "双机同步发电机互联模型式 33 至式 36 与二号机作为动态不确定性的建模映射",
+        "系统物理参数、权重矩阵 Q、R、W、R1 与正弦叠加探测噪声配置",
+        "稳态运行、负载脉冲扰动、在线学习区间与控制器切换的完整时序设置",
+        "第一阶段 6 次迭代与第二阶段 10 次迭代收敛及学习控制律与理想控制律的增益对比",
+        "图 1 功角曲线与图 2 频率曲线中 Robust ADP 相对 Unlearned 的振荡抑制效果"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P6",
+      "keyPoints": [
+        "鲁棒 ADP 框架在动态不确定性下实现全局渐近稳定、次优性与鲁棒性的核心结论",
+        "免已知不确定状态与系统阶次的部分状态反馈在线学习机制总结",
+        "方法对矩阵范数上界、初始镇定律、探测噪声及通道量测的理论与实现前提",
+        "向多机电力系统与含分布式电源智能电网拓展的未来研究方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P12-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 I 节对比了传统自适应控制与自适应动态规划即 ADP 的特点，并指出既有 ADP 文献存在亟待放宽的两项限制条件。下列概括完全符合原文论述的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "传统自适应控制属于非模型依赖方法，因而对参数变化响应缓慢；既有 ADP 文献普遍假设外部扰动能量有界且控制输入严格线性，未能考虑输入饱和约束。"
+        },
+        {
+          "key": "B",
+          "text": "传统自适应控制属于模型依赖方法，参数自适应律设计复杂、闭环高度非线性且对系统参数变化响应较慢；既有 ADP 文献主要关注最优性，普遍假设系统阶次与全状态量测完全已知，未纳入含不可测状态与未知阶次的动态不确定性。"
+        },
+        {
+          "key": "C",
+          "text": "传统自适应控制只能处理离线静态规划问题，而 ADP 可以直接利用精确数学模型解析求解最优控制；既有 ADP 文献的两项限制条件在于必须已知控制权重矩阵与精确采样周期。"
+        },
+        {
+          "key": "D",
+          "text": "既有 ADP 文献已经系统解决了任意未知阶次动态不确定性的部分状态反馈控制问题，论文第 I 节指出的主要不足仅在于已有算法未能应用于双机同步发电机仿真。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "对照第 1 页第 I 节原文逐项核对：\n1. 原文指出传统自适应控制属于基于模型的方法，依赖参数自适应律设计，设计过程不简单且所得自适应系统高度非线性，而且对系统参数变化响应较慢；相对地，ADP 是非模型依赖方法，利用学习与实时数据逼近具备稳定性保证的最优控制器。\n2. 原文明确指出，在既有文献中，最优性是开发 ADP 控制算法的主要关注点，常见假设是系统阶次与状态量测均完全已知，因此需要进一步放宽这两项限制条件。\n3. 受生物系统在复杂未知环境中仅依赖部分状态信息进行决策并提升生存鲁棒性的启发，论文提出了考虑含未测量状态变量与未知系统阶次的动态不确定性的鲁棒 ADP 概念。\n选项 A 把传统自适应控制误说成非模型依赖方法，并捏造了输入饱和限制；选项 C 颠倒了 ADP 非模型依赖的属性并错误概括了两项限制条件；选项 D 与原文相反。因此选项 B 正确。",
+      "keyTakeaway": "传统自适应控制依赖模型且参数变化响应慢，既有 ADP 文献则普遍假设系统阶次与全状态量测完全已知；鲁棒 ADP 的核心动机是放宽这两项限制并容纳未知阶次、不可测状态的动态不确定性。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "In the past literature, optimality is the main concern in developing ADP-based control algorithms where a common assumption is that both the system order and the state measurements are fully known. Further research is needed to relax these two restrictive conditions. As is widely recognized, biological systems learn to achieve enhanced robustness (or greater chance of survival) through interacting with the unknown environment. However, due to the complexity of the real-world environment, biological systems may only be able to make decisions based on partial-state information.",
+        "highlightAnchors": [
+          "optimality is the main concern in developing",
+          "both the system order and the state",
+          "make decisions based on partial-state information"
+        ],
+        "highlightKeywords": [
+          "system order and the state measurements",
+          "relax these two restrictive conditions",
+          "partial-state information"
+        ],
+        "image": "evidence/P12/P12-Q01.webp",
+        "fullPageImage": "pages/P12/p01.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P12-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 10,
+      "stem": "结合论文第 I 节引言，系统阐述以下三个问题：\n1. 为什么工程实际中的动态不确定性即未建模动态会给控制策略设计与鲁棒性分析带来技术挑战？\n2. 论文提出的鲁棒 ADP 框架具有哪两项核心理论特征，分别借助了现代非线性控制中的哪些关键工具？\n3. 概括论文第 II 节至第 VI 节的逻辑推进脉络。",
+      "answer": "1. 工程物理系统往往难以获取精确数学模型，由此引入的动态不确定性具有未测量状态变量与未知系统阶次，并且使原受控对象与未建模动态耦合形成互联系统，导致常规仅面向已知阶次全状态对象的 ADP 设计与稳定性分析失效。\n2. 第一项特征是从扰动抑制的鲁棒控制视角出发，借助反步设计综合鲁棒控制策略即自适应评判器，使扰动输入对应的 $L_2$ 增益达到任意小，同时在无扰动输入时对某种迭代构造的代价函数保持最优性；第二项特征是在处理动态不确定性互联系统时，引入非线性控制领域的输入到输出稳定性 IOS 与强无界可观测性 SUO 概念，并结合 Lyapunov 方法与小增益技术实现整体互联系统的鲁棒稳定性与次优性。\n3. 第 II 节建立问题模型并回顾线性系统策略迭代技术；第 III 节面向部分线性不确定复合系统研究最优性与鲁棒性的内在关联；第 IV 节构造部分状态反馈鲁棒 ADP 两阶段在线学习方案并完成收敛性与稳定性分析；第 V 节以双机电力系统演示算法效果；第 VI 节总结全文并提出多机系统与智能电网展望。",
+      "explanation": "第一步分析动态不确定性带来的技术挑战：\n在工程应用中，物理系统的精确数学模型往往不易获得，系统动力学中普遍存在动态不确定性即未建模动态。这类不确定性包含不可测量的内部状态变量且其系统阶次未知，与标称受控子系统相互耦合后构成闭环互联系统。既有 ADP 文献通常假定系统阶次与全状态量测完全已知，因此面对这类互联系统时，不仅无法直接构造全状态最优反馈律，而且常规单系统稳定性分析无法处理动态不确定性回路引发的反馈失稳风险。\n\n第二步梳理鲁棒 ADP 框架的两项核心理论特征及所融合的非线性控制工具：\n1. 鲁棒扰动抑制与最优性保持的统一：论文从带扰动抑制的鲁棒控制视角出发，利用反步方法综合鲁棒控制策略，使标称子系统关于扰动输入的 $L_2$ 增益可以调节至任意小。同时，通过剖析最优性与鲁棒性之间的联系，证明在不存在扰动输入的情况下，该鲁棒控制策略依然相对于某个迭代构造的二次型代价函数保持最优，从而在存在不确定性时具备次优性保证。\n2. 面向动态不确定性互联系统的非线性稳定性分析工具：为刻画未知阶次动态不确定性子系统的输入输出行为并消除未测状态发散风险，论文引入现代非线性控制中的输入到输出稳定性 IOS 与强无界可观测性 SUO 概念，随后综合运用 Lyapunov 函数方法与小增益技术，在不依赖不确定子系统具体方程与阶次的条件下，确保整体互联闭环系统获得全局鲁棒稳定性与次优性能。\n\n第三步梳理论文各章节的结构安排：\n第 II 节给出部分线性复合系统数学模型与控制目标，并回顾连续时间线性系统免模型策略迭代方法；第 III 节在一般部分线性不确定复合系统框架下，借助小增益条件与增广代数 Riccati 方程阐明鲁棒镇定与最优控制的关系；第 IV 节提出面向部分状态反馈的两阶段鲁棒 ADP 在线学习方案、满列秩唯一性条件、收敛定理与闭环稳定定理；第 V 节通过双机同步发电机互联电力系统仿真验证在线学习与振荡抑制性能；第 VI 节归纳全文主要结论并指出向多机电力系统及含分布式电源智能电网扩展的研究方向。",
+      "keyTakeaway": "鲁棒 ADP 将反步设计、任意小 $L_2$ 增益扰动抑制、IOS/SUO 刻画以及 Lyapunov 小增益定理与在线策略迭代相结合，解决了未知阶次、不可测状态动态不确定性下的鲁棒次优控制难题。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "As the first distinctive feature of the proposed robust-ADP framework, the control policy design issue is addressed from a point of view of robust control with disturbance attenuation. Specifically, by means of the popular backstepping approach [12], we will show that a robust control policy, or adaptive critic, can be synthesized to yield an arbitrarily small L2-gain with respect to the disturbance input. In addition, by studying the relationship between optimality and robustness, it is shown that in the absence of disturbance input, the robust control policy also preserves optimality with respect to some iteratively constructed cost function.",
+        "highlightAnchors": [
+          "synthesized to yield an arbitrarily small",
+          "studying the relationship between optimality and robustness",
+          "absence of disturbance input, the robust"
+        ],
+        "highlightKeywords": [
+          "robust control with disturbance attenuation",
+          "arbitrarily small L2-gain",
+          "preserves optimality"
+        ],
+        "image": "evidence/P12/P12-Q02.webp",
+        "fullPageImage": "pages/P12/p01.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P12-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 II-A 节给出了由式 1 至式 4 描述的部分线性复合系统：$\\dot{w} = f(w, y)$，$\\dot{x} = Ax + B[z + \\Delta_1(w, y)]$，$\\dot{z} = Ex + Fz + G[u + \\Delta_2(w, y)]$，$y = Cx$，其中 $\\Delta_1(w, y) = D\\Delta(w, y)$，$\\Delta_2(w, y) = H\\Delta(w, y)$。关于模型中各类矩阵、非线性函数与已知模型信息的条件，下列说法完全正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "矩阵 $A, B, E, F$ 未知，但输出矩阵 $C$、输入矩阵 $G$ 以及不确定性增益矩阵 $D, H$ 必须全部精确已知，且要求 $f$ 与 $\\Delta$ 全局 Lipschitz 连续。"
+        },
+        {
+          "key": "B",
+          "text": "所有常值矩阵 $A, B, C, E, F, G, D, H$ 均未知且无须任何范数上界信息；仅需假设 $(A, B)$ 完全可控、$G$ 正定对称，且 $w$ 的维数 $n_w$ 必须事前已知。"
+        },
+        {
+          "key": "C",
+          "text": "常值矩阵 $A, B, C, E, F, G, D, H$ 与非线性函数 $f, \\Delta$ 均为未知，但矩阵对 $(A, B)$ 可镇定、$G$ 非奇异，$f$ 与 $\\Delta$ 局部 Lipschitz 连续且满足 $f(0, 0) = 0$ 与 $\\Delta(0, 0) = 0$，并且假设矩阵 $B, D, H$ 与 $G^{-1}$ 的范数上界已知。"
+        },
+        {
+          "key": "D",
+          "text": "动态不确定性状态 $w$ 必须与 $(x, z)$ 一起全状态可测，矩阵 $E, F, G$ 精确已知而仅 $A, B$ 未知，且假设 $A, F, C, D$ 四个矩阵的范数上界已知。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "对照第 1 页式 1 至式 4 及第 2 页顶部的模型说明逐项核实：\n1. 状态与信号维数：系统可测部分状态向量 $[x^{\\mathrm{T}}, z^{\\mathrm{T}}]^{\\mathrm{T}} \\in \\mathbb{R}^n \\times \\mathbb{R}^m$，动态不确定性状态 $w \\in \\mathbb{R}^{n_w}$，输出 $y \\in \\mathbb{R}^q$，控制输入 $u \\in \\mathbb{R}^m$。\n2. 矩阵未知性与结构要求：$A \\in \\mathbb{R}^{n \\times n}$、$B \\in \\mathbb{R}^{n \\times m}$、$C \\in \\mathbb{R}^{q \\times n}$、$E \\in \\mathbb{R}^{m \\times n}$、$F \\in \\mathbb{R}^{m \\times m}$、$G \\in \\mathbb{R}^{m \\times m}$ 以及 $D, H \\in \\mathbb{R}^{m \\times p}$ 均为未知常值矩阵，且要求矩阵对 $(A, B)$ 可镇定、$G$ 非奇异。需要指出，原论文印刷版误将 $G$ 维数写为 $\\mathbb{R}^{n \\times m}$，结合 $G$ 非奇异且作用于 $\\dot{z} \\in \\mathbb{R}^m$ 与 $u \\in \\mathbb{R}^m$ 可确认为 $\\mathbb{R}^{m \\times m}$。\n3. 非线性函数与已知范数上界条件：未知函数 $f: \\mathbb{R}^{n_w} \\times \\mathbb{R}^q \\to \\mathbb{R}^{n_w}$ 与 $\\Delta: \\mathbb{R}^{n_w} \\times \\mathbb{R}^q \\to \\mathbb{R}^p$ 局部 Lipschitz 连续，满足 $f(0, 0) = 0$、$\\Delta(0, 0) = 0$；同时明确假设 $B, D, H$ 和 $G^{-1}$ 的范数上界已知，以便在后续第 III 节中选取满足 $\\alpha R^{-1} \\ge D D^{\\mathrm{T}}$ 与 $\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$ 的权重矩阵 $R$ 与 $R_1$。\n选项 A、B、D 在未知矩阵集合、Lipschitz 条件、$G$ 的性质及已知范数上界集合上均存在错误。因此选项 C 正确。",
+      "keyTakeaway": "式 1 至式 4 中全部系统矩阵与非线性函数 $f, \\Delta$ 均未知，仅需 $(A, B)$ 可镇定、$G$ 非奇异、$f, \\Delta$ 在原点为零且局部 Lipschitz 连续，并已知 $B, D, H, G^{-1}$ 的范数上界。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II-A · Problem Formulation",
+        "verbatimQuote": "unknown constant matrices with the pair (A, B) stabilizable and G nonsingular; Δ1(w, y) = DΔ(w, y) and Δ2(w, y) = HΔ(w, y) are the outputs of the dynamic uncertainty with D, H ∈ Rm×p two unknown constant matrices; the unknown functions f : Rnw × Rq → Rnw and Δ : Rnw × Rq → Rp are locally Lipschitz satisfying f (0, 0) = 0, Δ(0, 0) = 0. In addition, assume the upper bounds of the norms of B, D, H, and G−1 are known.",
+        "highlightAnchors": [
+          "unknown constant matrices with the pair",
+          "assume the upper bounds of the norms",
+          "robust optimal control policy that globally asymptotically"
+        ],
+        "highlightKeywords": [
+          "(A, B) stabilizable and G nonsingular",
+          "locally Lipschitz",
+          "upper bounds of the norms of B, D, H, and G−1"
+        ],
+        "image": "evidence/P12/P12-Q03.webp",
+        "fullPageImage": "pages/P12/p02.webp",
+        "highlightLines": 24
+      }
+    },
+    {
+      "id": "P12-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 II-B 节回顾了针对连续时间线性系统 $\\dot{x} = Ax + Bu$ 的策略迭代式 8 至式 9 以及免模型在线实现方程式 10。关于该迭代过程的数学结构与收敛性质，下列陈述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "给定使 $A - B K_0$ 为 Hurwitz 的初始增益 $K_0$ 后，由策略评估 Lyapunov 方程式 8 与策略改进式 9 生成的序列保证对一切 $k \\in \\mathbb{Z}_+$ 均有 $A_k = A - B K_k$ 为 Hurwitz，且 $\\lim_{k \\to \\infty} P_k = P^*$、$\\lim_{k \\to \\infty} K_k = K^*$；当 $A$ 与 $B$ 均未知时，利用积分方程式 10 可在不涉及 $A$ 和 $B$ 的条件下在线同步求解 $P_k$ 与 $K_{k+1}$。"
+        },
+        {
+          "key": "B",
+          "text": "积分方程式 10 虽然消去了系统状态矩阵 $A$，但右端积分核中仍然显式包含输入矩阵 $B$，因此仅适用于 $A$ 未知而 $B$ 精确已知的部分无模型情形。"
+        },
+        {
+          "key": "C",
+          "text": "策略迭代式 8 与式 9 对初始增益 $K_0$ 无稳定性要求，即使 $A - B K_0$ 存在正实部特征值，只要权重矩阵 $Q = Q^{\\mathrm{T}} \\ge 0$ 与 $R = R^{\\mathrm{T}} > 0$ 且 $(A, Q^{1/2})$ 可观，迭代序列仍收敛到 ARE 式 7 的正定解 $P^*$。"
+        },
+        {
+          "key": "D",
+          "text": "在线积分方程式 10 每一步仅求解策略评估矩阵 $P_k$，随后必须根据已知的 $B$ 矩阵代入式 9 计算 $K_{k+1} = R^{-1} B^{\\mathrm{T}} P_k$，无法在同一步直接确定 $K_{k+1}$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "核对第 2 页第 II-B 节式 5 至式 10：\n1. 对于系统 $\\dot{x} = Ax + Bu$ 与代价 $J = \\int_0^\\infty (x^{\\mathrm{T}} Q x + u^{\\mathrm{T}} R u)\\,\\mathrm{d}\\tau$，在 $Q = Q^{\\mathrm{T}} \\ge 0$、$R = R^{\\mathrm{T}} > 0$、$(A, Q^{1/2})$ 可观条件下，最优控制为 $u = -K^* x$，$K^* = R^{-1} B^{\\mathrm{T}} P^*$，其中 $P^* = P^{*\\mathrm{T}} > 0$ 满足代数 Riccati 方程式 7。\n2. Kleinman 策略迭代要求给定使 $A - B K_0$ 为 Hurwitz 的初始镇定增益 $K_0$，否则式 8 的 Lyapunov 方程无法给出正定解 $P_0$，故选项 C 错误。\n3. 文献 [11] 保证了在 $A - B K_0$ 为 Hurwitz 的前提下，全部 $A_k = A - B K_k$ 均为 Hurwitz，且 $\\lim_{k \\to \\infty} P_k = P^*$、$\\lim_{k \\to \\infty} K_k = K^*$，其中式 8 称为策略评估，式 9 称为策略改进。\n4. 式 10 写为\n$$x^{\\mathrm{T}} P_k x\\Big|_t^{t+T} = 2\\int_t^{t+T} (u + K_k x)^{\\mathrm{T}} R K_{k+1} x\\,\\mathrm{d}\\tau - \\int_t^{t+T} x^{\\mathrm{T}}(Q + K_k^{\\mathrm{T}} R K_k)x\\,\\mathrm{d}\\tau,$$\n其中利用 $B^{\\mathrm{T}} P_k = R K_{k+1}$ 把矩阵 $B$ 整体吸收到待求矩阵 $K_{k+1}$ 中，因此式 10 完全不涉及 $A$ 和 $B$，在满足激励秩条件时可在同一步唯一确定 $(P_k, K_{k+1})$。因此选项 B、D 错误，选项 A 正确。",
+      "keyTakeaway": "在线积分方程式 10 借助 $B^{\\mathrm{T}} P_k = R K_{k+1}$ 消除了对 $A$ 和 $B$ 的全部依赖，在保持 Kleinman 策略迭代收敛性的同时实现了同步求解 $P_k$ 与 $K_{k+1}$。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II-B · ADP for Continuous-Time Linear Systems",
+        "verbatimQuote": "In [11], it has been shown that Ak = A − BKk is Hurwitz for all k ∈ Z+, and lim k→∞ Pk = P*, lim k→∞ Kk = K*. Notice that (8) and (9) are called policy evaluation and policy improvement in the policy iteration technique, respectively. In case when both A and B are unknown, (8) and (9) can be implemented online using the following equation [6]:",
+        "highlightAnchors": [
+          "called policy evaluation and policy improvement",
+          "both A and B are unknown",
+          "where A and B are not involved"
+        ],
+        "highlightKeywords": [
+          "policy evaluation and policy improvement",
+          "both A and B are unknown",
+          "implemented online"
+        ],
+        "image": "evidence/P12/P12-Q04.webp",
+        "fullPageImage": "pages/P12/p02.webp",
+        "highlightLines": 19
+      }
+    },
+    {
+      "id": "P12-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对论文第 II 节与第 III 节的建模与预备知识，请完成以下推导与分析：\n1. 从线性系统 $\\dot{x} = Ax + Bu$ 以及 Kleinman 策略迭代式 8 与式 9 出发，完整推导免模型在线策略迭代积分方程式 10，并说明其中消除矩阵 $A$ 与 $B$ 的代数关键；\n2. 准确陈述论文第 III 节对动态不确定性 $w$-子系统式 1 施加的 Assumption 1 与 Assumption 2，包括存储函数 $U(w)$ 的全部数学性质及耗散不等式 11；\n3. 阐明在式 1 至式 4 存在动态不确定性 $\\Delta_1(w, y)$ 与 $\\Delta_2(w, y)$ 且呈级联结构时，为什么无法直接照搬单层线性系统式 10，而需要结合 Assumptions 1、2 与后续反步、小增益设计。",
+      "answer": "1. 将 $\\dot{x} = Ax + Bu$ 改写为 $\\dot{x} = (A - B K_k)x + B(u + K_k x)$，对 $x^{\\mathrm{T}} P_k x$ 求时间导数并代入式 8 替换 $(A - B K_k)^{\\mathrm{T}} P_k + P_k(A - B K_k) = -(Q + K_k^{\\mathrm{T}} R K_k)$，同时利用式 9 替换 $B^{\\mathrm{T}} P_k = R K_{k+1}$，在区间 $[t, t+T]$ 上积分即得式 10；消除 $A$ 的关键是 Lyapunov 方程式 8，消除 $B$ 的关键是恒等式 $B^{\\mathrm{T}} P_k = R K_{k+1}$。\n2. Assumption 1 要求 $w$-子系统式 1 具有偏移为零的强无界可观测性 SUO，并且以 $y$ 为输入、$\\Delta$ 为输出满足输入到输出稳定性 IOS；Assumption 2 要求存在连续可微、正定、径向无界的函数 $U: \\mathbb{R}^{n_w} \\to \\mathbb{R}_+$ 以及常数 $c \\ge 0$，使得对一切 $w \\in \\mathbb{R}^{n_w}$ 和 $y \\in \\mathbb{R}^q$ 均有 $\\dot{U} = \\frac{\\partial U(w)}{\\partial w} f(w, y) \\le -2|\\Delta|^2 + c|y|^2$。\n3. 复合系统式 1 至式 4 既包含由 $x$ 到 $z$ 的双层级联耦合，又在两层通道同时注入了由未知高维非线性动态 $w$ 产生的反馈不确定项 $\\Delta_1 = D\\Delta(w, y)$ 与 $\\Delta_2 = H\\Delta(w, y)$，直接对标称线性部分套用式 10 既无法处理未知耦合矩阵 $E, F, G$ 与级联结构，也不能保证忽略 $w$-回路后的控制律不引发闭环发散；借助 Assumptions 1 与 2 刻画的 $w$-子系统耗散增益 $c$，再结合反步两层 ARE 设计压低标称通道增益 $\\gamma$ 满足小增益条件 $\\gamma c \\le 1$，才能同时保证全系统全局渐近稳定与免模型在线可学。",
+      "explanation": "第一步从式 5、式 8、式 9 严格推导在线策略迭代方程式 10：\n考虑线性系统式 5：$\\dot{x} = Ax + Bu$。对任意使 $A_k = A - B K_k$ 为 Hurwitz 的迭代反馈增益 $K_k$，通过加减 $B K_k x$ 将系统方程等价改写为\n$$\\dot{x} = (A - B K_k)x + B(u + K_k x) = A_k x + B(u + K_k x).$$\n设 $P_k = P_k^{\\mathrm{T}} > 0$ 为策略评估方程式 8 的解，沿上述系统轨迹对二次型 $x^{\\mathrm{T}} P_k x$ 求时间导数，得\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(x^{\\mathrm{T}} P_k x\\right) = \\dot{x}^{\\mathrm{T}} P_k x + x^{\\mathrm{T}} P_k \\dot{x} = x^{\\mathrm{T}}\\left(A_k^{\\mathrm{T}} P_k + P_k A_k\\right)x + 2(u + K_k x)^{\\mathrm{T}} B^{\\mathrm{T}} P_k x.$$\n利用策略评估方程式 8，有\n$$A_k^{\\mathrm{T}} P_k + P_k A_k = -\\left(Q + K_k^{\\mathrm{T}} R K_k\\right);$$\n利用策略改进方程式 9 即 $K_{k+1} = R^{-1} B^{\\mathrm{T}} P_k$，左右两端同乘 $R$ 得\n$$B^{\\mathrm{T}} P_k = R K_{k+1}.$$\n将上述两式代入时间导数表达式，得到\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(x^{\\mathrm{T}} P_k x\\right) = 2(u + K_k x)^{\\mathrm{T}} R K_{k+1} x - x^{\\mathrm{T}}\\left(Q + K_k^{\\mathrm{T}} R K_k\\right)x.$$\n在任意时间区间 $[t, t+T]$ 上对两边关于时间 $\\tau$ 积分，由 Newton-Leibniz 公式立得式 10：\n$$x^{\\mathrm{T}} P_k x\\Big|_t^{t+T} = 2\\int_t^{t+T} (u + K_k x)^{\\mathrm{T}} R K_{k+1} x\\,\\mathrm{d}\\tau - \\int_t^{t+T} x^{\\mathrm{T}}\\left(Q + K_k^{\\mathrm{T}} R K_k\\right)x\\,\\mathrm{d}\\tau.$$\n可见，方程式 8 的替换消去了未知系统矩阵 $A$，方程式 9 变形 $B^{\\mathrm{T}} P_k = R K_{k+1}$ 消去了未知输入矩阵 $B$，从而整条积分方程仅依赖在线可采集的状态轨迹 $x$、输入轨迹 $u$ 以及已知的权重矩阵 $Q, R$ 和当前增益 $K_k$。\n\n第二步准确陈述 Assumptions 1 与 2：\n1. Assumption 1：动态不确定性 $w$-子系统 $\\dot{w} = f(w, y)$ 具备偏移为零的强无界可观测性 SUO，并且以 $y$ 为输入、$\\Delta$ 为输出满足输入到输出稳定性 IOS。SUO 保证了只要输入 $y$ 与输出 $\\Delta$ 有界，未测量的内部状态 $w$ 不会出现有限时间逃逸或无界漂移；IOS 则刻画了输出 $\\Delta$ 随输入 $y$ 衰减的稳定性结构。\n2. Assumption 2：存在连续可微、正定且径向无界的函数 $U: \\mathbb{R}^{n_w} \\to \\mathbb{R}_+$ 与非负常数 $c \\ge 0$，使得对任意 $w \\in \\mathbb{R}^{n_w}$ 和 $y \\in \\mathbb{R}^q$ 满足二次耗散不等式 11：\n$$\\dot{U} = \\frac{\\partial U(w)}{\\partial w} f(w, y) \\le -2|\\Delta|^2 + c|y|^2.$$\n该不等式直接为 $w$-子系统从输入 $y$ 到输出 $\\Delta$ 提供了显式的二次型 $L_2$ 增益上界，其耗散项 $-2|\\Delta|^2$ 恰好为后续补偿 $x$-层与 $\\xi$-层各自引入的 $+|\\Delta|^2$ 项奠定基础。\n\n第三步分析直接套用单层线性式 10 的失效原因与融合设计的必要性：\n1. 结构层面：式 2 与式 3 构成两层级联形式，控制输入 $u$ 不直接作用于 $x$，而是通过 $z$ 通道驱动 $x$，且两层同时受到来自 $w$-子系统的动态不确定项 $\\Delta_1(w, y) = D\\Delta(w, y)$ 与 $\\Delta_2(w, y) = H\\Delta(w, y)$ 作用。\n2. 稳定性层面：即便忽略 $w$ 仅对标称 $(x, z)$ 部分求解最优 LQR 控制器，若未对从 $\\Delta$ 到 $y$ 的闭环增益加以约束，一旦动态不确定性回路的反馈增益足够大，整体互联系统就会失稳。\n3. 解决机制：依靠 Assumption 2 给出的耗散常数 $c$，利用反步变换 $\\xi = z + K^* x$ 将原复合系统拆解为两个依次可配置的 ARE 问题即式 7 与式 12，通过调节权重矩阵 $Q, R, R_1$ 使 $(x, z)$-子系统的增益参数 $\\gamma > 0$ 任意小并满足小增益条件 $\\gamma c \\le 1$，从而既保证闭环全局渐近稳定，又允许通过两阶段在线积分方程逐层免模型求解全部未知增益矩阵。",
+      "keyTakeaway": "在线策略迭代式 10 依赖 Lyapunov 方程与 $B^{\\mathrm{T}} P_k = R K_{k+1}$ 消去 $(A, B)$；在含动态不确定性的级联系统式 1 至式 4 中，必须叠加 Assumptions 1 与 2 的 SUO、IOS 与耗散不等式 11，方可支撑反步小增益镇定与两阶段学习。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section III · Assumptions 1 and 2",
+        "verbatimQuote": "In this section, we show the existence of a robust optimal control policy that globally asymptotically stabilizes the overall system (1)–(4). To this end, let us make a few assumptions on (1), which are often required in the literature of nonlinear control design [3], [8], and [12]. Assumption 1: The w-subsystem (1) has strong unboundedness observability (SUO) property with zero offset [9], and is input-to-output stable (IOS) with respect to y as the input and Δ as the output [9] and [20]. Assumption 2: There exist a continuously differentiable, positive definite, radially unbounded function U : Rnw → R+, and a constant c ≥ 0 such that",
+        "highlightAnchors": [
+          "existence of a robust optimal control policy",
+          "observability (SUO) property with zero offset",
+          "radially unbounded function"
+        ],
+        "highlightKeywords": [
+          "strong unboundedness observability (SUO)",
+          "input-to-output stable (IOS)",
+          "radially unbounded function"
+        ],
+        "image": "evidence/P12/P12-Q05.webp",
+        "fullPageImage": "pages/P12/p02.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P12-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 III 节中 Remark 1 与 Remark 2 所阐明的方法扩展性及相较于博弈论 ADP 文献 [1]、[23]、[24] 的核心优势，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remark 1 说明 Theorem 3.1 仅适用于二层级联结构，无法推广至更高维下三角系统；Remark 2 说明该文构造的代价函数与二人博弈代数 Riccati 方程即 GARE 完全等价。"
+        },
+        {
+          "key": "B",
+          "text": "Remark 2 指出基于 GARE 的策略迭代始终存在唯一正定解，而该文方法通过引入干扰策略求解鞍点平衡，因此比 GARE 方法计算复杂度更低。"
+        },
+        {
+          "key": "C",
+          "text": "Remark 1 提出通过引入模糊神经网络将 Theorem 3.1 推广至非严格反馈系统；Remark 2 指出 GARE 仅适用于离散时间系统，无法处理任何连续时间系统。"
+        },
+        {
+          "key": "D",
+          "text": "Remark 1 指出通过重复运用非线性控制中的反步与小增益技术，Theorem 3.1 可推广到具有下三角结构的更高维系统；Remark 2 指出论文构造的代价函数不同于基于 GARE 的博弈论方法，因为当要求输入输出增益任意小时 GARE 解的存在性无法得到保证，而论文所提方法能够将增益调节至任意小。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "逐条对照第 3 页 Remark 1 与 Remark 2 原文：\n1. Remark 1 明确指出，Theorem 3.1 可以通过反复应用非线性控制中的反步与小增益技术，推广至具有下三角结构的更高维系统，而不局限于两层级联结构，也未引入模糊神经网络，故选项 A 与 C 关于 Remark 1 的表述错误。\n2. Remark 2 明确对比了该文代价函数与文献 [1]、[24] 的博弈论代价函数：在博弈论框架中，策略迭代围绕博弈代数 Riccati 方程 GARE 展开，其中扰动抑制指标 $\\gamma$ 进入负定二次项 $-\\gamma^{-2} P D D^{\\mathrm{T}} P$；当输入输出增益被要求任意小时，GARE 解的存在性无法得到保证。相比之下，该文通过标准 LQR 型 ARE 式 7 与式 12 配合权重矩阵选择 $\\alpha Q \\ge \\gamma^{-1} C^{\\mathrm{T}} C$、$\\alpha R^{-1} \\ge D D^{\\mathrm{T}}$、$\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$，总能确保正定对称解 $P^* > 0$ 与 $S^* > 0$ 存在，从而能够使输入输出增益任意小，这正是相较文献 [1]、[23] 博弈论方案的显著优势。因此选项 B 错误，选项 D 正确。",
+      "keyTakeaway": "相比依赖 GARE 而在小增益下可能无解的博弈论 ADP，该文采用标准 LQR 型 ARE 与反步小增益结合，保证在任意小输入输出增益要求下均有解，且可递推推广至高维下三角系统。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Remarks 1 and 2",
+        "verbatimQuote": "Theorem 3.1 can be generalized to higher dimensional systems with a lower triangular structure, by a repeated application of backstepping and small-gain techniques in nonlinear control. Remark 2: The cost function introduced here is different from the ones used in game theory [1] and [24], where the policy iterations are developed based on the game algebraic Riccati equation (GARE). The existence of a solution of the GARE cannot be guaranteed when the input–output gain is arbitrarily small. Therefore, a significant advantage of our method versus the game-theoretic approach in [1] and [23] is that we are able to render the gain arbitrarily small.",
+        "highlightAnchors": [
+          "generalized to higher dimensional systems with a lower",
+          "developed based on the game algebraic",
+          "able to render the gain arbitrarily small"
+        ],
+        "highlightKeywords": [
+          "lower triangular structure",
+          "game algebraic Riccati equation (GARE)",
+          "render the gain arbitrarily small"
+        ],
+        "image": "evidence/P12/P12-Q06.webp",
+        "fullPageImage": "pages/P12/p03.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P12-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 IV 节设计的鲁棒 ADP 在线学习方案分为第一阶段与第二阶段两个学习阶段。关于各阶段所求解的未知矩阵、不依赖的系统矩阵以及数据复用机制，下列描述准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一阶段学习求解 $(S^*, M^*, N^*)$，第二阶段在其基础上求解 $(P^*, K^*)$；两阶段迭代均依赖精确已知的系统矩阵 $E$ 与 $F$。"
+        },
+        {
+          "key": "B",
+          "text": "第一阶段利用式 23 免去 $A$ 与 $B$ 的模型信息迭代求解 $P_k$ 与 $K_{k+1}$ 以逼近 $(P^*, K^*)$；第二阶段基于第一阶段所得 $K_k$ 构造 $\\hat{\\xi} = z + K_k x$，利用式 27 免去 $E, F, G$ 的模型信息迭代求解 $(S_{k,j}, M_{k,j+1}, N_{k,j}, L_{k,j})$，且 $\\delta_{\\hat{\\xi}\\hat{\\xi}}, I_{\\hat{\\xi}\\hat{u}}, I_{\\hat{\\xi}\\hat{\\xi}}, I_{x\\hat{\\xi}}, I_{\\hat{\\xi}\\Delta_1}$ 均可借助 Kronecker 恒等式由已采集的 $x, z, \\hat{u}, \\Delta_1$ 积分数据直接算得。"
+        },
+        {
+          "key": "C",
+          "text": "第一阶段与第二阶段必须分别施加两组不同的初始镇定控制器并在两个互不重叠的时间窗口内重新采集系统轨迹，否则无法构造矩阵 $\\Phi_{k,j}$ 中的 $I_{\\hat{\\xi}\\hat{\\xi}}$ 与 $I_{x\\hat{\\xi}}$。"
+        },
+        {
+          "key": "D",
+          "text": "第二阶段学习方程式 27 只需同时求解 $(S_{k,j}, M_{k,j+1})$ 两个矩阵，无需引入 $N_{k,j} = S_{k,j} E_k$ 与 $L_{k,j} = B^{\\mathrm{T}} K_k^{\\mathrm{T}} S_{k,j}$，因为 $E_k$ 与 $B$ 均在第一阶段已被精确辨识。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "对照第 3 页第 IV 节导言、第 IV-A 节与第 4 页第 IV-B 节逐项判断：\n1. 阶段顺序与求解目标：第一阶段通过线性方程 $\\Theta_k\\,\\mathrm{vec}([P_k, K_{k+1}]) = \\Xi_k$ 即式 23 迭代求解 $(P_k, K_{k+1})$ 以逼近 $(P^*, K^*)$，不依赖 $A$ 或 $B$；第二阶段基于第一阶段所得 $K_k$ 定义 $\\hat{\\xi} = z + K_k x$，通过线性方程 $\\Phi_{k,j}\\,\\mathrm{vec}([S_{k,j}, M_{k,j+1}, N_{k,j}, L_{k,j}]) = \\Psi_{k,j}$ 即式 27 迭代求解 $(S_{k,j}, M_{k,j+1}, N_{k,j}, L_{k,j})$ 以逼近 $(S^*, M^*, N^*, B^{\\mathrm{T}} K^{*\\mathrm{T}} S^*)$，不依赖 $E, F, G$。因此选项 A 颠倒了两阶段顺序并错误声称依赖 $E, F$。\n2. 数据复用机制：第 4 页式 27 下方明确给出五个 Kronecker 恒等式，利用已采集的 $\\delta_{xx}, \\delta_{xz}, \\delta_{zz}$ 以及 $I_{xx}, I_{xz}, I_{zz}, I_{x\\hat{u}}, I_{z\\hat{u}}, I_{x\\Delta_1}, I_{z\\Delta_1}$ 乘以 $(K_k^{\\mathrm{T}} \\otimes I_m)$、$(K_k^{\\mathrm{T}} \\otimes K_k^{\\mathrm{T}})$ 或 $(I_n \\otimes K_k^{\\mathrm{T}})$ 即可直接得到 $\\delta_{\\hat{\\xi}\\hat{\\xi}}, I_{\\hat{\\xi}\\hat{u}}, I_{\\hat{\\xi}\\hat{\\xi}}, I_{x\\hat{\\xi}}, I_{\\hat{\\xi}\\Delta_1}$，无需重新施加控制器或重复采集轨迹，故选项 C 错误。\n3. 辅助未知矩阵的作用：第一阶段并未辨识矩阵 $B$，且 $E_k = E + K_k(A - B K_k) - F K_k$ 未知，因此第二阶段必须在式 27 中将 $N_{k,j} = S_{k,j} E_k$ 与 $L_{k,j} = B^{\\mathrm{T}} K_k^{\\mathrm{T}} S_{k,j}$ 作为未知块一并求解，且 $N_{k,j}$ 还会直接用于最终控制律 $\\tilde{u}$。故选项 D 错误，选项 B 正确。",
+      "keyTakeaway": "两阶段鲁棒 ADP 第一阶段免去 $(A, B)$ 求解 $(P_k, K_{k+1})$，第二阶段借助 Kronecker 恒等式复用同一批在线数据免去 $(E, F, G)$ 求解 $(S_{k,j}, M_{k,j+1}, N_{k,j}, L_{k,j})$。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section IV · Robust-ADP Design",
+        "verbatimQuote": "In this section, we develop a novel robust-ADP scheme to approximate the robust optimal control policy (13). This scheme contains two learning phases. Phase-one computes the matrices K* and P*. Then, based on its results, the second learning phase further computes the matrices S*, M*, and N*. It is worth noticing that the knowledge of A, B, E, and F is not required in our learning algorithm. In addition, we will analyze the robust asymptotic stability of the overall system under the approximated control policy obtained from our algorithm.",
+        "highlightAnchors": [
+          "This scheme contains two learning phases",
+          "second learning phase further computes the matrices",
+          "not required in our learning algorithm"
+        ],
+        "highlightKeywords": [
+          "two learning phases",
+          "Phase-one computes",
+          "second learning phase further computes"
+        ],
+        "image": "evidence/P12/P12-Q07.webp",
+        "fullPageImage": "pages/P12/p03.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P12-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 IV-C 节实现细节与 Algorithm 1 对初始控制策略 $u_0$、探索噪声及最终近似控制策略 $\\tilde{u}$ 的要求，下列判断准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "初始控制律 $u_0 = -K_x x - K_z z$ 只要求稳定标称 $(x, z)$ 子系统即可，允许矩阵 $\\bar{P}$ 满足 $\\bar{P} < \\bar{P}^*$，且学习阶段不需要注入探测噪声。"
+        },
+        {
+          "key": "B",
+          "text": "Algorithm 1 终止后输出的近似控制律采用 $\\tilde{u} = -M_{k,j} z - K_k x$，其中省略了矩阵 $N_{k,j}$ 与 $R_1$，从而彻底消除矩阵求逆运算。"
+        },
+        {
+          "key": "C",
+          "text": "在学习阶段需要施加初始镇定策略 $u_0 = -K_x x - K_z z$，使其沿式 1 至式 4 闭环轨迹满足存在正定矩阵 $\\bar{P} = \\bar{P}^{\\mathrm{T}} > \\bar{P}^*$ 与常数 $\\epsilon > 0$ 的不等式 28，即 $\\frac{\\mathrm{d}}{\\mathrm{d}t}[X^{\\mathrm{T}}\\bar{P}X + U(w)] \\le -\\epsilon|X|^2$；该初始律可借助文献 [9] 的增益配置思想获得，且为满足 Lemma 1 的秩条件可能需向控制信号注入额外探测噪声。"
+        },
+        {
+          "key": "D",
+          "text": "Algorithm 1 在第一阶段与第二阶段采用相同的迭代索引同步更新 $k$ 与 $j$，只要 $|K_{k+1} - K_k| < \\varepsilon'$ 且 $|M_{k,j+1} - M_{k,j}| < \\varepsilon'$ 任一满足即可立即退出两层循环。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "对照第 4 页第 IV-C 节与 Algorithm 1 逐项核实：\n1. 初始镇定策略条件式 28：原文假设存在初始控制律 $u_0 = -K_x x - K_z z$ 及正定对称矩阵 $\\bar{P} = \\bar{P}^{\\mathrm{T}} > \\bar{P}^*$，使式 1 至式 4 在 $u_0$ 作用下的闭环轨迹满足\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left[X^{\\mathrm{T}}\\bar{P}X + U(w)\\right] \\le -\\epsilon|X|^2, \\qquad \\epsilon > 0.$$\n其中 $\\bar{P} > \\bar{P}^*$ 在后续 Remark 3 证明整体性能指标上界时起核心作用，故选项 A 错误。\n2. 获取途径与探测噪声：原文指出初始镇定律 $u_0$ 可采用文献 [9] 中的增益配置思想获得；此外，为满足 Lemma 1 中的满列秩条件式 29，可能需要在控制信号中加入额外探测噪声。\n3. Algorithm 1 流程与输出：算法为顺序串行的两层独立循环，第一层以 $|P_k - P_{k-1}| < \\varepsilon'$ 为停止条件，完成后固定 $k$ 再进入第二层以 $|S_{k,j} - S_{k,j-1}| < \\varepsilon'$ 为停止条件，最终输出近似控制律\n$$\\tilde{u} = -\\left[(M_{k,j}^{\\mathrm{T}} R_1)^{-1}(N_{k,j} + R K_k) + M_{k,j} K_k\\right]x - M_{k,j} z.$$\n因此选项 B、D 均与 Algorithm 1 不符，选项 C 正确。",
+      "keyTakeaway": "学习阶段依赖满足 $\\bar{P} > \\bar{P}^*$ 与耗散条件式 28 的初始镇定策略 $u_0$ 及探测噪声，两层迭代顺序收敛后按含 $(M_{k,j}^{\\mathrm{T}} R_1)^{-1}(N_{k,j} + R K_k)$ 的公式合成 $\\tilde{u}$。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section IV-C · Implementation Issues",
+        "verbatimQuote": "Similar as in previous policy-iteration-based algorithms, an initial stabilizing control policy is required in the learning phases. Here, we assume there exist an initial control policy u0 = −Kxx − Kzz and a positive definite matrix P̄ = P̄T satisfying P̄ > P̄*, such that along the trajectories of the closed-loop system comprised of (1)–(4) and u0, we have d/dt [XT P̄ X + U(w)] ≤ −ϵ|X|2 where ϵ > 0 is a constant.",
+        "highlightAnchors": [
+          "initial stabilizing control policy is required in",
+          "assume there exist an initial control policy",
+          "along the trajectories of the closed-loop system"
+        ],
+        "highlightKeywords": [
+          "initial stabilizing control policy",
+          "u0 = −Kxx − Kzz",
+          "closed-loop system"
+        ],
+        "image": "evidence/P12/P12-Q08.webp",
+        "fullPageImage": "pages/P12/p04.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P12-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "基于论文第 IV-A 节与第 IV-B 节，请完成两阶段鲁棒 ADP 在线学习方程的完整数学推导：\n1. 从复合系统式 2 出发，结合策略迭代式 8 与式 9，推导第一阶段积分方程式 21、Kronecker 积展开式 22 及矩阵线性方程式 23，准确写出算子 $\\delta_{\\phi\\psi}$、$I_{\\phi\\psi}$ 以及矩阵 $\\Theta_k$、向量 $\\Xi_k$ 的表达式；\n2. 定义 $\\hat{\\xi} = z + K_k x$，从式 2 与式 3 推导 $\\dot{\\hat{\\xi}}$ 动力学方程式 24，再结合式 25 与式 26 推导第二阶段在线积分方程及矩阵线性方程式 27，准确写出 $\\Phi_{k,j}$ 与 $\\Psi_{k,j}$ 并指出原论文式 27 中的两处印刷笔误；\n3. 严格推导用第一阶段已采集数据直接计算 $\\delta_{\\hat{\\xi}\\hat{\\xi}}$、$I_{\\hat{\\xi}\\hat{u}}$、$I_{\\hat{\\xi}\\hat{\\xi}}$、$I_{x\\hat{\\xi}}$ 与 $I_{\\hat{\\xi}\\Delta_1}$ 的五个 Kronecker 恒等式。",
+      "answer": "1. 沿式 2 $\\dot{x} = A_k x + B(z + \\Delta_1 + K_k x)$ 对 $x^{\\mathrm{T}} P_k x$ 求导并代入式 8 与式 9，积分得式 21；利用 $a^{\\mathrm{T}} M b = (b^{\\mathrm{T}} \\otimes a^{\\mathrm{T}})\\mathrm{vec}(M)$ 与算子 $\\delta_{\\phi\\psi}, I_{\\phi\\psi}$ 堆叠 $l$ 个采样区间，即得式 23：$\\Theta_k\\,\\mathrm{vec}([P_k, K_{k+1}]) = \\Xi_k$，其中 $\\Theta_k = [\\delta_{xx},\\; -2I_{xx}(I_n \\otimes K_k^{\\mathrm{T}} R) - 2(I_{xz} + I_{x\\Delta_1})(I_n \\otimes R)]$，$\\Xi_k = -I_{xx}\\,\\mathrm{vec}(Q + K_k^{\\mathrm{T}} R K_k)$。\n2. 对 $\\hat{\\xi} = z + K_k x$ 求导得式 24：$\\dot{\\hat{\\xi}} = E_k x + F_k\\hat{\\xi} + G(u + \\Delta_2) + K_k B \\Delta_1$，其中 $E_k = E + K_k(A - B K_k) - F K_k$，$F_k = F + K_k B$。令 $\\hat{u} = u + \\Delta_2$、$N_{k,j} = S_{k,j} E_k$、$L_{k,j} = B^{\\mathrm{T}} K_k^{\\mathrm{T}} S_{k,j}$，结合式 25 与式 26 整理得式 27：$\\Phi_{k,j}\\,\\mathrm{vec}([S_{k,j}, M_{k,j+1}, N_{k,j}, L_{k,j}]) = \\Psi_{k,j}$。原论文印刷版式 27 下方有两处笔误：其一将 $\\Phi_{k,j}$ 维数误写为 $\\mathbb{R}^{l \\times m(n+m)}$，实际四个未知块总列数应为 $m(n+3m)$；其二将 $\\Psi_{k,j} = -I_{\\hat{\\xi}\\hat{\\xi}}\\,\\mathrm{vec}(W + M_{k,j}^{\\mathrm{T}} R_1 M_{k,j})$ 误简写为未定义的 $W_k$。\n3. 将 $\\hat{\\xi} = z + K_k x$ 代入 Kronecker 积展开并利用混合积性质 $(A \\otimes B)(C \\otimes D) = (AC) \\otimes (BD)$，可逐一导出五个数据重构恒等式，实现两阶段全程无需 $A, B, E, F, G$ 且无需重复采集轨迹。",
+      "explanation": "第一步推导第一阶段在线学习方程式 21 至式 23：\n在式 2 $\\dot{x} = Ax + B(z + \\Delta_1)$ 右端加减 $B K_k x$，记 $A_k = A - B K_k$，得\n$$\\dot{x} = A_k x + B(z + \\Delta_1 + K_k x).$$\n对 $x^{\\mathrm{T}} P_k x$ 求时间导数，并代入策略评估式 8 即 $A_k^{\\mathrm{T}} P_k + P_k A_k = -(Q + K_k^{\\mathrm{T}} R K_k)$ 与策略改进式 9 即 $B^{\\mathrm{T}} P_k = R K_{k+1}$：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}(x^{\\mathrm{T}} P_k x) = 2(z + \\Delta_1 + K_k x)^{\\mathrm{T}} R K_{k+1} x - x^{\\mathrm{T}}(Q + K_k^{\\mathrm{T}} R K_k)x.$$\n在区间 $[t, t+T]$ 上积分即得式 21：\n$$x^{\\mathrm{T}} P_k x\\Big|_t^{t+T} = 2\\int_t^{t+T} (z + \\Delta_1 + K_k x)^{\\mathrm{T}} R K_{k+1} x\\,\\mathrm{d}\\tau - \\int_t^{t+T} x^{\\mathrm{T}}(Q + K_k^{\\mathrm{T}} R K_k)x\\,\\mathrm{d}\\tau.$$\n运用 Kronecker 积恒等式 $a^{\\mathrm{T}} M b = (b^{\\mathrm{T}} \\otimes a^{\\mathrm{T}})\\mathrm{vec}(M)$ 与 $\\mathrm{vec}(R K_{k+1}) = (I_n \\otimes R)\\mathrm{vec}(K_{k+1})$，将式 21 改写为式 22：\n$$x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}}\\Big|_t^{t+T}\\mathrm{vec}(P_k) = 2\\left[\\int_t^{t+T} x^{\\mathrm{T}} \\otimes (z + \\Delta_1 + K_k x)^{\\mathrm{T}}\\,\\mathrm{d}\\tau\\right](I_n \\otimes R)\\mathrm{vec}(K_{k+1}) - \\left[\\int_t^{t+T} x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}}\\,\\mathrm{d}\\tau\\right]\\mathrm{vec}(Q + K_k^{\\mathrm{T}} R K_k).$$\n进一步展开 $x^{\\mathrm{T}} \\otimes (K_k x)^{\\mathrm{T}} = (x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})(I_n \\otimes K_k^{\\mathrm{T}})$，并与 $(I_n \\otimes R)$ 相乘得 $(I_n \\otimes K_k^{\\mathrm{T}} R)$。对任意向量 $\\phi \\in \\mathbb{R}^{n_\\phi}, \\psi \\in \\mathbb{R}^{n_\\psi}$ 与 $0 \\le t_0 < t_1 < \\cdots < t_l$，定义算子\n$$\\delta_{\\phi\\psi} = \\begin{bmatrix} \\phi \\otimes \\psi\\big|_{t_0}^{t_1} & \\phi \\otimes \\psi\\big|_{t_1}^{t_2} & \\cdots & \\phi \\otimes \\psi\\big|_{t_{l-1}}^{t_l} \\end{bmatrix}^{\\mathrm{T}}, \\qquad I_{\\phi\\psi} = \\begin{bmatrix} \\int_{t_0}^{t_1} \\phi \\otimes \\psi\\,\\mathrm{d}\\tau & \\int_{t_1}^{t_2} \\phi \\otimes \\psi\\,\\mathrm{d}\\tau & \\cdots & \\int_{t_{l-1}}^{t_l} \\phi \\otimes \\psi\\,\\mathrm{d}\\tau \\end{bmatrix}^{\\mathrm{T}}.$$\n将含未知量 $\\mathrm{vec}(P_k)$ 与 $\\mathrm{vec}(K_{k+1})$ 的两项移至等式左端，堆叠 $l$ 个采样区间即得式 23：\n$$\\Theta_k\\,\\mathrm{vec}\\left(\\begin{bmatrix} P_k & K_{k+1} \\end{bmatrix}\\right) = \\Xi_k,$$\n其中 $\\Theta_k \\in \\mathbb{R}^{l \\times n(n+m)}$、$\\Xi_k \\in \\mathbb{R}^l$ 分别为\n$$\\Theta_k = \\begin{bmatrix} \\delta_{xx} & -2I_{xx}(I_n \\otimes K_k^{\\mathrm{T}} R) - 2(I_{xz} + I_{x\\Delta_1})(I_n \\otimes R) \\end{bmatrix}, \\qquad \\Xi_k = -I_{xx}\\,\\mathrm{vec}(Q + K_k^{\\mathrm{T}} R K_k).$$\n该方程不涉及 $A$ 和 $B$。\n\n第二步推导第二阶段动力学式 24 与学习方程式 27：\n由第一阶段得到 $K_k \\in \\mathbb{R}^{m \\times n}$，定义 $\\hat{\\xi} = z + K_k x$，即 $z = \\hat{\\xi} - K_k x$。利用式 2 与式 3 对 $\\hat{\\xi}$ 求时间导数：\n$$\\dot{\\hat{\\xi}} = \\dot{z} + K_k\\dot{x} = Ex + F(\\hat{\\xi} - K_k x) + G(u + \\Delta_2) + K_k\\left[Ax + B(\\hat{\\xi} - K_k x + \\Delta_1)\\right].$$\n合并 $x$ 与 $\\hat{\\xi}$ 系数，令 $E_k = E + K_k(A - B K_k) - F K_k$、$F_k = F + K_k B$，即得式 24：\n$$\\dot{\\hat{\\xi}} = E_k x + F_k\\hat{\\xi} + G(u + \\Delta_2) + K_k B\\Delta_1.$$\n针对第二阶段迭代式 25 与式 26，即 $S_{k,j} F_{k,j} + F_{k,j}^{\\mathrm{T}} S_{k,j} + W + M_{k,j}^{\\mathrm{T}} R_1 M_{k,j} = 0$ 与 $M_{k,j+1} = R_1^{-1} G^{\\mathrm{T}} S_{k,j}$，其中 $F_{k,j} = F_k - G M_{k,j}$，将式 24 改写为\n$$\\dot{\\hat{\\xi}} = F_{k,j}\\hat{\\xi} + G(\\hat{u} + M_{k,j}\\hat{\\xi}) + E_k x + K_k B\\Delta_1, \\qquad \\hat{u} = u + \\Delta_2.$$\n沿式 24 对 $\\hat{\\xi}^{\\mathrm{T}} S_{k,j}\\hat{\\xi}$ 求导并代入式 25、式 26 以及定义 $N_{k,j} = S_{k,j} E_k$、$L_{k,j} = B^{\\mathrm{T}} K_k^{\\mathrm{T}} S_{k,j}$，随后在 $[t, t+T]$ 上积分得：\n$$\\hat{\\xi}^{\\mathrm{T}} S_{k,j}\\hat{\\xi}\\Big|_t^{t+T} = -\\int_t^{t+T} \\hat{\\xi}^{\\mathrm{T}}(W + M_{k,j}^{\\mathrm{T}} R_1 M_{k,j})\\hat{\\xi}\\,\\mathrm{d}\\tau + 2\\int_t^{t+T}(\\hat{u} + M_{k,j}\\hat{\\xi})^{\\mathrm{T}} R_1 M_{k,j+1}\\hat{\\xi}\\,\\mathrm{d}\\tau + 2\\int_t^{t+T}\\hat{\\xi}^{\\mathrm{T}} N_{k,j} x\\,\\mathrm{d}\\tau + 2\\int_t^{t+T}\\Delta_1^{\\mathrm{T}} L_{k,j}\\hat{\\xi}\\,\\mathrm{d}\\tau.$$\n对各项施加 Kronecker 向量化：\n1. $\\hat{\\xi}^{\\mathrm{T}} S_{k,j}\\hat{\\xi} = (\\hat{\\xi}^{\\mathrm{T}} \\otimes \\hat{\\xi}^{\\mathrm{T}})\\mathrm{vec}(S_{k,j})$；\n2. $(\\hat{u} + M_{k,j}\\hat{\\xi})^{\\mathrm{T}} R_1 M_{k,j+1}\\hat{\\xi} = \\left[\\hat{\\xi}^{\\mathrm{T}} \\otimes \\hat{u}^{\\mathrm{T}}(I_m \\otimes R_1) + (\\hat{\\xi}^{\\mathrm{T}} \\otimes \\hat{\\xi}^{\\mathrm{T}})(I_m \\otimes M_{k,j}^{\\mathrm{T}} R_1)\\right]\\mathrm{vec}(M_{k,j+1})$；\n3. $\\hat{\\xi}^{\\mathrm{T}} N_{k,j} x = (x^{\\mathrm{T}} \\otimes \\hat{\\xi}^{\\mathrm{T}})\\mathrm{vec}(N_{k,j})$；\n4. $\\Delta_1^{\\mathrm{T}} L_{k,j}\\hat{\\xi} = (\\hat{\\xi}^{\\mathrm{T}} \\otimes \\Delta_1^{\\mathrm{T}})\\mathrm{vec}(L_{k,j})$。\n在 $l$ 个采样区间堆叠即得式 27：\n$$\\Phi_{k,j}\\,\\mathrm{vec}\\left(\\begin{bmatrix} S_{k,j} & M_{k,j+1} & N_{k,j} & L_{k,j} \\end{bmatrix}\\right) = \\Psi_{k,j},$$\n其中\n$$\\Phi_{k,j} = \\begin{bmatrix} \\delta_{\\hat{\\xi}\\hat{\\xi}} & -2I_{\\hat{\\xi}\\hat{\\xi}}(I_m \\otimes M_{k,j}^{\\mathrm{T}} R_1) - 2I_{\\hat{\\xi}\\hat{u}}(I_m \\otimes R_1) & -2I_{x\\hat{\\xi}} & -2I_{\\hat{\\xi}\\Delta_1} \\end{bmatrix}, \\qquad \\Psi_{k,j} = -I_{\\hat{\\xi}\\hat{\\xi}}\\,\\mathrm{vec}\\left(W + M_{k,j}^{\\mathrm{T}} R_1 M_{k,j}\\right).$$\n该式彻底消去了 $E, F, G$。核对原论文第 4 页印刷版可发现两处明显笔误：第一处将 $\\Phi_{k,j}$ 的维数误记作 $\\mathbb{R}^{l \\times m(n+m)}$，而四个未知矩阵 $S_{k,j}, M_{k,j+1}, L_{k,j} \\in \\mathbb{R}^{m \\times m}$ 与 $N_{k,j} \\in \\mathbb{R}^{m \\times n}$ 拼接后的总列数为 $m^2 + m^2 + mn + m^2 = m(n + 3m)$；第二处将 $\\Psi_{k,j}$ 中的权重矩阵简写为全文未定义的 $W_k$，由紧邻上方的积分式可知应为 $W_{k,j} = W + M_{k,j}^{\\mathrm{T}} R_1 M_{k,j}$。\n\n第三步推导五个 Kronecker 数据重构恒等式：\n将 $\\hat{\\xi}^{\\mathrm{T}} = z^{\\mathrm{T}} + x^{\\mathrm{T}} K_k^{\\mathrm{T}}$ 代入各项 Kronecker 积并利用 $(A \\otimes B)(C \\otimes D) = (AC) \\otimes (BD)$，同时利用对称矩阵向量化下的等价关系即对任意对称矩阵 $S$ 有 $(z^{\\mathrm{T}} \\otimes x^{\\mathrm{T}} + x^{\\mathrm{T}} \\otimes z^{\\mathrm{T}})\\mathrm{vec}(S) = 2(x^{\\mathrm{T}} \\otimes z^{\\mathrm{T}})\\mathrm{vec}(S)$：\n1. $\\hat{\\xi}^{\\mathrm{T}} \\otimes \\hat{\\xi}^{\\mathrm{T}} = z^{\\mathrm{T}} \\otimes z^{\\mathrm{T}} + z^{\\mathrm{T}} \\otimes (x^{\\mathrm{T}} K_k^{\\mathrm{T}}) + (x^{\\mathrm{T}} K_k^{\\mathrm{T}}) \\otimes z^{\\mathrm{T}} + (x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})(K_k^{\\mathrm{T}} \\otimes K_k^{\\mathrm{T}})$，在作用于对称矩阵或合并等价交叉项后得到\n$$\\delta_{\\hat{\\xi}\\hat{\\xi}} = \\delta_{zz} + 2\\delta_{xz}(K_k^{\\mathrm{T}} \\otimes I_m) + \\delta_{xx}(K_k^{\\mathrm{T}} \\otimes K_k^{\\mathrm{T}}), \\qquad I_{\\hat{\\xi}\\hat{\\xi}} = I_{zz} + 2I_{xz}(K_k^{\\mathrm{T}} \\otimes I_m) + I_{xx}(K_k^{\\mathrm{T}} \\otimes K_k^{\\mathrm{T}});$$\n2. $\\hat{\\xi}^{\\mathrm{T}} \\otimes \\hat{u}^{\\mathrm{T}} = z^{\\mathrm{T}} \\otimes \\hat{u}^{\\mathrm{T}} + (x^{\\mathrm{T}} K_k^{\\mathrm{T}}) \\otimes (\\hat{u}^{\\mathrm{T}} I_m) = z^{\\mathrm{T}} \\otimes \\hat{u}^{\\mathrm{T}} + (x^{\\mathrm{T}} \\otimes \\hat{u}^{\\mathrm{T}})(K_k^{\\mathrm{T}} \\otimes I_m)$，积分后得\n$$I_{\\hat{\\xi}\\hat{u}} = I_{z\\hat{u}} + I_{x\\hat{u}}(K_k^{\\mathrm{T}} \\otimes I_m);$$\n3. $x^{\\mathrm{T}} \\otimes \\hat{\\xi}^{\\mathrm{T}} = x^{\\mathrm{T}} \\otimes z^{\\mathrm{T}} + (x^{\\mathrm{T}} I_n) \\otimes (x^{\\mathrm{T}} K_k^{\\mathrm{T}}) = x^{\\mathrm{T}} \\otimes z^{\\mathrm{T}} + (x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})(I_n \\otimes K_k^{\\mathrm{T}})$，积分后得\n$$I_{x\\hat{\\xi}} = I_{xz} + I_{xx}(I_n \\otimes K_k^{\\mathrm{T}});$$\n4. $\\hat{\\xi}^{\\mathrm{T}} \\otimes \\Delta_1^{\\mathrm{T}} = (x^{\\mathrm{T}} \\otimes \\Delta_1^{\\mathrm{T}})(K_k^{\\mathrm{T}} \\otimes I_m) + z^{\\mathrm{T}} \\otimes \\Delta_1^{\\mathrm{T}}$，积分后得\n$$I_{\\hat{\\xi}\\Delta_1} = I_{x\\Delta_1}(K_k^{\\mathrm{T}} \\otimes I_m) + I_{z\\Delta_1}.$$\n借助这五条恒等式，第二阶段全部数据块均可直接由单次在线采集的历史数据算得。",
+      "keyTakeaway": "两阶段在线学习分别利用 $B^{\\mathrm{T}} P_k = R K_{k+1}$ 与 $G^{\\mathrm{T}} S_{k,j} = R_1 M_{k,j+1}$ 以及辅助矩阵 $N_{k,j}, L_{k,j}$ 消除全部模型矩阵 $(A, B, E, F, G)$，并通过五条 Kronecker 恒等式复用同一批在线采样数据。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section IV-A & IV-B · Phase-One and Phase-Two Learning",
+        "verbatimQuote": "Given Kk such that A − BKk is Hurwitz, if there is a unique pair of matrices (Pk, Kk+1), with Pk = PT k, satisfying (23), we are able to replace (8) and (9) with (23). In this way, the iterative process does not need the knowledge of A or B. Next, we approximate the matrices S*, M*, and N*, which also appear in (13).",
+        "highlightAnchors": [
+          "if there is a unique pair of matrices",
+          "iterative process does not need the knowledge",
+          "which also appear in (13)"
+        ],
+        "highlightKeywords": [
+          "unique pair of matrices",
+          "does not need the knowledge of A or B",
+          "approximate the matrices S*, M*, and N*"
+        ],
+        "image": "evidence/P12/P12-Q09.webp",
+        "fullPageImage": "pages/P12/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P12-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合论文第 4 页第 IV-C 节与 Algorithm 1，请完成以下设计与代数验证：\n1. 完整写出 Algorithm 1 鲁棒 ADP 算法的全部 10 步执行流程、权重选择原则、内外两层终止判据及最终近似控制律 $\\tilde{u}$；\n2. 说明算法在学习阶段对初始镇定策略 $u_0$、探索噪声及数据采集次数的具体工程要求，并指出 Algorithm 1 原文排版中的两处小瑕疵；\n3. 通过严格矩阵代数验证：为何 Algorithm 1 第 10 步输出的近似控制律 $\\tilde{u} = -[(M_{k,j}^{\\mathrm{T}} R_1)^{-1}(N_{k,j} + R K_k) + M_{k,j} K_k]x - M_{k,j} z$ 在 $k, j \\to \\infty$ 时能够完全重构式 13 的理想鲁棒最优控制律 $u^*$，且整个合成过程无需已知 $G^{-1}$、$\\bar{E}$、$B$ 或 $(S^*)^{-1}$？",
+      "answer": "1. Algorithm 1 依次执行：第 1 步施加初始镇定控制律 $u = u_0$ 采集在线数据；第 2 步置 $k = 0$，按第 III 节小增益条件选取权重矩阵 $Q, R, W, R_1$ 及足够小的阈值 $\\varepsilon' > 0$；第 3 至 5 步循环求解式 23 得 $P_k, K_{k+1}$ 并令 $k \\leftarrow k + 1$，直至 $|P_k - P_{k-1}| < \\varepsilon'$；第 6 步按第 III 节条件确定 $W, R_1$ 并置 $j = 0$；第 7 至 9 步循环求解式 27 得 $S_{k,j}, M_{k,j+1}, N_{k,j}, L_{k,j}$ 并令 $j \\leftarrow j + 1$，直至 $|S_{k,j} - S_{k,j-1}| < \\varepsilon'$；第 10 步输出近似控制律 $\\tilde{u} = -[(M_{k,j}^{\\mathrm{T}} R_1)^{-1}(N_{k,j} + R K_k) + M_{k,j} K_k]x - M_{k,j} z$。\n2. 工程上需借助增益配置构造满足式 28 的初始镇定策略 $u_0 = -K_x x - K_z z$，在输入通道注入如多频正弦叠加形式的探测噪声以满足 Lemma 1 满列秩条件式 29，且两阶段只需单次在线数据采集后离线迭代求解线性方程；原文 Algorithm 1 的两处排版瑕疵在于第 2 步与第 6 步误将 Theorem 3.1 引作全文不存在的 Lemma 3.1，且第 2 步与第 6 步重复列出了 $W, R_1$ 的选取。\n3. 因为 $M^* = R_1^{-1} G^{\\mathrm{T}} S^*$，故 $M^{*\\mathrm{T}} R_1 = S^* G$、$(M^{*\\mathrm{T}} R_1)^{-1} = G^{-1}(S^*)^{-1}$；又 $N^* = S^*\\bar{E}$ 且 $R K^* = B^{\\mathrm{T}} P^*$，代入乘积即得 $(M^{*\\mathrm{T}} R_1)^{-1}(N^* + R K^*) = G^{-1}[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*]$，从而在无需任何系统矩阵的条件下精确重构理想控制律 $u^*$。",
+      "explanation": "第一步完整列出 Algorithm 1 鲁棒 ADP 算法的 10 步流程：\n第 1 步：向受控系统施加初始镇定控制策略 $u = u_0$，并采集满足充分激励区间数 $l \\ge l_0$ 的在线数据用于计算积分与差分算子块。\n第 2 步：令 $k = 0$，根据第 III 节定理条件选取权重矩阵 $Q, R, W, R_1$，并选定足够小的收敛阈值常数 $\\varepsilon' > 0$。\n第 3 步：进入第一阶段 `repeat` 循环。\n第 4 步：求解线性方程式 23 得到矩阵 $P_k$ 与 $K_{k+1}$，随后更新迭代步数 $k \\leftarrow k + 1$。\n第 5 步：判断第一阶段停止条件 $|P_k - P_{k-1}| < \\varepsilon'$，若不满足则返回第 3 步继续迭代。\n第 6 步：确认第二阶段权重矩阵 $W, R_1$ 并令 $j = 0$。\n第 7 步：进入第二阶段 `repeat` 循环。\n第 8 步：利用第一阶段收敛所得 $K_k$ 组装矩阵 $\\Phi_{k,j}$ 与向量 $\\Psi_{k,j}$，求解线性方程式 27 得到 $S_{k,j}, M_{k,j+1}, N_{k,j}, L_{k,j}$，随后更新 $j \\leftarrow j + 1$。\n第 9 步：判断第二阶段停止条件 $|S_{k,j} - S_{k,j-1}| < \\varepsilon'$，若不满足则返回第 7 步继续迭代。\n第 10 步：应用如下线性部分状态反馈作为最终近似最优鲁棒控制输入：\n$$\\tilde{u} = -\\left[\\left(M_{k,j}^{\\mathrm{T}} R_1\\right)^{-1}\\left(N_{k,j} + R K_k\\right) + M_{k,j} K_k\\right]x - M_{k,j} z.$$\n\n第二步说明工程实现要求与原文排版细节：\n1. 初始镇定控制律 $u_0 = -K_x x - K_z z$：学习数据采集期间系统必须保持全局稳定，要求存在 $\\bar{P} = \\bar{P}^{\\mathrm{T}} > \\bar{P}^*$ 与 $\\epsilon > 0$ 使式 28 成立，工程上可通过文献 [9] 的增益配置法离线整定。\n2. 探索噪声注入：单纯闭环衰减轨迹往往无法满足 Lemma 1 要求的满列秩条件式 29，因此需在 $u_0$ 上叠加如不同频率正弦之和构成的持续激励探测信号。\n3. 权重矩阵选取顺序：注意第 III 节中 $\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$ 依赖于 $\\bar{D} = H + G^{-1} K^* B D$，而 $K^*$ 在第一阶段结束后才得到近似值 $K_k$，因此需结合已知的 $\\|B\\|, \\|D\\|, \\|H\\|, \\|G^{-1}\\|$ 上界与第一阶段求得的 $\\|K_k\\|$ 来最终确定 $R_1$，这解释了第 6 步再次给出选取 $W, R_1$ 的物理原因。\n4. 原文排版瑕疵核对：第 2 步与第 6 步原文印作 `according to Lemma 3.1`，但第 III 节仅有 `Theorem 3.1` 而无 Lemma 3.1；此外第 5 步与第 9 步使用严格不等号 `<` 与符号 $\\varepsilon'$，而第 V 节仿真叙述中写作 `\\le 10^{-6}`，实现时二者等价。\n\n第三步验证第 10 步控制律的无模型重构机理：\n当迭代收敛即 $k, j \\to \\infty$ 时，由 Theorem 4.1 有 $K_k \\to K^*$、$M_{k,j} \\to M^*$、$N_{k,j} \\to N^* = S^*\\bar{E}$。注意到理想矩阵满足\n$$M^* = R_1^{-1} G^{\\mathrm{T}} S^*, \\qquad K^* = R^{-1} B^{\\mathrm{T}} P^*.$$\n对 $M^*$ 取转置并右乘 $R_1$，由对称性 $(R_1^{-1})^{\\mathrm{T}} = R_1^{-1}$、$(S^*)^{\\mathrm{T}} = S^*$ 得\n$$M^{*\\mathrm{T}} R_1 = \\left(S^* G R_1^{-1}\\right) R_1 = S^* G.$$\n因为 $S^* > 0$ 且 $G$ 非奇异，故 $M^{*\\mathrm{T}} R_1$ 可逆，其逆矩阵为\n$$\\left(M^{*\\mathrm{T}} R_1\\right)^{-1} = \\left(S^* G\\right)^{-1} = G^{-1} (S^*)^{-1}.$$\n另一方面，由 $K^* = R^{-1} B^{\\mathrm{T}} P^*$ 可得 $R K^* = B^{\\mathrm{T}} P^*$，从而\n$$N^* + R K^* = S^*\\bar{E} + B^{\\mathrm{T}} P^*.$$\n将两式相乘：\n$$\\left(M^{*\\mathrm{T}} R_1\\right)^{-1}\\left(N^* + R K^*\\right) = G^{-1}(S^*)^{-1}\\left(S^*\\bar{E} + B^{\\mathrm{T}} P^*\\right) = G^{-1}\\left[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*\\right].$$\n再结合 $-M^* K^* x - M^* z = -M^*(z + K^* x) = -M^*\\xi$，即得极限策略\n$$\\lim_{k,j \\to \\infty} \\tilde{u} = -G^{-1}\\left[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*\\right]x - M^*\\xi = u^*.$$\n由此可见，该公式巧妙利用 $(M_{k,j}^{\\mathrm{T}} R_1)^{-1}$ 替代 $G^{-1}(S^*)^{-1}$、利用 $R K_k$ 替代 $B^{\\mathrm{T}} P^*$、利用 $N_{k,j}$ 替代 $S^*\\bar{E}$，仅依靠已知设计权重 $R, R_1$ 与在线学习矩阵 $K_k, M_{k,j}, N_{k,j}$ 即可完整重构式 13 的理想反馈律。",
+      "keyTakeaway": "Algorithm 1 通过 $(M_{k,j}^{\\mathrm{T}} R_1)^{-1}$ 与 $R K_k$ 的代数恒等变形，把未知矩阵 $G^{-1}, (S^*)^{-1}, \\bar{E}, B$ 全部替换为在线可学矩阵与已知设计权重，实现了真正的无模型控制律合成。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section IV-C · Algorithm 1",
+        "verbatimQuote": "Notice that this initial stabilizing control policy u0 can be obtained using the idea of gain assignment [9]. In addition, to satisfy the rank condition in Lemma 1 below, additional exploration noise may need to be added into the control signal. The robust-ADP scheme can thus be summarized in Algorithm 1.",
+        "highlightAnchors": [
+          "obtained using the idea of gain assignment",
+          "satisfy the rank condition in Lemma 1 below",
+          "The robust-ADP scheme can thus be summarized in"
+        ],
+        "highlightKeywords": [
+          "gain assignment",
+          "exploration noise",
+          "Algorithm 1"
+        ],
+        "image": "evidence/P12/P12-Q10.webp",
+        "fullPageImage": "pages/P12/p04.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P12-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文第 III 节 Theorem 3.1 中，针对任意给定的正小常数 $\\gamma > 0$，论文通过选取权重矩阵 $Q, R, W, R_1$ 与常数 $\\alpha \\in [0, 1)$ 构造双层 ARE 式 7 与式 12。关于权重矩阵需满足的不等式条件以及小增益条件式 14 的作用机理，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "权重矩阵需满足 $\\alpha Q \\ge \\gamma^{-1} C^{\\mathrm{T}} C$、$\\alpha R^{-1} \\ge D D^{\\mathrm{T}}$、$W > 0$ 与 $\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$，其中 $\\bar{D} = H + G^{-1} K^* B D$；在 Lyapunov 导数配方法中，$x$-层与 $\\xi$-层各自产生 $+|\\Delta|^2$ 恰好被 Assumption 2 的 $-2|\\Delta|^2$ 抵消，而 $-\\gamma^{-1}|y|^2$ 与 $+c|y|^2$ 合并后当且仅当满足小增益条件 $\\gamma c \\le 1$ 时保持非正。"
+        },
+        {
+          "key": "B",
+          "text": "权重矩阵需满足 $\\alpha Q \\le \\gamma C^{\\mathrm{T}} C$、$\\alpha R \\ge D D^{\\mathrm{T}}$ 与 $\\alpha R_1 \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$，且小增益条件要求 $\\gamma / c \\ge 1$ 才能抵消动态不确定性增益 $c$。"
+        },
+        {
+          "key": "C",
+          "text": "参数 $\\alpha$ 必须严格满足 $\\alpha > 1$，以保证 Lyapunov 导数中的系数 $-(1 - \\alpha)$ 为正并加快状态收敛，同时无需已知 $B, D, H, G^{-1}$ 的范数上界即可验证 $\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$。"
+        },
+        {
+          "key": "D",
+          "text": "式 12 中的等效扰动通道矩阵定义为 $\\bar{D} = H - G K^* B D$，且由于 $\\xi$-层不显式受 $y$ 影响，因此小增益条件仅依赖于 $R_1$ 而与权重矩阵 $Q$ 的选择无关。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项对照第 2 页第 III 节 Theorem 3.1 及其推导过程：\n1. 权重矩阵条件：给定任意小的 $\\gamma > 0$，选取 $Q, R$ 与 $\\alpha \\in [0, 1)$ 满足 $\\alpha Q \\ge \\gamma^{-1} C^{\\mathrm{T}} C$ 和 $\\alpha R^{-1} \\ge D D^{\\mathrm{T}}$；在第二层 ARE 式 12 中选取 $W > 0$ 与 $R_1$ 满足 $\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$，其中 $\\bar{D} = H + G^{-1} K^* B D$。因为 $\\|B\\|, \\|D\\|, \\|H\\|, \\|G^{-1}\\|$ 的上界已知，故在得到 $K^*$ 后总可确定 $\\|\\bar{D}\\|$ 的上界并选出充分小的正定阵 $R_1$ 使 $\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$。\n2. 配方法与小增益抵消机制：在 $\\dot{V}$ 推导中，利用 $2x^{\\mathrm{T}} P^* B D\\Delta \\le x^{\\mathrm{T}} P^* B(DD^{\\mathrm{T}})B^{\\mathrm{T}} P^* x + |\\Delta|^2 \\le \\alpha x^{\\mathrm{T}} P^* B R^{-1} B^{\\mathrm{T}} P^* x + |\\Delta|^2$ 以及 $2\\xi^{\\mathrm{T}} S^* G \\bar{D}\\Delta \\le \\alpha \\xi^{\\mathrm{T}} S^* G R_1^{-1} G^{\\mathrm{T}} S^*\\xi + |\\Delta|^2$，两层共产生 $+2|\\Delta|^2$，恰好与 Assumption 2 式 11 中的 $-2|\\Delta|^2$ 完全相消；同时 $-\\alpha x^{\\mathrm{T}} Q x \\le -\\gamma^{-1}|y|^2$ 与式 11 中的 $+c|y|^2$ 合并为 $-(\\gamma^{-1} - c)|y|^2 = -\\gamma^{-1}(1 - \\gamma c)|y|^2$，因此只要小增益条件 $\\gamma c \\le 1$ 成立，该项即非正。而 $\\alpha \\in [0, 1)$ 保证剩余二次项前的系数 $-(1 - \\alpha) < 0$。\n选项 B 颠倒了不等号方向与小增益乘积关系；选项 C 把 $\\alpha$ 范围写反；选项 D 写错了 $\\bar{D}$ 且忽视了 $Q$ 决定 $\\gamma^{-1} C^{\\mathrm{T}} C$ 的核心作用。因此选项 A 正确。",
+      "keyTakeaway": "通过 $\\alpha \\in [0, 1)$、$\\alpha Q \\ge \\gamma^{-1} C^{\\mathrm{T}} C$、$\\alpha R^{-1} \\ge D D^{\\mathrm{T}}$ 与 $\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$，双层配方法精确将扰动代价汇总为 $+2|\\Delta|^2 - \\gamma^{-1}|y|^2$，与 Assumption 2 的 $-2|\\Delta|^2 + c|y|^2$ 在小增益条件 $\\gamma c \\le 1$ 下完全抵消。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section III · Weight Selection and Small-Gain Condition",
+        "verbatimQuote": "We now show that an arbitrarily small L2 gain can be obtained for the subsystem (2)–(4). Given any arbitrarily small constant γ > 0, we can choose Q and R in (7) such that there exists a constant α ∈ [0, 1) satisfying αQ ≥ γ−1CT C and αR−1 ≥ DDT. Define K* = R−1BT P*, ξ = z + K*x, Ac = A − BK*, and let S* > 0 be the symmetric solution of the ARE",
+        "highlightAnchors": [
+          "an arbitrarily small L2 gain can be obtained",
+          "Given any arbitrarily small constant",
+          "be the symmetric solution of the ARE"
+        ],
+        "highlightKeywords": [
+          "arbitrarily small L2 gain",
+          "αQ ≥ γ−1CT C and αR−1 ≥ DDT",
+          "symmetric solution of the ARE"
+        ],
+        "image": "evidence/P12/P12-Q11.webp",
+        "fullPageImage": "pages/P12/p02.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P12-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 IV-D 节通过 Lemma 1 与 Theorem 4.1 确立了两阶段在线学习的解唯一性与收敛性。关于 Lemma 1 的满列秩条件式 29 以及 Theorem 4.1 的证明逻辑，下列说法完全正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "式 29 要求七块积分矩阵拼接后的秩等于 $n^2 + m^2 + 3mn + 2m^2$，因为 $x \\otimes x$ 与 $z \\otimes z$ 的所有分量之间不存在线性相关性。"
+        },
+        {
+          "key": "B",
+          "text": "Theorem 4.1 的证明依赖在每一步在线迭代后利用神经网络重新辨识矩阵 $(A, B, E, F, G)$，从而间接验证 $A_k$ 与 $F_{k,j}$ 的特征值实部为负。"
+        },
+        {
+          "key": "C",
+          "text": "Lemma 1 只需在初始时刻 $k = 0, j = 0$ 验证 $A_0$ 为 Hurwitz 即可推出式 27 的唯一解，与 $F_{k,j}$ 是否为 Hurwitz 无关；且 Theorem 4.1 中仅能保证 $S_{k,j} \\to S^*$，不能保证 $N_{k,j}$ 与 $L_{k,j}$ 收敛。"
+        },
+        {
+          "key": "D",
+          "text": "由于 $x_i x_j = x_j x_i$ 与 $z_i z_j = z_j z_i$ 带来的对称冗余，$I_{xx}$ 与 $I_{zz}$ 的最大可能列秩分别为 $\\frac{n(n+1)}{2}$ 与 $\\frac{m(m+1)}{2}$，故式 29 的秩条件为 $\\mathrm{rank}([I_{xx}, I_{xz}, I_{zz}, I_{x\\hat{u}}, I_{z\\hat{u}}, I_{x\\Delta_1}, I_{z\\Delta_1}]) = \\frac{n(n+1)}{2} + \\frac{m(m+1)}{2} + 3mn + 2m^2$；在此条件下，结合式 21 与 Lemma 1 可证式 23 与式 8 至式 9 严格等价，进而直接调用 Kleinman 定理 [11] 证得 Theorem 4.1 的全部极限收敛性质。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "对照第 4 页 Lemma 1、Theorem 4.1 及其证明逐项核实：\n1. 满列秩计数逻辑：矩阵 $[I_{xx}, I_{xz}, I_{zz}, I_{x\\hat{u}}, I_{z\\hat{u}}, I_{x\\Delta_1}, I_{z\\Delta_1}]$ 共含七个分块，其中 $I_{xx}$ 因二次单项式对称性最大列秩为 $\\frac{n(n+1)}{2}$，$I_{zz}$ 最大列秩为 $\\frac{m(m+1)}{2}$，$I_{xz}, I_{x\\hat{u}}, I_{x\\Delta_1}$ 各自含 $mn$ 列合计 $3mn$，$I_{z\\hat{u}}, I_{z\\Delta_1}$ 各自含 $m^2$ 列合计 $2m^2$。七块相加即得式 29 右端 $\\frac{n(n+1)}{2} + \\frac{m(m+1)}{2} + 3mn + 2m^2$，故选项 A 忽略对称冗余而错误。\n2. Lemma 1 的前提与结论：要求 $A_k$ 与 $F_{k,j}$ 均为 Hurwitz，且对一切 $l \\ge l_0$ 满足式 29，从而推出式 23 有唯一解 $(P_k = P_k^{\\mathrm{T}}, K_{k+1})$、式 27 有唯一解 $(S_{k,j} = S_{k,j}^{\\mathrm{T}}, M_{k,j+1}, N_{k,j}, L_{k,j})$，故选项 C 错误。\n3. Theorem 4.1 的证明思路：一方面，由式 8 与式 9 确定的 $(P_k, K_{k+1})$ 必沿轨迹满足积分方程式 21，因而必是式 23 的解；另一方面，由 Lemma 1 可知式 23 的对称解 $(P_k, K_{k+1})$ 唯一，因此迭代求解式 23 与迭代求解式 8 至式 9 完全等价，无需辨识系统矩阵即可直接由 Kleinman 定理 [11] 得到 $A_k$ 恒为 Hurwitz 且 $P_k \\to P^*, K_k \\to K^*$；同理可证第二阶段 $F_{k,j}$ 恒为 Hurwitz，且 $S_{k,j} \\to S^*$、$M_{k,j} \\to M^*$、$N_{k,j} \\to S^*\\bar{E}$、$L_{k,j} \\to B^{\\mathrm{T}} K^{*\\mathrm{T}} S^*$。故选项 B 错误，选项 D 正确。",
+      "keyTakeaway": "Lemma 1 满列秩式 29 扣除了 $I_{xx}$ 与 $I_{zz}$ 的对称重复列；Theorem 4.1 通过解的唯一性建立免模型在线方程与 Kleinman 策略迭代的严格等价，从而无需系统辨识地完成收敛性证明。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section IV-D · Proof of Theorem 4.1",
+        "verbatimQuote": "Proof: If Pk = PT k is the solution of (23), Kk+1 is uniquely determined by R−1BT Pk. By (21), we know Pk and Kk+1 satisfy (23). Together with Lemma 1, we know that Pk = PT k and Kk+1 satisfying (23) must be the unique solution of (8) and (9). Therefore, the iteration in (23) is equivalent to (8) and (9). Hence, property 1) of Theorem 4.1 is proved by means of the Theorem of [11]. Following the same reasoning, property 2) of Theorem 4.1 can also be proved.",
+        "highlightAnchors": [
+          "Together with Lemma 1, we know that",
+          "must be the unique solution of (8) and (9)",
+          "proved by means of the Theorem of"
+        ],
+        "highlightKeywords": [
+          "Together with Lemma 1",
+          "equivalent to (8) and (9)",
+          "Theorem of [11]"
+        ],
+        "image": "evidence/P12/P12-Q12.webp",
+        "fullPageImage": "pages/P12/p04.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P12-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整证明论文第 III 节的 **Theorem 3.1**：在 Assumptions 1 与 2 成立，权重矩阵满足 $\\alpha \\in [0, 1)$、$\\alpha Q \\ge \\gamma^{-1} C^{\\mathrm{T}} C$、$\\alpha R^{-1} \\ge D D^{\\mathrm{T}}$、$W > 0$ 与 $\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$，且小增益条件 $\\gamma c \\le 1$ 成立时，控制策略式 13\n$$u^* = -\\left[\\left(M^{*\\mathrm{T}} R_1\\right)^{-1}\\left(N^* + R K^*\\right) + M^* K^*\\right]x - M^* z$$\n全局渐近镇定由式 1 至式 4 组成的闭环互联系统。要求补全原文简略带过的全部配方法代数步骤，并说明如何由 Lyapunov 导数结合 Assumption 1 与 LaSalle 不变集原理得到全局渐近稳定性 GAS。",
+      "answer": "取反步变换 $\\xi = z + K^* x$ 与复合 Lyapunov 函数 $V(x, z, w) = x^{\\mathrm{T}} P^* x + \\xi^{\\mathrm{T}} S^*\\xi + U(w)$。借助恒等式 $(M^{*\\mathrm{T}} R_1)^{-1}(N^* + R K^*) = G^{-1}[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*]$ 将 $u^*$ 代入 $\\dot{\\xi}$，交叉项 $+2x^{\\mathrm{T}} P^* B\\xi$ 与 $-2\\xi^{\\mathrm{T}} B^{\\mathrm{T}} P^* x$ 精确抵消；对两层不确定性交叉项 $2x^{\\mathrm{T}} P^* B D\\Delta$ 与 $2\\xi^{\\mathrm{T}} S^* G\\bar{D}\\Delta$ 分别配方，利用 ARE 式 7、式 12 与矩阵不等式 $\\alpha R^{-1} \\ge D D^{\\mathrm{T}}$、$\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$、$\\alpha Q \\ge \\gamma^{-1} C^{\\mathrm{T}} C$，合并 Assumption 2 式 11 的 $\\dot{U} \\le -2|\\Delta|^2 + c|y|^2$ 及小增益条件 $\\gamma c \\le 1$，严格证得\n$$\\dot{V} \\le -(1 - \\alpha)x^{\\mathrm{T}}\\left(Q + P^* B R^{-1} B^{\\mathrm{T}} P^*\\right)x - (1 - \\alpha)\\xi^{\\mathrm{T}}\\left(W + S^* G R_1^{-1} G^{\\mathrm{T}} S^*\\right)\\xi \\le 0.$$\n再结合 $V$ 的正定径向无界性、Assumption 1 的全局有界保证以及 LaSalle 不变集原理，最终证得闭环系统原点平凡解的全局渐近稳定性。",
+      "explanation": "第一步完成坐标变换与闭环动力学改写：\n记 $K^* = R^{-1} B^{\\mathrm{T}} P^*$、$A_c = A - B K^*$，引入反步误差变量 $\\xi = z + K^* x$，则 $z = \\xi - K^* x$。将其代入式 2 得\n$$\\dot{x} = Ax + B(\\xi - K^* x + D\\Delta) = A_c x + B\\xi + B D\\Delta.$$\n对 $\\xi$ 求导并代入式 3 与 $\\dot{x}$，有\n$$\\dot{\\xi} = Ex + F(\\xi - K^* x) + G(u + H\\Delta) + K^*(A_c x + B\\xi + B D\\Delta) = \\bar{E}x + \\bar{F}\\xi + G(u + \\bar{D}\\Delta),$$\n其中 $\\bar{E} = E + K^* A_c - F K^*$、$\\bar{F} = F + K^* B$、$\\bar{D} = H + G^{-1} K^* B D$。\n化简控制策略式 13：由 $M^* = R_1^{-1} G^{\\mathrm{T}} S^*$ 得 $M^{*\\mathrm{T}} R_1 = S^* G$，故 $(M^{*\\mathrm{T}} R_1)^{-1} = G^{-1}(S^*)^{-1}$；又由 $N^* = S^*\\bar{E}$ 与 $R K^* = B^{\\mathrm{T}} P^*$，得\n$$u^* = -G^{-1}(S^*)^{-1}(S^*\\bar{E} + B^{\\mathrm{T}} P^*)x - M^*(K^* x + z) = -G^{-1}\\left[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*\\right]x - M^*\\xi.$$\n将 $u^*$ 代入 $\\dot{\\xi}$ 方程，消去 $\\bar{E}x$ 项后得到闭环 $\\xi$-动力学：\n$$\\dot{\\xi} = -(S^*)^{-1} B^{\\mathrm{T}} P^* x + (\\bar{F} - G M^*)\\xi + G\\bar{D}\\Delta.$$\n\n第二步计算复合 Lyapunov 函数式 15 的时间导数并逐项配方：\n构造 Lyapunov 函数式 15：\n$$V(x, z, w) = x^{\\mathrm{T}} P^* x + \\xi^{\\mathrm{T}} S^*\\xi + U(w).$$\n因为 $P^* > 0$、$S^* > 0$、$U(w)$ 正定径向无界且 $(x, z) \\leftrightarrow (x, \\xi)$ 为可逆线性变换，故 $V(x, z, w)$ 关于全状态 $(x, z, w)$ 连续可微、正定且径向无界。分三部分计算 $\\dot{V}$：\n1. 对 $x^{\\mathrm{T}} P^* x$ 求导：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(x^{\\mathrm{T}} P^* x\\right) = x^{\\mathrm{T}}(A_c^{\\mathrm{T}} P^* + P^* A_c)x + 2x^{\\mathrm{T}} P^* B\\xi + 2x^{\\mathrm{T}} P^* B D\\Delta.$$\n由 ARE 式 7 即 $P^* A + A^{\\mathrm{T}} P^* + Q - P^* B R^{-1} B^{\\mathrm{T}} P^* = 0$，计算得\n$$A_c^{\\mathrm{T}} P^* + P^* A_c = A^{\\mathrm{T}} P^* + P^* A - 2 P^* B R^{-1} B^{\\mathrm{T}} P^* = -Q - P^* B R^{-1} B^{\\mathrm{T}} P^*.$$\n对不确定性交叉项施加配方法不等式 $2a^{\\mathrm{T}} b \\le |a|^2 + |b|^2$，并利用条件 $\\alpha R^{-1} \\ge D D^{\\mathrm{T}}$：\n$$2x^{\\mathrm{T}} P^* B D\\Delta = 2\\left(D^{\\mathrm{T}} B^{\\mathrm{T}} P^* x\\right)^{\\mathrm{T}}\\Delta \\le x^{\\mathrm{T}} P^* B(D D^{\\mathrm{T}}) B^{\\mathrm{T}} P^* x + |\\Delta|^2 \\le \\alpha x^{\\mathrm{T}} P^* B R^{-1} B^{\\mathrm{T}} P^* x + |\\Delta|^2.$$\n同时拆分 $-x^{\\mathrm{T}} Q x = -(1 - \\alpha)x^{\\mathrm{T}} Q x - \\alpha x^{\\mathrm{T}} Q x$，并结合 $\\alpha Q \\ge \\gamma^{-1} C^{\\mathrm{T}} C$ 与 $y = Cx$ 得 $-\\alpha x^{\\mathrm{T}} Q x \\le -\\gamma^{-1}|y|^2$。汇总第一部分得：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(x^{\\mathrm{T}} P^* x\\right) \\le -(1 - \\alpha)x^{\\mathrm{T}}\\left(Q + P^* B R^{-1} B^{\\mathrm{T}} P^*\\right)x + 2x^{\\mathrm{T}} P^* B\\xi - \\gamma^{-1}|y|^2 + |\\Delta|^2.$$\n2. 对 $\\xi^{\\mathrm{T}} S^*\\xi$ 求导：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\xi^{\\mathrm{T}} S^*\\xi\\right) = -2\\xi^{\\mathrm{T}} B^{\\mathrm{T}} P^* x + \\xi^{\\mathrm{T}}\\left[(\\bar{F} - G M^*)^{\\mathrm{T}} S^* + S^*(\\bar{F} - G M^*)\\right]\\xi + 2\\xi^{\\mathrm{T}} S^* G\\bar{D}\\Delta.$$\n由 ARE 式 12 与 $M^* = R_1^{-1} G^{\\mathrm{T}} S^*$ 得\n$$(\\bar{F} - G M^*)^{\\mathrm{T}} S^* + S^*(\\bar{F} - G M^*) = \\bar{F}^{\\mathrm{T}} S^* + S^*\\bar{F} - 2 S^* G R_1^{-1} G^{\\mathrm{T}} S^* = -W - S^* G R_1^{-1} G^{\\mathrm{T}} S^*.$$\n对交叉项配方并利用 $\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$：\n$$2\\xi^{\\mathrm{T}} S^* G\\bar{D}\\Delta = 2\\left(\\bar{D}^{\\mathrm{T}} G^{\\mathrm{T}} S^*\\xi\\right)^{\\mathrm{T}}\\Delta \\le \\xi^{\\mathrm{T}} S^* G(\\bar{D}\\bar{D}^{\\mathrm{T}}) G^{\\mathrm{T}} S^*\\xi + |\\Delta|^2 \\le \\alpha \\xi^{\\mathrm{T}} S^* G R_1^{-1} G^{\\mathrm{T}} S^*\\xi + |\\Delta|^2.$$\n又因 $W > 0$ 且 $\\alpha \\in [0, 1)$，有 $-\\xi^{\\mathrm{T}} W\\xi = -(1 - \\alpha)\\xi^{\\mathrm{T}} W\\xi - \\alpha \\xi^{\\mathrm{T}} W\\xi \\le -(1 - \\alpha)\\xi^{\\mathrm{T}} W\\xi$。汇总第二部分得：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\xi^{\\mathrm{T}} S^*\\xi\\right) \\le -2x^{\\mathrm{T}} P^* B\\xi - (1 - \\alpha)\\xi^{\\mathrm{T}}\\left(W + S^* G R_1^{-1} G^{\\mathrm{T}} S^*\\right)\\xi + |\\Delta|^2.$$\n3. 加入 Assumption 2 式 11 的 $\\dot{U}(w) \\le -2|\\Delta|^2 + c|y|^2$，三部分相加：\n交叉项 $+2x^{\\mathrm{T}} P^* B\\xi$ 与 $-2x^{\\mathrm{T}} P^* B\\xi$ 精确抵消；不确定项 $+|\\Delta|^2 + |\\Delta|^2 - 2|\\Delta|^2 = 0$ 精确抵消；输出项汇总为 $-(\\gamma^{-1} - c)|y|^2 = -\\gamma^{-1}(1 - \\gamma c)|y|^2$。在小增益条件 $\\gamma c \\le 1$ 下有 $-\\gamma^{-1}(1 - \\gamma c)|y|^2 \\le 0$，于是严格得到：\n$$\\dot{V} \\le -(1 - \\alpha)x^{\\mathrm{T}}\\left(Q + P^* B R^{-1} B^{\\mathrm{T}} P^*\\right)x - (1 - \\alpha)\\xi^{\\mathrm{T}}\\left(W + S^* G R_1^{-1} G^{\\mathrm{T}} S^*\\right)\\xi \\le 0.$$\n\n第三步论证全局有界性与 LaSalle 全局渐近稳定性：\n因为 $V$ 正定径向无界且 $\\dot{V} \\le 0$，结合 Assumption 1 的无偏移 SUO 与 IOS 性质，闭环系统的一切解 $(x(t), z(t), w(t))$ 在 $[0, \\infty)$ 上全局有界且关于原点稳定。进一步考察集合 $\\{\\dot{V} = 0\\}$ 内的最大不变集：由于 $1 - \\alpha > 0$ 且 $W > 0$，在该不变集上必有 $\\xi \\equiv 0$、$Q^{1/2} x \\equiv 0$ 与 $K^* x = R^{-1} B^{\\mathrm{T}} P^* x \\equiv 0$，由此得 $z = \\xi - K^* x \\equiv 0$；同时由 $\\alpha Q \\ge \\gamma^{-1} C^{\\mathrm{T}} C$ 或配方法等号成立条件推得 $y \\equiv 0$ 与 $\\Delta \\equiv 0$，此时 $x$-动力学退化为 $\\dot{x} = Ax$ 且 $Q^{1/2} x \\equiv 0$，由 $(A, Q^{1/2})$ 可观性立得 $x \\equiv 0$。直接应用 LaSalle 不变集原理 [10]，即证得闭环系统原点平凡解全局渐近稳定。",
+      "keyTakeaway": "Theorem 3.1 通过 $(M^{*\\mathrm{T}} R_1)^{-1}(N^* + R K^*)$ 消去 $\\bar{E}x$ 与反步交叉项 $2x^{\\mathrm{T}} P^* B\\xi$，再借双层配方法与小增益条件 $\\gamma c \\le 1$ 抵消全部 $|\\Delta|^2$ 与 $|y|^2$ 项，由 LaSalle 不变集原理确立 GAS。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section III · Theorem 3.1 and Proof",
+        "verbatimQuote": "Theorem 3.1: Under Assumptions 1 and 2, the control policy (13) globally asymptotically stabilizes the closed-loop system comprised of (1)–(4), if the small-gain condition holds γc ≤ 1. Proof: Define V(x, z, w) = xT P*x + ξT S*ξ + U(w). Then, along the solutions of the closed-loop system comprised of (1)–(4) and (13), by completing squares, it follows that ... By Assumption 1, all solutions of the closed-loop system are globally bounded. Moreover, a direct application of LaSalle's Invariance Principle [10] yields the global asymptotic stability (GAS) of the trivial solution of the closed-loop system.",
+        "highlightAnchors": [
+          "globally asymptotically stabilizes the closed-loop system",
+          "if the small-gain condition holds",
+          "solutions of the closed-loop system are globally bounded"
+        ],
+        "highlightKeywords": [
+          "small-gain condition",
+          "completing squares",
+          "LaSalle's Invariance Principle"
+        ],
+        "image": "evidence/P12/P12-Q13.webp",
+        "fullPageImage": "pages/P12/p02.webp",
+        "highlightLines": 18
+      }
+    },
+    {
+      "id": "P12-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整证明论文第 III 节的 **Proposition 1**，阐明鲁棒控制策略 $u^*$ 在无动态不确定性即 $\\Delta \\equiv 0$ 情形下的最优性即逆最优性：\n1. 从式 2 与式 3 在 $\\Delta \\equiv 0$ 时的方程出发，结合坐标变换 $\\xi = z + K^* x$ 与控制输入变换 $v = u + G^{-1}[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*]x$，推导紧凑增广线性系统式 16；\n2. 逐块展开验证 $\\bar{P}^* = \\mathrm{block\\,diag}(P^*, S^*)$ 严格满足增广代数 Riccati 方程式 19，其中 $Q_1 = \\mathrm{block\\,diag}(Q + K^{*\\mathrm{T}} R K^*, W)$；\n3. 由线性最优控制理论导出使性能指标 $J_1$ 式 17 最小的最优控制律 $v^*$ 式 20，验证其与式 13 的控制策略 $u^*$ 完全等价，并给出最优代价 $J_1^*$ 的显式表达式。",
+      "answer": "1. 当 $\\Delta \\equiv 0$ 时，$(x, \\xi)$ 动力学满足 $\\dot{x} = A_c x + B\\xi$ 与 $\\dot{\\xi} = \\bar{E}x + \\bar{F}\\xi + Gu$；代入 $Gu = Gv - \\bar{E}x - (S^*)^{-1} B^{\\mathrm{T}} P^* x$ 即得增广系统式 16：$\\dot{X} = A_1 X + G_1 v$，其中 $X = [x^{\\mathrm{T}}, \\xi^{\\mathrm{T}}]^{\\mathrm{T}}$、$A_1 = \\begin{bmatrix} A_c & B \\\\ -(S^*)^{-1} B^{\\mathrm{T}} P^* & \\bar{F} \\end{bmatrix}$、$G_1 = \\begin{bmatrix} 0 \\\\ G \\end{bmatrix}$。\n2. 将 $\\bar{P}^* = \\mathrm{block\\,diag}(P^*, S^*)$ 代入式 19 左端后，非对角块 $P^* B - P^* B = 0$ 与 $-B^{\\mathrm{T}} P^* + B^{\\mathrm{T}} P^* = 0$ 精确相消，左上角块化简为 ARE 式 7 左端恒等于 $0$，右下角块化简为 ARE 式 12 左端恒等于 $0$，从而证得 $\\bar{P}^*$ 严格求解增广 ARE 式 19。\n3. 由线性二次型最优控制理论得最优律 $v^* = -R_1^{-1} G_1^{\\mathrm{T}} \\bar{P}^* X = -R_1^{-1} G^{\\mathrm{T}} S^*\\xi = -M^*\\xi$，反解 $u^*$ 恰好还原式 13；对应的最小性能指标为 $J_1^* = X(0)^{\\mathrm{T}} \\bar{P}^* X(0) = x(0)^{\\mathrm{T}} P^* x(0) + \\xi(0)^{\\mathrm{T}} S^*\\xi(0)$。",
+      "explanation": "第一步推导无动态不确定性下的增广系统式 16：\n令 $\\Delta \\equiv 0$，则 $\\Delta_1(w, y) \\equiv 0$、$\\Delta_2(w, y) \\equiv 0$。由 Theorem 3.1 的坐标变换 $\\xi = z + K^* x$，系统式 2 与式 3 化为\n$$\\dot{x} = A_c x + B\\xi, \\qquad \\dot{\\xi} = \\bar{E}x + \\bar{F}\\xi + Gu,$$\n其中 $A_c = A - B K^*$、$\\bar{E} = E + K^* A_c - F K^*$、$\\bar{F} = F + K^* B$。定义变换后的控制输入\n$$v = u + G^{-1}\\left[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*\\right]x,$$\n两边左乘非奇异矩阵 $G$ 移项得\n$$Gu = Gv - \\bar{E}x - (S^*)^{-1} B^{\\mathrm{T}} P^* x.$$\n代入 $\\dot{\\xi}$ 方程后，$\\bar{E}x$ 项抵消，得到\n$$\\dot{\\xi} = -(S^*)^{-1} B^{\\mathrm{T}} P^* x + \\bar{F}\\xi + Gv.$$\n令增广状态向量 $X = \\begin{bmatrix} x \\\\ \\xi \\end{bmatrix} \\in \\mathbb{R}^{n+m}$，注记原论文第 3 页印刷版误将列向量 $X$ 内部写成带转置的 $\\begin{bmatrix} x^{\\mathrm{T}} \\\\ \\xi^{\\mathrm{T}} \\end{bmatrix}$，实际应为列向量 $[x^{\\mathrm{T}}, \\xi^{\\mathrm{T}}]^{\\mathrm{T}}$，则整体写成式 16：\n$$\\dot{X} = A_1 X + G_1 v, \\qquad A_1 = \\begin{bmatrix} A_c & B \\\\ -(S^*)^{-1} B^{\\mathrm{T}} P^* & \\bar{F} \\end{bmatrix}, \\qquad G_1 = \\begin{bmatrix} 0 \\\\ G \\end{bmatrix}.$$\n\n第二步逐块验证 $\\bar{P}^* = \\mathrm{block\\,diag}(P^*, S^*)$ 满足增广 ARE 式 19：\n已知 $P^* = P^{*\\mathrm{T}} > 0$ 与 $S^* = S^{*\\mathrm{T}} > 0$，故 $\\bar{P}^* = \\begin{bmatrix} P^* & 0 \\\\ 0 & S^* \\end{bmatrix} > 0$。分别计算式 19 左端各项：\n1. 计算 $\\bar{P}^* A_1$ 与 $A_1^{\\mathrm{T}} \\bar{P}^*$：\n$$\\bar{P}^* A_1 = \\begin{bmatrix} P^* & 0 \\\\ 0 & S^* \\end{bmatrix} \\begin{bmatrix} A_c & B \\\\ -(S^*)^{-1} B^{\\mathrm{T}} P^* & \\bar{F} \\end{bmatrix} = \\begin{bmatrix} P^* A_c & P^* B \\\\ -B^{\\mathrm{T}} P^* & S^*\\bar{F} \\end{bmatrix},$$\n$$A_1^{\\mathrm{T}} \\bar{P}^* = \\left(\\bar{P}^* A_1\\right)^{\\mathrm{T}} = \\begin{bmatrix} A_c^{\\mathrm{T}} P^* & -P^* B \\\\ B^{\\mathrm{T}} P^* & \\bar{F}^{\\mathrm{T}} S^* \\end{bmatrix}.$$\n两者相加时，非对角块 $P^* B - P^* B = 0$ 与 $-B^{\\mathrm{T}} P^* + B^{\\mathrm{T}} P^* = 0$ 完全相消，得到块对角阵：\n$$A_1^{\\mathrm{T}} \\bar{P}^* + \\bar{P}^* A_1 = \\begin{bmatrix} A_c^{\\mathrm{T}} P^* + P^* A_c & 0 \\\\ 0 & \\bar{F}^{\\mathrm{T}} S^* + S^*\\bar{F} \\end{bmatrix}.$$\n2. 计算二次项 $\\bar{P}^* G_1 R_1^{-1} G_1^{\\mathrm{T}} \\bar{P}^*$：\n由于 $\\bar{P}^* G_1 = \\begin{bmatrix} 0 \\\\ S^* G \\end{bmatrix}$，有\n$$\\bar{P}^* G_1 R_1^{-1} G_1^{\\mathrm{T}} \\bar{P}^* = \\begin{bmatrix} 0 & 0 \\\\ 0 & S^* G R_1^{-1} G^{\\mathrm{T}} S^* \\end{bmatrix}.$$\n3. 结合 $Q_1 = \\begin{bmatrix} Q + K^{*\\mathrm{T}} R K^* & 0 \\\\ 0 & W \\end{bmatrix}$ 求总和，非对角块全为零，两个主对角块分别为：\n左上角块：\n$$A_c^{\\mathrm{T}} P^* + P^* A_c + Q + K^{*\\mathrm{T}} R K^* = \\left(A^{\\mathrm{T}} P^* + P^* A - 2 P^* B R^{-1} B^{\\mathrm{T}} P^*\\right) + Q + P^* B R^{-1} B^{\\mathrm{T}} P^* = A^{\\mathrm{T}} P^* + P^* A + Q - P^* B R^{-1} B^{\\mathrm{T}} P^* = 0,$$\n该等式由 ARE 式 7 保证；\n右下角块：\n$$\\bar{F}^{\\mathrm{T}} S^* + S^*\\bar{F} + W - S^* G R_1^{-1} G^{\\mathrm{T}} S^* = 0,$$\n该等式由 ARE 式 12 保证。因此 $\\bar{P}^*$ 严格是增广 ARE 式 19 的对称正定解。\n\n第三步导出最优控制律 $v^*$ 并验证与 $u^*$ 的等价性：\n根据线性二次型最优控制理论 [15]，使二次性能指标式 17 即 $J_1 = \\int_0^\\infty (X^{\\mathrm{T}} Q_1 X + v^{\\mathrm{T}} R_1 v)\\,\\mathrm{d}\\tau$ 最小的最优状态反馈控制律唯一确定为式 20：\n$$v^* = -R_1^{-1} G_1^{\\mathrm{T}} \\bar{P}^* X = -R_1^{-1} \\begin{bmatrix} 0 & G^{\\mathrm{T}} \\end{bmatrix} \\begin{bmatrix} P^* & 0 \\\\ 0 & S^* \\end{bmatrix} \\begin{bmatrix} x \\\\ \\xi \\end{bmatrix} = -R_1^{-1} G^{\\mathrm{T}} S^*\\xi = -M^*\\xi.$$\n将其代回变换关系式 18 即 $v^* = u^* + G^{-1}[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*]x$，解出\n$$u^* = -G^{-1}\\left[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*\\right]x - M^*(z + K^* x) = -\\left[(M^{*\\mathrm{T}} R_1)^{-1}(N^* + R K^*) + M^* K^*\\right]x - M^* z,$$\n与 Theorem 3.1 式 13 完全一致。同时，该 LQR 问题的最小性能指标值为\n$$J_1^* = X(0)^{\\mathrm{T}} \\bar{P}^* X(0) = x(0)^{\\mathrm{T}} P^* x(0) + \\xi(0)^{\\mathrm{T}} S^*\\xi(0),$$\n该式也是后续 Remark 3 导出不确定性下性能上界式 32 的基础。",
+      "keyTakeaway": "在输入变换 $v$ 下，增广系统矩阵 $A_1$ 的反对称耦合结构使 $A_1^{\\mathrm{T}}\\bar{P}^* + \\bar{P}^* A_1$ 的非对角块恰好相消，从而将两层 ARE 式 7 与式 12 合并为单一增广 ARE 式 19，直接证得鲁棒控制律 $u^*$ 在无扰动时的最优性。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Proposition 1 and Proof",
+        "verbatimQuote": "Proposition 1: Under the conditions in Theorem 3.1, the performance index J1 = ∫0∞ [XT Q1X + vT R1v] dτ for system (16) is minimized under the control policy v* = u* + G−1[Ē + (S*)−1BT P*]x. Proof: It is easy to check that P̄* = block diag (P*, S*) is the solution to the following ARE: A1T P̄* + P̄* A1 + Q1 − P̄* G1 R1−1 G1T P̄* = 0 where Q1 = block diag(Q + K*T R K*, W). Therefore, by linear optimal control theory [15], we obtain the optimal control policy v* = −R1−1 G1T P̄* X = −M*ξ. The proof is thus complete.",
+        "highlightAnchors": [
+          "Under the conditions in Theorem 3.1, the performance",
+          "is the solution to the following ARE",
+          "by linear optimal control theory"
+        ],
+        "highlightKeywords": [
+          "performance index",
+          "block diag (P*, S*)",
+          "optimal control policy"
+        ],
+        "image": "evidence/P12/P12-Q14.webp",
+        "fullPageImage": "pages/P12/p03.webp",
+        "highlightLines": 28
+      }
+    },
+    {
+      "id": "P12-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整证明论文第 IV-D 节的 **Lemma 1** 即附录标题 Proof of Lemma 4.1 与 **Theorem 4.1**：\n1. 在 $A_k$ 为 Hurwitz 与满列秩条件式 29 成立时，通过齐次方程 $\\Theta_k\\,\\mathrm{vec}([P, K]) = 0$、对称化向量 $\\bar{x}, \\hat{Y}$、积分矩阵 $I_{\\bar{x}}$ 与秩下界估计，严格证明第一阶段式 23 存在唯一对称解 $(P_k = P_k^{\\mathrm{T}}, K_{k+1})$；\n2. 在 $F_{k,j}$ 为 Hurwitz 与满列秩条件式 29 成立时，利用非奇异线性变换阵 $T_n$ 与秩夹逼不等式，导出齐次方程组式 45 至式 48，严格证明第二阶段式 27 存在唯一解 $(S_{k,j} = S_{k,j}^{\\mathrm{T}}, M_{k,j+1}, N_{k,j}, L_{k,j})$，并指出附录印刷版在式 42、式 47、式 48 及末尾结论中的四处笔误；\n3. 结合 Lemma 1 与 Kleinman 定理 [11]，完成 **Theorem 4.1** 两项收敛结论的完整证明。",
+      "answer": "1. 对任意对称阵 $P = P^{\\mathrm{T}} \\in \\mathbb{R}^{n \\times n}$ 与 $K \\in \\mathbb{R}^{m \\times n}$，若 $\\Theta_k\\,\\mathrm{vec}([P, K]) = 0$，展开得 $I_{\\bar{x}}\\hat{Y} + (I_{xz} + I_{x\\Delta_1})\\mathrm{vec}(2Z) = 0$，其中 $Y = A_k^{\\mathrm{T}} P + P A_k + K_k^{\\mathrm{T}}(B^{\\mathrm{T}} P - RK) + (PB - K^{\\mathrm{T}} R)K_k$ 且 $Z = B^{\\mathrm{T}} P - RK$；由式 29 扣除其余分块的最大可能列秩 $2mn + \\frac{1}{2}m(m+1) + 2m^2$，得 $[I_{\\bar{x}}, I_{xz} + I_{x\\Delta_1}]$ 列满秩，从而 $Y = 0, Z = 0$，再由 $A_k$ 为 Hurwitz 得唯一平凡解 $P = 0, K = 0$，证明式 23 解唯一。\n2. 对第二阶段齐次方程 $\\Phi_{k,j}\\,\\mathrm{vec}([S, M, N, L]) = 0$，利用 5 条 Kronecker 恒等式存在非奇异矩阵 $T_n$ 使 $[I_{xx}, I_{\\hat{\\xi}\\hat{\\xi}}, I_{x\\hat{\\xi}}, I_{\\hat{\\xi}\\hat{u}}, I_{x\\hat{u}}, I_{x\\Delta_1}, I_{\\hat{\\xi}\\Delta_1}] = [I_{xx}, I_{xz}, I_{zz}, I_{x\\hat{u}}, I_{z\\hat{u}}, I_{x\\Delta_1}, I_{z\\Delta_1}]T_n$；由秩夹逼不等式得 $\\mathrm{rank}([I_{\\hat{\\xi}\\hat{\\xi}}, I_{\\hat{\\xi}\\hat{u}}, I_{x\\hat{\\xi}}, I_{\\hat{\\xi}\\Delta_1}]) = \\frac{1}{2}m(m+1) + 2m^2 + mn$，从而导出 $SF_{k,j} + F_{k,j}^{\\mathrm{T}} S = 0$、$G^{\\mathrm{T}} S - R_1 M = 0$、$SE_k - N = 0$、$B^{\\mathrm{T}} K_k^{\\mathrm{T}} S - L = 0$，结合 $F_{k,j}$ 为 Hurwitz 与 $R_1 > 0$ 得 $[S, M, N, L] = 0$。附录印刷版四处笔误分别为：式 42 对角元素误印平方为 $y_{11}^2, y_2^2, y_n^2$；式 47 漏下标印作 $0 = SE - N$；式 48 漏转置印作 $0 = BK_k S - L$；末句误印为 $[S, E, M, L] = 0$ 而不是 $[S, M, N, L] = 0$。\n3. 因为式 8 与式 9 的解满足式 21 从而满足式 23，结合 Lemma 1 的解唯一性可知式 23 与式 8 至式 9 完全等价，由 Kleinman 定理 [11] 立得 $A_k$ 恒为 Hurwitz 且 $P_k \\to P^*, K_k \\to K^*$；同理式 27 与式 25 至式 26 等价，可得 $F_{k,j}$ 恒为 Hurwitz 且 $S_{k,j} \\to S^*, M_{k,j} \\to M^*, N_{k,j} \\to S^*\\bar{E}, L_{k,j} \\to B^{\\mathrm{T}} K^{*\\mathrm{T}} S^*$。",
+      "explanation": "第一步证明 Lemma 1 的结论 1：\n要证明线性方程式 23 在对称约束 $P_k = P_k^{\\mathrm{T}}$ 下存在唯一解，因式 8 与式 9 已保证至少存在一组解，只需证明对应齐次方程式 37 仅有平凡解，即对任意常值矩阵 $P = P^{\\mathrm{T}} \\in \\mathbb{R}^{n \\times n}$ 与 $K \\in \\mathbb{R}^{m \\times n}$，注记附录印刷版将维数误写作 $P \\in \\mathbb{R}^n$ 与 $K \\in \\mathbb{R}^{n \\times m}$，若\n$$\\Theta_k\\,\\mathrm{vec}\\left(\\begin{bmatrix} P & K \\end{bmatrix}\\right) = 0,$$\n必有 $P = 0$ 且 $K = 0$。按 $\\Theta_k$ 定义展开并沿式 2 $\\dot{x} = A_k x + B(z + \\Delta_1 + K_k x)$ 对每段区间积分：\n$$\\left. x^{\\mathrm{T}} P x \\right|_{t_{i-1}}^{t_i} - 2\\int_{t_{i-1}}^{t_i}(z + \\Delta_1 + K_k x)^{\\mathrm{T}} R K x\\,\\mathrm{d}\\tau = \\int_{t_{i-1}}^{t_i}\\left\\{x^{\\mathrm{T}}\\left[A_k^{\\mathrm{T}} P + P A_k + K_k^{\\mathrm{T}}(B^{\\mathrm{T}} P - R K) + (PB - K^{\\mathrm{T}} R)K_k\\right]x + 2(z + \\Delta_1)^{\\mathrm{T}}(B^{\\mathrm{T}} P - R K)x\\right\\}\\mathrm{d}\\tau.$$\n由此得到式 38 至式 40：\n$$\\Theta_k\\,\\mathrm{vec}\\left(\\begin{bmatrix} P & K \\end{bmatrix}\\right) = I_{xx}\\,\\mathrm{vec}(Y) + 2(I_{xz} + I_{x\\Delta_1})\\,\\mathrm{vec}(Z) = 0,$$\n其中 $Y = A_k^{\\mathrm{T}} P + P A_k + K_k^{\\mathrm{T}}(B^{\\mathrm{T}} P - R K) + (PB - K^{\\mathrm{T}} R)K_k = Y^{\\mathrm{T}}$，$Z = B^{\\mathrm{T}} P - R K$。由于 $Y$ 对称，引入消除重复交叉项的压缩向量 $\\bar{x} \\in \\mathbb{R}^{\\frac{1}{2}n(n+1)}$、$\\hat{Y} \\in \\mathbb{R}^{\\frac{1}{2}n(n+1)}$ 与矩阵 $I_{\\bar{x}} \\in \\mathbb{R}^{l \\times \\frac{1}{2}n(n+1)}$，其中式 41 与式 42 分别为\n$$\\bar{x} = \\left[x_1^2, x_1 x_2, \\dots, x_1 x_n, x_2^2, x_2 x_3, \\dots, x_{n-1} x_n, x_n^2\\right]^{\\mathrm{T}}, \\qquad \\hat{Y} = \\left[y_{11}, 2y_{12}, \\dots, 2y_{1n}, y_{22}, 2y_{23}, \\dots, 2y_{n-1,n}, y_{nn}\\right]^{\\mathrm{T}},$$\n注记原论文式 42 印刷版将对角元误印为带平方的 $y_{11}^2, y_2^2, y_n^2$。此时式 38 化为式 44：\n$$I_{\\bar{x}}\\hat{Y} + (I_{xz} + I_{x\\Delta_1})\\,\\mathrm{vec}(2Z) = 0.$$\n考察矩阵 $[I_{\\bar{x}},\\; I_{xz} + I_{x\\Delta_1}]$ 的秩：将完整七块矩阵 $[I_{xx}, I_{xz}, I_{zz}, I_{x\\hat{u}}, I_{z\\hat{u}}, I_{x\\Delta_1}, I_{z\\Delta_1}]$ 中的 $I_{xz}$ 经可逆初等列变换替换为 $I_{xz} + I_{x\\Delta_1}$，并移除其余四个分块 $I_{zz}$、$I_{x\\hat{u}}$、$I_{x\\Delta_1}$、$I_{z\\hat{u}}$、$I_{z\\Delta_1}$，后者合计最大可能列秩为 $\\frac{1}{2}m(m+1) + 2mn + 2m^2$。由次可加性与式 29 得\n$$\\mathrm{rank}\\left(\\begin{bmatrix} I_{\\bar{x}} & I_{xz} + I_{x\\Delta_1} \\end{bmatrix}\\right) \\ge \\left[\\frac{1}{2}n(n+1) + \\frac{1}{2}m(m+1) + 3mn + 2m^2\\right] - 2mn - \\frac{1}{2}m(m+1) - 2m^2 = \\frac{1}{2}n(n+1) + mn.$$\n因为 $[I_{\\bar{x}},\\; I_{xz} + I_{x\\Delta_1}]$ 恰好有 $\\frac{1}{2}n(n+1) + mn$ 列，故其列满秩。由式 44 立即推出 $\\hat{Y} = 0$ 即 $Y = 0$，以及 $Z = B^{\\mathrm{T}} P - RK = 0$。将 $Z = 0$ 代入式 39 得 $A_k^{\\mathrm{T}} P + P A_k = 0$。因 $A_k$ 为 Hurwitz，该 Lyapunov 方程只有唯一解 $P = 0$，代回 $RK = B^{\\mathrm{T}} P = 0$ 且 $R > 0$ 得 $K = 0$，从而结论 1 得证。\n\n第二步证明 Lemma 1 的结论 2 并核对附录笔误：\n设存在常值矩阵 $S, M, L \\in \\mathbb{R}^{m \\times m}$ 且 $S = S^{\\mathrm{T}}$，以及 $N \\in \\mathbb{R}^{m \\times n}$，满足齐次方程 $\\Phi_{k,j}\\,\\mathrm{vec}([S, M, N, L]) = 0$。沿式 24 展开积分得到\n$$0 = I_{\\hat{\\xi}\\hat{\\xi}}\\,\\mathrm{vec}\\left[SF_{k,j} + F_{k,j}^{\\mathrm{T}} S + M_{k,j}^{\\mathrm{T}}(G^{\\mathrm{T}} S - R_1 M) + (SG - M^{\\mathrm{T}} R_1)M_{k,j}\\right] + I_{\\hat{\\xi}\\hat{u}}\\,2\\mathrm{vec}(G^{\\mathrm{T}} S - R_1 M) + I_{x\\hat{\\xi}}\\,2\\mathrm{vec}(SE_k - N) + I_{\\hat{\\xi}\\Delta_1}\\,2\\mathrm{vec}(B^{\\mathrm{T}} K_k^{\\mathrm{T}} S - L).$$\n注记原论文第 6 页右栏上方未编号公式中曾将首项内第二个加号误印为乘号 $\\times$，而在紧随其后的式 45 中已正确印为加号。根据第 4 页五条 Kronecker 恒等式，新旧两组七块积分矩阵之间满足可逆线性列变换：\n$$\\begin{bmatrix} I_{xx}, I_{\\hat{\\xi}\\hat{\\xi}}, I_{x\\hat{\\xi}}, I_{\\hat{\\xi}\\hat{u}}, I_{x\\hat{u}}, I_{x\\Delta_1}, I_{\\hat{\\xi}\\Delta_1} \\end{bmatrix} = \\begin{bmatrix} I_{xx}, I_{xz}, I_{zz}, I_{x\\hat{u}}, I_{z\\hat{u}}, I_{x\\Delta_1}, I_{z\\Delta_1} \\end{bmatrix} T_n,$$\n其中 $T_n$ 为分块三角非奇异矩阵，故左右两矩阵秩相等。移除不属于 $[I_{\\hat{\\xi}\\hat{\\xi}}, I_{\\hat{\\xi}\\hat{u}}, I_{x\\hat{\\xi}}, I_{\\hat{\\xi}\\Delta_1}]$ 的三块 $I_{xx}$、$I_{x\\hat{u}}$、$I_{x\\Delta_1}$，其最大可能列秩之和为 $\\frac{1}{2}n(n+1) + 2mn$，利用上下界夹逼不等式与式 29：\n$$\\frac{1}{2}m(m+1) + 2m^2 + mn \\ge \\mathrm{rank}\\left(\\begin{bmatrix} I_{\\hat{\\xi}\\hat{\\xi}} & I_{\\hat{\\xi}\\hat{u}} & I_{x\\hat{\\xi}} & I_{\\hat{\\xi}\\Delta_1} \\end{bmatrix}\\right) \\ge \\mathrm{rank}\\left(\\begin{bmatrix} I_{xx}, I_{xz}, I_{zz}, I_{x\\hat{u}}, I_{z\\hat{u}}, I_{x\\Delta_1}, I_{z\\Delta_1} \\end{bmatrix}\\right) - \\frac{1}{2}n(n+1) - 2mn = \\frac{1}{2}m(m+1) + 2m^2 + mn.$$\n于是压缩对称重复列后的系数矩阵满列秩，推出式 45 至式 48 的严格形式：\n$$SF_{k,j} + F_{k,j}^{\\mathrm{T}} S + M_{k,j}^{\\mathrm{T}}(G^{\\mathrm{T}} S - R_1 M) + (SG - M^{\\mathrm{T}} R_1)M_{k,j} = 0, \\qquad G^{\\mathrm{T}} S - R_1 M = 0, \\qquad SE_k - N = 0, \\qquad B^{\\mathrm{T}} K_k^{\\mathrm{T}} S - L = 0.$$\n此处需指明原论文附录印刷版末尾的三处笔误：式 47 遗漏下标 $k$ 误印作 $0 = SE - N$，式 48 遗漏转置误印作 $0 = BK_k S - L$，结句将未知矩阵组误印作 $[S, E, M, L] = 0$ 而正确写法应为 $[S, M, N, L] = 0$。将 $G^{\\mathrm{T}} S - R_1 M = 0$ 代入式 45 得 $SF_{k,j} + F_{k,j}^{\\mathrm{T}} S = 0$；因 $F_{k,j}$ 为 Hurwitz，唯一解为 $S = 0$；再代入后三式及 $R_1 > 0$，依次立得 $M = 0$、$N = 0$、$L = 0$，结论 2 得证。\n\n第三步证明 Theorem 4.1：\n针对第一阶段：给定使 $A_0 = A - B K_0$ 为 Hurwitz 的初始增益 $K_0$，采用数学归纳法，假设 $A_k$ 为 Hurwitz。由式 8 与式 9 确定的对称解 $P_k = P_k^{\\mathrm{T}}$ 与 $K_{k+1} = R^{-1} B^{\\mathrm{T}} P_k$ 必然沿式 2 满足积分式 21，因而必满足线性方程式 23；又由 Lemma 1 结论 1 知满足式 23 的对称矩阵对 $(P_k, K_{k+1})$ 唯一，因此在线求解式 23 所产生的序列与求解式 8 至式 9 完全一致。由 Kleinman 定理 [11] 可知 $A_{k+1}$ 仍为 Hurwitz，且对一切 $k \\in \\mathbb{Z}_+$ 成立 $\\lim_{k \\to \\infty} P_k = P^*$ 与 $\\lim_{k \\to \\infty} K_k = K^*$。\n针对第二阶段：对每个给定的 $k$ 及使 $F_{k,0}$ 为 Hurwitz 的 $M_{k,0}$，由式 25 与式 26 以及定义 $N_{k,j} = S_{k,j} E_k$、$L_{k,j} = B^{\\mathrm{T}} K_k^{\\mathrm{T}} S_{k,j}$ 所得矩阵组必满足式 27，结合 Lemma 1 结论 2 的唯一性可知式 27 与式 25 至式 26 严格等价。由 Kleinman 定理 [11] 知全部 $F_{k,j}$ 为 Hurwitz，且当 $j \\to \\infty$ 时收敛至依赖 $K_k$ 的 ARE 解；当 $k, j \\to \\infty$ 且 $K_k \\to K^*$ 时，由 ARE 解关于系数矩阵的连续性以及 $E_k \\to \\bar{E}$、$F_k \\to \\bar{F}$，即证得 $\\lim_{k,j \\to \\infty} S_{k,j} = S^*$、$\\lim_{k,j \\to \\infty} M_{k,j} = M^*$、$\\lim_{k,j \\to \\infty} N_{k,j} = S^*\\bar{E}$ 与 $\\lim_{k,j \\to \\infty} L_{k,j} = B^{\\mathrm{T}} K^{*\\mathrm{T}} S^*$。",
+      "keyTakeaway": "Lemma 1 通过对称压缩与非奇异变换 $T_n$ 将高维七块激励秩条件精确拆分为两阶段的满列秩保证，从而证明在线线性方程与 Kleinman 策略迭代一一对应，为 Theorem 4.1 的收敛性奠定基础。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Appendix · Proof of Lemma 4.1",
+        "verbatimQuote": "The proof of 1) has been given in [6], and is restated here to make this brief self-contained. Actually, we only need to show that given any constant matrices P = PT ∈ Rn and K ∈ Rn×m, if Θk vec([P K]) = 0 we will have P = 0 and K = 0.",
+        "highlightAnchors": [
+          "restated here to make this brief self-contained",
+          "only need to show that given any constant matrices",
+          "we will have P = 0 and K = 0"
+        ],
+        "highlightKeywords": [
+          "make this brief self-contained",
+          "constant matrices",
+          "P = 0 and K = 0"
+        ],
+        "image": "evidence/P12/P12-Q15.webp",
+        "fullPageImage": "pages/P12/p06.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P12-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完成论文第 IV-D 节 **Theorem 4.2** 的完整稳定性证明，并从第一性原理严格推导 **Remark 3** 的闭环次优性能上界不等式 32：\n1. 定义 $\\tilde{v} = \\tilde{u} + G^{-1}[\\bar{E} + (S^*)^{-1} B^{\\mathrm{T}} P^*]x$，沿式 1 至式 4 与近似控制策略 $\\tilde{u}$ 的闭环轨迹，对 Theorem 3.1 中的 Lyapunov 函数 $V(x, z, w)$ 求导，推导不等式 31 并利用 Theorem 4.1 给出的近似误差界式 30 证明闭环系统全局渐近稳定；\n2. 结合第 IV-C 节初始镇定策略条件式 28 即 $\\frac{\\mathrm{d}}{\\mathrm{d}t}[X^{\\mathrm{T}}\\bar{P}X + U(w)] \\le -\\epsilon|X|^2$、矩阵条件 $\\bar{P} > \\bar{P}^*$、$\\mu_2\\bar{P}^* \\ge \\bar{P} - \\bar{P}^*$ 以及 $X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v} \\le \\epsilon\\mu_1|X|^2$，分段积分严格推导 Remark 3 式 32：\n$$J_1 \\le \\mu_3\\left[J_1^* + U(w(0))\\right], \\qquad \\mu_3 = (1 + \\mu_2)\\max\\left\\{\\mu_1, \\frac{1}{(1 - \\alpha)(1 - \\beta)}\\right\\}.$$",
+      "answer": "1. 将 $\\tilde{u} = u^* + (\\tilde{v} - v^*)$ 代入 $\\dot{\\xi}$ 后，在 Theorem 3.1 的导数上界 $-(1 - \\alpha)(X^{\\mathrm{T}} Q_1 X + v^{*\\mathrm{T}} R_1 v^*)$ 基础上仅多出扰动项 $+2\\xi^{\\mathrm{T}} S^* G(\\tilde{v} - v^*)$；通过加减 $(1 - \\alpha)\\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}$ 得到式 31，再由 Theorem 4.1 保证存在足够小的停止阈值 $\\epsilon' > 0$ 使式 30 成立，即 $|\\tilde{v}^{\\mathrm{T}} R_1\\tilde{v} - v^{*\\mathrm{T}} R_1 v^* + \\frac{2}{1 - \\alpha}\\xi^{\\mathrm{T}} S^* G(\\tilde{v} - v^*)| \\le \\beta X^{\\mathrm{T}} Q_1 X$，代入式 31 证得 $\\dot{V} \\le -(1 - \\alpha)(1 - \\beta)(X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}) \\le 0$，由 LaSalle 不变集原理得 GAS。\n2. 设在线学习期为 $[0, t_f]$、切换至 $\\tilde{u}$ 后为 $[t_f, \\infty)$。在 $[0, t_f]$ 上对式 28 积分并结合 $X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v} \\le \\epsilon\\mu_1|X|^2$ 得第一段代价不超过 $\\mu_1[V_0(0) - V_0(t_f)]$；在 $[t_f, \\infty)$ 上对 Theorem 4.2 导数上界积分并利用 $\\bar{P}^* < \\bar{P}$ 即 $V(t_f) \\le V_0(t_f)$ 得第二段代价不超过 $\\frac{1}{(1-\\alpha)(1-\\beta)}V_0(t_f)$；两段相加后用公共上界因子 $\\max\\{\\mu_1, 1/[(1-\\alpha)(1-\\beta)]\\}$ 消去 $V_0(t_f)$，再结合 $\\bar{P} \\le (1 + \\mu_2)\\bar{P}^*$ 与 $J_1^* = X(0)^{\\mathrm{T}}\\bar{P}^* X(0)$ 即严格证得式 32。",
+      "explanation": "第一步证明 Theorem 4.2：\n回溯 Theorem 3.1 中在理想策略 $u^*$ 作用下对 $V(x, z, w) = x^{\\mathrm{T}} P^* x + \\xi^{\\mathrm{T}} S^*\\xi + U(w) = X^{\\mathrm{T}}\\bar{P}^* X + U(w)$ 求导得到的上界：\n$$\\dot{V}\\Big|_{u^*} \\le -(1 - \\alpha)x^{\\mathrm{T}}(Q + K^{*\\mathrm{T}} R K^*)x - (1 - \\alpha)\\xi^{\\mathrm{T}}(W + M^{*\\mathrm{T}} R_1 M^*)\\xi.$$\n结合 Proposition 1 中的定义 $Q_1 = \\mathrm{block\\,diag}(Q + K^{*\\mathrm{T}} R K^*, W)$ 以及 $v^* = -M^*\\xi$，有 $X^{\\mathrm{T}} Q_1 X = x^{\\mathrm{T}}(Q + K^{*\\mathrm{T}} R K^*)x + \\xi^{\\mathrm{T}} W\\xi$ 且 $v^{*\\mathrm{T}} R_1 v^* = \\xi^{\\mathrm{T}} M^{*\\mathrm{T}} R_1 M^*\\xi$，故理想策略下的导数上界可紧凑写作\n$$\\dot{V}\\Big|_{u^*} \\le -(1 - \\alpha)\\left(X^{\\mathrm{T}} Q_1 X + v^{*\\mathrm{T}} R_1 v^*\\right).$$\n当实际控制输入改为 Algorithm 1 输出的近似控制律 $\\tilde{u}$ 时，注意到 $\\tilde{u} - u^* = \\tilde{v} - v^*$，它仅在 $\\dot{\\xi}$ 方程中引入附加项 $+G(\\tilde{v} - v^*)$，进而在 $\\dot{V}$ 中引入附加项 $+2\\xi^{\\mathrm{T}} S^* G(\\tilde{v} - v^*)$：\n$$\\dot{V}\\Big|_{\\tilde{u}} \\le -(1 - \\alpha)\\left(X^{\\mathrm{T}} Q_1 X + v^{*\\mathrm{T}} R_1 v^*\\right) + 2\\xi^{\\mathrm{T}} S^* G(\\tilde{v} - v^*).$$\n对右端加减 $(1 - \\alpha)\\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}$，立得式 31：\n$$\\dot{V}\\Big|_{\\tilde{u}} \\le -(1 - \\alpha)\\left(X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}\\right) + 2\\xi^{\\mathrm{T}} S^* G(\\tilde{v} - v^*) + (1 - \\alpha)\\left(\\tilde{v}^{\\mathrm{T}} R_1\\tilde{v} - v^{*\\mathrm{T}} R_1 v^*\\right).$$\n需要指出，原论文印刷版在式 30 与式 31 中误将 $v^{*\\mathrm{T}} R_1 v^*$ 多印了波浪号写成 $\\tilde{v}^{*\\mathrm{T}} R_1 \\tilde{v}^*$，由上述加减配凑可知应为 $v^{*\\mathrm{T}} R_1 v^*$。\n由于 $\\tilde{v}$ 与 $v^*$ 均为关于 $X$ 的线性反馈，且由 Theorem 4.1 在停止阈值 $\\epsilon' \\to 0$ 时 $\\tilde{v}$ 的增益矩阵任意逼近 $v^*$ 的增益矩阵，同时 $Q_1$ 在状态空间上保持正定性等价意义下的二次下界控制，因此对任意给定的常数 $\\beta \\in (0, 1)$，存在足够小的阈值 $\\epsilon' > 0$ 使二次型误差满足式 30：\n$$\\left|\\tilde{v}^{\\mathrm{T}} R_1\\tilde{v} - v^{*\\mathrm{T}} R_1 v^* + \\frac{2}{1 - \\alpha}\\xi^{\\mathrm{T}} S^* G(\\tilde{v} - v^*)\\right| \\le \\beta X^{\\mathrm{T}} Q_1 X.$$\n将式 30 两边同乘 $(1 - \\alpha) > 0$，得\n$$2\\xi^{\\mathrm{T}} S^* G(\\tilde{v} - v^*) + (1 - \\alpha)\\left(\\tilde{v}^{\\mathrm{T}} R_1\\tilde{v} - v^{*\\mathrm{T}} R_1 v^*\\right) \\le (1 - \\alpha)\\beta X^{\\mathrm{T}} Q_1 X \\le (1 - \\alpha)\\beta\\left(X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}\\right).$$\n代入式 31 后合并系数，即证得\n$$\\dot{V}\\Big|_{\\tilde{u}} \\le -(1 - \\alpha)(1 - \\beta)\\left(X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}\\right) \\le 0.$$\n因 $\\alpha \\in [0, 1)$ 且 $\\beta \\in (0, 1)$，有 $(1 - \\alpha)(1 - \\beta) > 0$；与 Theorem 3.1 相同，结合 $V$ 正定径向无界性、Assumption 1 及 LaSalle 不变集原理 [10]，证得闭环系统在 $\\tilde{u}$ 作用下全局渐近稳定。\n\n第二步分段积分推导 Remark 3 的次优性能上界式 32：\n记在线学习结束并切换控制律的时刻为 $t_f \\ge 0$，则整个运行区间 $[0, \\infty)$ 分为学习期 $[0, t_f]$ 与控制更新后的运行期 $[t_f, \\infty)$。定义学习期辅助 Lyapunov 函数 $V_0(t) = X(t)^{\\mathrm{T}}\\bar{P} X(t) + U(w(t))$，以及更新后的 Lyapunov 函数 $V(t) = X(t)^{\\mathrm{T}}\\bar{P}^* X(t) + U(w(t))$。\n1. 在学习期 $[0, t_f]$ 上，由初始镇定条件式 28 有 $\\dot{V}_0(t) \\le -\\epsilon|X(t)|^2$，两端在 $[0, t_f]$ 上积分得\n$$\\epsilon\\int_0^{t_f} |X(t)|^2\\,\\mathrm{d}t \\le V_0(0) - V_0(t_f).$$\n结合条件 $X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v} \\le \\epsilon\\mu_1|X|^2$，可得第一段性能代价上界：\n$$\\int_0^{t_f}\\left(X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}\\right)\\mathrm{d}t \\le \\mu_1\\epsilon\\int_0^{t_f}|X(t)|^2\\,\\mathrm{d}t \\le \\mu_1\\left[V_0(0) - V_0(t_f)\\right].$$\n2. 在控制更新期 $[t_f, \\infty)$ 上，对 Theorem 4.2 证得的导数不等式 $\\dot{V}(t) \\le -(1 - \\alpha)(1 - \\beta)(X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v})$ 积分，由全局渐近稳定知 $\\lim_{t \\to \\infty} V(t) = 0$，故第二段性能代价满足\n$$\\int_{t_f}^\\infty\\left(X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}\\right)\\mathrm{d}t \\le \\frac{1}{(1 - \\alpha)(1 - \\beta)}V(t_f).$$\n3. 因为式 28 要求 $\\bar{P} > \\bar{P}^*$，故在切换时刻 $t_f$ 必有 $V(t_f) = X(t_f)^{\\mathrm{T}}\\bar{P}^* X(t_f) + U(w(t_f)) \\le X(t_f)^{\\mathrm{T}}\\bar{P} X(t_f) + U(w(t_f)) = V_0(t_f)$。记 $M_0 = \\max\\left\\{\\mu_1, \\frac{1}{(1 - \\alpha)(1 - \\beta)}\\right\\}$，将两段积分相加，并注意 $V_0(0) - V_0(t_f) \\ge 0$ 与 $V_0(t_f) \\ge 0$，得\n$$J_1 = \\int_0^{t_f}\\left(X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}\\right)\\mathrm{d}t + \\int_{t_f}^\\infty\\left(X^{\\mathrm{T}} Q_1 X + \\tilde{v}^{\\mathrm{T}} R_1\\tilde{v}\\right)\\mathrm{d}t \\le M_0\\left[V_0(0) - V_0(t_f)\\right] + M_0 V_0(t_f) = M_0 V_0(0).$$\n4. 最后利用 $\\mu_2\\bar{P}^* \\ge \\bar{P} - \\bar{P}^*$ 即 $\\bar{P} \\le (1 + \\mu_2)\\bar{P}^*$，以及 $\\mu_2 > 0$、$U(w(0)) \\ge 0$ 与 Proposition 1 中的 $J_1^* = X(0)^{\\mathrm{T}}\\bar{P}^* X(0)$，得\n$$V_0(0) = X(0)^{\\mathrm{T}}\\bar{P} X(0) + U(w(0)) \\le (1 + \\mu_2)X(0)^{\\mathrm{T}}\\bar{P}^* X(0) + (1 + \\mu_2)U(w(0)) = (1 + \\mu_2)\\left[J_1^* + U(w(0))\\right].$$\n代回前式即严格证得 Remark 3 式 32：\n$$J_1 \\le (1 + \\mu_2)\\max\\left\\{\\mu_1, \\frac{1}{(1 - \\alpha)(1 - \\beta)}\\right\\}\\left[J_1^* + U(w(0))\\right] = \\mu_3\\left[J_1^* + U(w(0))\\right].$$",
+      "keyTakeaway": "Theorem 4.2 将逼近误差吸收进 $(1 - \\alpha)\\beta X^{\\mathrm{T}} Q_1 X$ 从而在阈值 $\\epsilon'$ 足够小时维持全局渐近稳定；Remark 3 借助 $\\bar{P} > \\bar{P}^*$ 在切换时刻无缝衔接学习期与更新期两段 Lyapunov 积分，给出了闭环总代价相对于 $J_1^* + U(w(0))$ 的显式上界系数 $\\mu_3$。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-D · Proof of Theorem 4.2 and Remark 3",
+        "verbatimQuote": "Finally, the GAS property can be proved using LaSalle's Invariance Principle [10]. Remark 3: Define J1 = ∫0∞ [XT Q1X + ṽT R1 ṽ] dt, and let J1* be the cost associated with the optimal control policy v* in the absence of the dynamic uncertainty. Further, let μ1 > 0, and μ2 > 0 be constants such that XT Q1X + ṽT R1 ṽ ≤ ϵμ1|X|2, ∀X ∈ Rn+m and μ2 P̄* ≥ P̄ − P̄*. Then, we have the following inequality: J1 ≤ μ3[J1* + U(w(0))] where μ3 = (1 + μ2) max{μ1, 1/(1 − α)(1 − β)}.",
+        "highlightAnchors": [
+          "GAS property can be proved using",
+          "cost associated with the optimal control",
+          "in the absence of the dynamic uncertainty"
+        ],
+        "highlightKeywords": [
+          "LaSalle's Invariance Principle",
+          "optimal control policy",
+          "absence of the dynamic uncertainty"
+        ],
+        "image": "evidence/P12/P12-Q16.webp",
+        "fullPageImage": "pages/P12/p05.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P12-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 V 节将鲁棒 ADP 算法应用于两台互联同步发电机组成的双机电力系统。关于该仿真实验的时序设置、探测噪声类型、迭代收敛次数以及停止判据，下列叙述完全符合原文的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "在 $t = 0\\,\\mathrm{s}$ 至 $t = 2\\,\\mathrm{s}$ 期间系统处于稳态，负载脉冲扰动发生在 $t = 2\\,\\mathrm{s}$；采用高斯白噪声作为探测噪声，经过 10 次第一阶段迭代与 6 次第二阶段迭代在阈值 $10^{-4}$ 下收敛。"
+        },
+        {
+          "key": "B",
+          "text": "两台发电机在 $t = 0\\,\\mathrm{s}$ 至 $t = 1\\,\\mathrm{s}$ 运行于稳态，在 $t = 1\\,\\mathrm{s}$ 施加负载脉冲扰动引发系统振荡；$t = 2\\,\\mathrm{s}$ 至 $t = 3\\,\\mathrm{s}$ 对一号发电机实施带不同频率正弦函数叠加探测噪声的鲁棒 ADP 在线学习，经过 6 次第一阶段迭代与 10 次第二阶段迭代同时满足 $|P_k - P_{k-1}| \\le 10^{-6}$ 和 $|S_{k,j} - S_{k,j-1}| \\le 10^{-6}$ 收敛，并于 $t = 3\\,\\mathrm{s}$ 起投入新控制律直至仿真结束。"
+        },
+        {
+          "key": "C",
+          "text": "鲁棒 ADP 算法同时作用于一号发电机与二号发电机，二号发电机在 $t = 3\\,\\mathrm{s}$ 后同步更新其反馈增益 $(a_1, a_2, a_3)$，并且算法需要测量二号发电机的功角偏差 $\\Delta\\delta_2$ 才能合成一号机控制律 $\\tilde{u}_1$。"
+        },
+        {
+          "key": "D",
+          "text": "学习收敛后一号机控制律为 $\\tilde{u}_1 = -259.9324\\Delta\\delta_1 - 44.1761\\Delta\\omega_1 - 153.1983\\Delta P_{m1}$，与理想鲁棒最优控制律 $u_1^*$ 完全相同且没有任何数值偏差。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "对照第 5 页第 V 节原文逐项核对：\n1. 时序安排：两台发电机从 $t = 0\\,\\mathrm{s}$ 至 $t = 1\\,\\mathrm{s}$ 运行于各自稳态；在 $t = 1\\,\\mathrm{s}$ 模拟负载脉冲扰动，整个互联系统开始振荡；在 $t = 2\\,\\mathrm{s}$ 至 $t = 3\\,\\mathrm{s}$ 将鲁棒 ADP 算法应用于一号发电机进行在线学习；从 $t = 3\\,\\mathrm{s}$ 至仿真结束即 $t = 10\\,\\mathrm{s}$ 对一号发电机投入新学习得到的控制律。\n2. 探测噪声与收敛指标：探测噪声选用不同频率正弦函数之和；当第一阶段经过 6 次迭代、随后第二阶段经过 10 次迭代时，两个停止准则 $|P_k - P_{k-1}| \\le 10^{-6}$ 与 $|S_{k,j} - S_{k,j-1}| \\le 10^{-6}$ 同时满足，算法收敛。选项 A 将时刻、噪声类型、两阶段迭代次数及阈值全部写错。\n3. 控制对象与部分状态反馈：二号发电机被视作动态不确定性且始终保持固定控制器 $u_2 = -a_1\\Delta\\delta_2 - a_2\\Delta\\omega_2 - a_3\\Delta P_{m2}$ 不变，一号机学习所得控制律 $\\tilde{u}_1$ 仅反馈一号机自身状态 $(\\Delta\\delta_1, \\Delta\\omega_1, \\Delta P_{m1})$，无需二号机状态量测，故选项 C 错误。\n4. 控制律增益对比：学习所得为 $\\tilde{u}_1 = -256.9324\\Delta\\delta_1 - 44.4652\\Delta\\omega_1 - 153.1976\\Delta P_{m1}$，而理想最优律为 $u_1^* = -259.9324\\Delta\\delta_1 - 44.1761\\Delta\\omega_1 - 153.1983\\Delta P_{m1}$，两者高度接近但存在轻微数值差异，选项 D 把理想律与学习律张冠李戴。因此选项 B 正确。",
+      "keyTakeaway": "双机仿真在 $t = 1\\,\\mathrm{s}$ 注入负载脉冲扰动、$t \\in [2, 3]\\,\\mathrm{s}$ 用多频正弦探测信号完成 6 次一阶段加 10 次二阶段迭代以 $10^{-6}$ 精度收敛，并在 $t = 3\\,\\mathrm{s}$ 切换至一号机部分状态反馈律 $\\tilde{u}_1$。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section V · Simulation Setup and Convergence",
+        "verbatimQuote": "In the simulation, two generators were operated on their steady states from t = 0s to t = 1s. An impulse disturbance on the load was simulated at t = 1s, and the overall system started to oscillate. The robust-ADP algorithm was applied to the first generator from t = 2s to t = 3s. Convergence is attained after six iterations of phase-one learning followed by ten iterations of phase-two learning, when the stopping criterions |Pk − Pk−1| ≤ 10−6 and |Sk,j − Sk,j−1| ≤ 10−6 are both satisfied.",
+        "highlightAnchors": [
+          "two generators were operated on their steady states",
+          "An impulse disturbance on the load was simulated",
+          "six iterations of phase-one learning followed"
+        ],
+        "highlightKeywords": [
+          "impulse disturbance on the load",
+          "six iterations of phase-one learning",
+          "ten iterations of phase-two learning"
+        ],
+        "image": "evidence/P12/P12-Q17.webp",
+        "fullPageImage": "pages/P12/p05.webp",
+        "highlightLines": 30
+      }
+    },
+    {
+      "id": "P12-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对论文第 V 节的双机同步发电机互联电力系统应用算例，请完成以下建模对应、定量误差计算与动态曲线分析：\n1. 写出双机同步发电机状态方程组式 33 至式 36 并指出原论文式 34 中的两处印刷笔误，严格阐明如何将该双机电力系统精确映射到第 II-A 节的复合系统式 1 至式 4，给出各子向量 $x, z, w, y, u, \\Delta_1, \\Delta_2$ 的物理定义及其维数与权重矩阵 $Q, R, W, R_1$ 维数的对应关系；\n2. 列出学习所得线性反馈律 $\\tilde{u}_1$ 与理想鲁棒最优控制律 $u_1^*$ 的各状态通道增益，定量计算三个通道的绝对误差与相对误差百分比；\n3. 结合图 1 功角轨迹与图 2 频率轨迹，对比 `Robust ADP` 与 `Unlearned` 两条曲线在 $t = 1\\,\\mathrm{s}$ 起振与 $t = 3\\,\\mathrm{s}$ 更新控制器前后一号发电机与二号发电机的动态响应差异。",
+      "answer": "1. 双机模型为 $\\Delta\\dot{\\delta}_i = \\Delta\\omega_i$、$\\Delta\\dot{\\omega}_i = -\\frac{D_i}{2H_i}\\Delta\\omega_i + \\frac{\\omega_0}{2H_i}(\\Delta P_{mi} + \\Delta P_{ei})$ 与 $\\Delta\\dot{P}_{mi} = \\frac{1}{T_i}(-\\Delta P_{mi} - k_i\\Delta\\omega_i + u_i)$，有功功率偏差 $\\Delta P_{e1} = -\\frac{E_1 E_2}{X}[\\sin(\\delta_1 - \\delta_2) - \\sin(\\delta_{10} - \\delta_{20})]$、$\\Delta P_{e2} = -\\Delta P_{e1}$；原论文式 34 漏写了阻尼项负号并遗漏了 $\\Delta\\omega_i$ 的下标 $i$。映射到式 1 至式 4 时，取一号机 $x = [\\Delta\\delta_1, \\Delta\\omega_1]^{\\mathrm{T}} \\in \\mathbb{R}^2$、$z = \\Delta P_{m1} \\in \\mathbb{R}$、$u = u_1 \\in \\mathbb{R}$、$y = \\Delta\\delta_1 = [1, 0]x \\in \\mathbb{R}$，二号机闭环状态 $w = [\\Delta\\delta_2, \\Delta\\omega_2, \\Delta P_{m2}]^{\\mathrm{T}} \\in \\mathbb{R}^3$ 作为动态不确定性，匹配扰动 $\\Delta_1(w, y) = \\Delta P_{e1}$、$\\Delta_2 = 0$，维数 $n = 2, m = 1$ 与权重阵 $Q = \\mathrm{block\\,diag}(5, 0.0001) \\in \\mathbb{R}^{2 \\times 2}$、$R = 1, W = 0.01, R_1 = 100 \\in \\mathbb{R}^{1 \\times 1}$ 完全吻合。\n2. 三个通道增益对比如下：$\\Delta\\delta_1$ 通道为 $-256.9324$ 对 $-259.9324$，绝对误差 $3.0000$，相对误差约 $1.15\\%$；$\\Delta\\omega_1$ 通道为 $-44.4652$ 对 $-44.1761$，绝对误差 $0.2891$，相对误差约 $0.65\\%$；$\\Delta P_{m1}$ 通道为 $-153.1976$ 对 $-153.1983$，绝对误差 $0.0007$，相对误差约 $0.00046\\%$。\n3. 结合图 1 与图 2，在 $t \\in [1, 3]\\,\\mathrm{s}$ 两曲线均发生大幅机电振荡；在 $t = 3\\,\\mathrm{s}$ 切换至 `Robust ADP` 后，一号机功角从约 $45^\\circ$ 迅速恢复至稳态 $57.3^\\circ$ 且频率在约 $4.5\\text{ 至 }5\\,\\mathrm{s}$ 稳定于 $50\\,\\mathrm{Hz}$，二号机虽然维持固定控制器 $u_2$ 但经由联络线耦合也在约 $7\\text{ 至 }8.5\\,\\mathrm{s}$ 衰减平息至稳态 $68.8^\\circ$ 与 $50\\,\\mathrm{Hz}$；而未学习的 `Unlearned` 曲线直至 $t = 10\\,\\mathrm{s}$ 仍存在明显的持续弱阻尼振荡。",
+      "explanation": "第一步写出双机模型并建立到式 1 至式 4 的精确结构映射：\n两台互联同步发电机动力学由式 33 至式 36 描述：\n$$\\Delta\\dot{\\delta}_i = \\Delta\\omega_i, \\qquad \\Delta\\dot{\\omega}_i = -\\frac{D_i}{2H_i}\\Delta\\omega_i + \\frac{\\omega_0}{2H_i}\\left(\\Delta P_{mi} + \\Delta P_{ei}\\right), \\qquad \\Delta\\dot{P}_{mi} = \\frac{1}{T_i}\\left(-\\Delta P_{mi} - k_i\\Delta\\omega_i + u_i\\right), \\quad i = 1, 2,$$\n其中 $\\Delta\\delta_i, \\Delta\\omega_i, \\Delta P_{mi}, \\Delta P_{ei}$ 依次表示第 $i$ 台发电机的功角、相对角速度、机械输入功率与有功功率偏差，$u_i$ 为汽门开度偏差，有功耦合功率为\n$$\\Delta P_{e1} = -\\frac{E_1 E_2}{X}\\left[\\sin(\\delta_1 - \\delta_2) - \\sin(\\delta_{10} - \\delta_{20})\\right], \\qquad \\Delta P_{e2} = -\\Delta P_{e1}.$$\n需指出，原论文第 5 页式 34 印刷版存在两处笔误：将摇摆方程阻尼项漏印负号写作 $+\\frac{D_i}{2H_i}\\Delta\\omega$，同时遗漏了下标 $i$。仿真物理参数为：$D_1 = D_2 = 1$，$H_1 = H_2 = 3$，$\\omega_0 = 314.159\\,\\mathrm{rad/s}$，$T_1 = T_2 = 5\\,\\mathrm{s}$，$\\delta_{10} = 1\\,\\mathrm{rad}$，$\\delta_{20} = 1.2\\,\\mathrm{rad}$，$E_1 = 2$，$E_2 = 3$，$X = 15$，$k_2 = 0$，二号机固定控制器为 $u_2 = -a_1\\Delta\\delta_2 - a_2\\Delta\\omega_2 - a_3\\Delta P_{m2}$，反馈增益 $a_1 = 0.2236$、$a_2 = -0.2487$、$a_3 = -7.8992$。\n将该物理模型严格映射到式 1 至式 4：\n1. 取一号机机械转动部分为 $x = [\\Delta\\delta_1, \\Delta\\omega_1]^{\\mathrm{T}} \\in \\mathbb{R}^2$，即 $n = 2$；汽轮机调节子系统为 $z = \\Delta P_{m1} \\in \\mathbb{R}$，控制输入 $u = u_1 \\in \\mathbb{R}$，即 $m = 1$；输出取功角偏差 $y = \\Delta\\delta_1 = [1, 0]x \\in \\mathbb{R}$，即 $q = 1$。\n2. 对应式 2 的结构为：\n$$\\dot{x} = \\begin{bmatrix} 0 & 1 \\\\ 0 & -\\frac{D_1}{2H_1} \\end{bmatrix} x + \\begin{bmatrix} 0 \\\\ \\frac{\\omega_0}{2H_1} \\end{bmatrix}\\left(z + \\Delta P_{e1}\\right),$$\n可见 $\\Delta P_{m1}$ 与联络线非线性有功偏差 $\\Delta P_{e1}$ 通过完全相同的输入矩阵 $B = [0, \\frac{\\omega_0}{2H_1}]^{\\mathrm{T}}$ 进入式 2，故动态不确定性输出精确对应 $\\Delta_1(w, y) = \\Delta P_{e1}$。\n3. 对应式 3 的结构为 $\\dot{z} = [0, -\\frac{k_1}{T_1}]x - \\frac{1}{T_1}z + \\frac{1}{T_1}u_1$，其中 $G = \\frac{1}{T_1} \\neq 0$，且汽门通道无耦合扰动即 $\\Delta_2(w, y) = 0$。\n4. 二号发电机连同固定控制器 $u_2$ 整体构成三维非线性动态不确定性 $w$-子系统式 1，状态 $w = [\\Delta\\delta_2, \\Delta\\omega_2, \\Delta P_{m2}]^{\\mathrm{T}} \\in \\mathbb{R}^3$，仅通过 $y = \\Delta\\delta_1$ 与一号机非线性正弦耦合。\n5. 核对权重矩阵维数：$Q = \\mathrm{block\\,diag}(5, 0.0001) \\in \\mathbb{R}^{2 \\times 2}$ 匹配 $n = 2$，$R = 1$、$W = 0.01$、$R_1 = 100$ 均为标量匹配 $m = 1$。\n\n第二步定量比较学习控制律 $\\tilde{u}_1$ 与理想最优律 $u_1^*$：\n经 6 次一阶段迭代与 10 次二阶段迭代收敛后，得到近似控制律与理想控制律分别为\n$$\\tilde{u}_1 = -256.9324\\Delta\\delta_1 - 44.4652\\Delta\\omega_1 - 153.1976\\Delta P_{m1}, \\qquad u_1^* = -259.9324\\Delta\\delta_1 - 44.1761\\Delta\\omega_1 - 153.1983\\Delta P_{m1}.$$\n逐通道计算误差：\n1. $\\Delta\\delta_1$ 通道：绝对误差 $|-256.9324 - (-259.9324)| = 3.0000$，相对误差 $\\frac{3.0000}{259.9324} \\approx 1.154\\%$；\n2. $\\Delta\\omega_1$ 通道：绝对误差 $|-44.4652 - (-44.1761)| = 0.2891$，相对误差 $\\frac{0.2891}{44.1761} \\approx 0.654\\%$；\n3. $\\Delta P_{m1}$ 通道：绝对误差 $|-153.1976 - (-153.1983)| = 0.0007$，相对误差 $\\frac{0.0007}{153.1983} \\approx 0.00046\\%$。\n三个反馈通道增益均高度逼近理想解，且全程仅依赖一号机自身量测而无需二号机任何状态信息。\n\n第三步分析图 1 功角轨迹与图 2 频率轨迹的动态效果：\n1. 稳态与起振阶段 $t \\in [0, 3]\\,\\mathrm{s}$：在 $t \\in [0, 1]\\,\\mathrm{s}$ 两台机分别稳定于稳态功角 $\\delta_{10} = 1\\,\\mathrm{rad} \\approx 57.3^\\circ$、$\\delta_{20} = 1.2\\,\\mathrm{rad} \\approx 68.8^\\circ$ 与额定频率 $50.0\\,\\mathrm{Hz}$。在 $t = 1\\,\\mathrm{s}$ 施加负载脉冲扰动后，一号机功角峰值飙升至约 $94^\\circ\\text{ 至 }95^\\circ$、频率波动于 $49.91\\text{ 至 }50.10\\,\\mathrm{Hz}$；二号机功角峰值达约 $78^\\circ\\text{ 至 }78.5^\\circ$、频率波动于 $49.91\\text{ 至 }50.14\\,\\mathrm{Hz}$。\n2. 控制器更新后的对比 $t \\in [3, 10]\\,\\mathrm{s}$：在 $t = 3\\,\\mathrm{s}$ 对一号机投入 `Robust ADP` 控制器后，一号机功角从约 $45^\\circ$ 谷值迅速回升，经约 $61^\\circ\\text{ 至 }62^\\circ$ 轻微超调后于约 $5\\text{ 至 }5.5\\,\\mathrm{s}$ 彻底平复于 $57.3^\\circ$，对应频率在约 $4.5\\text{ 至 }5\\,\\mathrm{s}$ 收敛至 $50.0\\,\\mathrm{Hz}$；二号机虽沿用固定控制律 $u_2$，但因联络线功率耦合，其功角与频率振荡也在随后数个衰减周期内显著减小，至约 $7\\text{ 至 }8.5\\,\\mathrm{s}$ 趋于稳态 $68.8^\\circ$ 与 $50.0\\,\\mathrm{Hz}$。\n3. 相比之下，`Unlearned` 未学习控制律在 $t = 3\\,\\mathrm{s}$ 后呈现持续弱阻尼振荡，直至 $t = 10\\,\\mathrm{s}$ 仿真结束时一号机功角仍保持约 $\\pm 14^\\circ\\text{ 至 }15^\\circ$ 的摆幅、二号机保持约 $\\pm 2.5^\\circ$ 摆幅，两台机频率仍持续在约 $49.96\\text{ 至 }50.04\\,\\mathrm{Hz}$ 之间振荡。这直观验证了部分状态反馈鲁棒 ADP 对互联电力系统机电振荡的有效抑制能力。",
+      "keyTakeaway": "双机电力系统以一号机为 $(x, z)$ 线性对象、二号机为未知非线性 $w$-子系统并通过正弦联络线功率 $\\Delta P_{e1}$ 匹配耦合，在线学习在三个通道分别取得约 $1.15\\%$、$0.65\\%$、$0.00046\\%$ 的相对误差并大幅加快双机振荡衰减。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section V · Control Policy Comparison and Figs. 1-2",
+        "verbatimQuote": "The linear control policy formulated after the robust-ADP algorithm is as follows: ũ1 = −256.9324Δδ1 − 44.4652Δω1 − 153.1976ΔPm1. The ideal robust optimal control policy is given for comparison as follows: u1* = −259.9324Δδ1 − 44.1761Δω1 − 153.1983ΔPm1. Trajectories of the output variables and convergence of the feedback gain matrices are shown in Figs. 1 and 2. The new control policy for Generator 1 is applied from t = 3s to the end of the simulation. It can be seen that oscillation has been significantly reduced after robust-ADP-based online learning.",
+        "highlightAnchors": [
+          "linear control policy formulated after the robust-ADP",
+          "ideal robust optimal control policy is given",
+          "applied from t = 3s to the end of the simulation"
+        ],
+        "highlightKeywords": [
+          "linear control policy formulated",
+          "ideal robust optimal control policy",
+          "oscillation has been significantly reduced"
+        ],
+        "image": "evidence/P12/P12-Q18.webp",
+        "fullPageImage": "pages/P12/p05.webp",
+        "highlightLines": 22
+      }
+    },
+    {
+      "id": "P12-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 VI 节结论所归纳的鲁棒 ADP 框架区别于既有 ADP 方案的核心能力，以及作者明确提出的未来研究拓展方向，下列选项完全准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "该框架的核心特色在于依赖精确识别不确定性状态维数来设计全状态反馈；作者提出未来将把算法拓展至图像识别与自然语言处理领域。"
+        },
+        {
+          "key": "B",
+          "text": "该框架的核心特色在于用离散时间 Q-学习彻底取代非线性控制工具；作者提出未来将重点研究单机无穷大母线系统的离线静态潮流计算。"
+        },
+        {
+          "key": "C",
+          "text": "不同于以往文献中的 ADP 方案，该鲁棒 ADP 框架通过融合 ADP 与非线性控制工具，能够在线计算部分状态反馈律以处理状态变量与系统阶次均未精确已知的动态不确定性；作者明确提出将成果拓展至多机电力系统以及含分布式电源的智能电网。"
+        },
+        {
+          "key": "D",
+          "text": "作者在结论中宣称所提方法已经彻底消除了初始镇定控制器与探索噪声的需求，且已直接完成含上百台分布式电源的大规模智能电网实验验证。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "直接核对第 6 页第 VI 节 Conclusion 原文：\n1. 核心成果：论文提出了一套鲁棒 ADP 框架，用于在存在动态不确定性时计算兼具全局渐近稳定性、次优性与鲁棒性的控制策略，并提供了在线计算部分状态反馈控制律的学习算法。\n2. 与既往 ADP 方案的区分：该新型控制方案通过集成 ADP 与非线性控制领域发展的工具构建，区别于既有 ADP 文献，能够处理状态变量与系统阶次均未精确已知的动态不确定性系统。\n3. 应用与未来展望：在以双机电力系统鲁棒最优控制作为示例演示之后，作者明确提出将该结果推广至多机电力系统即文献 [7] 以及含分布式发电机的智能电网是具有研究价值的后续方向。\n选项 A、B 偏离原文主旨并虚构未来方向；选项 D 与第 IV-C 节对初始镇定策略和探索噪声的要求及第 V 节双机示例相矛盾。因此选项 C 正确。",
+      "keyTakeaway": "第 VI 节明确将处理未知状态与未知阶次动态不确定性的部分状态反馈能力作为区别于传统 ADP 的核心特色，并指明向多机电力系统与含分布式电源智能电网拓展的后续方向。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section VI · Conclusion",
+        "verbatimQuote": "Unlike previous ADP schemes in the past literature, the robust-ADP framework can handle systems with dynamic uncertainties of which the state variables and the system order are not precisely known. As an illustrative example, the proposed algorithm was applied to the robust optimal control for a two-machine power system. It is interesting to extend this result to multimachine power systems [7] and electric smart grids with distributed generators.",
+        "highlightAnchors": [
+          "Unlike previous ADP schemes in the past literature",
+          "state variables and the system order are not",
+          "extend this result to multimachine power systems"
+        ],
+        "highlightKeywords": [
+          "dynamic uncertainties",
+          "multimachine power systems",
+          "electric smart grids with distributed generators"
+        ],
+        "image": "evidence/P12/P12-Q19.webp",
+        "fullPageImage": "pages/P12/p06.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P12-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "综合论文全文特别是第 VI 节结论，请系统梳理并评述以下三个方面：\n1. 概括论文通过融合 ADP 与现代非线性控制所取得的四项主要理论与工程成果；\n2. 客观列出该鲁棒 ADP 方案在理论前提与在线工程实现中仍然依赖的五项关键假设或约束条件；\n3. 结合论文第 VI 节提出的未来方向，分析将双机部分线性鲁棒 ADP 拓展到多机电力系统与含分布式电源智能电网时需重点攻克的技术问题。",
+      "answer": "1. 四项主要成果为：提出面向动态不确定性的鲁棒 ADP 统一框架，实现免已知不确定状态与系统阶次的部分状态反馈控制；通过双层 ARE 与反步小增益定理证明全局渐近稳定并可实现任意小 $L_2$ 增益，同时在无扰动下保持关于构造代价的最优性；设计免已知 $A, B, E, F, G$ 的两阶段 Kronecker 向量化在线学习算法，建立满列秩解唯一性引理、收敛定理、近似闭环 GAS 定理及性能上界公式；通过双机同步发电机仿真验证了算法快速收敛与机电振荡抑制效果。\n2. 方案仍依赖五项关键前提或限制：需要已知矩阵 $B, D, H, G^{-1}$ 的范数上界以选取满足条件的大增益权重矩阵 $R, R_1$；动态不确定性子系统需满足无偏移 SUO、IOS 以及含已知耗散系数 $c$ 的二次耗散不等式 11；学习期必须提前给定满足式 28 且 $\\bar{P} > \\bar{P}^*$ 的初始镇定控制律 $u_0$；需在输入中持续注入探测噪声以保证七块积分矩阵满足式 29 的高维满列秩激励条件；第一、二阶段线性方程式 23 与式 27 在构造 $I_{x\\Delta_1}, I_{z\\Delta_1}, I_{x\\hat{u}}, I_{z\\hat{u}}$ 时隐含要求在线获取通道扰动量测 $\\Delta_1$ 与合成输入 $\\hat{u} = u + \\Delta_2$，例如双机电力系统中联络线有功功率偏差 $\\Delta P_{e1}$ 可直接测量。\n3. 向多机电力系统与含分布式电源智能电网拓展时，需将集中或单机部分状态反馈扩展为多区域分散式或分布式协同鲁棒 ADP，建立多子系统网络化环路小增益判据以处理多机强耦合与拓扑变化，并解决大规模系统中高维满列秩条件带来的计算与激励复杂度以及新能源逆变器并网引入的快速非线性与随机波动不确定性。",
+      "explanation": "第一步归纳论文取得的四项主要成果：\n1. 框架层面：提出融合 ADP 与现代非线性控制工具即反步设计、IOS、SUO、Lyapunov 方法与小增益技术的鲁棒 ADP 框架，突破既有 ADP 文献对系统阶次与全状态量测完全已知的依赖，实现仅凭部分状态反馈镇定含动态不确定性的互联系统。\n2. 鲁棒与最优统一层面：在 Theorem 3.1 与 Proposition 1 中证明，基于双层标准 LQR 型 ARE 式 7 与式 12 合成的控制策略既可将标称子系统的扰动抑制 $L_2$ 增益调至任意小从而克服 GARE 小增益无解难题，又在无不确定性时关于增广代价 $J_1$ 严格最优。\n3. 免模型算法与收敛保证层面：设计两阶段 Kronecker 积在线学习 Algorithm 1，在不需矩阵 $A, B, E, F, G$ 知识且不重复采样的条件下逐阶段求解 $(P_k, K_{k+1})$ 与 $(S_{k,j}, M_{k,j+1}, N_{k,j}, L_{k,j})$，并通过 Lemma 1、Theorem 4.1、Theorem 4.2 与 Remark 3 完整建立了唯一性、收敛性、近似律闭环 GAS 以及总代价上界式 32。\n4. 工程验证层面：在双机同步发电机模型上仅用 1 秒在线学习数据与 $6 + 10$ 次迭代即逼近理想最优增益，显著加快了故障后功角与频率振荡衰减。\n\n第二步客观剖析方案现有的五项理论与工程前提限制：\n1. 矩阵范数上界依赖：尽管不要求 $A, B, C, E, F, G, D, H$ 精确已知，但第 II-A 节与第 III 节需要已知 $\\|B\\|, \\|D\\|, \\|H\\|, \\|G^{-1}\\|$ 的上界以及 $w$-子系统耗散常数 $c$ 的上界，才能离线校验 $\\alpha Q \\ge \\gamma^{-1} C^{\\mathrm{T}} C$、$\\alpha R^{-1} \\ge D D^{\\mathrm{T}}$、$\\alpha R_1^{-1} \\ge \\bar{D}\\bar{D}^{\\mathrm{T}}$ 与 $\\gamma c \\le 1$。\n2. 不确定子系统结构假设：Assumptions 1 与 2 要求 $w$-子系统具备无偏移 SUO、IOS 与二次耗散不等式 11，且标称 $(x, z)$ 部分为二层级联部分线性结构；对一般强非线性标称系统或非二次增长型不确定性需进一步扩展。\n3. 初始镇定策略前提：与传统策略迭代类似，第 IV-C 节要求存在初始稳定控制律 $u_0$ 使全互联闭环满足式 28 及 $\\bar{P} > \\bar{P}^*$, 在未知强耦合系统中获取此类初始镇定律仍具一定工程门槛。\n4. 高维持续激励要求：Lemma 1 式 29 要求七块积分矩阵达到满列秩 $\\frac{n(n+1)}{2} + \\frac{m(m+1)}{2} + 3mn + 2m^2$，随状态维数 $(n, m)$ 增长呈二次扩张，需设计恰当频谱的探测噪声并保证足够长的采样区间数 $l \\ge l_0$。\n5. 通道互联信号可测性：观察式 23 中的 $I_{x\\Delta_1}$ 以及式 27 中的 $I_{\\hat{\\xi}\\hat{u}}, I_{\\hat{\\xi}\\Delta_1}$ 可见，在线学习阶段虽无需测量 $w$，但需能测得耦合输出 $\\Delta_1$ 与 $\\hat{u} = u + \\Delta_2$。在电力系统中 $\\Delta_1 = \\Delta P_{e1}$ 对应可测的发电机出口有功功率偏差且 $\\Delta_2 = 0$，但在联络通道信号完全不可测的场景下则需结合观测器或其它鲁棒逼近方法。\n\n第三步展望向多机电力系统与含分布式电源智能电网拓展的关键研究问题：\n第 VI 节明确提出向多机电力系统 [7] 与含分布式发电机的智能电网延伸。结合该领域特点，主要涉及三方面技术深化：\n1. 分散式与分布式架构扩展：在多台发电机与大量分布式电源同时在线学习的场景下，需要将单机对单不确定性回路的小增益条件推广为大规模互联网络的循环小增益定理或向量小增益条件，以保证各节点并行学习更新控制律时不破坏全网全局稳定性。\n2. 降维激励与通信约束：多机高维状态使式 29 的秩维数急剧增大，需要借助子系统解耦学习、事件触发采样或局部邻居信息交互降低单节点求解维度与探测噪声对电网电能质量的干扰。\n3. 异构非线性与随机波动适应：含光伏、风电与储能逆变器的智能电网既包含低惯量电力电子快速非线性动态，又伴随拓扑切换与间歇性出力扰动，需要将部分线性复合模型进一步推广至一般非线性仿射或切换互联系统下的鲁棒 ADP 设计。",
+      "keyTakeaway": "鲁棒 ADP 为动态不确定性下的免模型部分状态反馈奠定了理论与算法基础；进一步放松范数上界、初始镇定与互联信号量测前提，并发展面向多机电网与分布式电源的大规模网络小增益学习机制，是该方向的重要后续课题。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section VI · Conclusion",
+        "verbatimQuote": "We proposed a framework of robust-ADP to compute globally asymptotically stabilizing control policies with suboptimality and robustness properties in the presence of dynamic uncertainties. A learning algorithm was provided for the online computation of partial-state feedback control laws. The novel control scheme was developed by integration of ADP, and some tools developed within the nonlinear control community. Unlike previous ADP schemes in the past literature, the robust-ADP framework can handle systems with dynamic uncertainties of which the state variables and the system order are not precisely known.",
+        "highlightAnchors": [
+          "asymptotically stabilizing control policies with",
+          "online computation of partial-state feedback control laws",
+          "tools developed within the nonlinear control community"
+        ],
+        "highlightKeywords": [
+          "suboptimality and robustness properties",
+          "partial-state feedback control laws",
+          "nonlinear control community"
+        ],
+        "image": "evidence/P12/P12-Q20.webp",
+        "fullPageImage": "pages/P12/p06.webp",
+        "highlightLines": 6
+      }
+    }
+  ]
+}

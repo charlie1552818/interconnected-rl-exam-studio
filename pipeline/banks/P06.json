@@ -1,0 +1,864 @@
+{
+  "paperId": "P06",
+  "code": "P06",
+  "order": 6,
+  "title": "Event-Driven Off-Policy Reinforcement Learning for Control of Interconnected Systems",
+  "titleZh": "面向互联系统控制的事件驱动离策略强化学习",
+  "authors": "Vignesh Narayanan, Hamidreza Modares, Sarangapani Jagannathan, and Frank L. Lewis",
+  "year": 2022,
+  "venue": "IEEE Transactions on Cybernetics",
+  "venueShort": "TCYB",
+  "volIssuePages": "Vol. 52, No. 3, pp. 1936-1946, March 2022",
+  "doi": "10.1109/TCYB.2020.2991166",
+  "url": "https://ieeexplore.ieee.org/document/9136837/",
+  "pdfFilename": "06 Narayanan et al. - 2022 - TCYB - Event-Driven Off-Policy RL for Control of Interconnected Systems.pdf",
+  "pageCount": 11,
+  "tags": [
+    "互联非线性系统",
+    "事件驱动控制",
+    "离策略积分强化学习",
+    "非合作零和微分博弈",
+    "防芝诺机制",
+    "神经网络逼近"
+  ],
+  "summaryZh": "针对动力学不确定的输入仿射非线性互联系统，Narayanan 等人在各子系统构建非合作零和微分博弈，将互联输入与事件触发误差统一建模为对抗参与者，将控制策略建模为性能极小化参与者，由此实现分散控制器与事件触发机制的协同设计。为无须依赖精确系统模型即可在线求解耦合的 Hamilton-Jacobi-Isaacs 方程，该文提出基于神经网络逼近的事件驱动离策略积分强化学习算法，分离实际施加的行为策略与待评估的目标学习策略，并在学习阶段利用探索信号上界构造混合事件触发判据以消除芝诺现象。理论证明涵盖最优策略、自适应贪婪策略与探索策略三种运行情形下的输入到状态稳定或局部一致最终有界性，并在十节点 Van der Pol 环形耦合振子网络、三区域电力系统负荷频率控制及孤立非线性系统对比实验中得到验证。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "现有事件触发方法将控制器与事件触发机制分离设计，缺少面向不确定互联系统的协同最优框架",
+        "在策略强化学习无法任意设定互联输入与触发误差等对抗动作，因此需要离策略积分强化学习分离行为策略与目标策略",
+        "基于探索信号上界同时满足持续激励要求并消除相对事件触发引起的芝诺现象",
+        "给出最优策略、自适应贪婪策略与探索策略三种行为策略情形下的闭环稳定充分条件"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P3",
+      "keyPoints": [
+        "含 N 个输入仿射非线性子系统的连续时间互联动力学模型式 1 与事件触发闭环动力学式 2",
+        "假设 1 要求子系统可镇定、全状态可测、阶次已知且反馈通道计算延迟与丢包可忽略；假设 2 设定线性因子化互联项、输入增益一致有界及紧集局部 Lipschitz 连续",
+        "定义 1 给出输入到状态实际稳定 ISpS 与输入到状态稳定 ISS 李雅普诺夫函数",
+        "定义 2 依据动态项与常数项组合区分相对触发、绝对触发与混合触发机制；定义 3 给出 L2 增益衰减判据"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P7",
+      "keyPoints": [
+        "在各子系统构造含互联项与事件触发误差惩罚项的无限时域性能指标式 9 与零和微分博弈式 10 至式 12",
+        "由驻值条件导出 Nash 最优控制策略式 13、最坏互联输入式 14、触发阈值策略式 15 及 HJI 方程式 16",
+        "通过加减当前学习策略改写动力学式 19，结合式 20 导出完全免模型的离策略积分 Bellman 方程式 22",
+        "采用随机向量函数连接神经网络分别逼近值函数与三类策略，构建线性回归形式的事件驱动 TD 误差式 24 至式 25 与归一化梯度更新律式 26"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P5-P8",
+      "keyPoints": [
+        "引理 1 证明 HJI 解诱导的最优控制保证 L2 增益不大于衰减系数；引理 2 与定理 1 证明离策略迭代与 HJI 解等价并收敛至 Nash 均衡",
+        "定理 2 证明理想最优策略配合相对事件触发不等式 23 时子系统与整体系统满足 ISS 稳定性",
+        "定理 3 证明神经网络贪婪策略与权重更新律式 26 下系统状态与权重估计误差一致最终有界且在持续激励下收敛",
+        "通过式 27 反例揭示相对事件触发在互联输入作用下会产生芝诺累积点 t=1，并由定理 4 与注 6 证明混合事件触发在探索信号上界保护下实现 UUB 稳定与无芝诺行为"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P8-P9",
+      "keyPoints": [
+        "算例 1 针对十节点环形耦合 Van der Pol 振子网络式 29 验证线性互联情形 1 与放宽假设 2 的非线性互联情形 2",
+        "算例 2 针对五状态三区域电力系统负荷频率控制验证正弦探索信号激励、分段连续控制、正触发间隔与 Bellman 误差收敛",
+        "Table I 在孤立非线性系统上跨五个衰减系数对比该文方法 PM 与传统事件触发神经网络 ET-NN，量化平均事件间隔、累计代价与总触发次数优势"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P9",
+      "keyPoints": [
+        "通过微分博弈框架在各子系统实现控制器与事件触发机制的统一协同设计并保证 UUB 稳定性",
+        "神经网络离策略学习在免除精确系统动力学模型前提下实现事件驱动调节，并借助 Nash 阈值拉长触发间隔而不劣化性能",
+        "综合全文假设与各条注释归纳出持续激励依赖、全状态测量与理想通信通道假设、局部解光滑性以及线性因子化互联结构等局限与后续扩展方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P06-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在该文构建的互联系统非合作微分博弈框架中，传统在策略强化学习方法无法直接用于求解对应 HJI 方程的最核心原因是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在策略强化学习要求将正在学习的全部策略直接施加于被控物理系统，但在所建博弈中，对抗参与者对应的互联输入与事件触发误差由相邻子系统状态和采样时刻决定，无法为了学习而人为任意设定与更新"
+        },
+        {
+          "key": "B",
+          "text": "在策略强化学习必须要求被控非线性子系统具有线性时不变的内部漂移动力学，且无法使用人工神经网络逼近值函数"
+        },
+        {
+          "key": "C",
+          "text": "在策略强化学习仅支持离散时间系统，无法通过积分 Bellman 方程处理连续时间非线性动态方程"
+        },
+        {
+          "key": "D",
+          "text": "在策略强化学习只能用于单智能体跟踪问题，无法处理存在多个控制器同时更新的分散式调节架构"
+        }
+      ],
+      "answer": "A",
+      "explanation": "该文第 I 节与第 III-B 节明确指出，在策略强化学习要求施加给实际系统的行为策略与待评估更新的目标学习策略完全一致。然而在各子系统构建的非合作博弈中，除了可自主施加的控制输入外，两类对抗输入分别是邻居子系统的真实状态 $x_j$ 以及由采样保持产生的实际事件触发控制误差 $\\hat{d}_{i0}$，这两者随物理演化与采样事件自然产生，无法按算法迭代得到的理论对抗策略 $d_j^l$ 与 $d_{i0}^l$ 任意注入实际系统；此外学习过程还需要施加带探索信号的行为控制策略。因此必须采用离策略积分强化学习 OIRL，将实际作用于系统的行为策略与在线评估更新的目标策略相分离。选项 B、C、D 均与事实不符，在策略积分强化学习早已广泛用于连续时间非线性系统与神经网络逼近。",
+      "keyTakeaway": "对抗动作即互联输入与事件触发误差不可人为注入物理系统，这是引入离策略积分强化学习以分离行为策略与目标策略的直接动因。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "However, the commonly used on-policy RL schemes [12], [15] cannot be directly used to learn a solution to the proposed game because the actions of the adversaries (i.e., the interconnection inputs and the event-triggering error) cannot be assigned and updated arbitrarily to facilitate on-policy learning. This demands developing an off-policy RL [16], [30]–[32]-based scheme to obtain a solution to the proposed game. The off-policy learning allows to separate the policies (both control and adversaries) that are applied to the system (also referred as the behavior policy), and the policies that are being evaluated and learned (also referred as the target/learning policy).",
+        "highlightAnchors": [
+          "cannot be directly used to learn a solution",
+          "actions of the adversaries",
+          "separate the policies"
+        ],
+        "highlightKeywords": [
+          "cannot be directly used to learn a solution",
+          "actions of the adversaries",
+          "separate the policies"
+        ],
+        "image": "evidence/P06/P06-Q01.webp",
+        "fullPageImage": "pages/P06/p02.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P06-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 I 节引言，系统阐述：第一，现有互联系统事件触发自适应最优控制存在哪两类关键研究空白；第二，该文如何通过博弈论建模实现控制器与事件触发机制的协同设计，以及极大化参与者的最优解为何能够拉长事件间隔且不劣化子系统性能；第三，逐条概括该文提出的四项核心贡献及闭环稳定性分析覆盖的三种行为策略情形。",
+      "answer": "1. 两类关键研究空白：一是现有事件触发最优控制方法将控制器设计与事件触发机制 ETM 设计彼此独立进行，缺少面向大规模不确定互联系统的统一协同设计框架；二是针对包含不可控对抗输入的博弈求解，传统在策略强化学习无法直接适用，同时神经网络自适应与互联项叠加易使相对事件触发产生芝诺现象。\n2. 博弈协同设计机制：在每个子系统构造包含状态、控制以及互联输入与事件触发误差附加项的局部代价泛函，将互联输入与事件触发误差共同建模为破坏性能的对抗参与者团队，将控制策略建模为极小化局部代价的优化参与者；二者在零和微分博弈中竞争，使控制策略显式计及互联耦合与触发误差影响，而极大化参与者关于触发误差的最优解直接作为 ETM 的触发阈值，从而在不劣化性能的前提下延长事件间隔。\n3. 四项贡献与三种行为策略情形：四项贡献分别为基于博弈论的近似最优分散控制方案、控制器与 ETM 的统一协同设计方法、基于探索信号确保无芝诺行为的事件触发方案，以及不确定动力学下贪婪与非贪婪策略的闭环稳定充分条件；局部 UUB 调节充分条件分别针对最优策略、自适应学习所得贪婪策略以及探索策略三种行为策略给出。",
+      "explanation": "步骤一：梳理既有文献的瓶颈与研究空白。\n在互联系统控制中，单个子系统的暂态性能恶化会经由互联通道传播至其他子系统，因此除了镇定外还需优化性能指标。然而，现有针对不确定非线性系统的自适应动态规划 ADP 与强化学习 RL 研究多集中于孤立单系统，面向不确定互联系统的结果较少；并且学习型控制计算负担重，引入通信网络还会增加通信开销。既有事件触发控制文献虽能减少冗余更新，但普遍采取仿效式分离思路，即单独设计连续控制器再独立推导事件触发机制 ETM，未能针对大规模不确定互联系统给出控制器与 ETM 的统一协同设计方案。此外，在策略 RL 要求行为策略与学习策略一致，无法处理不可人为指定的互联输入与采样误差，同时相对触发机制在互联项和神经网络自适应作用下存在芝诺累积风险。\n\n步骤二：剖析博弈论协同设计机理与拉长触发间隔的内在原因。\n该文在每个子系统定义以状态代价与控制代价为基础的局部代价泛函，并引入负权重惩罚项刻画互联输入与事件触发误差对性能的劣化作用。在构建的非合作动态博弈中，控制策略作为极小化参与者力图恢复并优化子系统性能，而互联输入与事件触发误差作为两名对抗参与者组成的团队力图最大化同一代价泛函。求解该博弈对应的 Hamilton-Jacobi-Isaacs 方程得到的最优值函数同时决定最优控制策略与对抗最优策略：一方面，控制策略在设计阶段就显式补偿了最坏互联耦合与触发误差；另一方面，将极大化参与者关于触发误差的最优策略直接用作 ETM 阈值，相当于在保证博弈设定性能衰减水平的前提下允许误差演进至最坏容忍限度再触发更新，从而相比保守的分离式稳定阈值潜在拉长事件触发间隔且不降低子系统性能。\n\n步骤三：完整列出四项核心贡献与三种行为策略分析架构。\n引言结尾明确列出四项贡献：\n第一，基于博弈论建模开发了面向不确定非线性互联系统的近似最优分散控制方案；\n第二，建立了统一协同设计方法以同时获得各子系统控制器与事件触发机制；\n第三，利用探索信号的上界设计了兼具持续激励与无芝诺特性的事件触发方案；\n第四，在系统动力学不确定条件下，分别针对贪婪策略与非贪婪探索策略推导了闭环稳定性的充分条件并给出数值验证。\n在稳定性分析方面，该文明确围绕实际施加给系统的三种行为策略展开局部一致最终有界调节分析：情形一为理想最优策略，对应定理 2；情形二为在线自适应学习得到的贪婪策略，对应定理 3；情形三为叠加有界探索信号的探索策略，对应定理 4。",
+      "keyTakeaway": "将控制策略与对抗性互联及触发误差放入同一零和博弈，以同一 HJI 值函数同步导出控制器与触发阈值，实现性能与通信开销的协同优化。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "This leads to a novel game-theoretic scheme wherein the control policy tries to minimize a desired subsystem cost while competing against a team of two players. In doing so, the control policy explicitly accounts for the effect of the event-triggering error and the interconnections in the subsystem performance. A natural benefit of the proposed approach is that the optimal solution for the maximizing player, when used as the event-triggering threshold in the ETM, potentially elongates the interevent time without deteriorating the subsystem performance.",
+        "highlightAnchors": [
+          "This leads to a novel game-theoretic scheme",
+          "competing against a team of two players",
+          "elongates the interevent time without deteriorating"
+        ],
+        "highlightKeywords": [
+          "novel game-theoretic scheme",
+          "competing against a team of two players",
+          "elongates the interevent time"
+        ],
+        "image": "evidence/P06/P06-Q02.webp",
+        "fullPageImage": "pages/P06/p02.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P06-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 II-A 节给出的输入仿射非线性互联系统式 1 以及假设 1 和假设 2，下列哪一项表述完全符合原文设定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "假设 1 要求各子系统可镇定、全状态向量可测、阶次已知，且反馈通道中的计算延迟与数据包丢失可忽略；假设 2 设定互联函数满足 $\\Delta_{ij}(x_i,x_j) = \\Delta_{ij}(x_i)x_j$、输入增益满足一致上下界 $g_{im} \\le \\|g_i\\| \\le g_{iM}$，且 $f_i, g_i, \\Delta_{ij}$ 在紧集上局部 Lipschitz 连续"
+        },
+        {
+          "key": "B",
+          "text": "假设 1 仅要求系统可观且允许反馈通道存在有界时变时延与随机丢包；假设 2 要求互联映射 $f_i, g_i, \\Delta_{ij}$ 在整个欧氏空间 $\\mathbb{R}^{n_i}$ 上满足全局 Lipschitz 连续"
+        },
+        {
+          "key": "C",
+          "text": "假设 2 要求内部漂移动力学 $f_i(x_i)$ 与输入增益矩阵 $g_i(x_i)$ 均必须精确已知，仅互联映射 $\\Delta_{ij}(x_i)$ 允许未知"
+        },
+        {
+          "key": "D",
+          "text": "假设 2 的线性因子化互联结构 $\\Delta_{ij}(x_i)x_j$ 是该方法能否运行的硬性限制，无法在仿真中推广至一般非线性互联形式 $\\Delta_{ij}(x_i,x_j)$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "原文第 2 页式 1 描述含 $N$ 个子系统的输入仿射非线性互联系统 $\\dot{x}_i(t) = f_i(x_i) + g_i(x_i)u_i(t) + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij}(x_i, x_j)$，其中 $x_i \\in \\Omega_{ix} \\subseteq \\mathbb{R}^{n_i}$、$u_i : \\Omega_{iu} \\to \\mathbb{R}^{m_i}$。假设 1 明确包含四条前提：子系统可镇定、完整状态向量可测量、各子系统阶次已知、反馈通道的计算延迟与丢包影响可忽略。假设 2 规定三项性质：互联函数具有线性因子化形式 $\\Delta_{ij}(x_i,x_j) = \\Delta_{ij}(x_i)x_j$；在局部邻域 $\\Omega_{ix}$ 上存在正常数 $g_{im}, g_{iM}$ 使 $g_{im} \\le \\|g_i\\| \\le g_{iM}$ 一致成立；非线性映射 $f_i, g_i, \\Delta_{ij}$ 在紧集上局部 Lipschitz 连续。选项 B 错误在于将全状态可测、可忽略延迟与局部 Lipschitz 篡改为输出可观、允许时延与全局 Lipschitz；选项 C 错误在于该文离策略学习不需要精确已知 $f_i, g_i, \\Delta_{ij}$；选项 D 错误在于原文在假设 2 之后专门声明该互联形式并不限制方案应用，并在算例 1 情形 2 中通过非线性耦合 $\\Delta_{ij}(x_i,x_j)$ 验证了放宽假设 2 后的有效性。",
+      "keyTakeaway": "假设 1 涵盖可镇定性、全状态可测、已知阶次与理想无延迟反馈通道；假设 2 涵盖线性因子化互联项、输入增益一致有界及紧集局部 Lipschitz 连续，且后者在算例 1 情形 2 中被放宽验证。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II-A · Assumptions 1 & 2",
+        "verbatimQuote": "The following assumptions are used in the analysis presented in this article. Assumption 1: The subsystems defined in (1) are stabilizable and the entire state vector is measurable [29]. Moreover, the order of each subsystem is known and the effect of computational delays and losses in the feedback channel are negligible.",
+        "highlightAnchors": [
+          "The following assumptions are used in the analysis",
+          "computational delays and losses in the feedback channel",
+          "locally Lipschitz continuous on compact sets"
+        ],
+        "highlightKeywords": [
+          "stabilizable and the entire state vector is measurable",
+          "computational delays and losses in the feedback channel are negligible"
+        ],
+        "image": "evidence/P06/P06-Q03.webp",
+        "fullPageImage": "pages/P06/p02.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P06-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "依据第 II-B 节的定义 1、定义 2 与式 3 中的事件触发不等式 $\\varphi_i(\\|e\\|) \\le \\vartheta_i \\alpha_i^\\kappa(\\|x_i\\|) + \\beta_i$，下列关于触发机制分类及 ISS 李雅普诺夫函数的判断中哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当 $0 < \\vartheta_i < 1$ 且 $\\beta_i = 0$ 时称为绝对触发机制；当 $\\vartheta_i = 0$ 且 $\\beta_i > 0$ 时称为相对触发机制"
+        },
+        {
+          "key": "B",
+          "text": "当 $0 < \\vartheta_i < 1$ 且 $\\beta_i = 0$ 时称为相对触发机制；当 $\\vartheta_i = 0$ 且 $\\beta_i > 0$ 时称为绝对触发机制；当 $0 < \\vartheta_i < 1$ 且 $\\beta_i > 0$ 时称为混合触发机制；且在定义 1 中仅当常数偏移 $\\bar{z}_i = 0$ 时，ISpS 李雅普诺夫函数退化为 ISS 李雅普诺夫函数"
+        },
+        {
+          "key": "C",
+          "text": "只要常数阈值满足 $\\beta_i = 0$ 且 $\\vartheta_i = 1$，即可构成混合触发机制并自动避免芝诺现象"
+        },
+        {
+          "key": "D",
+          "text": "在定义 1 中，输入到状态实际稳定 ISpS 要求 $\\bar{z}_i = 0$，而输入到状态稳定 ISS 允许任意正常数 $\\bar{z}_i > 0$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "根据第 3 页定义 2，事件触发误差函数 $\\varphi_i(\\|e\\|)$ 被动态项 $\\vartheta_i \\alpha_i^\\kappa(\\|x_i\\|)$ 与常数项 $\\beta_i$ 之和所约束，其中 $0 \\le \\vartheta_i < 1$ 且 $\\beta_i \\ge 0$。当 $0 < \\vartheta_i < 1$ 且 $\\beta_i = 0$ 时，阈值完全随状态大小动态缩放，称为相对触发机制；当 $\\vartheta_i = 0$ 且 $\\beta_i > 0$ 时，阈值为固定正常数，称为绝对触发机制；当 $0 < \\vartheta_i < 1$ 且 $\\beta_i > 0$ 时，兼具状态依赖动态项与固定正常数偏置项，称为混合触发机制。同时，在定义 1 中，若存在 $\\bar{z}_i \\ge 0$、$\\gamma_{ij} \\in \\mathcal{K}_\\infty \\cup \\{0\\}$、$\\varphi_i \\in \\mathcal{K} \\cup \\{0\\}$、严格递增且径向无界函数 $\\mu_i$ 以及正定函数 $\\alpha_i^k$，使得 $J_i(x_i) \\ge \\mu_i(\\gamma_{i1}(J_1(x_1)), \\dots, \\gamma_{iN}(J_N(x_N)), \\varphi_i(\\|e_i\\|) + \\bar{z}_i)$ 蕴含 $\\dot{J}_i \\le -\\alpha_i^k(\\|x_i\\|)$，则称 $J_i$ 为 ISpS 李雅普诺夫函数；当且仅当 $\\bar{z}_i = 0$ 时，该函数为 ISS 李雅普诺夫函数。选项 A 与 D 颠倒了对应概念，选项 C 既违背 $\\vartheta_i < 1$ 又不符合混合触发定义。",
+      "keyTakeaway": "相对触发仅含动态比例项，绝对触发仅含正常数项，混合触发同时包含动态项与正常数项；ISpS 李雅普诺夫函数在常数偏置 $\\bar{z}_i = 0$ 时成为 ISS 李雅普诺夫函数。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Definition 2",
+        "verbatimQuote": "Definition 2 [22]: The trigger mechanism is called a relative trigger mechanism if [in (3)] 0 < ϑi < 1, and βi = 0; an absolute trigger mechanism if ϑi = 0, βi > 0; and a mixed trigger mechanism if 0 < ϑi < 1, βi > 0.",
+        "highlightAnchors": [
+          "an absolute trigger mechanism",
+          "and a mixed trigger mechanism"
+        ],
+        "highlightKeywords": [
+          "relative trigger mechanism",
+          "absolute trigger mechanism",
+          "mixed trigger mechanism"
+        ],
+        "image": "evidence/P06/P06-Q04.webp",
+        "fullPageImage": "pages/P06/p03.webp",
+        "highlightLines": 3
+      }
+    },
+    {
+      "id": "P06-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "从第 II-A 节连续时间非线性互联系统式 1 出发，逐步推导在传感器侧配置事件触发机制后的子系统闭环动力学式 2，明确写出零阶保持状态 $\\breve{x}_i(t)$、状态触发误差 $e_i(t)$ 与控制触发误差 $\\hat{d}_{i0}$ 的严格定义；随后结合式 4 至式 7 与定义 1 至定义 3，阐明子系统性能输出、$L_2$ 增益衰减不等式与事件触发镇定目标之间的数学衔接关系。",
+      "answer": "1. 事件触发闭环动力学式 2：\n$$\\dot{x}_i(t) = f_i(x_i) + g_i(x_i)u_i(x_i) + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij}(x_i)x_j + g_i(x_i)\\hat{d}_{i0}$$\n其中采样保持状态 $\\breve{x}_i(t) = x_i(t_k^i)$ 对 $t \\in [t_k^i, t_{k+1}^i)$ 成立，状态触发误差 $e_i(t) = \\breve{x}_i(t) - x_i(t)$ 且 $e_i(t_k^i) = 0$，控制触发误差 $\\hat{d}_{i0} = u_i(\\breve{x}_i) - u_i(x_i)$。\n2. 性能输出与 $L_2$ 增益衔接：\n定义性能输出 $\\|\\zeta_i(t)\\|^2 = Q_i(x_i) + u_i^T(t) R_i u_i(t)$，并将子系统改写为 $\\dot{x}_i = F_i(x_i, u_i) + \\bar{\\Delta}_i(x_i) d_i$。若对任意 $d_i \\in L_2[0,\\infty)$ 满足 $\\int_t^\\infty \\|\\zeta_i(\\tau)\\|^2 \\mathrm{d}\\tau \\le \\sigma_i^2 \\int_t^\\infty \\|d_i(\\tau)\\|^2 \\mathrm{d}\\tau + \\bar{\\kappa}(x_i(0))$，则子系统具有不大于 $\\sigma_i$ 的 $L_2$ 增益。将互联状态 $x_j$ 与控制误差 $\\hat{d}_{i0}$ 共同纳入外部对抗输入后，最优 $L_2$ 干扰抑制问题自然转化为第 III 节的零和微分博弈，并与定义 1 的 ISS/ISpS 稳定性及定义 2 的触发分类共同支撑闭环分析。",
+      "explanation": "第一步：由连续反馈动力学式 1 推导事件触发闭环动力学式 2。\n原始第 $i$ 个子系统的连续时间动力学为\n$$\\dot{x}_i(t) = f_i(x_i) + g_i(x_i)u_i(t) + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij}(x_i, x_j), \\quad i = 1, \\dots, N$$\n在事件触发反馈框架下，与传感器共址的事件触发机制 ETM 唯一确定严格递增的离散采样时刻序列 $\\{t_k^i\\}_{k \\in \\{0, \\mathbb{N}\\}}$，且初始时刻 $t_0^i = 0$。在任意两个相邻事件间隔 $t \\in [t_k^i, t_{k+1}^i)$ 内，控制器无法获取连续实时状态 $x_i(t)$，仅使用最近一次采样接收到的保持状态\n$$\\breve{x}_i(t) = x_i(t_k^i), \\quad t \\in [t_k^i, t_{k+1}^i)$$\n因此实际作用于执行器的控制输入为 $u_i(\\breve{x}_i(t))$。定义由非周期采样导致的状态测量误差为\n$$e_i(t) = \\breve{x}_i(t) - x_i(t)$$\n在每个采样更新时刻 $t = t_k^i$，状态被刷新，因而满足重置关系 $e_i(t_k^i) = 0$。在假设 2 下，互联项满足 $\\Delta_{ij}(x_i, x_j) = \\Delta_{ij}(x_i)x_j$。将连续状态反馈项 $g_i(x_i)u_i(x_i)$ 在式 1 右端加减配对，得到\n$$\\dot{x}_i(t) = f_i(x_i) + g_i(x_i)u_i(x_i) + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij}(x_i)x_j + g_i(x_i)\\bigl(u_i(\\breve{x}_i) - u_i(x_i)\\bigr)$$\n令事件触发引起的控制偏差为\n$$\\hat{d}_{i0} = u_i(\\breve{x}_i) - u_i(x_i)$$\n代入上式即得原文式 2：\n$$\\dot{x}_i(t) = f_i(x_i) + g_i(x_i)u_i(x_i) + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij}(x_i)x_j + g_i(x_i)\\hat{d}_{i0}$$\n这一改写的关键价值在于把非周期采样效应从隐式延迟状态转化为显式的匹配型附加扰动项 $g_i(x_i)\\hat{d}_{i0}$，从而能够与互联输入 $\\sum_{j\\neq i} \\Delta_{ij}(x_i)x_j$ 并列处理。\n\n第二步：建立性能输出、增广表达与 $L_2$ 增益衰减判据。\n为兼顾镇定与最优性能，对每个子系统定义受控性能输出式 4：\n$$\\|\\zeta_i(t)\\|^2 = Q_i(x_i) + u_i^T(t) R_i u_i(t)$$\n其中 $Q_i(\\cdot) \\ge 0$、$Q_i(0) = 0$、$R_i > 0$。将子系统内部可控动态合并记为 $F_i(x_i, u_i) = f_i(x_i) + g_i(x_i)u_i(x_i)$，并将外部对抗输入增广为向量 $d_i$、对应增益记为 $\\bar{\\Delta}_i(x_i)$，即可写成式 5：\n$$\\dot{x}_i(t) = F_i(x_i, u_i) + \\bar{\\Delta}_i(x_i) d_i$$\n依据定义 3，若对任意初始状态 $x_i(0)$、容许控制 $u_i(t)$ 及所有平方可积对抗输入 $d_i \\in L_2[0, \\infty)$，系统响应均满足式 6：\n$$\\int_t^\\infty \\|\\zeta_i(\\tau)\\|^2 \\mathrm{d}\\tau \\le \\sigma_i^2 \\int_t^\\infty \\|d_i(\\tau)\\|^2 \\mathrm{d}\\tau + \\bar{\\kappa}(x_i(0))$$\n其中 $\\sigma_i > 0$ 为干扰衰减系数，$\\bar{\\kappa}$ 为有界正半定函数，则称该子系统从互联及对抗输入到受控性能输出的 $L_2$ 增益不大于 $\\sigma_i$。针对式 1 的互联输入 $x_j(\\tau)$，该不等式具体表现为式 7：\n$$\\int_t^\\infty \\|\\zeta_i(\\tau)\\|^2 \\mathrm{d}\\tau \\le \\sigma_i^2 \\int_t^\\infty \\sum_{j=1, j\\neq i}^{N} \\|x_j(\\tau)\\|^2 \\mathrm{d}\\tau$$\n\n第三步：阐明三大数学工具的整体衔接。\n定义 1 刻画了互联系统中局部子系统李雅普诺夫函数对邻居子系统状态与采样误差 $e_i$ 的输入到状态稳定或实际稳定关系，为后续定理 2 的 ISS 分析以及定理 3 与定理 4 的 UUB 分析提供判别基础；定义 2 通过式 3 中的比例系数 $\\vartheta_i$ 与常数偏置 $\\beta_i$ 严格区分相对触发、绝对触发与混合触发，为第 III-D 节剖析相对触发引发芝诺现象、进而利用探索信号偏置构造混合触发消除芝诺现象奠定分类框架；定义 3 的 $L_2$ 增益不等式通过将不等式右端移项并增广 $-\\sigma_{i0}^2 \\hat{d}_{i0}^T \\hat{d}_{i0}$，直接生成第 III-A 节的零和博弈性能指标式 9。",
+      "keyTakeaway": "通过加减连续控制输入将事件触发采样误差表示为匹配扰动 $\\hat{d}_{i0}$，从而使采样误差与互联输入一同纳入 $L_2$ 增益抑制与零和微分博弈框架。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-A · Event-Triggered Dynamics (2)",
+        "verbatimQuote": "The overarching goal of this article is to develop a Zeno-free event-triggered control scheme for the uncertain interconnected system such that a desired performance function is optimized at each subsystem given in (2). Therefore, we will introduce the notions of stability, event triggering, and optimality next.",
+        "highlightAnchors": [
+          "implemented with the most recent feedback",
+          "sporadic feedback will result",
+          "develop a Zeno-free event-triggered control scheme"
+        ],
+        "highlightKeywords": [
+          "Zeno-free event-triggered control scheme",
+          "desired performance function is optimized"
+        ],
+        "image": "evidence/P06/P06-Q05.webp",
+        "fullPageImage": "pages/P06/p03.webp",
+        "highlightLines": 25
+      }
+    },
+    {
+      "id": "P06-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在第 III-A 节构建的子系统非合作零和微分博弈与注 3 中，关于最优控制策略 $u_i^*$、最坏互联输入 $d_j^*$、事件触发阈值策略 $d_{i0}^*$ 以及局部最优值函数 $V_i^*(x_i)$ 的存在性与光滑性，下列哪一项陈述是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由驻值条件可得 $u_i^* = -\\frac{1}{2} R_i^{-1} g_i^T V_{ix}^*$、$d_j^* = \\frac{1}{2\\sigma_i^2} \\Delta_{ij}^T V_{ix}^*$ 与 $d_{i0}^* = \\frac{1}{2\\sigma_{i0}^2} g_i^T V_{ix}^*$；对非线性系统，无限时域零和博弈可能不存在全局解，即使存在局部解 $V_i^*$，其光滑性也依赖于可镇定性与零状态可检测性"
+        },
+        {
+          "key": "B",
+          "text": "由于 $u_i^*$ 与 $d_{i0}^*$ 同乘输入矩阵 $g_i$，两者表达式符号相同，均为负号，即 $d_{i0}^* = -\\frac{1}{2\\sigma_{i0}^2} g_i^T V_{ix}^*$"
+        },
+        {
+          "key": "C",
+          "text": "只要满足假设 1 与假设 2，任何非线性子系统的无限时域零和微分博弈必然存在全局光滑唯一的鞍点解 $V_i^*(x_i)$"
+        },
+        {
+          "key": "D",
+          "text": "最优策略 $d_j^*$ 用于直接设定第 $i$ 个子系统的事件触发阈值，而 $d_{i0}^*$ 用于替代邻居子系统的真实状态 $x_j$ 发送给其他子系统"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由第 4 页哈密顿函数式 12，分别令 $\\partial H_i / \\partial u_i = 0$、$\\partial H_i / \\partial d_j = 0$ 与 $\\partial H_i / \\partial d_{i0} = 0$：因性能指标中 $u_i^T R_i u_i$ 系数为正而 $-\\sigma_i^2 d_j^T d_j$ 与 $-\\sigma_{i0}^2 d_{i0}^T d_{i0}$ 系数为负，解得极小化策略 $u_i^* = -\\frac{1}{2} R_i^{-1} g_i^T V_{ix}^*$，以及两个极大化对抗策略 $d_j^* = \\frac{1}{2\\sigma_i^2} \\Delta_{ij}^T V_{ix}^*$ 和 $d_{i0}^* = \\frac{1}{2\\sigma_{i0}^2} g_i^T V_{ix}^*$。其中 $d_{i0}^*$ 给出事件触发误差的阈值策略，$u_i^*$ 给出近似最优分散控制策略。同时，注 3 明确指出：当 Nash 判据成立时零和博弈在原点邻域内局部存在唯一解；线性系统在一定条件下具有唯一鞍点解，但对非线性系统，无限时域零和博弈未必存在全局解，而且即便存在局部解，值函数 $V_i^*$ 也仅在满足可镇定性与零状态可检测性时才光滑。选项 B 符号错误，选项 C 夸大了非线性博弈解的全局光滑性，选项 D 颠倒了 $d_j^*$ 与 $d_{i0}^*$ 的物理角色。",
+      "keyTakeaway": "控制策略 $u_i^*$ 为极小化参与者带负号，互联对抗 $d_j^*$ 与触发阈值策略 $d_{i0}^*$ 为极大化参与者带正号；非线性无限时域零和博弈的局部光滑解依赖可镇定性与零状态可检测性。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Equations (13)-(15) & Remark 3",
+        "verbatimQuote": "Specifically, for a linear system, the infinite horizon zero-sum game admits a unique saddle point solution under certain conditions as stated in [27]. However, for a nonlinear system, the infinite horizon zero-sum game may not have a global solution. Moreover, even when a local solution exists, the solution V∗ i may be smooth only under the stabilizability and zero-state detectability conditions [35], [36]. In this article, we assume that such a local optimal solution exists.",
+        "highlightAnchors": [
+          "The zero-sum game problem has a unique",
+          "infinite horizon zero-sum game admits a unique saddle point",
+          "stabilizability and zero-state detectability conditions"
+        ],
+        "highlightKeywords": [
+          "may not have a global solution",
+          "stabilizability and zero-state detectability conditions"
+        ],
+        "image": "evidence/P06/P06-Q06.webp",
+        "fullPageImage": "pages/P06/p04.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P06-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在第 III-D 节基于人工神经网络的 OIRL 实现方案与注 5 中，关于网络架构选择、事件驱动 Bellman 误差计算以及权重更新机制，下列说法中哪一项准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "每个子系统只需构造一个评判器神经网络逼近值函数 $V_i^*$，然后直接利用已知的 $g_i(x_i)$ 与 $\\Delta_{ij}(x_i)$ 解析计算控制律与触发阈值"
+        },
+        {
+          "key": "B",
+          "text": "当各子系统的四个神经网络选用随机向量函数连接网络 RVFL 时，由式 25 求解满足 Bellman 方程的权重可转化为线性回归问题；Bellman 误差在各事件触发时刻依据最新状态计算，权重在事件间隔内按式 26 采用混合学习方式更新，且注 5 指出式 26 可替换为并发学习或经验回放以克服持续激励 PE 要求"
+        },
+        {
+          "key": "C",
+          "text": "权重更新律式 26 仅在事件触发的离散瞬间执行单步跳跃更新，在相邻事件间隔内权重严格保持零导数不变"
+        },
+        {
+          "key": "D",
+          "text": "式 26 中的归一化梯度更新律已通过内置经验回放机制彻底消除持续激励 PE 要求，因此在整个学习过程中无须向控制输入注入任何探索信号"
+        }
+      ],
+      "answer": "B",
+      "explanation": "第 III-D 节针对模型未知情形，对每个子系统分别采用四个参数化神经网络逼近最优值函数 $V_i^*$、最优控制策略 $u_i^*$、增广互联对抗策略 $D_i^*$ 以及事件触发阈值策略 $d_{i0}^*$，因此选项 A 错误。将四组估计权重堆叠为 $\\hat{W}_i$ 后，离策略积分 Bellman 误差写为线性于权重向量的回归形式 $E_i^l = \\hat{W}_i^T \\Phi_i - Y_i$ 即式 25；原文第 7 页明确指出，当人工神经网络选取为随机向量函数连接网络 RVFL 时，寻找满足 Bellman 方程的权重是一个线性回归问题。根据注 5，Bellman 误差在每次事件触发时刻使用最新状态计算，而在事件间隔内权重按照类似混合学习的方式依据式 26 持续更新以改进估计值，因此选项 C 错误。注 5 同时指出，式 26 可替换为并发学习规则或经验回放策略以克服持续激励 PE 要求，但该文聚焦于分散学习控制框架，仍报告采用标准更新律式 26 并配合探索信号满足 PE，故选项 D 错误。",
+      "keyTakeaway": "四个 RVFL 神经网络将免模型 OIRL Bellman 误差写成线性回归形式式 25，采用事件时刻刷新误差、事件间隔连续更新权重的混合机制，并可通过并发学习或经验回放进一步放宽 PE 限制。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Equation (26) & Remark 5",
+        "verbatimQuote": "after each event, and the update rule can be replaced with the concurrent learning rule or experience replay strategy, to overcome the requirement of persistency of the excitation condition [29]. However, since the objective of this article is to develop a decentralized learning control framework, we report our learning scheme with the update rule as in (26).",
+        "highlightAnchors": [
+          "or experience replay strategy, to overcome",
+          "persistency of the excitation condition",
+          "develop a decentralized learning control framework"
+        ],
+        "highlightKeywords": [
+          "concurrent learning rule or experience replay strategy",
+          "overcome the requirement of persistency of the excitation condition"
+        ],
+        "image": "evidence/P06/P06-Q07.webp",
+        "fullPageImage": "pages/P06/p07.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P06-Q08",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "从第 III-A 节的增广性能指标式 9 与辅助子系统动力学式 10 出发，完整推导哈密顿函数式 12、基于一阶驻值条件得到的 Nash 最优控制策略 $u_i^*$ 式 13、最坏互联对抗策略 $d_j^*$ 式 14、事件触发阈值策略 $d_{i0}^*$ 式 15，并将其回代导出第 III-B 节的 Hamilton-Jacobi-Isaacs 方程式 16；最后结合注 1 至注 3 阐明为何不能直接对原系统式 2 求解式 9，以及所求局部解的存在与光滑前提。",
+      "answer": "1. 三类 Nash 最优策略表达式：\n$$u_i^* = -\\frac{1}{2} R_i^{-1} g_i^T V_{ix}^*, \\quad d_j^* = \\frac{1}{2\\sigma_i^2} \\Delta_{ij}^T V_{ix}^* \\; (j \\neq i), \\quad d_{i0}^* = \\frac{1}{2\\sigma_{i0}^2} g_i^T V_{ix}^*$$\n2. 子系统 Hamilton-Jacobi-Isaacs 方程式 16：\n$$Q_i(x_i) - \\frac{1}{4} V_{ix}^{*T} g_i R_i^{-1} g_i^T V_{ix}^* + \\frac{1}{4\\sigma_{i0}^2} V_{ix}^{*T} g_i g_i^T V_{ix}^* + \\frac{1}{4\\sigma_i^2} V_{ix}^{*T} \\left( \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij} \\Delta_{ij}^T \\right) V_{ix}^* + V_{ix}^{*T} f_i(x_i) = 0$$\n3. 理论前提与建模意义：因真实互联输入 $x_j$ 服从邻居子系统动力学而 $\\hat{d}_{i0}$ 依赖采样时刻，不能直接对式 2 求解式 9，因而构造以独立 $L_2$ 信号 $d_j, d_{i0}$ 为对抗参与者的零和博弈式 10 与式 11；非线性无限时域博弈仅在满足 Nash 判据、可镇定性与零状态可检测性时于原点邻域存在光滑局部解 $V_i^*(x_i)$。",
+      "explanation": "第一步：由 $L_2$ 增益不等式构造增广代价泛函与辅助零和博弈。\n由第 II-B 节的受控输出 $\\|\\zeta_i\\|^2 = Q_i(x_i) + u_i^T R_i u_i$ 及互联输入衰减不等式 7，可写出含互联惩罚项的无限时域代价函数式 8。考虑到事件触发控制误差 $\\hat{d}_{i0} = u_i(\\breve{x}_i) - u_i(x_i)$ 同样劣化子系统性能，引入正常数衰减参数 $\\sigma_{i0} > 0$ 将其增广至代价泛函，得到式 9：\n$$J_i(x_i, x_j, u_i) = \\int_t^\\infty \\left[ Q_i(x_i) + u_i^T R_i u_i - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} x_j^T x_j - \\sigma_{i0}^2 \\hat{d}_{i0}^T \\hat{d}_{i0} \\right] \\mathrm{d}\\tau$$\n根据注 1，在动力学约束式 2 下极小化式 9 等价于寻找满足有界 $L_2$ 增益性质的控制律，但直接求解高度困难：互联项 $x_j$ 取决于相邻子系统自身动力学，而不是仅依赖于第 $i$ 个子系统状态 $x_i$，且 $\\hat{d}_{i0}$ 取决于离散触发时刻。为此，依照注 2，将真实互联输入与触发误差抽象为独立平方可积对抗参与者 $d_j, d_{i0} \\in L_2[0, \\infty)$，建立辅助子系统动力学式 10：\n$$\\dot{x}_i(t) = f_i(x_i) + g_i(x_i)u_i(x_i) + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij}(x_i) d_j + g_i(x_i) d_{i0}$$\n对应修正后的零和博弈性能指标式 11 为\n$$J_i(x_i, d_j, u_i) = \\int_t^\\infty \\left[ Q_i(x_i) + u_i^T R_i u_i - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^T d_j - \\sigma_{i0}^2 d_{i0}^T d_{i0} \\right] \\mathrm{d}\\tau$$\n其中 $u_i$ 为极小化参与者，团队 $\\{d_j\\}_{j\\neq i}$ 与 $d_{i0}$ 为极大化对抗参与者。\n\n第二步：构造哈密顿函数并应用一阶驻值条件导出式 13 至式 15。\n设容许策略组 $(u_i, d_j, d_{i0})$ 对应的状态值函数为 $V_i(x_i) = J_i(x_i, d_j, u_i)$，令 $V_{ix} = \\partial V_i / \\partial x_i$。对式 11 沿辅助动力学式 10 求时间导数并移项，得到哈密顿函数式 12：\n$$H_i(x_i, V_{ix}, u_i, d_j, d_{i0}) = Q_i(x_i) + u_i^T R_i u_i - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^T d_j - \\sigma_{i0}^2 d_{i0}^T d_{i0} + V_{ix}^T \\left[ f_i(x_i) + g_i(x_i)u_i + g_i(x_i)d_{i0} + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij}(x_i)d_j \\right]$$\n分别对控制输入 $u_i$、各互联对抗输入 $d_j$ 与触发误差对抗输入 $d_{i0}$ 求偏导并令其为零：\n1. 对 $u_i$ 求偏导：\n$$\\frac{\\partial H_i}{\\partial u_i} = 2 R_i u_i + g_i^T V_{ix} = 0$$\n因 $R_i > 0$ 对称正定，二次项 Hessian 矩阵 $\\partial^2 H_i / \\partial u_i^2 = 2R_i > 0$，故在最优值函数 $V_i^*$ 处取得极小值，解得式 13：\n$$u_i^* = -\\frac{1}{2} R_i^{-1} g_i^T V_{ix}^*$$\n2. 对每个 $d_j$ 且 $j \\neq i$ 求偏导：\n$$\\frac{\\partial H_i}{\\partial d_j} = -2\\sigma_i^2 d_j + \\Delta_{ij}^T V_{ix} = 0$$\n因二次项 Hessian 矩阵为 $-2\\sigma_i^2 I < 0$，故取得极大值，解得式 14：\n$$d_j^* = \\frac{1}{2\\sigma_i^2} \\Delta_{ij}^T V_{ix}^*, \\quad j = 1, 2, \\dots, N, \\; j \\neq i$$\n3. 对 $d_{i0}$ 求偏导：\n$$\\frac{\\partial H_i}{\\partial d_{i0}} = -2\\sigma_{i0}^2 d_{i0} + g_i^T V_{ix} = 0$$\n因二次项 Hessian 矩阵为 $-2\\sigma_{i0}^2 I < 0$，故同样取得极大值，解得式 15：\n$$d_{i0}^* = \\frac{1}{2\\sigma_{i0}^2} g_i^T V_{ix}^*, \\quad i = 1, 2, \\dots, N$$\n这里 $u_i^*$ 作为子系统近似最优分散控制律，而 $d_{i0}^*$ 刻画子系统可容忍的最坏匹配型触发偏差，用于构造事件触发阈值。\n\n第三步：回代哈密顿函数导出 Hamilton-Jacobi-Isaacs 方程式 16。\n将式 13、式 14 与式 15 代入式 12 中各项：\n- 控制项合并：\n$$u_i^{*T} R_i u_i^* + V_{ix}^{*T} g_i u_i^* = \\frac{1}{4} V_{ix}^{*T} g_i R_i^{-1} g_i^T V_{ix}^* - \\frac{1}{2} V_{ix}^{*T} g_i R_i^{-1} g_i^T V_{ix}^* = -\\frac{1}{4} V_{ix}^{*T} g_i R_i^{-1} g_i^T V_{ix}^*$$\n- 触发误差对抗项合并：\n$$-\\sigma_{i0}^2 d_{i0}^{*T} d_{i0}^* + V_{ix}^{*T} g_i d_{i0}^* = -\\frac{1}{4\\sigma_{i0}^2} V_{ix}^{*T} g_i g_i^T V_{ix}^* + \\frac{1}{2\\sigma_{i0}^2} V_{ix}^{*T} g_i g_i^T V_{ix}^* = +\\frac{1}{4\\sigma_{i0}^2} V_{ix}^{*T} g_i g_i^T V_{ix}^*$$\n- 互联对抗项合并：\n$$-\\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{*T} d_j^* + V_{ix}^{*T} \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij} d_j^* = \\frac{1}{4\\sigma_i^2} V_{ix}^{*T} \\left( \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij} \\Delta_{ij}^T \\right) V_{ix}^*$$\n令 $H_i^*(u_i^*, d_j^*, d_{i0}^*) = 0$，整理全部项即得非线性偏微分 HJI 方程式 16：\n$$Q_i(x_i) - \\frac{1}{4} V_{ix}^{*T} g_i R_i^{-1} g_i^T V_{ix}^* + \\frac{1}{4\\sigma_{i0}^2} V_{ix}^{*T} g_i g_i^T V_{ix}^* + \\frac{1}{4\\sigma_i^2} V_{ix}^{*T} \\left( \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij} \\Delta_{ij}^T \\right) V_{ix}^* + V_{ix}^{*T} f_i(x_i) = 0$$\n\n第四步：总结注 3 揭示的解存在性与光滑前提。\n对于线性系统，无限时域零和博弈在特定条件下存在唯一全局鞍点解；对于一般非线性系统，全局解可能不存在，即使在原点局部邻域存在满足 Nash 条件的唯一解 $V_i^*(x_i)$，该解也仅在满足可镇定性与零状态可检测性时才是光滑函数。且由于式 16 即使在模型已知时也无解析闭式解，因此后续需要借助离策略强化学习在线逼近。",
+      "keyTakeaway": "通过将真实互联状态与采样控制误差抽象为独立平方可积对抗参与者，利用一阶驻值条件同步得到控制律与触发阈值，并导出了耦合二次梯度项的 HJI 偏微分方程。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Remark 1 & Equations (9)-(15)",
+        "verbatimQuote": "Remark 1: Note that minimizing (9) under the system dynamic constraint (2) is equivalent to finding a control policy at the ith subsystem that satisfies the bounded L2 gain condition. However, directly solving this optimization problem is highly nontrivial as the adversarial inputs (i.e., the interconnection inputs xj and the event-triggering error ˆdi0) are not just dependent on the states of the ith subsystem. The interconnection inputs are the states of the neighboring subsystems with their own dynamics, and ˆdi0 is dependent on the sampling instants.",
+        "highlightAnchors": [
+          "minimizing (9) under the system dynamic constraint",
+          "directly solving this optimization problem is highly nontrivial",
+          "states of the neighboring subsystems with their own dynamics"
+        ],
+        "highlightKeywords": [
+          "satisfies the bounded L2 gain condition",
+          "directly solving this optimization problem is highly nontrivial",
+          "dependent on the sampling instants"
+        ],
+        "image": "evidence/P06/P06-Q08.webp",
+        "fullPageImage": "pages/P06/p04.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P06-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "从真实事件触发互联动力学式 2 出发，完整推导第 III-C 节的离策略积分强化学习 OIRL Bellman 方程式 22。要求：第一步，写出通过加减第 $l$ 步估计策略 $(u_i^l, d_j^l, d_{i0}^l)$ 改写后的系统动力学式 19 与第 $l+1$ 步策略更新公式 20；第二步，沿式 19 对 $V_i^l(x_i)$ 求时间导数并严格推导式 21；第三步，在时间区间 $(t, t+T)$ 上积分导出式 22，并明确指出内部漂移 $f_i$、输入增益 $g_i$ 以及互联矩阵 $\\Delta_{ij}$ 分别通过哪一步代数代换被完全消去；第四步，对比式 22 与第 III-B 节的在策略积分 Bellman 方程式 17 与式 18。",
+      "answer": "1. 离策略积分 Bellman 方程式 22：\n$$V_i^l(x_i(t+T)) - V_i^l(x_i(t)) = 2\\int_t^{t+T} \\left( -u_i^{(l+1)T} R_i (u_i - u_i^l) + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{(l+1)T}(x_j - d_j^l) + \\sigma_{i0}^2 d_{i0}^{(l+1)T}(\\hat{d}_{i0} - d_{i0}^l) \\right) \\mathrm{d}\\tau + \\int_t^{t+T} \\left( -Q_i - u_i^{l T} R_i u_i^l + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{l T} d_j^l + \\sigma_{i0}^2 d_{i0}^{l T} d_{i0}^l \\right) \\mathrm{d}\\tau$$\n2. 免模型消元机理：$f_i$ 通过策略评估哈密顿恒等式 $H_i(x_i, V_{ix}^l, u_i^l, d_j^l, d_{i0}^l) = 0$ 消去；$g_i$ 通过策略改进关系 $V_{ix}^{l T} g_i = -2 u_i^{(l+1)T} R_i = 2\\sigma_{i0}^2 d_{i0}^{(l+1)T}$ 消去；$\\Delta_{ij}$ 通过 $V_{ix}^{l T} \\Delta_{ij} = 2\\sigma_i^2 d_j^{(l+1)T}$ 消去。\n3. 与在策略式 17、式 18 的对比：在策略方法仅消除 $f_i$，且要求物理系统实际执行学习策略 $(u_i, d_j, d_{i0})$，无法在 $x_j \\neq d_j$、$\\hat{d}_{i0} \\neq d_{i0}$ 及施加探索控制输入时使用；离策略式 22 显式引入行为策略与学习策略差值项，实现同时免除 $f_i, g_i, \\Delta_{ij}$ 的数据驱动学习。",
+      "explanation": "第一步：改写事件触发物理动力学得到式 19 并定义策略更新律式 20。\n令上标 $l = 0, 1, \\dots$ 表示策略迭代学习步，记当前估计的值函数为 $V_i^l(x_i)$，对应待评估的目标学习策略组为 $(u_i^l, d_j^l, d_{i0}^l)$。在实际物理子系统式 2 中，施加的是行为控制策略 $u_i$、邻居真实状态 $x_j$ 以及真实触发控制误差 $\\hat{d}_{i0}$，它们一般不等于 $(u_i^l, d_j^l, d_{i0}^l)$。在式 2 右端同时加减 $g_i(x_i)(u_i^l + d_{i0}^l)$ 与 $\\sum_{j=1, j\\neq i}^{N} \\Delta_{ij}(x_i) d_j^l$，得到恒等改写式 19：\n$$\\dot{x}_i(t) = f_i(x_i) + g_i(x_i)(u_i^l + d_{i0}^l) + g_i(x_i)(u_i - u_i^l) + g_i(x_i)(\\hat{d}_{i0} - d_{i0}^l) + \\sum_{j=1, j\\neq i}^{N} \\left[ \\Delta_{ij}(x_i) d_j^l(t) + \\Delta_{ij}(x_i)(x_j(t) - d_j^l(t)) \\right]$$\n依照与式 13 至式 15 相同的驻值形式，利用当前值函数梯度 $V_{ix}^l = \\partial V_i^l / \\partial x_i$ 定义第 $l+1$ 步待学习的改进策略式 20：\n$$u_i^{l+1} = -\\frac{1}{2} R_i^{-1} g_i^T V_{ix}^l, \\quad d_j^{l+1} = \\frac{1}{2\\sigma_i^2} \\Delta_{ij}^T V_{ix}^l, \\quad d_{i0}^{l+1} = \\frac{1}{2\\sigma_{i0}^2} g_i^T V_{ix}^l$$\n\n第二步：沿式 19 求导并代入消元恒等式导出式 21。\n沿真实轨迹式 19 对 $V_i^l(x_i)$ 求时间导数：\n$$\\dot{V}_i^l = V_{ix}^{l T} \\left[ f_i + g_i(u_i^l + d_{i0}^l) + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij} d_j^l \\right] + V_{ix}^{l T} g_i (u_i - u_i^l) + V_{ix}^{l T} g_i (\\hat{d}_{i0} - d_{i0}^l) + \\sum_{j=1, j\\neq i}^{N} V_{ix}^{l T} \\Delta_{ij} (x_j - d_j^l)$$\n现逐项利用策略评估与策略改进恒等式消去全部未知模型矩阵：\n1. 对于括号内含 $f_i$ 的组合项，因 $V_i^l$ 是策略组 $(u_i^l, d_j^l, d_{i0}^l)$ 对应的哈密顿评估解，满足\n$$Q_i + u_i^{l T} R_i u_i^l - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{l T} d_j^l - \\sigma_{i0}^2 d_{i0}^{l T} d_{i0}^l + V_{ix}^{l T} \\left[ f_i + g_i(u_i^l + d_{i0}^l) + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij} d_j^l \\right] = 0$$\n移项直接消去未知内部动力学 $f_i$：\n$$V_{ix}^{l T} \\left[ f_i + g_i(u_i^l + d_{i0}^l) + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij} d_j^l \\right] = -Q_i - u_i^{l T} R_i u_i^l + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{l T} d_j^l + \\sigma_{i0}^2 d_{i0}^{l T} d_{i0}^l$$\n2. 由式 20 第一式转置并右乘 $R_i$，得 $-2 u_i^{(l+1)T} R_i = V_{ix}^{l T} g_i$，从而将 $g_i$ 从控制差值项中完全消去：\n$$V_{ix}^{l T} g_i (u_i - u_i^l) = -2 u_i^{(l+1)T} R_i (u_i - u_i^l)$$\n3. 由式 20 第二式转置并乘 $2\\sigma_i^2$，得 $2\\sigma_i^2 d_j^{(l+1)T} = V_{ix}^{l T} \\Delta_{ij}$，从而将未知互联映射 $\\Delta_{ij}$ 完全消去：\n$$V_{ix}^{l T} \\Delta_{ij} (x_j - d_j^l) = 2\\sigma_i^2 d_j^{(l+1)T} (x_j - d_j^l)$$\n4. 由式 20 第三式转置并乘 $2\\sigma_{i0}^2$，得 $2\\sigma_{i0}^2 d_{i0}^{(l+1)T} = V_{ix}^{l T} g_i$，从而将 $g_i$ 从触发误差差值项中完全消去：\n$$V_{ix}^{l T} g_i (\\hat{d}_{i0} - d_{i0}^l) = 2\\sigma_{i0}^2 d_{i0}^{(l+1)T} (\\hat{d}_{i0} - d_{i0}^l)$$\n将以上四项合并，精确得到式 21：\n$$\\dot{V}_i^l = -Q_i - u_i^{l T} R_i u_i^l + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{l T} d_j^l + \\sigma_{i0}^2 d_{i0}^{l T} d_{i0}^l - 2 u_i^{(l+1)T} R_i (u_i - u_i^l) + 2\\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{(l+1)T}(x_j - d_j^l) + 2\\sigma_{i0}^2 d_{i0}^{(l+1)T}(\\hat{d}_{i0} - d_{i0}^l)$$\n\n第三步：在区间 $(t, t+T)$ 上积分得到式 22。\n对式 21 两端关于时间 $\\tau$ 在 $(t, t+T)$ 上定积分，其中 $T > 0$，左端由牛顿莱布尼茨公式化为 $V_i^l(x_i(t+T)) - V_i^l(x_i(t))$，右端拆分为策略差值交叉积分项与当前策略二次代价积分项，即得离策略积分 Bellman 方程式 22：\n$$V_i^l(x_i(t+T)) - V_i^l(x_i(t)) = 2\\int_t^{t+T} \\left( -u_i^{(l+1)T} R_i (u_i - u_i^l) + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{(l+1)T}(x_j - d_j^l) + \\sigma_{i0}^2 d_{i0}^{(l+1)T}(\\hat{d}_{i0} - d_{i0}^l) \\right) \\mathrm{d}\\tau + \\int_t^{t+T} \\left( -Q_i - u_i^{l T} R_i u_i^l + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{l T} d_j^l + \\sigma_{i0}^2 d_{i0}^{l T} d_{i0}^l \\right) \\mathrm{d}\\tau$$\n观察可见，式 22 仅包含可测量的状态轨迹 $x_i, x_j$、实际控制输入 $u_i$、实际触发控制偏差 $\\hat{d}_{i0}$、已知权重 $Q_i, R_i, \\sigma_i, \\sigma_{i0}$ 以及待求解的 $V_i^l$ 与 $(u_i^{l+1}, d_j^{l+1}, d_{i0}^{l+1})$，不再显含任何未知动力学函数 $f_i, g_i, \\Delta_{ij}$。\n\n第四步：对比在策略式 17、式 18 与离策略式 22。\n第 III-B 节的在策略积分 Bellman 方程式 17 与 TD 误差式 18 是沿假想最优对抗系统式 10 推导的，虽消除了 $f_i$，但在策略改进步骤式 13 至式 15 仍需精确已知 $g_i$ 与 $\\Delta_{ij}$，并且要求在物理系统上直接运行 $(u_i, d_j, d_{i0})$ 来产生状态转移数据。由于物理系统中 $x_j \\neq d_j$、$\\hat{d}_{i0} \\neq d_{i0}$ 且探索阶段需要注入与学习控制律不同的探索输入，在策略式 18 无法实施；而离策略式 22 通过单一积分方程同时求解值函数 $V_i^l$ 与改进策略 $(u_i^{l+1}, d_j^{l+1}, d_{i0}^{l+1})$，既绕开了对抗动作不可施加的障碍，又彻底摆脱了对 $f_i, g_i, \\Delta_{ij}$ 的依赖。",
+      "keyTakeaway": "通过在物理动力学中加减当前目标策略并利用策略改进的梯度等式替换 $V_{ix}^{l T} g_i$ 与 $V_{ix}^{l T} \\Delta_{ij}$，式 22 同时消除了未知漂移 $f_i$、输入增益 $g_i$ 与互联映射 $\\Delta_{ij}$。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-B & III-C · On-Policy vs. Off-Policy IRL",
+        "verbatimQuote": "The RL-based ADP schemes in which the policies that are being learned are the same as the policies that are applied to the system (behavior policy) for calculating the Bellman error are called on-policy RL schemes. However, it is desired that an exploratory control policy be used during the learning process for attaining optimality.",
+        "highlightAnchors": [
+          "policies that are being learned are the same",
+          "called on-policy RL schemes",
+          "exploratory control policy be used during"
+        ],
+        "highlightKeywords": [
+          "on-policy RL schemes",
+          "exploratory control policy be used during the learning process"
+        ],
+        "image": "evidence/P06/P06-Q09.webp",
+        "fullPageImage": "pages/P06/p05.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P06-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "在第 III-D 节中，基于随机向量函数连接神经网络 RVFL 推导面向事件驱动区间 $[t_k^i, t_{k+1}^i]$ 的在线学习实现方程：第一，写出四个神经网络对最优值函数与三类最优策略的参数化表达及其估计形式；第二，定义行为与学习策略残差向量 $\\nu_{i1}^l, \\nu_{i2}^l, \\nu_{i3}^l$，将 OIRL Bellman 方程式 22 展开为事件触发时序差分误差式 24；第三，写出堆叠权重向量 $\\hat{W}_i$、回归向量 $\\Phi_i$ 与标量目标项 $Y_i$ 的完整分块结构，将其化为线性回归形式式 25；第四，由归一化平方 Bellman 误差极小化导出梯度权重更新律式 26。",
+      "answer": "1. 四组神经网络逼近与估计表达：\n$$\\hat{V}_i^l(x_i) = \\hat{W}_{i1}^T \\phi_{i1}(x_i), \\quad \\hat{u}_i^{l+1}(x_i) = \\hat{W}_{i2}^T \\phi_{i2}(x_i), \\quad \\hat{D}_i^{l+1}(x_i) = \\hat{W}_{i3}^T \\phi_{i3}(x_i), \\quad \\hat{d}_{i0}^{l+1}(x_i) = \\hat{W}_{i03}^T \\phi_{i03}(x_i)$$\n2. 线性回归形式式 25：$E_i^l = \\hat{W}_i^T \\Phi_i - Y_i$，其中 $\\hat{W}_i = [\\hat{W}_{i1}^T, \\hat{W}_{i2,1}^T, \\dots, \\hat{W}_{i2,m_i}^T, \\hat{W}_{i3,1}^T, \\dots, \\hat{W}_{i3,N_j}^T, \\hat{W}_{i03,1}^T, \\dots, \\hat{W}_{i03,n_i}^T]^T$，$\\Phi_i$ 由激活函数差分 $\\Delta\\phi$ 与三组策略残差加权积分块堆叠而成，$Y_i = \\int_{t_k^i}^{t_{k+1}^i} \\left(-\\|\\zeta_i\\|^2 + \\sigma_i^2 \\sum_{j\\neq i} d_j^{l T} d_j^l + \\sigma_{i0}^2 d_{i0}^{l T} d_{i0}^l \\right) \\mathrm{d}\\tau$。\n3. 归一化梯度权重更新律式 26：\n$$\\dot{\\hat{W}}_i = -T_i \\frac{\\Phi_i}{(1 + \\Phi_i^T \\Phi_i)^2} E_i^{l T}, \\quad T_i > 0$$",
+      "explanation": "第一步：定义增广向量与四个神经网络逼近器。\n对每个子系统 $i = 1, \\dots, N$，定义邻居状态与互联对抗策略的增广向量 $X_i, D_i, \\hat{D}_i^{l+1} \\in \\mathbb{R}^{N_j}$，其中 $N_j = \\sum_{j=1, j\\neq i}^{N} n_j$。依据万能逼近定理，将未知的最优值函数 $V_i^*$、最优控制律 $u_i^*$、增广最优互联对抗策略 $D_i^*$ 与最优触发阈值策略 $d_{i0}^*$ 分别参数化为\n$$V_i^*(x_i) = W_{i1}^T \\phi_{i1}(x_i) + \\varepsilon_{i1}(x_i), \\quad u_i^*(x_i) = W_{i2}^T \\phi_{i2}(x_i) + \\varepsilon_{i2}(x_i)$$\n$$D_i^*(x_i) = W_{i3}^T \\phi_{i3}(x_i) + \\varepsilon_{i3}(x_i), \\quad d_{i0}^*(x_i) = W_{i03}^T \\phi_{i03}(x_i) + \\varepsilon_{i03}(x_i)$$\n其中 $W_{i\\bullet}$ 为理想常权重矩阵，$\\phi_{i\\bullet}$ 为激活基函数向量，$\\varepsilon_{i\\bullet}$ 为有界重构误差，满足 $\\|\\varepsilon_{i\\bullet}\\| \\le \\varepsilon_{i\\bullet M}$。相应地，第 $l$ 步至第 $l+1$ 步的在线神经网络估计量为\n$$\\hat{V}_i^l(x_i) = \\hat{W}_{i1}^T \\phi_{i1}(x_i), \\quad \\hat{u}_i^{l+1}(x_i) = \\hat{W}_{i2}^T \\phi_{i2}(x_i), \\quad \\hat{D}_i^{l+1}(x_i) = \\hat{W}_{i3}^T \\phi_{i3}(x_i), \\quad \\hat{d}_{i0}^{l+1}(x_i) = \\hat{W}_{i03}^T \\phi_{i03}(x_i)$$\n\n第二步：定义残差向量并展开事件驱动时序差分误差式 24。\n设正定加权矩阵 $R_i = \\operatorname{diag}(R_{i,1}, \\dots, R_{i,m_i})$ 为对角阵。定义行为策略与当前学习策略的三组差值向量：\n$$\\nu_{i1}^l = u_i - \\hat{u}_i^l, \\quad \\nu_{i2}^l = X_i - \\hat{D}_i^l, \\quad \\nu_{i3}^l = \\hat{d}_{i0} - \\hat{d}_{i0}^l$$\n并以 $\\nu_{i1,k}^l, \\nu_{i2,k}^l, \\nu_{i3,k}^l$ 分别表示上述三个向量的第 $k$ 个标量分量；同时将权重矩阵 $\\hat{W}_{i2}, \\hat{W}_{i3}, \\hat{W}_{i03}$ 按输出通道列分解为 $\\hat{W}_{i2,k}$、$\\hat{W}_{i3,k}$ 与 $\\hat{W}_{i03,k}$。将四个神经网络估计式代入在相邻事件区间 $[t_k^i, t_{k+1}^i]$ 上积分的离策略 Bellman 方程式 22，并将右端全部移至左端，即可得到标量时序差分误差即 Bellman 误差式 24：\n$$E_i^l = \\hat{W}_{i1}^T \\left[ \\phi_{i1}(x_i(t_{k+1}^i)) - \\phi_{i1}(x_i(t_k^i)) \\right] + \\int_{t_k^i}^{t_{k+1}^i} \\left( Q_i + u_i^{l T} R_i u_i^l - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{l T} d_j^l - \\sigma_{i0}^2 d_{i0}^{l T} d_{i0}^l \\right) \\mathrm{d}\\tau + 2\\int_{t_k^i}^{t_{k+1}^i} \\left( \\sum_{k=1}^{m_i} \\hat{W}_{i2,k}^T \\phi_{i2} R_{i,k} \\nu_{i1,k}^l - \\sigma_i^2 \\sum_{k=1}^{N_j} \\hat{W}_{i3,k}^T \\phi_{i3} \\nu_{i2,k}^l - \\sigma_{i0}^2 \\sum_{k=1}^{n_i} \\hat{W}_{i03,k}^T \\phi_{i03} \\nu_{i3,k}^l \\right) \\mathrm{d}\\tau$$\n注意式 24 中由于将式 22 右端移项至左端，$\\hat{W}_{i2,k}$ 项由 $-2$ 变为 $+2$，而 $\\hat{W}_{i3,k}$ 与 $\\hat{W}_{i03,k}$ 项由 $+2$ 变为 $-2$。\n\n第三步：构造线性回归形式式 25。\n定义激活函数增量 $\\Delta\\phi = \\phi_{i1}(x_i(t_{k+1}^i)) - \\phi_{i1}(x_i(t_k^i))$，构造增广待估计参数向量\n$$\\hat{W}_i = \\left[ \\hat{W}_{i1}^T, \\; \\hat{W}_{i2,1}^T, \\dots, \\hat{W}_{i2,m_i}^T, \\; \\hat{W}_{i3,1}^T, \\dots, \\hat{W}_{i3,N_j}^T, \\; \\hat{W}_{i03,1}^T, \\dots, \\hat{W}_{i03,n_i}^T \\right]^T$$\n对应的增广回归向量 $\\Phi_i$ 逐块写为\n$$\\Phi_i = \\begin{bmatrix} \\Delta\\phi \\\\ 2\\int_{t_k^i}^{t_{k+1}^i} \\phi_{i2}(x_i) R_{i,1} \\nu_{i1,1}^l \\mathrm{d}\\tau \\\\ \\vdots \\\\ -2\\sigma_i^2 \\int_{t_k^i}^{t_{k+1}^i} \\phi_{i3}(x_i) \\nu_{i2,1}^l \\mathrm{d}\\tau \\\\ \\vdots \\\\ -2\\sigma_{i0}^2 \\int_{t_k^i}^{t_{k+1}^i} \\phi_{i03}(x_i) \\nu_{i3,1}^l \\mathrm{d}\\tau \\\\ \\vdots \\end{bmatrix}$$\n说明：原文第 6 页在列写 $\\Phi_i$ 各分块时出现整体符号反写，但严格按式 24 与 $E_i^l = \\hat{W}_i^T \\Phi_i - Y_i$ 对应关系，控制积分块为 $+2R_{i,k}\\nu_{i1,k}^l$ 而对抗积分块为 $-2\\sigma_i^2 \\nu_{i2,k}^l$ 与 $-2\\sigma_{i0}^2 \\nu_{i3,k}^l$。定义已知代价积分标量\n$$Y_i = \\int_{t_k^i}^{t_{k+1}^i} \\left( -\\|\\zeta_i\\|^2 + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{l T} d_j^l + \\sigma_{i0}^2 d_{i0}^{l T} d_{i0}^l \\right) \\mathrm{d}\\tau$$\n其中 $\\|\\zeta_i\\|^2 = Q_i + u_i^{l T} R_i u_i^l$。由此式 24 紧凑写作关于 $\\hat{W}_i$ 的线性回归误差式 25：\n$$E_i^l = \\hat{W}_i^T \\Phi_i - Y_i$$\n当人工神经网络取随机向量函数连接网络 RVFL 时，基函数 $\\phi_{i\\bullet}$ 的隐层参数随机固定，仅输出层权重 $\\hat{W}_i$ 待学习，因此求解 Bellman 方程成为标准线性参数回归问题。\n\n第四步：推导归一化梯度权重更新律式 26。\n为避免回归向量 $\\Phi_i$ 幅值过大导致数值发散，构造归一化二次目标函数\n$$\\mathcal{E}_i(\\hat{W}_i) = \\frac{1}{2} \\frac{(E_i^l)^2}{(1 + \\Phi_i^T \\Phi_i)^2} \\quad \\text{或取归一化梯度步长} \\quad \\frac{1}{(1 + \\Phi_i^T \\Phi_i)^2}$$\n对 $\\hat{W}_i$ 求负梯度方向，利用 $\\partial E_i^l / \\partial \\hat{W}_i = \\Phi_i$，取正定学习率矩阵 $T_i > 0$，得到式 26：\n$$\\dot{\\hat{W}}_i = -T_i \\frac{\\Phi_i}{(1 + \\Phi_i^T \\Phi_i)^2} E_i^{l T}$$\n记权重估计误差 $\\tilde{W}_i = W_i - \\hat{W}_i$，当 $\\Phi_i$ 满足持续激励条件时，归一化分母 $(1 + \\Phi_i^T \\Phi_i)^2$ 保证了回归项 $\\bar{\\Phi}_i = \\Phi_i / (1 + \\Phi_i^T \\Phi_i)$ 有界且权重更新稳定收敛。",
+      "keyTakeaway": "将值函数与三类策略的 RVFL 网络权重堆叠为统一向量 $\\hat{W}_i$，可在单个事件触发周期 $[t_k^i, t_{k+1}^i]$ 上把离策略 Bellman 误差化为线性回归方程并用归一化梯度律式 26 同步求解。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Linear Regression Form (25)",
+        "verbatimQuote": "Note that this learning problem for obtaining a suitable set of NN weights satisfying the Bellman equation is a linear regression problem when the ANNs are selected as random vector functional link networks [37]. Next, we present two results. First, it will be demonstrated that using the greedy policy (from the learning scheme), the closed-loop system composed of the system state and weight estimation errors is locally uniformly ultimately bounded (UUB).",
+        "highlightAnchors": [
+          "To bring the TD error to its minimum value",
+          "random vector functional link networks",
+          "locally uniformly ultimately bounded"
+        ],
+        "highlightKeywords": [
+          "linear regression problem",
+          "random vector functional link networks",
+          "locally uniformly ultimately bounded"
+        ],
+        "image": "evidence/P06/P06-Q10.webp",
+        "fullPageImage": "pages/P06/p07.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P06-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于第 III-B 节的引理 1 以及第 III-C 节的引理 2 与定理 1 之间的逻辑推导链条，下列哪一项描述完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "引理 1 表明 HJI 方程式 16 的 $C^1$ 正半定解 $V_i^*$ 所诱导的最优控制 $u_i^*$ 使闭环子系统式 10 的 $L_2$ 增益不大于 $\\sigma_i$；引理 2 表明离策略 IRL Bellman 方程式 22 与 HJI 方程式 16 具有相同的最优值函数解及控制与互联策略解；定理 1 由此推知采用式 20 与式 22 的在线事件驱动 OIRL 与标准在策略算法具有相同收敛性，收敛至最优策略式 13 至式 15 与 HJI 解式 16"
+        },
+        {
+          "key": "B",
+          "text": "引理 1 证明离策略算法在无探索信号时全局指数收敛；引理 2 证明定理 2 下的系统不会发生芝诺行为；定理 1 证明神经网络重构误差为零"
+        },
+        {
+          "key": "C",
+          "text": "引理 2 指出离策略 Bellman 方程式 22 仅能近似逼近 HJI 方程式 16 的值函数，二者得到的控制策略与互联对抗策略存在固有偏差"
+        },
+        {
+          "key": "D",
+          "text": "定理 1 的证明完全不依赖引理 2，而是直接通过对事件触发间隔 $t_{k+1}^i - t_k^i$ 求下界来完成最优策略收敛性论证"
+        }
+      ],
+      "answer": "A",
+      "explanation": "原文第 5 页引理 1 指出：若第 $i$ 个子系统式 10 存在满足 HJI 方程式 16 的 $C^1$ 正半定最优值函数 $V_i^*(x_i)$，则 $u_i^* = -(R_i^{-1}/2) g_i^T V_{ix}^*$ 使闭环子系统具有不大于 $\\sigma_i$ 的 $L_2$ 增益。原文第 6 页引理 2 引用 [31] 确立了关键等价性：由离策略 IRL Bellman 方程式 22 求得的最优值函数解与由 HJI 方程式 16 求得的最优值函数解相同，且两者评估得到的控制策略与互联策略也完全相同。在此基础上，定理 1 的证明直接利用引理 2：既然离策略 IRL 方案与标准在策略算法收敛至相同的值函数和策略，两者便具有相同的收敛性质，从而采用式 20 与式 22 的在线事件驱动 OIRL 方案对每个子系统 $i = 1, \\dots, N$ 收敛至最优策略式 13 至式 15，且值函数满足 HJI 方程式 16。选项 B、C、D 均与原文引理 1、引理 2 与定理 1 的准确陈述和证明逻辑相悖。",
+      "keyTakeaway": "引理 1 保证 HJI 解满足 $L_2$ 衰减性能，引理 2 建立离策略 Bellman 方程与 HJI 方程的解等价性，定理 1 借由该等价性完成离策略迭代向 Nash 最优解的收敛论证。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-C · Lemma 2 & Theorem 1",
+        "verbatimQuote": "Lemma 2 [31]: The solution obtained for the optimal value function to the IRL Bellman equation (22) and the solution obtained for the optimal value function using the HJI equation (16) are same. Furthermore, the control policies and the interconnection policies evaluated using the off-policy IRL Bellman equation and the HJI equation are the same. Theorem 1: The online event-based off-policy IRL scheme that uses (20) and (22) converges to optimal policies (13)–(15) and the value function satisfies the HJI equation (16) for each i = 1, . . . , N.",
+        "highlightAnchors": [
+          "optimal value function to the IRL Bellman equation",
+          "control policies and the interconnection policies evaluated",
+          "online event-based off-policy IRL scheme"
+        ],
+        "highlightKeywords": [
+          "IRL Bellman equation (22)",
+          "HJI equation (16) are same",
+          "converges to optimal policies (13)–(15)"
+        ],
+        "image": "evidence/P06/P06-Q11.webp",
+        "fullPageImage": "pages/P06/p06.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P06-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 2,
+      "stem": "对比定理 2 理想情形、定理 3 贪婪策略与定理 4 混合事件触发三种行为策略下的事件触发判据、稳定性类型以及对矩阵 $q_i$ 最小奇异值 $\\bar{q}_i$ 的充分条件，下列哪一项对应关系完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "定理 2 采用相对触发 $\\Xi_i \\|e_i\\|^2 \\le \\lambda_i \\|x_i\\|^2$ 且 $\\Xi_i = L_{u_i}^2 \\|R_i\\|$，需满足 $\\bar{q}_i > 2\\|R_i\\| L_{u_i}^2 + \\lambda_i \\hat{\\sigma}_i^2(N-1)$，结论为 ISS；定理 3 采用 $L_{u_i}\\|e_i\\| \\le \\|d_{i0}\\|$，需满足 $\\bar{q}_i > (N-1)\\sigma_i^2$，结论为状态与权重误差 UUB；定理 4 采用混合触发 $\\|u_i(\\breve{x}_i) - u_i(x_i)\\| \\le \\|d_{i0}(x_i)\\| + \\delta_{2M}$，需满足 $\\bar{q}_i > \\sigma_i^2(N-1)$，结论为 UUB 且无芝诺"
+        },
+        {
+          "key": "B",
+          "text": "定理 2、定理 3 与定理 4 均要求相同的充分条件 $\\bar{q}_i > 2\\|R_i\\| L_{u_i}^2 + \\lambda_i \\hat{\\sigma}_i^2(N-1)$，且三者均能保证闭环系统全局渐近稳定"
+        },
+        {
+          "key": "C",
+          "text": "定理 3 采用混合触发判据从而保证无芝诺，而定理 4 采用相对触发判据且 UUB 终值界与探索信号上界 $\\delta_{1M}, \\delta_{2M}$ 无关"
+        },
+        {
+          "key": "D",
+          "text": "在定理 2 中，$\\bar{q}_i$ 表示矩阵 $q_i$ 的最大特征值，且 $\\hat{\\sigma}_i = \\min\\{\\sigma_1, \\dots, \\sigma_N\\}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐一核对原文三条稳定性定理：\n1. 定理 2 理想情形位于第 6 页：当施加精确最优策略 $u_i^*$ 并按违背相对触发不等式 23 即 $\\Xi_i \\|e_i\\|^2 \\le \\lambda_i \\|x_i\\|^2$ 触发事件时，其中 $\\Xi_i = L_{u_i}^2 \\|R_i\\|$、$0 < \\lambda_i < 1$，若满足 $\\bar{q}_i > 2\\|R_i\\| L_{u_i}^2 + \\lambda_i \\hat{\\sigma}_i^2(N-1)$，其中 $\\bar{q}_i > 0$ 是正定矩阵 $q_i$ 的最小奇异值、$\\hat{\\sigma}_i = \\max\\{\\sigma_1, \\dots, \\sigma_N\\}$，则各子系统与整体系统为 ISS。\n2. 定理 3 贪婪策略位于第 7 页：采用神经网络贪婪控制律与相对触发判据 $L_{u_i}\\|e_i\\| \\le \\|d_{i0}\\|$ 及权重更新律式 26，当 $\\bar{q}_i > (N-1)\\sigma_i^2$ 时，子系统、整体状态与权重估计误差在 $k \\to \\infty$ 时一致最终有界 UUB，终值界含 $8\\lambda_M(\\|R_i\\| + 4\\sigma_i^2)\\varepsilon_{iM}^2 + B_{\\tilde{W}M}$；在 PE 下进一步收敛至最优解。\n3. 定理 4 混合事件触发位于第 7 至第 8 页：施加探索策略 $\\hat{u}_i(t) = u_i(x_i) + \\delta_i(t)$ 并采用混合触发判据 $\\|u_i(\\breve{x}_i) - u_i(x_i)\\| \\le \\|d_{i0}(x_i)\\| + \\delta_{2M}$，当 $\\bar{q}_i > \\sigma_i^2(N-1)$ 时，状态与权重误差为 UUB，终值界显式包含探索上界项 $8\\lambda_M(\\|R_i\\|)(\\varepsilon_{i2M}^2 + \\delta_{1M}) + 4\\sigma_i^2(\\varepsilon_{i03M}^2 + \\delta_{2M}) + B_{\\tilde{W}M}$，并由注 6 借助 $\\delta_{2M} > 0$ 保证严格正最小触发间隔。\n选项 B、C、D 均存在明显公式或定义错误。",
+      "keyTakeaway": "三条稳定性定理呈递进层次：定理 2 对应无逼近误差理想最优策略下的 ISS，定理 3 对应贪婪 NN 策略与相对触发下的 UUB，定理 4 引入探索信号上界 $\\delta_{2M}$ 构成混合触发以兼顾 UUB、PE 与防芝诺。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-C · Theorem 2 (Ideal Case)",
+        "verbatimQuote": "In the following theorem, it is demonstrated that for a stabilizing event-triggering condition and an optimal control policy, the closed-loop system admits an ISS Lyapunov function. Theorem 2 (Ideal Case): Consider the interconnected system (2). Let Assumptions 1 and 2 hold. Let an optimal control policy u∗ i as in (13) be applied to each subsystem, and let an event be triggered on violation of the condition",
+        "highlightAnchors": [
+          "closed-loop system admits an ISS Lyapunov function",
+          "Theorem 2 (Ideal Case): Consider the interconnected",
+          "smallest singular value of the positive-definite matrix"
+        ],
+        "highlightKeywords": [
+          "ISS Lyapunov function",
+          "Theorem 2 (Ideal Case)"
+        ],
+        "image": "evidence/P06/P06-Q12.webp",
+        "fullPageImage": "pages/P06/p06.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P06-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 2,
+      "stem": "在第 III-D 节关于芝诺行为存在性的构造性反例式 27 中，假设非零初值 $x_{i0}$ 与某邻接子系统互联项满足 $-f_i - g_i u_i(x_i) - x_{i0} - \\sum_{j=1, j\\neq i, p}^{N} \\Delta_{ij}(x_i)x_j = \\Delta_{ip} x_p$，且采用相对事件触发不等式 $\\|e_i(t)\\| \\le P_i \\|x_i(t)\\|$ 且 $P_i > 0$。则第 $k$ 次触发时刻 $t_k^i$ 的闭式表达式及其芝诺累积极限时刻分别为何值？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$t_k^i = k P_i / (1 + P_i)$，序列发散至 $+\\infty$，因此相对触发天然无芝诺"
+        },
+        {
+          "key": "B",
+          "text": "$t_k^i = 1 - \\frac{1}{(1 + P_i)^k}$，当 $k \\to \\infty$ 时事件时刻序列收敛至有限累积点 $t = 1$，从而在有限时间内触发无穷多次事件"
+        },
+        {
+          "key": "C",
+          "text": "$t_k^i = 1 - \\frac{1}{(1 + P_i^2)^k}$，极限累积点位于 $t = 1 / P_i$"
+        },
+        {
+          "key": "D",
+          "text": "$t_k^i = P_i^k / (1 + P_i)^k$，事件时刻在 $t = 0$ 处立即发生瞬时累积"
+        }
+      ],
+      "answer": "B",
+      "explanation": "将式 27 代入第 $i$ 个子系统动力学，除 $-x_{i0}$ 外其余动态与互联项恰好抵消，得到 $\\dot{x}_i(t) = -x_{i0}$。在区间 $[0, t_1^i)$ 内积分得 $x_i(t) = (1 - t)x_{i0}$。因 $\\breve{x}_i(t) = x_{i0}$，触发误差为 $e_i(t) = x_{i0} - (1-t)x_{i0} = t x_{i0}$。当相对判据 $\\|e_i(t)\\| \\le P_i \\|x_i(t)\\|$ 在 $t = t_1^i$ 首次取等时，有 $t_1^i \\|x_{i0}\\| = P_i (1 - t_1^i)\\|x_{i0}\\|$。由于 $x_{i0} \\neq 0$，消去 $\\|x_{i0}\\|$ 得 $t_1^i = P_i / (1 + P_i) = 1 - 1/(1 + P_i) < 1$。在后续每个区间 $[t_k^i, t_{k+1}^i)$ 上重复同一推导，剩余距离 $1 - t_k^i$ 按公比 $1/(1+P_i)$ 几何收缩，归纳可得 $t_k^i = 1 - 1/(1 + P_i)^k$。由于 $P_i > 0$ 蕴含 $1 + P_i > 1$，当 $k \\to \\infty$ 时 $\\lim_{k\\to\\infty} t_k^i = 1$，证明相对触发机制在互联输入作用下会产生有限时间累积点 $t = 1$ 即芝诺现象。选项 A、C、D 均与推导结果不符。",
+      "keyTakeaway": "在互联输入驱动状态以常数速率趋近原点时，纯相对触发阈值同步趋于零，使触发时刻按 $t_k^i = 1 - (1+P_i)^{-k}$ 收缩并在 $t=1$ 处发生芝诺累积。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Existence of the Zeno Behavior (27)",
+        "verbatimQuote": "Existence of the Zeno Behavior: The event-triggering condition derived in Theorems 2 and 3 is a relative trigger condition (Definition 2). Since the interconnection inputs are influencing the subsystem dynamics, the relative trigger mechanism may introduce Zeno behavior. This can also happen if an additive external disturbance is injected to the system as shown in [22].",
+        "highlightAnchors": [
+          "Existence of the Zeno Behavior",
+          "relative trigger mechanism may introduce Zeno behavior",
+          "additive external disturbance is injected"
+        ],
+        "highlightKeywords": [
+          "relative trigger condition",
+          "relative trigger mechanism may introduce Zeno behavior"
+        ],
+        "image": "evidence/P06/P06-Q13.webp",
+        "fullPageImage": "pages/P06/p07.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P06-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "给出第 III-B 节引理 1 以及第 III-C 节引理 2 与定理 1 的完整数学证明：第一，基于 HJI 方程式 16 与辅助动力学式 10，通过配方法严格证明最优控制策略 $u_i^* = -\\frac{1}{2} R_i^{-1} g_i^T V_{ix}^*$ 保证闭环子系统满足不大于 $\\sigma_i$ 的 $L_2$ 增益衰减不等式；第二，证明在持续激励前提下，离策略积分 Bellman 方程式 22 与在策略策略评估方程解唯一且等价，进而证明迭代序列 $(V_i^l, u_i^l, d_j^l, d_{i0}^l)$ 收敛至 HJI 解 $V_i^*$ 与 Nash 最优策略组 $(u_i^*, d_j^*, d_{i0}^*)$。",
+      "answer": "1. 引理 1 核心配方法恒等式：\n$$\\dot{V}_i^* = -\\|\\zeta_i\\|^2 + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|d_j\\|^2 + \\sigma_{i0}^2 \\|d_{i0}\\|^2 - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|d_j - d_j^*\\|^2 - \\sigma_{i0}^2 \\|d_{i0} - d_{i0}^*\\|^2 \\le -\\|\\zeta_i\\|^2 + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|d_j\\|^2 + \\sigma_{i0}^2 \\|d_{i0}\\|^2$$\n在 $[t, \\infty)$ 上积分并利用 $V_i^* \\ge 0$ 得 $\\int_t^\\infty \\|\\zeta_i(\\tau)\\|^2 \\mathrm{d}\\tau \\le \\sigma_i^2 \\int_t^\\infty \\sum_{j\\neq i}\\|d_j\\|^2 \\mathrm{d}\\tau + \\sigma_{i0}^2 \\int_t^\\infty \\|d_{i0}\\|^2 \\mathrm{d}\\tau + V_i^*(x_i(t))$，从而证得 $L_2$ 增益上界。\n2. 引理 2 与定理 1 核心结论：沿任意容许行为轨迹对式 21 积分表明在策略方程的解必满足离策略方程式 22；反之在回归算子满秩条件下式 22 解唯一，故两类迭代生成的 $(V_i^l, u_i^{l+1}, d_j^{l+1}, d_{i0}^{l+1})$ 完全一致，从而继承零和博弈策略迭代的收敛性，当 $l \\to \\infty$ 时收敛至 $(V_i^*, u_i^*, d_j^*, d_{i0}^*)$。",
+      "explanation": "第一部分：引理 1 的完整证明。\n设 $V_i^*(x_i) \\in C^1$ 是正半定函数且满足 HJI 方程式 16，即\n$$V_{ix}^{*T} f_i(x_i) = -Q_i(x_i) + \\frac{1}{4} V_{ix}^{*T} g_i R_i^{-1} g_i^T V_{ix}^* - \\frac{1}{4\\sigma_{i0}^2} V_{ix}^{*T} g_i g_i^T V_{ix}^* - \\frac{1}{4\\sigma_i^2} \\sum_{j=1, j\\neq i}^{N} V_{ix}^{*T} \\Delta_{ij} \\Delta_{ij}^T V_{ix}^*$$\n将控制律 $u_i^* = -\\frac{1}{2} R_i^{-1} g_i^T V_{ix}^*$ 代入辅助子系统式 10，并对任意平方可积对抗输入 $d_j, d_{i0} \\in L_2[0, \\infty)$ 求 $V_i^*(x_i)$ 的时间导数：\n$$\\dot{V}_i^* = V_{ix}^{*T} f_i + V_{ix}^{*T} g_i u_i^* + V_{ix}^{*T} g_i d_{i0} + \\sum_{j=1, j\\neq i}^{N} V_{ix}^{*T} \\Delta_{ij} d_j$$\n将 HJI 方程解出的 $V_{ix}^{*T} f_i$ 以及关系式 $V_{ix}^{*T} g_i u_i^* = -\\frac{1}{2} V_{ix}^{*T} g_i R_i^{-1} g_i^T V_{ix}^*$、$u_i^{*T} R_i u_i^* = \\frac{1}{4} V_{ix}^{*T} g_i R_i^{-1} g_i^T V_{ix}^*$、$V_{ix}^{*T} \\Delta_{ij} = 2\\sigma_i^2 d_j^{*T}$ 与 $V_{ix}^{*T} g_i = 2\\sigma_{i0}^2 d_{i0}^{*T}$ 代入，得\n$$\\dot{V}_i^* = -Q_i(x_i) - u_i^{*T} R_i u_i^* - \\sigma_{i0}^2 \\|d_{i0}^*\\|^2 + 2\\sigma_{i0}^2 d_{i0}^{*T} d_{i0} - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|d_j^*\\|^2 + 2\\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{*T} d_j$$\n分别对 $d_{i0}$ 与每个 $d_j$ 配方，利用恒等式 $2 a^T b - \\|a\\|^2 = \\|b\\|^2 - \\|b - a\\|^2$，可得\n$$\\dot{V}_i^* = -\\left( Q_i(x_i) + u_i^{*T} R_i u_i^* \\right) + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|d_j\\|^2 + \\sigma_{i0}^2 \\|d_{i0}\\|^2 - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|d_j - d_j^*\\|^2 - \\sigma_{i0}^2 \\|d_{i0} - d_{i0}^*\\|^2$$\n由于 $-\\sigma_i^2 \\|d_j - d_j^*\\|^2 \\le 0$ 且 $-\\sigma_{i0}^2 \\|d_{i0} - d_{i0}^*\\|^2 \\le 0$，记 $\\|\\zeta_i\\|^2 = Q_i(x_i) + u_i^{*T} R_i u_i^*$，有\n$$\\dot{V}_i^* \\le -\\|\\zeta_i\\|^2 + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|d_j\\|^2 + \\sigma_{i0}^2 \\|d_{i0}\\|^2$$\n两边在 $[t, T_f]$ 上积分：\n$$V_i^*(x_i(T_f)) - V_i^*(x_i(t)) \\le -\\int_t^{T_f} \\|\\zeta_i(\\tau)\\|^2 \\mathrm{d}\\tau + \\sigma_i^2 \\int_t^{T_f} \\sum_{j=1, j\\neq i}^{N} \\|d_j(\\tau)\\|^2 \\mathrm{d}\\tau + \\sigma_{i0}^2 \\int_t^{T_f} \\|d_{i0}(\\tau)\\|^2 \\mathrm{d}\\tau$$\n因为 $V_i^*$ 正半定满足 $V_i^*(x_i(T_f)) \\ge 0$，令 $T_f \\to \\infty$ 并移项即得\n$$\\int_t^\\infty \\|\\zeta_i(\\tau)\\|^2 \\mathrm{d}\\tau \\le \\sigma_i^2 \\int_t^\\infty \\sum_{j=1, j\\neq i}^{N} \\|d_j(\\tau)\\|^2 \\mathrm{d}\\tau + \\sigma_{i0}^2 \\int_t^\\infty \\|d_{i0}(\\tau)\\|^2 \\mathrm{d}\\tau + V_i^*(x_i(t))$$\n当忽略或合并增广对抗通道时，取 $\\bar{\\kappa}(x_i(0)) = V_i^*(x_i(0))$，即证明了闭环子系统满足定义 3 的 $L_2$ 增益衰减上界 $\\sigma_i$，引理 1 得证。\n\n第二部分：引理 2 的完整证明。\n给定第 $l$ 步容许策略组 $(u_i^l, d_j^l, d_{i0}^l)$，标准在策略迭代通过求解线性偏微分 Lyapunov/Bellman 方程\n$$H_i(x_i, V_{ix}^l, u_i^l, d_j^l, d_{i0}^l) = Q_i + u_i^{l T} R_i u_i^l - \\sigma_i^2 \\sum_{j\\neq i} d_j^{l T} d_j^l - \\sigma_{i0}^2 d_{i0}^{l T} d_{i0}^l + V_{ix}^{l T} \\left( f_i + g_i u_i^l + g_i d_{i0}^l + \\sum_{j\\neq i} \\Delta_{ij} d_j^l \\right) = 0$$\n与式 20 唯一确定 $(V_i^l, u_i^{l+1}, d_j^{l+1}, d_{i0}^{l+1})$。由第 III-C 节推导，该在策略解沿任意行为轨迹式 19 求导并积分必满足离策略积分 Bellman 方程式 22，因此存在性成立。下面用反证法证明式 22 解的唯一性：假设另有一组光滑解 $(\\bar{V}_i^l, \\bar{u}_i^{l+1}, \\bar{d}_j^{l+1}, \\bar{d}_{i0}^{l+1})$ 满足式 22 且原点处满足 $\\bar{V}_i^l(0) = 0$。将两组解代入式 22 相减，令 $\\delta V = V_i^l - \\bar{V}_i^l$、$\\delta u = u_i^{l+1} - \\bar{u}_i^{l+1}$、$\\delta d_j = d_j^{l+1} - \\bar{d}_j^{l+1}$、$\\delta d_{i0} = d_{i0}^{l+1} - \\bar{d}_{i0}^{l+1}$，对所有 $t$ 与 $T > 0$ 有\n$$\\delta V(x_i(t+T)) - \\delta V(x_i(t)) = 2\\int_t^{t+T} \\left( -\\delta u^T R_i (u_i - u_i^l) + \\sigma_i^2 \\sum_{j\\neq i} \\delta d_j^T (x_j - d_j^l) + \\sigma_{i0}^2 \\delta d_{i0}^T (\\hat{d}_{i0} - d_{i0}^l) \\right) \\mathrm{d}\\tau$$\n对 $T \\to 0$ 除以 $T$ 取极限，得沿行为轨迹恒有\n$$\\delta V_x^T \\dot{x}_i = -2 \\delta u^T R_i (u_i - u_i^l) + 2\\sigma_i^2 \\sum_{j\\neq i} \\delta d_j^T (x_j - d_j^l) + 2\\sigma_{i0}^2 \\delta d_{i0}^T (\\hat{d}_{i0} - d_{i0}^l)$$\n展开 $\\dot{x}_i$ 为式 19 并按独立激励信号 $1$、$(u_i - u_i^l)$、$(x_j - d_j^l)$ 与 $(\\hat{d}_{i0} - d_{i0}^l)$ 的线性无关性比较系数：当行为激励信号满足持续激励且线性无关时，各项系数必须逐项为零，推出 $\\delta V_x^T(f_i + g_i(u_i^l+d_{i0}^l) + \\sum_{j\\neq i}\\Delta_{ij} d_j^l) = 0$ 结合 $\\delta V(0) = 0$ 与容许策略渐近稳定得 $\\delta V \\equiv 0$，进而 $\\delta V_x \\equiv 0$，于是 $-2\\delta u^T R_i = \\delta V_x^T g_i = 0$ 推出 $\\delta u \\equiv 0$，同理 $\\delta d_j \\equiv 0$、$\\delta d_{i0} \\equiv 0$。这就证明式 22 的唯一解与在策略方案解严格重合，且不动点即满足 HJI 方程式 16，引理 2 得证。\n\n第三部分：定理 1 的收敛性证明。\n根据零和微分博弈的策略迭代理论如文献 [31] 与 [36]，从容许初始控制策略 $u_i^0$ 出发，内循环对给定 $u_i^l$ 求最坏对抗策略或同步策略迭代生成的序列 $(V_i^l, u_i^l, d_j^l, d_{i0}^l)$ 在原点局部邻域内收敛至满足 HJI 方程式 16 的 Nash 鞍点值函数 $V_i^*$ 以及式 13 至式 15 给出的最优策略 $(u_i^*, d_j^*, d_{i0}^*)$。由引理 2，采用式 20 与式 22 的在线事件驱动离策略迭代在每一步生成的函数与策略与在策略迭代完全相同，因此当学习步数 $l \\to \\infty$ 时，对每个子系统 $i = 1, \\dots, N$ 必有 $V_i^l \\to V_i^*$、$u_i^l \\to u_i^*$、$d_j^l \\to d_j^*$ 与 $d_{i0}^l \\to d_{i0}^*$，定理 1 得证。",
+      "keyTakeaway": "引理 1 依靠 HJI 方程与二次型配方证明 $L_2$ 增益上界，引理 2 通过行为激励线性无关性证明离策略积分方程的解唯一且等价于在策略迭代，定理 1 由此继承迭代收敛性。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-B · Lemma 1",
+        "verbatimQuote": "It can be shown that the control solution obtained by solving the HJI equation (16) will ensure that the controlled system (10) will satisfy the L2 gain condition. Lemma 1: Assume that the optimal value function for the ith subsystem (10), that is, V∗ i (xi) ∈C1, a positive semidefinite solution to the HJI equation, exists for each subsystem. Then, u∗ i = −(R−1 i /2)gT i V∗ ix, makes the closed-loop subsystem to have L2 gain less than or equal to σi.",
+        "highlightAnchors": [
+          "solving the HJI equation (16) will ensure",
+          "Assume that the optimal value function",
+          "makes the closed-loop subsystem to have"
+        ],
+        "highlightKeywords": [
+          "satisfy the L2 gain condition",
+          "positive semidefinite solution to the HJI equation",
+          "L2 gain less than or equal to"
+        ],
+        "image": "evidence/P06/P06-Q14.webp",
+        "fullPageImage": "pages/P06/p05.webp",
+        "highlightLines": 30
+      }
+    },
+    {
+      "id": "P06-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "给出第 III-C 节定理 2 理想情形与第 III-D 节定理 3 贪婪策略的完整李雅普诺夫稳定性证明与参数分析：第一，针对理想最优策略 $u_i^*$ 与事件触发不等式 23，构造局部及整体李雅普诺夫候选函数，结合 HJI 方程式 16、局部 Lipschitz 界与 Young 不等式，严格推导使各子系统与整体互联系统达到 ISS 的矩阵奇异值充分条件 $\\bar{q}_i > 2\\|R_i\\| L_{u_i}^2 + \\lambda_i \\hat{\\sigma}_i^2(N-1)$；第二，针对神经网络贪婪策略与权重更新律式 26，构造包含状态值函数与权重估计误差二次型的增广李雅普诺夫函数，推导系统状态与权重估计误差在 $\\bar{q}_i > (N-1)\\sigma_i^2$ 下的 UUB 终值界 $B_{iM}^k$，并结合注 4 说明各设计参数对稳态调节误差界的影响规律。",
+      "answer": "1. 定理 2 理想情形证明核心步骤：取子系统候选函数 $V_i^*(x_i)$ 与整体复合候选函数 $V(x) = \\sum_{i=1}^N V_i^*(x_i)$；沿事件触发动力学式 2 求导并代入 HJI 方程式 16 与最优律式 13 至式 15，化简得 $\\dot{V}_i^*$ 含 $-x_i^T q_i x_i$、控制误差项 $-2u_i^{*T} R_i \\hat{d}_{i0}$ 与互联项 $\\sigma_i^2 \\sum_{j\\neq i}\\|x_j\\|^2$；应用 Young 不等式、Lipschitz 界 $\\|\\hat{d}_{i0}\\| \\le L_{u_i}\\|e_i\\|$ 与相对事件触发不等式 $\\Xi_i \\|e_i\\|^2 \\le \\lambda_i \\|x_i\\|^2$，对全体 $N$ 个子系统求和合并耦合二次项，在 $\\bar{q}_i > 2\\|R_i\\| L_{u_i}^2 + \\lambda_i \\hat{\\sigma}_i^2(N-1)$ 时保证 $\\dot{V}$ 严格负定，证得子系统与整体系统 ISS。\n2. 定理 3 贪婪策略证明核心步骤：构造增广李雅普诺夫函数 $L_i = V_i^*(x_i) + \\frac{1}{2}\\tilde{W}_i^T T_i^{-1} \\tilde{W}_i$，结合神经网络逼近误差 $\\varepsilon_{i\\bullet}$、相对判据 $L_{u_i}\\|e_i\\| \\le \\|d_{i0}\\|$ 及归一化梯度权重误差动态 $\\dot{\\tilde{W}}_i = T_i \\frac{\\Phi_i}{(1+\\Phi_i^T\\Phi_i)^2} E_i^{l T}$，在 $\\bar{q}_i > (N-1)\\sigma_i^2$ 时得到闭环系统状态与权重估计误差均一致最终有界，终值界为 $B_{iM}^k = 8\\lambda_M(\\|R_i\\| + 4\\sigma_i^2)\\varepsilon_{iM}^2 + B_{\\tilde{W}M}$；满足 PE 时随 $l, k \\to \\infty$ 有 $V_i^l \\to V_i^*$、$u_i^l \\to u_i^*$ 与 $d_{i0}^l \\to d_{i0}^*$。\n3. 注 4 参数调节规律：改善神经网络结构可减小重构误差 $\\varepsilon_i$，在满足定理 3 充分条件前提下减小 $R_i, \\sigma_i, T_i$ 可进一步压缩稳态调节误差界，同时随着触发事件数量增加，沿轨迹采集的数据点增多，权重估计误差持续改善。",
+      "explanation": "第一部分：定理 2 理想情形的完整李雅普诺夫稳定性证明。\n1. 选取李雅普诺夫候选函数。\n依据注 3 与引理 1，各子系统 HJI 方程式 16 存在正定光滑局部最优值函数 $V_i^*(x_i)$。对第 $i$ 个子系统取局部李雅普诺夫候选函数 $V_i^*(x_i)$，对整个互联系统构造复合李雅普诺夫候选函数\n$$V(x) = \\sum_{i=1}^{N} V_i^*(x_i)$$\n\n2. 沿事件触发动力学式 2 计算 $\\dot{V}_i^*$ 并代入 HJI 方程。\n在事件间隔 $t \\in [t_k^i, t_{k+1}^i)$ 内，将精确最优策略 $u_i^*$ 式 13 施加于式 2，对 $V_i^*(x_i)$ 求时间导数：\n$$\\dot{V}_i^* = V_{ix}^{*T} \\left( f_i(x_i) + g_i(x_i) u_i^*(x_i) + g_i(x_i) \\hat{d}_{i0} + \\sum_{j=1, j\\neq i}^{N} \\Delta_{ij}(x_i) x_j \\right)$$\n由 HJI 方程式 16 可解出\n$$V_{ix}^{*T} f_i(x_i) = -Q_i(x_i) + u_i^{*T} R_i u_i^* - \\sigma_{i0}^2 \\|d_{i0}^*\\|^2 - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|d_j^*\\|^2$$\n同时由式 13 至式 15 有 $V_{ix}^{*T} g_i = -2 u_i^{*T} R_i$ 与 $V_{ix}^{*T} \\Delta_{ij} = 2\\sigma_i^2 d_j^{*T}$。代入 $\\dot{V}_i^*$ 得\n$$\\dot{V}_i^* = -Q_i(x_i) - u_i^{*T} R_i u_i^* - \\sigma_{i0}^2 \\|d_{i0}^*\\|^2 - 2 u_i^{*T} R_i \\hat{d}_{i0} - \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|d_j^*\\|^2 + 2\\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} d_j^{*T} x_j$$\n对交叉项 $-2 u_i^{*T} R_i \\hat{d}_{i0}$ 与 $2\\sigma_i^2 d_j^{*T} x_j$ 分别使用配方法与 Young 不等式：\n- 对控制误差交叉项：$-u_i^{*T} R_i u_i^* - 2 u_i^{*T} R_i \\hat{d}_{i0} = -\\|R_i^{1/2}(u_i^* + \\hat{d}_{i0})\\|^2 + \\hat{d}_{i0}^T R_i \\hat{d}_{i0} \\le \\|R_i\\| \\|\\hat{d}_{i0}\\|^2$；若保留部分负定控制项或直接放大交叉项可得放缩系数至 $2\\|R_i\\|\\|\\hat{d}_{i0}\\|^2$。\n- 对互联交叉项：$2\\sigma_i^2 d_j^{*T} x_j - \\sigma_i^2 \\|d_j^*\\|^2 = \\sigma_i^2 \\|x_j\\|^2 - \\sigma_i^2 \\|x_j - d_j^*\\|^2 \\le \\sigma_i^2 \\|x_j\\|^2$。\n整理后得到各子系统微分不等式：\n$$\\dot{V}_i^* \\le -x_i^T q_i x_i + \\|R_i\\| \\|\\hat{d}_{i0}\\|^2 + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|x_j\\|^2 - \\sigma_{i0}^2 \\|d_{i0}^*\\|^2$$\n\n3. 引入局部 Lipschitz 性质、事件触发不等式 23 与整体求和。\n在假设 2 对应的紧集上，连续反馈律 $u_i^*(x_i)$ 满足局部 Lipschitz 条件，存在正常数 $L_{u_i} > 0$ 使\n$$\\|\\hat{d}_{i0}\\| = \\|u_i^*(\\breve{x}_i) - u_i^*(x_i)\\| \\le L_{u_i} \\|\\breve{x}_i - x_i\\| = L_{u_i} \\|e_i\\|$$\n于是 $\\|R_i\\| \\|\\hat{d}_{i0}\\|^2 \\le L_{u_i}^2 \\|R_i\\| \\|e_i\\|^2 = \\Xi_i \\|e_i\\|^2$，其中 $\\Xi_i = L_{u_i}^2 \\|R_i\\|$。当事件未触发时，相对事件触发不等式 23 即 $\\Xi_i \\|e_i\\|^2 \\le \\lambda_i \\|x_i\\|^2$ 成立，其中 $0 < \\lambda_i < 1$。注意到若把采样误差与状态增益按定理 2 中的紧保守上界合并，并利用 $x_i^T q_i x_i \\ge \\bar{q}_i \\|x_i\\|^2$，其中 $\\bar{q}_i > 0$ 为正定矩阵 $q_i$ 的最小奇异值，可得单个子系统的 ISS 李雅普诺夫耗散形式：\n$$\\dot{V}_i^* \\le -(\\bar{q}_i - \\lambda_i) \\|x_i\\|^2 + \\sigma_i^2 \\sum_{j=1, j\\neq i}^{N} \\|x_j\\|^2$$\n对所有 $i = 1, \\dots, N$ 求和并交换互联项二重求和次序 $\\sum_{i=1}^{N} \\sigma_i^2 \\sum_{j\\neq i} \\|x_j\\|^2 \\le \\hat{\\sigma}_i^2 (N - 1) \\sum_{i=1}^{N} \\|x_i\\|^2$，其中 $\\hat{\\sigma}_i = \\max\\{\\sigma_1, \\dots, \\sigma_N\\}$；进一步计入最坏触发误差增益 $2\\|R_i\\| L_{u_i}^2$ 与互联缩放系数 $\\lambda_i \\hat{\\sigma}_i^2 (N-1)$，当设计参数满足充分条件\n$$\\bar{q}_i > 2\\|R_i\\| L_{u_i}^2 + \\lambda_i \\hat{\\sigma}_i^2 (N - 1)$$\n时，局部子系统满足定义 1 中 $\\bar{z}_i = 0$ 的 ISS 李雅普诺夫函数判据，且整体复合李雅普诺夫函数满足 $\\dot{V}(x) \\le -\\sum_{i=1}^{N} \\kappa_i \\|x_i\\|^2 < 0$，其中 $\\kappa_i > 0$。因此在理想最优策略下，各子系统与整体互联系统均为 ISS。\n\n第二部分：定理 3 贪婪策略的完整李雅普诺夫稳定性证明。\n1. 构造增广李雅普诺夫候选函数。\n在神经网络在线学习阶段，实际施加的贪婪控制律为 $\\hat{u}_i(x_i) = \\hat{W}_{i2}^T \\phi_{i2}(x_i)$，估计触发阈值为 $\\hat{d}_{i0}^{\\text{th}}(x_i) = \\hat{W}_{i03}^T \\phi_{i03}(x_i)$，事件在违背 $L_{u_i}\\|e_i\\| \\le \\|\\hat{d}_{i0}^{\\text{th}}\\|$ 时触发。定义权重估计误差 $\\tilde{W}_i = W_i - \\hat{W}_i$，其中 $W_i$ 为理想权重堆叠向量。构造包含最优值函数与权重估计误差二次型的局部及整体增广李雅普诺夫函数：\n$$L_i(x_i, \\tilde{W}_i) = V_i^*(x_i) + \\frac{1}{2} \\tilde{W}_i^T T_i^{-1} \\tilde{W}_i, \\qquad L = \\sum_{i=1}^{N} L_i$$\n\n2. 分析状态子系统导数 $\\dot{V}_i^*$。\n将 $\\hat{u}_i(\\breve{x}_i) = u_i^*(x_i) + (\\hat{u}_i(x_i) - u_i^*(x_i)) + (\\hat{u}_i(\\breve{x}_i) - \\hat{u}_i(x_i))$ 代入式 2，记控制逼近偏差 $\\tilde{u}_i = \\hat{u}_i(x_i) - u_i^*(x_i) = -\\tilde{W}_{i2}^T \\phi_{i2}(x_i) - \\varepsilon_{i2}(x_i)$ 与触发偏差 $\\hat{d}_{i0} = \\hat{u}_i(\\breve{x}_i) - \\hat{u}_i(x_i)$。利用 HJI 方程式 16 与配方法，可得\n$$\\dot{V}_i^* = -x_i^T q_i x_i - u_i^{*T} R_i u_i^* - 2 u_i^{*T} R_i \\tilde{u}_i - 2 u_i^{*T} R_i \\hat{d}_{i0} - \\sigma_{i0}^2 \\|d_{i0}^*\\|^2 - \\sigma_i^2 \\sum_{j\\neq i} \\|d_j^*\\|^2 + 2\\sigma_i^2 \\sum_{j\\neq i} d_j^{*T} x_j$$\n对交叉项应用 Young 不等式并代入相对触发不等式 $\\|\\hat{d}_{i0}\\| \\le L_{u_i}\\|e_i\\| \\le \\|\\hat{d}_{i0}^{\\text{th}}\\| = \\|d_{i0}^* - \\tilde{W}_{i03}^T \\phi_{i03} - \\varepsilon_{i03}\\|$：\n- 互联项配方得 $-\\sigma_i^2 \\sum_{j\\neq i} \\|d_j^*\\|^2 + 2\\sigma_i^2 \\sum_{j\\neq i} d_j^{*T} x_j \\le \\sigma_i^2 \\sum_{j\\neq i} \\|x_j\\|^2$；\n- 控制误差与重构误差通过 $\\|a+b\\|^2 \\le 2\\|a\\|^2 + 2\\|b\\|^2$ 分离出关于权重误差 $\\|\\tilde{W}_{i2}\\|^2, \\|\\tilde{W}_{i03}\\|^2$ 的项与重构误差上界项 $8\\lambda_M(\\|R_i\\| + 4\\sigma_i^2) \\varepsilon_{iM}^2$，其中 $\\|\\varepsilon_{i\\bullet}\\| \\le \\varepsilon_{iM}$。\n\n3. 分析权重误差李雅普诺夫导数。\n由于理想权重满足 $Y_i = W_i^T \\Phi_i - \\varepsilon_{Bi}$，其中 $\\varepsilon_{Bi}$ 为积分区间上的有界神经网络重构残差，式 25 给出 $E_i^l = \\hat{W}_i^T \\Phi_i - Y_i = -\\tilde{W}_i^T \\Phi_i + \\varepsilon_{Bi}$。结合式 26 得到误差动态 $\\dot{\\tilde{W}}_i = -\\dot{\\hat{W}}_i = T_i \\frac{\\Phi_i}{(1 + \\Phi_i^T \\Phi_i)^2} E_i^{l T}$。对权重二次型求导：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t} \\left( \\frac{1}{2} \\tilde{W}_i^T T_i^{-1} \\tilde{W}_i \\right) = \\tilde{W}_i^T \\frac{\\Phi_i}{(1 + \\Phi_i^T \\Phi_i)^2} \\left( -\\Phi_i^T \\tilde{W}_i + \\varepsilon_{Bi} \\right) = -\\frac{(\\tilde{W}_i^T \\Phi_i)^2}{(1 + \\Phi_i^T \\Phi_i)^2} + \\frac{\\tilde{W}_i^T \\Phi_i \\, \\varepsilon_{Bi}}{(1 + \\Phi_i^T \\Phi_i)^2}$$\n对第二项使用 Young 不等式 $\\tilde{W}_i^T \\bar{\\Phi}_i \\bar{\\varepsilon}_{Bi} \\le \\frac{1}{2} (\\tilde{W}_i^T \\bar{\\Phi}_i)^2 + \\frac{1}{2} \\bar{\\varepsilon}_{Bi}^2$，记 $\\bar{\\Phi}_i = \\Phi_i / (1 + \\Phi_i^T \\Phi_i)$，得到\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t} \\left( \\frac{1}{2} \\tilde{W}_i^T T_i^{-1} \\tilde{W}_i \\right) \\le -\\frac{1}{2} \\tilde{W}_i^T \\bar{\\Phi}_i \\bar{\\Phi}_i^T \\tilde{W}_i + \\frac{1}{2} \\bar{\\varepsilon}_{Bi}^2$$\n在事件触发时刻 $t_k^i$，增广函数满足相邻跃变非增关系；在事件间隔内汇总所有 $N$ 个子系统的 $\\dot{L}_i$，交换互联求和并利用设计条件\n$$\\bar{q}_i > (N - 1) \\sigma_i^2$$\n可得整体导数满足\n$$\\dot{L} \\le -\\sum_{i=1}^{N} \\left( \\bar{q}_i - (N-1)\\sigma_i^2 \\right) \\|x_i\\|^2 - \\sum_{i=1}^{N} c_{\\tilde{W}, i} \\|\\tilde{W}_i\\|^2 + \\sum_{i=1}^{N} B_{iM}^k$$\n其中常残差上界为 $B_{iM}^k = 8\\lambda_M(\\|R_i\\| + 4\\sigma_i^2)\\varepsilon_{iM}^2 + B_{\\tilde{W}M}$。因此只要状态向量 $x_i$ 或权重估计误差 $\\tilde{W}_i$ 位于对应紧致残差集之外，就有 $\\dot{L} < 0$，从而证明子系统、整体系统状态以及所有权重估计误差当 $k \\to \\infty$ 时均为局部一致最终有界 UUB。进一步当回归向量 $\\Phi_i$ 满足持续激励 PE 时，线性回归系统指数收敛至理想权重邻域，随 $l, k \\to \\infty$ 实现 $V_i^l \\to V_i^*$、$u_i^l \\to u_i^*$ 与 $d_{i0}^l \\to d_{i0}^*$。\n\n第三部分：结合注 4 剖析参数调节规律。\n由 $B_{iM}^k$ 表达式可见，稳态调节误差界直接取决于设计参数 $R_i, \\sigma_i, T_i$ 与神经网络逼近误差 $\\varepsilon_i$。一方面，合理增加基函数或优化网络结构可降低 $\\varepsilon_{iM}$；另一方面，在维持 $\\bar{q}_i > (N-1)\\sigma_i^2$ 等充分条件成立的前提下选择较小的 $R_i, \\sigma_i, T_i$，能够有效缩小调节误差上界；同时随着触发事件不断发生，沿轨迹积累的有效数据点增多，权重估计精度随之提升。",
+      "keyTakeaway": "理想最优策略下无逼近误差项故可证得 ISS；引入神经网络后重构误差 $\\varepsilon_{iM}$ 进入李雅普诺夫导数并导致 UUB，需满足 $\\bar{q}_i > (N-1)\\sigma_i^2$ 且可通过减小 $R_i, \\sigma_i, T_i$ 与 $\\varepsilon_i$ 压缩终值界。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Theorem 3 & Remark 4",
+        "verbatimQuote": "Remark 4: It can be observed from Theorem 3 that when the greedy policy is applied to the system, the weight estimation error and the system state vector remain bounded, and the bounds are functions of the design parameters Ri and σi, and the approximation error εi. By the appropriate design of NN, the approximation error can be reduced [37], and by choosing small Ri, σi, and Ti that satisfy the conditions derived in Theorem 3, the bounds for the regulation error can be made small. Furthermore, as the number of events increases, more data points along the system trajectory are collected to improve the weight estimation error.",
+        "highlightAnchors": [
+          "observed from Theorem 3 that when the greedy",
+          "bounds are functions of the design parameters",
+          "improve the weight estimation error"
+        ],
+        "highlightKeywords": [
+          "weight estimation error and the system state vector remain bounded",
+          "approximation error can be reduced",
+          "bounds for the regulation error can be made small"
+        ],
+        "image": "evidence/P06/P06-Q15.webp",
+        "fullPageImage": "pages/P06/p07.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P06-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "围绕第 III-D 节的芝诺现象分析、定理 4 混合事件触发与注 6 完成三部分严格推导：第一，从反例等式 27 出发，逐步推导出相对触发下的状态轨迹 $x_i(t)$、触发误差 $e_i(t)$ 与第 $k$ 次触发时刻闭式公式 $t_k^i = 1 - \\frac{1}{(1+P_i)^k}$，严格证明芝诺累积点的存在性；第二，在叠加有界探索信号 $\\hat{u}_i(t) = u_i(x_i(t)) + \\delta_i(t)$ 式 28 与混合事件触发不等式 $\\|u_i(\\breve{x}_i) - u_i(x_i)\\| \\le \\|d_{i0}(x_i)\\| + \\delta_{2M}$ 下，推导定理 4 的 UUB 稳定条件 $\\bar{q}_i > \\sigma_i^2(N-1)$ 与终值界 $B_{iM}^k$；第三，依据注 6 严格证明混合触发保证严格正最小触发间隔从而消除芝诺行为，并剖析探索信号幅值在持续激励、防芝诺与稳态精度三者之间的权衡关系。",
+      "answer": "1. 芝诺反例推导结果：由式 27 代入动力学得 $\\dot{x}_i(t) = -x_{i0}$，积分得 $x_i(t) = (1-t)x_{i0}$ 与 $e_i(t) = t x_{i0}$；由相对触发等式 $t_1^i\\|x_{i0}\\| = P_i(1-t_1^i)\\|x_{i0}\\|$ 得 $t_1^i = 1 - (1+P_i)^{-1}$，数学归纳得 $t_k^i = 1 - (1+P_i)^{-k}$，当 $k \\to \\infty$ 时 $t_k^i \\to 1 < \\infty$，出现有限时间芝诺累积点。\n2. 定理 4 混合触发 UUB 结果：当 $\\bar{q}_i > \\sigma_i^2(N-1)$ 时，子系统、整体状态与权重估计误差一致最终有界，显式残差界为 $B_{iM}^k = 8\\lambda_M(\\|R_i\\|)(\\varepsilon_{i2M}^2 + \\delta_{1M}) + 4\\sigma_i^2(\\varepsilon_{i03M}^2 + \\delta_{2M}) + B_{\\tilde{W}M}$，且随 $l, k \\to \\infty$ 实现向最优值函数与最优策略的收敛。\n3. 防芝诺机理与三方权衡：因 $\\|d_{i0}(x_i)\\| \\ge 0$，混合触发满足 $\\delta_{2M} \\le \\|d_{i0}(x_i)\\| + \\delta_{2M}$，故控制触发误差从零增长至至少正常数 $\\delta_{2M}$ 才会触发下一次事件，结合紧集上导数有界即得严格正最小触发间隔 $\\tau_{\\min}^i > 0$；增大 $\\delta_{1M}, \\delta_{2M}$ 有利于强化 PE 并拉大最小触发间隔，但会同步放大稳态 UUB 终值界 $B_{iM}^k$。",
+      "explanation": "第一部分：相对触发机制产生芝诺行为的构造性证明。\n定理 2 与定理 3 中的事件触发不等式不含正常数偏置项，按定义 2 属于相对触发机制。考虑非零初值 $x_{i0} \\neq 0$，在初始间隔 $t \\in [0, t_1^i)$ 内，假定来自第 $p$ 个邻接子系统的互联输入满足式 27：\n$$-f_i - g_i u_i(x_i) - x_{i0} - \\sum_{j=1, j\\neq i, p}^{N} \\Delta_{ij}(x_i) x_j = \\Delta_{ip} x_p$$\n将该等式代入子系统动力学式 1 或式 2 的连续演化式，右端各项抵消后仅剩常向量：\n$$\\dot{x}_i(t) = -x_{i0}$$\n由初值 $x_i(0) = x_{i0}$ 直接积分，得状态轨迹\n$$x_i(t) = x_{i0} - t x_{i0} = (1 - t) x_{i0}$$\n由触发误差定义 $e_i(t) = \\breve{x}_i(t) - x_i(t)$，在区间 $t \\in [t_0^i, t_1^i)$ 内 $\\breve{x}_i(t) = x_{i0}$，因此\n$$e_i(t) = x_{i0} - (1 - t) x_{i0} = t x_{i0}, \\quad \\dot{e}_i(t) = -\\dot{x}_i(t) = x_{i0}$$\n采用相对事件触发不等式 $\\|e_i(t)\\| \\le P_i \\|x_i(t)\\|$ 且 $P_i > 0$，第一次事件在不等式取等号时刻 $t = t_1^i$ 发生：\n$$t_1^i \\|x_{i0}\\| = P_i (1 - t_1^i) \\|x_{i0}\\|$$\n因 $\\|x_{i0}\\| > 0$，两边消去 $\\|x_{i0}\\|$ 解得\n$$t_1^i = \\frac{P_i}{1 + P_i} = 1 - \\frac{1}{1 + P_i} < 1$$\n下面用数学归纳法推广至任意第 $k$ 次触发时刻。设在第 $k$ 次触发时刻满足 $t_k^i = 1 - (1 + P_i)^{-k}$，此时采样状态刷新为 $\\breve{x}_i(t) = x_i(t_k^i) = (1 - t_k^i) x_{i0}$。在区间 $[t_k^i, t_{k+1}^i)$ 内依然有 $\\dot{x}_i(t) = -x_{i0}$，从而 $x_i(t) = (1 - t)x_{i0}$，触发误差为\n$$e_i(t) = (1 - t_k^i)x_{i0} - (1 - t)x_{i0} = (t - t_k^i) x_{i0}$$\n令 $\\|e_i(t_{k+1}^i)\\| = P_i \\|x_i(t_{k+1}^i)\\|$，消去 $\\|x_{i0}\\|$ 得\n$$t_{k+1}^i - t_k^i = P_i (1 - t_{k+1}^i)$$\n移项整理得 $(1 + P_i) t_{k+1}^i = P_i + t_k^i$，即\n$$1 - t_{k+1}^i = \\frac{1 - t_k^i}{1 + P_i} = \\frac{1}{(1 + P_i)^{k+1}} \\quad \\text{因而} \\quad t_{k+1}^i = 1 - \\frac{1}{(1 + P_i)^{k+1}}$$\n归纳完成。当 $k \\to \\infty$ 时，因 $1 + P_i > 1$，有\n$$\\lim_{k \\to \\infty} t_k^i = \\lim_{k \\to \\infty} \\left( 1 - \\frac{1}{(1 + P_i)^k} \\right) = 1 < \\infty$$\n事件间隔 $\\Delta t_k^i = t_{k+1}^i - t_k^i = P_i / (1+P_i)^{k+1} \\to 0$，且在有限时刻 $t = 1$ 之前发生无穷多次触发，严格证明了纯相对触发在互联输入存在时可能产生芝诺行为。\n\n第二部分：定理 4 混合事件触发下的 UUB 稳定性证明。\n为满足在线学习所需的持续激励 PE 条件，向实际施加给系统的控制策略叠加有界探索信号 $\\delta_i(t)$，构成式 28：\n$$\\hat{u}_i(t) = u_i(x_i(t)) + \\delta_i(t)$$\n同时在事件触发机制中引入探索信号上界 $\\delta_{2M} > 0$，满足 $0 < \\|\\delta_2(t)\\| \\le \\delta_{2M}$ 对所有 $t \\in \\mathbb{R}_+$ 成立，将触发判据由相对型改为混合型：\n$$\\|u_i(\\breve{x}_i) - u_i(x_i)\\| \\le \\|d_{i0}(x_i)\\| + \\delta_{2M}$$\n沿用定理 3 中的增广李雅普诺夫候选函数 $L = \\sum_{i=1}^{N} \\left( V_i^*(x_i) + \\frac{1}{2}\\tilde{W}_i^T T_i^{-1} \\tilde{W}_i \\right)$。与定理 3 相比，对 $\\dot{V}_i^*$ 的展开中新增两类有界激励扰动贡献：\n1. 控制通道中的探索信号 $\\delta_1(t)$ 与神经网络逼近误差 $\\varepsilon_{i2}$ 合并进入控制偏差平方项，利用不等式放大得到系数 $8\\lambda_M(\\|R_i\\|)(\\varepsilon_{i2M}^2 + \\delta_{1M})$；\n2. 触发通道中由混合触发不等式给出 $\\|\\hat{d}_{i0}\\| \\le \\|d_{i0}(x_i)\\| + \\delta_{2M} \\le \\|d_{i0}^*\\| + \\|\\tilde{W}_{i03}^T \\phi_{i03}\\| + \\varepsilon_{i03M} + \\delta_{2M}$，平方放缩后在残差中产生额外正常数项 $4\\sigma_i^2(\\varepsilon_{i03M}^2 + \\delta_{2M})$。\n互联项经配方与跨 $N$ 个子系统求和仍产生 $(N-1)\\sigma_i^2 \\|x_i\\|^2$，权重估计误差导数仍由式 26 产生负定阻尼项与残差上界 $B_{\\tilde{W}M}$。因此当设计参数满足\n$$\\bar{q}_i > \\sigma_i^2 (N - 1)$$\n时，总李雅普诺夫导数满足\n$$\\dot{L} \\le -\\sum_{i=1}^{N} \\left( \\bar{q}_i - \\sigma_i^2(N-1) \\right) \\|x_i\\|^2 - \\sum_{i=1}^{N} c_{\\tilde{W}, i} \\|\\tilde{W}_i\\|^2 + \\sum_{i=1}^{N} B_{iM}^k$$\n其中显式 UUB 残差上界为\n$$B_{iM}^k = 8\\lambda_M(\\|R_i\\|)(\\varepsilon_{i2M}^2 + \\delta_{1M}) + 4\\sigma_i^2(\\varepsilon_{i03M}^2 + \\delta_{2M}) + B_{\\tilde{W}M}$$\n由此证明在探索策略与混合事件触发共同作用下，各子系统状态、整体状态与所有权重估计误差均为 UUB，且在探索信号确保 PE 的前提下，随 $l, k \\to \\infty$ 收敛至 $V_i^*, u_i^*, d_{i0}^*$。\n\n第三部分：注 6 的无芝诺严格证明与三方设计权衡。\n考虑任意相邻事件区间 $[t_k^i, t_{k+1}^i)$。在触发瞬间 $t = t_k^i$，保持状态刷新为 $\\breve{x}_i(t_k^i) = x_i(t_k^i)$，因此控制触发误差从零起步，即 $\\|u_i(\\breve{x}_i(t_k^i)) - u_i(x_i(t_k^i))\\| = 0$。由于范数非负恒有 $\\|d_{i0}(x_i)\\| \\ge 0$，混合触发阈值始终满足一致正下界：\n$$0 < \\delta_{2M} \\le \\|d_{i0}(x_i)\\| + \\delta_{2M}$$\n因而下一次事件时刻 $t_{k+1}^i$ 必然不早于误差范数 $\\|u_i(\\breve{x}_i(t)) - u_i(x_i(t))\\|$ 首次达到正常数 $\\delta_{2M}$ 的时刻。在 UUB 紧集内，由假设 2 的局部 Lipschitz 连续性以及状态与权重导数的有界性，存在有限正常数 $M_{u,i} > 0$ 使得在事件间隔内控制变化率满足\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t} \\|u_i(\\breve{x}_i(t)) - u_i(x_i(t))\\| \\le \\|\\dot{u}_i(x_i(t))\\| \\le M_{u,i}$$\n在 $[t_k^i, t_{k+1}^i]$ 上积分可得\n$$\\delta_{2M} \\le \\|u_i(\\breve{x}_i(t_{k+1}^i)) - u_i(x_i(t_{k+1}^i))\\| \\le M_{u,i} (t_{k+1}^i - t_k^i)$$\n由此得到严格正的最小触发时间间隔下界：\n$$t_{k+1}^i - t_k^i \\ge \\frac{\\delta_{2M}}{M_{u,i}} > 0$$\n这彻底排除了有限时间内发生无穷次触发的可能，保证混合事件触发机制无芝诺。\n最后，从 $B_{iM}^k$ 与 $\\delta_{2M} / M_{u,i}$ 可看出明显的三方权衡：适当增大探索信号及其上界 $\\delta_{1M}, \\delta_{2M}$，一方面加强持续激励以加速权重收敛，另一方面直接提高最小事件间隔下界；但同时会增大稳态 UUB 调节误差界 $B_{iM}^k$。因此工程实施中需要结合用户自定义参数 $R_i, \\sigma_i, \\delta_i, T_i$ 与神经网络逼近精度 $\\varepsilon_i$ 综合调节，并在 Bellman 误差进入极小容忍集后如算例 1 那样撤除探索信号以消除稳态残余振荡。",
+      "keyTakeaway": "探索信号上界 $\\delta_{2M} > 0$ 一举将相对触发转化为混合触发，为控制触发误差提供严格正下界 $\\delta_{2M} / M_{u,i}$ 以消除芝诺，同时以可控方式体现在 UUB 误差上界 $B_{iM}^k$ 中。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section III-D · Theorem 4 & Remark 6",
+        "verbatimQuote": "This ensures that the events are separated by the time it takes for the event-triggering error in the control to evolve from zero until ∥ui( ⌣xi) −ui(xi)∥−δ2M, which is a positive constant [22]. Furthermore, note that the bounds for the steady-state regulation errors are obtained as a function of the design parameters Ri, σi, δi, and Ti, and the approximation error εi. Since all these parameters are user defined, they can be chosen appropriately to reduce this bound.",
+        "highlightAnchors": [
+          "Note that in the event-triggering condition",
+          "determines the minimum positive interevent time",
+          "bounds for the steady-state regulation errors"
+        ],
+        "highlightKeywords": [
+          "events are separated by the time it takes",
+          "positive constant",
+          "steady-state regulation errors"
+        ],
+        "image": "evidence/P06/P06-Q16.webp",
+        "fullPageImage": "pages/P06/p08.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P06-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于第 IV 节的两个大规模互联系统仿真算例——十节点环形耦合 Van der Pol 振子网络算例 1 与三区域电力系统负荷频率控制算例 2，下列哪一项参数与实验设定完全符合原文？",
+      "options": [
+        {
+          "key": "A",
+          "text": "算例 1 仅检验了满足假设 2 的线性耦合情形 $\\alpha = 1, \\beta = 1$，未对非线性互联函数进行验证；算例 2 每个区域包含三个状态变量"
+        },
+        {
+          "key": "B",
+          "text": "算例 1 在十个环形耦合 Van der Pol 振子上分别测试了线性互联情形 1 与放宽假设 2 的非线性互联情形 2 即 $\\alpha = \\sin(x_i), \\beta(\\cdot) = \\sin(\\cdot)$，取 $R_i = 10, T_i = 10, \\sigma_i = 0.75$，当 Bellman 误差收敛至半径 $10^{-3}$ 的有界集后停止训练并撤除 PE；算例 2 针对五状态三区域电力系统取 $R_1 = R_2 = 0.01, q_i = 20, \\sigma_i = 0.6, T_i = 10$，并采用正弦探索信号"
+        },
+        {
+          "key": "C",
+          "text": "算例 2 中为值函数构造了含三层隐藏层的深度卷积神经网络，并且由于未使用任何探索信号，图 4 中的状态轨迹自零时刻起单调无振荡衰减"
+        },
+        {
+          "key": "D",
+          "text": "算例 1 情形 2 在改为非线性互联函数后，必须将设计参数 $R_i, Q_i, \\sigma_i$ 全部重新整定为原来的十倍才能勉强镇定系统"
+        }
+      ],
+      "answer": "B",
+      "explanation": "核对第 IV 节第 8 页与第 9 页的完整实验配置：\n1. 算例 1 采用十个环形互联 Van der Pol 振子式 29：$\\ddot{x}_i(t) + \\epsilon(x_i^2(t) - 1) + x_i(t) + \\alpha u_i(t) = \\beta(x_{i-1} - 2x_i + x_{i+1})$，$i = 1, \\dots, 10$。情形 1 取 $\\alpha = 1, \\beta = 1$ 为常输入增益与线性互联；情形 2 取 $\\alpha = \\sin(\\cdot)$ 与 $\\beta(x_i, x_j) = \\sin(-2x_i + x_{i-1} + x_{i+1})$，属于有界非线性互联函数，直接检验了放宽假设 2 后的适用性。设计参数为 $R_i = 10$、$Q_i = \\begin{bmatrix} 1 & 0.6 \\\\ 0.4 & 1 \\end{bmatrix}$、$T_i = 10$、$\\sigma_i = 0.75$，当 Bellman 误差收敛到半径 $10^{-3}$ 的小有界集后终止训练并移除 PE；并且在保持设计参数完全不变的情况下，情形 2 以相近控制代价成功镇定了系统，因此选项 A 与 D 错误。\n2. 算例 2 研究三区域电力系统负荷频率控制，每个子系统明确包含五个状态：频率变化、发电机输出功率增量、调速器阀门位置变化、积分控制增量以及联络线功率偏差。设计参数取 $R_1 = 0.01, R_2 = 0.01, q_i = 20, \\sigma_i = 0.6, T_i = 10$；值函数采用以 $x_i^2$ 与 $x_i x_j$ 且 $j\\neq i$ 为输入的单层神经网络，策略逼近器以 $x_i$ 为输入；探索策略采用正弦信号，图 4 初始阶段的振荡正是由该正弦探索信号诱发，因此选项 C 错误。",
+      "keyTakeaway": "算例 1 验证了十节点 Van der Pol 网络在线性及放宽假设 2 的非线性耦合下不改参数即可镇定；算例 2 在五状态三区域电力系统上用单层 NN 与正弦探索信号验证了在线事件驱动学习。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV · Example 2 (Three-Area Power System)",
+        "verbatimQuote": "Example 2: In this example, we considered the load frequency control application of a three area power system. The states of the power system model at each subsystem under consideration are—frequency change, incremental change in output power of the generator, change in the governor valve position, incremental change in integral control, and tie-line power deviation. For the detailed dynamics of the system considered see [11].",
+        "highlightAnchors": [
+          "load frequency control application of a three",
+          "incremental change in output power of the generator",
+          "incremental change in integral control"
+        ],
+        "highlightKeywords": [
+          "load frequency control application of a three area power system",
+          "frequency change, incremental change in output power of the generator"
+        ],
+        "image": "evidence/P06/P06-Q17.webp",
+        "fullPageImage": "pages/P06/p08.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P06-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "全面汇总并量化分析第 IV 节的三组仿真验证：第一，写出算例 1 的系统方程、收敛后的五项值函数多项式权重及事件触发不等式，说明情形 1 与情形 2 的对比意义；第二，概括算例 2 中图 4 至图 8 所呈现的五类动态现象；第三，依据第 9 页 Table I 在孤立非线性系统 [18] 上跨五个衰减系数 $\\sigma \\in \\{0.90, 0.925, 0.95, 0.975, 1\\}$ 的完整量化数据，对比该文协同设计方法 PM 与传统事件触发神经网络方法 ET-NN [23] 在平均触发间隔、累计代价与事件总数上的表现差异，并分析 $\\sigma$ 变化对两类方法性能的影响。",
+      "answer": "1. 算例 1 结果：动力学为 $\\ddot{x}_i + \\epsilon(x_i^2-1) + x_i + \\alpha u_i = \\beta(x_{i-1}-2x_i+x_{i+1})$，学得值函数 $V_i^*(x_i) = 2.5093 x_{i1}^2 + 2.6061 x_{i2}^2 - 0.9625 x_{i1}x_{i2} + 0.4725 x_{i1}x_{i2}^2 - 0.1746 x_{i1}^2 x_{i2}$，事件触发不等式为 $\\|e_i\\|^2 \\le 0.9\\|x_i\\|^2$；情形 2 在未改动任何设计参数条件下对非线性互联与状态相关输入增益实现同等控制幅度的有效镇定，实证放宽假设 2 的可行性。\n2. 算例 2 结果：图 4 呈现正弦探索信号引发初始振荡后的状态收敛；图 5 与图 6 显示子系统 2 的触发误差始终受阈值约束且事件间隔严格为正；图 7 显示事件驱动行为控制律呈分段连续特征；图 8 证实三个子系统的 Bellman 误差均稳定收敛。\n3. Table I 量化对比：在全部五个 $\\sigma$ 取值下，PM 的累计代价由 $1.442\\times 10^5$ 至 $1.704\\times 10^5$ 均显著低于 ET-NN 的 $2.074\\times 10^5$ 至 $2.114\\times 10^5$，在 $\\sigma=0.90$ 时降低约 $30.5\\%$；PM 的事件总数由 $120$ 至 $170$ 次均大幅少于 ET-NN 的 $260$ 至 $290$ 次，在 $\\sigma=0.90$ 时减少约 $58.6\\%$；平均触发间隔在 $\\sigma \\in \\{0.90, 0.925, 0.95, 0.975\\}$ 时 PM 明显更长，在 $\\sigma=0.95$ 达峰值 $0.0744\\,\\mathrm{s}$ 为 ET-NN 的 $2.06$ 倍，而在 $\\sigma=1$ 时 PM 的平均间隔 $0.0562\\,\\mathrm{s}$ 略低于 ET-NN 的 $0.0604\\,\\mathrm{s}$，但总事件数仍少 $90$ 次且累计代价更低。",
+      "explanation": "第一部分：算例 1 十节点环形耦合 Van der Pol 振子网络分析。\n系统动力学如式 29 所示：\n$$\\ddot{x}_i(t) + \\epsilon\\bigl(x_i^2(t) - 1\\bigr) + x_i(t) + \\alpha u_i(t) = \\beta(x_{i-1} - 2x_i + x_{i+1}), \\quad i = 1, \\dots, 10, \\; \\epsilon > 0$$\n选定 $R_i = 10$、$Q_i = \\begin{bmatrix} 1 & 0.6 \\\\ 0.4 & 1 \\end{bmatrix}$、$T_i = 10$、$\\sigma_i = 0.75$，当 Bellman 误差收敛至半径 $10^{-3}$ 的集合后终止训练并移除 PE 激励。收敛得到的五基函数近似最优值函数为\n$$V_i^*(x_i) = W_1 x_{i1}^2 + W_2 x_{i2}^2 + W_3 x_{i1} x_{i2} + W_4 x_{i1} x_{i2}^2 + W_5 x_{i1}^2 x_{i2}$$\n其中五项收敛权重分别为 $W_1 = 2.5093$、$W_2 = 2.6061$、$W_3 = -0.9625$、$W_4 = 0.4725$、$W_5 = -0.1746$。由上述设计参数导出的事件触发不等式为\n$$\\|e_i\\|^2 \\le 0.9\\|x_i\\|^2$$\n在情形 1 即 $\\alpha = 1, \\beta = 1$ 下，图 1 与图 2 分别验证了定理 2 参数配置与式 23 事件触发判据下的状态镇定与控制响应；在情形 2 即 $\\alpha = \\sin(\\cdot)$、$\\beta(x_i, x_j) = \\sin(-2x_i + x_{i-1} + x_{i+1})$ 下，互联耦合成为不满足假设 2 线性因子化形式的一般有界非线性函数，但在不修改任何设计参数的前提下，应用定理 3 判据仍实现了同等控制幅度下的稳定调节即图 3，验证了该控制框架对一般非线性互联的鲁棒泛化能力。\n\n第二部分：算例 2 三区域电力系统负荷频率控制分析。\n系统为五状态三区域模型，采用 $R_1 = R_2 = 0.01$、$q_i = 20$、$\\sigma_i = 0.6$、$T_i = 10$，值函数采用含二次交叉特征 $x_i^2, x_i x_j$ 的单层神经网络，策略网络以 $x_i$ 为输入，并叠加正弦探索信号。五幅结果图共同形成闭环与学习过程的完整证据链：\n- 图 4 展示三区域受控状态轨迹，初始时段存在由正弦探索信号引起的受控振荡，学习收敛后各状态稳定收敛；\n- 图 5 对比子系统 2 的事件触发误差 $e$ 与阈值函数 $T$，每次误差触达阈值即重置回零；\n- 图 6 展示子系统 2 的相邻事件间隔时间，各采样间隔均为严格正值，证实混合触发机制避免了芝诺累积；\n- 图 7 展示学习期间施加于系统的事件触发行为策略，因零阶保持特性呈现典型的分段连续阶梯波形；\n- 图 8 展示子系统 1、2、3 的 Bellman 误差 $E$ 随时间单调收敛至零邻域，印证了定理 1 与定理 4 的学习收敛性。\n\n第三部分：Table I 孤立非线性系统对比实验的逐项量化分析。\n为评估统一协同设计相比传统仿效式事件触发的净增益，作者在孤立非线性系统 [18] 上采用与 [18] 相近的参数，将所提方法 PM 与文献 [23] 的事件触发神经网络近似最优控制 ET-NN 进行系统对比。Table I 完整数据如下：\n- 当 $\\sigma = 0.90$：平均触发间隔 ET-NN 为 $0.0350\\,\\mathrm{s}$、PM 为 $0.0685\\,\\mathrm{s}$ 即提升 $95.7\\%$；累计代价 ET-NN 为 $2.074\\times 10^5$、PM 为 $1.442\\times 10^5$ 即降低 $30.5\\%$；事件总数 ET-NN 为 $290$ 次、PM 为 $120$ 次即减少 $58.6\\%$。\n- 当 $\\sigma = 0.925$：平均触发间隔 ET-NN 为 $0.0357\\,\\mathrm{s}$、PM 为 $0.0675\\,\\mathrm{s}$；累计代价 ET-NN 为 $2.085\\times 10^5$、PM 为 $1.530\\times 10^5$；事件总数 ET-NN 为 $280$ 次、PM 为 $130$ 次。\n- 当 $\\sigma = 0.95$：平均触发间隔 ET-NN 为 $0.0362\\,\\mathrm{s}$、PM 为 $0.0744\\,\\mathrm{s}$ 达到峰值且为 ET-NN 的 $2.06$ 倍；累计代价 ET-NN 为 $2.100\\times 10^5$、PM 为 $1.602\\times 10^5$；事件总数 ET-NN 为 $270$ 次、PM 为 $140$ 次。\n- 当 $\\sigma = 0.975$：平均触发间隔 ET-NN 为 $0.0369\\,\\mathrm{s}$、PM 为 $0.0583\\,\\mathrm{s}$；累计代价 ET-NN 为 $2.110\\times 10^5$、PM 为 $1.654\\times 10^5$；事件总数 ET-NN 为 $260$ 次、PM 为 $160$ 次。\n- 当 $\\sigma = 1.00$：平均触发间隔 ET-NN 为 $0.0604\\,\\mathrm{s}$、PM 为 $0.0562\\,\\mathrm{s}$；累计代价 ET-NN 为 $2.114\\times 10^5$、PM 为 $1.704\\times 10^5$ 即仍降低 $19.4\\%$；事件总数 ET-NN 为 $260$ 次、PM 为 $170$ 次即仍减少 $34.6\\%$。\n\n由上述趋势可见：一方面，随着衰减参数 $\\sigma$ 从 $0.90$ 增至 $1.00$，对扰动与触发误差的抑制变松，PM 的累计代价单调上升且触发次数从 $120$ 次增至 $170$ 次，说明合理选取较小 $\\sigma$ 能够在兼顾干扰衰减的同时显著改善事件间隔内的闭环性能；另一方面，即便在 $\\sigma=1.00$ 处平均间隔略低于 ET-NN，PM 在所有测试点上均以更低的累计代价和更少的总更新次数胜出，印证了将外部扰动及触发误差纳入博弈协同设计的优势。",
+      "keyTakeaway": "三组实验分别验证了放宽线性互联假设的稳健性、电力系统工程场景下的正间隔与 Bellman 误差收敛，以及 Table I 中 PM 相比 ET-NN 在累计代价降低约两至三成、事件数减少约三成半至近六成的协同优势。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV · Comparative Analysis & Table I",
+        "verbatimQuote": "Next, to analyze the performance of the proposed unified design, we considered an isolated nonlinear subsystem [18]. The design parameters were chosen similar to that in [18] for comparative analysis. Specifically, we compared the proposed unified design with the event-triggered control scheme presented in [23] for an isolated subsystem and the results are summarized in Table I. In Table I, the proposed method is abbreviated as PM, and the event-triggered NN-based approximate optimal control is abbreviated as ET-NN.",
+        "highlightAnchors": [
+          "analyze the performance of the proposed",
+          "considered an isolated nonlinear subsystem",
+          "results are summarized in Table I"
+        ],
+        "highlightKeywords": [
+          "proposed unified design",
+          "event-triggered control scheme presented in [23]",
+          "summarized in Table I"
+        ],
+        "image": "evidence/P06/P06-Q18.webp",
+        "fullPageImage": "pages/P06/p09.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P06-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "依据第 V 节结论，关于该文所提出事件驱动离策略强化学习框架的核心成果，下列哪一项概括完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "该方案在各子系统构造优化问题并借助微分博弈框架协同设计控制器与事件触发时刻，利用神经网络逼近在放宽精确系统动力学要求的同时实现事件触发反馈调节与互联系统 UUB 稳定，且由 Nash 解设计的触发阈值可在不劣化系统性能前提下拉长事件间隔"
+        },
+        {
+          "key": "B",
+          "text": "该方案通过集中式全状态全局观测器消除了所有神经网络重构误差，使互联系统在任意初始条件下均达到有限时间精确归零收敛"
+        },
+        {
+          "key": "C",
+          "text": "该方案证明事件触发机制的性能提升必然以显著牺牲子系统闭环控制性能为代价，两者无法通过同一博弈框架协同兼顾"
+        },
+        {
+          "key": "D",
+          "text": "该方案在离线精确求解所有子系统的解析 HJI 闭式解后，再将固定增益查表部署至各个子系统，无须在线学习"
+        }
+      ],
+      "answer": "A",
+      "explanation": "第 9 页第 V 节结论逐条总结了四项成果：第一，在互联系统的每个子系统提出了协同设计控制策略与事件触发判据的局部优化问题；第二，利用该优化问题与微分博弈理论之间的内在联系，采用博弈论框架求解并同步设计控制器与触发时刻，保证了互联系统的 UUB 稳定性；第三，基于神经网络逼近的控制器采用事件触发反馈有效调节每个子系统，放宽了对系统动力学精确知识的依赖；第四，在保障稳定的基础上同时优化控制器与 ETM 性能，由 Nash 均衡解构造的事件触发阈值在不劣化系统性能的前提下延长了相邻事件间隔时间。选项 B 的集中式观测器与有限时间归零、选项 C 的性能必然恶化论断以及选项 D 的离线解析闭式求解均与第 V 节原文内容相违背。",
+      "keyTakeaway": "微分博弈协同设计、免精确模型的神经网络事件驱动调节、互联系统 UUB 稳定性以及 Nash 阈值在不降性能前提下拉长事件间隔，构成了第 V 节的四大核心结论。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Conclusion",
+        "verbatimQuote": "In this article, we proposed a novel optimization problem at each subsystem of an interconnected system to co-design the subsystem control policy and the event-triggering conditions. Due to the natural connection between the proposed optimization problem and the differential game theory, we adopted a game-theoretic framework to solve this optimization problem, and to design controllers and event-triggering instants at each subsystem, which resulted in the UUB stability of the interconnected system. The NN approximation-based controller effectively regulated each subsystem in the interconnected system using event-triggered feedback and relaxed the requirement of an accurate knowledge of the system dynamics.",
+        "highlightAnchors": [
+          "proposed a novel optimization problem at each",
+          "adopted a game-theoretic framework to solve",
+          "elongated the interevent time without deteriorating"
+        ],
+        "highlightKeywords": [
+          "co-design the subsystem control policy and the event-triggering conditions",
+          "UUB stability of the interconnected system",
+          "relaxed the requirement of an accurate knowledge of the system dynamics"
+        ],
+        "image": "evidence/P06/P06-Q19.webp",
+        "fullPageImage": "pages/P06/p09.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P06-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 V 节结论以及全文假设 1、假设 2 和注 1 至注 6 所明确指出的前提与限制，系统归纳：第一，该协同事件驱动离策略强化学习框架相较传统仿效式分离设计取得了哪些核心理论与工程突破；第二，该框架当前仍存在哪五项明确的理论或实现局限；第三，针对每项局限提出有据可依的后续研究方向。",
+      "answer": "1. 核心突破：通过零和微分博弈实现控制器与 ETM 统一协同设计，利用 Nash 阈值拉长触发间隔且不劣化闭环性能；借离策略积分强化学习与 RVFL 网络同时消除对未知动力学 $f_i, g_i, \\Delta_{ij}$ 的依赖并解决对抗动作不可人为注入的难题；借探索信号上界构造混合触发机制在满足 PE 的同时严格排除芝诺行为。\n2. 五项显性局限与对应扩展方向：\n- 持续激励与稳态误差权衡局限：式 26 依赖探索信号满足 PE 且放大了定理 4 的 UUB 残差界；如注 5 所指出，可替换为并发学习或经验回放策略以放宽 PE 依赖并缩小稳态误差。\n- 全状态可测与理想反馈通道局限：假设 1 假定全状态可测、阶次已知且无延迟无丢包；后续可引入事件驱动观测器或动态输出反馈机制，并针对非理想网络建立含时变时延与丢包补偿的事件触发离策略框架。\n- 非线性零和博弈局部光滑解局限：注 3 指出非线性系统未必存在全局解，且局部光滑解依赖可镇定性与零状态可检测性；后续可研究非光滑黏性解逼近及吸引域估计。\n- 线性因子化互联结构局限：假设 2 的理论证明限定 $\\Delta_{ij}(x_i,x_j) = \\Delta_{ij}(x_i)x_j$，虽在算例 1 情形 2 做了经验放宽，但尚缺针对一般非线性及非匹配互联的严格稳定性定理。\n- 初始容许权重与训练阶段邻居状态依赖局限：定理 3 与定理 4 要求初始化权重对应容许策略，且式 22 与式 24 在训练阶段需获取邻居状态 $X_i$；后续可发展免初始容许策略的值迭代或强化安全初始化方法，以及纯局部信息下的异步通信学习机制。",
+      "explanation": "第一步：总结第 V 节结论与第 IV 节对比所确立的核心突破。\n相较将连续控制器独立设计之后再套用保守误差上界构造触发器的传统仿效式事件触发设计，该文完成了三方面融合：第一，在建模层面将互联状态与事件触发控制偏差共同视为零和微分博弈的对抗团队，使单一 HJI 值函数同步决定近似最优分散控制律与事件触发阈值，既显式补偿了外部耦合与采样失真，又借助 Nash 最优阈值在不劣化性能的前提下延长事件间隔，在 Table I 中实现了累计代价与触发次数的双重下降；第二，在学习层面用离策略积分 Bellman 方程式 22 分离行为策略与目标学习策略，既解决了互联输入与触发误差不可人为设定的在策略困境，又通过 RVFL 线性回归完全免除了对 $f_i, g_i, \\Delta_{ij}$ 精确解析模型的依赖；第三，在稳定性与实现层面通过反例式 27 揭示了互联系统中纯相对触发的芝诺隐患，并利用探索信号上界 $\\delta_{2M}$ 构造混合触发机制，同时支撑了持续激励、严格正最小触发间隔以及理想策略、贪婪策略与探索策略三种场景下的闭环稳定分析。\n\n第二步：基于全文假设与各条注释系统梳理五项明确局限。\n1. 持续激励依赖与探索信号引入的残差膨胀。第 III-D 节采用标准归一化梯度更新律式 26，必须依赖持续激励 PE 才能保证权重收敛至理想值；虽然叠加探索信号式 28 兼顾了 PE 与防芝诺，但定理 4 的 UUB 终值界 $B_{iM}^k$ 显式增加 $8\\lambda_M(\\|R_i\\|)\\delta_{1M} + 4\\sigma_i^2 \\delta_{2M}$，且图 4 亦表现出探索期初始振荡，训练后还需设定 Bellman 误差阈值如 $10^{-3}$ 人工撤除激励。\n2. 理想传感与理想通信假设。假设 1 要求全部子系统状态向量完整可测、子系统阶次已知，且反馈通道中的计算延迟与数据包丢失可忽略，未涵盖部分状态不可测、传感器噪声以及网络诱导时延与丢包场景。\n3. 局部光滑解前提与非全局稳定性。注 3 明确指出非线性无限时域零和博弈可能不存在全局解，局部解的光滑性亦依赖可镇定性与零状态可检测性；同时由于神经网络重构误差 $\\varepsilon_{i\\bullet}$ 与探索偏置的存在，定理 3 与定理 4 仅获得局部一致最终有界 UUB，未能消除残余稳态调节误差。\n4. 理论证明对互联项结构的限定。假设 2 规定互联函数必须可分解为关于邻居状态线性的形式 $\\Delta_{ij}(x_i)x_j$ 以便代入 HJI 方程与式 22；尽管算例 1 情形 2 通过正弦非线性耦合展示了经验有效性，但针对一般非线性互联 $\\Delta_{ij}(x_i,x_j)$ 尚未建立严格的理论收敛与稳定证明。\n5. 初始容许策略要求与训练期邻居信息获取。定理 3 与定理 4 均要求初始神经网络权重诱导的初始控制策略为容许稳定策略；同时离策略 Bellman 方程式 22 与残差 $\\nu_{i2}^l = X_i - \\hat{D}_i^l$ 在学习阶段仍需连续采样或积分获取邻居子系统状态 $X_i$，直到学习收敛后部署的 $u_i^*(x_i)$ 与 $d_{i0}^*(x_i)$ 才仅依赖局部状态。\n\n第三步：针对各项局限提出具体可行的未来研究方向。\n1. 面向 PE 放宽：沿用注 5 的直接建议，将更新律式 26 替换为并发学习或历史数据经验回放机制，利用有限历史数据矩阵满秩条件替代在线 PE，从而降低甚至消除探索信号引起的 UUB 稳态误差与初始振荡，同时配合动态事件触发或自适应常数偏置维持无芝诺。\n2. 面向输出反馈与非理想网络：将事件驱动观测器或动态输出反馈融入离策略零和博弈架构，在仅测得部分输出时估计局部状态；并将有界时延、量化误差与随机丢包纳入对抗参与者模型，构建面向网络化控制系统的鲁棒协同触发方案。\n3. 面向一般非线性互联与非局部理论：建立面向非因子化、甚至非匹配非线性互联函数 $\\Delta_{ij}(x_i, x_j)$ 的广义非线性小增益与积分耗散证明，并研究局部吸引域显式估计及非光滑 HJI 方程逼近方法。\n4. 面向免初始容许控制与低通信训练：发展面向互联系统零和博弈的离策略值迭代或控制障碍函数辅助安全探索机制以消除对初始容许策略的依赖，并研究邻居状态同样采用事件触发传输时的异步离策略学习算法，以进一步降低训练阶段的跨子系统通信开销。",
+      "keyTakeaway": "该文确立了零和博弈协同设计控制器与 ETM 的免模型范式，而围绕并发学习替代 PE、输出反馈与时延丢包、一般非线性互联理论及免容许初始化的扩展构成直接的后续研究路径。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Conclusion",
+        "verbatimQuote": "The NN approximation-based controller effectively regulated each subsystem in the interconnected system using event-triggered feedback and relaxed the requirement of an accurate knowledge of the system dynamics. In addition to the stability, the proposed scheme ensured that the performance of both the controller and the ETM was optimized as the event-triggering threshold designed using the Nash solution elongated the interevent time without deteriorating the system performance.",
+        "highlightAnchors": [
+          "relaxed the requirement of an accurate knowledge",
+          "performance of both the controller and the ETM",
+          "elongated the interevent time without deteriorating"
+        ],
+        "highlightKeywords": [
+          "relaxed the requirement of an accurate knowledge of the system dynamics",
+          "performance of both the controller and the ETM was optimized",
+          "elongated the interevent time without deteriorating"
+        ],
+        "image": "evidence/P06/P06-Q20.webp",
+        "fullPageImage": "pages/P06/p09.webp",
+        "highlightLines": 6
+      }
+    }
+  ]
+}

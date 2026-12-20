@@ -1,0 +1,943 @@
+{
+  "paperId": "P28",
+  "code": "P28",
+  "order": 28,
+  "title": "Adaptive Backstepping Optimal Tracking Control of Interconnected Robotic Manipulator System Based on Reinforcement Learning",
+  "titleZh": "基于强化学习的互联机械臂系统自适应反步最优跟踪控制",
+  "authors": "Hang Su, Zilin Zhang, and Weihai Zhang",
+  "year": 2025,
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "venueShort": "T-ASE",
+  "volIssuePages": "Vol. 22, pp. 19555-19567, 2025",
+  "doi": "10.1109/TASE.2025.3596555",
+  "url": "https://ieeexplore.ieee.org/document/11119685/",
+  "pdfFilename": "28 Su et al. - 2025 - T-ASE - Adaptive Backstepping Optimal Tracking Control of Interconnected Robotic Manipulator.pdf",
+  "pageCount": 13,
+  "tags": [
+    "互联机械臂系统",
+    "最优反步控制",
+    "执行-评判强化学习",
+    "近似动态规划",
+    "输入增益代价函数",
+    "半全局一致最终有界"
+  ],
+  "summaryZh": "该论文面向多自由度机械臂轨迹跟踪控制问题，将机械臂欧拉-拉格朗日动力学分解为带有耦合互联项的多个关节子系统，提出一种融合反步法与执行-评判强化学习的自适应最优跟踪控制方案。在每个子系统的两步反步递推中，论文分别对虚拟控制器与实际控制器构造值函数与哈密顿-雅可比-贝尔曼方程，并在第二步代价函数中引入系统输入增益函数平方项 $\\vartheta_i^2(x)$ 以保障含输入增益实际机械臂的跟踪性能。评判神经网络采用归一化梯度下降法严格最小化贝尔曼残差，执行神经网络结合稳定性分析设计自适应更新律以抵消高次权值误差耦合项。利用李雅普诺夫直接法与持续激励条件，论文证明全部跟踪误差及神经网络权值估计误差半全局一致最终有界，并通过二自由度标称跟踪、突发外部干扰抑制及三自由度扩展仿真验证了方案有效性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "多自由度机械臂受载荷变化、摩擦、重力及惯性矩与科氏力耦合影响，亟需在跟踪任务中兼顾最优控制性能",
+        "梳理文献 53 忽略系统输入增益、文献 54 拆分最优与稳态控制导致整体非最优、文献 55 评判更新引入稳定辅助项无法保证最小化贝尔曼误差三项缺陷",
+        "提出两项核心贡献：含输入增益的互联子系统重构与改进代价函数，以及由 HJB 方程统一导出虚拟与实际最优控制器的执行-评判反步框架"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P4",
+      "keyPoints": [
+        "第 II-A 节给出径向基神经网络高斯核函数、理想权值极小极大定义与有界逼近误差性质",
+        "第 II-B 节将 $n$ 自由度欧拉-拉格朗日方程拆解为 $n$ 个二阶互联关节子系统，显式提取复合扰动互联项 $\\eta_i(q,\\dot{q},\\ddot{q})$ 与输入增益 $\\vartheta_i(x)=1/m_{ii}(x)$",
+        "给出假设 1 完整已知动态模型、注释 1 分解适配反步设计、定义 1 容许控制器、假设 2 持续激励条件、注释 2 已知非线性项直接代入以及 SGUUB 跟踪控制目标"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P5",
+      "keyPoints": [
+        "第一步对 $z_{i,1}$ 子系统分解最优值函数 $J_{i,1}^* = \\beta_{i,1} z_{i,1}^2 + J_{i,1}^o$，求解 HJB 方程得到最优虚拟控制器 $\\alpha_i^*$，构造执行-评判神经网络与更新律式 16 至式 17",
+        "第二步对 $z_{i,2}$ 子系统构造含输入增益平方的代价函数 $r_{i,2} = \\vartheta_i^2(x)z_{i,2}^2 + u_i^2$，推导最优实际控制器 $u_i^*$ 与对应执行-评判更新律式 30 至式 31",
+        "注释 3 说明方法可拓展至四旋翼无人机与水面无人艇，注释 4 明确 $n$ 自由度机械臂共需部署 $2n$ 个独立强化学习神经网络"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P3, P8-P11",
+      "keyPoints": [
+        "引理 1 给出线性微分不等式 $\\dot{V}(t) \\le -mV(t)+n$ 的指数衰减上界结论",
+        "附录 A 构造两步复合李雅普诺夫候选函数 $L_i = L_{i,1} + L_{i,2}$，通过式 A.7 至式 A.14 将 HJB 等式代入评判更新项并利用杨氏不等式整理误差二次型",
+        "通过式 A.16 与式 A.19 揭示执行网络第三项精准抵消三次权值误差耦合项的核心机制，结合杨氏与柯西不等式建立 $A_{i,1}(t)$ 与 $A_{i,2}(t)$ 正定条件式 A.24 与式 A.28",
+        "联合两步导数得到 $\\dot{L}_i \\le -a_i L_i + \\bar{d}_i$，应用引理 1 导出式 A.31，严格证明误差与权值估计误差 SGUUB"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P5-P7, P11-P12",
+      "keyPoints": [
+        "附录 B 与表 III、表 IV 完整给出二自由度与三自由度机械臂惯性阵、科氏阵、重力项与摩擦项参数",
+        "案例 A 与表 I 验证二自由度机械臂约 1 秒内实现精准跟踪，图 3 对比验证其误差更小且收敛更快，图 4 至图 6 展示权值范数、代价函数与控制输入有界性",
+        "案例 B 在 $15\\,\\mathrm{s} \\le t \\le 19\\,\\mathrm{s}$ 施加突发外部扰动 $\\tau(t) = [8\\sin(2t), 7\\sin(2t)]^T$，图 7 与图 8 验证快速抗扰与恢复能力",
+        "案例 C 与表 II 验证三自由度机械臂 1 至 2 秒内收敛，并揭示自由度升高后需增大 $\\beta_i$ 及由此带来的控制力矩幅值增大权衡"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P7-P8",
+      "keyPoints": [
+        "总结互联子系统分解、最优反步与执行-评判强化学习相结合的整体框架，以及相比单评判学习算法收敛更快且无初始条件限制的优势",
+        "明确指出当前研究的两项现实局限：依赖完整的系统动态模型知识，且强化学习算法带来显著计算开销",
+        "确定后续研究方向：降低强化学习算法计算负担，并将所提框架拓展至多智能体系统"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P28-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 I 节引言对既有强化学习与近似动态规划最优控制文献的评述中，关于文献 53、文献 54 与文献 55 各自存在的核心不足，下列哪一项对应关系完全准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "文献 53 在高阶系统最优反步控制中未考虑输入增益的存在；文献 54 将控制器拆分为最优控制器与稳态控制器，不能保证整个控制器整体最优；文献 55 在评判神经网络更新律中加入稳定辅助项，无法保证评判更新过程最小化贝尔曼误差"
+        },
+        {
+          "key": "B",
+          "text": "文献 53 忽略了神经网络逼近误差的有界性；文献 54 在评判神经网络更新律中加入稳定辅助项导致贝尔曼误差发散；文献 55 未考虑输入增益且仅适用于单自由度机械臂"
+        },
+        {
+          "key": "C",
+          "text": "文献 53 与文献 54 均未建立闭环稳定性证明；文献 55 虽然证明了全局渐近稳定，但完全舍弃了近似动态规划中的值函数设计"
+        },
+        {
+          "key": "D",
+          "text": "文献 53 仅采用离线策略迭代而无法在线更新；文献 54 必须提前掌握机械臂精确载荷变化；文献 55 采用双执行网络导致控制输入幅值无界"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 2 页第 I 节逐一指出了三篇关键对比文献的具体缺陷：文献 53 提出将最优控制与反步法结合以解决高阶系统最优跟踪问题，但是没有考虑系统输入增益的存在；文献 54 与文献 55 分别设计了单评判神经网络最优控制框架，其中文献 54 把控制器拆成最优部分与稳态部分，无法保证整个控制器处于最优状态，而文献 55 在评判神经网络更新律中引入辅助稳定项以保障稳定性，却无法保证在评判权值更新中严格最小化贝尔曼误差。选项 B 错配了三篇文献的缺陷内容，选项 C 与 D 均加入了原文未提及的失实表述，因此正确选项为 A。",
+      "keyTakeaway": "论文直接针对文献 53 缺输入增益、文献 54 拆分控制器失整体最优、文献 55 评判更新改写损贝尔曼误差最小化这三项瓶颈展开改进。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction (Prior RL/ADP Bottlenecks)",
+        "verbatimQuote": "For example, in [53], the optimal backstep- ping method was proposed for the ﬁrst time, which combined the optimal control with the backstepping method to solve the optimal tracking control problem of high-order system; however, the existence of input gain was not considered. Reference [54] and [55] separately devised single-critic NN optimal control frameworks where [54] divided the controller into optimal and steady state controller, but this did not guarantee that the entire controller was optimal, while [55] incorporated auxiliary terms in critic NN update laws to ensure stability, but was not guaranteed to minimize the Bellman error in critic NN updates.",
+        "highlightAnchors": [
+          "combined the optimal control with the backstepping",
+          "the existence of input gain was not considered",
+          "not guaranteed to minimize the Bellman error in"
+        ],
+        "highlightKeywords": [
+          "existence of input gain was not considered",
+          "did not guarantee that the entire controller was optimal",
+          "not guaranteed to minimize the Bellman error"
+        ],
+        "image": "evidence/P28/P28-Q01.webp",
+        "fullPageImage": "pages/P28/p02.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P28-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合论文第 1 至第 2 页的摘要、实践者说明与第 I 节引言，系统阐述机械臂系统控制面临的动力学难点，说明该论文针对文献 53、54、55 的不足所提出的两项核心贡献，并解释执行-评判双神经网络在在线控制循环中的分工机制。",
+      "answer": "机械臂是由多个关节互联子系统构成的复杂非线性系统，受载荷变化、摩擦、重力及惯性矩与科氏力强耦合影响。论文提出两项核心贡献：第一，区别于忽略输入增益的文献 53，论文面向真实机械臂系统，将其动力学转化为含互联项与输入增益函数的多个子系统，并通过改造代价函数保证实际跟踪性能；第二，区别于文献 54 与文献 55，论文将虚拟控制器与实际控制器均严格由 HJB 方程导出以确保整体最优性，同时通过梯度下降让评判神经网络严格最小化贝尔曼逼近误差，由执行神经网络保障闭环稳定性，并借助反步结构增强抗扰鲁棒性。在线运行中，执行神经网络负责输出控制动作，评判神经网络评估控制动作并反馈至执行网络以改进后续控制输入，两者权值同步在线更新。",
+      "explanation": "第一步，归纳机械臂动力学控制的核心难题。论文第 1 页第 I 节指出，机械臂动态系统由一组相互耦合的互联子系统组成，运行过程中同时受到载荷变化、关节摩擦与重力等带有不确定性的外部干扰影响；此外，惯性矩与科氏力之间存在固有非线性耦合，使机械臂成为高度复杂的非线性系统。在工业搬运、抓取等实际任务中，仅满足常规轨迹跟踪已不够，工业界还要求从最短路径、最少燃料或最短时间等最优控制角度实现智能控制。\n\n第二步，剖析既有强化学习与近似动态规划方案的三处研究缺口。文献 53 开创了面向高阶系统的最优反步方法，但未考虑真实机械臂动力学中客观存在的控制输入增益函数，难以直接套用于实际机械臂模型；文献 54 将单评判架构下的控制器划分为最优控制器与稳态控制器两部分，无法保证总控制器的整体最优性；文献 55 为了维持闭环稳定在评判网络更新律中嵌入了辅助项，破坏了评判网络更新过程对贝尔曼误差的严格最小化目标。\n\n第三步，系统阐述论文的两项主要贡献。\n1. 含输入增益的互联机械臂建模与代价函数改造：不同于文献 53，论文面向实际多自由度机械臂动力学，将其分解为若干含互联耦合项且保留输入增益函数的子系统，并通过在代价函数中引入输入增益结构来保证跟踪控制精度，使其更适用于真实物理系统。\n2. 整体最优的双步 HJB 求解与解耦分工的执行-评判反步架构：与文献 54 和文献 55 不同，论文在反步递推的每一步都将虚拟控制器与实际控制器严格从对应误差子系统的 HJB 方程求解得出，从而确保整个控制器的整体最优性；评判神经网络严格依据梯度下降最小化贝尔曼逼近误差，系统稳定性则由执行神经网络更新律加以保障，同时反步框架进一步增强了系统鲁棒性与抗突发扰动能力。\n\n第四步，明确执行-评判神经网络在线协同的分工机制。依据第 1 页实践者说明与第 2 页引言，在在线控制过程中，执行神经网络与评判神经网络的权值同步实时更新：执行神经网络直接执行控制策略并产生虚拟或实际控制输入，评判神经网络通过逼近值函数梯度来评估当前控制动作的优劣，并将评估信息反馈给执行神经网络，用于修正和改进后续时刻的控制输入。",
+      "keyTakeaway": "论文以“互联子系统分解 + 输入增益改造代价函数 + 虚拟与实际控制器同源 HJB 求解 + 评判保最优与执行保稳定解耦”的整体设计，系统补齐了文献 53 至 55 的短板。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction (Main Contributions)",
+        "verbatimQuote": "The main contributions are as follows: 1) Unlike [53], this paper considers an actual RM system. To facilitate the design of the optimal controller, the dynamic model of the RM is transformed into several subsystems with interconnection terms, and the system contains the input gain function. The tracking perfor- mance of the system is guaranteed by changing the cost function which can be more widely used in the real world. 2) In contrast to [54] and [55], both virtual and actual controllers in this work are rigorously derived from HJB equations to ensure the optimality of the whole system.",
+        "highlightAnchors": [
+          "Unlike [53], this paper considers an actual RM",
+          "subsystems with interconnection terms, and the system contains",
+          "both virtual and actual controllers in this work"
+        ],
+        "highlightKeywords": [
+          "subsystems with interconnection terms",
+          "contains the input gain function",
+          "both virtual and actual controllers in this work are rigorously derived from HJB equations"
+        ],
+        "image": "evidence/P28/P28-Q02.webp",
+        "fullPageImage": "pages/P28/p02.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P28-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据第 II-A 节对神经网络函数逼近器的数学描述，下列关于高斯径向基函数 $\\rho_i(x)$、理想权值向量 $\\theta^*$ 及其逼近误差 $\\varepsilon(x)$ 的表述中，哪一项与论文完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\rho_i(x) = \\exp\\left[-\\frac{(x - \\mu_i)^T(x - \\mu_i)}{\\sigma_i^2}\\right]$，理想权值定义为 $\\theta^* \\triangleq \\arg\\min_{\\theta \\in \\mathbb{R}^n} \\left(\\sup_{x \\in \\Omega_n} |\\psi(x) - \\theta^T \\rho(x)|\\right)$，且连续函数可表示为 $\\psi(x) = \\theta^{*T}\\rho(x) + \\varepsilon(x)$，误差满足 $|\\varepsilon(x)| \\le \\delta^*$ 其中 $\\delta^* > 0$"
+        },
+        {
+          "key": "B",
+          "text": "$\\rho_i(x) = \\tanh\\left(\\frac{x - \\mu_i}{\\sigma_i}\\right)$，理想权值通过最小化全空间 $\\mathbb{R}^n$ 上的 $L_2$ 积分误差唯一确定，且逼近误差在全空间上恒等于 $0$"
+        },
+        {
+          "key": "C",
+          "text": "$\\rho_i(x) = \\exp\\left[-\\frac{\\|x - \\mu_i\\|_1}{2\\sigma_i}\\right]$，理想权值向量 $\\theta^*$ 随系统状态 $x(t)$ 实时变化，其逼近误差 $|\\varepsilon(x)|$ 随输入范数线性增长"
+        },
+        {
+          "key": "D",
+          "text": "神经网络仅能逼近线性光滑函数 $\\psi(x)$，且要求中心向量 $\\mu_i$ 与宽度参数 $\\sigma_i$ 必须与权值向量 $\\theta$ 同步通过梯度下降在线更新"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 2 页第 II-A 节给出了径向基神经网络逼近任意连续非线性函数 $\\psi(x)$ 的标准形式 $\\psi(x) = \\theta^T \\rho(x)$，其中权值向量 $\\theta = [\\theta_1, \\theta_2, \\dots, \\theta_n]^T \\in \\mathbb{R}^n$，高斯径向基函数向量第 $i$ 个分量为 $\\rho_i(x) = \\exp[-(x - \\mu_i)^T(x - \\mu_i)/\\sigma_i^2]$，$\\mu_i$ 为中心向量，$\\sigma_i$ 为宽度，$n$ 为神经元数量。基于万能逼近性质，在紧集 $\\Omega_x \\subset \\mathbb{R}^n$ 上存在常值理想权值向量 $\\theta^* \\triangleq \\arg\\min_{\\theta \\in \\mathbb{R}^n}(\\sup_{x \\in \\Omega_n} |\\psi(x) - \\theta^T \\rho(x)|)$，使得 $\\psi(x) = \\theta^{*T}\\rho(x) + \\varepsilon(x)$ 且 $|\\varepsilon(x)| \\le \\delta^*$，$\\delta^*$ 为正常数。选项 B 错误使用了双曲正切基函数并宣称全空间无逼近误差；选项 C 错误使用了 $L_1$ 范数且称 $\\theta^*$ 时变、误差无界；选项 D 与万能逼近性质及固定高斯中心宽度的设计不符，因此选 A。",
+      "keyTakeaway": "论文采用固定中心 $\\mu_i$ 与宽度 $\\sigma_i$ 的高斯径向基神经网络，其常值理想权值 $\\theta^*$ 由紧集上的一致极小极大准则确定，并保证逼近误差一致有界 $|\\varepsilon(x)| \\le \\delta^*$。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II-A · Neural Networks",
+        "verbatimQuote": "NN can approximate any continuous nonlinear function ψ(x) in the following form: ψ(x) = θTρ(x), where θ = [θ1, θ2, . . . , θn]T ∈ Rn is the weight vector, ρ(x) = [ρ1(x), ρ2(x), . . . , ρn(x)]T represents the Gaussian basis function vector and ρi(x) =exp[−(x −µi)T(x −µi)/σ2 i ] ∈Rn with the centers µi = [µi,1, µi,2, . . . , µin]T and the width σi, n is the number of neurons, x ∈Ωx ⊂Rn is the input vector.",
+        "highlightAnchors": [
+          "NN can approximate any continuous nonlinear function",
+          "represents the Gaussian basis function vector",
+          "is the number of neurons"
+        ],
+        "highlightKeywords": [
+          "Gaussian basis function vector",
+          "centers",
+          "width"
+        ],
+        "image": "evidence/P28/P28-Q03.webp",
+        "fullPageImage": "pages/P28/p02.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P28-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 II-B 节给出的假设 1、注释 1 以及系统控制目标，下列哪一项陈述完全符合论文设定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "假设 1 要求机械臂完整动态模型式 1 至式 4 精确已知并可用于控制器设计与稳定性分析，涵盖 $M(q)$、$C(q,\\dot{q})$、$G(q)$、$F(\\dot{q})$ 及互联扰动项 $\\eta_i(q,\\dot{q},\\ddot{q})$；控制目标是使全部误差信号 SGUUB，并使各子系统输出 $y_i$ 准确跟踪光滑且直至 $n-1$ 阶导数均一致有界的参考信号 $y_{i,r}$"
+        },
+        {
+          "key": "B",
+          "text": "假设 1 假定惯性矩阵 $M(q)$ 已知而科氏力阵 $C(q,\\dot{q})$、重力项 $G(q)$、摩擦项 $F(\\dot{q})$ 与互联项 $\\eta_i$ 完全未知，全部由独立观测器在线估计"
+        },
+        {
+          "key": "C",
+          "text": "控制目标要求系统全部误差信号在预设有限时间内精确收敛到 $0$，且不要求参考信号 $y_{i,r}$ 具备高阶导数有界性"
+        },
+        {
+          "key": "D",
+          "text": "注释 1 指出将机械臂分解为互联子系统之后，最优控制器仅适用于互联机械臂结构而不再适用于传统整体机械臂模型"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 3 页假设 1 明确规定，由式 1 至式 4 描述的机械臂完整动力学模型精确已知，可用于控制器设计与稳定性分析，具体包含惯性矩阵 $M(q)$、科氏力与离心力矩阵 $C(q,\\dot{q})$、重力向量 $G(q)$、摩擦力向量 $F(\\dot{q})$ 以及由此由式 3 定义的互联扰动项 $\\eta_i(q,\\dot{q},\\ddot{q})$，因此选项 B 错误。第 3 页控制目标明确包含两条：第一，系统全部误差信号均为半全局一致最终有界，简称 SGUUB；第二，各子系统输出能够精确跟踪参考信号 $y_{i,r}$，且 $y_{i,r}$ 为连续光滑函数，满足 $y_{i,r}, \\dot{y}_{i,r}, \\dots, y_{i,r}^{(n-1)}$ 均有界，故选项 C 错误。注释 1 指出，互联子系统分解有助于与反步控制设计结合，并且最优控制器对传统机械臂与互联机械臂均可开发，故选项 D 错误。正确选项为 A。",
+      "keyTakeaway": "论文在完整已知机械臂动力学模型的假设 1 前提下，以全误差信号 SGUUB 和对光滑有界参考轨迹的精确跟踪作为控制目标。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Assumption 1, Remark 1 & Control Objective",
+        "verbatimQuote": "Assumption 1: The complete dynamic model of the RM, as described by (1)–(4), is precisely known and available for the controller design and stability analysis presented in this work. This includes exact knowledge of the inertial matrix M(q), the Coriolis/centrifugal matrix C(q, ˙q), the gravity vector G(q), the friction vector F(˙q), and consequently, the interconnected disturbance term ηi(q, ˙q, ¨q) deﬁned in (3). Remark 1: This decomposition of the RM dynamics into interconnected subsystems facilitates the integration of back- stepping control design.",
+        "highlightAnchors": [
+          "The complete dynamic model of the RM",
+          "is precisely known and available for the controller",
+          "decomposition of the RM dynamics into interconnected subsystems"
+        ],
+        "highlightKeywords": [
+          "precisely known and available",
+          "interconnected disturbance term",
+          "decomposition of the RM dynamics into interconnected subsystems"
+        ],
+        "image": "evidence/P28/P28-Q04.webp",
+        "fullPageImage": "pages/P28/p03.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P28-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "从 $n$ 自由度机械臂的欧拉-拉格朗日动力学方程式 1 出发，逐步推导出第 $i$ 个关节的互联子系统动力学方程式 2、复合扰动与互联项 $\\eta_i(q, \\dot{q}, \\ddot{q})$ 表达式 3 以及二阶状态空间模型式 4，说明状态变量选取、$p_i(x)$ 与输入增益函数 $\\vartheta_i(x)$ 的物理含义，并解释这种分解为何便于与反步控制设计结合。",
+      "answer": "第 $i$ 个关节的互联子系统方程为 $m_{ii}(q)\\ddot{q}_i + c_{ii}(q,\\dot{q})\\dot{q}_i + \\eta_i(q,\\dot{q},\\ddot{q}) = u_i(t)$，其中复合扰动互联项为 $\\eta_i(q,\\dot{q},\\ddot{q}) = g_i(q) + f_i(\\dot{q}) + \\sum_{j=1, j \\neq i}^{n}(m_{ij}(q)\\ddot{q}_j + c_{ij}(q,\\dot{q})\\dot{q}_j)$。取状态 $x_i = [q_i, \\dot{q}_i]^T = [x_{i,1}, x_{i,2}]^T$，状态空间模型为 $\\dot{x}_{i,1} = x_{i,2}$、$\\dot{x}_{i,2} = p_i(x) + \\vartheta_i(x) u_i(t)$、$y_i = x_{i,1}$，其中漂移非线性项 $p_i(x) = -\\frac{c_{ii}(x,\\dot{x})}{m_{ii}(x)}x_{i,2} - \\frac{\\eta_i(x,\\dot{x},\\ddot{x})}{m_{ii}(x)}$，输入增益函数 $\\vartheta_i(x) = \\frac{1}{m_{ii}(x)}$。该分解把耦合的高维多输入多输出欧拉-拉格朗日方程转化为 $n$ 个标准二阶严格反馈形式的单输入单输出子系统，使各关节均可直接通过两步反步法依次求解虚拟与实际最优控制器。",
+      "explanation": "第一步，写出 $n$ 自由度机械臂的整体欧拉-拉格朗日动力学方程。由第 2 页式 1，机械臂动力学为：\n$$M(q)\\ddot{q} + C(q, \\dot{q})\\dot{q} + G(q) + F(\\dot{q}) = u(t)$$\n其中 $q = [q_1, q_2, \\dots, q_n]^T \\in \\mathbb{R}^n$ 为关节位置向量，$\\dot{q} \\in \\mathbb{R}^n$ 为关节角速度向量，$\\ddot{q} \\in \\mathbb{R}^n$ 为关节角加速度向量；$M(q) = [m_{ij}(q)] \\in \\mathbb{R}^{n\\times n}$ 为对称正定惯性矩阵，$C(q,\\dot{q}) = [c_{ij}(q,\\dot{q})]$ 为科氏力与离心力矩阵，$G(q) = [g_1(q), \\dots, g_n(q)]^T \\in \\mathbb{R}^n$ 为重力项，$F(\\dot{q}) = [f_1(\\dot{q}), \\dots, f_n(\\dot{q})]^T \\in \\mathbb{R}^n$ 为摩擦力项，$u(t) = [u_1(t), \\dots, u_n(t)]^T \\in \\mathbb{R}^n$ 为关节控制力矩向量。\n\n第二步，按行展开提取第 $i$ 个关节子系统方程。将式 1 的第 $i$ 行写为标量方程：\n$$\\sum_{j=1}^{n} m_{ij}(q)\\ddot{q}_j + \\sum_{j=1}^{n} c_{ij}(q, \\dot{q})\\dot{q}_j + g_i(q) + f_i(\\dot{q}) = u_i(t)$$\n将对角元素 $j = i$ 对应的第 $i$ 关节惯性项 $m_{ii}(q)\\ddot{q}_i$ 和对角科氏项 $c_{ii}(q,\\dot{q})\\dot{q}_i$ 单独保留在左侧，其余全部重力项、摩擦项以及来自其他关节 $j \\neq i$ 的惯性与科氏耦合项归并为复合扰动项 $\\eta_i(q, \\dot{q}, \\ddot{q})$：\n$$\\eta_i(q, \\dot{q}, \\ddot{q}) = g_i(q) + f_i(\\dot{q}) + \\sum_{j=1, j \\neq i}^{n}\\left(m_{ij}(q)\\ddot{q}_j + c_{ij}(q, \\dot{q})\\dot{q}_j\\right)$$\n由此即得式 2 所示的第 $i$ 个关节互联子系统动力学方程：\n$$m_{ii}(q)\\ddot{q}_i + c_{ii}(q, \\dot{q})\\dot{q}_i + \\eta_i(q, \\dot{q}, \\ddot{q}) = u_i(t)$$\n\n第三步，构建二阶状态空间模型。选取每个关节的位置与速度作为子系统状态向量：\n$$x_i(t) = \\begin{bmatrix} q_i(t) \\\\ \\dot{q}_i(t) \\end{bmatrix} = \\begin{bmatrix} x_{i,1}(t) \\\\ x_{i,2}(t) \\end{bmatrix}, \\quad i = 1, 2, \\dots, n$$\n因为 $M(q)$ 为对称正定矩阵，其主对角元恒满足 $m_{ii}(q) > 0$，故可将式 2 两端同除以 $m_{ii}(q)$ 并解出 $\\ddot{q}_i = \\dot{x}_{i,2}$，得到式 4：\n$$\\begin{cases} \\dot{x}_{i,1}(t) = x_{i,2}(t), \\\\ \\dot{x}_{i,2}(t) = -\\dfrac{c_{ii}(x, \\dot{x})}{m_{ii}(x)}x_{i,2}(t) - \\dfrac{\\eta_i(x, \\dot{x}, \\ddot{x})}{m_{ii}(x)} + \\dfrac{1}{m_{ii}(x)}u_i(t), \\\\ y_i = x_{i,1}, \\quad i = 1, 2, \\dots, n. \\end{cases}$$\n在后续第 III-A 节式 19 中，论文将上述二阶通道记为紧凑形式 $\\dot{x}_{i,2}(t) = p_i(x) + \\vartheta_i(x) u_i(t)$，其中：\n- $p_i(x) = -\\frac{c_{ii}(x,\\dot{x})}{m_{ii}(x)}x_{i,2}(t) - \\frac{\\eta_i(x,\\dot{x},\\ddot{x})}{m_{ii}(x)}$ 表示由第 $i$ 关节科氏阻尼、重力、摩擦及来自其他关节的非对角惯性与科氏耦合共同作用产生的等效加速度漂移项；\n- $\\vartheta_i(x) = \\frac{1}{m_{ii}(x)} > 0$ 为依赖关节构型 $q$ 的时变输入增益函数，物理上等于第 $i$ 关节等效转动惯量的倒数，决定单位控制力矩产生的角加速度响应强度。\n\n第四步，阐明该分解与反步法结合的结构优势。原整体方程式 1 为强耦合多变量二阶向量微分方程，直接构造全局高维 HJB 方程面临严重维数灾难。将其分解为式 4 后，每个关节子系统均化为标量二阶严格反馈结构：第一通道 $\\dot{x}_{i,1} = x_{i,2}$ 以速度 $x_{i,2}$ 作为虚拟控制输入，第二通道 $\\dot{x}_{i,2} = p_i(x) + \\vartheta_i(x)u_i$ 由实际力矩 $u_i$ 直接驱动。结合假设 1 中已知模型信息，每个子系统均可按统一的两步反步流程依次求解标量 HJB 方程，分别获得最优虚拟控制器与最优实际控制器，显著降低设计与分析复杂度。",
+      "keyTakeaway": "通过把非对角惯性与科氏耦合归入 $\\eta_i$ 并除以正对角惯量 $m_{ii}(x)$，机械臂被转化为 $n$ 个带时变输入增益 $\\vartheta_i(x) = 1/m_{ii}(x)$ 的二阶严格反馈互联子系统，为双步最优反步设计提供直接通道。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Interconnected Subsystem Decomposition (2)–(3)",
+        "verbatimQuote": "Therefore, the dynamic equation of each joint subsystem can be obtained: mii(q)¨qi + cii(q, ˙q)˙qi + ηi(q, ˙q, ¨q) = ui(t), (2) where ηi(q, ˙q, ¨q) is a complex disturbance. It including the disturbance of gravity and friction and the disturbance of the interconnection term between the ith joint and the other joints: ηi(q, ˙q, ¨q)=gi(q) + fi(˙q)+ n X j=1,j,i (mij(q)¨qj+cij(q, ˙q)˙qj), (3) where mi j(q), ci j(q, ˙q), gi(q), fi(˙q) and ui(t) are the elements of M(q),C(q, ˙q),G(q), F(˙q) and u(t), respectively.",
+        "highlightAnchors": [
+          "Therefore, the dynamic equation of each joint subsystem",
+          "including the disturbance of gravity and friction and",
+          "interconnection term between the ith joint and the"
+        ],
+        "highlightKeywords": [
+          "dynamic equation of each joint subsystem",
+          "complex disturbance",
+          "interconnection term between the ith joint and the other joints"
+        ],
+        "image": "evidence/P28/P28-Q05.webp",
+        "fullPageImage": "pages/P28/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P28-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "准确陈述论文中的定义 1、假设 2 以及注释 2 的数学内容，并深入分析三者在最优控制策略良定性、强化学习权值收敛与李雅普诺夫稳定性证明中各自承担的具体作用。",
+      "answer": "1. 定义 1 规定了集合 $\\Omega$ 上的容许控制器集合 $\\Psi(\\Omega)$：若 $u_i(t)$ 在 $\\Omega$ 上连续、满足 $u_i(0) = 0$、能使系统式 4 稳定且对应值函数 $J(x)$ 有限，则称 $u_i(t) \\in \\Psi(\\Omega)$ 为容许控制器。2. 假设 2 为持续激励条件，要求对所有 $t$ 及区间 $[t, t + \\bar{t}_i]$，回归向量外积满足 $\\zeta_{i,j} I_{p_i} \\le \\omega_{i,j}(t)\\omega_{i,j}^T(t) \\le \\xi_{i,j} I_{p_i}$，其中 $\\zeta_{i,j} > 0, \\xi_{i,j} > 0, \\bar{t}_i > 0$。3. 注释 2 说明在假设 1 下机械臂模型完全已知，因此第二步子系统误差动态中的已知非线性函数 $p_i(x)$ 与输入增益 $\\vartheta_i(x)$ 可直接代入控制器与更新律中。三者分别保证了无穷时域值函数极小化问题良定、附录 A 矩阵 $A_{i,1}(t)$ 与 $A_{i,2}(t)$ 严格正定所需上下界成立以及无模型辨识器前提下的显式 HJB 残差构造。",
+      "explanation": "第一步，完整陈述定义 1 并说明其理论作用。论文第 3 页引用文献 51 给出定义 1：对于系统式 4，如果控制器 $u_i(t)$ 满足以下四项条件，则称其为紧集 $\\Omega$ 上的容许控制器，记为 $u_i(t) \\in \\Psi(\\Omega)$：\n1. $u_i(t)$ 在集合 $\\Omega$ 上是连续函数；\n2. 满足零平衡点条件 $u_i(0) = 0$；\n3. $u_i(t)$ 能够使闭环系统式 4 稳定；\n4. 对应的无穷时域值函数 $J(x)$ 取有限值。\n在论文的最优反步设计中，第一步的最优值函数 $J_{i,1}^*(z_{i,1}) = \\min_{\\alpha_i \\in \\Psi(\\Omega_{z_{i,1}})} \\int_t^\\infty r_{i,1}\\,\\mathrm{d}s$ 以及第二步的最优值函数 $J_{i,2}^*(z_{i,2}) = \\min_{u_i \\in \\Psi(\\Omega_{z_{i,2}})} \\int_t^\\infty r_{i,2}\\,\\mathrm{d}s$ 均在容许控制集上求极小。定义 1 排除了会导致积分泛函发散或闭环失稳的候选策略，保证了无穷时域值函数与 HJB 方程求解的数学良定性。\n\n第二步，完整陈述假设 2 并分析其在证明中的双向作用。论文第 4 页依据文献 52 给出持续激励条件，即假设 2 式 18：对于 $i, j = 1, 2, \\dots, n$，在任意时间区间 $[t, t + \\bar{t}_i]$ 上满足矩阵不等式：\n$$\\zeta_{i,j} I_{p_i} \\le \\omega_{i,j}(t)\\omega_{i,j}^T(t) \\le \\xi_{i,j} I_{p_i}$$\n其中 $\\zeta_{i,j} > 0$、$\\xi_{i,j} > 0$、$\\bar{t}_i > 0$ 为正常数，$I_{p_i} \\in \\mathbb{R}^{p_i \\times p_i}$ 为单位阵，$\\omega_{i,1}(t)$ 与 $\\omega_{i,2}(t)$ 分别为第一步与第二步评判网络梯度更新中的回归向量。\n在附录 A 的稳定性证明中，该双边不等式发挥两项决定性作用：\n- 上界 $\\omega_{i,j}(t)\\omega_{i,j}^T(t) \\le \\xi_{i,j} I_{p_i}$ 用于放缩式 A.21 与第二步对应项中的二次型 $\\theta_{i,j}^{*T}\\omega_{i,j}(t)\\omega_{i,j}^T(t)\\theta_{i,j}^* \\le \\xi_{i,j}\\|\\theta_{i,j}^*\\|^2$，从而给出式 A.24 与式 A.28 中执行网络学习率的显式下界 $\\gamma_{i,aj} > \\gamma_{i,cj}^2 + \\frac{\\xi_{i,j}}{16}\\|\\theta_{i,j}^*\\|^2$；\n- 下界 $\\zeta_{i,j} I_{p_i} \\le \\omega_{i,j}(t)\\omega_{i,j}^T(t)$ 保证评判误差二次型系数矩阵 $\\frac{\\omega_{i,j}\\omega_{i,j}^T}{\\|\\omega_{i,j}\\|^2 + 1}$ 具备一致正的最小特征值下界，防止评判权值估计误差 $\\tilde{\\theta}_{i,cj}$ 失去衰减阻尼，从而确保 $a_{i,k} = \\inf_{t \\ge 0} \\{\\lambda_{\\min}(A_{i,k}(t))\\} > 0$ 成立。\n\n第三步，陈述注释 2 并阐明其与假设 1、控制器实现的直接关系。论文第 4 页注释 2 指出，由于假设 1 设定机械臂动态模型完全已知，因此在第二步误差动态 $\\dot{z}_{i,2} = p_i(x) + \\vartheta_i(x)u_i - \\dot{\\hat{\\alpha}}_i$ 中出现的非线性漂移项 $p_i(x)$ 与输入增益函数 $\\vartheta_i(x) = 1/m_{ii}(x)$ 无需额外设计神经网络辨识器或状态观测器，可直接解析计算并代入实际控制器式 28、回归向量 $\\omega_{i,2}(t)$ 以及评判和执行更新律式 30 与式 31 中。这也同时对应第 V 节结论中指出的“需完整系统模型知识”这一局限根源。",
+      "keyTakeaway": "定义 1 确保无穷时域最优控制问题良定，假设 2 通过 $\\zeta_{i,j}$ 与 $\\xi_{i,j}$ 同时支撑评判误差衰减与执行增益下界推导，注释 2 则说明已知模型下的 $p_i(x)$ 与 $\\vartheta_i(x)$ 可直接显式代入算法。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Definition 1 (Admissible Controller)",
+        "verbatimQuote": "Deﬁnition 1 [51]: The controller ui(t) in system (4) is an admissible controller on the set Ω, which is denoted by ui(t) ∈ Ψ(Ω), if ui(t) is continuous on the set Ωwith ui(0) = 0, and ui can make system (4) stable. The value function J(x) is ﬁnite.",
+        "highlightAnchors": [
+          "is an admissible controller on the set",
+          "can make system (4) stable",
+          "The value function J(x) is"
+        ],
+        "highlightKeywords": [
+          "admissible controller on the set",
+          "make system (4) stable",
+          "value function J(x) is ﬁnite"
+        ],
+        "image": "evidence/P28/P28-Q06.webp",
+        "fullPageImage": "pages/P28/p03.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P28-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 III-A 节第一步针对 $z_{i,1}$ 子系统的最优虚拟控制器设计中，论文将最优值函数 $J_{i,1}^*(z_{i,1})$ 分解为 $J_{i,1}^*(z_{i,1}) = \\beta_{i,1} z_{i,1}^2(t) + J_{i,1}^o(z_{i,1})$，其中 $\\beta_{i,1} > 0$。联立 HJB 方程式 8 与驻点条件 $\\partial H_{i,1} / \\partial \\alpha_i^* = 0$，求得的最优虚拟控制器 $\\alpha_i^*(z_{i,1})$ 表达式为下列哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\alpha_i^*(z_{i,1}) = -\\beta_{i,1} z_{i,1}(t) - \\dfrac{1}{2}\\dfrac{\\partial J_{i,1}^o(z_{i,1})}{\\partial z_{i,1}(t)}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\alpha_i^*(z_{i,1}) = -2\\beta_{i,1} z_{i,1}(t) - \\dfrac{\\partial J_{i,1}^o(z_{i,1})}{\\partial z_{i,1}(t)}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\alpha_i^*(z_{i,1}) = -\\beta_{i,1} z_{i,1}(t) + \\dfrac{1}{2}\\dfrac{\\partial J_{i,1}^o(z_{i,1})}{\\partial z_{i,1}(t)} + \\dot{y}_{i,r}(t)$"
+        },
+        {
+          "key": "D",
+          "text": "$\\alpha_i^*(z_{i,1}) = -\\dfrac{1}{2}\\beta_{i,1} z_{i,1}(t) - \\dfrac{1}{4}\\dfrac{\\partial J_{i,1}^o(z_{i,1})}{\\partial z_{i,1}(t)}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "第一步误差子系统动态为 $\\dot{z}_{i,1}(t) = \\alpha_i^*(z_{i,1}) - \\dot{y}_{i,r}(t)$，代价函数为 $r_{i,1} = z_{i,1}^2(t) + \\alpha_i^{*2}(z_{i,1})$，由此建立式 8 的 HJB 方程：\n$$H_{i,1} = z_{i,1}^2(t) + \\alpha_i^{*2}(z_{i,1}) + \\frac{\\partial J_{i,1}^*(z_{i,1})}{\\partial z_{i,1}(t)}\\left(\\alpha_i^*(z_{i,1}) - \\dot{y}_{i,r}(t)\\right) = 0$$\n对 $\\alpha_i^*$ 求偏导并令其等于 $0$，得 $2\\alpha_i^* + \\frac{\\partial J_{i,1}^*}{\\partial z_{i,1}} = 0$，即 $\\alpha_i^* = -\\frac{1}{2}\\frac{\\partial J_{i,1}^*}{\\partial z_{i,1}}$。由于式 6 与式 7 将值函数分解为 $J_{i,1}^* = \\beta_{i,1} z_{i,1}^2 + J_{i,1}^o$，其偏导为 $\\frac{\\partial J_{i,1}^*}{\\partial z_{i,1}} = 2\\beta_{i,1} z_{i,1} + \\frac{\\partial J_{i,1}^o}{\\partial z_{i,1}}$，代入即得式 9：\n$$\\alpha_i^*(z_{i,1}) = -\\beta_{i,1} z_{i,1}(t) - \\frac{1}{2}\\frac{\\partial J_{i,1}^o(z_{i,1})}{\\partial z_{i,1}(t)}$$\n可见该分解把可调比例反馈稳定项 $-\\beta_{i,1} z_{i,1}$ 显式分离出来以获得所需的控制精度，同时将剩余非线性梯度项交由神经网络逼近。选项 B 遗漏了系数 $1/2$；选项 C 符号与额外项 $\\dot{y}_{i,r}$ 均错误；选项 D 系数缩小一倍。因此选 A。",
+      "keyTakeaway": "值函数分解 $J_{i,1}^* = \\beta_{i,1}z_{i,1}^2 + J_{i,1}^o$ 使最优虚拟控制器自动分离出显式比例反馈项 $-\\beta_{i,1} z_{i,1}$ 与待神经网络逼近的最优非线性补偿项 $-\\frac{1}{2}\\frac{\\partial J_{i,1}^o}{\\partial z_{i,1}}$。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Step 1 Value Function Decomposition (6)–(7)",
+        "verbatimQuote": "In order to obtain the required control accuracy, we divide the optimal value function into two parts [53]: J∗ i,1(zi,1) = βi,1z2 i,1(t) −βi,1z2 i,1(t) + J∗ i,1(zi,1) = βi,1z2 i,1(t) + Jo i,1(zi,1), (6) where βi,1 is a positive design parameter and Jo i,1(zi,1) = −βi,1z2 i,1(t) + J∗ i,1(zi,1) is continuous function. ∂J∗ i,1(zi,1)/∂zi,1(t) is calculated as: ∂J∗ i,1(zi,1) ∂zi,1(t) = 2βi,1zi,1(t) + ∂Jo i,1(zi,1) ∂zi,1(t) . (7)",
+        "highlightAnchors": [
+          "In order to obtain the required control accuracy",
+          "divide the optimal value function into two parts",
+          "is a positive design parameter and"
+        ],
+        "highlightKeywords": [
+          "obtain the required control accuracy",
+          "divide the optimal value function into two parts",
+          "positive design parameter"
+        ],
+        "image": "evidence/P28/P28-Q07.webp",
+        "fullPageImage": "pages/P28/p03.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P28-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在第 III-A 节第二步 $z_{i,2}$ 子系统设计中，由于存在时变输入增益函数 $\\vartheta_i(x) = 1/m_{ii}(x)$，论文对第二步代价函数 $r_{i,2}(z_{i,2}, u_i)$ 做了针对性改造。下列哪一项准确给出了改造后的代价函数以及由 HJB 方程式 23 导出的最优实际控制器 $u_i^*(z_{i,2})$？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$r_{i,2}(z_{i,2}, u_i) = \\vartheta_i^2(x) z_{i,2}^2(t) + u_i^2(z_{i,2})$，且 $u_i^*(z_{i,2}) = -\\beta_{i,2}\\vartheta_i(x) z_{i,2}(t) - \\dfrac{1}{2}\\vartheta_i(x)\\dfrac{\\partial J_{i,2}^o(z_{i,2})}{\\partial z_{i,2}(t)}$"
+        },
+        {
+          "key": "B",
+          "text": "$r_{i,2}(z_{i,2}, u_i) = z_{i,2}^2(t) + \\vartheta_i^2(x) u_i^2(z_{i,2})$，且 $u_i^*(z_{i,2}) = -\\dfrac{\\beta_{i,2}}{\\vartheta_i(x)} z_{i,2}(t) - \\dfrac{1}{2\\vartheta_i(x)}\\dfrac{\\partial J_{i,2}^o(z_{i,2})}{\\partial z_{i,2}(t)}$"
+        },
+        {
+          "key": "C",
+          "text": "$r_{i,2}(z_{i,2}, u_i) = z_{i,2}^2(t) + u_i^2(z_{i,2})$，且 $u_i^*(z_{i,2}) = -\\beta_{i,2} z_{i,2}(t) - \\dfrac{1}{2}\\dfrac{\\partial J_{i,2}^o(z_{i,2})}{\\partial z_{i,2}(t)}$"
+        },
+        {
+          "key": "D",
+          "text": "$r_{i,2}(z_{i,2}, u_i) = \\vartheta_i(x) z_{i,2}^2(t) + \\vartheta_i(x) u_i^2(z_{i,2})$，且 $u_i^*(z_{i,2}) = -\\beta_{i,2} z_{i,2}(t) - \\dfrac{1}{2}\\vartheta_i^2(x)\\dfrac{\\partial J_{i,2}^o(z_{i,2})}{\\partial z_{i,2}(t)}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 4 页式 20 明确将第二步代价函数构造为 $r_{i,2}(z_{i,2}, u_i) = \\vartheta_i^2(x) z_{i,2}^2(t) + u_i^2(z_{i,2})$，将输入增益平方 $\\vartheta_i^2(x)$ 加权到状态误差平方项 $z_{i,2}^2(t)$ 上，而不是加权到控制输入项或直接省略。将其代入第二步 HJB 方程式 23：\n$$H_{i,2} = \\vartheta_i^2(x) z_{i,2}^2(t) + u_i^{*2} + \\frac{\\partial J_{i,2}^*}{\\partial z_{i,2}}\\left(p_i(x) + \\vartheta_i(x)u_i^* - \\dot{\\hat{\\alpha}}_{i,1}(z_{i,1})\\right) = 0$$\n对 $u_i^*$ 求偏导并令为 $0$，得 $2u_i^* + \\vartheta_i(x)\\frac{\\partial J_{i,2}^*}{\\partial z_{i,2}} = 0$；结合式 22 的分解 $\\frac{\\partial J_{i,2}^*}{\\partial z_{i,2}} = 2\\beta_{i,2} z_{i,2} + \\frac{\\partial J_{i,2}^o}{\\partial z_{i,2}}$，即得式 24：\n$$u_i^*(z_{i,2}) = -\\beta_{i,2}\\vartheta_i(x)z_{i,2}(t) - \\frac{1}{2}\\vartheta_i(x)\\frac{\\partial J_{i,2}^o(z_{i,2})}{\\partial z_{i,2}(t)}$$\n当将式 24 回代至 HJB 方程式 23 时，误差二次项恰好合并为 $-(\\beta_{i,2}^2 - 1)\\vartheta_i^2(x)z_{i,2}^2(t)$，使整个 HJB 表达式与李雅普诺夫分析中的 $\\vartheta_i^2(x)$ 因子结构保持完全齐次一致。因此选 A。",
+      "keyTakeaway": "在第二步代价函数中采用 $r_{i,2} = \\vartheta_i^2(x) z_{i,2}^2 + u_i^2$，使 HJB 方程化简后自动形成 $-(\\beta_{i,2}^2 - 1)\\vartheta_i^2(x) z_{i,2}^2$ 的规整结构，有效克服输入增益函数 $\\vartheta_i(x)$ 带来的设计障碍。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Step 2 Cost Function & Value Decomposition (20)–(21)",
+        "verbatimQuote": "where ri,2(zi,2, ui) = ϑ2 i (x)z2 i,2(t) + u2 i (zi,2) represents the cost function, u∗ i (zi,2) denotes the optimal controller. Similarly to (6), we can get: J∗ i,2(zi,2) = βi,2z2 i,2(t) + Jo i,2(zi,2), (21) where βi,2 is a positive constant and Jo i,2(zi,2) = −βi,2z2 i,2(t) + J∗ i,2(zi,2).",
+        "highlightAnchors": [
+          "represents the cost function",
+          "denotes the optimal controller",
+          "is a positive constant and"
+        ],
+        "highlightKeywords": [
+          "represents the cost function",
+          "denotes the optimal controller",
+          "positive constant"
+        ],
+        "image": "evidence/P28/P28-Q08.webp",
+        "fullPageImage": "pages/P28/p04.webp",
+        "highlightLines": 15
+      }
+    },
+    {
+      "id": "P28-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据第 III-A 节末尾的注释 3 与注释 4，关于所提强化学习与反步结合框架的跨平台扩展性以及一个 $n$ 自由度机械臂系统所需独立强化学习神经网络的总数，下列哪一项表述正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "该方法并非仅限于机械臂，同样可推广至四旋翼无人机与水面无人艇等机器人平台；由于每个关节子系统需经两步串行反步递推以求得最终实际控制器，每个子系统部署 $2$ 个强化学习神经网络，故 $n$ 自由度机械臂共需 $2n$ 个独立强化学习神经网络"
+        },
+        {
+          "key": "B",
+          "text": "该方法仅能用于刚性平面机械臂而无法推广至无人机或水面艇；整个 $n$ 自由度机械臂只需共享 $1$ 个全局执行网络与 $1$ 个全局评判网络，总计 $2$ 个神经网络"
+        },
+        {
+          "key": "C",
+          "text": "每个关节子系统仅在第二步实际控制器处部署强化学习神经网络，虚拟控制器完全采用固定线性反馈，因此 $n$ 自由度机械臂共需 $n$ 个强化学习神经网络"
+        },
+        {
+          "key": "D",
+          "text": "由于任意两个关节之间均需单独配置耦合逼近网络，$n$ 自由度机械臂共需 $n^2$ 个独立强化学习神经网络"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 5 页注释 3 指出，所提方法受文献 53 启发并专门推广到机械臂系统，但其应用对象并不局限于机械臂，文献 25 中的四旋翼无人机与文献 40 中的水面无人艇实现案例均表明该框架在不同机器人平台间具备良好扩展性，由此排除选项 B。第 5 页注释 4 明确解释了神经网络数量的构成：在反步递推的每一步都要构造一个强化学习神经网络，分别用于求取最优虚拟控制器与最优实际控制器；由于每个关节子系统均包含两步顺序递推，每个子系统需部署 $2$ 个强化学习神经网络，因此对 $n$ 自由度机械臂系统，整个控制框架共需 $2n$ 个独立强化学习神经网络。选项 C 与 D 对数量的计算均与注释 4 矛盾，因此选 A。",
+      "keyTakeaway": "每个关节子系统经历虚拟控制与实际控制两步反步递推、对应部署 $2$ 个强化学习神经网络，因此 $n$ 自由度机械臂共需 $2n$ 个独立强化学习神经网络，且架构可拓展至无人机与水面艇。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Remarks 3 & 4",
+        "verbatimQuote": "Remark 4: This work proposes a novel integration of RL with backstepping control. Speciﬁcally, an RL NN is constructed at each step of the backstepping procedure to derive optimal virtual and actual controllers. Since each sub- system requires two sequential steps to obtain the ﬁnal actual controller, two RL NNs are deployed per subsystem. Conse- quently, for an n-DOF RM system, the framework necessitates 2n distinct RL NNs.",
+        "highlightAnchors": [
+          "proposes a novel integration of RL with backstepping",
+          "at each step of the backstepping procedure to",
+          "two RL NNs are deployed per subsystem"
+        ],
+        "highlightKeywords": [
+          "two sequential steps",
+          "two RL NNs are deployed per subsystem",
+          "2n distinct RL NNs"
+        ],
+        "image": "evidence/P28/P28-Q09.webp",
+        "fullPageImage": "pages/P28/p05.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P28-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "完整推导第 III-A 节第一步针对 $z_{i,1}$ 子系统的最优虚拟控制器与执行-评判强化学习算法，依次给出：误差动力学式 5、值函数分解式 6 至式 7、HJB 方程式 8 与理想最优虚拟控制器式 9、神经网络逼近后的 HJB 表达式 11 与残差 $\\epsilon_{i,1}(t)$、执行-评判神经网络式 12 至式 13、贝尔曼残差式 15、采用归一化梯度下降法的评判权值自适应律式 16 的求导细节，以及执行权值自适应律式 17。",
+      "answer": "第一步误差动态为 $\\dot{z}_{i,1} = x_{i,2} - \\dot{y}_{i,r}$。分解值函数 $J_{i,1}^* = \\beta_{i,1} z_{i,1}^2 + J_{i,1}^o$ 后，由 HJB 方程求得最优虚拟控制器 $\\alpha_i^* = -\\beta_{i,1}z_{i,1} - \\frac{1}{2}\\frac{\\partial J_{i,1}^o}{\\partial z_{i,1}}$。利用神经网络逼近 $\\frac{\\partial J_{i,1}^o}{\\partial z_{i,1}} = \\theta_{i,1}^{*T}\\rho_{i,1}(z_{i,1}) + \\varepsilon_{i,1}(z_{i,1})$，构造评判网络 $\\frac{\\partial \\hat{J}_{i,1}^*}{\\partial z_{i,1}} = 2\\beta_{i,1}z_{i,1} + \\hat{\\theta}_{i,c1}^T\\rho_{i,1}(z_{i,1})$ 与执行网络 $\\hat{\\alpha}_i = -\\beta_{i,1}z_{i,1} - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}(z_{i,1})$。定义回归向量 $\\omega_{i,1}(t) = \\rho_{i,1}(z_{i,1})(-\\beta_{i,1}z_{i,1} - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}(z_{i,1}) - \\dot{y}_{i,r})$，对 $E_{i,1} = \\frac{1}{2}e_{i,1}^2$ 沿 $\\hat{\\theta}_{i,c1}$ 做归一化负梯度更新即得评判律式 16，结合稳定性分析给出含三次误差抵消项的执行律式 17。",
+      "explanation": "第一步，建立误差动力学与最优值函数。定义位置跟踪误差 $z_{i,1}(t) = x_{i,1}(t) - y_{i,r}(t)$，对其求时间导数并代入式 4 中 $\\dot{x}_{i,1} = x_{i,2}$，得到式 5：\n$$\\dot{z}_{i,1}(t) = x_{i,2}(t) - \\dot{y}_{i,r}(t)$$\n将 $x_{i,2}(t)$ 视为最优虚拟控制器 $\\alpha_i^*(z_{i,1})$，在容许控制集 $\\Psi(\\Omega_{z_{i,1}})$ 上定义最优值函数：\n$$J_{i,1}^*(z_{i,1}) = \\min_{\\alpha_i \\in \\Psi(\\Omega_{z_{i,1}})} \\int_t^\\infty r_{i,1}(z_{i,1}(s), \\alpha_i(z_{i,1}))\\,\\mathrm{d}s$$\n其中瞬时代价函数取为 $r_{i,1}(z_{i,1}, \\alpha_i) = z_{i,1}^2(t) + \\alpha_i^{*2}(z_{i,1})$。\n\n第二步，值函数分解与 HJB 方程求解。引入正常数 $\\beta_{i,1} > 0$，将最优值函数恒等分解为式 6：\n$$J_{i,1}^*(z_{i,1}) = \\beta_{i,1} z_{i,1}^2(t) + J_{i,1}^o(z_{i,1}), \\quad J_{i,1}^o(z_{i,1}) = -\\beta_{i,1} z_{i,1}^2(t) + J_{i,1}^*(z_{i,1})$$\n对 $z_{i,1}$ 求偏导得式 7：\n$$\\frac{\\partial J_{i,1}^*(z_{i,1})}{\\partial z_{i,1}(t)} = 2\\beta_{i,1} z_{i,1}(t) + \\frac{\\partial J_{i,1}^o(z_{i,1})}{\\partial z_{i,1}(t)}$$\n由此写出 $z_{i,1}$ 子系统的 HJB 方程式 8：\n$$H_{i,1}\\left(z_{i,1}, \\alpha_i^*, \\frac{\\partial J_{i,1}^*}{\\partial z_{i,1}}\\right) = z_{i,1}^2(t) + \\alpha_i^{*2}(z_{i,1}) + \\frac{\\partial J_{i,1}^*(z_{i,1})}{\\partial z_{i,1}(t)}\\left(\\alpha_i^*(z_{i,1}) - \\dot{y}_{i,r}(t)\\right) = 0$$\n令 $\\frac{\\partial H_{i,1}}{\\partial \\alpha_i^*} = 2\\alpha_i^* + \\frac{\\partial J_{i,1}^*}{\\partial z_{i,1}} = 0$，代入式 7 解得理想最优虚拟控制器式 9：\n$$\\alpha_i^*(z_{i,1}) = -\\beta_{i,1} z_{i,1}(t) - \\frac{1}{2}\\frac{\\partial J_{i,1}^o(z_{i,1})}{\\partial z_{i,1}(t)}$$\n\n第三步，神经网络逼近与理想 HJB 展开。因 $\\frac{\\partial J_{i,1}^o}{\\partial z_{i,1}}$ 在紧集 $\\Omega_{z_{i,1}}$ 上连续，按式 10 用径向基神经网络表示为：\n$$\\frac{\\partial J_{i,1}^o(z_{i,1})}{\\partial z_{i,1}(t)} = \\theta_{i,1}^{*T}\\rho_{i,1}(z_{i,1}) + \\varepsilon_{i,1}(z_{i,1})$$\n将式 7、式 9 与式 10 代入式 8，注意到 $\\alpha_i^* = -\\beta_{i,1}z_{i,1} - \\frac{1}{2}\\theta_{i,1}^{*T}\\rho_{i,1} - \\frac{1}{2}\\varepsilon_{i,1}$，合并同类项得理想 HJB 展开式 11：\n$$H_{i,1}(z_{i,1}, \\alpha_i^*, \\theta_{i,1}^*) = -(\\beta_{i,1}^2 - 1)z_{i,1}^2(t) - 2\\beta_{i,1}z_{i,1}(t)\\dot{y}_{i,r}(t) + \\theta_{i,1}^{*T}\\rho_{i,1}(z_{i,1})(-\\dot{y}_{i,r}(t) - \\beta_{i,1}z_{i,1}(t)) - \\frac{1}{4}\\theta_{i,1}^{*T}\\rho_{i,1}(z_{i,1})\\rho_{i,1}^T(z_{i,1})\\theta_{i,1}^* + \\epsilon_{i,1}(t) = 0$$\n其中 HJB 逼近残差项为 $\\epsilon_{i,1}(t) = \\varepsilon_{i,1}(z_{i,1})(\\alpha_i^*(z_{i,1}) - \\dot{y}_{i,r}(t)) + \\frac{1}{4}\\varepsilon_{i,1}^2(z_{i,1})$，满足 $|\\epsilon_{i,1}(t)| \\le \\epsilon_{i,1}^*$。\n\n第四步，构造执行-评判神经网络与贝尔曼残差。由于理想权值 $\\theta_{i,1}^*$ 未知，按式 12 与式 13 分别引入评判权值 $\\hat{\\theta}_{i,c1}(t)$ 与执行权值 $\\hat{\\theta}_{i,a1}(t)$：\n$$\\frac{\\partial \\hat{J}_{i,1}^*(z_{i,1})}{\\partial z_{i,1}(t)} = 2\\beta_{i,1} z_{i,1}(t) + \\hat{\\theta}_{i,c1}^T(t)\\rho_{i,1}(z_{i,1}), \\quad \\hat{\\alpha}_i = -\\beta_{i,1} z_{i,1}(t) - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T(t)\\rho_{i,1}(z_{i,1})$$\n将式 12 与式 13 代入式 8 得到估计 HJB 表达式 14，展开整理：\n$$H_{i,1}(z_{i,1}, \\hat{\\alpha}_i, \\hat{\\theta}_{i,c1}) = z_{i,1}^2 + \\left(-\\beta_{i,1}z_{i,1} - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\right)^2 + \\left(2\\beta_{i,1}z_{i,1} + \\hat{\\theta}_{i,c1}^T\\rho_{i,1}\\right)\\left(-\\beta_{i,1}z_{i,1} - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1} - \\dot{y}_{i,r}\\right)$$\n展开后交叉项 $+\\beta_{i,1}z_{i,1}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}$ 与 $-\\beta_{i,1}z_{i,1}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}$ 恰好抵消，得到：\n$$e_{i,1}(t) = H_{i,1}(z_{i,1}, \\hat{\\alpha}_i, \\hat{\\theta}_{i,c1}) = \\omega_{i,1}^T(t)\\hat{\\theta}_{i,c1}(t) - (\\beta_{i,1}^2 - 1)z_{i,1}^2(t) - 2\\beta_{i,1}z_{i,1}(t)\\dot{y}_{i,r}(t) + \\frac{1}{4}\\hat{\\theta}_{i,a1}^T(t)\\rho_{i,1}(z_{i,1})\\rho_{i,1}^T(z_{i,1})\\hat{\\theta}_{i,a1}(t)$$\n其中回归向量定义为 $\\omega_{i,1}(t) = \\rho_{i,1}(z_{i,1})\\left(-\\beta_{i,1}z_{i,1}(t) - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T(t)\\rho_{i,1}(z_{i,1}) - \\dot{y}_{i,r}(t)\\right)$。\n\n第五步，推导评判与执行神经网络自适应更新律。定义平方目标函数 $E_{i,1}(t) = \\frac{1}{2}e_{i,1}^2(t)$，由于 $e_{i,1}(t)$ 关于 $\\hat{\\theta}_{i,c1}(t)$ 为线性函数，其梯度恰好为 $\\frac{\\partial e_{i,1}(t)}{\\partial \\hat{\\theta}_{i,c1}(t)} = \\omega_{i,1}(t)$。引入归一化因子 $(\\|\\omega_{i,1}(t)\\|^2 + 1)^{-1}$ 与学习率 $\\gamma_{i,c1} > 0$，采用梯度下降法得到评判更新律式 16：\n$$\\dot{\\hat{\\theta}}_{i,c1} = -\\frac{\\gamma_{i,c1}}{\\|\\omega_{i,1}(t)\\|^2 + 1}\\frac{\\partial E_{i,1}(t)}{\\partial \\hat{\\theta}_{i,c1}(t)} = -\\frac{\\gamma_{i,c1}}{\\|\\omega_{i,1}(t)\\|^2 + 1}\\omega_{i,1}(t)e_{i,1}(t)$$\n进一步依据附录 A 李雅普诺夫稳定性分析，给出执行神经网络权值自适应更新律式 17，学习率 $\\gamma_{i,a1} > 0$：\n$$\\dot{\\hat{\\theta}}_{i,a1} = \\frac{1}{2}\\rho_{i,1}(z_{i,1})z_{i,1}(t) - \\gamma_{i,a1}\\rho_{i,1}(z_{i,1})\\rho_{i,1}^T(z_{i,1})\\hat{\\theta}_{i,a1}(t) + \\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}(t)\\|^2 + 1)}\\rho_{i,1}(z_{i,1})\\rho_{i,1}^T(z_{i,1})\\hat{\\theta}_{i,a1}(t)\\omega_{i,1}^T(t)\\hat{\\theta}_{i,c1}(t)$$\n式 17 第一项用于与虚拟控制误差项化简消去 $\\hat{\\theta}_{i,a1}$，第二项提供负定阻尼，第三项专门用于抵消评判更新带来的三次耦合项。",
+      "keyTakeaway": "第一步利用估计 HJB 展开中交叉项自动抵消的代数结构，使贝尔曼残差 $e_{i,1}$ 呈现关于 $\\hat{\\theta}_{i,c1}$ 的纯线性形式，进而由归一化梯度下降严格导出评判律式 16，并匹配稳定性驱动的执行律式 17。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Step 1 Actor-Critic NNs (12)–(13)",
+        "verbatimQuote": "Construct the following actor-critic NNs: ∂ˆJ∗ i,1(zi,1) ∂zi,1(t) = 2βi,1zi,1(t) + ∂ˆJo i,1(zi,1) ∂zi,1(t) = 2βi,1zi,1(t) + ˆθT i,c1(t)ρi,1(zi,1), (12) ˆαi = −βi,1zi,1(t) −1 2 ˆθT i,a1(t)ρi,1(zi,1), (13) where ˆJ∗ i,1(zi,1) and ˆJo i,1(zi,1) are the estimates of J∗ i,1(zi,1) and Jo i,1(zi,1), respectively. ˆθi,a1(t) and ˆθi,c1(t) are the weights for actor and critic NN, respectively. By substituting equations (12) and (13) into equation (8), the estimated HJB equation is obtained:",
+        "highlightAnchors": [
+          "Construct the following actor-critic NNs",
+          "are the weights for actor and critic NN",
+          "the estimated HJB equation is obtained"
+        ],
+        "highlightKeywords": [
+          "actor-critic NNs",
+          "weights for actor and critic NN",
+          "estimated HJB equation"
+        ],
+        "image": "evidence/P28/P28-Q10.webp",
+        "fullPageImage": "pages/P28/p04.webp",
+        "highlightLines": 25
+      }
+    },
+    {
+      "id": "P28-Q11",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "完整推导第 III-A 节第二步针对 $z_{i,2}$ 子系统的最优实际控制器与执行-评判更新律，覆盖误差动态式 19、含输入增益平方的代价函数式 20、值函数分解式 21 至式 22、HJB 方程式 23、理想最优实际控制器式 24、神经网络逼近后的 HJB 表达式 26 与残差 $\\epsilon_{i,2}(t)$、执行-评判神经网络式 27 至式 28 以及更新律式 30 至式 31，并系统比较输入增益函数 $\\vartheta_i(x)$ 引起的第二步与第一步公式结构差异。",
+      "answer": "第二步误差动态为 $\\dot{z}_{i,2} = p_i(x) + \\vartheta_i(x)u_i - \\dot{\\hat{\\alpha}}_i$，构造含输入增益平方的代价函数 $r_{i,2} = \\vartheta_i^2(x)z_{i,2}^2 + u_i^2$，分解 $J_{i,2}^* = \\beta_{i,2}z_{i,2}^2 + J_{i,2}^o$ 后，由 HJB 方程导出理想最优实际控制器 $u_i^* = -\\beta_{i,2}\\vartheta_i(x)z_{i,2} - \\frac{1}{2}\\vartheta_i(x)\\frac{\\partial J_{i,2}^o}{\\partial z_{i,2}}$ 及实际执行控制输入 $\\hat{u}_i = -\\beta_{i,2}\\vartheta_i(x)z_{i,2} - \\frac{1}{2}\\vartheta_i(x)\\hat{\\theta}_{i,a2}^T\\rho_{i,2}(z_{i,2})$。回归向量变为 $\\omega_{i,2} = \\rho_{i,2}(z_{i,2})(p_i(x) - \\beta_{i,2}\\vartheta_i^2(x)z_{i,2} - \\frac{1}{2}\\vartheta_i^2(x)\\hat{\\theta}_{i,a2}^T\\rho_{i,2} - \\dot{\\hat{\\alpha}}_{i,1})$，评判更新律式 30 沿 $e_{i,2}$ 负梯度更新，执行更新律式 31 中所有三项均整体乘以因子 $\\vartheta_i^2(x)$。与第一步相比，控制输出带一次因子 $\\vartheta_i(x)$，而闭环状态误差衰减、HJB 平方项及执行更新律全部统一带二次因子 $\\vartheta_i^2(x)$。",
+      "explanation": "第一步，建立第二步误差动态与改进代价函数。定义速度跟踪误差 $z_{i,2}(t) = x_{i,2}(t) - \\hat{\\alpha}_i(z_{i,1})$，对时间求导并代入式 4，得式 19：\n$$\\dot{z}_{i,2}(t) = p_i(x) + \\vartheta_i(x)u_i(t) - \\dot{\\hat{\\alpha}}_i(z_{i,1})$$\n其中 $p_i(x) = -\\frac{c_{ii}(x,\\dot{x})}{m_{ii}(x)}x_{i,2}(t) - \\frac{\\eta_i(x,\\dot{x},\\ddot{x})}{m_{ii}(x)}$，$\\vartheta_i(x) = \\frac{1}{m_{ii}(x)}$ 为系统输入增益函数。根据注释 2 与假设 1，$p_i(x)$ 与 $\\vartheta_i(x)$ 均可直接解析代入。为抵消输入增益函数带来的非齐次缩放影响，式 20 定义最优值函数与改进代价函数：\n$$J_{i,2}^*(z_{i,2}) = \\min_{u_i \\in \\Psi(\\Omega_{z_{i,2}})} \\int_t^\\infty r_{i,2}(z_{i,2}(s), u_i(z_{i,2}))\\,\\mathrm{d}s, \\quad r_{i,2}(z_{i,2}, u_i) = \\vartheta_i^2(x)z_{i,2}^2(t) + u_i^2(z_{i,2})$$\n\n第二步，值函数分解与 HJB 方程求解。引入正常数 $\\beta_{i,2} > 0$，由式 21 至式 22 写为：\n$$J_{i,2}^*(z_{i,2}) = \\beta_{i,2}z_{i,2}^2(t) + J_{i,2}^o(z_{i,2}), \\quad \\frac{\\partial J_{i,2}^*(z_{i,2})}{\\partial z_{i,2}(t)} = 2\\beta_{i,2}z_{i,2}(t) + \\frac{\\partial J_{i,2}^o(z_{i,2})}{\\partial z_{i,2}(t)}$$\n写出第二步 HJB 方程式 23：\n$$H_{i,2} = \\vartheta_i^2(x)z_{i,2}^2(t) + u_i^{*2} + \\frac{\\partial J_{i,2}^*(z_{i,2})}{\\partial z_{i,2}(t)}\\left(p_i(x) + \\vartheta_i(x)u_i^* - \\dot{\\hat{\\alpha}}_{i,1}(z_{i,1})\\right) = 0$$\n对 $u_i^*$ 求驻点 $\\frac{\\partial H_{i,2}}{\\partial u_i^*} = 2u_i^* + \\vartheta_i(x)\\frac{\\partial J_{i,2}^*}{\\partial z_{i,2}} = 0$，代入式 22 即得理想最优实际控制器式 24：\n$$u_i^*(z_{i,2}) = -\\beta_{i,2}\\vartheta_i(x)z_{i,2}(t) - \\frac{1}{2}\\vartheta_i(x)\\frac{\\partial J_{i,2}^o(z_{i,2})}{\\partial z_{i,2}(t)}$$\n\n第三步，神经网络逼近与理想 HJB 展开。按式 25 令 $\\frac{\\partial J_{i,2}^o}{\\partial z_{i,2}} = \\theta_{i,2}^{*T}\\rho_{i,2}(z_{i,2}) + \\varepsilon_{i,2}(t)$，代入式 22、式 24 与式 23，合并 $\\vartheta_i^2(x)z_{i,2}^2 + \\beta_{i,2}^2\\vartheta_i^2(x)z_{i,2}^2 - 2\\beta_{i,2}^2\\vartheta_i^2(x)z_{i,2}^2 = -(\\beta_{i,2}^2 - 1)\\vartheta_i^2(x)z_{i,2}^2$，得式 26：\n$$H_{i,2}(z_{i,2}, u_i^*, \\theta_{i,2}^*) = -(\\beta_{i,2}^2 - 1)\\vartheta_i^2(x)z_{i,2}^2(t) + 2\\beta_{i,2}z_{i,2}(t)(p_i(x) - \\dot{\\hat{\\alpha}}_{i,1}(z_{i,1})) + \\theta_{i,2}^{*T}\\rho_{i,2}(z_{i,2})(p_i(x) - \\beta_{i,2}\\vartheta_i^2(x)z_{i,2}(t) - \\dot{\\hat{\\alpha}}_{i,1}(z_{i,1})) - \\frac{1}{4}\\vartheta_i^2(x)\\theta_{i,2}^{*T}\\rho_{i,2}(z_{i,2})\\rho_{i,2}^T(z_{i,2})\\theta_{i,2}^* + \\epsilon_{i,2}(t) = 0$$\n其中 $\\epsilon_{i,2}(t) = \\varepsilon_{i,2}(t)(p_i(x) + \\vartheta_i(x)u_i^*(z_{i,2}) - \\dot{\\hat{\\alpha}}_{i,1}(z_{i,1})) + \\frac{1}{4}\\vartheta_i^2(x)\\varepsilon_{i,2}^2(t)$，满足 $|\\epsilon_{i,2}(t)| \\le \\epsilon_{i,2}^*$。\n\n第四步，构造执行-评判网络与更新律。按式 27 与式 28 构造：\n$$\\frac{\\partial \\hat{J}_{i,2}^*(z_{i,2})}{\\partial z_{i,2}(t)} = 2\\beta_{i,2}z_{i,2}(t) + \\hat{\\theta}_{i,c2}^T(t)\\rho_{i,2}(z_{i,2}), \\quad \\hat{u}_i = -\\beta_{i,2}\\vartheta_i(x)z_{i,2}(t) - \\frac{1}{2}\\vartheta_i(x)\\hat{\\theta}_{i,a2}^T(t)\\rho_{i,2}(z_{i,2})$$\n代入式 23 得估计 HJB 式 29，展开后贝尔曼残差 $e_{i,2}(t) = H_{i,2}(z_{i,2}, \\hat{u}_i, \\hat{\\theta}_{i,c2})$ 化简为：\n$$e_{i,2}(t) = \\omega_{i,2}^T(t)\\hat{\\theta}_{i,c2}(t) - (\\beta_{i,2}^2 - 1)\\vartheta_i^2(x)z_{i,2}^2(t) + 2\\beta_{i,2}z_{i,2}(t)(p_i(x) - \\dot{\\hat{\\alpha}}_{i,1}(z_{i,1})) + \\frac{1}{4}\\vartheta_i^2(x)\\hat{\\theta}_{i,a2}^T(t)\\rho_{i,2}(z_{i,2})\\rho_{i,2}^T(z_{i,2})\\hat{\\theta}_{i,a2}(t)$$\n其中回归向量为 $\\omega_{i,2}(t) = \\rho_{i,2}(z_{i,2})\\left(p_i(x) - \\beta_{i,2}\\vartheta_i^2(x)z_{i,2}(t) - \\frac{1}{2}\\vartheta_i^2(x)\\hat{\\theta}_{i,a2}^T(t)\\rho_{i,2}(z_{i,2}) - \\dot{\\hat{\\alpha}}_{i,1}(z_{i,1})\\right)$。对 $E_{i,2} = \\frac{1}{2}e_{i,2}^2$ 沿 $\\hat{\\theta}_{i,c2}$ 做归一化梯度下降得评判律式 30：\n$$\\dot{\\hat{\\theta}}_{i,c2} = -\\frac{\\gamma_{i,c2}}{\\|\\omega_{i,2}(t)\\|^2 + 1}\\omega_{i,2}(t)e_{i,2}(t)$$\n依据李雅普诺夫稳定性分析得执行律式 31：\n$$\\dot{\\hat{\\theta}}_{i,a2} = \\frac{1}{2}\\vartheta_i^2(x)\\rho_{i,2}(z_{i,2})z_{i,2}(t) - \\gamma_{i,a2}\\vartheta_i^2(x)\\rho_{i,2}(z_{i,2})\\rho_{i,2}^T(z_{i,2})\\hat{\\theta}_{i,a2}(t) + \\frac{\\gamma_{i,c2}}{4(\\|\\omega_{i,2}(t)\\|^2 + 1)}\\vartheta_i^2(x)\\rho_{i,2}(z_{i,2})\\rho_{i,2}^T(z_{i,2})\\hat{\\theta}_{i,a2}(t)\\omega_{i,2}^T(t)\\hat{\\theta}_{i,c2}(t)$$\n\n第五步，系统比较第二步与第一步因 $\\vartheta_i(x)$ 引起的结构差异：\n1. 代价函数加权差异：第一步输入增益恒为 $1$，代价为 $z_{i,1}^2 + \\alpha_i^{*2}$；第二步因存在 $\\vartheta_i(x)$，状态项改写为 $\\vartheta_i^2(x)z_{i,2}^2$，从而在 HJB 化简时与 $\\beta_{i,2}^2\\vartheta_i^2(x)z_{i,2}^2$ 提取公因式 $\\vartheta_i^2(x)$。\n2. 控制器尺度差异：实际控制器式 28 两项均显式乘以一次因子 $\\vartheta_i(x)$，代入 $\\dot{z}_{i,2}$ 中的 $\\vartheta_i(x)\\hat{u}_i$ 后恰好产生二次因子 $-\\beta_{i,2}\\vartheta_i^2(x)z_{i,2} - \\frac{1}{2}\\vartheta_i^2(x)\\hat{\\theta}_{i,a2}^T\\rho_{i,2}$。\n3. 回归向量与执行更新律差异：$\\omega_{i,2}(t)$ 中的反馈与逼近项带入 $\\vartheta_i^2(x)$，漂移项由 $-\\dot{y}_{i,r}$ 变为 $p_i(x) - \\dot{\\hat{\\alpha}}_{i,1}$；执行更新律式 31 的全部三项均整体乘以 $\\vartheta_i^2(x)$，以在 $\\dot{L}_{i,2}$ 中精准匹配 $\\vartheta_i(x)\\hat{u}_i$ 和评判律式 30 中的 $\\frac{1}{4}\\vartheta_i^2(x)\\hat{\\theta}_{i,a2}^T\\rho_{i,2}\\rho_{i,2}^T\\hat{\\theta}_{i,a2}$ 项，实现与第一步同构的二次型消元。",
+      "keyTakeaway": "通过在第二步代价函数中引入 $\\vartheta_i^2(x)$ 并在执行控制器与执行更新律中分别匹配 $\\vartheta_i(x)$ 与 $\\vartheta_i^2(x)$，第二步 HJB 化简与李雅普诺夫消元结构与第一步保持完全代数同构。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Step 2 RL NN Construction (27)–(28)",
+        "verbatimQuote": "Construct the following RL NN: ∂ˆJ∗ i,2(zi,2) ∂zi,2(t) = 2βi,2zi,2(t) + ∂ˆJo i,2(zi,2) ∂zi,2(t) = 2βi,2zi,2(t) + ˆθT i,c2(t)ρi,2(zi,2), (27) ˆui = −βi,2ϑi(x)zi,2(t) −1 2ϑi(x)ˆθT i,a2(t)ρi,2(zi,2), (28) where ˆJ∗ i,2(zi,2) and ˆJo i,2(zi,2) are the estimates of J∗ i,2(zi,2) and Jo i,2(zi,2), ˆθi,a2(t) and ˆθi,c2(t) are the weights of actor and critic NN, respectively. Substituting equations (27) and (28) into (23), the approximated HJB equation for zi,2-subsystem is:",
+        "highlightAnchors": [
+          "Construct the following RL NN",
+          "are the weights of actor and critic",
+          "the approximated HJB equation for"
+        ],
+        "highlightKeywords": [
+          "Construct the following RL NN",
+          "weights of actor and critic NN",
+          "approximated HJB equation"
+        ],
+        "image": "evidence/P28/P28-Q11.webp",
+        "fullPageImage": "pages/P28/p05.webp",
+        "highlightLines": 23
+      }
+    },
+    {
+      "id": "P28-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 3 页引理 1 指出：若连续正值函数 $V(t) \\in \\mathbb{R}$ 满足微分不等式 $\\dot{V}(t) \\le -m V(t) + n$，其中 $m > 0$ 与 $n > 0$ 为正常数，则下列哪一项是引理 1 给出的精确上界及其在附录 A 式 A.30 至式 A.31 中的最终含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$V(t) \\le e^{-mt}V(0) + \\dfrac{n}{m}(1 - e^{-mt})$；在附录 A 中令 $m = a_i = \\min\\{a_{i,1}, a_{i,2}\\}$、$n = \\bar{d}_i = \\bar{d}_{i,1} + \\bar{d}_{i,2}$，由此推出 $L_i(t) \\le e^{-a_i t}L_i(0) + \\dfrac{\\bar{d}_i}{a_i}(1 - e^{-a_i t})$，证明 $z_{i,j}(t)$、$\\tilde{\\theta}_{i,cj}(t)$ 与 $\\tilde{\\theta}_{i,aj}(t)$ 均半全局一致最终有界"
+        },
+        {
+          "key": "B",
+          "text": "$V(t) \\le e^{-mt}V(0) + n t e^{-mt}$；由此在附录 A 中证明所有跟踪误差与权值估计误差均以指数速率渐近收敛至精确值 $0$"
+        },
+        {
+          "key": "C",
+          "text": "$V(t) \\le e^{mt}V(0) + \\dfrac{m}{n}(1 - e^{-mt})$；在附录 A 中仅能证明位置误差 $z_{i,1}(t)$ 有界，无法保证神经网络权值误差有界"
+        },
+        {
+          "key": "D",
+          "text": "$V(t) \\le V(0) - m t + n$；由此证明系统误差在有限时间 $T = V(0)/m$ 内进入原点邻域"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 3 页引理 1 引用文献 50，对于满足 $\\dot{V}(t) \\le -m V(t) + n$ 且 $m, n > 0$ 的连续正函数 $V(t)$，两端同乘积分因子 $e^{mt}$ 并从 $0$ 积分至 $t$，得 $e^{mt}V(t) - V(0) \\le \\frac{n}{m}(e^{mt} - 1)$，进而得到 $V(t) \\le e^{-mt}V(0) + \\frac{n}{m}(1 - e^{-mt})$。在附录 A 式 A.30 中，论文推导出 $\\dot{L}_i(t) \\le -a_i L_i(t) + \\bar{d}_i$，其中 $a_i = \\min\\{a_{i,1}, a_{i,2}\\}$，$\\bar{d}_i = \\bar{d}_{i,1} + \\bar{d}_{i,2}$，直接套用引理 1 即得式 A.31：$L_i(t) \\le e^{-a_i t}L_i(0) + \\frac{\\bar{d}_i}{a_i}(1 - e^{-a_i t})$。当 $t \\to \\infty$ 时，$L_i(t)$ 最终有界于 $\\bar{d}_i / a_i$，结合 $L_i$ 包含 $z_{i,j}^2$、$\\|\\tilde{\\theta}_{i,aj}\\|^2$ 与 $\\|\\tilde{\\theta}_{i,cj}\\|^2$ 的二次型结构，从而证明 $z_{i,j}(t)$、$\\tilde{\\theta}_{i,cj}(t)$ 与 $\\tilde{\\theta}_{i,aj}(t)$ 均 SGUUB。选项 B、C、D 的解析上界及稳定性结论均不正确，因此选 A。",
+      "keyTakeaway": "引理 1 将线性微分不等式 $\\dot{V} \\le -mV + n$ 转化为指数衰减加常值终界 $e^{-mt}V(0) + \\frac{n}{m}(1-e^{-mt})$，是附录 A 式 A.31 得出 SGUUB 结论的收尾工具。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Lemma 1 & Control Objective",
+        "verbatimQuote": "Lemma 1 [50]: V(t) ∈R is a continuous positive function and satisfy ˙V(t) ≤−mV(t) + n, where m and n are positive constants, we can get following result: V(t) ≤e−mtV(0) + n m(1 −e−mt). The control objective: ﬁnd a optimal controller for (4) to satisﬁes: 1) All error signals of the system are SGUUB; 2) The output of each subsystem can accurate tracking reference signal yi,r, and yi,r is a continuous smooth function and yi,r, ˙yi,r, . . . , yn−1 i,r are all bounded.",
+        "highlightAnchors": [
+          "is a continuous positive function and satisfy",
+          "where m and n are positive constants",
+          "All error signals of the system are SGUUB"
+        ],
+        "highlightKeywords": [
+          "continuous positive function",
+          "positive constants",
+          "All error signals of the system are SGUUB"
+        ],
+        "image": "evidence/P28/P28-Q12.webp",
+        "fullPageImage": "pages/P28/p03.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P28-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 2,
+      "stem": "在第一步执行神经网络更新律式 17 中，论文引入了非平凡的第三项 $+\\dfrac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}(t)\\|^2 + 1)}\\rho_{i,1}(z_{i,1})\\rho_{i,1}^T(z_{i,1})\\hat{\\theta}_{i,a1}(t)\\omega_{i,1}^T(t)\\hat{\\theta}_{i,c1}(t)$。根据附录 A 第 9 页式 A.18 与式 A.19，该耦合项在李雅普诺夫导数 $\\dot{L}_{i,1}(t)$ 中的核心数学作用是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "与评判更新律展开式产生的不定号三次项 $-\\dfrac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2+1)}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$ 合并，利用恒等式 $\\hat{\\theta}_{i,c1} - \\tilde{\\theta}_{i,c1} = \\theta_{i,1}^*$ 消去时变估计量 $\\hat{\\theta}_{i,c1}$ 与 $\\tilde{\\theta}_{i,c1}$ 的高次耦合，转化为仅含常值理想权值 $\\theta_{i,1}^*$ 的二次型交叉项，从而可由杨氏与柯西不等式吸收"
+        },
+        {
+          "key": "B",
+          "text": "用于直接抵消位置跟踪误差导数中的外部参考轨迹速度项 $-z_{i,1}(t)\\dot{y}_{i,r}(t)$，使系统无须依赖参考轨迹导数有界假设"
+        },
+        {
+          "key": "C",
+          "text": "用于将评判神经网络的贝尔曼残差 $e_{i,1}(t)$ 严格强迫在有限时间内等于 $0$，从而完全消除持续激励假设 2 的要求"
+        },
+        {
+          "key": "D",
+          "text": "用于精确抵消第一步与第二步之间的反步交叉误差项 $z_{i,1}(t)z_{i,2}(t)$，避免在 $\\dot{L}_{i,1}$ 中出现 $+\\frac{1}{2}z_{i,2}^2(t)$ 项"
+        }
+      ],
+      "answer": "A",
+      "explanation": "观察附录 A 第 9 页式 A.16 至式 A.19 的推导过程：在式 A.15 中，评判更新律内的 $\\hat{\\theta}_{i,a1}$ 与 $\\theta_{i,1}^*$ 二次组合经式 A.16 重写后，产生带有执行误差与评判误差乘积的三次不定号耦合项 $-\\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$，该项因含三个时变向量乘积而无法直接用二次型负定项主导。论文在执行更新律式 17 中专门构造了第三项，使其在 $\\tilde{\\theta}_{i,a1}^T\\dot{\\hat{\\theta}}_{i,a1}$ 中正好产生 $+\\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}\\omega_{i,1}^T\\hat{\\theta}_{i,c1}$。两者相加时提取公因式，由于 $\\omega_{i,1}^T\\hat{\\theta}_{i,c1} - \\tilde{\\theta}_{i,c1}^T\\omega_{i,1} = (\\hat{\\theta}_{i,c1} - \\tilde{\\theta}_{i,c1})^T\\omega_{i,1} = \\theta_{i,1}^{*T}\\omega_{i,1}$，式 A.19 将高次项精确降阶为 $+\\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\theta_{i,1}^{*T}\\omega_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$，随后便可由式 A.21 的杨氏与柯西不等式拆分并吸收到 $A_{i,1}(t)$ 与负定项 $-(\\frac{\\gamma_{i,a1}}{2}-\\frac{\\gamma_{i,c1}^2}{2})\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$ 中。选项 B、C、D 描述的对象与机制均错误，因此选 A。",
+      "keyTakeaway": "执行律第三项的核心作用是在 $\\dot{L}_{i,1}$ 中触发恒等式 $\\hat{\\theta}_{i,c1} - \\tilde{\\theta}_{i,c1} = \\theta_{i,1}^*$，把无法主导的三次权值误差耦合精确降阶为可由二次型阻尼吸收的项。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Appendix A · Cubic-Term Cancellation Identity (A.19)",
+        "verbatimQuote": "Considering the following equation: γi,c1 4(∥ωi,1(t)∥2 + 1) ˜θT i,a1(t)ρi,1(zi,1)ρT i,1(zi,1)ˆθi,a1(t) × ωT i,1(t)ˆθi,c1(t) − γi,c1 4(∥ωi,1(t)∥2 + 1) ˜θT i,c1(t)ωi,1(t)˜θT i,a1(t)ρi,1(zi,1) × ρT i,1(zi,1)ˆθi,a1(t) (A.19) = γi,c1 4(∥ωi,1(t)∥2 + 1) ˜θT i,a1(t)ρi,1(zi,1)θ∗T i,1ωi,1(t) × ρT i,1(zi,1)ˆθi,a1(t). Then, (A.18) can be rewritten as:",
+        "highlightAnchors": [
+          "Considering the following equation",
+          "can be rewritten as"
+        ],
+        "highlightKeywords": [
+          "Considering the following equation",
+          "(A.19)",
+          "can be rewritten as"
+        ],
+        "image": "evidence/P28/P28-Q13.webp",
+        "fullPageImage": "pages/P28/p09.webp",
+        "highlightLines": 26
+      }
+    },
+    {
+      "id": "P28-Q14",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 2,
+      "stem": "根据附录 A 第 10 页式 A.24 与式 A.28，为了保证分块对角矩阵 $A_{i,1}(t)$ 与 $A_{i,2}(t)$ 严格正定并进而使复合李雅普诺夫函数导数满足 $\\dot{L}_i(t) \\le -a_i L_i(t) + \\bar{d}_i$，设计参数 $\\beta_{i,1}$、$\\beta_{i,2}$、$\\gamma_{i,a1}$、$\\gamma_{i,c1}$、$\\gamma_{i,a2}$ 与 $\\gamma_{i,c2}$ 必须满足哪一组充分条件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\beta_{i,1} > \\dfrac{5}{4}$，$\\gamma_{i,a1} > \\gamma_{i,c1}^2 + \\dfrac{\\xi_{i,1}}{16}\\|\\theta_{i,1}^*\\|^2$，$\\gamma_{i,c1} > \\dfrac{1}{16}\\lambda_{\\max}(\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^*)$；以及 $\\beta_{i,2} > \\dfrac{1}{\\vartheta_i^2(x)} + \\dfrac{1}{4}$，$\\gamma_{i,a2} > \\gamma_{i,c2}^2 + \\dfrac{\\xi_{i,2}}{16}\\|\\theta_{i,2}^*\\|^2$，$\\gamma_{i,c2} > \\dfrac{\\lambda_{\\max}(\\rho_{i,2}\\rho_{i,2}^T)}{16}\\vartheta_i^2(x)\\|\\theta_{i,2}^*\\|^2$"
+        },
+        {
+          "key": "B",
+          "text": "$\\beta_{i,1} > \\dfrac{1}{4}$，$\\gamma_{i,a1} < \\gamma_{i,c1}^2$，$\\gamma_{i,c1} > \\xi_{i,1}\\|\\theta_{i,1}^*\\|^2$；以及 $\\beta_{i,2} > \\vartheta_i^2(x) + \\dfrac{5}{4}$，$\\gamma_{i,a2} < \\gamma_{i,c2}^2$，$\\gamma_{i,c2} > \\dfrac{1}{\\vartheta_i^2(x)}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\beta_{i,1} > 0$，$\\beta_{i,2} > 0$，$\\gamma_{i,a1} = \\gamma_{i,c1} > 0$，$\\gamma_{i,a2} = \\gamma_{i,c2} > 0$，无需任何与 $\\xi_{i,j}$、$\\vartheta_i(x)$ 或理想权值范数相关的参数下界"
+        },
+        {
+          "key": "D",
+          "text": "$\\beta_{i,1} > \\dfrac{5}{4}$ 与 $\\beta_{i,2} > \\dfrac{1}{\\vartheta_i^2(x)} + \\dfrac{1}{4}$，同时要求评判学习率严格大于执行学习率即 $\\gamma_{i,c1} > \\gamma_{i,a1}$ 与 $\\gamma_{i,c2} > \\gamma_{i,a2}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 10 页式 A.24 给出了使第一步对角块矩阵 $A_{i,1}(t)$ 正定的三项显式设计条件：\n$$\\beta_{i,1} > \\frac{5}{4}, \\quad \\gamma_{i,a1} > \\gamma_{i,c1}^2 + \\frac{\\xi_{i,1}}{16}\\|\\theta_{i,1}^*\\|^2, \\quad \\gamma_{i,c1} > \\frac{1}{16}\\lambda_{\\max}\\left(\\theta_{i,1}^{*T}\\rho_{i,1}(z_{i,1})\\rho_{i,1}^T(z_{i,1})\\theta_{i,1}^*\\right)$$\n其中第二式不仅确保 $A_{i,1}(t)$ 第二对角块 $\\frac{\\gamma_{i,a1}}{2} - \\frac{\\gamma_{i,c1}^2}{2} - \\frac{1}{32}\\theta_{i,1}^{*T}\\omega_{i,1}\\omega_{i,1}^T\\theta_{i,1}^* > 0$，而且自动保证了式 A.23 末尾附加项的系数 $\\frac{\\gamma_{i,a1}}{2} - \\frac{\\gamma_{i,c1}^2}{2} > 0$ 从而该项非正。第 10 页式 A.28 给出了使第二步矩阵 $A_{i,2}(t)$ 正定的三项对应条件：\n$$\\beta_{i,2} > \\frac{1}{\\vartheta_i^2(x)} + \\frac{1}{4}, \\quad \\gamma_{i,a2} > \\gamma_{i,c2}^2 + \\frac{\\xi_{i,2}}{16}\\|\\theta_{i,2}^*\\|^2, \\quad \\gamma_{i,c2} > \\frac{\\lambda_{\\max}(\\rho_{i,2}(z_{i,2})\\rho_{i,2}^T(z_{i,2}))}{16}\\vartheta_i^2(x)\\|\\theta_{i,2}^*\\|^2$$\n注意在仿真表 I 与表 II 中同样体现了 $\\gamma_{i,aj} > \\gamma_{i,cj}^2$ 的设计规律，例如表 I 中 $\\gamma_{1,a1}=10 > 0.5^2 = 0.25$、$\\gamma_{1,a2}=5 > 0.02^2$。选项 B、C、D 的不等式方向或下界表达式均与式 A.24 和式 A.28 相悖，因此选 A。",
+      "keyTakeaway": "矩阵 $A_{i,1}(t)$ 与 $A_{i,2}(t)$ 正定的核心参数结构体现为：比例增益 $\\beta_{i,1} > 5/4$、$\\beta_{i,2} > 1/\\vartheta_i^2 + 1/4$，且执行学习率需超越评判学习率平方与激励上界 $\\xi_{i,j}$ 对应项之和。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Appendix A · Positive Definiteness Conditions (A.24)",
+        "verbatimQuote": "Since the terms in di,1(t) are all bounded, so it satisﬁes di,1(t) ≤ ¯di,1 and ¯di,1 is a constant. According to Assumption 1, Ai,1(t) can be made to be a positive deﬁnite matrix by designing parameters βi,1, γi,c1 and γi,a1 to satisfy the following conditions. βi,1 > 5 4, γi,a1 > γ2 i,c1 + ξi,1 16 ∥θ∗ i,1∥2, γi,c1 > 1 16λmax",
+        "highlightAnchors": [
+          "are all bounded, so it",
+          "can be made to be a positive",
+          "to satisfy the following conditions"
+        ],
+        "highlightKeywords": [
+          "all bounded",
+          "positive deﬁnite matrix",
+          "satisfy the following conditions"
+        ],
+        "image": "evidence/P28/P28-Q14.webp",
+        "fullPageImage": "pages/P28/p10.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P28-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "完成附录 A 稳定性证明的第一阶段，即式 A.1 至式 A.15 的完整推导：构造复合李雅普诺夫候选函数 $L_i(t) = L_{i,1}(t) + L_{i,2}(t)$，求取 $\\dot{L}_{i,1}(t)$ 并代入最优虚拟控制器式 13 与更新律式 16 至式 17，严格验证权值误差恒等式 A.7 与式 A.8，运用杨氏不等式 A.10 至式 A.12 推出式 A.13，并从理想 HJB 方程式 11 推导出关键替换恒等式 A.14 以得到式 A.15。",
+      "answer": "构造 $L_{i,k}(t) = \\frac{1}{2}z_{i,k}^2 + \\frac{1}{2}\\tilde{\\theta}_{i,ak}^T\\tilde{\\theta}_{i,ak} + \\frac{1}{2}\\tilde{\\theta}_{i,ck}^T\\tilde{\\theta}_{i,ck}$ 并记 $L_i = L_{i,1} + L_{i,2}$。利用 $\\dot{z}_{i,1} = z_{i,2} + \\hat{\\alpha}_i - \\dot{y}_{i,r}$、权值误差恒等式 A.7 至式 A.8 以及杨氏不等式 A.10 至式 A.12，可得 $\\dot{L}_{i,1}$ 中跟踪误差项合并为 $-(\\beta_{i,1} - \\frac{5}{4})z_{i,1}^2 + \\frac{1}{2}z_{i,2}^2$。再由理想 HJB 方程式 11 与 $\\omega_{i,1}$ 定义导出恒等式 A.14，即 $-(\\beta_{i,1}^2 - 1)z_{i,1}^2 - 2\\beta_{i,1}z_{i,1}\\dot{y}_{i,r} = -\\omega_{i,1}^T\\theta_{i,1}^* - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^* + \\frac{1}{4}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^* - \\epsilon_{i,1}(t)$，代入式 A.13 后评判残差项转化为只含权值误差 $\\tilde{\\theta}_{i,c1}$ 与 $\\hat{\\theta}_{i,a1}, \\theta_{i,1}^*$ 的二次结构式 A.15。",
+      "explanation": "第一步，构造李雅普诺夫候选函数并定义估计误差。如式 A.1 至式 A.3 所示，对第 $i$ 个关节子系统构造复合李雅普诺夫候选函数：\n$$L_i(t) = L_{i,1}(t) + L_{i,2}(t)$$\n$$L_{i,1}(t) = \\frac{1}{2}z_{i,1}^2(t) + \\frac{1}{2}\\tilde{\\theta}_{i,a1}^T(t)\\tilde{\\theta}_{i,a1}(t) + \\frac{1}{2}\\tilde{\\theta}_{i,c1}^T(t)\\tilde{\\theta}_{i,c1}(t)$$\n$$L_{i,2}(t) = \\frac{1}{2}z_{i,2}^2(t) + \\frac{1}{2}\\tilde{\\theta}_{i,a2}^T(t)\\tilde{\\theta}_{i,a2}(t) + \\frac{1}{2}\\tilde{\\theta}_{i,c2}^T(t)\\tilde{\\theta}_{i,c2}(t)$$\n其中执行与评判权值估计误差定义为 $\\tilde{\\theta}_{i,aj}(t) = \\hat{\\theta}_{i,aj}(t) - \\theta_{i,j}^*$， $\\tilde{\\theta}_{i,cj}(t) = \\hat{\\theta}_{i,cj}(t) - \\theta_{i,j}^*$，$j = 1, 2$。因理想权值 $\\theta_{i,j}^*$ 为常向量，故 $\\dot{\\tilde{\\theta}}_{i,aj} = \\dot{\\hat{\\theta}}_{i,aj}$，$\\dot{\\tilde{\\theta}}_{i,cj} = \\dot{\\hat{\\theta}}_{i,cj}$。\n\n第二步，计算 $\\dot{L}_{i,1}(t)$ 并代入虚拟控制器与更新律。由 $z_{i,2} = x_{i,2} - \\hat{\\alpha}_i(z_{i,1})$ 代入式 5 得式 A.4：$\\dot{z}_{i,1}(t) = z_{i,2}(t) + \\hat{\\alpha}_i(z_{i,1}) - \\dot{y}_{i,r}(t)$。对 $L_{i,1}(t)$ 求时间导数并代入式 16、式 17 与式 13，即得式 A.5 与式 A.6：\n$$\\begin{aligned} \\dot{L}_{i,1}(t) &= z_{i,1}z_{i,2} - \\beta_{i,1}z_{i,1}^2 - \\frac{1}{2}z_{i,1}\\hat{\\theta}_{i,a1}^T\\rho_{i,1} + \\frac{1}{2}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}z_{i,1} - \\gamma_{i,a1}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1} \\\\ &\\quad + \\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}\\omega_{i,1}^T\\hat{\\theta}_{i,c1} - z_{i,1}\\dot{y}_{i,r} \\\\ &\\quad - \\frac{\\gamma_{i,c1}}{\\|\\omega_{i,1}\\|^2 + 1}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\left(\\omega_{i,1}^T\\hat{\\theta}_{i,c1} - (\\beta_{i,1}^2 - 1)z_{i,1}^2 - 2\\beta_{i,1}z_{i,1}\\dot{y}_{i,r} + \\frac{1}{4}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}\\right) \\end{aligned}$$\n\n第三步，证明权值误差恒等式 A.7 与式 A.8。\n- 对式 A.7：由 $\\tilde{\\theta}_{i,a1} - \\hat{\\theta}_{i,a1} = -\\theta_{i,1}^*$，立得：\n$$\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}z_{i,1} - z_{i,1}\\hat{\\theta}_{i,a1}^T\\rho_{i,1} = -z_{i,1}\\theta_{i,1}^{*T}\\rho_{i,1}$$\n乘以系数 $\\frac{1}{2}$ 即把式 A.6 中 $-\\frac{1}{2}z_{i,1}\\hat{\\theta}_{i,a1}^T\\rho_{i,1} + \\frac{1}{2}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}z_{i,1}$ 化简为 $-\\frac{1}{2}z_{i,1}\\theta_{i,1}^{*T}\\rho_{i,1}$。\n- 对式 A.8：记标量 $a = \\tilde{\\theta}_{i,a1}^T\\rho_{i,1}$，$b = \\hat{\\theta}_{i,a1}^T\\rho_{i,1}$，则 $b - a = \\theta_{i,1}^{*T}\\rho_{i,1}$。利用标量恒等式 $2ab = a^2 + b^2 - (b - a)^2$，两端同乘 $\\frac{\\gamma_{i,a1}}{2}$ 即得式 A.8：\n$$\\gamma_{i,a1}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1} = \\frac{\\gamma_{i,a1}}{2}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\tilde{\\theta}_{i,a1} + \\frac{\\gamma_{i,a1}}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1} - \\frac{\\gamma_{i,a1}}{2}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^*$$\n将式 A.7 与式 A.8 代入式 A.6 即得式 A.9。\n\n第四步，应用杨氏不等式 A.10 至式 A.12 导出式 A.13。对三个不定号交叉项分别使用杨氏不等式：\n$$z_{i,1}z_{i,2} \\le \\frac{1}{2}z_{i,1}^2 + \\frac{1}{2}z_{i,2}^2, \\quad -z_{i,1}\\dot{y}_{i,r} \\le \\frac{1}{2}z_{i,1}^2 + \\frac{1}{2}\\dot{y}_{i,r}^2$$\n$$-\\frac{1}{2}z_{i,1}\\theta_{i,1}^{*T}\\rho_{i,1} \\le \\frac{1}{4}z_{i,1}^2 + \\frac{1}{4}(\\theta_{i,1}^{*T}\\rho_{i,1})^2 \\le \\frac{1}{4}z_{i,1}^2 + \\frac{1}{2}(\\theta_{i,1}^{*T}\\rho_{i,1})^2$$\n汇总 $z_{i,1}^2$ 的全部系数：$-\\beta_{i,1} + \\frac{1}{2} + \\frac{1}{2} + \\frac{1}{4} = -\\left(\\beta_{i,1} - \\frac{5}{4}\\right)$；汇总 $(\\theta_{i,1}^{*T}\\rho_{i,1})^2$ 的系数：$\\frac{\\gamma_{i,a1}}{2} + \\frac{1}{2} = \\frac{\\gamma_{i,a1} + 1}{2}$。代入式 A.9 立即得到式 A.13：\n$$\\begin{aligned} \\dot{L}_{i,1}(t) &\\le \\frac{1}{2}z_{i,2}^2 - \\left(\\beta_{i,1} - \\frac{5}{4}\\right)z_{i,1}^2 - \\frac{\\gamma_{i,a1}}{2}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\tilde{\\theta}_{i,a1} - \\frac{\\gamma_{i,a1}}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1} \\\\ &\\quad + \\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}\\omega_{i,1}^T\\hat{\\theta}_{i,c1} + \\frac{1}{2}\\dot{y}_{i,r}^2 + \\frac{\\gamma_{i,a1} + 1}{2}(\\theta_{i,1}^{*T}\\rho_{i,1})^2 \\\\ &\\quad - \\frac{\\gamma_{i,c1}}{\\|\\omega_{i,1}\\|^2 + 1}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\left(\\omega_{i,1}^T\\hat{\\theta}_{i,c1} - (\\beta_{i,1}^2 - 1)z_{i,1}^2 - 2\\beta_{i,1}z_{i,1}\\dot{y}_{i,r} + \\frac{1}{4}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}\\right) \\end{aligned}$$\n\n第五步，由理想 HJB 方程式 11 推导关键替换恒等式 A.14 并得出式 A.15。由式 11 移项得：\n$$-(\\beta_{i,1}^2 - 1)z_{i,1}^2 - 2\\beta_{i,1}z_{i,1}\\dot{y}_{i,r} = -\\theta_{i,1}^{*T}\\rho_{i,1}(-\\dot{y}_{i,r} - \\beta_{i,1}z_{i,1}) + \\frac{1}{4}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^* - \\epsilon_{i,1}(t)$$\n另一方面，由回归向量定义 $\\omega_{i,1} = \\rho_{i,1}(-\\beta_{i,1}z_{i,1} - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1} - \\dot{y}_{i,r})$，两端右乘 $\\theta_{i,1}^*$ 得：\n$$\\omega_{i,1}^T\\theta_{i,1}^* = \\theta_{i,1}^{*T}\\rho_{i,1}(-\\dot{y}_{i,r} - \\beta_{i,1}z_{i,1}) - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^*$$\n移项得到 $-\\theta_{i,1}^{*T}\\rho_{i,1}(-\\dot{y}_{i,r} - \\beta_{i,1}z_{i,1}) = -\\omega_{i,1}^T\\theta_{i,1}^* - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^*$，代入上一式即严格证得式 A.14：\n$$-(\\beta_{i,1}^2 - 1)z_{i,1}^2 - 2\\beta_{i,1}z_{i,1}\\dot{y}_{i,r} = -\\omega_{i,1}^T\\theta_{i,1}^* - \\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^* + \\frac{1}{4}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^* - \\epsilon_{i,1}(t)$$\n将式 A.14 代入式 A.13 的评判括号内，注意到 $\\omega_{i,1}^T\\hat{\\theta}_{i,c1} - \\omega_{i,1}^T\\theta_{i,1}^* = \\omega_{i,1}^T\\tilde{\\theta}_{i,c1}$，即成功消去所有显式状态平方项 $z_{i,1}^2$ 与参考速度项 $\\dot{y}_{i,r}$ 并生成评判负定主项 $-\\frac{\\gamma_{i,c1}}{\\|\\omega_{i,1}\\|^2+1}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\omega_{i,1}^T\\tilde{\\theta}_{i,c1}$，由此得到式 A.15。",
+      "keyTakeaway": "式 A.14 借助理想 HJB 方程式 11 把评判残差括号内的状态项整体转化为 $-\\omega_{i,1}^T\\theta_{i,1}^*$ 与权值二次差，从而生成评判误差负定主项 $\\omega_{i,1}^T\\tilde{\\theta}_{i,c1}$。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Appendix A · Lyapunov Candidate & Derivative Setup (A.1)–(A.4)",
+        "verbatimQuote": "Consider the following Lyapunov function candidate Li(t) = Li,1(t) + Li,2(t), (A.1) Deﬁne Li,1, Li,2 as follows Li,1(t) = 1 2z2 i,1(t) + 1 2 ˜θT i,a1(t)˜θi,a1(t) + 1 2 ˜θT i,c1(t)˜θi,c1(t), (A.2) Li,2(t) = 1 2z2 i,2(t) + 1 2 ˜θT i,a2(t)˜θi,a2(t) + 1 2 ˜θT i,c2(t)˜θi,c2(t), (A.3) where ˜θi,a1(t) = ˆθi,a1(t) −θ∗ i,1, ˜θi,c1(t) = ˆθi,c1(t) −θ∗ i,1, ˜θi,a2(t) = ˆθi,a2(t) −θ∗ i,2, ˜θi,c2(t) = ˆθi,c2(t) −θ∗ i,2 are the estimation errors of actor and critic NN.",
+        "highlightAnchors": [
+          "Consider the following Lyapunov function candidate",
+          "are the estimation errors of actor and critic"
+        ],
+        "highlightKeywords": [
+          "Lyapunov function candidate",
+          "estimation errors of actor and critic NN"
+        ],
+        "image": "evidence/P28/P28-Q15.webp",
+        "fullPageImage": "pages/P28/p08.webp",
+        "highlightLines": 31
+      }
+    },
+    {
+      "id": "P28-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "完成附录 A 稳定性证明的第二阶段，即式 A.16 至式 A.25 的完整数学证明：从式 A.15 出发，验证二次权值重组恒等式 A.16，利用杨氏不等式 A.17 处理 HJB 残差 $\\epsilon_{i,1}(t)$，严格执行执行-评判三次项消元恒等式 A.19，运用杨氏与柯西不等式 A.21 至式 A.22 构造分块对角矩阵 $A_{i,1}(t)$ 与扰动上界 $d_{i,1}(t)$ 得到式 A.23，并说明参数条件式 A.24 如何确保 $A_{i,1}(t)$ 正定并导出最终单步不等式 A.25。",
+      "answer": "利用 $\\tilde{\\theta}_{i,a1} = \\hat{\\theta}_{i,a1} - \\theta_{i,1}^*$ 将评判括号内二次项重组为 $\\frac{1}{4}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1} - \\frac{1}{4}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\tilde{\\theta}_{i,a1}$，并对 $\\epsilon_{i,1}$ 交叉项用杨氏不等式使评判阻尼系数由 $\\gamma_{i,c1}$ 变为 $\\frac{\\gamma_{i,c1}}{2}$。随后执行更新律第三项与评判展开产生的三次耦合项通过 $\\hat{\\theta}_{i,c1} - \\tilde{\\theta}_{i,c1} = \\theta_{i,1}^*$ 精确合并为仅含 $\\theta_{i,1}^*$ 的二次交叉项式 A.19。再用杨氏与柯西不等式 A.21 至式 A.22 拆分两个剩余交叉项，整理为 $\\dot{L}_{i,1} \\le -\\Psi_{i,1}^T A_{i,1}(t) \\Psi_{i,1} + d_{i,1}(t) + \\frac{1}{2}z_{i,2}^2 - (\\frac{\\gamma_{i,a1}}{2} - \\frac{\\gamma_{i,c1}^2}{2})\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$。当满足参数条件式 A.24 并结合持续激励界 $\\xi_{i,1}$ 时，$A_{i,1}(t) > 0$ 且末尾附加项非正，故有 $\\dot{L}_{i,1} \\le -a_{i,1}\\|\\Psi_{i,1}(t)\\|^2 + \\bar{d}_{i,1} + \\frac{1}{2}z_{i,2}^2(t)$。",
+      "explanation": "第一步，验证二次权值重组恒等式 A.16。记标量 $b = \\hat{\\theta}_{i,a1}^T\\rho_{i,1}$、$c = \\theta_{i,1}^{*T}\\rho_{i,1}$，则误差标量为 $b - c = \\tilde{\\theta}_{i,a1}^T\\rho_{i,1}$。式 A.15 评判括号内的三项二次组合可化为完全平方再按差式展开：\n$$-\\frac{1}{2}bc + \\frac{1}{4}c^2 + \\frac{1}{4}b^2 = \\frac{1}{4}(b - c)^2 = \\frac{1}{4}(b - c)b - \\frac{1}{4}c(b - c)$$\n代回向量内积即严格证得式 A.16：\n$$-\\frac{1}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^* + \\frac{1}{4}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^* + \\frac{1}{4}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1} = \\frac{1}{4}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1} - \\frac{1}{4}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\tilde{\\theta}_{i,a1}$$\n\n第二步，利用杨氏不等式 A.17 处理 HJB 逼近残差项。式 A.15 展开评判项中的 $-\\epsilon_{i,1}(t)$ 后出现正号交叉项 $\\frac{\\gamma_{i,c1}}{\\|\\omega_{i,1}\\|^2 + 1}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\epsilon_{i,1}(t)$，对其应用杨氏不等式 $uv \\le \\frac{1}{2}u^2 + \\frac{1}{2}v^2$ 得式 A.17：\n$$\\frac{\\gamma_{i,c1}}{\\|\\omega_{i,1}\\|^2 + 1}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\epsilon_{i,1}(t) \\le \\frac{\\gamma_{i,c1}}{2(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\omega_{i,1}^T\\tilde{\\theta}_{i,c1} + \\frac{\\gamma_{i,c1}}{2(\\|\\omega_{i,1}\\|^2 + 1)}\\epsilon_{i,1}^2(t)$$\n将该项与原有主负项 $-\\frac{\\gamma_{i,c1}}{\\|\\omega_{i,1}\\|^2 + 1}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\omega_{i,1}^T\\tilde{\\theta}_{i,c1}$ 合并，评判阻尼系数折半为 $-\\frac{\\gamma_{i,c1}}{2(\\|\\omega_{i,1}\\|^2 + 1)}$，同时式 A.16 乘入评判外因子后产生两项交叉项，由此得到式 A.18。\n\n第三步，严格证明执行-评判三次项消元恒等式 A.19 并得到式 A.20。抽取式 A.18 中两个三次耦合项：前者来自执行更新律式 17 的第三项，后者来自式 A.16 第一项与评判因子相乘：\n$$\\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}\\omega_{i,1}^T\\hat{\\theta}_{i,c1} - \\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$$\n注意到 $\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$、$\\omega_{i,1}^T\\hat{\\theta}_{i,c1}$ 与 $\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}$ 均为标量，可任意交换乘法次序，提取公因式并利用 $\\hat{\\theta}_{i,c1} - \\tilde{\\theta}_{i,c1} = \\theta_{i,1}^*$ 即得式 A.19：\n$$\\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}(\\hat{\\theta}_{i,c1} - \\tilde{\\theta}_{i,c1})^T\\omega_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1} = \\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\theta_{i,1}^{*T}\\omega_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$$\n代回式 A.18 即得式 A.20，其中高次未知误差耦合已完全消除。\n\n第四步，运用杨氏与柯西不等式 A.21 至式 A.22 分离变量并整理为式 A.23。记标量 $A_1 = \\frac{1}{4}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\theta_{i,1}^{*T}\\omega_{i,1}$、$B_1 = \\frac{\\gamma_{i,c1}}{\\|\\omega_{i,1}\\|^2+1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$，由 $A_1 B_1 \\le \\frac{1}{2}A_1^2 + \\frac{1}{2}B_1^2$ 及 $(\\|\\omega_{i,1}\\|^2+1)^{-2} \\le 1$，得式 A.21：\n$$\\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\theta_{i,1}^{*T}\\omega_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1} \\le \\frac{1}{32}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\theta_{i,1}^{*T}\\omega_{i,1}\\omega_{i,1}^T\\theta_{i,1}^*\\rho_{i,1}^T\\tilde{\\theta}_{i,a1} + \\frac{\\gamma_{i,c1}^2}{2}\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$$\n同理，对式 A.20 中另一交叉项，记 $A_2 = \\frac{\\gamma_{i,c1}}{\\sqrt{\\|\\omega_{i,1}\\|^2+1}}\\rho_{i,1}^T\\tilde{\\theta}_{i,a1}$、$B_2 = \\frac{1}{4\\sqrt{\\|\\omega_{i,1}\\|^2+1}}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\theta_{i,1}^{*T}\\rho_{i,1}$，由 $A_2 B_2 \\le \\frac{1}{2}A_2^2 + \\frac{1}{2}B_2^2$ 及 $(\\|\\omega_{i,1}\\|^2+1)^{-1} \\le 1$，得式 A.22：\n$$\\frac{\\gamma_{i,c1}}{4(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\tilde{\\theta}_{i,a1} \\le \\frac{\\gamma_{i,c1}^2}{2}\\tilde{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\tilde{\\theta}_{i,a1} + \\frac{1}{32(\\|\\omega_{i,1}\\|^2 + 1)}\\tilde{\\theta}_{i,c1}^T\\omega_{i,1}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^*\\omega_{i,1}^T\\tilde{\\theta}_{i,c1}$$\n将式 A.21 与式 A.22 代入式 A.20 并定义增广误差向量 $\\Psi_{i,1}(t) = [z_{i,1}(t), \\tilde{\\theta}_{i,a1}^T(t), \\tilde{\\theta}_{i,c1}^T(t)]^T$，即得式 A.23：\n$$\\dot{L}_{i,1}(t) \\le -\\Psi_{i,1}^T(t)A_{i,1}(t)\\Psi_{i,1}(t) + d_{i,1}(t) + \\frac{1}{2}z_{i,2}^2(t) - \\left(\\frac{\\gamma_{i,a1}}{2} - \\frac{\\gamma_{i,c1}^2}{2}\\right)\\hat{\\theta}_{i,a1}^T\\rho_{i,1}\\rho_{i,1}^T\\hat{\\theta}_{i,a1}$$\n其中 $d_{i,1}(t) = \\frac{1}{2}\\dot{y}_{i,r}^2 + \\frac{\\gamma_{i,c1}}{2(\\|\\omega_{i,1}\\|^2+1)}\\epsilon_{i,1}^2 + \\frac{\\gamma_{i,a1}+1}{2}(\\theta_{i,1}^{*T}\\rho_{i,1})^2 \\le \\bar{d}_{i,1}$，分块对角矩阵为：\n$$A_{i,1}(t) = \\operatorname{diag}\\left(\\beta_{i,1} - \\frac{5}{4},\\; \\left(\\frac{\\gamma_{i,a1}}{2} - \\frac{\\gamma_{i,c1}^2}{2} - \\frac{1}{32}\\theta_{i,1}^{*T}\\omega_{i,1}\\omega_{i,1}^T\\theta_{i,1}^*\\right)\\rho_{i,1}\\rho_{i,1}^T,\\; \\left(\\frac{\\gamma_{i,c1}}{2} - \\frac{1}{32}\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^*\\right)\\frac{\\omega_{i,1}\\omega_{i,1}^T}{\\|\\omega_{i,1}\\|^2 + 1}\\right)$$\n\n第五步，检验正定条件式 A.24 并得到式 A.25。依据持续激励条件式 18 有 $\\omega_{i,1}\\omega_{i,1}^T \\le \\xi_{i,1} I_{p_i}$，从而 $\\theta_{i,1}^{*T}\\omega_{i,1}\\omega_{i,1}^T\\theta_{i,1}^* \\le \\xi_{i,1}\\|\\theta_{i,1}^*\\|^2$。因此当参数满足式 A.24：\n$$\\beta_{i,1} > \\frac{5}{4}, \\quad \\gamma_{i,a1} > \\gamma_{i,c1}^2 + \\frac{\\xi_{i,1}}{16}\\|\\theta_{i,1}^*\\|^2, \\quad \\gamma_{i,c1} > \\frac{1}{16}\\lambda_{\\max}(\\theta_{i,1}^{*T}\\rho_{i,1}\\rho_{i,1}^T\\theta_{i,1}^*)$$\n时，第一对角元严格大于 $0$，第二对角块系数满足 $\\frac{\\gamma_{i,a1}}{2} - \\frac{\\gamma_{i,c1}^2}{2} - \\frac{\\xi_{i,1}}{32}\\|\\theta_{i,1}^*\\|^2 > 0$ 且同时保证 $\\frac{\\gamma_{i,a1}}{2} - \\frac{\\gamma_{i,c1}^2}{2} > 0$ 从而式 A.23 末尾附加项非正可舍弃，第三对角块系数严格大于 $0$，因此 $A_{i,1}(t)$ 正定。记 $a_{i,1} = \\inf_{t \\ge 0}\\{\\lambda_{\\min}(A_{i,1}(t))\\} > 0$，立得式 A.25：\n$$\\dot{L}_{i,1}(t) \\le -a_{i,1}\\|\\Psi_{i,1}(t)\\|^2 + \\bar{d}_{i,1} + \\frac{1}{2}z_{i,2}^2(t)$$",
+      "keyTakeaway": "式 A.16 至式 A.25 通过二次重组、三次项精准消元以及杨氏-柯西拆分，把全部评判与执行权值误差收敛为分块对角二次型 $-\\Psi_{i,1}^T A_{i,1}\\Psi_{i,1}$，仅保留待第二步吸收的交叉项 $+\\frac{1}{2}z_{i,2}^2$。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Appendix A · Young & Cauchy Inequality Splitting (A.21)",
+        "verbatimQuote": "Applying Young ’s and Cauchy inequality, there are following results: γi,c1 4(∥ωi,1(t)∥2 + 1) ˜θT i,a1(t)ρi,1(zi,1)θ∗T i,1ωi,1(t)ρT i,1(zi,1)ˆθi,a1(t) ≤1 32 ˜θT i,a1(t)ρi,1(zi,1)θ∗T i,1ωi,1(t)ωT i,1(t)θ∗ i,1 × ρT i,1(zi,1)˜θi,a1 + γ2 i,c1 2 ˆθT i,a1(t)ρi,1(zi,1) × ρT i,1(zi,1)ˆθi,a1(t), (A.21)",
+        "highlightAnchors": [
+          "Applying Young ’s and Cauchy inequality",
+          "there are following results"
+        ],
+        "highlightKeywords": [
+          "Young ’s and Cauchy inequality",
+          "(A.21)"
+        ],
+        "image": "evidence/P28/P28-Q16.webp",
+        "fullPageImage": "pages/P28/p09.webp",
+        "highlightLines": 2
+      }
+    },
+    {
+      "id": "P28-Q17",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "完成附录 A 稳定性证明的第三阶段即式 A.26 至式 A.31 并严格证明引理 1：写出第二步李雅普诺夫导数 $\\dot{L}_{i,2}(t)$ 并与式 A.25 合并推导出整体导数不等式 A.27，详细给出分块矩阵 $A_{i,2}(t)$、有界项 $d_{i,2}(t)$ 与正定参数条件式 A.28，阐明从式 A.29 过渡到微分不等式 $\\dot{L}_i(t) \\le -a_i L_i(t) + \\bar{d}_i$ 式 A.30 的缩放关系，证明引理 1 并将其应用于式 A.30 导出式 A.31，最终给出全部跟踪误差与权值误差的显式最终有界半径以确立 SGUUB 稳定性。",
+      "answer": "联合 $\\dot{L}_{i,1}$ 与 $\\dot{L}_{i,2}$，在满足参数条件式 A.28 后矩阵 $A_{i,2}(t)$ 正定且附加非正项可舍去，得到 $\\dot{L}_i(t) \\le \\sum_{k=1}^2 (-a_{i,k}\\|\\Psi_{i,k}(t)\\|^2 + \\bar{d}_{i,k})$。由 $L_i(t) = \\frac{1}{2}(\\|\\Psi_{i,1}(t)\\|^2 + \\|\\Psi_{i,2}(t)\\|^2)$ 与 $a_i = \\min\\{a_{i,1}, a_{i,2}\\} > 0$，得 $-\\sum_{k=1}^2 a_{i,k}\\|\\Psi_{i,k}\\|^2 \\le -2a_i L_i \\le -a_i L_i$，从而建立式 A.30：$\\dot{L}_i(t) \\le -a_i L_i(t) + \\bar{d}_i$，其中 $\\bar{d}_i = \\bar{d}_{i,1} + \\bar{d}_{i,2}$。利用积分因子 $e^{mt}$ 证明引理 1 并代入式 A.30，得式 A.31：$L_i(t) \\le e^{-a_i t}L_i(0) + \\frac{\\bar{d}_i}{a_i}(1 - e^{-a_i t})$。由此各误差分量满足 $|z_{i,j}(t)|, \\|\\tilde{\\theta}_{i,aj}(t)\\|, \\|\\tilde{\\theta}_{i,cj}(t)\\| \\le \\sqrt{2L_i(t)}$，最终收敛至半径 $\\sqrt{2\\bar{d}_i / a_i}$ 的紧集内，证明全部信号半全局一致最终有界。",
+      "explanation": "第一步，写出第二步李雅普诺夫导数 $\\dot{L}_{i,2}(t)$ 并与第一步合并得到式 A.27。对 $L_{i,2}(t) = \\frac{1}{2}z_{i,2}^2 + \\frac{1}{2}\\tilde{\\theta}_{i,a2}^T\\tilde{\\theta}_{i,a2} + \\frac{1}{2}\\tilde{\\theta}_{i,c2}^T\\tilde{\\theta}_{i,c2}$ 求时间导数，代入第二步误差动态式 19、评判更新律式 30 与执行更新律式 31，即得式 A.26：\n$$\\begin{aligned} \\dot{L}_{i,2}(t) &= z_{i,2}\\left(p_i(x) + \\vartheta_i(x)\\hat{u}_i - \\dot{\\hat{\\alpha}}_{i,1}\\right) + \\tilde{\\theta}_{i,a2}^T\\Big(\\frac{1}{2}\\vartheta_i^2(x)\\rho_{i,2}z_{i,2} - \\gamma_{i,a2}\\vartheta_i^2(x)\\rho_{i,2}\\rho_{i,2}^T\\hat{\\theta}_{i,a2} \\\\ &\\quad + \\frac{\\gamma_{i,c2}}{4(\\|\\omega_{i,2}\\|^2 + 1)}\\vartheta_i^2(x)\\rho_{i,2}\\rho_{i,2}^T\\hat{\\theta}_{i,a2}\\omega_{i,2}^T\\hat{\\theta}_{i,c2}\\Big) - \\frac{\\gamma_{i,c2}}{\\|\\omega_{i,2}\\|^2 + 1}\\tilde{\\theta}_{i,c2}^T\\omega_{i,2}e_{i,2}(t) \\end{aligned}$$\n代入实际控制器 $\\hat{u}_i = -\\beta_{i,2}\\vartheta_i(x)z_{i,2} - \\frac{1}{2}\\vartheta_i(x)\\hat{\\theta}_{i,a2}^T\\rho_{i,2}$，可见 $\\vartheta_i(x)\\hat{u}_i$ 中的 $-\\frac{1}{2}\\vartheta_i^2(x)z_{i,2}\\hat{\\theta}_{i,a2}^T\\rho_{i,2}$ 与执行更新律第一项 $+\\frac{1}{2}\\vartheta_i^2(x)\\tilde{\\theta}_{i,a2}^T\\rho_{i,2}z_{i,2}$ 再次按与式 A.7 同构的方式合并为 $-\\frac{1}{2}\\vartheta_i^2(x)z_{i,2}\\theta_{i,2}^{*T}\\rho_{i,2}$。仿照式 A.8 至式 A.23 的全部同构步骤，利用第二步理想 HJB 式 26 进行替换、利用 $\\hat{\\theta}_{i,c2} - \\tilde{\\theta}_{i,c2} = \\theta_{i,2}^*$ 抵消三次耦合项，并与第一步导数式 A.25 相加以将交叉项 $+\\frac{1}{2}z_{i,2}^2(t)$ 并入第二步误差二次型，论文得到式 A.27：\n$$\\dot{L}_i(t) \\le -a_{i,1}\\|\\Psi_{i,1}(t)\\|^2 + \\bar{d}_{i,1} - \\Psi_{i,2}^T(t)A_{i,2}(t)\\Psi_{i,2}(t) + d_{i,2}(t) - \\left(\\frac{\\gamma_{i,a2}}{2} - \\frac{\\gamma_{i,c2}^2}{2}\\right)\\vartheta_i^2(x)\\hat{\\theta}_{i,a2}^T\\rho_{i,2}\\rho_{i,2}^T\\hat{\\theta}_{i,a2}$$\n其中增广向量 $\\Psi_{i,2}(t) = [z_{i,2}(t), \\tilde{\\theta}_{i,a2}^T(t), \\tilde{\\theta}_{i,c2}^T(t)]^T$，有界扰动项与分块对角矩阵分别如论文第 10 页所示：\n$$d_{i,2}(t) = \\frac{1}{2}p_i^2(x) + \\frac{1}{2}\\dot{\\hat{\\alpha}}_{i,1}^2(z_{i,1}) + \\frac{\\gamma_{i,a2}+1}{2}\\vartheta_i^2(x)(\\theta_{i,2}^{*T}\\rho_{i,2})^2 + \\frac{\\gamma_{i,c2}}{2(\\|\\omega_{i,2}\\|^2+1)}\\epsilon_{i,2}^2(t) \\le \\bar{d}_{i,2}$$\n$$A_{i,2}(t) = \\operatorname{diag}\\left(\\left(\\beta_{i,2} - \\frac{1}{4}\\right)\\vartheta_i^2(x) - \\frac{1}{2},\\; \\left(\\frac{\\gamma_{i,a2}}{2} - \\frac{\\gamma_{i,c2}^2}{2} - \\frac{\\theta_{i,2}^{*T}\\omega_{i,2}\\omega_{i,2}^T\\theta_{i,2}^*}{32}\\right)\\vartheta_i^2(x)\\rho_{i,2}\\rho_{i,2}^T,\\; \\left(\\frac{\\gamma_{i,c2}}{2} - \\frac{\\theta_{i,2}^{*T}\\rho_{i,2}\\rho_{i,2}^T\\theta_{i,2}^*}{32}\\vartheta_i^2(x)\\right)\\frac{\\omega_{i,2}\\omega_{i,2}^T}{\\|\\omega_{i,2}\\|^2+1}\\right)$$\n\n第二步，验证参数条件式 A.28 并建立整体微分不等式 A.29 至式 A.30。论文第 10 页式 A.28 选取设计参数满足：\n$$\\beta_{i,2} > \\frac{1}{\\vartheta_i^2(x)} + \\frac{1}{4}, \\quad \\gamma_{i,a2} > \\gamma_{i,c2}^2 + \\frac{\\xi_{i,2}}{16}\\|\\theta_{i,2}^*\\|^2, \\quad \\gamma_{i,c2} > \\frac{\\lambda_{\\max}(\\rho_{i,2}(z_{i,2})\\rho_{i,2}^T(z_{i,2}))}{16}\\vartheta_i^2(x)\\|\\theta_{i,2}^*\\|^2$$\n结合持续激励上界 $\\omega_{i,2}\\omega_{i,2}^T \\le \\xi_{i,2}I_{p_i}$ 及 $\\theta_{i,2}^{*T}\\rho_{i,2}\\rho_{i,2}^T\\theta_{i,2}^* \\le \\lambda_{\\max}(\\rho_{i,2}\\rho_{i,2}^T)\\|\\theta_{i,2}^*\\|^2$，上述条件确保 $A_{i,2}(t)$ 的三个对角块全部严格正定，并且满足 $\\frac{\\gamma_{i,a2}}{2} - \\frac{\\gamma_{i,c2}^2}{2} > 0$，从而式 A.27 末尾非正项可直接舍去。令 $a_{i,2} = \\inf_{t \\ge 0}\\{\\lambda_{\\min}(A_{i,2}(t))\\} > 0$，式 A.27 化为式 A.29：\n$$\\dot{L}_i(t) \\le \\sum_{k=1}^{2}\\left(-a_{i,k}\\|\\Psi_{i,k}(t)\\|^2 + \\bar{d}_{i,k}\\right)$$\n由于 $L_i(t) = L_{i,1}(t) + L_{i,2}(t) = \\frac{1}{2}(\\|\\Psi_{i,1}(t)\\|^2 + \\|\\Psi_{i,2}(t)\\|^2)$，即 $\\|\\Psi_{i,1}\\|^2 + \\|\\Psi_{i,2}\\|^2 = 2L_i(t)$。令 $a_i = \\min\\{a_{i,1}, a_{i,2}\\} > 0$ 且 $\\bar{d}_i = \\bar{d}_{i,1} + \\bar{d}_{i,2} > 0$，因 $2a_i L_i(t) \\ge a_i L_i(t) \\ge 0$，可得式 A.30：\n$$\\dot{L}_i(t) \\le -2a_i L_i(t) + \\bar{d}_i \\le -a_i L_i(t) + \\bar{d}_i$$\n\n第三步，严格证明引理 1 并将其应用于式 A.30。对于连续正函数 $V(t)$ 满足 $\\dot{V}(t) \\le -m V(t) + n$ 且 $m, n > 0$，将不等式改写为 $\\dot{V}(t) + m V(t) \\le n$，两端同乘正的积分因子 $e^{mt}$：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(e^{mt}V(t)\\right) = e^{mt}(\\dot{V}(t) + mV(t)) \\le n e^{mt}$$\n在区间 $[0, t]$ 上对时间积分：\n$$e^{mt}V(t) - V(0) \\le n\\int_0^t e^{ms}\\,\\mathrm{d}s = \\frac{n}{m}(e^{mt} - 1)$$\n两端同乘 $e^{-mt}$ 即严格证得引理 1：\n$$V(t) \\le e^{-mt}V(0) + \\frac{n}{m}(1 - e^{-mt})$$\n将引理 1 应用于式 A.30，取 $V = L_i$、$m = a_i$、$n = \\bar{d}_i$，即得式 A.31：\n$$L_i(t) \\le e^{-a_i t}L_i(0) + \\frac{\\bar{d}_i}{a_i}(1 - e^{-a_i t})$$\n\n第四步，推导全部闭环误差的 SGUUB 结论。由式 A.31 可知，对所有 $t \\ge 0$ 均有 $L_i(t) \\le L_i(0) + \\frac{\\bar{d}_i}{a_i}$，且当 $t \\to \\infty$ 时 $\\limsup_{t \\to \\infty} L_i(t) \\le \\frac{\\bar{d}_i}{a_i}$。依据 $L_i(t)$ 的二次型定义式 A.1 至式 A.3，每一误差分量的模满足：\n$$|z_{i,j}(t)| \\le \\sqrt{2L_i(t)}, \\quad \\|\\tilde{\\theta}_{i,aj}(t)\\| \\le \\sqrt{2L_i(t)}, \\quad \\|\\tilde{\\theta}_{i,cj}(t)\\| \\le \\sqrt{2L_i(t)}, \\quad j = 1, 2$$\n因此对任意有界初始状态，对全部子系统 $i = 1, \\dots, n$，跟踪误差 $z_{i,1}, z_{i,2}$ 以及执行和评判权值估计误差 $\\tilde{\\theta}_{i,aj}, \\tilde{\\theta}_{i,cj}$ 均一致有界并最终收敛到以原点为中心、半径为 $\\sqrt{2\\bar{d}_i / a_i}$ 的紧集内，且通过增大参数 $\\beta_{i,1}, \\beta_{i,2}, \\gamma_{i,aj}, \\gamma_{i,cj}$ 提高 $a_i$ 可进一步缩小最终误差集半径，从而严格证明系统全部误差信号为半全局一致最终有界。",
+      "keyTakeaway": "合并两步李雅普诺夫导数并结合引理 1 积分因子证明，导出 $L_i(t) \\le e^{-a_i t}L_i(0) + \\frac{\\bar{d}_i}{a_i}(1-e^{-a_i t})$，由此得到所有跟踪误差与权值估计误差的显式最终有界半径 $\\sqrt{2\\bar{d}_i/a_i}$。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Appendix A · Step 2 Design Conditions (A.28)",
+        "verbatimQuote": "Since the terms in di,2(t) are all bounded, so it satisﬁes di,2(t) ≤ ¯di,2 and ¯di,2 is a positive constant. The parameters βi,2, γi,c2 and γi,a2 are selected to satisfy: βi,2 > 1 ϑ2 i (x) + 1 4, γi,a2 > γ2 i,c2 + ξi,2 16 ∥θ∗ i,2∥2, (A.28)",
+        "highlightAnchors": [
+          "is a positive constant",
+          "are selected to satisfy"
+        ],
+        "highlightKeywords": [
+          "all bounded",
+          "positive constant",
+          "(A.28)"
+        ],
+        "image": "evidence/P28/P28-Q17.webp",
+        "fullPageImage": "pages/P28/p10.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P28-Q18",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 IV-A 节与第 IV-B 节二自由度机械臂仿真实验的参数配置与突发干扰设置，下列哪一项与论文正文及表 I 完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "高斯基函数含 $6$ 个神经元，中心 $\\mu_i$ 在区间 $[-6, 6]$ 上均匀分布且宽度 $\\sigma_i = 1$；初始状态为 $x_1(0)=[0.2, 0.05]^T$、$x_2(0)=[0.2, -0.2]^T$；表 I 取 $\\beta_{i,1}=50$、$\\beta_{i,2}=30$、$y_{1,r}=\\sin(t)$、$y_{2,r}=\\sin(0.8t)$；突发干扰在 $15\\,\\mathrm{s} \\le t \\le 19\\,\\mathrm{s}$ 施加，形式为 $\\tau(t) = [8\\sin(2t), 7\\sin(2t)]^T$"
+        },
+        {
+          "key": "B",
+          "text": "高斯基函数含 $12$ 个神经元，中心在 $[-1, 1]$ 上均匀分布且宽度 $\\sigma_i = 0.5$；表 I 中两个关节的参考轨迹完全相同，均为 $y_{1,r} = y_{2,r} = \\cos(t)$"
+        },
+        {
+          "key": "C",
+          "text": "所有执行与评判神经网络权值的初值均必须设为负随机初值，且突发干扰 $\\tau(t)$ 从 $t = 0\\,\\mathrm{s}$ 起持续作用至仿真结束 $t = 40\\,\\mathrm{s}$"
+        },
+        {
+          "key": "D",
+          "text": "二自由度仿真中未采用虚拟控制器式 13，仅采用实际控制器式 28，并在表 I 中设定 $\\gamma_{i,c1} = 10 > \\gamma_{i,a1} = 0.5$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 5 页第 IV-A 节与表 I 明确给出二自由度机械臂的仿真配置：系统同时采用虚拟控制器式 13 与实际控制器式 28；径向基网络神经元数为 $6$，中心 $\\mu_i$ 在 $[-6, 6]$ 内均匀分布且宽度 $\\sigma_i = 1$，$i = 1, 2, \\dots, 6$；初始状态为 $x_1(0) = [0.2, 0.05]^T$、$x_2(0) = [0.2, -0.2]^T$；初始权值向量为 $\\hat{\\theta}_{i,a1}(0) = [0.6, \\dots, 0.6]^T$、$\\hat{\\theta}_{i,c1}(0) = [0.4, \\dots, 0.4]^T$、$\\hat{\\theta}_{i,a2}(0) = [0.5, \\dots, 0.5]^T$、$\\hat{\\theta}_{i,c2}(0) = [0.2, \\dots, 0.2]^T \\in \\mathbb{R}^{6\\times 1}$；表 I 中两关节均设 $\\beta_{i,1} = 50$、$\\beta_{i,2} = 30$、$\\gamma_{i,a1} = 10$、$\\gamma_{i,c1} = 0.5$、$\\gamma_{i,a2} = 5$、$\\gamma_{i,c2} = 0.02$，参考信号分别为 $y_{1,r} = \\sin(t)$ 与 $y_{2,r} = \\sin(0.8t)$。第 6 页第 IV-B 节将突发外部干扰设为 $\\tau(t) = [8\\sin(2t), 7\\sin(2t)]^T$，作用时段为 $15\\,\\mathrm{s} \\le t \\le 19\\,\\mathrm{s}$。选项 B、C、D 在神经元配置、参考轨迹、学习率大小关系及干扰时段方面均与原文不符，因此选 A。",
+      "keyTakeaway": "二自由度机械臂仿真采用 $6$ 神经元均匀分布在 $[-6, 6]$ 的高斯径向基网络，配合满足 $\\gamma_{i,aj} > \\gamma_{i,cj}^2$ 的表 I 参数，并在 $15\\,\\mathrm{s}$ 至 $19\\,\\mathrm{s}$ 施加幅值为 $8$ 与 $7$ 的正弦突发干扰检验抗扰性能。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV-A · 2-DOF Simulation Parameter Setup",
+        "verbatimQuote": "The design parameters are selected as Tab. I. and the initial position is x1(0) = [0.2, 0.05]T, x2(0) = [0.2, −0.2]T. The virtual controller and the actual controller shown in (13) and (28) are adopted. µi are evenly spaced in the interval [−6, 6] and σi = 1, i = 1, 2, . . . , 6. The adaptive laws for RL NN are given as (16)–(17) and (30)–(31), the initial conditions are: ˆθi,a1(0) = [0.6, . . . , 0.6]T ∈R6×1, ˆθi,c1(0) = [0.4, . . . , 0.4]T ∈R6×1, ˆθi,a2(0) = [0.5, . . . , 0.5]T ∈R6×1, ˆθi,c2(0) = [0.2, . . . , 0.2]T ∈R6×1,",
+        "highlightAnchors": [
+          "The design parameters are selected as",
+          "The virtual controller and the actual controller shown",
+          "are evenly spaced in the interval"
+        ],
+        "highlightKeywords": [
+          "virtual controller and the actual controller",
+          "evenly spaced in the interval",
+          "adaptive laws for RL NN"
+        ],
+        "image": "evidence/P28/P28-Q18.webp",
+        "fullPageImage": "pages/P28/p05.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P28-Q19",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合附录 B 第 1 节、表 I、表 III 以及第 IV-A、IV-B 节与图 2 至图 8，系统写出二自由度机械臂的完整欧拉-拉格朗日动力学矩阵表达式并计算其两路输入增益函数 $\\vartheta_1(q)$ 与 $\\vartheta_2$，随后全面分析标称跟踪性能、与对比方案的跟踪误差比较、权值与代价函数表现，以及 $15\\,\\mathrm{s} \\le t \\le 19\\,\\mathrm{s}$ 突发外部干扰下的闭环抗扰响应。",
+      "answer": "二自由度机械臂惯性阵对角元为 $m_{11}(q_2) = m_1 l_{c1}^2 + m_2(l_1^2 + l_{c2}^2 + 2l_1 l_2\\cos q_2) + I_1 + I_2 = 2.595 + 0.5\\cos(q_2)$ 与 $m_{22} = m_2 l_{c2}^2 + I_2 = 0.845$，对应输入增益为 $\\vartheta_1(q_2) = (2.595 + 0.5\\cos q_2)^{-1}$ 与常值 $\\vartheta_2 = 1/0.845 \\approx 1.1834$。标称工况下，两关节在约 $1\\,\\mathrm{s}$ 内精准跟踪 $y_{1,r}=\\sin(t)$ 与 $y_{2,r}=\\sin(0.8t)$，相比图 3 对比方案具有更小跟踪误差和更快收敛速率，全部 8 条神经网络权值范数、代价函数 $r_{i,1}+r_{i,2}$ 及控制力矩均保持一致有界；在 $15\\,\\mathrm{s} \\le t \\le 19\\,\\mathrm{s}$ 施加 $\\tau(t) = [8\\sin(2t), 7\\sin(2t)]^T$ 时，误差仅出现轻微波动而未失稳，控制力矩及时调节并在干扰撤除后迅速恢复标称稳态。",
+      "explanation": "第一步，给出附录 B.1 二自由度机械臂动力学模型与表 III 物理参数。表 III 物理参数为：关节 1 取 $m_1 = 4\\,\\mathrm{kg}$、$l_1 = 0.5\\,\\mathrm{m}$、$l_{c1} = 0.25\\,\\mathrm{m}$、$I_1 = 1\\,\\mathrm{kg\\cdot m^2}$；关节 2 取 $m_2 = 2\\,\\mathrm{kg}$、$l_2 = 0.25\\,\\mathrm{m}$、$l_{c2} = 0.15\\,\\mathrm{m}$、$I_2 = 0.8\\,\\mathrm{kg\\cdot m^2}$，重力加速度 $g = 9.8$。依据附录 B 第 1 节，各动力学矩阵具体为：\n- 惯性矩阵 $M(q) = \\begin{bmatrix} m_{11} & m_{12} \\\\ m_{21} & m_{22} \\end{bmatrix}$：\n$$m_{11} = m_1 l_{c1}^2 + m_2(l_1^2 + l_{c2}^2 + 2l_1 l_2\\cos q_2) + I_1 + I_2, \\quad m_{12} = m_{21} = m_2 l_{c2}^2 + I_2 + l_1 m_2 l_{c2}\\cos q_2, \\quad m_{22} = m_2 l_{c2}^2 + I_2$$\n- 科氏力与离心力矩阵 $C(q, \\dot{q}) = \\begin{bmatrix} c_{11} & c_{12} \\\\ c_{21} & c_{22} \\end{bmatrix}$：\n$$c_{11} = -2l_1 m_2 l_{c2}\\sin(q_2)\\dot{q}_2, \\quad c_{12} = -l_1 m_2 l_{c2}\\sin(q_2)(\\dot{q}_1 + \\dot{q}_2), \\quad c_{21} = -l_1 m_2 l_{c2}\\sin(q_2)\\dot{q}_2, \\quad c_{22} = 0$$\n- 重力与摩擦力向量：\n$$g_1 = g(m_1 l_{c1} + m_2 l_1)\\sin(q_1) + g m_2 l_{c2}\\sin(q_1 + q_2), \\quad g_2 = g m_2 l_{c2}\\sin(q_1 + q_2)$$\n$$f_1 = 5\\dot{q}_1 + 3\\operatorname{sgn}(\\dot{q}_1), \\quad f_2 = 4\\dot{q}_2 + 2\\operatorname{sgn}(\\dot{q}_2)$$\n将表 III 数值代入对角惯性项：\n$$m_{11}(q_2) = 4\\times 0.25^2 + 2\\times(0.5^2 + 0.15^2 + 2\\times 0.5\\times 0.25\\cos q_2) + 1 + 0.8 = 0.25 + 0.545 + 0.5\\cos(q_2) + 1.8 = 2.595 + 0.5\\cos(q_2)$$\n$$m_{22} = 2\\times 0.15^2 + 0.8 = 0.845$$\n由此直接得到两路输入增益函数：$\\vartheta_1(q_2) = \\frac{1}{m_{11}(q_2)} = \\frac{1}{2.595 + 0.5\\cos(q_2)} \\in [0.3231, 0.4773]$ 随构型角 $q_2$ 周期变化，而 $\\vartheta_2 = \\frac{1}{m_{22}} = \\frac{1}{0.845} \\approx 1.1834$ 为正常数。对照表 I 中 $\\beta_{1,2} = \\beta_{2,2} = 30$，可见 $\\beta_{1,2} = 30 > \\max(\\vartheta_1^{-2}) + 0.25 \\approx 9.83$ 且 $\\beta_{2,2} = 30 > \\vartheta_2^{-2} + 0.25 \\approx 0.96$，严格满足式 A.28 的理论下界要求。\n\n第二步，分析标称跟踪性能与对比验证结果，对应图 2 至图 6。在表 I 参数下，由图 2 可见，尽管两关节初始偏离参考信号 $y_{1,r} = \\sin(t)$ 与 $y_{2,r} = \\sin(0.8t)$，关节 1 在约 $0.8$ 至 $1.0\\,\\mathrm{s}$ 内、关节 2 在约 $0.5\\,\\mathrm{s}$ 内即准确贴合参考轨迹，在 $40\\,\\mathrm{s}$ 仿真全程保持高精度跟踪。图 3 将所提方法与图例标注的对比方法 Reference 56 的跟踪误差 $z_{1,1}$、$z_{2,1}$ 进行直接比较：所提方法在 $1\\,\\mathrm{s}$ 内迅速进入约 $\\pm 0.05$ 的极小邻域并保持平稳，而对比方法出现显著低频振荡，$z_{1,1}$ 峰值接近 $+0.5$、谷值达 $-0.3$，$z_{2,1}$ 峰值约 $+0.35$、谷值约 $-0.2$，直观印证了所提方案误差更小且收敛更快。图 4 显示全部 8 条执行与评判权值范数曲线均在 $40\\,\\mathrm{s}$ 内保持一致有界，其中 $\\|\\hat{\\theta}_{1,c1}\\|$ 稳定在约 $275$ 至 $285$ 之间，其余 7 条权值范数集中在 $1.05$ 至 $2.65$ 区间。图 5 显示两子系统代价函数 $r_{1,1} + r_{1,2}$ 与 $r_{2,1} + r_{2,2}$ 在初始瞬态峰值约 $1000$ 后于 $2\\,\\mathrm{s}$ 内回落至有界周期波动，图 6 显示控制输入 $u_1$ 与 $u_2$ 仅在初始 $1.5\\,\\mathrm{s}$ 出现约 $100$ 与 $50$ 的启动调节峰，稳态后平稳维持在 $[-25, 25]$ 与 $[-15, 15]$ 范围内。\n\n第三步，分析第 IV-B 节突发外部干扰下的鲁棒抗扰表现，对应图 7 与图 8。在 $15\\,\\mathrm{s} \\le t \\le 19\\,\\mathrm{s}$ 时段，动力学方程受到附加外部扰动力矩 $\\tau(t) = [8\\sin(2t), 7\\sin(2t)]^T$ 作用，变为 $M(q)\\ddot{q} + C(q,\\dot{q})\\dot{q} + G(q) + F(\\dot{q}) = u(t) + \\tau(t)$。由图 7 可见，在干扰持续的 4 秒窗口内，跟踪误差仅出现轻微高频纹波，$z_{1,1}$ 始终保持在约 $[-0.06, 0.05]$ 内，$z_{2,1}$ 保持在约 $[-0.02, 0.025]$ 内，未发生大幅偏离或失稳；由图 8 可见，控制输入 $u_1$ 与 $u_2$ 在 $15\\,\\mathrm{s}$ 立即产生与扰动同频的补偿调节动作，有效抵消外部力矩冲击；当 $t = 19\\,\\mathrm{s}$ 扰动撤除后，误差与控制力矩均在极短时间内恢复至标称周期轨迹，验证了所提反步强化学习策略具备良好的突发扰动抑制与快速恢复能力。",
+      "keyTakeaway": "二自由度算例从动力学参数、输入增益满足式 A.28、约 1 秒收敛的对比精度优势、8 组权值与代价有界性以及 $15\\,\\mathrm{s}$ 至 $19\\,\\mathrm{s}$ 突发正弦扰动抑制五个维度完整验证了控制方案的有效性。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-A & IV-B · 2-DOF Results & Disturbance Setup",
+        "verbatimQuote": "Fig. 3 compares tracking errors between two schemes, revealing that the proposed method achieves both smaller tracking error and faster convergence. The convergence of RL NNs weight vectors are displayed in Fig. 4. The cost functions and control inputs of two subsystems are shown in Figs. 5 and 6, respectively. B. 2-DOF Manipulator System With Disturbance In practical applications, robotic systems are frequently subjected to unexpected events, such as sudden disturbances. Therefore, the robustness of the strategy learned under the proposed intelligent controller needs to be evaluated. This section evaluates the disturbance rejection capability of the proposed scheme.",
+        "highlightAnchors": [
+          "compares tracking errors between two schemes",
+          "smaller tracking error and faster convergence",
+          "evaluates the disturbance rejection capability of the"
+        ],
+        "highlightKeywords": [
+          "smaller tracking error and faster convergence",
+          "sudden disturbances",
+          "disturbance rejection capability"
+        ],
+        "image": "evidence/P28/P28-Q19.webp",
+        "fullPageImage": "pages/P28/p06.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P28-Q20",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 IV-C 节、表 II、表 IV、附录 B 第 2 节以及图 9 至图 11，系统分析三自由度机械臂扩展仿真实验：说明三自由度模型的动力学耦合扩展特征、表 II 与表 IV 的参数设定及所需强化学习神经网络规模，并对比表 I 与表 II、图 6 与图 11，深入阐释自由度增加引起的控制复杂度、设计参数 $\\beta_i$ 调节规律与控制力矩幅值之间的工程权衡。",
+      "answer": "三自由度机械臂将惯性阵与科氏阵扩展为 $3\\times 3$ 强耦合矩阵，新增第 3 关节的重力、摩擦 $f_3 = 4\\dot{q}_3 + 2\\operatorname{sgn}(\\dot{q}_3)$ 及对关节 1、2 的跨关节耦合项，部署的独立强化学习神经网络由 4 个增至 $2\\times 3 = 6$ 个，共包含 12 个权值向量。表 II 对三关节采用非对称递增增益配置，尤其是基座关节增益由表 I 的 $\\beta_{1,1}=50, \\beta_{1,2}=30$ 提升至 $\\beta_{1,1}=200, \\beta_{1,2}=50$，三关节在约 1 至 2 秒内准确跟踪 $y_{1,r}=\\sin(t)$、$y_{2,r}=\\sin(0.8t)$ 与 $y_{3,r}=\\sin(0.5t)$。对比表 I 与表 II 及图 6 与图 11 表明：自由度升高增强了互联耦合与控制复杂度，为维持足够小的跟踪误差必须相应增大 $\\beta_i$，而这直接导致初始控制力矩幅值显著增大，例如 $u_1$ 初始峰值由约 $100$ 升至约 $\\pm 250$，体现了跟踪精度与执行器力矩开销的直接权衡。",
+      "explanation": "第一步，梳理三自由度机械臂的物理参数与强耦合动力学特征。依据表 IV，三自由度机械臂连杆 1 参数为 $m_1 = 4\\,\\mathrm{kg}$、$l_1 = 0.5\\,\\mathrm{m}$、$l_{c1} = 0.25\\,\\mathrm{m}$、$I_1 = 1\\,\\mathrm{kg\\cdot m^2}$；连杆 2 与连杆 3 参数相同，均为 $m_2 = m_3 = 2\\,\\mathrm{kg}$、$l_2 = l_3 = 0.25\\,\\mathrm{m}$、$l_{c2} = l_{c3} = 0.15\\,\\mathrm{m}$、$I_2 = I_3 = 0.8\\,\\mathrm{kg\\cdot m^2}$。对照附录 B 第 2 节与第 1 节，惯性矩阵 $M(q) \\in \\mathbb{R}^{3\\times 3}$、科氏矩阵 $C(q,\\dot{q}) \\in \\mathbb{R}^{3\\times 3}$ 及重力摩擦向量呈现出明显的层级耦合扩展：\n- 基座关节 1 的对角惯量 $m_{11}$ 同时包含连杆 2 和连杆 3 的转动贡献以及 $\\cos(q_2)$ 与 $\\cos(q_2 + q_3)$ 交叉耦合项，同时非对角惯量 $m_{12}, m_{13}$ 均不为 $0$；\n- 科氏项 $c_{11}, c_{12}, c_{21}$ 叠加了 $q_2$ 与 $q_2 + q_3$ 的正弦非线性耦合，$c_{22} = -m_3 l_2 l_{c3}\\sin(q_3)\\dot{q}_2$ 不再像二自由度那样为 $0$，仅末端 $c_{33} = 0$；\n- 重力项 $g_1$ 叠加了 $\\cos(q_1)$、$\\cos(q_1+q_2)$ 与 $\\cos(q_1+q_2+q_3)$ 三层力矩，摩擦项新增 $f_3 = 4\\dot{q}_3 + 2\\operatorname{sgn}(\\dot{q}_3)$。\n\n第二步，列出表 II 控制器设计参数、初值与网络规模。依据注释 4，$n = 3$ 自由度系统需配置 $2n = 6$ 个独立强化学习神经网络，对应 6 组执行权值向量与 6 组评判权值向量，共 12 个 6 维权值向量。初始状态取为 $x_1(0) = [0.2, 0.5]^T$、$x_2(0) = [0.3, -0.1]^T$、$x_3(0) = [0.1, 0.3]^T$；初始权值向量为 $\\hat{\\theta}_{i,a1}(0) = 1.2\\mathbf{1}_6$、$\\hat{\\theta}_{i,c1}(0) = 0.4\\mathbf{1}_6$、$\\hat{\\theta}_{i,a2}(0) = 1.3\\mathbf{1}_6$、$\\hat{\\theta}_{i,c2}(0) = 0.6\\mathbf{1}_6$。表 II 的逐关节参数为：\n- 关节 1：$\\beta_{1,1} = 200$、$\\beta_{1,2} = 50$、$\\gamma_{1,a1} = 15$、$\\gamma_{1,c1} = 2$、$\\gamma_{1,a2} = 15$、$\\gamma_{1,c2} = 0.4$，参考信号 $y_{1,r} = \\sin(t)$；\n- 关节 2：$\\beta_{2,1} = 70$、$\\beta_{2,2} = 35$、$\\gamma_{2,a1} = 20$、$\\gamma_{2,c1} = 2$、$\\gamma_{2,a2} = 20$、$\\gamma_{2,c2} = 0.02$，参考信号 $y_{2,r} = \\sin(0.8t)$；\n- 关节 3：$\\beta_{3,1} = 55$、$\\beta_{3,2} = 35$、$\\gamma_{3,a1} = 20$、$\\gamma_{3,c1} = 2$、$\\gamma_{3,a2} = 20$、$\\gamma_{3,c2} = 0.02$，参考信号 $y_{3,r} = \\sin(0.5t)$。\n\n第三步，结合图 9 至图 11 解析跟踪性能与自由度-增益-力矩权衡规律。图 9 与图 10 表明，三个关节均在约 $1$ 至 $2\\,\\mathrm{s}$ 内收敛至各自正弦参考轨迹，稳态跟踪误差均保持在约 $\\pm 0.03$ 以内，证明所提方法适用于更高自由度机械臂。然而，将表 II 与表 I 对照可以清晰看到：由于末端新增连杆的载荷和惯性-科氏耦合集中向近端关节传递，基座关节 1 承受最强的复合扰动 $\\eta_1$ 与最大的 $m_{11}$，从而其输入增益 $\\vartheta_1 = 1/m_{11}$ 进一步减小。为了满足式 A.28 的 $\\beta_{i,2} > \\vartheta_i^{-2} + 1/4$ 并使最终有界半径 $\\sqrt{2\\bar{d}_i / a_i}$ 足够小，论文将关节 1 增益从 $\\beta_{1,1} = 50, \\beta_{1,2} = 30$ 大幅提高至 $\\beta_{1,1} = 200, \\beta_{1,2} = 50$，并将关节 2、3 增益分别提高至 $70, 35$ 与 $55, 35$。从实际控制律式 28 $\\hat{u}_i = -\\beta_{i,2}\\vartheta_i z_{i,2} - \\frac{1}{2}\\vartheta_i\\hat{\\theta}_{i,a2}^T\\rho_{i,2}$ 以及其中 $z_{i,2} = x_{i,2} - \\hat{\\alpha}_i$ 隐含的 $\\beta_{i,1} z_{i,1}$ 可见，增益成倍增大直接放大了初始误差阶段的控制力矩需求：图 11 中 $u_1$ 与 $u_2$ 的初始暂态峰值达到约 $\\pm 250$ 与 $+230$，明显高于二自由度图 6 中 $u_1$ 约 $100$ 与 $u_2$ 约 $50$ 的初始幅值，并在约 $2$ 至 $2.5\\,\\mathrm{s}$ 稳定后分别回落至 $[-35, 35]$、$[-20, 20]$ 与 $[-10, 10]$ 的平滑周期范围。这在工程上清晰展示了高自由度扩展中跟踪精度、高增益参数与执行器瞬态控制力矩幅值之间的必然权衡。",
+      "keyTakeaway": "三自由度仿真不仅验证了方法向 $6$ 个独立强化学习神经网络的高自由度扩展能力，更通过表 I 与表 II、图 6 与图 11 的对比揭示了“自由度升高、近端耦合加剧、需增大 $\\beta_i$、初始控制力矩幅值随之攀升”的核心工程权衡。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-C · 3-DOF Expansion & Gain-Torque Trade-Off",
+        "verbatimQuote": "proposed method achieves favorable control performance even for higher-DOF manipulator systems. Within approximately 1-2 seconds, all joints converge to the designed reference trajectories with minimal tracking error. Furthermore, Tabs. I and II indicate that increasing the manipulator’s DOF elevates the control complexity, necessitating adjustments to the design parameters. To maintain suﬃciently small tracking errors, the gain parameter βi must be increased accordingly. Con- sequently, the magnitude of the control signal also increases, as shown in Fig. 11.",
+        "highlightAnchors": [
+          "achieves favorable control performance even for",
+          "increasing the manipulator’s DOF elevates the control complexity",
+          "the magnitude of the control signal also increases"
+        ],
+        "highlightKeywords": [
+          "higher-DOF manipulator systems",
+          "elevates the control complexity",
+          "magnitude of the control signal also increases"
+        ],
+        "image": "evidence/P28/P28-Q20.webp",
+        "fullPageImage": "pages/P28/p07.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P28-Q21",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 V 节结论中，作者明确指出了所提方案的两项当前局限以及两项后续研究方向，下列哪一项与论文第 8 页原文陈述完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当前局限为需要完整的系统动态模型知识以及带来显著的计算开销；未来研究将聚焦于降低强化学习算法的计算负担，并将其应用拓展至多智能体系统"
+        },
+        {
+          "key": "B",
+          "text": "当前局限为无法处理三自由度以上的机械臂且不具备抗突发扰动能力；未来研究将改用纯离线查表动态规划完全替代神经网络"
+        },
+        {
+          "key": "C",
+          "text": "当前局限为仅能实现局部渐近稳定且严格限制初始权值必须位于原点极小邻域内；未来研究将重点引入事件触发量化通信协议"
+        },
+        {
+          "key": "D",
+          "text": "当前局限为仅适用于无摩擦的理想刚体模型且无法保证评判权值有界；未来研究将把系统限制在单自由度线性伺服电机上"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 7 至第 8 页第 V 节结论在总结全篇成果后明确指出两项局限：研究面向的这一类机械臂最优跟踪控制问题需要关于系统模型的完整知识，并且带来显著的计算开销；紧接着指出未来研究将重点致力于降低强化学习算法的计算负担，同时将其应用拓展到多智能体系统。此外，第 7 页结论原文还明确提到，相比单评判学习算法，所提执行-评判方法具有更快的收敛速率且不需要初始条件限制，因此选项 C 与原文相反；选项 B 与第 IV 节高自由度及抗扰仿真结论相悖；选项 D 同样与含摩擦项 $F(\\dot{q})$ 的建模及式 A.31 权值 SGUUB 结论矛盾。故正确选项为 A。",
+      "keyTakeaway": "第 V 节明确给出两项核心局限即依赖完整动态模型与显著计算开销，并明确规划了降低强化学习计算负担与向多智能体系统拓展两项后续方向。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section V · Conclusion (Limitations & Future Work)",
+        "verbatimQuote": "The simulation results have veriﬁed the feasibility of the proposed control scheme, con- ﬁrming its eﬃcacy for high-DOF manipulators and satisfactory disturbance rejection capabilities. This paper exclusively inves- tigates the optimal tracking control problem for a class of RM systems, which requires complete prior knowledge of the system model and imposes signiﬁcant computational costs. Future work will focus on reducing the computational burden of RL algorithms while extending their application to multi- agent systems.",
+        "highlightAnchors": [
+          "requires complete prior knowledge of the system model",
+          "imposes signiﬁcant computational costs",
+          "reducing the computational burden of RL algorithms"
+        ],
+        "highlightKeywords": [
+          "complete prior knowledge of the system model",
+          "signiﬁcant computational costs",
+          "reducing the computational burden of RL algorithms"
+        ],
+        "image": "evidence/P28/P28-Q21.webp",
+        "fullPageImage": "pages/P28/p08.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P28-Q22",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "全面总结第 V 节结论所凝练的技术路线以及相对单评判学习算法的优势，并结合正文假设 1、注释 2、注释 4 与表 I 至表 II，深入剖析作者在结论中明确承认的两项理论与工程局限的成因，同时阐释两项未来研究方向的潜在技术切入点。",
+      "answer": "第 V 节总结的技术主线是：将机械臂整体动力学分解为带互联项的关节子系统，在两步反步递推中为每个误差子系统构造值函数与执行-评判神经网络以同步求取最优虚拟与实际控制器，并借助李雅普诺夫直接法确立全部跟踪误差与权值误差的 SGUUB 稳定性。相比单评判学习算法，该方案收敛速率更快且不要求初始条件限制。作者指出的两项核心局限直接源于：第一，假设 1 与注释 2 要求 $M(q), C(q,\\dot{q}), G(q), F(\\dot{q})$ 及 $\\eta_i$ 精确已知并显式代入 $p_i(x), \\vartheta_i(x)$，面对真实未建模动态或参数摄动存在模型依赖风险；第二，注释 4 表明 $n$ 自由度系统需同步在线更新 $2n$ 个独立强化学习神经网络共 $4n$ 条权值微分方程，导致高自由度场景计算负担迅速增长。对应的两项未来方向分别为降低强化学习算法计算负担以及向多智能体系统推广应用。",
+      "explanation": "第一步，梳理第 V 节凝练的完整闭环技术主线与方法优势。论文第 7 至第 8 页第 V 节系统回顾了四个递进环节：\n1. 模型重构：将高耦合机械臂整体动力学分解为含互联项的多个二阶子系统；\n2. 最优反步控制设计：在反步递推的每一步为误差子系统构造值函数，利用强化学习构造执行-评判神经网络分别逼近并求解最优虚拟控制器与最优实际控制器；\n3. 相对单评判算法的优势：论文明确指出，与单评判学习算法相比，所提执行-评判控制方案具有更快的收敛速率，并且无需对初始条件施加严格限制；\n4. 稳定性与仿真闭环验证：利用李雅普诺夫直接法证明执行与评判神经网络权值及跟踪误差均满足 SGUUB，并通过二自由度标称、二自由度突发干扰与三自由度扩展仿真证实了高自由度适用性与抗扰能力。\n\n第二步，溯源分析论文明确承认的两项理论与工程局限。\n- 局限一：依赖完整的系统模型知识。对照第 3 页假设 1 与第 4 页注释 2 可见，第二步误差动态中的非线性漂移项 $p_i(x)$、输入增益 $\\vartheta_i(x) = 1/m_{ii}(x)$、改进代价函数 $r_{i,2} = \\vartheta_i^2(x)z_{i,2}^2 + u_i^2$ 以及实际控制器式 28 和更新律式 30 至式 31，均直接显式调用 $M(q), C(q,\\dot{q}), G(q), F(\\dot{q})$ 与互联项 $\\eta_i$ 的精确表达式。虽然第 IV-B 节仿真表明算法对短时外部力矩扰动具备一定容忍度，但在理论证明层面尚未将未知模型摄动、未建模摩擦或载荷质量跳变显式纳入模型辨识器或鲁棒补偿项中。\n- 局限二：显著的计算开销。对照第 5 页注释 4 可知，一个 $n$ 自由度机械臂需要 $2n$ 个独立强化学习神经网络，即 $2n$ 个评判权值向量与 $2n$ 个执行权值向量，共 $4n$ 组耦合非线性微分方程实时同步积分；同时表 I 与表 II 显示，每个网络内部都涉及高斯基函数求值、外积矩阵 $\\rho_{i,j}\\rho_{i,j}^T$、回归向量 $\\omega_{i,j}$ 以及 $\\dot{\\hat{\\alpha}}_{i,1}$ 导数计算。当机械臂自由度增至 6 自由度或 7 自由度工业臂时，在线计算量随自由度线性乃至因耦合项 $\\eta_i$ 计算呈平方级上升，对嵌入式实时控制周期构成压力。\n\n第三步，阐述作者提出的两项未来研究方向及其技术延伸路径。\n1. 降低强化学习算法的计算负担：沿着这一方向，可在保留整体最优性与稳定性的前提下引入事件触发或自触发机制以减少权值与控制输入更新频次，或采用单网络化简、动态面控制与命令滤波避免反步虚拟控制导数 $\\dot{\\hat{\\alpha}}_{i,1}$ 的解析膨胀，也可结合数据驱动模型辨识以同时缓解对完整模型的依赖。\n2. 将应用拓展至多智能体系统：论文的互联子系统分解形式与多智能体网络中通过邻接通信拓扑耦合的个体动力学在结构上高度契合；将该框架推广至多智能体系统时，需将当前依赖全局关节状态的精确耦合项 $\\eta_i$ 改造为仅依赖局部邻居信息的分布式协同误差与分布式代价函数，进而构建面向多智能体一致性跟踪或编队协同的分布式执行-评判最优反步控制理论。",
+      "keyTakeaway": "论文结论客观总结了自身成果与短板：执行-评判反步框架在收敛速度与初始条件宽松度上优于单评判算法，而克服完整模型依赖与 $2n$ 网络计算开销并将互联架构推广至分布式多智能体系统，构成了后续研究的主攻方向。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section V · Conclusion (Summary & Advantage Over Single-Critic)",
+        "verbatimQuote": "Based on the optimal backstepping method and the idea of RL, this paper has achieved optimal tracking control of the RM system. First, to facilitate controller derivation, the overall RM dynamics has been decomposed into several subsystems with interconnection terms. Subsequently, during the backstepping procedure, the value function of each error subsystem has been designed, and the actor-critic NNs is constructed by using the idea of RL to obtain the optimal virtual and the actual controller. Compared with the single critic learning algorithm, this control method has achieved faster convergence rates and without requiring the limitation of initial conditions.",
+        "highlightAnchors": [
+          "achieved optimal tracking control of the RM system",
+          "decomposed into several subsystems with interconnection terms",
+          "Compared with the single critic learning algorithm"
+        ],
+        "highlightKeywords": [
+          "optimal backstepping method",
+          "actor-critic NNs",
+          "faster convergence rates and without requiring the limitation of initial conditions"
+        ],
+        "image": "evidence/P28/P28-Q22.webp",
+        "fullPageImage": "pages/P28/p07.webp",
+        "highlightLines": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,872 @@
+{
+  "paperId": "P21",
+  "code": "P21",
+  "order": 21,
+  "title": "Hybrid Iteration-Based Reinforcement Learning Scheme for Markov Jump Multiarea Interconnected Power Systems",
+  "titleZh": "面向马尔可夫跳变多区域互联电力系统的混合迭代强化学习方案",
+  "authors": "Hao Shen, Jinxu Liu, Qing Yang, Ju H. Park, and Jing Wang",
+  "year": 2026,
+  "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+  "venueShort": "TSMC-S",
+  "volIssuePages": "Vol. 56, No. 5, pp. 3198-3209, May 2026",
+  "doi": "10.1109/TSMC.2026.3655579",
+  "url": "https://ieeexplore.ieee.org/document/11366126/",
+  "pdfFilename": "21 Shen et al. - 2026 - TSMC-S - Hybrid Iteration-Based RL for Markov Jump Multiarea Power Systems.pdf",
+  "pageCount": 12,
+  "tags": [
+    "马尔可夫跳变多区域电力系统",
+    "负荷频率控制",
+    "混合迭代强化学习",
+    "零和博弈与CGARE",
+    "免子系统分解数据分类",
+    "在线无模型最优控制"
+  ],
+  "summaryZh": "该论文针对受负荷扰动与区域互联影响且存在参数跳变的连续时间马尔可夫跳变多区域互联电力系统，研究无模型分散式负荷频率控制问题。作者引入状态反馈伪逆重构互联耦合项，并将区域间互联作用与外部负荷扰动统一建模为零和博弈，将控制器设计转化为并行耦合博弈代数 Riccati 方程求解。算法层面以离线形式给出融合值迭代与策略迭代的混合迭代框架，随后利用混合模态数据采集与模态相关数据分类机制构建无需子系统分解、无需精确系统动态且无需初始容许控制策略的在线混合迭代算法，并严格证明了初始容许策略获取、矩阵列满秩以及离线与在线序列收敛至最优解。最后在初始稳定与初始不稳定两组三区域两模态互联电力系统算例中验证了所提算法在迭代次数、收敛精度与实用性方面的综合优势。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "多区域互联电力系统故障与断路器跳闸诱发有限模态参数跳变的马尔可夫建模背景",
+        "既有连续时间 MJS 强化学习文献依赖子系统分解构造虚拟子系统采集数据的现实不可行性",
+        "免子系统分解的策略迭代方法仍依赖初始容许控制策略与纯值迭代收敛慢精度低的双重矛盾",
+        "结合值迭代、策略迭代与混合模态数据分类的混合迭代框架及引言三项核心贡献"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P4",
+      "keyPoints": [
+        "第 $k$ 区域五维状态向量、图 1 物理框图、动力学方程式 1 及连续时间马尔可夫转移率定义",
+        "借助 Moore-Penrose 伪逆 $\\check{K}_k^i$ 与向量 $e$ 的互联重构模型式 2 及全部系数矩阵",
+        "Assumption 1 模态可观测与转移率可辨识条件、零和博弈指标式 3 与鞍点不等式",
+        "弱无穷小算子式 5、Hamiltonian 方程式 4、Bellman 最优性条件、CGARE 式 6 及 Definition 1 MDACP"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P8",
+      "keyPoints": [
+        "离线值迭代随机逼近步长条件、有界集合扩展重置规则式 7-8 与离线策略迭代 Lyapunov 方程式 9-10",
+        "离线混合迭代 Algorithm 1 双循环结构、切换退出判据及 Remark 1 与纯 PI/VI 收敛阶对比",
+        "图 2 混合模态数据采集与模态分类流程、在线值迭代式 13-15 与最小二乘求解式 18",
+        "在线策略迭代积分 Bellman 方程式 19-21、完全无模型在线混合迭代 Algorithm 2 及 Remark 2"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4-P8",
+      "keyPoints": [
+        "Theorem 1 第一循环退出条件式 11 推出 Hurwitz 稳定与 MDACP 的严格矩阵不等式证明",
+        "Lemma 1 正算子谱半径判据与 Theorem 2 借助算子 $\\Im'、\\Im、\\Re$ 的离线 HI 收敛证明",
+        "Lemma 2 数据矩阵 $\\varXi_k^i(s)$ 与 $\\varTheta_k^i(s)$ 列满秩维度 $\\frac{n(n+1)}{2}+(O+1)mn$ 反证法证明",
+        "积分 Bellman 方程式 19 与 Lyapunov 方程式 9 等价性及 Theorem 3 在线 HI 唯一性与收敛证明"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P8-P10",
+      "keyPoints": [
+        "三区域两模态系统表 I-IV 参数配置、负荷扰动 $\\Delta P_L^k(\\sigma)=0.01e^{-5\\sigma}\\sin(2\\sigma)$ 与同步系数",
+        "算例 1 初始稳定直接 PI 求解结果与图 3a 收敛轨迹、算例 2 初始不稳定图 3b-3c 对比",
+        "表 V 迭代次数统计与纯 VI 超 1500 次对比，以及 VI 阶段、PI 阶段与离线最优增益数值精度对比",
+        "表 VI 六种代表方法在系统动态依赖、MDACP、收敛速度 CS、收敛精度 CA 与 SD 五项指标的全面对比"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P10",
+      "keyPoints": [
+        "连续时间 MJMIPS 无子系统分解、无动力学依赖、无初始容许策略混合迭代 LFC 全流程总结",
+        "当前框架在模态可观测、短区间模态不变近似、激励满秩条件与零和博弈场景下的现实约束",
+        "结论明确提出的非零和博弈拓展方向与安全控制问题拓展方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P21-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于连续时间马尔可夫跳变系统强化学习控制中子系统分解 SD、策略迭代 PI、值迭代 VI 以及混合迭代 HI 四类方法在现有文献中的局限与互补机制，下列说法完全准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "现有连续时间 MJS 文献 [26] 与 [27] 采用的子系统分解方法可以直接采集真实电网中独立子系统的在线数据，但其缺陷在于必须已知系统的全部参数矩阵。"
+        },
+        {
+          "key": "B",
+          "text": "子系统分解将原系统重构为现实中并不存在的多个线性子系统导致数据采集缺乏可行性；文献 [35] 与 [36] 的 PI 类方法虽已去除 SD 却仍依赖已知初始容许控制策略；随机逼近 VI 去除了初始稳定策略要求但迭代次数多且收敛精度较低；混合迭代 HI 借 VI 获取初始稳定策略再由 PI 加速收敛并提高精度。"
+        },
+        {
+          "key": "C",
+          "text": "文献 [35] 的 PI Q-learning 与文献 [36] 的并行 PI 方法均同时消除了子系统分解与初始容许控制策略需求，论文引入混合迭代 HI 的唯一目的在于降低状态向量维度。"
+        },
+        {
+          "key": "D",
+          "text": "随机逼近 VI 方法依赖初始稳定控制器才能启动迭代，因此论文在混合迭代 HI 中采用 PI 生成初始稳定策略，再切换至 VI 提升最终解的收敛速度与收敛精度。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 2 页引言系统梳理了既有连续时间 MJS 强化学习方法的三层瓶颈：第一，文献 [26] 与 [27] 等研究沿用文献 [31] 的子系统分解即 SD 技术，将原系统重构为多个线性子系统以采集数据，然而这些重构子系统在真实环境中并不存在，从中采集数据在工程上不可行，因此选项 A 错误；第二，文献 [35] 的 PI Q-learning 与文献 [36] 的并行 PI 即 PPI 虽然摆脱了对 SD 的依赖，但在系统动态未知时仍要求已知初始容许控制策略，因此选项 C 错误；第三，文献 [37] 至 [39] 的随机逼近 VI 不再受系统初始稳定性或已知初始稳定控制器的限制，但需要大量迭代且收敛精度 CA 较低；因此文献 [40] 与 [41] 建议采用结合 VI 与 PI 的混合迭代 HI 方法，由 VI 产生闭环稳定控制策略作为初始策略，再由 PI 求解最优策略以显著提升收敛速度 CS 与收敛精度 CA，而不是如选项 D 所说颠倒顺序。同时结合文献 [36] 的混合模态数据采集与模态相关数据分类思路，论文所提 HI 方法彻底消除了对 SD 的需求。故选项 B 正确。",
+      "keyTakeaway": "SD 的致命缺陷在于虚拟子系统在现实中不存在，免 SD 的 PI 仍受限于初始容许策略，纯 VI 迭代多且精度低，HI 以 VI 找稳定初值并由 PI 精确加速，结合混合模态数据分类同时克服三项瓶颈。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "It is worth noting that neither approaches require SD; however, they rely on a known admissible control policy as the initial policy, which is challenging when the system dynamics are unknown. Inspired by stochastic approximation theory, a stochastic approximation value iteration (VI) method was proposed in [37], [38], and [39]. In comparison with the PI method, this approach is no longer restricted by whether the system has initial stability or the initial stable controller is known. It is a pity that the VI method still requires a large number of iterations, and its convergence accuracy (CA) is lower.",
+        "highlightAnchors": [
+          "rely on a known admissible control policy",
+          "no longer restricted by whether the system",
+          "requires a large number of iterations"
+        ],
+        "highlightKeywords": [
+          "known admissible control policy",
+          "initial stability",
+          "large number of iterations"
+        ],
+        "image": "evidence/P21/P21-Q01.webp",
+        "fullPageImage": "pages/P21/p02.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P21-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请完整归纳论文引言第 1 节明确提出的三项主要贡献，并逐项说明每一项贡献所针对的既有文献瓶颈以及采用的核心技术路线。",
+      "answer": "三项主要贡献依次为：第一，针对负荷扰动与区域互联影响下的 MJMIPSs 负荷频率控制问题，将区域间互联作用建模为零和博弈，从而把 LFC 问题转化为并行耦合博弈代数 Riccati 方程即 CGAREs 的求解，提出高效控制器设计方法；第二，相较于文献 [13]、[14]、[42]、[43] 中依赖精确系统模型的 LFC 方法，所提方案彻底消除了对系统动态信息的依赖，并且面向连续时间 MJSs 分别构造了无需子系统分解即 SD 的 PI 与 VI 算法，将二者整合进混合迭代即 HI 框架，同步去除了对初始容许控制策略的依赖；第三，通过三区域互联电力系统算例验证了控制方案的有效性，并对离线与在线两套混合迭代算法建立了严格的理论收敛保证。",
+      "explanation": "第一步梳理论文的研究背景与既有文献缺陷。多区域互联电力系统在实际运行中频繁遭遇故障与断路器跳闸，致使系统参数在已知有限模型集合间发生跳变，适合用连续时间随机马尔可夫过程刻画为 MJMIPSs。既有研究存在四方面突出缺口：其一，文献 [13]、[14]、[42]、[43] 等基于模型的 MJMIPSs 负荷频率控制方法要求精确已知系统动力学矩阵，但在复杂电网、随机扰动与高建模代价条件下难以获取；其二，文献 [26]、[27] 等连续时间 MJSs 强化学习研究依赖文献 [31] 的子系统分解即 SD，将原系统拆解为现实中并不存在的线性子系统用于采数，缺乏实际工程可行性；其三，文献 [35] 的 PI Q-learning 与文献 [36] 的并行 PI 即 PPI 虽去除 SD，却仍依赖已知初始容许控制策略；其四，文献 [37] 至 [39] 的随机逼近 VI 虽无需初始稳定控制策略，但收敛阶较低、迭代次数庞大且精度偏低。\n\n第二步逐条展开论文第 2 页归纳的三项核心贡献及其技术路线：\n1. 基于零和博弈与并行 CGAREs 的 MJMIPSs 负荷频率控制建模：针对同时存在外部负荷扰动 $\\Delta P_L^k(\\sigma)$ 与区域间互联耦合 $w_{k,l}(\\sigma)$ 的多区域电力系统，将各区域间的互联影响与负荷扰动作为极小极大零和博弈中的对抗输入纳入二次型性能指标 $J_k(\\sigma)$，通过求解每个区域的并行耦合博弈代数 Riccati 方程组即 CGAREs 得到分散式最优状态反馈控制器，实现负荷频率调节与互联抑制的协同优化。\n2. 无动力学依赖、无 SD 且无初始容许策略的连续时间 MJS 混合迭代强化学习框架：对比依赖精确模型的文献 [13]、[14]、[42]、[43]，论文借助在线采集的系统轨迹数据替代系统矩阵 $A_k^i、B_k^i、H_k^i、C_{k,l}^i$；对比依赖虚拟 SD 数据的文献 [26]、[27]，论文借鉴文献 [36] 的混合模态数据采集与模态相关数据分类思想，直接基于真实跳变系统的观测模态对短区间轨迹数据分类；对比依赖初始容许策略的文献 [35]、[36] 以及收敛缓慢的文献 [37] 至 [39]，论文分别导出免 SD 的连续时间 VI 与 PI 算法并融合为 HI 框架，以 VI 阶段自动搜寻模态依赖容许控制策略即 MDACP，再交由 PI 阶段二阶收敛至高精度最优解。\n3. 完整理论收敛保证与三区域互联电力系统验证：论文在理论上通过 Theorem 1 证明离线 HI 第一循环终止即可获得 MDACP，通过 Lemma 1 与 Theorem 2 证明离线序列收敛至 CGAREs 最优解 $(P_k^i)^*$，通过 Lemma 2 建立在线最小二乘数据矩阵列满秩条件，再通过 Theorem 3 证明在线 HI 与离线 HI 等价且同样收敛至最优解；在仿真层面构建初始稳定与初始不稳定两组马尔可夫跳变三区域互联电力系统算例，全面验证了所提算法在收敛速度、求解精度与无初值稳定性依赖方面的优势。",
+      "keyTakeaway": "引言三项贡献对应建模转化、算法突破与理论仿真验证三条主线：以零和博弈 CGAREs 处理互联与扰动，以混合模态数据分类加上 VI-PI 混合迭代同时消除模型、SD 与初始稳定策略三项依赖，并完成离线与在线收敛闭环证明。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Main Contributions",
+        "verbatimQuote": "2) Compared with the LFC method proposed in [13], [14], [42], and [43], the LFC approach proposed in this article eliminates the dependence on system dynamics. Furthermore, for continuous-time MJSs, this study develops PI and VI methods that do not require SD and integrates them into the HI framework, thereby removing the reliance on initial admissible control policies. 3) The effectiveness of the proposed control method is validated through a three-area interconnected power system, and the convergence of both the offline and online algorithms is theoretically guaranteed.",
+        "highlightAnchors": [
+          "eliminates the dependence on system dynamics",
+          "integrates them into the HI framework",
+          "online algorithms is theoretically guaranteed"
+        ],
+        "highlightKeywords": [
+          "eliminates the dependence on system dynamics",
+          "removing the reliance on initial admissible control policies",
+          "theoretically guaranteed"
+        ],
+        "image": "evidence/P21/P21-Q02.webp",
+        "fullPageImage": "pages/P21/p02.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P21-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 2 节马尔可夫跳变多区域互联电力系统重构模型式 2、互联耦合变换关系以及 Assumption 1，下列描述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "第 $k$ 区域状态向量为四维向量，不包含区域控制误差积分项 $\\int_0^\\sigma ACE_k(s)\\,\\mathrm{d}s$；互联项定义为 $w_{k,l}(\\sigma) = -K_l^i x_l(\\sigma)$。"
+        },
+        {
+          "key": "B",
+          "text": "连续时间马尔可夫过程的对角转移率满足 $\\gamma_{i,i} = \\sum_{j=1,j\\neq i}^N \\gamma_{i,j} > 0$，且 Assumption 1 要求系统动态矩阵 $A_k^i$ 与转移率矩阵均精确已知。"
+        },
+        {
+          "key": "C",
+          "text": "利用状态反馈 $\\mu_k(\\sigma) = -K_k^i x_k(\\sigma)$ 及其 Moore-Penrose 伪逆关系 $x_k(\\sigma) = -\\check{K}_k^i \\mu_k(\\sigma)$，定义 $C_{k,l}^i = -S_{k,l}^i e$ 与 $e = [-1,0,0,0,0]^\\mathrm{T}$ 可将式 1 重构为式 2 且 $w_{k,l}(\\sigma) = -\\check{K}_{l,(1,1)}^i \\mu_l(\\sigma)$；Assumption 1 规定系统模态可观测且转移率可辨识。"
+        },
+        {
+          "key": "D",
+          "text": "矩阵 $S_{k,l}^i$ 仅在第一行第四列存在非零元素 $-2\\pi T_{k,l}^i$，因此向量 $C_{k,l}^i$ 仅第一分量为 $-2\\pi T_{k,l}^i$，其余分量均为 $0$。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "逐项核对第 2 至第 3 页的系统建模公式与假设：第一，第 $k$ 区域状态向量为五维向量 $x_k(\\sigma) = [(\\Delta f_k(\\sigma))^\\mathrm{T}, (\\Delta P_m^k(\\sigma))^\\mathrm{T}, (\\Delta Y_k(\\sigma))^\\mathrm{T}, (\\Delta P_{\\mathrm{tie}}^k(\\sigma))^\\mathrm{T}, (\\int_0^\\sigma ACE_k(s)\\,\\mathrm{d}s)^\\mathrm{T}]^\\mathrm{T}$，明确包含区域控制误差积分项，故选项 A 错误；第二，马尔可夫过程转移率满足 $\\gamma_{i,j} > 0$ 对应 $j \\neq i$ 且对角项满足 $\\gamma_{i,i} = -\\sum_{j=1,j\\neq i}^N \\gamma_{i,j} < 0$，而且 Assumption 1 仅要求 MJMIPSs 式 2 的模态可观测且转移率可辨识，并不要求精确已知系统矩阵 $A_k^i$，故选项 B 错误；第三，互联矩阵 $S_{k,l}^i$ 的非零元素 $-2\\pi T_{k,l}^i$ 位于第四行第一列，对应联络线功率偏差微分方程 $\\Delta \\dot{P}_{\\mathrm{tie}}^k = \\sum_{l\\neq k} 2\\pi T_{k,l}^i(\\Delta f_k - \\Delta f_l)$ 中来自邻区频率偏差 $\\Delta f_l$ 的耦合，由此 $C_{k,l}^i = -S_{k,l}^i e = [0, 0, 0, -2\\pi T_{k,l}^i, 0]^\\mathrm{T}$ 仅第四分量为非零，故选项 D 错误；第四，结合状态反馈 $\\mu_k(\\sigma) = -K_k^i x_k(\\sigma)$、Moore-Penrose 伪逆关系 $x_k(\\sigma) = -\\check{K}_k^i \\mu_k(\\sigma)$、$e = [-1,0,0,0,0]^\\mathrm{T}$ 与 $C_{k,l}^i = -S_{k,l}^i e$，可得 $S_{k,l}^i x_l(\\sigma) = C_{k,l}^i w_{k,l}(\\sigma)$ 其中 $w_{k,l}(\\sigma) = -\\check{K}_{l,(1,1)}^i \\mu_l(\\sigma)$，从而将式 1 重构为式 2，并与 Assumption 1 的模态可观测、转移率可辨识表述完全一致。故选项 C 正确。",
+      "keyTakeaway": "MJMIPSs 状态向量共五维，联络线频率耦合位于第四行第一列，借助伪逆 $\\check{K}_{l,(1,1)}^i$ 可将邻区状态耦合转为标量互联输入 $w_{k,l}(\\sigma)$，且 Assumption 1 仅要求模态可观测与转移率可辨识。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · System Reconstruction & Assumption 1",
+        "verbatimQuote": "The following assumption is introduced to facilitate subsequent analysis. Assumption 1 [28], [36], [46]: The modes of MJMIPSs (2) are observable, and the transition rate can be identified. The meaning of states and parameters can be found from the Nomenclature. First, the performance index of system (2) is defined as follows:",
+        "highlightAnchors": [
+          "introduced to facilitate subsequent analysis",
+          "modes of MJMIPSs (2) are observable",
+          "transition rate can be identified"
+        ],
+        "highlightKeywords": [
+          "modes of MJMIPSs (2) are observable",
+          "transition rate can be identified"
+        ],
+        "image": "evidence/P21/P21-Q03.webp",
+        "fullPageImage": "pages/P21/p03.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P21-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 4 页 Definition 1 所定义的模态依赖容许控制策略即 MDACP，下列哪一项准确给出了 $\\mu_k(\\sigma)$ 成为 MJMIPSs 式 2 的 MDACP 所需满足的全部条件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对任意 $i \\in \\mathbb{N}$ 与 $k \\in O$，控制策略 $\\mu_k(\\sigma)$ 连续，能够保证系统式 2 均方稳定，同时保证对应的模态依赖性能指标式 3 保持有限。"
+        },
+        {
+          "key": "B",
+          "text": "控制策略 $\\mu_k(\\sigma)$ 分段常值即可，能够保证各孤立冻结模态分别满足确定性指数稳定，且不要求性能指标式 3 有界。"
+        },
+        {
+          "key": "C",
+          "text": "控制策略 $\\mu_k(\\sigma)$ 必须使所有跳变模态共享同一公共正定矩阵 $P_k > 0$，并在无扰动条件下将状态于有限时间内驱动至 $0$。"
+        },
+        {
+          "key": "D",
+          "text": "控制策略 $\\mu_k(\\sigma)$ 必须直接取自 CGAREs 式 6 的精确最优解 $(K_k^i)^*$，才能满足均方稳定并作为策略迭代的初始控制律。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "依据第 4 页右栏 Definition 1 的严格定义：对 $i \\in \\mathbb{N}$ 与 $k \\in O$，控制策略 $\\mu_k(\\sigma)$ 被称为 MJMIPSs 式 2 的模态依赖容许控制策略即 MDACP，需同时满足三项条件：第一，$\\mu_k(\\sigma)$ 连续；第二，保证系统式 2 达到均方稳定；第三，保证相关的模态依赖性能指标式 3 保持有限。选项 B 遗漏了连续性、均方稳定与指标有限三项核心要求；选项 C 虚构了公共正定矩阵与有限时间收敛条件，实际控制律与值函数矩阵 $P_k^i$ 均为模态依赖形式；选项 D 混淆了容许策略与最优策略的区别，MDACP 仅作为 PI 迭代求解 Lyapunov 方程式 9 的起始稳定容许条件，并不要求一开始就是最优解 $(K_k^i)^*$。故选项 A 正确。",
+      "keyTakeaway": "MDACP 的三项完整判定标准为控制律连续、闭环系统均方稳定、模态依赖性能指标有限，是启动策略迭代阶段不可或缺的前置条件。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · Definition 1",
+        "verbatimQuote": "We find that solving (9) using the PI method requires a mode-dependent admissible control policy (MDACP), as defined below. Definition 1: (MDACP) For i ∈N and k ∈O, the control policy μk (σ) is considered as an MDACP with respect to the MJMIPSs (2), if μk (σ) is continuous and ensures that the system (2) is mean-square stable, while also guaranteeing that the associated mode-dependent performance index (3) remains finite.",
+        "highlightAnchors": [
+          "mode-dependent admissible control policy",
+          "ensures that the system (2) is mean-square stable",
+          "mode-dependent performance index (3) remains"
+        ],
+        "highlightKeywords": [
+          "continuous",
+          "mean-square stable",
+          "performance index (3) remains finite"
+        ],
+        "image": "evidence/P21/P21-Q04.webp",
+        "fullPageImage": "pages/P21/p04.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P21-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合第 1 页符号表、第 4 页图 1 框图以及第 2 至第 3 页第 2 节建模过程，完成以下推导：\n1. 由图 1 第 $k$ 区域物理结构导出原始状态方程 1 及重构系统方程 2 中全部系数矩阵 $A_k^i、S_{k,l}^i、C_{k,l}^i、H_k^i、B_k^i$ 与互联项 $w_{k,l}(\\sigma)$；\n2. 写出零和博弈性能指标式 3 与鞍点不等式，设值函数 $V_k(\\sigma) = x_k(\\sigma)^\\mathrm{T} P_k^i x_k(\\sigma)$，通过弱无穷小算子 $\\mathcal{L}(V_k(\\sigma))$、Hamiltonian 函数 $\\mathcal{H}_k$ 与 Bellman 最优性一阶驻点条件，完整推导最优反馈增益 $K_k^i、I_k^i、L_{k,l}^i$ 以及并行耦合博弈代数 Riccati 方程即 CGAREs 式 6。",
+      "answer": "1. 取五维状态 $x_k(\\sigma) = [\\Delta f_k(\\sigma), \\Delta P_m^k(\\sigma), \\Delta Y_k(\\sigma), \\Delta P_{\\mathrm{tie}}^k(\\sigma), \\int_0^\\sigma ACE_k(s)\\,\\mathrm{d}s]^\\mathrm{T}$，利用伪逆关系 $x_l(\\sigma) = -\\check{K}_l^i \\mu_l(\\sigma)$、$e=[-1,0,0,0,0]^\\mathrm{T}$ 与 $C_{k,l}^i = -S_{k,l}^i e = [0,0,0,-2\\pi T_{k,l}^i,0]^\\mathrm{T}$，得重构方程 $\\dot{x}_k(\\sigma) = A_k^i x_k(\\sigma) + B_k^i \\mu_k(\\sigma) + H_k^i \\Delta P_L^k(\\sigma) + \\sum_{l=1,l\\neq k}^O C_{k,l}^i w_{k,l}(\\sigma)$，其中 $w_{k,l}(\\sigma) = -\\check{K}_{l,(1,1)}^i \\mu_l(\\sigma)$。\n2. 最优反馈策略增益依次为 $K_k^i = (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i$、$I_k^i = (\\eta_1)^{-2}(H_k^i)^\\mathrm{T} P_k^i$、$L_{k,l}^i = (\\eta_2)^{-2}(C_{k,l}^i)^\\mathrm{T} P_k^i$，代入 $\\mathcal{H}_k = 0$ 得到第 $k$ 区域模态 $i$ 的并行 CGARE 式 6：\n$$\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i + P_k^i\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right) - P_k^i B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i + (\\eta_1)^{-2} P_k^i H_k^i (H_k^i)^\\mathrm{T} P_k^i + (\\eta_2)^{-2} \\sum_{l=1,l\\neq k}^O P_k^i C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i + Q_k^i + \\sum_{j=1,j\\neq i}^N \\gamma_{i,j} P_k^j = 0.$$",
+      "explanation": "第一步：由图 1 第 $k$ 区域传递函数框图建立动力学方程 1 与重构模型式 2。\n设马尔可夫跳变过程 $r(\\sigma) = i \\in \\mathbb{N} = \\{1,2,\\dots,N\\}$。由图 1 各物理环节传递函数直接写出五个一阶微分方程：\n- 电力系统惯性与阻尼环节 $\\frac{1}{D_k^i + s M_k^i}$ 输入为 $\\Delta P_m^k - \\Delta P_L^k - \\Delta P_{\\mathrm{tie}}^k$，故\n$$\\Delta \\dot{f}_k(\\sigma) = -\\frac{D_k^i}{M_k^i}\\Delta f_k(\\sigma) + \\frac{1}{M_k^i}\\Delta P_m^k(\\sigma) - \\frac{1}{M_k^i}\\Delta P_{\\mathrm{tie}}^k(\\sigma) - \\frac{1}{M_k^i}\\Delta P_L^k(\\sigma);$$\n- 汽轮机环节 $\\frac{1}{1+s T_\\sigma^{k,i}}$ 给出\n$$\\Delta \\dot{P}_m^k(\\sigma) = -\\frac{1}{T_\\sigma^{k,i}}\\Delta P_m^k(\\sigma) + \\frac{1}{T_\\sigma^{k,i}}\\Delta Y_k(\\sigma);$$\n- 调速器环节 $\\frac{1}{1+s T_g^{k,i}}$ 输入为 $\\mu_k(\\sigma) - \\frac{1}{\\xi_k^i}\\Delta f_k(\\sigma)$，故\n$$\\Delta \\dot{Y}_k(\\sigma) = -\\frac{1}{\\xi_k^i T_g^{k,i}}\\Delta f_k(\\sigma) - \\frac{1}{T_g^{k,i}}\\Delta Y_k(\\sigma) + \\frac{1}{T_g^{k,i}}\\mu_k(\\sigma);$$\n- 联络线功率偏差环节 $\\frac{2\\pi}{s}$ 输入为 $\\sum_{l=1,l\\neq k}^O T_{k,l}^i \\Delta f_k - \\sum_{l=1,l\\neq k}^O T_{k,l}^i \\Delta f_l$，故\n$$\\Delta \\dot{P}_{\\mathrm{tie}}^k(\\sigma) = \\left(\\sum_{l=1,l\\neq k}^O 2\\pi T_{k,l}^i\\right)\\Delta f_k(\\sigma) - \\sum_{l=1,l\\neq k}^O 2\\pi T_{k,l}^i \\Delta f_l(\\sigma);$$\n- 区域控制误差定义为 $ACE_k(\\sigma) = \\beta_k^i \\Delta f_k(\\sigma) + \\Delta P_{\\mathrm{tie}}^k(\\sigma)$，经积分器 $s^{-1}$ 得第五状态导数 $\\frac{\\mathrm{d}}{\\mathrm{d}\\sigma}\\int_0^\\sigma ACE_k(s)\\,\\mathrm{d}s = \\beta_k^i \\Delta f_k(\\sigma) + \\Delta P_{\\mathrm{tie}}^k(\\sigma)$。\n将状态记为 $x_k(\\sigma) = [\\Delta f_k(\\sigma), \\Delta P_m^k(\\sigma), \\Delta Y_k(\\sigma), \\Delta P_{\\mathrm{tie}}^k(\\sigma), \\int_0^\\sigma ACE_k(s)\\,\\mathrm{d}s]^\\mathrm{T}$，整理成矩阵方程 1：\n$$\\dot{x}_k(\\sigma) = A_k^i x_k(\\sigma) + B_k^i \\mu_k(\\sigma) + H_k^i \\Delta P_L^k(\\sigma) + \\sum_{l=1,l\\neq k}^O S_{k,l}^i x_l(\\sigma),$$\n各矩阵具体为\n$$A_k^i = \\begin{bmatrix} -\\frac{D_k^i}{M_k^i} & \\frac{1}{M_k^i} & 0 & -\\frac{1}{M_k^i} & 0 \\\\ 0 & -\\frac{1}{T_\\sigma^{k,i}} & \\frac{1}{T_\\sigma^{k,i}} & 0 & 0 \\\\ -\\frac{1}{\\xi_k^i T_g^{k,i}} & 0 & -\\frac{1}{T_g^{k,i}} & 0 & 0 \\\\ \\sum_{l=1,l\\neq k}^O 2\\pi T_{k,l}^i & 0 & 0 & 0 & 0 \\\\ \\beta_k^i & 0 & 0 & 1 & 0 \\end{bmatrix}, \\quad B_k^i = \\begin{bmatrix} 0 \\\\ 0 \\\\ \\frac{1}{T_g^{k,i}} \\\\ 0 \\\\ 0 \\end{bmatrix}, \\quad H_k^i = \\begin{bmatrix} -\\frac{1}{M_k^i} \\\\ 0 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix},$$\n而 $S_{k,l}^i$ 仅在第四行第一列取 $-2\\pi T_{k,l}^i$ 其余元素全为 $0$。\n为解耦邻区状态 $x_l(\\sigma)$，区域控制中心采用状态反馈 $\\mu_l(\\sigma) = -K_l^i x_l(\\sigma)$，由文献 [45] 的 Moore-Penrose 伪逆关系有 $x_l(\\sigma) = -\\check{K}_l^i \\mu_l(\\sigma)$，从而第一分量满足 $\\Delta f_l(\\sigma) = -\\check{K}_{l,(1,1)}^i \\mu_l(\\sigma) \\triangleq w_{k,l}(\\sigma)$。令 $e = [-1, 0, 0, 0, 0]^\\mathrm{T}$ 且 $C_{k,l}^i = -S_{k,l}^i e = [0, 0, 0, -2\\pi T_{k,l}^i, 0]^\\mathrm{T}$，验证矩阵乘法可知 $S_{k,l}^i x_l(\\sigma) = [0, 0, 0, -2\\pi T_{k,l}^i \\Delta f_l(\\sigma), 0]^\\mathrm{T} = C_{k,l}^i w_{k,l}(\\sigma)$，即得重构模型式 2：\n$$\\dot{x}_k(\\sigma) = A_k^i x_k(\\sigma) + B_k^i \\mu_k(\\sigma) + H_k^i \\Delta P_L^k(\\sigma) + \\sum_{l=1,l\\neq k}^O C_{k,l}^i w_{k,l}(\\sigma).$$\n\n第二步：构建零和博弈指标式 3、鞍点条件与 Hamiltonian 函数式 4。\n引入加权矩阵 $Q_k^i \\in \\mathbb{R}^{5\\times 5}$、$R_k^i \\in \\mathbb{R}^{1\\times 1}$ 以及扰动衰减常数 $\\eta_1、\\eta_2$，定义性能指标式 3：\n$$J_k(\\mu_k, \\Delta P_L^k, w_{k,l}) = E\\left(\\int_\\sigma^\\infty \\left( x_k(\\ell)^\\mathrm{T} Q_k^i x_k(\\ell) + \\mu_k(\\ell)^\\mathrm{T} R_k^i \\mu_k(\\ell) - (\\eta_2)^2 \\sum_{l=1,l\\neq k}^O w_{k,l}(\\ell)^\\mathrm{T} w_{k,l}(\\ell) - (\\eta_1)^2 \\Delta P_L^k(\\ell)^\\mathrm{T} \\Delta P_L^k(\\ell) \\right)\\mathrm{d}\\ell\\right).$$\n控制输入 $\\mu_k$ 极小化指标，而负荷扰动 $\\Delta P_L^k$ 与互联项 $w_{k,l}$ 极大化指标，三者构成零和博弈鞍点 $(\\mu_k^*, (\\Delta P_L^k)^*, w_{k,l}^*)$，满足\n$$J_k\\left(\\mu_k, (\\Delta P_L^k)^*, w_{k,l}^*\\right) \\ge J_k\\left(\\mu_k^*, (\\Delta P_L^k)^*, w_{k,l}^*\\right) \\ge J_k\\left(\\mu_k^*, \\Delta P_L^k, w_{k,l}\\right).$$\n设模态 $r(\\sigma) = i$ 下的二次型值函数为 $V_k(\\sigma) = x_k(\\sigma)^\\mathrm{T} P_k^i x_k(\\sigma)$，定义对应 Hamiltonian 函数式 4：\n$$\\mathcal{H}_k = \\mathcal{L}(V_k(\\sigma)) + x_k^\\mathrm{T} Q_k^i x_k + \\mu_k^\\mathrm{T} R_k^i \\mu_k - (\\eta_2)^2 \\sum_{l=1,l\\neq k}^O w_{k,l}^\\mathrm{T} w_{k,l} - (\\eta_1)^2 (\\Delta P_L^k)^\\mathrm{T} \\Delta P_L^k.$$\n\n第三步：计算弱无穷小算子 $\\mathcal{L}(V_k(\\sigma))$ 并按 Bellman 最优性导出 CGAREs 式 6。\n由马尔可夫转移概率 $\\Pr\\{r(\\sigma+\\Delta\\sigma)=j \\mid r(\\sigma)=i\\} = \\gamma_{i,j}\\Delta\\sigma + \\varrho(\\Delta\\sigma)$ 对应 $j\\neq i$ 以及 $1 + \\gamma_{i,i}\\Delta\\sigma + \\varrho(\\Delta\\sigma)$ 对应 $j=i$，利用 $\\lim_{\\Delta\\sigma\\to 0}\\frac{\\varrho(\\Delta\\sigma)}{\\Delta\\sigma} = 0$，计算条件期望微分极限得\n$$\\mathcal{L}(V_k(\\sigma)) = \\lim_{\\Delta\\sigma\\to 0}\\frac{E\\left[x_k(\\sigma+\\Delta\\sigma)^\\mathrm{T} P_k^{r(\\sigma+\\Delta\\sigma)} x_k(\\sigma+\\Delta\\sigma) \\mid x_k(\\sigma), r(\\sigma)=i\\right] - x_k(\\sigma)^\\mathrm{T} P_k^i x_k(\\sigma)}{\\Delta\\sigma}$$\n$$= 2 x_k(\\sigma)^\\mathrm{T} P_k^i \\left(A_k^i x_k(\\sigma) + B_k^i \\mu_k(\\sigma) + \\sum_{l=1,l\\neq k}^O C_{k,l}^i w_{k,l}(\\sigma) + H_k^i \\Delta P_L^k(\\sigma)\\right) + x_k(\\sigma)^\\mathrm{T}\\left(\\sum_{j=1}^N \\gamma_{i,j} P_k^j\\right)x_k(\\sigma).$$\n将 $\\mathcal{L}(V_k(\\sigma))$ 代入 $\\mathcal{H}_k$ 并令一阶偏导数为 $0$：\n$$\\frac{\\partial \\mathcal{H}_k}{\\partial \\mu_k} = 2(B_k^i)^\\mathrm{T} P_k^i x_k + 2 R_k^i \\mu_k = 0 \\Longrightarrow \\mu_k(\\sigma) = -(R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i x_k(\\sigma) = -K_k^i x_k(\\sigma),$$\n$$\\frac{\\partial \\mathcal{H}_k}{\\partial \\Delta P_L^k} = 2(H_k^i)^\\mathrm{T} P_k^i x_k - 2(\\eta_1)^2 \\Delta P_L^k = 0 \\Longrightarrow \\Delta P_L^k(\\sigma) = (\\eta_1)^{-2}(H_k^i)^\\mathrm{T} P_k^i x_k(\\sigma) = I_k^i x_k(\\sigma),$$\n$$\\frac{\\partial \\mathcal{H}_k}{\\partial w_{k,l}} = 2(C_{k,l}^i)^\\mathrm{T} P_k^i x_k - 2(\\eta_2)^2 w_{k,l} = 0 \\Longrightarrow w_{k,l}(\\sigma) = (\\eta_2)^{-2}(C_{k,l}^i)^\\mathrm{T} P_k^i x_k(\\sigma) = L_{k,l}^i x_k(\\sigma).$$\n由此确定反馈增益矩阵 $K_k^i = (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i$、$I_k^i = (\\eta_1)^{-2}(H_k^i)^\\mathrm{T} P_k^i$ 与 $L_{k,l}^i = (\\eta_2)^{-2}(C_{k,l}^i)^\\mathrm{T} P_k^i$。将上述三组策略回代至 $\\mathcal{H}_k = 0$，合并线性项与二次项，并把 $\\gamma_{i,i} P_k^i$ 均分至 $\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i + P_k^i\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)$ 中，因对任意 $x_k(\\sigma) \\in \\mathbb{R}^5$ 恒成立，即得并行耦合博弈代数 Riccati 方程组式 6：\n$$\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i + P_k^i\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right) - P_k^i B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i + (\\eta_1)^{-2} P_k^i H_k^i (H_k^i)^\\mathrm{T} P_k^i + (\\eta_2)^{-2} \\sum_{l=1,l\\neq k}^O P_k^i C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i + Q_k^i + \\sum_{j=1,j\\neq i}^N \\gamma_{i,j} P_k^j = 0.$$",
+      "keyTakeaway": "借助状态反馈伪逆将互联耦合转化为标量对抗输入后，弱无穷小算子把马尔可夫跳变项 $\\sum_j \\gamma_{i,j} P_k^j$ 引入 Hamiltonian，进而按 Bellman 极值条件推出带耦合和项 $\\sum_{j\\neq i}\\gamma_{i,j}P_k^j$ 的并行 CGAREs 式 6。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Performance Index & Saddle Point",
+        "verbatimQuote": "are the weighting matrices; η1 and η2 are constants that represent disturbance attenuation level. This article aims to address the LFC problem in practical applications of power systems through the designs of control policy, disturbance policy, and interconnection policy, while seeking saddle points that satisfy the following inequalities:",
+        "highlightAnchors": [
+          "constants that represent disturbance attenuation level",
+          "designs of control policy, disturbance policy",
+          "seeking saddle points that satisfy the"
+        ],
+        "highlightKeywords": [
+          "disturbance attenuation level",
+          "control policy, disturbance policy, and interconnection policy",
+          "seeking saddle points"
+        ],
+        "image": "evidence/P21/P21-Q05.webp",
+        "fullPageImage": "pages/P21/p03.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P21-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 3 节 A 小节的离线值迭代 VI 更新格式式 7 与判断规则式 8 中，关于随机逼近步长 $\\mathcal{F}_v$ 与有界集合族 $\\Theta_M$ 的越界重置机制，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "步长 $\\mathcal{F}_v$ 取固定正数以满足 $\\sum_{v=0}^\\infty \\mathcal{F}_v < \\infty$，一旦候选矩阵 $\\hat{P}_k^i(s+1) \\notin \\Theta_M$，则将步长加倍以加快越过局部极小区域。"
+        },
+        {
+          "key": "B",
+          "text": "步长 $\\mathcal{F}_v$ 满足 $\\mathcal{F}_v > 0$ 且 $\\sum_{v=0}^\\infty \\mathcal{F}_v = \\infty$、$\\lim_{v\\to\\infty}\\mathcal{F}_v = 0$，当 $\\hat{P}_k^i(s+1) \\notin \\Theta_M$ 时直接保留 $\\hat{P}_k^i(s+1)$ 且保持计数器 $M$ 不变。"
+        },
+        {
+          "key": "C",
+          "text": "当 $\\hat{P}_k^i(s+1) \\in \\Theta_M$ 时，需重置 $P_k^i(s+1) = P_k^i(0)$ 并更新 $M \\leftarrow M+1$，以此防止迭代矩阵无界发散。"
+        },
+        {
+          "key": "D",
+          "text": "步长 $\\mathcal{F}_v$ 满足 $\\mathcal{F}_v > 0$、$\\sum_{v=0}^\\infty \\mathcal{F}_v = \\infty$ 与 $\\lim_{v\\to\\infty}\\mathcal{F}_v = 0$；若 $\\hat{P}_k^i(s+1) \\notin \\Theta_M$，则重置 $P_k^i(s+1) = P_k^i(0)$、令 $M \\leftarrow M+1$ 并将步长减半 $\\mathcal{F}_v \\leftarrow \\frac{\\mathcal{F}_v}{2}$；若 $\\hat{P}_k^i(s+1) \\in \\Theta_M$，则直接接受 $P_k^i(s+1) = \\hat{P}_k^i(s+1)$。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "依据第 4 页左栏式 7 与式 8 的设计细节：随机逼近步长 $\\mathcal{F}_v$ 必须满足标准递减非可和条件 $\\mathcal{F}_v > 0$、$\\sum_{v=0}^\\infty \\mathcal{F}_v = \\infty$ 以及 $\\lim_{v\\to\\infty}\\mathcal{F}_v = 0$，保证迭代既能遍历到任意远的目标解又能随步数增加抑制更新步幅，故选项 A 错误。在计算候选更新 $\\hat{P}_k^i(s+1)$ 之后，式 8 判断其是否落入当前有界集合 $\\Theta_M$：当 $\\hat{P}_k^i(s+1) \\notin \\Theta_M$ 时，说明当前步长下迭代超出范围，此时执行重置 $P_k^i(s+1) = P_k^i(0)$，同时扩大集合索引 $M \\leftarrow M+1$ 并把步长减半 $\\mathcal{F}_v \\leftarrow \\frac{\\mathcal{F}_v}{2}$；当 $\\hat{P}_k^i(s+1) \\in \\Theta_M$ 时，直接接受 $P_k^i(s+1) = \\hat{P}_k^i(s+1)$。选项 B 与选项 C 均写反了判断分支与重置动作。故选项 D 正确。",
+      "keyTakeaway": "VI 阶段借助 $\\mathcal{F}_v>0$、$\\sum \\mathcal{F}_v = \\infty$、$\\mathcal{F}_v \\to 0$ 的步长条件及 $\\Theta_M$ 越界重置并半缩步长的保护机制，保证在缺乏初始稳定策略时迭代序列保持有界。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Offline VI Initialization & Update",
+        "verbatimQuote": "can make the system closed-loop stable, which functions as the initial stable control policy for the next stage of PI. Set iteration number s = 0, the collection of set ΘM and counter M = 0, then updating Pi k (s + 1) by (7) and (8)",
+        "highlightAnchors": [
+          "can make the system closed-loop stable",
+          "initial stable control policy for the",
+          "Set iteration number s = 0"
+        ],
+        "highlightKeywords": [
+          "closed-loop stable",
+          "initial stable control policy",
+          "collection of set ΘM"
+        ],
+        "image": "evidence/P21/P21-Q06.webp",
+        "fullPageImage": "pages/P21/p04.webp",
+        "highlightLines": 3
+      }
+    },
+    {
+      "id": "P21-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于第 4 节图 2 的混合模态数据采集、模态相关数据分类流程以及在线 VI 与在线 PI 所构造的三类状态数据矩阵 $\\mathrm{\\Gamma}_{kxx}^i、\\varGamma_{kxx}^i、\\varGamma_{kxx}^{\\upsilon,i}$，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "在线采集阶段仍需在仿真中分离出 $N$ 个独立的单模态线性子系统分别激励采数，才能构造每个模态对应的矩阵 $\\mathrm{\\Gamma}_{kxx}^i$ 与 $\\Lambda_{kx\\mu}^i$。"
+        },
+        {
+          "key": "B",
+          "text": "基于在足够小区间 $[\\sigma, \\sigma+\\Delta\\sigma]$ 内系统模态保持不变的近似，算法直接沿真实跳变轨迹采集混合模态片段并按观测模态 $i$ 归类至对应数据桶；其中 $\\mathrm{\\Gamma}_{kxx}^i$ 仅含区间端点 $\\operatorname{vecv}$ 差值用于在线 VI 右端 $\\varPsi_k^i(s)$，$\\varGamma_{kxx}^{\\upsilon,i}$ 为 $\\operatorname{vecv}(x_k)$ 的区间积分用于在线 VI 回归阵 $\\varXi_k^i(s)$，而 $\\varGamma_{kxx}^i$ 在端点差值上叠加了转移率积分项 $\\lambda_\\iota = \\gamma_{i,i}\\int_{\\sigma_{\\iota-1}^i}^{\\sigma_\\iota^i}\\operatorname{vecv}(x_k^\\mathrm{T}(\\ell))\\,\\mathrm{d}\\ell$ 用于在线 PI 回归阵 $\\varTheta_k^i(s)$。"
+        },
+        {
+          "key": "C",
+          "text": "矩阵 $\\varGamma_{kxx}^i$ 中的补偿项 $\\lambda_\\iota$ 由全部非对角转移率 $\\sum_{j\\neq i}\\gamma_{i,j}$ 乘以控制输入积分构成，且用于在线 VI 回归阵 $\\varXi_k^i(s)$。"
+        },
+        {
+          "key": "D",
+          "text": "为了消除模态跳变对区间积分的干扰，图 2 仅保留系统连续停留在模态 $1$ 的数据段，其余模态 $2$ 至 $N$ 的数据矩阵均由模态 $1$ 乘以转移率比例系数推算得到。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "依据论文第 5 至第 7 页及图 2 的在线数据构造流程：在线阶段不再依赖子系统分解构造虚拟子系统，而是在足够小采样区间 $[\\sigma, \\sigma+\\Delta\\sigma]$ 内近似认为马尔可夫模态 $r(\\sigma)=i$ 保持不变，直接沿真实跳变系统运行轨迹采集混合模态短区间数据，按当前观测到的模态编号 $i \\in \\{1,2,\\dots,N\\}$ 分别归档到对应模态的数据集中，记属于模态 $i$ 的时刻序列为 $\\sigma_0^i < \\cdots < \\sigma_\\iota^i$，因此选项 A 与 D 均错误。进一步核对第 6 页三类 $\\Gamma$ 矩阵的精确分工：第一，正体 $\\mathrm{\\Gamma}_{kxx}^i$ 的第 $\\iota$ 行为 $\\operatorname{vecv}(x_k^\\mathrm{T}(\\sigma_\\iota^i)) - \\operatorname{vecv}(x_k^\\mathrm{T}(\\sigma_{\\iota-1}^i))$，对应在线 VI 积分式 14 左端 $V_k(\\sigma+\\Delta\\sigma)-V_k(\\sigma)$，组成在线 VI 右端项 $\\varPsi_k^i(s) = \\mathrm{\\Gamma}_{kxx}^i\\operatorname{vecs}(P_k^i(s))$；第二，带角标 $\\upsilon$ 的斜体 $\\varGamma_{kxx}^{\\upsilon,i}$ 的第 $\\iota$ 行为 $\\int_{\\sigma_{\\iota-1}^i}^{\\sigma_\\iota^i}\\operatorname{vecv}(x_k(\\ell))\\,\\mathrm{d}\\ell$，对应式 14 右端首项 $\\int x_k^\\mathrm{T} Z_k^i(s) x_k\\,\\mathrm{d}\\ell$，进入在线 VI 回归阵 $\\varXi_k^i(s)$；第三，斜体 $\\varGamma_{kxx}^i$ 的第 $\\iota$ 行为 $\\operatorname{vecv}(x_k^\\mathrm{T}(\\sigma_\\iota^i)) - \\operatorname{vecv}(x_k^\\mathrm{T}(\\sigma_{\\iota-1}^i)) + \\lambda_\\iota$，其中 $\\lambda_\\iota = \\gamma_{i,i}\\int_{\\sigma_{\\iota-1}^i}^{\\sigma_\\iota^i}\\operatorname{vecv}(x_k^\\mathrm{T}(\\ell))\\,\\mathrm{d}\\ell$ 源自在线 PI 积分 Bellman 方程式 19 末项 $-\\int x_k^\\mathrm{T}\\gamma_{i,i} P_k^i(s) x_k\\,\\mathrm{d}\\ell$ 移项至左端后与 $V_k(\\sigma+\\Delta\\sigma)-V_k(\\sigma)$ 的合并结果，进入在线 PI 回归阵 $\\varTheta_k^i(s)$，故选项 C 错误、选项 B 完全准确。",
+      "keyTakeaway": "免 SD 的关键在于沿真实跳变轨迹进行短区间混合模态采集并按模态归类；三类状态数据矩阵 $\\mathrm{\\Gamma}_{kxx}^i$、$\\varGamma_{kxx}^{\\upsilon,i}$ 与含 $+\\lambda_\\iota$ 的 $\\varGamma_{kxx}^i$ 分别服务于在线 VI 右端、在线 VI 回归阵与在线 PI 回归阵。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section IV · Online HI Method",
+        "verbatimQuote": "In this section, based on Assumption 1 and the offline HI scheme presented in Section III, an online HI method is developed. Unlike most existing studies on optimized control of MJSs, the proposed method does not require SD. It is noteworthy that to achieve a truly model-free online algorithm, the transition rate can be identified online using an approach similar to [28, Algorithm 3].",
+        "highlightAnchors": [
+          "proposed method does not require SD",
+          "achieve a truly model-free online algorithm",
+          "transition rate can be identified online"
+        ],
+        "highlightKeywords": [
+          "does not require SD",
+          "truly model-free online algorithm",
+          "transition rate can be identified online"
+        ],
+        "image": "evidence/P21/P21-Q07.webp",
+        "fullPageImage": "pages/P21/p05.webp",
+        "highlightLines": 3
+      }
+    },
+    {
+      "id": "P21-Q08",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "详细阐述第 3 节提出的离线混合迭代算法 Algorithm 1 的完整数学结构与执行流程：\n1. 说明如何将 CGARE 式 6 转化为耦合 Lyapunov 方程式 9 与策略改进式 10，并明确指出矩阵 $A_k^i(s)$ 与 $Q_k^i(s)$ 的显式表达式；\n2. 写出 Algorithm 1 的输入、输出、初始化、第一循环即 VI 阶段、阶段切换操作以及第二循环即 PI 阶段的完整流程与退出判据；\n3. 结合 Remark 1 说明离线 HI 算法相较于文献 [32] 离线 PI 算法和文献 [37] 离线 VI 算法在初始策略需求与收敛速度阶方面的理论差异。",
+      "answer": "1. 将 CGARE 式 6 改写为迭代 Lyapunov 方程 $(A_k^i(s))^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i(s) + Q_k^i(s) = 0$，其中 $A_k^i(s) = A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s) + H_k^i I_k^i(s) + \\sum_{l\\neq k}^O C_{k,l}^i L_{k,l}^i(s)$，$Q_k^i(s) = Q_k^i + (K_k^i(s))^\\mathrm{T} R_k^i K_k^i(s) - (\\eta_1)^2(I_k^i(s))^\\mathrm{T} I_k^i(s) - (\\eta_2)^2\\sum_{l\\neq k}^O (L_{k,l}^i(s))^\\mathrm{T} L_{k,l}^i(s) + \\sum_{j\\neq i}^N \\gamma_{i,j} P_k^j(s-1)$，再由式 10 更新三组增益。\n2. Algorithm 1 以初值为 $0$ 的增益 $K_k^i(0)=I_k^i(0)=L_{k,l}^i(0)=0$ 启动，第一循环执行式 7 与式 8 直到同时满足 $P_k^i(s) > 0$ 与退出不等式 11，随后将 $I_k^i(s+1)$ 与 $L_{k,l}^i(s+1)$ 设为 $0$ 并将 $K_k^i(s+1)$ 作为初始稳定增益送入第二循环，反复求解式 9 与更新式 10 直至 $\\|P_k^i(s)-P_k^i(s-1)\\| < \\varepsilon_1$，输出 $\\{(P_k^1)^*, \\dots, (P_k^N)^*\\}$。\n3. 依据 Remark 1，离线 HI 不再需要文献 [32] 离线 PI 所必需的初始稳定控制策略；同时按文献 [40, Th. 3] 具有二阶收敛速度，显著快于仅具次线性收敛速度的文献 [37] 离线 VI，从而获得更高的收敛速度 CS 与收敛精度 CA。",
+      "explanation": "第一步：由 CGARE 式 6 导出离线策略迭代的耦合 Lyapunov 方程式 9 与策略改进式 10。\n在第 $s$ 步给定控制、扰动与互联反馈增益 $K_k^i(s)、I_k^i(s)、L_{k,l}^i(s)$，构造闭环等效系统矩阵与增广状态权重矩阵：\n$$A_k^i(s) = A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s) + H_k^i I_k^i(s) + \\sum_{l=1,l\\neq k}^O C_{k,l}^i L_{k,l}^i(s),$$\n$$Q_k^i(s) = Q_k^i + \\left(K_k^i(s)\\right)^\\mathrm{T} R_k^i K_k^i(s) - (\\eta_1)^2 \\left(I_k^i(s)\\right)^\\mathrm{T} I_k^i(s) - (\\eta_2)^2 \\sum_{l=1,l\\neq k}^O \\left(L_{k,l}^i(s)\\right)^\\mathrm{T} L_{k,l}^i(s) + \\sum_{j=1,j\\neq i}^N \\gamma_{i,j} P_k^j(s-1).$$\n注意非对角模态耦合和项采用上一迭代步矩阵 $P_k^j(s-1)$，从而把非线性耦合 Riccati 方程组转化为关于当前步 $P_k^i(s)$ 的线性 Lyapunov 方程式 9：\n$$\\left(A_k^i(s)\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i(s) + Q_k^i(s) = 0.$$\n解出 $P_k^i(s)$ 后，依据 Bellman 极值公式按式 10 更新下一步策略增益：\n$$K_k^i(s+1) = (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(s), \\quad I_k^i(s+1) = (\\eta_1)^{-2}(H_k^i)^\\mathrm{T} P_k^i(s), \\quad L_{k,l}^i(s+1) = (\\eta_2)^{-2}(C_{k,l}^i)^\\mathrm{T} P_k^i(s).$$\n\n第二步：完整列出离线混合迭代算法 Algorithm 1 的执行步骤。\n- 输入：初始增益 $K_k^i(0) = I_k^i(0) = L_{k,l}^i(0) = 0$。\n- 输出：各模态最优值函数矩阵集合 $\\{(P_k^1)^*, \\dots, (P_k^i)^*, \\dots, (P_k^N)^*\\}$。\n- 初始化：设定迭代计数器 $s = 0$、满足 $\\mathcal{F}_v > 0$ 与 $\\sum_{v=0}^\\infty \\mathcal{F}_v = \\infty$ 及 $\\lim_{v\\to\\infty}\\mathcal{F}_v = 0$ 的步长 $\\mathcal{F}_v$、有界集合族 $\\Theta_M$、集合计数器 $M = 0$ 以及充分小的正精度阈值 $\\varepsilon_1$。\n- 第一循环即离线 VI 阶段：当 $P_k^i(s) \\le 0$ 或者\n$$2\\left(K_k^i(s+1)\\right)^\\mathrm{T} R_k^i K_k^i(s+1) - \\left[\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)\\right] \\le 0$$\n成立时，持续执行步骤 I 至 III：\n  * 步骤 I：按式 7 计算候选矩阵\n$$\\hat{P}_k^i(s+1) \\leftarrow P_k^i(s) + \\mathcal{F}_v\\left(\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right) + Q_k^i - P_k^i(s) B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(s) + (\\eta_1)^{-2} P_k^i(s) H_k^i (H_k^i)^\\mathrm{T} P_k^i(s) + (\\eta_2)^{-2}\\sum_{l=1,l\\neq k}^O P_k^i(s) C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i(s) + \\sum_{j=1,j\\neq i}^N \\gamma_{i,j} P_k^j(s)\\right).$$\n  * 步骤 II：按式 8 检验集合归属。若 $\\hat{P}_k^i(s+1) \\notin \\Theta_M$，则重置 $P_k^i(s+1) = P_k^i(0)$、令 $M \\leftarrow M+1$ 并将步长减半 $\\mathcal{F}_v \\leftarrow \\frac{\\mathcal{F}_v}{2}$；否则接受 $P_k^i(s+1) = \\hat{P}_k^i(s+1)$。\n  * 步骤 III：令 $s = s+1$ 重复步骤 I 与 II，直至循环条件不再成立即同时满足 $P_k^i(s) > 0$ 且退出不等式 11 成立。\n- 第二循环即离线 PI 阶段：在退出第一循环后，当 $\\|P_k^i(s) - P_k^i(s-1)\\| \\ge \\varepsilon_1$ 时持续执行步骤 IV 与 V：\n  * 步骤 IV：阶段交接时令扰动与互联初始增益 $I_k^i(s+1) = 0$、$L_{k,l}^i(s+1) = 0$，将第一循环输出的稳定控制增益 $K_k^i(s+1)$ 作为初始容许增益代入耦合 Lyapunov 方程式 9 求解 $P_k^i(s)$，再通过式 10 更新 $K_k^i(s+1)、I_k^i(s+1)、L_{k,l}^i(s+1)$。\n  * 步骤 V：令 $s = s+1$ 重复步骤 IV，直至满足精度判据 $\\|P_k^i(s) - P_k^i(s-1)\\| < \\varepsilon_1$ 终止。\n\n第三步：依据 Remark 1 对比离线 HI 与传统离线 PI、VI 的性能差异。\n1. 与文献 [32] 离线 PI 算法相比：纯 PI 必须以已知初始稳定控制策略启动才能保证 Lyapunov 方程存在正定解；Algorithm 1 通过前置 VI 循环自动产生满足 Theorem 1 的 MDACP，完全去除对初始稳定控制策略的依赖。\n2. 与文献 [37] 离线 VI 算法相比：随机逼近型离线 VI 受递减步长限制，仅具有次线性收敛速度，在接近最优解时需要极多迭代且最终精度受限；而依据文献 [40, Th. 3]，Algorithm 1 进入 PI 阶段后展现二阶即二次收敛特性，因此在相同精度要求下具备更快的收敛速度 CS 与更高的收敛精度 CA。",
+      "keyTakeaway": "Algorithm 1 利用非对角前步耦合项将 CGARE 线性化为 Lyapunov 方程，以 VI 阶段满足退出不等式 11 生成 MDACP，交由二阶收敛的 PI 阶段高速逼近最优解。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-B · Algorithm 1 & Remark 1",
+        "verbatimQuote": "Remark 1: Algorithm 1 is an offline HI algorithm that combines the advantages of VI and PI. Compared with the offline PI algorithm in [32], it does not require an initial stable control policy. Moreover, according to [40, Th. 3], the offline HI Algorithm 1 exhibits quadratic convergence. In contrast, the offline VI method in [37] achieves only sublinear convergence. Therefore, Algorithm 1 demonstrates faster CS and higher CA compared with VI.",
+        "highlightAnchors": [
+          "combines the advantages of VI and PI",
+          "Algorithm 1 exhibits quadratic convergence",
+          "achieves only sublinear convergence"
+        ],
+        "highlightKeywords": [
+          "does not require an initial stable control policy",
+          "quadratic convergence",
+          "sublinear convergence"
+        ],
+        "image": "evidence/P21/P21-Q08.webp",
+        "fullPageImage": "pages/P21/p05.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P21-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完整推导第 4 节完全无模型的在线混合迭代算法 Algorithm 2：\n1. 从区间 $[\\sigma, \\sigma+\\Delta\\sigma]$ 内二次型值函数微分式 13 出发，推导出在线 VI 积分方程式 14、克罗内克积压缩形式式 15 以及最小二乘求解式 18，并说明 Algorithm 2 如何无需矩阵 $A_k^i、B_k^i、H_k^i、C_{k,l}^i$ 完成 VI 候选矩阵更新 $\\hat{P}_k^i(s+1)$ 与第一循环退出判据检验；\n2. 写出在线 PI 阶段由积分 Bellman 方程式 19 经克罗内克积变换至回归方程 20 与最小二乘求解式 21 的完整矩阵块 $\\varTheta_k^i(s)、\\emptyset_{kx\\mu}^i、\\emptyset_{kxf}^i、\\emptyset_{k,lxw}^i、\\mathrm{\\Psi}_k^i(s)$；\n3. 结合 Remark 2 阐明 Algorithm 2 相较于文献 [26]、[27] 与 [36] 的工程优势。",
+      "answer": "1. 定义 $Z_k^i(s) = (A_k^i)^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i$，将式 13 沿模态 $i$ 不变短区间 $[\\sigma, \\sigma+\\Delta\\sigma]$ 积分得式 14，利用克罗内克积写成 $\\varXi_k^i(s) \\theta_{\\mathrm{VI}} = \\varPsi_k^i(s)$，在满秩时由最小二乘式 18 直接解出 $Z_k^i(s)、K_k^i(s+1)、I_k^i(s+1)、L_{k,l}^i(s+1)$。将四者回代即可构造完全不含系统矩阵的在线 VI 更新式与退出判据 $P_k^i(s) > 0$ 且 $2(K_k^i(s+1))^\\mathrm{T} R_k^i K_k^i(s+1) > Z_k^i(s) + \\gamma_{i,i} P_k^i(s)$。\n2. 在线 PI 由式 19 经克罗内克积化为 $\\varTheta_k^i(s) \\theta_{\\mathrm{PI}} = \\mathrm{\\Psi}_k^i(s)$，其中 $\\varTheta_k^i(s) = [\\varGamma_{kxx}^i, \\emptyset_{kx\\mu}^i, \\emptyset_{kxf}^i, \\emptyset_{k,1xw}^i, \\dots, \\emptyset_{k,Oxw}^i]$，$\\mathrm{\\Psi}_k^i(s) = -\\Lambda_{kxx}^i \\operatorname{vec}(Q_k^i(s))$，由最小二乘式 21 同步求得 $P_k^i(s)$ 与下一步增益，迭代至 $\\|P_k^i(s)-P_k^i(s-1)\\| < \\varepsilon_2$。\n3. 依据 Remark 2，Algorithm 2 既消除文献 [26]、[27] 对虚拟 SD 数据的依赖，又在文献 [36] 基础上给出真实数据驱动的 VI 与 PI 完整推导并消除对 MDACP 的依赖。",
+      "explanation": "第一步：推导在线 VI 方程 13 至 18 及完全无模型 VI 更新与退出机制。\n依据 Assumption 1，马尔可夫模态 $r(\\sigma)=i$ 可在线观测且转移率 $\\gamma_{i,j}$ 可参照文献 [28, Algorithm 3] 在线辨识。假设在足够小的时间段 $[\\sigma, \\sigma+\\Delta\\sigma]$ 内系统模态维持在 $i$ 不变，对 $V_k(\\sigma) = x_k^\\mathrm{T}(\\sigma) P_k^i(s) x_k(\\sigma)$ 求时间导数并代入系统式 2：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}\\sigma}\\left(x_k^\\mathrm{T}(\\sigma) P_k^i(s) x_k(\\sigma)\\right) = x_k^\\mathrm{T}(\\sigma)\\left((A_k^i)^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i\\right)x_k(\\sigma) + 2\\mu_k^\\mathrm{T}(\\sigma)(B_k^i)^\\mathrm{T} P_k^i(s) x_k(\\sigma) + 2(\\Delta P_L^k(\\sigma))^\\mathrm{T}(H_k^i)^\\mathrm{T} P_k^i(s) x_k(\\sigma) + 2\\sum_{l=1,l\\neq k}^O w_{k,l}^\\mathrm{T}(\\sigma)(C_{k,l}^i)^\\mathrm{T} P_k^i(s) x_k(\\sigma).$$\n引入记号 $Z_k^i(s) = (A_k^i)^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i$，并利用式 10 恒等替换 $(B_k^i)^\\mathrm{T} P_k^i(s) = R_k^i K_k^i(s+1)$、$(H_k^i)^\\mathrm{T} P_k^i(s) = (\\eta_1)^2 I_k^i(s+1)$ 以及 $(C_{k,l}^i)^\\mathrm{T} P_k^i(s) = (\\eta_2)^2 L_{k,l}^i(s+1)$，即得式 13。对式 13 两端在 $[\\sigma, \\sigma+\\Delta\\sigma]$ 上积分，得在线 VI 积分方程式 14：\n$$V_k(\\sigma+\\Delta\\sigma) - V_k(\\sigma) = \\int_\\sigma^{\\sigma+\\Delta\\sigma} x_k^\\mathrm{T}(\\ell) Z_k^i(s) x_k(\\ell)\\,\\mathrm{d}\\ell + 2\\int_\\sigma^{\\sigma+\\Delta\\sigma}(R_k^i \\mu_k(\\ell))^\\mathrm{T} K_k^i(s+1) x_k(\\ell)\\,\\mathrm{d}\\ell + 2(\\eta_1)^2\\int_\\sigma^{\\sigma+\\Delta\\sigma}(\\Delta P_L^k(\\ell))^\\mathrm{T} I_k^i(s+1) x_k(\\ell)\\,\\mathrm{d}\\ell + 2(\\eta_2)^2\\int_\\sigma^{\\sigma+\\Delta\\sigma}\\sum_{l=1,l\\neq k}^O w_{k,l}^\\mathrm{T}(\\ell) L_{k,l}^i(s+1) x_k(\\ell)\\,\\mathrm{d}\\ell.$$\n利用克罗内克积恒等式 $a^\\mathrm{T} X b = (b^\\mathrm{T} \\otimes a^\\mathrm{T})\\operatorname{vec}(X)$ 及二次型表示 $x^\\mathrm{T} S x = \\operatorname{vecv}(x^\\mathrm{T})\\operatorname{vecs}(S)$，对属于模态 $i$ 的 $\\iota$ 段采集区间 $[\\sigma_0^i,\\sigma_1^i], \\dots, [\\sigma_{\\iota-1}^i,\\sigma_\\iota^i]$ 堆叠数据矩阵 $\\mathrm{\\Gamma}_{kxx}^i、\\varGamma_{kxx}^{\\upsilon,i}、\\Lambda_{kx\\mu}^i、\\Lambda_{kxf}^i、\\Lambda_{k,lxw}^i$，写成压缩线性系统式 15：\n$$\\varXi_k^i(s)\\begin{bmatrix} \\operatorname{vecs}(Z_k^i(s)) \\\\ \\operatorname{vec}(K_k^i(s+1)) \\\\ \\operatorname{vec}(I_k^i(s+1)) \\\\ \\operatorname{vec}(L_{k,1}^i(s+1)) \\\\ \\vdots \\\\ \\operatorname{vec}(L_{k,O}^i(s+1)) \\end{bmatrix} = \\varPsi_k^i(s),$$\n其中 $\\varXi_k^i(s) = \\left[\\varGamma_{kxx}^{\\upsilon,i}, 2\\Lambda_{kx\\mu}^i(I_n\\otimes R_k^i), 2(\\eta_1)^2\\Lambda_{kxf}^i, 2(\\eta_2)^2\\Lambda_{k,1xw}^i, \\dots, 2(\\eta_2)^2\\Lambda_{k,Oxw}^i\\right]$，$\\varPsi_k^i(s) = \\mathrm{\\Gamma}_{kxx}^i\\operatorname{vecs}(P_k^i(s))$。当 $\\varXi_k^i(s)$ 列满秩时，最小二乘式 18 直接给出上述未知向量。\n关键的无模型替换体现在两处：第一，注意到\n$$\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right) = Z_k^i(s) + \\gamma_{i,i} P_k^i(s),$$\n同时利用 $P_k^i B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i = (K_k^i)^\\mathrm{T} R_k^i K_k^i$、$(\\eta_1)^{-2} P_k^i H_k^i (H_k^i)^\\mathrm{T} P_k^i = (\\eta_1)^2 (I_k^i)^\\mathrm{T} I_k^i$、$(\\eta_2)^{-2} P_k^i C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i = (\\eta_2)^2 (L_{k,l}^i)^\\mathrm{T} L_{k,l}^i$ 以及 $\\gamma_{i,i} P_k^i + \\sum_{j\\neq i}\\gamma_{i,j} P_k^j = \\sum_{j=1}^N \\gamma_{i,j} P_k^j$，Algorithm 2 步骤 I 将离线更新式 7 改写为完全不含系统动态矩阵的在线形式：\n$$\\hat{P}_k^i(s+1) = P_k^i(s) + \\mathcal{F}_v\\left(Z_k^i(s) + Q_k^i - (K_k^i(s))^\\mathrm{T} R_k^i K_k^i(s) + \\sum_{j=1}^N \\gamma_{i,j} P_k^j(s) + (\\eta_1)^2 (I_k^i(s))^\\mathrm{T} I_k^i(s) + (\\eta_2)^2\\sum_{l=1,l\\neq k}^O (L_{k,l}^i(s))^\\mathrm{T} L_{k,l}^i(s)\\right),$$\n随后执行与式 8 相同的 $\\Theta_M$ 集合重置判断；第二，离线退出不等式 11 等价化为无需矩阵 $A_k^i$ 的在线循环停止条件：$P_k^i(s) > 0$ 且 $2(K_k^i(s+1))^\\mathrm{T} R_k^i K_k^i(s+1) > Z_k^i(s) + \\gamma_{i,i} P_k^i(s)$。\n\n第二步：推导在线 PI 回归方程式 20 与最小二乘求解式 21。\n退出 VI 循环后，在步骤 IV 将 $I_k^i(s+1)、L_{k,l}^i(s+1)$ 设为 $0$，将稳定增益 $K_k^i(s+1)$ 传入在线 PI。将积分 Bellman 方程式 19 中各乘积项展开为克罗内克积形式，并把末项 $-\\int x_k^\\mathrm{T}(\\ell)\\gamma_{i,i} P_k^i(s) x_k(\\ell)\\,\\mathrm{d}\\ell$ 移至等式左端，与 $V_k(\\sigma+\\Delta\\sigma) - V_k(\\sigma)$ 合并形成带补偿项 $\\lambda_\\iota = \\gamma_{i,i}\\int_{\\sigma_{\\iota-1}^i}^{\\sigma_\\iota^i}\\operatorname{vecv}(x_k^\\mathrm{T}(\\ell))\\,\\mathrm{d}\\ell$ 的斜体矩阵 $\\varGamma_{kxx}^i$；再把其余含下一代增益 $K_k^i(s+1)、I_k^i(s+1)、L_{k,l}^i(s+1)$ 的项全部移至左端，保留已知项 $-\\int x_k^\\mathrm{T} Q_k^i(s) x_k\\,\\mathrm{d}\\ell$ 在右端，得方程 20：\n$$\\varTheta_k^i(s)\\begin{bmatrix} \\operatorname{vecs}(P_k^i(s)) \\\\ \\operatorname{vec}(K_k^i(s+1)) \\\\ \\operatorname{vec}(I_k^i(s+1)) \\\\ \\operatorname{vec}(L_{k,1}^i(s+1)) \\\\ \\vdots \\\\ \\operatorname{vec}(L_{k,O}^i(s+1)) \\end{bmatrix} = \\mathrm{\\Psi}_k^i(s),$$\n其中右端向量为 $\\mathrm{\\Psi}_k^i(s) = -\\Lambda_{kxx}^i\\operatorname{vec}(Q_k^i(s))$，回归矩阵 $\\varTheta_k^i(s) = [\\varGamma_{kxx}^i, \\emptyset_{kx\\mu}^i, \\emptyset_{kxf}^i, \\emptyset_{k,1xw}^i, \\dots, \\emptyset_{k,Oxw}^i]$ 的各子块为\n$$\\emptyset_{kx\\mu}^i = -2\\Lambda_{kxx}^i\\left(I_n \\otimes (K_k^i(s))^\\mathrm{T} R_k^i\\right) - 2\\Lambda_{kx\\mu}^i(I_n \\otimes R_k^i),$$\n$$\\emptyset_{kxf}^i = 2(\\eta_1)^2\\left(\\Lambda_{kxx}^i\\left(I_n \\otimes (I_k^i(s))^\\mathrm{T}\\right) - \\Lambda_{kxf}^i\\right),$$\n$$\\emptyset_{k,lxw}^i = 2(\\eta_2)^2\\left(\\Lambda_{kxx}^i\\left(I_n \\otimes (L_{k,l}^i(s))^\\mathrm{T}\\right) - \\Lambda_{k,lxw}^i\\right).$$\n在 $\\varTheta_k^i(s)$ 列满秩时，通过最小二乘式 21 $\\theta_{\\mathrm{PI}} = ((\\varTheta_k^i(s))^\\mathrm{T}\\varTheta_k^i(s))^{-1}(\\varTheta_k^i(s))^\\mathrm{T}\\mathrm{\\Psi}_k^i(s)$ 迭代求解，直至 $\\|P_k^i(s) - P_k^i(s-1)\\| < \\varepsilon_2$ 结束。\n\n第三步：依据 Remark 2 总结 Algorithm 2 的工程改进。\n相较于文献 [26] 与 [27] 等 MJSs 最优控制算法，Algorithm 2 不再需要由 SD 构造的虚拟子系统数据，而是直接观测系统跳变模态并基于模态分类后的真实运行数据在线计算最优控制器；相较于同样免 SD 的文献 [36]，第 4 节完整推导了基于真实数据的在线 VI 与在线 PI 两套求解格式，并通过 VI 阶段彻底去除对初始容许控制策略 MDACP 的依赖，因而在实际多区域电力系统中具备更强的工程可行性。",
+      "keyTakeaway": "在线 HI 算法通过辅助对称矩阵 $Z_k^i(s) = (A_k^i)^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i$ 把系统矩阵完全隐含于在线回归未知量中，从而同步实现 VI 更新式、退出判据与 PI 积分 Bellman 方程的完全无模型与免 SD 求解。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV-B · Algorithm 2 & Remark 2",
+        "verbatimQuote": "Remark 2: Compared with most existing studies on the optimized control of MJSs [26], [27], Algorithm 2 eliminates the need for virtual data generated by SD to achieve online optimized controllers. Instead, it observes the system modes and directly computes the optimized controllers using mode-related real system data. Furthermore, compared with [36], this section provides a detailed derivation of the VI and PI methods based on real data, while removing the dependence on an MDACP. Therefore, the proposed control approach exhibits stronger feasibility in practical applications.",
+        "highlightAnchors": [
+          "eliminates the need for virtual data generated",
+          "directly computes the optimized controllers using",
+          "removing the dependence on an MDACP"
+        ],
+        "highlightKeywords": [
+          "eliminates the need for virtual data generated by SD",
+          "mode-related real system data",
+          "removing the dependence on an MDACP"
+        ],
+        "image": "evidence/P21/P21-Q09.webp",
+        "fullPageImage": "pages/P21/p08.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P21-Q10",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文第 5 页离线混合迭代收敛性分析中，关于 Lemma 1 的等价命题以及 Theorem 2 借助 Lemma 1 构造的收敛算子，下列描述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lemma 1 指出正算子 $\\alpha$ 谱半径满足 $\\rho(\\alpha) > 1$ 当且仅当存在 $\\hat{\\alpha} > 0$ 使得 $\\alpha(\\hat{\\alpha}) - \\hat{\\alpha} < 0$；Theorem 2 借此证明离线 VI 序列发散有界。"
+        },
+        {
+          "key": "B",
+          "text": "Lemma 1 仅适用于对称正定有限维实矩阵的特征值分解，Theorem 2 通过对矩阵 $A_k^i(s)$ 直接调用 Lemma 1 得出所有特征值实部为负。"
+        },
+        {
+          "key": "C",
+          "text": "Lemma 1 指出对正算子 $\\alpha$，谱半径满足 $\\rho(\\alpha) < 1$ 与存在 $\\hat{\\alpha} > 0$ 使 $\\alpha(\\hat{\\alpha}) - \\hat{\\alpha} < 0$ 互为等价；Theorem 2 定义线性算子 $\\Im'(\\mathrm{W}) = (A_k^i(s))^\\mathrm{T}\\mathrm{W} + \\mathrm{W}A_k^i(s)$ 与迭代算子 $\\Re(P_k^i(s-1)) = P_k^i(s-1) - (\\Im')^{-1}\\Im(P_k^j(s-1))$，由正定性确认 $\\Re$ 为正算子并调用 Lemma 1 得到 $\\rho(\\Re(P_k^i(s-1))) < 1$，进而取极限证明序列收敛至 CGAREs 式 6 的最优解 $(P_k^i)^*$。"
+        },
+        {
+          "key": "D",
+          "text": "Theorem 2 不借助任何算子谱半径理论，而是直接利用 Banach 压缩映射与 Young 不等式估计每步误差范数 $\\|P_k^i(s) - (P_k^i)^*\\|$ 呈几何衰减。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "核对论文第 5 页第 3 节 C 小节的 Lemma 1 与 Theorem 2 证明：Lemma 1 引用文献 [47] 给出正算子 $\\alpha$ 的两条等价性质：其一，谱半径满足 $\\rho(\\alpha) < 1$；其二，存在 $\\hat{\\alpha} > 0$ 使得 $\\alpha(\\hat{\\alpha}) - \\hat{\\alpha} < 0$，故选项 A 将不等号方向写反且对象错误。在 Theorem 2 证明中，作者将耦合 Lyapunov 方程式 9 代入第 $s-1$ 步策略增益式 10 改写为等价方程式 12，定义线性算子 $\\Im'(\\mathrm{W}) = (A_k^i(s))^\\mathrm{T}\\mathrm{W} + \\mathrm{W} A_k^i(s)$ 与残差算子 $\\Im(P_k^j(s-1))$，从而写出迭代映射 $\\Re(P_k^i(s-1)) = P_k^i(s-1) - (\\Im')^{-1}\\Im(P_k^j(s-1))$。由于 $P_k^i(s)$ 与 $P_k^i(s-1)$ 均为正定矩阵，结合文献 [48] 判定 $\\Re(P_k^i(s-1))$ 为正算子，并调用 Lemma 1 得到谱半径条件 $\\rho(\\Re(P_k^i(s-1))) < 1$，最后对式 12 两端令 $s \\to \\infty$ 取极限恢复 CGAREs 式 6，证得 $\\lim_{s\\to\\infty} P_k^i(s) = (P_k^i)^*$。选项 B 与 D 均与原证明路线不符。故选项 C 正确。",
+      "keyTakeaway": "Lemma 1 给出正算子谱半径小于 $1$ 的等价判据，Theorem 2 将离线 PI 迭代写为正算子 $\\Re(P_k^i(s-1)) = P_k^i(s-1) - (\\Im')^{-1}\\Im(P_k^j(s-1))$ 并调用 Lemma 1 完成极限收敛证明。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-C · Lemma 1 & Theorem 2",
+        "verbatimQuote": "The following lemma is presented before proceeding with the convergence analysis of Algorithm 1. Lemma 1: [47] Let α be a positive operator. The following two statements are equivalent: 1) the spectral radius of α (ρ (α)) satisfies ρ (α) < 1 and 2) there exists ˆα > 0 and α (ˆα) −ˆα < 0. The convergence of Algorithm 1 is established in the following theorem.",
+        "highlightAnchors": [
+          "presented before proceeding with the convergence",
+          "The following two statements are equivalent",
+          "established in the following theorem"
+        ],
+        "highlightKeywords": [
+          "positive operator",
+          "spectral radius",
+          "convergence analysis of Algorithm 1"
+        ],
+        "image": "evidence/P21/P21-Q10.webp",
+        "fullPageImage": "pages/P21/p05.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P21-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于第 7 页 Lemma 2 保证在线最小二乘数据矩阵 $\\varXi_k^i(s)$ 与 $\\varTheta_k^i(s)$ 列满秩的秩条件，以及该条件在三区域互联电力系统算例中对应的列满秩维度数值，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "两项秩条件分别为 $\\operatorname{rank}[\\varGamma_{kxx}^{\\upsilon,i}, \\Lambda_{kx\\mu}^i, \\Lambda_{kxf}^i, \\Lambda_{k,1xw}^i, \\dots, \\Lambda_{k,Oxw}^i] = \\frac{n(n+1)}{2} + (O+1)mn$ 与 $\\operatorname{rank}[\\varGamma_{kxx}^i, \\Lambda_{kx\\mu}^i, \\Lambda_{kxf}^i, \\Lambda_{k,1xw}^i, \\dots, \\Lambda_{k,Oxw}^i] = \\frac{n(n+1)}{2} + (O+1)mn$；代入电力系统参数 $n=5、m=1、O=3$ 可得满秩维度为 $35$。"
+        },
+        {
+          "key": "B",
+          "text": "两项秩条件均使用同一状态差值矩阵 $\\mathrm{\\Gamma}_{kxx}^i$ 且右端维度公式为 $n^2 + O m n$；代入 $n=5、m=1、O=3$ 可得满秩维度为 $40$。"
+        },
+        {
+          "key": "C",
+          "text": "在线 VI 回归阵 $\\varXi_k^i(s)$ 要求秩等于 $\\frac{n(n+1)}{2} + mn = 20$，而在线 PI 回归阵 $\\varTheta_k^i(s)$ 要求秩等于 $\\frac{n(n+1)}{2} + Omn = 30$，二者满秩维度并不相同。"
+        },
+        {
+          "key": "D",
+          "text": "Lemma 2 中的满秩维度公式仅取决于马尔可夫模态总数 $N$，即 $\\frac{n(n+1)}{2} + Nmn$，与互联区域总数 $O$ 无关。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "核对论文第 7 页 Lemma 2 的精确条件：矩阵 $\\varXi_k^i(s)$ 对应在线 VI 最小二乘式 15 与式 18，其满秩条件要求数据拼接矩阵 $[\\varGamma_{kxx}^{\\upsilon,i}, \\Lambda_{kx\\mu}^i, \\Lambda_{kxf}^i, \\Lambda_{k,1xw}^i, \\dots, \\Lambda_{k,Oxw}^i]$ 的秩等于 $\\frac{n(n+1)}{2} + (O+1)mn$；矩阵 $\\varTheta_k^i(s)$ 对应在线 PI 最小二乘式 20 与式 21，其满秩条件要求数据拼接矩阵 $[\\varGamma_{kxx}^i, \\Lambda_{kx\\mu}^i, \\Lambda_{kxf}^i, \\Lambda_{k,1xw}^i, \\dots, \\Lambda_{k,Oxw}^i]$ 的秩同样等于 $\\frac{n(n+1)}{2} + (O+1)mn$。从未知量个数可直接验证维度公式：对称 $n\\times n$ 矩阵 $Z_k^i(s)$ 或 $P_k^i(s)$ 经 $\\operatorname{vecs}$ 压缩后包含 $\\frac{n(n+1)}{2}$ 个独立未知元素；控制增益 $K_k^i(s+1)$ 与负荷扰动增益 $I_k^i(s+1)$ 各含 $mn$ 个元素；第 $k$ 区域关联其余 $O-1$ 个邻区的互联增益 $L_{k,l}^i(s+1)$ 共含 $(O-1)mn$ 个元素，合计 $mn + mn + (O-1)mn = (O+1)mn$ 个增益未知元素。在三区域五阶单输入电力系统中，$n=5、m=1、O=3$，于是总满秩维度为 $\\frac{5\\times 6}{2} + (3+1)\\times 1\\times 5 = 15 + 20 = 35$。选项 B、C、D 均给出了错误矩阵或错误维度公式。故选项 A 正确。",
+      "keyTakeaway": "Lemma 2 对 $\\varXi_k^i(s)$ 与 $\\varTheta_k^i(s)$ 分别以 $\\varGamma_{kxx}^{\\upsilon,i}$ 和 $\\varGamma_{kxx}^i$ 构造满秩判据，二者总未知维度均为 $\\frac{n(n+1)}{2} + (O+1)mn$，在三区域五维系统中等于 $35$。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-A · Lemma 2 & Eq. (18)",
+        "verbatimQuote": "It can thus be concluded that the matrix Ξi k (s) is full rank. The proof for the full-rank property of matrix Θi k (s) is similar and therefore omitted. This completes the proof. ■ When Lemma 1 holds, i.e Ξi k (s) is full rank, (15) can be converted into the following form:",
+        "highlightAnchors": [
+          "It can thus be concluded that",
+          "similar and therefore omitted",
+          "can be converted into the following form"
+        ],
+        "highlightKeywords": [
+          "full rank",
+          "full-rank property",
+          "converted into the following form"
+        ],
+        "image": "evidence/P21/P21-Q11.webp",
+        "fullPageImage": "pages/P21/p07.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P21-Q12",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "陈述论文第 4 至第 5 页的 Theorem 1，并给出完整数学证明：\n1. 从离线混合迭代算法 Algorithm 1 第一循环的退出条件式 11 出发，逐步推导出闭环系统矩阵 $A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1)$ 与 $A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1) + H_k^i I_k^i(s+1) + \\sum_{l=1,l\\neq k}^O C_{k,l}^i L_{k,l}^i(s+1)$ 的 Hurwitz 稳定性，从而证明退出第一循环时已获得 MDACP；\n2. 严格证明在线混合迭代算法 Algorithm 2 中完全无模型的退出条件 $P_k^i(s) > 0$ 且 $2(K_k^i(s+1))^\\mathrm{T} R_k^i K_k^i(s+1) > Z_k^i(s) + \\gamma_{i,i} P_k^i(s)$ 与式 11 完全等价。",
+      "answer": "1. Theorem 1 指出当 Algorithm 1 第一循环终止时即获得模态依赖容许控制策略 MDACP。证明中由退出条件式 11 结合对称正定性 $P_k^i(s) > 0$ 与式 10 关系 $(B_k^i)^\\mathrm{T} P_k^i(s) = R_k^i K_k^i(s+1)$，将 $-2(K_k^i(s+1))^\\mathrm{T} R_k^i K_k^i(s+1)$ 拆分为 $-(B_k^i K_k^i(s+1))^\\mathrm{T} P_k^i(s) - P_k^i(s) B_k^i K_k^i(s+1)$，立即化为严格 Lyapunov 矩阵不等式 $\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1)\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1)\\right) < 0$，由线性控制理论得 $A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1)$ 为 Hurwitz 稳定矩阵，在 $I_k^i(s+1) = 0$ 与 $L_{k,l}^i(s+1) = 0$ 时闭环矩阵保持 Hurwitz 稳定，证得所获控制策略为 MDACP。\n2. 因为 $Z_k^i(s) = (A_k^i)^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i$ 且 $\\frac{\\gamma_{i,i}}{2} I_n^\\mathrm{T} P_k^i(s) + P_k^i(s)\\frac{\\gamma_{i,i}}{2} I_n = \\gamma_{i,i} P_k^i(s)$，有 $\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right) = Z_k^i(s) + \\gamma_{i,i} P_k^i(s)$，故 Algorithm 2 的在线退出判据与离线式 11 恒等。",
+      "explanation": "第一步：准确陈述 Theorem 1 并写出第一循环的退出条件式 11。\nTheorem 1 断言：当离线混合迭代算法 Algorithm 1 的第一循环即 VI 阶段终止时，所得到的控制策略构成一个模态依赖容许控制策略即 MDACP。\n在 Algorithm 1 中，第一循环的继续条件为 $P_k^i(s) \\le 0$ 或 $2(K_k^i(s+1))^\\mathrm{T} R_k^i K_k^i(s+1) - \\left[\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)\\right] \\le 0$。因此，当第一循环退出时，同时满足对称正定条件 $P_k^i(s) = (P_k^i(s))^\\mathrm{T} > 0$ 与严格矩阵不等式 11：\n$$\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right) - 2\\left(K_k^i(s+1)\\right)^\\mathrm{T} R_k^i K_k^i(s+1) < 0.$$\n\n第二步：代入增益关系式 10 并改写为标准 Lyapunov 稳定性不等式。\n由式 10 定义可知 $K_k^i(s+1) = (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(s)$，两端左乘对称正定权重矩阵 $R_k^i$ 得\n$$R_k^i K_k^i(s+1) = (B_k^i)^\\mathrm{T} P_k^i(s).$$\n由于 $P_k^i(s)$ 与 $R_k^i$ 均为对称矩阵，计算二次项可得两条恒等式：\n$$\\left(K_k^i(s+1)\\right)^\\mathrm{T} R_k^i K_k^i(s+1) = \\left(K_k^i(s+1)\\right)^\\mathrm{T}(B_k^i)^\\mathrm{T} P_k^i(s) = \\left(B_k^i K_k^i(s+1)\\right)^\\mathrm{T} P_k^i(s),$$\n对其取转置又得\n$$\\left(K_k^i(s+1)\\right)^\\mathrm{T} R_k^i K_k^i(s+1) = P_k^i(s) B_k^i K_k^i(s+1).$$\n将两式相加并代入式 11 中的 $-2(K_k^i(s+1))^\\mathrm{T} R_k^i K_k^i(s+1)$ 项，整理合并同类项得到\n$$\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1)\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1)\\right) < 0.$$\n因为 $P_k^i(s) > 0$ 为对称正定矩阵，依据线性控制理论中的 Lyapunov 稳定性定理，矩阵 $A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1)$ 的全部特征值均具有严格负实部，即为 Hurwitz 稳定矩阵。\n进一步地，在进入 Algorithm 1 第二循环即 PI 阶段时，步骤 IV 设定初始扰动增益 $I_k^i(s+1) = 0$ 以及初始互联增益 $L_{k,l}^i(s+1) = 0$，于是增广闭环矩阵\n$$A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1) + H_k^i I_k^i(s+1) + \\sum_{l=1,l\\neq k}^O C_{k,l}^i L_{k,l}^i(s+1) = A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s+1)$$\n同样为 Hurwitz 稳定矩阵，保证对应的状态反馈律连续、闭环稳定且指标有限，从而满足 Definition 1 的 MDACP 条件。Theorem 1 证毕。\n\n第三步：证明在线算法 Algorithm 2 退出条件与式 11 的代数等价性。\n在第 6 页式 13 中定义了辅助对称矩阵 $Z_k^i(s) = (A_k^i)^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i$。展开式 11 左端前两项：\n$$\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right) = (A_k^i)^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i + \\frac{\\gamma_{i,i}}{2} P_k^i(s) + \\frac{\\gamma_{i,i}}{2} P_k^i(s) = Z_k^i(s) + \\gamma_{i,i} P_k^i(s).$$\n将该恒等式代回式 11，得到完全等价的不等式：\n$$Z_k^i(s) + \\gamma_{i,i} P_k^i(s) - 2\\left(K_k^i(s+1)\\right)^\\mathrm{T} R_k^i K_k^i(s+1) < 0 \\iff 2\\left(K_k^i(s+1)\\right)^\\mathrm{T} R_k^i K_k^i(s+1) > Z_k^i(s) + \\gamma_{i,i} P_k^i(s).$$\n该不等式正是 Algorithm 2 第一循环 `while` 条件的严格否定形式。由于 $Z_k^i(s)$ 与 $K_k^i(s+1)$ 均直接通过最小二乘式 18 从在线数据求得，$R_k^i$ 为已知权重、$\\gamma_{i,i}$ 依据 Assumption 1 在线辨识，因此 Algorithm 2 在完全未知 $A_k^i$ 与 $B_k^i$ 的情况下仍能严格保证第一循环退出时获得 MDACP。",
+      "keyTakeaway": "Theorem 1 利用 $R_k^i K_k^i(s+1) = (B_k^i)^\\mathrm{T} P_k^i(s)$ 把退出条件式 11 化为严格 Lyapunov 矩阵不等式以确立 Hurwitz 稳定性；而在在线算法中借助 $Z_k^i(s) + \\gamma_{i,i} P_k^i(s)$ 实现了同一判据的无模型精确检验。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · Theorem 1 & Exit Condition (11)",
+        "verbatimQuote": "Finally, the offline HI algorithm can be obtained in Algorithm 1. The MDACP is obtained when the first cycle in Algorithm 1 ends, and the following theorem is given. Theorem 1: When the first cycle in Algorithm 1 ends, the MDACP is obtained. Proof: The exit condition of the first cycle in Algorithm 1 can be written as",
+        "highlightAnchors": [
+          "when the first cycle in Algorithm 1 ends",
+          "the MDACP is obtained",
+          "exit condition of the first cycle in"
+        ],
+        "highlightKeywords": [
+          "When the first cycle in Algorithm 1 ends, the MDACP is obtained",
+          "exit condition of the first cycle"
+        ],
+        "image": "evidence/P21/P21-Q12.webp",
+        "fullPageImage": "pages/P21/p04.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P21-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "陈述论文第 5 页第 3 节 C 小节的 Lemma 1 与 Theorem 2，并给出 Theorem 2 的完整分步数学证明，须涵盖：由耦合 Lyapunov 方程式 9 与策略改进式 10 导出等价方程式 12、构造线性算子 $\\Im'(\\mathrm{W})$ 与残差算子 $\\Im(P_k^j(s-1))$ 验证牛顿型递推关系、构造正算子 $\\Re(P_k^i(s-1))$ 调用 Lemma 1 得到谱半径条件，以及对式 12 取极限 $s \\to \\infty$ 恢复 CGAREs 式 6 的全部代数抵消细节。",
+      "answer": "Lemma 1 指出对正算子 $\\alpha$，谱半径 $\\rho(\\alpha) < 1$ 与存在 $\\hat{\\alpha} > 0$ 使 $\\alpha(\\hat{\\alpha}) - \\hat{\\alpha} < 0$ 等价；Theorem 2 指出 Algorithm 1 生成的序列 $\\{P_k^i(s)\\}_{s=0}^\\infty$ 收敛至 CGAREs 式 6 的最优解 $(P_k^i)^*$。\n证明中第一步由 Theorem 1 确认 VI 阶段给出 MDACP 并代入式 9 与式 10 得到等价方程式 12；接着定义 $\\Im'(\\mathrm{W}) = (A_k^i(s))^\\mathrm{T}\\mathrm{W} + \\mathrm{W}A_k^i(s)$ 与残差 $\\Im(P_k^j(s-1))$，验证迭代满足 $P_k^i(s) = \\Re(P_k^i(s-1)) = P_k^i(s-1) - (\\Im')^{-1}\\Im(P_k^j(s-1))$；由 $P_k^i(s) > 0$ 与 $P_k^i(s-1) > 0$ 判定 $\\Re$ 为正算子并由 Lemma 1 得 $\\rho(\\Re(P_k^i(s-1))) < 1$；最后对式 12 令 $s \\to \\infty$，交叉展开 $A_k^i(\\infty)$ 后与正负二次项精确抵消，恢复 CGAREs 式 6，从而证得 $\\lim_{s\\to\\infty} P_k^i(s) = (P_k^i)^*$。",
+      "explanation": "第一步：准确陈述 Lemma 1 与 Theorem 2。\n- Lemma 1 引用文献 [47]：设 $\\alpha$ 为正算子，则以下两命题等价：其一，算子 $\\alpha$ 的谱半径满足 $\\rho(\\alpha) < 1$；其二，存在 $\\hat{\\alpha} > 0$ 使得 $\\alpha(\\hat{\\alpha}) - \\hat{\\alpha} < 0$。\n- Theorem 2：在离线混合迭代算法 Algorithm 1 中，迭代序列 $\\{P_k^i(s)\\}_{s=0}^\\infty$ 收敛至耦合博弈代数 Riccati 方程组 CGAREs 式 6 的最优解，即 $\\lim_{s\\to\\infty} P_k^i(s) = (P_k^i)^*$。\n\n第二步：由耦合 Lyapunov 方程式 9 与策略改进式 10 推导等价方程式 12。\n根据 Theorem 1，Algorithm 1 第一循环结束时输出一个 MDACP，将其代入第二循环的式 9 与式 10。在第 $s$ 次迭代中，由第 $s-1$ 步策略更新式 10 有\n$$K_k^i(s) = (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(s-1), \\quad I_k^i(s) = (\\eta_1)^{-2}(H_k^i)^\\mathrm{T} P_k^i(s-1), \\quad L_{k,l}^i(s) = (\\eta_2)^{-2}(C_{k,l}^i)^\\mathrm{T} P_k^i(s-1).$$\n将以上三式代入 $Q_k^i(s)$ 的各项二次型：\n$$\\left(K_k^i(s)\\right)^\\mathrm{T} R_k^i K_k^i(s) = P_k^i(s-1) B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(s-1),$$\n$$-(\\eta_1)^2 \\left(I_k^i(s)\\right)^\\mathrm{T} I_k^i(s) = -(\\eta_1)^{-2} P_k^i(s-1) H_k^i (H_k^i)^\\mathrm{T} P_k^i(s-1),$$\n$$-(\\eta_2)^2 \\sum_{l=1,l\\neq k}^O \\left(L_{k,l}^i(s)\\right)^\\mathrm{T} L_{k,l}^i(s) = -(\\eta_2)^{-2} \\sum_{l=1,l\\neq k}^O P_k^i(s-1) C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i(s-1).$$\n将展开后的 $Q_k^i(s)$ 回代至 Lyapunov 方程式 9，立即得到等价方程式 12：\n$$\\left(A_k^i(s)\\right)^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i(s) + P_k^i(s-1) B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(s-1) - (\\eta_1)^{-2} P_k^i(s-1) H_k^i (H_k^i)^\\mathrm{T} P_k^i(s-1) - (\\eta_2)^{-2} \\sum_{l=1,l\\neq k}^O P_k^i(s-1) C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i(s-1) + Q_k^i + \\sum_{j=1,j\\neq i}^N \\gamma_{i,j} P_k^j(s-1) = 0.$$\n\n第三步：定义线性 Lyapunov 算子 $\\Im'$、残差算子 $\\Im$ 与迭代正算子 $\\Re$ 并应用 Lemma 1。\n定义作用于矩阵变量 $\\mathrm{W}$ 的线性算子 $\\Im'(\\mathrm{W}) = (A_k^i(s))^\\mathrm{T} \\mathrm{W} + \\mathrm{W} A_k^i(s)$。因为 $A_k^i(s)$ 保持 Hurwitz 稳定，线性算子 $\\Im'$ 可逆。再定义上一步残差算子\n$$\\Im\\left(P_k^j(s-1)\\right) = \\left(A_k^i(s)\\right)^\\mathrm{T} P_k^i(s-1) + P_k^i(s-1) A_k^i(s) + P_k^i(s-1) B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(s-1) - (\\eta_1)^{-2} P_k^i(s-1) H_k^i (H_k^i)^\\mathrm{T} P_k^i(s-1) - (\\eta_2)^{-2} \\sum_{l=1,l\\neq k}^O P_k^i(s-1) C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i(s-1) + Q_k^i + \\sum_{j=1,j\\neq i}^N \\gamma_{i,j} P_k^j(s-1).$$\n将式 12 与 $\\Im(P_k^j(s-1))$ 相减可见，所有不含 $P_k^i(s)$ 的二次型、$Q_k^i$ 与非对角耦合和项全部抵消，剩余关系为\n$$\\Im'\\left(P_k^i(s) - P_k^i(s-1)\\right) = -\\Im\\left(P_k^j(s-1)\\right).$$\n两端作用 $(\\Im')^{-1}$ 并移项，得到牛顿型递推公式：\n$$P_k^i(s) = P_k^i(s-1) - (\\Im')^{-1}\\Im\\left(P_k^j(s-1)\\right).$$\n由此定义迭代算子 $\\Re(P_k^i(s-1)) = P_k^i(s-1) - (\\Im')^{-1}\\Im(P_k^j(s-1))$。因为序列中 $P_k^i(s)$ 与 $P_k^i(s-1)$ 均为对称正定矩阵，依据文献 [48] 关于正算子的定义可知 $\\Re(P_k^i(s-1))$ 是正算子；进而由 Lemma 1 得出谱半径严格小于 $1$，即 $\\rho(\\Re(P_k^i(s-1))) < 1$，从而保证了迭代序列收敛至极限矩阵 $P_k^i(\\infty)$。\n\n第四步：对式 12 取极限 $s \\to \\infty$ 并核对系数抵消恢复 CGAREs 式 6。\n令 $s \\to \\infty$，设 $P_k^i(s) \\to P_k^i(\\infty)$ 且 $P_k^i(s-1) \\to P_k^i(\\infty)$，此时极限闭环矩阵为\n$$A_k^i(\\infty) = A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(\\infty) + (\\eta_1)^{-2} H_k^i (H_k^i)^\\mathrm{T} P_k^i(\\infty) + (\\eta_2)^{-2}\\sum_{l=1,l\\neq k}^O C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i(\\infty).$$\n计算 $(A_k^i(\\infty))^\\mathrm{T} P_k^i(\\infty) + P_k^i(\\infty) A_k^i(\\infty)$，其控制二次项贡献 $-2 P_k^i(\\infty) B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(\\infty)$，与式 12 中的 $+P_k^i(\\infty) B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(\\infty)$ 合并后净系数为 $-1$；负荷扰动二次项贡献 $+2(\\eta_1)^{-2} P_k^i(\\infty) H_k^i (H_k^i)^\\mathrm{T} P_k^i(\\infty)$，与式 12 中的 $-(\\eta_1)^{-2} P_k^i(\\infty) H_k^i (H_k^i)^\\mathrm{T} P_k^i(\\infty)$ 合并后净系数为 $+1$；区域互联二次项贡献 $+2(\\eta_2)^{-2}\\sum_{l\\neq k}^O P_k^i(\\infty) C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i(\\infty)$，与式 12 中的 $-(\\eta_2)^{-2}\\sum_{l\\neq k}^O P_k^i(\\infty) C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i(\\infty)$ 合并后净系数为 $+1$。最终得到\n$$\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right)^\\mathrm{T} P_k^i(\\infty) + P_k^i(\\infty)\\left(A_k^i + \\frac{\\gamma_{i,i}}{2}I_n\\right) - P_k^i(\\infty) B_k^i (R_k^i)^{-1}(B_k^i)^\\mathrm{T} P_k^i(\\infty) + (\\eta_1)^{-2} P_k^i(\\infty) H_k^i (H_k^i)^\\mathrm{T} P_k^i(\\infty) + (\\eta_2)^{-2}\\sum_{l=1,l\\neq k}^O P_k^i(\\infty) C_{k,l}^i (C_{k,l}^i)^\\mathrm{T} P_k^i(\\infty) + Q_k^i + \\sum_{j=1,j\\neq i}^N \\gamma_{i,j} P_k^j(\\infty) = 0.$$\n该极限方程与 CGAREs 式 6 结构完全一致。记 $(P_k^i)^*$ 为 CGAREs 式 6 的最优解，由此推出 $\\lim_{s\\to\\infty} P_k^i(s) = (P_k^i)^*$。Theorem 2 证毕。",
+      "keyTakeaway": "Theorem 2 的核心技巧在于把耦合 Lyapunov 迭代重写为正算子牛顿步 $\\Re(P_k^i(s-1)) = P_k^i(s-1) - (\\Im')^{-1}\\Im(P_k^j(s-1))$，借 Lemma 1 确定谱半径小于 $1$ 后，极限下 $-2+1=-1$ 与 $+2-1=+1$ 的精确抵消恰巧恢复 CGAREs 式 6。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-C · Theorem 2 Proof",
+        "verbatimQuote": "Since Pi k (s) and Pi k (s −1) are both positive definite matrices, ℜ(Pi k (s −1)) is a positive operator [48]. According to Lemma 1, there exists ρ(ℜ(Pi k (s −1))) < 1. Subsequently, taking the limit on both sides of (12), we obtain",
+        "highlightAnchors": [
+          "is a positive operator",
+          "According to Lemma 1, there exists",
+          "taking the limit on both sides of"
+        ],
+        "highlightKeywords": [
+          "positive definite matrices",
+          "positive operator [48]",
+          "taking the limit on both sides of (12)"
+        ],
+        "image": "evidence/P21/P21-Q13.webp",
+        "fullPageImage": "pages/P21/p05.webp",
+        "highlightLines": 15
+      }
+    },
+    {
+      "id": "P21-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完整陈述论文第 7 页的 Lemma 2，并严格采用反证法证明在线 VI 回归矩阵 $\\varXi_k^i(s)$ 具有列满秩性质，详细说明向量 $\\mathbb{G}$ 的分块构造、由式 16 展开至式 17 的克罗内克积代换、因子矩阵 $\\Pi$ 的满秩性以及加权参数 $R_k^i、(\\eta_1)^2、(\\eta_2)^2$ 的非奇异性如何推出矛盾，最后说明同理可得在线 PI 回归矩阵 $\\varTheta_k^i(s)$ 列满秩。",
+      "answer": "Lemma 2 指出当 $\\operatorname{rank}[\\varGamma_{kxx}^{\\upsilon,i}, \\Lambda_{kx\\mu}^i, \\Lambda_{kxf}^i, \\Lambda_{k,1xw}^i, \\dots, \\Lambda_{k,Oxw}^i] = \\frac{n(n+1)}{2} + (O+1)mn$ 且 $\\operatorname{rank}[\\varGamma_{kxx}^i, \\Lambda_{kx\\mu}^i, \\Lambda_{kxf}^i, \\Lambda_{k,1xw}^i, \\dots, \\Lambda_{k,Oxw}^i] = \\frac{n(n+1)}{2} + (O+1)mn$ 成立时，$\\varXi_k^i(s)$ 与 $\\varTheta_k^i(s)$ 均列满秩，其中 $n=5、m=1$。\n反证法设非零向量 $\\mathbb{G} = [\\operatorname{vecs}(\\varOmega_1)^\\mathrm{T}, \\operatorname{vec}(\\varOmega_2)^\\mathrm{T}, \\operatorname{vec}(\\varOmega_3)^\\mathrm{T}, \\operatorname{vec}(\\mathrm{\\Omega}_1)^\\mathrm{T}, \\dots, \\operatorname{vec}(\\mathrm{\\Omega}_O)^\\mathrm{T}]^\\mathrm{T}$ 满足 $\\varXi_k^i(s)\\mathbb{G} = 0$，展开为 $\\Pi[\\operatorname{vecs}(\\varOmega_1)^\\mathrm{T}, \\operatorname{vec}(R_k^i\\varOmega_2)^\\mathrm{T}, \\operatorname{vec}((\\eta_1)^2\\varOmega_3)^\\mathrm{T}, \\operatorname{vec}((\\eta_2)^2\\mathrm{\\Omega}_1)^\\mathrm{T}, \\dots, \\operatorname{vec}((\\eta_2)^2\\mathrm{\\Omega}_O)^\\mathrm{T}]^\\mathrm{T} = 0$；由首项秩条件知 $\\Pi$ 列满秩，结合 $R_k^i > 0、\\eta_1 \\neq 0、\\eta_2 \\neq 0$ 迫使所有分块皆为 $0$，即 $\\mathbb{G} = 0$，与假设矛盾，证得 $\\varXi_k^i(s)$ 列满秩；$\\varTheta_k^i(s)$ 同理可证。",
+      "explanation": "第一步：完整陈述 Lemma 2 的两项秩条件。\n对于第 $k$ 区域第 $i$ 模态，令状态维数 $n = 5$、单输入维数 $m = 1$、互联区域总数 $O$。当以下两项数据激励满秩条件成立时：\n$$\\operatorname{rank}\\left[\\varGamma_{kxx}^{\\upsilon,i}, \\Lambda_{kx\\mu}^i, \\Lambda_{kxf}^i, \\Lambda_{k,1xw}^i, \\dots, \\Lambda_{k,lxw}^i, \\dots, \\Lambda_{k,Oxw}^i\\right] = \\frac{n(n+1)}{2} + (O+1)mn,$$\n$$\\operatorname{rank}\\left[\\varGamma_{kxx}^i, \\Lambda_{kx\\mu}^i, \\Lambda_{kxf}^i, \\Lambda_{k,1xw}^i, \\dots, \\Lambda_{k,lxw}^i, \\dots, \\Lambda_{k,Oxw}^i\\right] = \\frac{n(n+1)}{2} + (O+1)mn,$$\n在线 VI 回归矩阵 $\\varXi_k^i(s)$ 与在线 PI 回归矩阵 $\\varTheta_k^i(s)$ 均具有列满秩性质。\n\n第二步：构造反证假设与齐次线性方程式 16。\n采用反证法证明 $\\varXi_k^i(s)$ 列满秩。假设 $\\varXi_k^i(s)$ 不列满秩，则存在非零分块列向量\n$$\\mathbb{G} = \\left[\\operatorname{vecs}(\\varOmega_1)^\\mathrm{T}, \\operatorname{vec}(\\varOmega_2)^\\mathrm{T}, \\operatorname{vec}(\\varOmega_3)^\\mathrm{T}, \\operatorname{vec}(\\mathrm{\\Omega}_1)^\\mathrm{T}, \\dots, \\operatorname{vec}(\\mathrm{\\Omega}_l)^\\mathrm{T}, \\dots, \\operatorname{vec}(\\mathrm{\\Omega}_O)^\\mathrm{T}\\right]^\\mathrm{T} \\neq 0$$\n满足齐次方程式 16：\n$$\\varXi_k^i(s)\\mathbb{G} = 0.$$\n此处斜体 $\\varOmega_1、\\varOmega_2、\\varOmega_3$ 分别对应未知矩阵 $Z_k^i(s)、K_k^i(s+1)、I_k^i(s+1)$ 的维度，而正体 $\\mathrm{\\Omega}_l$ 对应 $l \\in \\{1,\\dots,O\\} \\setminus \\{k\\}$ 下的互联增益矩阵 $L_{k,l}^i(s+1)$ 的维度。\n\n第三步：展开式 16 得到式 17 并提取公因子矩阵 $\\Pi$。\n由第 6 页式 15 的分块定义 $\\varXi_k^i(s) = [\\varGamma_{kxx}^{\\upsilon,i}, 2\\Lambda_{kx\\mu}^i(I_n \\otimes R_k^i), 2(\\eta_1)^2\\Lambda_{kxf}^i, 2(\\eta_2)^2\\Lambda_{k,1xw}^i, \\dots, 2(\\eta_2)^2\\Lambda_{k,Oxw}^i]$，将其与 $\\mathbb{G}$ 相乘。对于控制项，利用克罗内克积恒等式 $(I_n \\otimes R_k^i)\\operatorname{vec}(\\varOmega_2) = \\operatorname{vec}(R_k^i \\varOmega_2)$；对于扰动项与互联项，利用标量线性和向量化算子的线性性质把 $(\\eta_1)^2$ 与 $(\\eta_2)^2$ 移入 $\\operatorname{vec}(\\cdot)$ 内部，于是式 16 化为式 17：\n$$\\varGamma_{kxx}^{\\upsilon,i}\\operatorname{vecs}(\\varOmega_1) + 2\\Lambda_{kx\\mu}^i\\operatorname{vec}(R_k^i\\varOmega_2) + 2\\Lambda_{kxf}^i\\operatorname{vec}\\left((\\eta_1)^2\\varOmega_3\\right) + 2\\Lambda_{k,1xw}^i\\operatorname{vec}\\left((\\eta_2)^2\\mathrm{\\Omega}_1\\right) + \\cdots + 2\\Lambda_{k,Oxw}^i\\operatorname{vec}\\left((\\eta_2)^2\\mathrm{\\Omega}_O\\right) = 0.$$\n将系数块集中成新矩阵 $\\Pi = \\left[\\varGamma_{kxx}^{\\upsilon,i}, 2\\Lambda_{kx\\mu}^i, 2\\Lambda_{kxf}^i, 2\\Lambda_{k,1xw}^i, \\dots, 2\\Lambda_{k,lxw}^i, \\dots, 2\\Lambda_{k,Oxw}^i\\right]$，式 17 等价于矩阵方程\n$$\\Pi \\begin{bmatrix} \\operatorname{vecs}(\\varOmega_1) \\\\ \\operatorname{vec}(R_k^i\\varOmega_2) \\\\ \\operatorname{vec}((\\eta_1)^2\\varOmega_3) \\\\ \\operatorname{vec}((\\eta_2)^2\\mathrm{\\Omega}_1) \\\\ \\vdots \\\\ \\operatorname{vec}((\\eta_2)^2\\mathrm{\\Omega}_O) \\end{bmatrix} = 0.$$\n\n第四步：由列满秩性与系数可逆性推出矛盾并拓展至 $\\varTheta_k^i(s)$。\n对矩阵的若干列乘以非零常数 $2$ 不改变矩阵的秩，因此由 Lemma 2 第一项秩条件立知\n$$\\operatorname{rank}(\\Pi) = \\operatorname{rank}\\left[\\varGamma_{kxx}^{\\upsilon,i}, \\Lambda_{kx\\mu}^i, \\Lambda_{kxf}^i, \\Lambda_{k,1xw}^i, \\dots, \\Lambda_{k,Oxw}^i\\right] = \\frac{n(n+1)}{2} + (O+1)mn,$$\n恰等于 $\\Pi$ 的总列数，即 $\\Pi$ 列满秩。由此齐次方程仅有零解：\n$$\\operatorname{vecs}(\\varOmega_1) = 0, \\quad \\operatorname{vec}(R_k^i\\varOmega_2) = 0, \\quad \\operatorname{vec}\\left((\\eta_1)^2\\varOmega_3\\right) = 0, \\quad \\operatorname{vec}\\left((\\eta_2)^2\\mathrm{\\Omega}_l\\right) = 0.$$\n由于权重矩阵 $R_k^i > 0$ 可逆，且扰动衰减常数满足 $(\\eta_1)^2 > 0$ 与 $(\\eta_2)^2 > 0$，立即推出 $\\operatorname{vecs}(\\varOmega_1) = 0$、$\\operatorname{vec}(\\varOmega_2) = 0$、$\\operatorname{vec}(\\varOmega_3) = 0$ 以及 $\\operatorname{vec}(\\mathrm{\\Omega}_l) = 0$，从而 $\\mathbb{G} = 0$ 是式 16 的唯一解，与初始假设 $\\mathbb{G} \\neq 0$ 发生矛盾。故 $\\varXi_k^i(s)$ 必列满秩。\n对于在线 PI 回归矩阵 $\\varTheta_k^i(s) = [\\varGamma_{kxx}^i, \\emptyset_{kx\\mu}^i, \\emptyset_{kxf}^i, \\emptyset_{k,1xw}^i, \\dots, \\emptyset_{k,Oxw}^i]$，其各块均为 $\\Lambda_{kxx}^i$ 与 $\\Lambda_{kx\\mu}^i、\\Lambda_{kxf}^i、\\Lambda_{k,lxw}^i$ 的线性组合且满足式 19 到式 20 的非奇异块结构，利用 Lemma 2 第二项秩条件重复同样的反证法步骤，若存在非零向量使 $\\varTheta_k^i(s)\\mathbb{G} = 0$ 则在满秩条件下迫使全部未知矩阵分块为 $0$，由此证得 $\\varTheta_k^i(s)$ 同样列满秩，保证了最小二乘式 18 与式 21 均存在唯一解。",
+      "keyTakeaway": "Lemma 2 通过将非奇异权重因子 $R_k^i、(\\eta_1)^2、(\\eta_2)^2$ 吸收到未知分块向量中，把 $\\varXi_k^i(s)$ 的满秩性归结为纯轨迹数据矩阵 $\\Pi$ 的列满秩性，进而以反证法保证最小二乘解唯一存在。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-A · Lemma 2 Proof",
+        "verbatimQuote": "Under the full rank condition of Lemma 2, one concludes that vecs (Ω1) = 0, vec(Ω2) = 0, vec(Ω3) = 0 and vec (Ωl) = 0. Consequently, G = 0 is the unique solution to (16), which contradicts our initial assumption that G ≠ 0. It can thus be concluded that the matrix Ξi k (s) is full rank.",
+        "highlightAnchors": [
+          "Under the full rank condition of Lemma 2",
+          "is the unique solution to (16)",
+          "contradicts our initial assumption that"
+        ],
+        "highlightKeywords": [
+          "full rank condition of Lemma 2",
+          "unique solution to (16)",
+          "contradicts our initial assumption"
+        ],
+        "image": "evidence/P21/P21-Q14.webp",
+        "fullPageImage": "pages/P21/p07.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P21-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完成第 7 至第 8 页在线策略迭代的等价性推导与 Theorem 3 的完整证明：\n1. 从重构动力学方程 2 出发，通过引入当前闭环矩阵 $A_k^i(s)$ 并结合离线 Lyapunov 方程式 9，逐步推导在线积分 Bellman 方程式 19，阐明为何式 19 与式 9 等价；\n2. 完整陈述并证明 Theorem 3，即证明在线混合迭代算法 Algorithm 2 的 PI 阶段与离线混合迭代算法 Algorithm 1 的 PI 阶段严格等价，且 Algorithm 2 生成的值函数矩阵序列 $\\{P_k^i(s)\\}_{s=0}^\\infty$ 最终收敛至 CGAREs 式 6 的最优解 $(P_k^i)^*$。",
+      "answer": "1. 在式 2 右端同时加减 $A_k^i(s)x_k(\\sigma)$，再沿短区间 $[\\sigma, \\sigma+\\Delta\\sigma]$ 对 $x_k^\\mathrm{T}(\\sigma) P_k^i(s) x_k(\\sigma)$ 求导并积分，将 $(A_k^i(s))^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i(s)$ 依据式 9 替换为 $-Q_k^i(s)$，同时代入式 10 的增益关系即得积分 Bellman 方程式 19，故式 9 与式 19 严格等价。\n2. Theorem 3 断言 Algorithm 2 的 PI 阶段与 Algorithm 1 的 PI 阶段等价且 $\\lim_{s\\to\\infty} P_k^i(s) = (P_k^i)^*$。证明由三步闭合：一是在线 VI 阶段满足退出条件时生成 MDACP；二是离线式 9 与式 10 的唯一解 $(P_k^i(s), K_k^i(s+1), I_k^i(s+1), L_{k,l}^i(s+1))$ 经式 19 必然满足在线最小二乘式 21；三是 Lemma 2 满秩条件保证式 21 具有唯一解 $(\\bar{P}_k^i(s), \\bar{K}_k^i(s+1), \\bar{I}_k^i(s+1), \\bar{L}_{k,l}^i(s+1))$，由唯一性推出二者逐项相等，再调用 Theorem 2 证得序列收敛至 $(P_k^i)^*$。",
+      "explanation": "第一步：由系统方程式 2 与耦合 Lyapunov 方程式 9 严格推导在线积分 Bellman 方程式 19。\n回忆 $A_k^i(s) = A_k^i + \\frac{\\gamma_{i,i}}{2}I_n - B_k^i K_k^i(s) + H_k^i I_k^i(s) + \\sum_{l=1,l\\neq k}^O C_{k,l}^i L_{k,l}^i(s)$，由此把 $A_k^i$ 表示为\n$$A_k^i = A_k^i(s) + B_k^i K_k^i(s) - H_k^i I_k^i(s) - \\sum_{l=1,l\\neq k}^O C_{k,l}^i L_{k,l}^i(s) - \\frac{\\gamma_{i,i}}{2}I_n.$$\n将其代入系统方程式 2 并合并同输入通道项，得等价系统方程：\n$$\\dot{x}_k(\\sigma) = A_k^i(s) x_k(\\sigma) + B_k^i\\left(\\mu_k(\\sigma) + K_k^i(s) x_k(\\sigma)\\right) + H_k^i\\left(\\Delta P_L^k(\\sigma) - I_k^i(s) x_k(\\sigma)\\right) + \\sum_{l=1,l\\neq k}^O C_{k,l}^i\\left(w_{k,l}(\\sigma) - L_{k,l}^i(s) x_k(\\sigma)\\right) - \\frac{\\gamma_{i,i}}{2} x_k(\\sigma).$$\n在模态 $r(\\sigma) = i$ 保持不变的充分小区间 $[\\sigma, \\sigma+\\Delta\\sigma]$ 内，对 $V_k(\\sigma) = x_k^\\mathrm{T}(\\sigma) P_k^i(s) x_k(\\sigma)$ 求时间导数并代入上述等价方程：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}\\sigma} V_k(\\sigma) = x_k^\\mathrm{T}\\left((A_k^i(s))^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i(s)\\right)x_k + 2(\\mu_k + K_k^i(s) x_k)^\\mathrm{T}(B_k^i)^\\mathrm{T} P_k^i(s) x_k + 2(\\Delta P_L^k - I_k^i(s) x_k)^\\mathrm{T}(H_k^i)^\\mathrm{T} P_k^i(s) x_k + 2\\sum_{l=1,l\\neq k}^O (w_{k,l} - L_{k,l}^i(s) x_k)^\\mathrm{T}(C_{k,l}^i)^\\mathrm{T} P_k^i(s) x_k - x_k^\\mathrm{T} \\gamma_{i,i} P_k^i(s) x_k.$$\n接下来执行两项核心替换：一是由离线耦合 Lyapunov 方程式 9 将 $(A_k^i(s))^\\mathrm{T} P_k^i(s) + P_k^i(s) A_k^i(s)$ 替换为 $-Q_k^i(s)$；二是由策略改进式 10 将 $(B_k^i)^\\mathrm{T} P_k^i(s) = R_k^i K_k^i(s+1)$、$(H_k^i)^\\mathrm{T} P_k^i(s) = (\\eta_1)^2 I_k^i(s+1)$ 以及 $(C_{k,l}^i)^\\mathrm{T} P_k^i(s) = (\\eta_2)^2 L_{k,l}^i(s+1)$ 代入。对两端在 $[\\sigma, \\sigma+\\Delta\\sigma]$ 上积分，即得在线积分 Bellman 方程式 19：\n$$V_k(\\sigma+\\Delta\\sigma) - V_k(\\sigma) = -\\int_\\sigma^{\\sigma+\\Delta\\sigma} x_k^\\mathrm{T}(\\ell) Q_k^i(s) x_k(\\ell)\\,\\mathrm{d}\\ell + 2\\int_\\sigma^{\\sigma+\\Delta\\sigma}\\left(\\mu_k(\\ell) + K_k^i(s) x_k(\\ell)\\right)^\\mathrm{T} R_k^i K_k^i(s+1) x_k(\\ell)\\,\\mathrm{d}\\ell + 2(\\eta_1)^2\\int_\\sigma^{\\sigma+\\Delta\\sigma}\\left(\\Delta P_L^k(\\ell) - I_k^i(s) x_k(\\ell)\\right)^\\mathrm{T} I_k^i(s+1) x_k(\\ell)\\,\\mathrm{d}\\ell + 2(\\eta_2)^2\\int_\\sigma^{\\sigma+\\Delta\\sigma}\\sum_{l=1,l\\neq k}^O\\left(w_{k,l}(\\ell) - L_{k,l}^i(s) x_k(\\ell)\\right)^\\mathrm{T} L_{k,l}^i(s+1) x_k(\\ell)\\,\\mathrm{d}\\ell - \\int_\\sigma^{\\sigma+\\Delta\\sigma} x_k^\\mathrm{T}(\\ell)\\gamma_{i,i} P_k^i(s) x_k(\\ell)\\,\\mathrm{d}\\ell.$$\n论文指出该同伦式构造过程与文献 [27] 和 [36] 一致，证明了式 19 与离线耦合 Lyapunov 方程式 9 的完全等价性。\n\n第二步：陈述并严格证明 Theorem 3。\nTheorem 3 断言：Algorithm 2 中的 PI 阶段与 Algorithm 1 中的 PI 阶段等价，并且 Algorithm 2 生成的序列 $\\{P_k^i(s)\\}_{s=0}^\\infty$ 最终收敛至最优解 $(P_k^i)^*$。\n证明过程分四步完成：\n1. 获取初始 MDACP：与 Algorithm 1 完全对应，Algorithm 2 的第一循环即在线 VI 阶段在满足退出条件 $P_k^i(s) > 0$ 且 $2(K_k^i(s+1))^\\mathrm{T} R_k^i K_k^i(s+1) > Z_k^i(s) + \\gamma_{i,i} P_k^i(s)$ 终止时，依据 Theorem 1 同样产生一个模态依赖容许控制策略 MDACP，并在步骤 IV 置 $I_k^i(s+1) = 0、L_{k,l}^i(s+1) = 0$ 后将 $K_k^i(s+1)$ 传入在线 PI 阶段。\n2. 离线解满足在线最小二乘方程：设在第 $s$ 步迭代中，$P_k^i(s)$ 是离线耦合 Lyapunov 方程式 9 的唯一正定解，而 $K_k^i(s+1)、I_k^i(s+1)、L_{k,l}^i(s+1)$ 是由离线策略更新式 10 确定的增益矩阵。由第一步的严格推导可知，这组离线解必然满足积分 Bellman 方程式 19，经多段模态 $i$ 数据堆叠与克罗内克积整理后同样满足线性回归方程式 20 及正规方程 21。\n3. 满秩唯一性确立逐项相等：依据 Lemma 2 的第二项满秩条件，回归矩阵 $\\varTheta_k^i(s)$ 列满秩，从而矩阵 $(\\varTheta_k^i(s))^\\mathrm{T}\\varTheta_k^i(s)$ 对称正定且可逆，因此最小二乘方程式 21 存在唯一解，记为 $\\bar{P}_k^i(s)、\\bar{K}_k^i(s+1)、\\bar{I}_k^i(s+1)、\\bar{L}_{k,l}^i(s+1)$。既然离线解 $(P_k^i(s), K_k^i(s+1), I_k^i(s+1), L_{k,l}^i(s+1))$ 也满足式 21，由解的唯一性必然推出\n$$P_k^i(s) = \\bar{P}_k^i(s), \\quad K_k^i(s+1) = \\bar{K}_k^i(s+1), \\quad I_k^i(s+1) = \\bar{I}_k^i(s+1), \\quad L_{k,l}^i(s+1) = \\bar{L}_{k,l}^i(s+1).$$\n由此证明 Algorithm 2 的在线 PI 阶段与 Algorithm 1 的离线 PI 阶段在每一步迭代中都严格等价。\n4. 收敛性继承：由于 Algorithm 2 的 PI 迭代轨迹与 Algorithm 1 的 PI 迭代轨迹完全一致，直接援引 Theorem 2 的离线收敛结论，即证得 Algorithm 2 生成的值函数矩阵序列 $\\{P_k^i(s)\\}_{s=0}^\\infty$ 最终收敛至 CGAREs 式 6 的最优解 $(P_k^i)^*$。Theorem 3 证毕。",
+      "keyTakeaway": "Theorem 3 构建了从无模型在线数据到离线精确最优解的严格桥梁：式 19 保证离线解满足在线回归方程 21，Lemma 2 保证式 21 解唯一从而迫使在线与离线逐步重合，最后由 Theorem 2 锁定收敛极限 $(P_k^i)^*$。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV-B · Theorem 3 Proof",
+        "verbatimQuote": "Proof: To begin with, analogous to Algorithm 1, an MDACP is obtained in Algorithm 2 upon the termination of its VI phase, once the exit condition is satisfied. Let Pi k (s) be the unique solution of (9), and let Ki k (s + 1), Ii k (s + 1), and Li k,l (s + 1) be the solutions obtained from (10). From (19), it follows that Pi k (s), Ki k (s + 1), Ii k (s + 1), and Li k,l (s + 1) also satisfy (21).",
+        "highlightAnchors": [
+          "upon the termination of its VI phase",
+          "can be known from the uniqueness of",
+          "generated by Algorithm 2 ultimately converges"
+        ],
+        "highlightKeywords": [
+          "upon the termination of its VI phase",
+          "unique solution of (9)",
+          "also satisfy (21)"
+        ],
+        "image": "evidence/P21/P21-Q15.webp",
+        "fullPageImage": "pages/P21/p08.webp",
+        "highlightLines": 39
+      }
+    },
+    {
+      "id": "P21-Q16",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 5 节仿真实验中算例 1 与算例 2 两组马尔可夫跳变三区域互联电力系统的参数差异与实验设计目的，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "算例 1 与算例 2 的全部物理参数完全相同，仅通过把算例 2 的负荷扰动幅值放大 $100$ 倍来构造初始不稳定系统。"
+        },
+        {
+          "key": "B",
+          "text": "算例 1 构造初始不稳定系统以测试纯 PI 的发散行为，算例 2 构造初始稳定系统并在 $0\\,\\mathrm{s}$ 时刻同步投入最优控制器。"
+        },
+        {
+          "key": "C",
+          "text": "两组算例均包含四个区域和三种跳变模态，且同步系数矩阵在所有区域之间严格对称即 $T_{k,l}^i = T_{l,k}^i$。"
+        },
+        {
+          "key": "D",
+          "text": "两组算例均为三区域两模态系统，共用负荷扰动 $\\Delta P_L^k(\\sigma) = 0.01e^{-5\\sigma}\\sin(2\\sigma)$ 与同一组同步系数；算例 1 对应表 I 与表 II 及转移率矩阵 $\\gamma = \\begin{bmatrix}-2 & 2 \\\\ 2 & -2\\end{bmatrix}$，具备初始稳定性可直接用 PI 求解；算例 2 对应表 III 与表 IV 增大了全部汽轮机时间常数 $T_\\sigma^{k,i}$ 并改用 $\\gamma = \\begin{bmatrix}-1 & 1 \\\\ 1 & -1\\end{bmatrix}$，系统丧失初始稳定性，须由所提 HI 算法在 $2\\,\\mathrm{s}$ 投入最优控制器使发散振荡状态重新收敛。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "逐项核对第 8 至第 10 页第 5 节及表 I 至表 IV 的仿真配置：第一，两组算例均为马尔可夫跳变三区域两模态互联电力系统即 $O=3、N=2$，且共用相同的外部负荷扰动 $\\Delta P_L^k(\\sigma) = 0.01e^{-5\\sigma}\\sin(2\\sigma)$ 以及相同的非对称同步系数集合 $T_{1,2}^1=1.75、T_{2,1}^1=1.77、T_{2,1}^2=1.78、T_{3,1}^1=1.55、T_{3,1}^2=1.54$ 与其余等于 $1$，故选项 A 与 C 错误；第二，算例 1 对应初始稳定系统，表 I 与表 II 的汽轮机时间常数 $T_\\sigma^{k,i}$ 为 $0.3、0.4、0.35$ 对应模态 $1$ 与 $0.35、0.4、0.4$ 对应模态 $2$，转移率矩阵为 $\\gamma = \\begin{bmatrix}-2 & 2 \\\\ 2 & -2\\end{bmatrix}$，初态为 $x_1(0)=x_2(0)=x_3(0)=[0.1,0.1,0.1,0.1,0.1]^\\mathrm{T}$，可直接由 PI 求解最优增益，图 3a 展示未控前已呈收敛趋势、施控后快速收敛；第三，算例 2 对应初始不稳定系统，表 III 与表 IV 保持 $M_k^i、D_k^i、T_g^{k,i}、\\beta_k^i、\\xi_k^i$ 不变而显著增大汽轮机时间常数 $T_\\sigma^{k,i}$ 至 $0.6、0.55、0.59$ 对应模态 $1$ 与 $0.65、0.54、0.58$ 对应模态 $2$，并采用转移率矩阵 $\\gamma = \\begin{bmatrix}-1 & 1 \\\\ 1 & -1\\end{bmatrix}$ 与全 $0$ 初态 $[0,0,0,0,0]^\\mathrm{T}$，直接 PI 不再适用；图 3b 显示无控制时系统失稳振荡发散，图 3c 显示在 $2\\,\\mathrm{s}$ 投入 HI 最优控制器后各区域状态逐步收敛，故选项 B 错误、选项 D 正确。",
+      "keyTakeaway": "仿真实验通过表 I-II 与表 III-IV 对照增大 $T_\\sigma^{k,i}$ 与调整转移率矩阵 $\\gamma$，明确区分初始稳定与初始不稳定两类工况，凸显纯 PI 的局限与 HI 算法在初始失稳系统中的必要性。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section V · Simulation Setup",
+        "verbatimQuote": "In this section, two examples of Markov jump three-area interconnected power systems are provided to demonstrate the effectiveness of the proposed RL-based HI method. The first example presents a system with initial stability, for which the optimized controller can be directly solved using the PI iteration method. In contrast, the second example presents a system without initial stability, requiring the proposed HI method to solve the optimized controller.",
+        "highlightAnchors": [
+          "two examples of Markov jump three-area",
+          "presents a system with initial stability",
+          "presents a system without initial stability"
+        ],
+        "highlightKeywords": [
+          "first example presents a system with initial stability",
+          "second example presents a system without initial stability",
+          "requiring the proposed HI method"
+        ],
+        "image": "evidence/P21/P21-Q16.webp",
+        "fullPageImage": "pages/P21/p08.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P21-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "依据第 9 页表 V 的迭代次数统计结果以及表 VI 对六种代表方法的横向对比结论，下列说法完全正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "表 V 显示在算例 2 中 Algorithm 2 的 VI 阶段仅需 $19$ 次迭代即可找到稳定控制器，随后 PI 阶段需约 $300$ 次迭代才能收敛至最优解。"
+        },
+        {
+          "key": "B",
+          "text": "表 V 显示 Algorithm 2 在区域 $1、2、3$ 的 VI 阶段分别经 $300、298、300$ 次迭代获得稳定策略，随后各区域两模态在 PI 阶段均仅需 $19$ 次迭代即达高精度最优解，而在相同精度下纯 VI 需超过 $1500$ 次迭代；表 VI 显示 Algorithm 2 是六种方法中唯一同时免除系统动力学、MDACP 与 SD 且保持高收敛精度的方案。"
+        },
+        {
+          "key": "C",
+          "text": "表 VI 显示文献 [35] 的 PI Q-learning 与文献 [36] 的 PPI 均需要 SD 但不需要 MDACP，而文献 [16] 的方法不需要系统动力学但需要 SD。"
+        },
+        {
+          "key": "D",
+          "text": "表 VI 显示 Algorithm 2 的收敛速度 CS 评为快速即 Fast，超越文献 [32] 的 PI、文献 [35] 的 PI Q-learning 与文献 [36] 的 PPI。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "核对第 9 页表 V、表 VI 以及第 9 至第 10 页正文分析：\n第一，表 V 明确列出 Algorithm 2 在算例 2 各区域各模态的迭代数：区域 1 模态 1 与模态 2 的 VI 迭代数为 $300$、PI 迭代数为 $19$；区域 2 两模态的 VI 迭代数为 $298$、PI 迭代数为 $19$；区域 3 两模态的 VI 迭代数为 $300$、PI 迭代数为 $19$。正文进一步指出，在同等最优解收敛精度下，纯 VI 方法需要超过 $1500$ 次迭代，选项 A 将 VI 与 PI 迭代次数完全颠倒，故错误。\n第二，核对表 VI 六种对比方法在动力学依赖 Dynamics、MDACP 依赖、收敛速度 CS、收敛精度 CA 与子系统分解 SD 五项指标上的准确取值：\n- 所提 Algorithm 2：不需要动力学、不需要 MDACP、CS 为中等 Moderate、CA 为高 High、不需要 SD；\n- 传统 PI 文献 [32]：不需要动力学、需要 MDACP、CS 为快 Fast、CA 为高 High、需要 SD；\n- 传统 VI 文献 [37]：不需要动力学、不需要 MDACP、CS 为慢 Slow、CA 为低 Low、需要 SD；\n- PI Q-learning 文献 [35] 与 PPI 文献 [36]：不需要动力学、需要 MDACP、CS 为快 Fast、CA 为高 High、不需要 SD；\n- 文献 [16] 方法：需要动力学、不需要 MDACP、CS 与 CA 记为不适用斜杠、不需要 SD。\n由此可见选项 C 颠倒了文献 [35]、[36] 与 [16] 的依赖属性，选项 D 误将 Algorithm 2 的 CS 记为 Fast 而实为 Moderate。唯有选项 B 全部准确。",
+      "keyTakeaway": "表 V 用 300/298/300 次 VI 加上 19 次 PI 对比纯 VI 超 1500 次直观展示 HI 的效率优势，表 VI 确认 Algorithm 2 在动力学、MDACP 与 SD 三项限制全部去除的前提下仍维持高精度与中等速度。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section V · Table VI Comparison Discussion",
+        "verbatimQuote": "The method in [16] requires knowledge of the system dynamics. The traditional PI method relies on SD and an MDACP, while the traditional VI method also depends on SD and exhibits relatively slow convergence of the optimized solutions. The PI Q-learning method in [35] and the PPI method in [36], although free from SD, still depend on an MDACP. In contrast, the proposed Algorithm 2 overcomes these limitations, it requires neither SD nor system dynamics nor an MDACP, and it can obtain the online optimized controllers with fewer iterations and higher accuracy.",
+        "highlightAnchors": [
+          "The method in [16] requires knowledge",
+          "still depend on an MDACP",
+          "requires neither SD nor system dynamics"
+        ],
+        "highlightKeywords": [
+          "requires knowledge of the system dynamics",
+          "still depend on an MDACP",
+          "requires neither SD nor system dynamics nor an MDACP"
+        ],
+        "image": "evidence/P21/P21-Q17.webp",
+        "fullPageImage": "pages/P21/p10.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P21-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合第 8 至第 10 页的仿真实验，系统分析算例 1 与算例 2 的全部定量结果与对比结论：\n1. 归纳算例 1 与算例 2 在模型参数表 I-IV、转移率矩阵 $\\gamma$、初始状态、图 3a-3c 曲线特征与控制器投入时刻上的核心差异；\n2. 结合表 V 迭代次数数据与第 10 页三组控制器增益矩阵即离线 Algorithm 1 最优解 $(K_k^i)^*$、在线 VI 阶段输出 $K_k^i$ 与在线 PI 阶段输出 $K_k^i$，定量剖析 VI 阶段与 PI 阶段各自的作用与收敛精度；\n3. 依据表 VI 逐项对比所提 Algorithm 2 与文献 [32]、[37]、[35]、[36]、[16] 五类基线方法在五项指标上的优劣。",
+      "answer": "1. 算例 1 采用表 I-II 参数、$\\gamma=[-2,2;2,-2]$ 与初态 $[0.1,0.1,0.1,0.1,0.1]^\\mathrm{T}$，系统初始稳定，直接由 PI 求得最优增益并在图 3a 中于约 $3\\text{--}4\\,\\mathrm{s}$ 内全部收敛至 $0$；算例 2 采用表 III-IV 增大后的 $T_\\sigma^{k,i}$、$\\gamma=[-1,1;1,-1]$ 与全 $0$ 初态 $[0,0,0,0,0]^\\mathrm{T}$，无控时图 3b 持续振荡失稳，在 $2\\,\\mathrm{s}$ 投入 HI 最优控制器后图 3c 在 $9\\text{--}10\\,\\mathrm{s}$ 收敛至 $0$。\n2. 表 V 中 VI 阶段经 $300/298/300$ 次迭代仅求得粗糙稳定增益，例如 $K_{1,(1,1)}^1=2.1173$ 远低于离线最优值 $6.2019$ 且区域 2 第 4 分量符号尚为正；随后仅经 $19$ 次 PI 迭代即将增益精细修正至 $K_1^1 = [6.2093, 0.5058, 0.1745, -0.1864, 0.4647]$，与离线 $(K_1^1)^* = [6.2019, 0.5059, 0.1746, -0.1864, 0.4647]$ 偏差仅在 $10^{-3}$ 至 $10^{-4}$ 量级，总迭代约 $319$ 次远少于同等精度纯 VI 的逾 $1500$ 次。\n3. 表 VI 表明 Algorithm 2 在动力学依赖、MDACP 与 SD 三项均标为 Not required，兼得 Moderate 收敛速度与 High 收敛精度，全面弥补了文献 [16] 依赖模型、[32] 与 [37] 依赖 SD、[35] 与 [36] 依赖 MDACP 以及 [37] 低精慢速的短板。",
+      "explanation": "第一步：对比算例 1 与算例 2 的系统参数配置与图 3 时域响应特征。\n两组仿真均针对三区域两模态马尔可夫跳变互联电力系统，共有负荷扰动 $\\Delta P_L^k(\\sigma) = 0.01 e^{-5\\sigma}\\sin(2\\sigma)$ 以及同步系数 $T_{1,2}^1=1.75、T_{2,1}^1=1.77、T_{2,1}^2=1.78、T_{3,1}^1=1.55、T_{3,1}^2=1.54$，其余区域间同步系数为 $1$。两组实验的核心对照设置如下：\n- 算例 1 即初始稳定系统：物理参数取表 I 对应 $i=1$ 与表 II 对应 $i=2$，其中汽轮机时间常数 $T_\\sigma^{k,1} \\in \\{0.3, 0.4, 0.35\\}$、$T_\\sigma^{k,2} \\in \\{0.35, 0.4, 0.4\\}$；转移率矩阵为 $\\gamma = \\begin{bmatrix}-2 & 2 \\\\ 2 & -2\\end{bmatrix}$；初始状态 $x_1(0) = x_2(0) = x_3(0) = [0.1, 0.1, 0.1, 0.1, 0.1]^\\mathrm{T}$。因开环初始稳定，可直接通过在线 PI 求得六组最优反馈增益 $(K_1^1)^*$ 至 $(K_3^2)^*$。图 3a 显示系统在施控前即呈现衰减趋势，投入最优控制器后三区域五个状态量快速平滑收敛至 $0$，至约 $3.5\\text{--}4\\,\\mathrm{s}$ 完全稳定。\n- 算例 2 即初始不稳定系统：物理参数取表 III 对应 $i=1$ 与表 IV 对应 $i=2$，其余惯性 $M_k^i$、阻尼 $D_k^i$、调速器时间常数 $T_g^{k,i}$、频差系数 $\\beta_k^i$ 与调差系数 $\\xi_k^i$ 与算例 1 保持一致，仅将汽轮机时间常数增大至 $T_\\sigma^{k,1} \\in \\{0.6, 0.55, 0.59\\}$、$T_\\sigma^{k,2} \\in \\{0.65, 0.54, 0.58\\}$，并改用较慢切换的转移率矩阵 $\\gamma = \\begin{bmatrix}-1 & 1 \\\\ 1 & -1\\end{bmatrix}$，初始状态取 $x_1(0) = x_2(0) = x_3(0) = [0, 0, 0, 0, 0]^\\mathrm{T}$。图 3b 展示无控制情形下受扰轨迹持续振荡且无法收敛，直接 PI 失效；图 3c 在相同模态跳变轨迹下于 $t = 2\\,\\mathrm{s}$ 投入 Algorithm 2 所得最优控制器，各区域调速阀开度 $\\Delta Y_k$ 与机械功率 $\\Delta P_m^k$ 立即产生调节响应，全部状态量在 $9\\text{--}10\\,\\mathrm{s}$ 内平稳收敛至 $0$。\n\n第二步：基于表 V 与第 10 页增益矩阵定量分析 HI 两阶段的协同机理与精度。\n1. 迭代次数对比：表 V 报告在算例 2 中，Algorithm 2 的 VI 阶段在区域 1 两模态、区域 2 两模态与区域 3 两模态分别消耗 $300、300、298、298、300、300$ 次迭代用于搜寻满足退出判据的 MDACP；一旦进入 PI 阶段，全部六个区域模态对均仅需 $19$ 次迭代即收敛至最优增益。作为对照，正文明确说明在相同收敛精度要求下，单独使用 VI 方法需超过 $1500$ 次迭代，表明混合迭代将迭代总开销压减至纯 VI 的约五分之一。\n2. 三组控制器增益数值对比：核对第 10 页算例 2 的三组数值矩阵，以区域 1 模态 1 和区域 2 模态 1 为代表：\n   - 离线 Algorithm 1 最优解：$(K_1^1)^* = [6.2019, 0.5059, 0.1746, -0.1864, 0.4647]$，$(K_2^1)^* = [5.6915, 0.3386, 0.1328, -0.0735, 0.3772]$；\n   - 在线 VI 阶段输出增益：$K_1^1 = [2.1173, 0.2334, 0.1313, -0.0462, 0.1780]$，$K_2^1 = [1.3653, 0.1282, 0.0908, +0.0046, 0.1092]$；可见 VI 阶段在退出时离精确最优值仍有较大差距，甚至区域 2 第四元素符号仍为正值，但已严格满足 Hurwitz 稳定与 MDACP 条件；\n   - 在线 PI 阶段输出增益：$K_1^1 = [6.2093, 0.5058, 0.1745, -0.1864, 0.4647]$，$K_2^1 = [5.6909, 0.3386, 0.1328, -0.0735, 0.3772]$；其余区域模态如 $K_1^2、K_2^2、K_3^1、K_3^2$ 同样与离线最优解在小数点后三至四位高度吻合，定量印证了 Theorem 3 关于在线 PI 与离线 PI 等价收敛的理论结论。\n\n第三步：依据表 VI 逐项解析六种方法在五项关键维度上的系统性差异。\n- 系统动力学依赖 Dynamics：文献 [16] 必须依赖精确系统动态矩阵即 Required；而所提 Algorithm 2 以及文献 [32]、[37]、[35]、[36] 均属无模型数据驱动方法即 Not required。\n- 初始容许策略需求 MDACP：文献 [32] 传统 PI、文献 [35] PI Q-learning 与文献 [36] PPI 均依赖初始 MDACP 即 Required；而所提 Algorithm 2、文献 [37] 传统 VI 与模型法文献 [16] 均不需要即 Not required。\n- 子系统分解需求 SD：传统连续时间 PI 文献 [32] 与 VI 文献 [37] 均依赖虚拟 SD 即 Required；而所提 Algorithm 2、文献 [35]、[36] 与 [16] 均免除 SD 即 Not required。\n- 收敛速度 CS 与收敛精度 CA：文献 [16] 非迭代法记为斜杠不适用；传统 VI 文献 [37] 为慢速 Slow 且低精度 Low；纯 PI 类方法 [32]、[35]、[36] 为快速 Fast 且高精度 High 但受限于 MDACP 门槛；所提 Algorithm 2 因包含前置 VI 搜寻阶段总体收敛速度为中等 Moderate，但借后置二阶 PI 阶段保持高精度 High，是唯一同时摆脱动力学、MDACP 与 SD 三重工程约束且维持高精度在线最优求解的方案。",
+      "keyTakeaway": "算例 1-2 与表 V-VI 形成完整闭环实证：VI 阶段用约 300 次迭代跨过初始不稳定门槛给出粗稳定增益，PI 阶段仅用 19 次迭代将其精确推至离线最优解 $10^{-3}$ 至 $10^{-4}$ 误差内，并全面超越五类对比方法。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section V · Example 1-2 Transition & Table V-VI",
+        "verbatimQuote": "As shown in Fig. 3(a), the system demonstrates a converging trend before the application of the optimized controller, indicating its initial stability. Subsequently, the system states converge rapidly under the influence of the optimized controller. The requirement of system dynamics is eliminated using the PI method. However, when the actual power system does not possess initial stability, directly using the PI method is no longer applicable. Therefore, an HI method is introduced in this article. The effectiveness of the HI method is verified by Example 2.",
+        "highlightAnchors": [
+          "demonstrates a converging trend before the",
+          "directly using the PI method is no longer",
+          "HI method is verified by Example 2"
+        ],
+        "highlightKeywords": [
+          "indicating its initial stability",
+          "directly using the PI method is no longer applicable",
+          "verified by Example 2"
+        ],
+        "image": "evidence/P21/P21-Q18.webp",
+        "fullPageImage": "pages/P21/p09.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P21-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 10 页第 6 节结论部分，作者在总结混合迭代强化学习 LFC 方案的基础上，明确指出的两项未来研究拓展方向是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "将所提方法拓展至非零和博弈问题以及安全控制问题。"
+        },
+        {
+          "key": "B",
+          "text": "将所提方法拓展至基于子系统分解的离散时间查表 Q-learning 以及无电网互联的孤立单机调频问题。"
+        },
+        {
+          "key": "C",
+          "text": "将所提方法拓展至纯模型依赖的滑模变结构控制以及全状态不可测条件下的同态加密隐私保护。"
+        },
+        {
+          "key": "D",
+          "text": "将所提方法拓展至基于深度卷积神经网络的图像识别任务以及静态潮流经济调度问题。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "依据论文第 10 页第 6 节 Conclusion 末句原文表述：In our future work, we aim to extend this approach to more complex problem domains, such as nonzero-sum games and security control problems。作者明确列出的两项后续研究方向是非零和博弈与安全控制问题。选项 B 违背论文免子系统分解与多区域互联的核心路线；选项 C 中滑模控制与同态加密均仅出现在引言参考文献综述里，并非第 6 节结论提出的未来方向；选项 D 与论文主题无关。故选项 A 正确。",
+      "keyTakeaway": "第 6 节结论明确将非零和博弈问题与安全控制问题确立为该混合迭代强化学习框架的两项后续拓展方向。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section VI · Conclusion",
+        "verbatimQuote": "In this study, the LFC problem of MJMIPSs under load disturbances and area interconnection impact has been addressed using an HI-Based RL scheme. Initially, for scenarios involving parameter jumps in a real environment, the continuous-time MJSs model has been employed to simulate the system and resolve the LFC problem. Unlike existing RL approaches, the proposed HI algorithm has achieved a data-driven controller design without SD through mixed-mode data collection and mode-related data classification. Furthermore, the VI process has eliminated the dependence on initial admissible control policies.",
+        "highlightAnchors": [
+          "addressed using an HI-Based RL scheme",
+          "controller design without SD through mixed-mode",
+          "eliminated the dependence on initial admissible control"
+        ],
+        "highlightKeywords": [
+          "HI-Based RL scheme",
+          "without SD through mixed-mode data collection and mode-related data classification",
+          "eliminated the dependence on initial admissible control policies"
+        ],
+        "image": "evidence/P21/P21-Q19.webp",
+        "fullPageImage": "pages/P21/p10.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P21-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合第 10 页第 6 节结论与全文理论设计，完成以下综合阐述：\n1. 系统总结论文针对连续时间马尔可夫跳变多区域互联电力系统 LFC 问题形成的核心结论与技术链条；\n2. 客观分析当前混合迭代强化学习框架在理论假设与工程部署中的四项现实制约因素；\n3. 围绕结论明确提出的两项未来方向即非零和博弈问题与安全控制问题，分别说明其与现有零和博弈 CGARE 架构的演进关系及关键技术挑战。",
+      "answer": "1. 核心结论：采用连续时间 MJSs 刻画真实电网参数跳变，把负荷扰动与区域互联统一为零和博弈并行 CGAREs；借助混合模态数据采集与模态相关数据分类彻底去除子系统分解 SD；以 VI-PI 混合迭代在无系统动态信息前提下同步消除初始容许策略依赖并维持高精度收敛，最终经三区域系统验证。\n2. 四项现实制约：一是 Assumption 1 要求模态实时可观测且转移率可在线辨识；二是在线积分近似要求采样间隔 $[\\sigma, \\sigma+\\Delta\\sigma]$ 内模态不发生跳变；三是 Lemma 2 要求每个模态的数据拼接矩阵均达到列满秩维度 $\\frac{n(n+1)}{2}+(O+1)mn$；四是当前控制依赖全状态直接反馈且仅针对无网络攻击的零和博弈设定。\n3. 未来拓展：非零和博弈需为多区域或多个控制决策者分别设立独立代价函数，把并行单区 CGAREs 拓展为多参与者耦合 Nash 均衡代数 Riccati 方程组并研究 VI-PI 混合迭代收敛性；安全控制则需在网络化 LFC 信道中显式建模拒绝服务 DoS、虚假数据注入 FDI 或模态异步欺骗攻击，确保数据分类与在线最小二乘在受攻击条件下仍能维持均方稳定与韧性最优性能。",
+      "explanation": "第一步：梳理第 6 节结论总结的全链条核心成果。\n1. 连续时间马尔可夫跳变建模：针对现实多区域电网中故障与断路器跳闸诱发的参数跳变，使用连续时间 MJSs 描述五维区域频率动态，并利用伪逆关系把区域间互联耦合与外部负荷扰动共同纳入零和博弈性能指标与并行 CGAREs。\n2. 免 SD 数据驱动学习：突破既有连续时间 MJS 强化学习必须经子系统分解虚拟采数的工程障碍，直接沿真实运行轨迹实施混合模态数据采集与模态相关数据分类，构造纯数据驱动的在线 VI 与在线 PI 最小二乘求解格式。\n3. 免初始稳定策略与高精度融合：借助 VI 阶段搜寻满足退出判据的 MDACP，随后交由二阶收敛的 PI 阶段快速求解最优反馈增益，同时解决纯 PI 依赖初始稳定策略与纯 VI 迭代过多、精度不足的矛盾。\n4. 理论与仿真闭环：通过 Theorem 1、Lemma 1、Theorem 2、Lemma 2 与 Theorem 3 严格建立离线与在线收敛保证，并在初始稳定与初始不稳定两组马尔可夫跳变三区域互联电力系统中验证了方案的有效性。\n\n第二步：客观剖析该框架在理论前提与工程落地中的四项现实制约。\n1. 模态可观测与转移率辨识约束：Assumption 1 规定跳变模态 $r(\\sigma)$ 必须完全可观测且转移率 $\\gamma_{i,j}$ 可准确辨识；若实际电网存在隐马尔可夫模态、观测滞后或半马尔可夫驻留时间，模态分类缓冲池会出现错分并向最小二乘引入系统性偏差。\n2. 短区间模态不变近似误差：第 4 节构造积分式 14 与式 19 时假设采样窗口 $[\\sigma, \\sigma+\\Delta\\sigma]$ 足够短以致模态保持不变；但在高频跳变情形下，窗内仍可能发生模态切换，必须丢弃跨模态片段或引入极小采样步长，增加测量与计算负担。\n3. 多模态持续激励与列满秩要求：Lemma 2 要求每一个模态 $i \\in \\mathbb{N}$ 都独立采集足够丰富的状态、控制、扰动与互联轨迹以达到列满秩维度 $\\frac{n(n+1)}{2} + (O+1)mn$；对访问概率极低的罕见故障模态，在线阶段可能长期无法攒齐满秩数据，导致对应模态的最小二乘矩阵病态。\n4. 全状态测量与无攻击理想通信前提：当前区域控制中心采用五维全状态反馈 $\\mu_k(\\sigma) = -K_k^i x_k(\\sigma)$ 且假定负荷扰动 $\\Delta P_L^k$、互联量 $w_{k,l}$ 与状态测量均精确无篡改，未计入不可测状态估计误差、通信延迟以及恶意网络攻击，同时仿真中也未讨论超参数 $Q_k^i、R_k^i、\\eta_1、\\eta_2$ 与步长 $\\mathcal{F}_v$ 的系统整定方法。\n\n第三步：解析结论明确指出的两项未来研究方向。\n1. 向非零和博弈拓展：当前框架将每个区域控制器视为极小化方、负荷扰动与互联项统一视为极大化对抗方，属于两人零和博弈架构；在实际多区域电网中，不同区域运营商往往各自拥有差异化的频率调节、经济代价与联络线交换目标，构成多参与者非零和博弈。将该 HI-RL 方案推广至非零和博弈时，需将并行单区域 CGAREs 拓展为多区域耦合的 Nash 均衡耦合代数 Riccati 方程组，重新设计跨参与者同步或交替的免 SD 在线 VI 初始稳定策略搜寻机制，并在缺乏统一鞍点单调性的情形下重新证明混合迭代的收敛性与列满秩条件。\n2. 向安全控制问题拓展：现代多区域电力系统高度依赖开放通信网络传输量测与调频控制指令，极易遭受拒绝服务即 DoS 攻击、虚假数据注入即 FDI 攻击或模态标识篡改攻击。将所提 HI-RL 框架拓展至安全控制领域时，一方面需要研究受攻击导致的数据丢包、异步模态跳变或量测畸变如何破坏图 2 的模态分类与式 18、式 21 的无偏估计，另一方面需要将网络攻击策略与防攻击控制机制嵌入博弈指标与混合迭代设计，发展兼具无模型学习能力与抗攻击韧性的安全负荷频率控制算法。",
+      "keyTakeaway": "论文结论在总结连续时间免 SD 免初值 HI-RL 完整闭环的同时，指向从两人零和博弈向多目标非零和博弈、以及从理想通信向抗网络攻击安全控制拓展的两条核心研究路径。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section VI · Conclusion & Future Work",
+        "verbatimQuote": "Unlike existing RL approaches, the proposed HI algorithm has achieved a data-driven controller design without SD through mixed-mode data collection and mode-related data classification. Furthermore, the VI process has eliminated the dependence on initial admissible control policies. Finally, the effectiveness of the proposed online algorithm has been validated through the simulation of Markov jump three-area interconnected power systems. In our future work, we aim to extend this approach to more complex problem domains, such as nonzero-sum games and security control problems.",
+        "highlightAnchors": [
+          "the proposed HI algorithm has achieved",
+          "validated through the simulation of Markov jump",
+          "nonzero-sum games and security control problems"
+        ],
+        "highlightKeywords": [
+          "without SD",
+          "nonzero-sum games",
+          "security control problems"
+        ],
+        "image": "evidence/P21/P21-Q20.webp",
+        "fullPageImage": "pages/P21/p10.webp",
+        "highlightLines": 10
+      }
+    }
+  ]
+}

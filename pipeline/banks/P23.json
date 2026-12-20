@@ -1,0 +1,924 @@
+{
+  "paperId": "P23",
+  "code": "P23",
+  "order": 23,
+  "title": "Reinforcement-Learning-Based Fuzzy Adaptive Finite-Time Optimal Resilient Control for Large-Scale Nonlinear Systems Under False Data Injection Attacks",
+  "titleZh": "虚假数据注入攻击下大规模非线性系统的基于强化学习模糊自适应有限时间最优弹性控制",
+  "authors": "Jipeng Zhao and Guang-Hong Yang",
+  "year": 2024,
+  "venue": "IEEE Transactions on Fuzzy Systems",
+  "venueShort": "TFS",
+  "volIssuePages": "Vol. 32, No. 4, pp. 2483-2495, April 2024",
+  "doi": "10.1109/TFUZZ.2023.3343722",
+  "url": "https://ieeexplore.ieee.org/document/10436640/",
+  "pdfFilename": "23 Zhao and Yang - 2024 - TFS - RL-Based Fuzzy Adaptive Finite-Time Optimal Resilient Control Under FDI Attacks.pdf",
+  "pageCount": 13,
+  "tags": [
+    "大规模非线性互联系统",
+    "虚假数据注入攻击",
+    "有限时间最优弹性控制",
+    "类间隙迟滞非线性",
+    "模糊强化学习",
+    "执行器-评判器架构"
+  ],
+  "summaryZh": "该论文针对同时存在未知传感器虚假数据注入攻击与类间隙迟滞非线性的大规模不确定非线性互联系统，提出一种基于强化学习的分散式模糊自适应有限时间最优弹性控制方案。由于传感器通道遭受乘性时变欺骗攻击后真实状态不可获取，论文基于受污染状态建立改写后的互联子系统动力学，并在反步递推每一步将最优性能指标梯度分解为反馈稳定项、攻击与非线性补偿项及连续残余项，结合模糊逻辑系统与执行器-评判器架构在线逼近最优虚拟控制律与实际控制律。通过构造正定权重误差函数并设计直接阻尼型权重更新律，该方案在无需持续激励条件的前提下保证了执行器与评判器权重一致性，进而结合连续函数分离引理、Young 不等式与幂次放缩引理证明闭环系统满足半全局实用有限时间稳定且所有信号在有限时间内有界，并利用弹簧连接的双倒立摆仿真验证了所提算法的有效性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "DoS 攻击与欺骗攻击机理差异及受污染状态导致传统反步误差变换失效的问题",
+        "单一非线性系统与大规模互联系统在欺骗攻击弹性控制中的研究空白",
+        "现有自适应最优控制仅限于仿射系统或渐近稳定且难以应对传感器攻击的局限",
+        "既有有限时间最优控制未计入 FDI 攻击以及传统强化学习依赖持续激励条件的瓶颈",
+        "引言明确归纳的三项主要研究贡献"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P4",
+      "keyPoints": [
+        "含 N 个子系统、输出互联项与传感器 FDI 攻击的非线性互联模型式 1 与图 1",
+        "类间隙迟滞非线性微分方程式 2 及其显式解析解分解式 3",
+        "半全局实用有限时间稳定与全信号有限时间有界双控制目标及注记 1",
+        "攻击信号有界性假设 1、互联多项式增长假设 2 以及注记 2 与注记 3 辨析",
+        "模糊逻辑系统通用逼近引理 1 与一般仿射系统最优控制 HJB 基础式 6 至 11"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P4-P7",
+      "keyPoints": [
+        "受污染状态坐标系下的改写系统方程式 14 与反步误差变换式 15",
+        "步骤 1 性能指标式 17、HJB 方程式 18、最优指标梯度分解式 20 与 FLS 逼近式 22",
+        "图 2 执行器-评判器结构、自适应更新律式 26 至 29 与执行器控制更新律式 30 至 31",
+        "近似 HJB 残差极值条件式 34 与正定函数 P_{r,1} 负半定导数式 35 及免持续激励机理",
+        "步骤 h 递推设计式 36 至 49 与末步含 1/G_r 迟滞补偿的实际最优控制律式 50 至 55"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4, P7-P9",
+      "keyPoints": [
+        "SGPFS 定义 1 与引理 2 幂次放缩、引理 3 函数分离、引理 4 Young 不等式",
+        "定理 1 全局 Lyapunov 函数式 56 及其导数式 57 构造",
+        "基于引理 3 与假设 2 实现真实状态非线性与互联项向受污染状态解耦式 58 至 61",
+        "利用 Young 不等式与平方配方式 62 至 69 推导四项参数设计条件与残差项 D_{r,h}",
+        "借助最小特征值式 70 至 72、引理 2 式 73 至 74 推导出有限时间微分不等式 75 与收敛时间 T_f 及注记 4 权衡分析"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P9-P11",
+      "keyPoints": [
+        "图 3 弹簧连接双倒立摆物理模型式 76 至 77 与物理参数配置",
+        "时变欺骗攻击信号 $0.2 - 0.1\\cos(t)$ 对假设 1 的定量验证",
+        "高斯模糊隶属度函数式 78、控制器参数与初值设置对定理 1 充分条件的核验",
+        "图 4 至 12 状态响应、自适应参数、执行器-评判器权重与控制输入有界性分析"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P11",
+      "keyPoints": [
+        "全文分散式执行器-评判器模糊自适应有限时间最优弹性控制结论归纳",
+        "现有方案局限于全状态反馈最优控制问题的明确限制",
+        "面向不可测状态系统的输出反馈扩展研究计划",
+        "注记 5 提出的四项未来拓展方向：多智能体与时滞、分段连续可微攻击权重、攻击检测联合与瞬态渐近性能提升"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P23-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在引言对网络化非线性系统安全控制问题的分析中，关于两类常见恶意网络攻击的作用机理、欺骗攻击导致传统反步误差变换技术失效的原因，以及文献 [19] 在大规模互联系统安全控制中的局限，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "拒绝服务攻击通过向传感器通道注入连续叠加虚假数据破坏稳态性能，欺骗攻击则阻断目标设备服务；文献 [14] 至 [17] 的传统误差变换技术因计算复杂度过高而失效，而文献 [19] 已完整解决了传感器欺骗攻击下的自适应最优控制问题。"
+        },
+        {
+          "key": "B",
+          "text": "拒绝服务攻击即 DoS 攻击使目标设备停止提供服务，欺骗攻击则向网络传输信息注入叠加错误数据并破坏原始状态信号，使控制器只能接收并使用受损状态；因此文献 [14] 至 [17] 中的传统误差变换技术在反步设计中无法完成控制目标，而文献 [19] 虽针对互联系统提出实用安全控制机制，却仅针对传感器通信信道欺骗攻击且尚未解决自适应安全最优控制设计难题。"
+        },
+        {
+          "key": "C",
+          "text": "欺骗攻击仅篡改执行器控制指令而不改变传感器测量状态，控制器仍可直接获取真实状态变量；文献 [14] 至 [17] 的误差变换技术仅在存在类间隙迟滞时失效，文献 [19] 的主要不足在于只能用于单输入单输出线性系统。"
+        },
+        {
+          "key": "D",
+          "text": "DoS 攻击与欺骗攻击均等价于固定概率的数据包随机丢失，传统反步误差变换技术无需改动即可用于欺骗攻击场景；文献 [19] 的缺陷在于假定所有互联子系统共享集中式全状态通信网络。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 1 页引言明确将恶意网络攻击分为两类：其一是文献 [10] 中的拒绝服务攻击即 DoS 攻击，其方式是使目标机器停止提供服务；其二是文献 [11] 中的欺骗攻击，攻击者试图注入错误数据，使网络传输的信息受到加性虚假信号攻击，进而影响系统稳态性能甚至引发不稳定。在欺骗攻击下，原始状态信号已被攻击者破坏，控制器只能直接接收并使用错误状态进行构造，这使得文献 [14] 至 [17] 中依赖真实状态的传统误差变换技术在反步控制框架下无法完成设计目标。进一步地，现有多数研究局限于线性系统或单一严格反馈非线性系统，针对大规模非线性互联系统考虑欺骗攻击抵消问题的结果较少；虽然文献 [19] 提出了面向互联系统的实用安全控制机制，但该方法仅能应对传感器通信信道欺骗攻击，针对传感器欺骗攻击构造自适应安全最优控制器仍存在显著困难。因此选项 B 准确，其余选项均混淆了攻击机理或文献结论。",
+      "keyTakeaway": "欺骗攻击破坏原始状态信号导致传统反步误差变换失效，而在大规模非线性互联系统中同时实现抗传感器欺骗攻击弹性与最优控制是既有研究尚未解决的关键难题。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "The important point is that for the security problems of nonlinear systems under deception attacks since the attackers destroyed the original state signals, only the wrong states can be received and employed directly to construct controllers. Thus, the research on resilient adaptive backstepping control for the nonlinear systems with deception attacks is a work that is worth exploring since the traditional error transformation technology mentioned in [14], [15], [16], and [17] will result in the failure to complete the controller design objectives based on backstepping.",
+        "highlightAnchors": [
+          "attackers destroyed the original state signals",
+          "only the wrong states can be received",
+          "traditional error transformation technology mentioned in"
+        ],
+        "highlightKeywords": [
+          "destroyed the original state signals",
+          "only the wrong states can be received",
+          "traditional error transformation technology"
+        ],
+        "image": "evidence/P23/P23-Q01.webp",
+        "fullPageImage": "pages/P23/p01.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P23-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文在引言部分系统梳理了自适应最优控制、有限时间控制与欺骗攻击弹性控制三条研究脉络的现状与技术短板。请完整分析这三类既有成果各自存在的局限性，并逐条阐述论文提出的三项核心贡献及其针对的改进对象。",
+      "answer": "三类既有成果的核心局限为：第一，在自适应最优控制领域，文献 [20] 至 [24] 仅面向仿射非线性系统而无法处理非匹配条件，文献 [25] 至 [34] 虽借助反步架构处理了非匹配非线性，但只实现渐近稳定且难以保障传感器攻击下的系统稳定性与安全性，同时传统强化学习最优控制普遍依赖持续激励条件；第二，在有限时间控制领域，文献 [35] 至 [40] 虽给出自适应模糊或神经网络有限时间与固定时间控制方法但未考虑性能指标最优化，文献 [41] 至 [43] 虽探索了高阶及互联系统的逆最优与有限时间最优控制但均未计入传感器虚假数据注入攻击；第三，在欺骗攻击弹性控制领域，文献 [11] 至 [13] 仅关注受攻击非线性系统的信号有界与稳定性而未实现性能最优化，且多数工作面向线性系统或单一严格反馈系统。对应上述瓶颈，论文归纳了三项主要贡献：其一，研究含类间隙迟滞非线性且真实状态因欺骗攻击不可获取的非线性互联系统自适应最优有限时间弹性控制，区别于文献 [42] 与 [43]，直接利用虚假状态变量与模糊逻辑系统设计有限时间最优弹性控制器并给出稳定性分析；其二，区别于文献 [25] 至 [32] 仅追求渐近稳定且难以应对传感器攻击的方案，实现受攻击系统在有限时间区间内的平衡态收敛与安全稳定；其三，区别于文献 [11] 至 [13]，不仅确保所有闭环信号在有限时间内有界且保证系统性能最优，同时消除了既有强化学习最优控制策略普遍需要的持续激励条件。",
+      "explanation": "第一步逐类剖析引言第 1 至 2 页指出的既有文献技术瓶颈：\n1. 网络安全与大规模互联控制瓶颈：现有欺骗攻击弹性控制研究大多针对线性系统或单一严格反馈非线性系统；由于受攻击后原始状态遭到破坏，文献 [14] 至 [17] 的传统反步误差变换技术失效。面向大规模互联系统时，虽有大量分散式自适应控制研究，但同时考虑欺骗攻击抵消的成果极少，文献 [19] 虽针对互联系统提出了传感器信道安全机制，仍未实现自适应安全最优控制。\n2. 自适应最优控制与强化学习瓶颈：文献 [20] 至 [24] 围绕离散与连续时间非线性系统展开自适应动态规划即 ADP 与自适应最优控制研究，但所考虑对象仅限于仿射非线性系统，不能处理存在非匹配条件的系统。为此文献 [25] 至 [34] 在反步控制框架下为每一步子系统设计最优虚拟控制律与最优实际控制器，覆盖切换系统、事件触发、多智能体共识与输出反馈等场景；然而这一系列成果关注的是闭环系统渐近稳定，无法在有限时间区间内实现收敛，并且在遭受传感器攻击时很难同时确保系统的稳定性与安全性。此外，既有基于强化学习的最优控制策略通常要求满足持续激励条件即 PE 条件。\n3. 有限时间控制与有限时间最优控制瓶颈：工业过程往往要求轨迹在有限时间而不是仅渐近地收敛至平衡态。文献 [35] 至 [40] 借助模糊逻辑系统与神经网络的通用逼近特性，去掉非线性增长条件并处理了高阶、切换与非严格反馈非线性系统的有限时间与固定时间控制，但未涉及代价函数最优化；文献 [41] 研究了逆最优有限时间镇定，文献 [42] 与 [43] 研究了高阶及互联非线性系统的有限时间最优控制，但上述全部工作均未考虑传感器虚假数据注入攻击。\n\n第二步逐条对应论文第 2 页明确归纳的三项主要贡献：\n1. 贡献一：聚焦含类间隙迟滞非线性的非线性互联系统自适应最优有限时间弹性控制问题。由于欺骗攻击导致系统原始状态变量无法用于控制器构造，相较于未考虑攻击的有限时间最优控制文献 [42] 与 [43]，论文直接利用受污染的虚假状态变量与模糊逻辑系统提出有效的有限时间最优弹性控制器，并给出完整稳定性分析。\n2. 贡献二：针对文献 [25] 至 [32] 仅关注受控系统渐近稳定、未实现有限时间区间内平衡态收敛且在传感器攻击下难以保证稳定性与安全性的缺陷，论文实现了传感器 FDI 攻击下的有限时间收敛与安全镇定。\n3. 贡献三：相较于仅关注欺骗攻击下系统稳定性的文献 [11] 至 [13]，论文不仅保证闭环所有信号在有限时间内有界，还同时保证系统性能指标达到最优；并且所开发的最优控制策略消除了现有强化学习最优控制方案中普遍需要的持续激励条件。",
+      "keyTakeaway": "论文的三项核心贡献精确补齐了大规模互联迟滞系统下受污染状态有限时间镇定、性能最优以及免持续激励条件三大交叉研究空白。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Main Contributions",
+        "verbatimQuote": "2) It has to be noted that the authors of [25], [26], [27], [28], [29], [30], [31], and [32] develop the adaptive optimal control methods, which focus on the controlled systems being asymptotic stable rather than achieving the convergence of the equilibrium state in finite-time intervals. In addition, these results make it very difficult to ensure the stability and security of the controlled systems under sensor attacks. 3) Unlike the previous study results, which concentrate on nonlinear systems under deception attacks [11], [12], [13], this article can not only ensure that all signals are bounded in finite time but also guarantee that the system’s performance is optimal.",
+        "highlightAnchors": [
+          "develop the adaptive optimal control methods",
+          "ensure the stability and security of the",
+          "ensure that all signals are bounded"
+        ],
+        "highlightKeywords": [
+          "asymptotic stable",
+          "stability and security of the controlled systems",
+          "all signals are bounded in finite time"
+        ],
+        "image": "evidence/P23/P23-Q02.webp",
+        "fullPageImage": "pages/P23/p02.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P23-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "考虑论文式 1 至式 3 描述的大规模非线性互联系统、类间隙迟滞非线性模型以及注记 1 与控制目标，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "第 $r$ 个子系统受传感器欺骗攻击后产生受损状态 $\\bar{\\chi}_{r,h}=(1+\\pi_r(t))\\chi_{r,h}$；控制通道中的类间隙迟滞满足 $\\frac{\\mathrm{d}u_r}{\\mathrm{d}t}=m_r\\left|\\frac{\\mathrm{d}v_r}{\\mathrm{d}t}\\right|(G_r v_r - u_r)+\\bar{m}_r\\frac{\\mathrm{d}v_r}{\\mathrm{d}t}$ 且常数满足 $G_r>\\bar{m}_r$，其解可写成线性项与有界非光滑项之和 $u_r(v_r)=G_r v_r+o_r(v_r)$ 且 $|o_r(v_r)|\\le \\bar{o}_r$；闭环控制目标是在未知 FDI 攻击下实现半全局实用有限时间稳定且全部信号在有限时间内有界。"
+        },
+        {
+          "key": "B",
+          "text": "类间隙迟滞常数满足 $0 < G_r < \\bar{m}_r$，且显式解 $u_r(v_r)=G_r v_r+o_r(v_r)$ 中的 $o_r(v_r)$ 随控制输入幅值 $|v_r|$ 呈指数增长而无上界；在不存在 FDI 攻击时文献 [32] 与 [34] 已直接解决了该大规模互联系统的有限时间镇定问题。"
+        },
+        {
+          "key": "C",
+          "text": "互联耦合项 $\\Lambda_{r,h}(y)$ 仅依赖于第 $r$ 个子系统的局部状态 $\\chi_{r,h}$ 而不受其余子系统输出影响；类间隙迟滞 $u_r(v_r)$ 同时作用于第 $r$ 个子系统的所有阶次方程 $\\dot{\\chi}_{r,1},\\dots,\\dot{\\chi}_{r,p_r}$。"
+        },
+        {
+          "key": "D",
+          "text": "攻击信号 $\\pi_r(t)$ 为已知常值标量，受损状态定义为纯加性形式 $\\bar{\\chi}_{r,h}=\\chi_{r,h}+\\pi_r(t)$；论文的控制目标是确保全部子系统的跟踪误差在任意预设固定时间内严格收敛至 0。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由论文第 2 至 3 页式 1 可知，大规模非线性互联系统由 $N$ 个子系统构成，第 $r$ 个子系统满足 $\\dot{\\chi}_{r,h} = \\chi_{r,h+1} + \\beta_{r,h}(\\chi_{r,h}) + \\Lambda_{r,h}(y)$、$\\dot{\\chi}_{r,p_r} = u_r(v_r) + \\beta_{r,p_r}(\\chi_{r,p_r}) + \\Lambda_{r,p_r}(y)$、受损状态 $\\bar{\\chi}_{r,h}=(1+\\pi_r(t))\\chi_{r,h}$ 与输出 $y_r=\\chi_{r,1}$，其中 $\\Lambda_{r,h}(y)=\\Lambda_{r,h}(y_1,\\dots,y_N)$ 是依赖全体子系统输出的互联项，$\\beta_{r,h}(\\cdot)$ 是未知光滑非线性函数，$\\pi_r(t)$ 是未知时变有界攻击信号。第 3 页式 2 给出的类间隙迟滞动力学为 $\\frac{\\mathrm{d}u_r}{\\mathrm{d}t}=m_r\\left|\\frac{\\mathrm{d}v_r}{\\mathrm{d}t}\\right|(G_r v_r - u_r)+\\bar{m}_r\\frac{\\mathrm{d}v_r}{\\mathrm{d}t}$，常数 $m_r, G_r, \\bar{m}_r$ 满足 $G_r > \\bar{m}_r$；由式 3 可得显式解 $u_r(v_r)=G_r v_r + o_r(v_r)$，且存在未知常数 $\\bar{o}_r$ 满足 $|o_r(v_r)| \\le \\bar{o}_r$。注记 1 指出若无未知 FDI 攻击，文献 [32] 与 [34] 研究的是单输入单输出非线性系统的最优跟踪问题，而不适用于受 FDI 攻击的大规模互联系统。第 3 页同时明确给出两项控制目标：闭环系统在未知 FDI 攻击下是半全局实用有限时间稳定即 SGPFS，且系统所有信号在有限时间内有界。因此选项 A 完全正确。",
+      "keyTakeaway": "类间隙迟滞通过显式解式 3 拆分为线性增益项 $G_r v_r$ 与有界残余项 $o_r(v_r)$，与传感器乘性欺骗攻击 $\\bar{\\chi}_{r,h}=(1+\\pi_r(t))\\chi_{r,h}$ 共同构成该大规模互联系统的建模核心。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-A · Remark 1",
+        "verbatimQuote": "Remark 1: Note that the states of the system are attacked by unknown deception. By monitoring the states of the system, attackers inject malicious deception attack signals into the information transmission path, thus destroying the original states of the system. If the system is not subject to unknown FDI attacks, literature [32], [34] studied the optimal tracking control problem for the single-input single-output nonlinear system. Therefore, the finite-time resilient optimal control issues of nonlinear interconnected systems investigated in this article are very meaningful and challenging.",
+        "highlightAnchors": [
+          "states of the system are attacked by",
+          "destroying the original states of the system",
+          "investigated in this article are very meaningful"
+        ],
+        "highlightKeywords": [
+          "attacked by unknown deception",
+          "destroying the original states of the system",
+          "finite-time resilient optimal control"
+        ],
+        "image": "evidence/P23/P23-Q03.webp",
+        "fullPageImage": "pages/P23/p03.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P23-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 3 页给出的假设 1 以及注记 2 和注记 3 对传感器欺骗攻击的数学约束与物理含义的阐释，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "假设 1 要求攻击函数 $\\pi_r(t)$ 为满足 $0 < \\pi_r \\le 1$ 的常值标量，因此可以直接沿用文献 [47] 的基于观测器容错控制策略，无需改动控制器结构。"
+        },
+        {
+          "key": "B",
+          "text": "假设 1 允许 $\\hbar_r(t)=1+\\pi_r(t)$ 在有限时刻穿过 0 以模拟完全断网情形，但要求乘积 $\\hbar_r G_r$ 的确切上下界 $\\underline{G}_r$ 与 $\\bar{G}_r$ 及 $\\bar{\\hbar}_r$ 全部已知并直接代入控制器公式。"
+        },
+        {
+          "key": "C",
+          "text": "假设 1 要求 $1+\\pi_r(t)\\neq 0$，定义 $\\hbar_r(t)=1+\\pi_r(t)$ 并要求存在未知常数 $\\bar{\\hbar}_r$ 与 $\\bar{\\hbar}_{r,d}$ 满足 $0<|\\hbar_r|\\le \\bar{\\hbar}_r$、$|\\dot{\\hbar}_r\\hbar_r^{-1}|\\le \\bar{\\hbar}_{r,d}$ 且 $\\hbar_r G_r$ 具有上下界；注记 2 指出虽然传感器故障与欺骗攻击在数学表达式上相似，但恶意攻击者会选择时变且不可检测的最优攻击策略导致仅受损状态 $\\bar{\\chi}_{r,h}$ 可用，使文献 [47] 的常值传感器故障方法失效；注记 3 说明对 $|\\hbar_r|$ 与 $|\\dot{\\hbar}_r\\hbar_r^{-1}|$ 施加有界约束既避免 $\\pi_r(t)=-1$ 又符合隐蔽攻击的系数限制。"
+        },
+        {
+          "key": "D",
+          "text": "注记 3 指出只要攻击者获取全部系统结构知识，控制设计者就能够利用该结构信息完全抵消攻击并恢复真实状态，因此假设 1 中的有界性条件主要是为了简化仿真计算而不是出于隐蔽性考虑。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "论文第 3 页假设 1 明确规定未知时变信号 $\\pi_r(t)$ 满足 $1+\\pi_r(t) \\neq 0$，令 $\\hbar_r(t)=1+\\pi_r(t)$，存在未知常数 $\\bar{\\hbar}_r$ 和 $\\bar{\\hbar}_{r,d}$ 使得 $0 < |\\hbar_r| \\le \\bar{\\hbar}_r$ 且 $|\\dot{\\hbar}_r \\hbar_r^{-1}| \\le \\bar{\\hbar}_{r,d}$，同时 $\\hbar_r G_r$ 具有下界 $\\underline{G}_r$ 和上界 $\\bar{G}_r$。注记 2 将文献 [47] 与该论文进行对比：文献 [47] 假定传感器故障 $\\rho$ 为满足 $0 < \\rho \\le 1$ 的常数，而该论文处理的是时变欺骗攻击；尽管故障与攻击在数学表达形式上一致，恶意攻击者在实践中会选取最优攻击策略使攻击信号不可检测，直接后果是设计者只能使用受损状态 $\\bar{\\chi}_{r,h}$，导致文献 [47] 的控制策略不再可用。注记 3 进一步从安全性与隐蔽性角度说明：假设 1 的有界条件保证 $\\pi_r(t) \\neq -1$；同时根据文献 [49] 与 [50]，若攻击者获取系统整体框架的完整知识就能实现完全隐蔽，从而使弹性控制器几乎不可能设计，但实际中攻击者难以获取完整结构信息，通常只能限制攻击系数幅值与变化率以维持隐蔽性，因此 $|\\hbar_r|$ 与 $|\\dot{\\hbar}_r \\hbar_r^{-1}|$ 的有界性至少保证了常规信息技术不易轻易识别攻击信号。故选项 C 准确。",
+      "keyTakeaway": "假设 1 通过 $0<|\\hbar_r|\\le \\bar{\\hbar}_r$ 与 $|\\dot{\\hbar}_r\\hbar_r^{-1}|\\le \\bar{\\hbar}_{r,d}$ 排除了状态信号被彻底变为 0 的病态情形并反映攻击隐蔽性约束，同时明确区分了时变不可测欺骗攻击与传统常值传感器故障。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-A · Remark 2",
+        "verbatimQuote": "Remark 2: In [47], the observer-based fault-tolerant control method is proposed for nonlinear systems with a sensor fault, where the sensor fault ρ is assumed to be a constant, and satisfies 0 < ρ ≤1. However, the deception attack handled in this article is a time-varying signal. In fact, from the mathematical expression form, faults and attacks are essentially the same, but the malicious attackers will choose the optimal attack strategies, resulting in undetectable attack signals in practice. As a direct result, only the compromised system states ¯χr,h can be used by the designer.",
+        "highlightAnchors": [
+          "observer-based fault-tolerant control method is proposed",
+          "attackers will choose the optimal attack strategies",
+          "only the compromised system states"
+        ],
+        "highlightKeywords": [
+          "time-varying signal",
+          "undetectable attack signals in practice",
+          "only the compromised system states"
+        ],
+        "image": "evidence/P23/P23-Q04.webp",
+        "fullPageImage": "pages/P23/p03.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P23-Q05",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 II-B 节的模糊逻辑系统通用逼近引理 1 以及第 II-C 节一般非线性系统最优控制基础式 6 至式 11，下列说法错误的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "由引理 1 可知，对紧集 $\\Pi_{p_r}$ 上任意连续非线性函数 $\\beta(\\chi)$ 与任意精度 $\\varsigma > 0$，存在模糊逻辑系统 $\\mu^{\\mathrm{T}}\\eta(\\chi)$ 使 $\\sup_{\\chi\\in\\Pi_{p_r}}|\\beta(\\chi)-\\mu^{\\mathrm{T}}\\eta(\\chi)|\\le \\varsigma$，其中归一化高斯模糊基函数向量满足 $0 < \\eta^{\\mathrm{T}}(\\chi)\\eta(\\chi) \\le 1$。"
+        },
+        {
+          "key": "B",
+          "text": "在引理 1 的设定中，理想常值权重向量 $\\mu$ 有界且满足 $|\\mu|\\le \\bar{\\mu}$，最小逼近误差 $\\varsigma$ 有界且满足 $|\\varsigma|\\le \\bar{\\varsigma}$，其中 $\\bar{\\varsigma}$ 为正常数。"
+        },
+        {
+          "key": "C",
+          "text": "对一般仿射非线性系统 $\\dot{\\delta}(t)=k(\\delta)+q(\\delta)u(\\delta)$ 与无穷时域指标 $J(\\delta)=\\int_t^{\\infty} (W(\\delta(s))+u^{\\mathrm{T}}u)\\mathrm{d}s$，由 Bellman 最优性原理建立 HJB 方程式 9，并由驻点条件 $\\frac{\\partial H}{\\partial u^*}=0$ 求得理想最优控制律 $u^*=-\\frac{1}{2}q^{\\mathrm{T}}(\\delta)\\frac{\\mathrm{d}J^*}{\\mathrm{d}\\delta}$。"
+        },
+        {
+          "key": "D",
+          "text": "将理想最优控制律式 10 代入 HJB 方程式 9 后得到线性代数方程 $W(\\delta)+\\frac{\\mathrm{d}J^*}{\\mathrm{d}\\delta}k(\\delta)+\\frac{1}{4}\\frac{\\mathrm{d}J^*}{\\mathrm{d}\\delta}q(\\delta)q^{\\mathrm{T}}(\\delta)\\frac{\\mathrm{d}J^*}{\\mathrm{d}\\delta}=0$，因而在系统存在未知非线性时仍可直接求得闭式解析解。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "逐项核对第 3 至 4 页内容：选项 A 与 B 完整复述了引理 1 及第 4 页关于模糊基函数与有界性的描述，其中 $\\eta_j(\\chi)$ 为高斯函数，归一化基函数向量满足 $0 < \\eta^{\\mathrm{T}}(\\chi)\\eta(\\chi) \\le 1$，且理想权重满足 $|\\mu| \\le \\bar{\\mu}$、最小逼近误差满足 $|\\varsigma| \\le \\bar{\\varsigma}$。选项 C 与第 4 页式 6 至式 10 完全一致：代价函数 $g(\\delta, u)=W(\\delta)+u^{\\mathrm{T}}u$ 中 $W(\\delta)$ 正定且 $W(\\delta)=0$ 当且仅当 $\\delta=0$，对式 8 两端求时间导数得 HJB 方程式 9，令 $\\frac{\\partial H}{\\partial u^*}=0$ 得式 10 即 $u^* = -\\frac{1}{2}q^{\\mathrm{T}}(\\delta)\\frac{\\mathrm{d}J^*}{\\mathrm{d}\\delta}$。选项 D 存在两处明显错误：第一，将式 10 代入式 9 后得到的式 11 中二次项符号为负而不是正，即 $W(\\delta) + \\frac{\\mathrm{d}J^*}{\\mathrm{d}\\delta}k(\\delta) - \\frac{1}{4}\\frac{\\mathrm{d}J^*}{\\mathrm{d}\\delta}q(\\delta)q^{\\mathrm{T}}(\\delta)\\frac{\\mathrm{d}J^*}{\\mathrm{d}\\delta}=0$，且它是非线性偏微分方程；第二，论文在第 4 页紧接式 11 明确指出，由于系统不确定性与式 11 的固有非线性，很难求得解析解，因此引入基于模糊逻辑系统的强化学习方法进行在线逼近。故错误选项为 D。",
+      "keyTakeaway": "归一化高斯模糊基满足 $0<\\eta^{\\mathrm{T}}\\eta\\le 1$，而将 $u^*=-\\frac{1}{2}q^{\\mathrm{T}}(\\delta)\\frac{\\mathrm{d}J^*}{\\mathrm{d}\\delta}$ 代入 HJB 方程得到的是含 $-\\frac{1}{4}$ 二次梯度项的非线性偏微分方程式 11，无法直接解析求解。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-B · Fuzzy Logic Systems",
+        "verbatimQuote": "ηj(χ) are the fuzzy basis functions; they are Gaussian functions and satisfy that 0 < ηT (χ)η(χ) ≤1. μ = [μ1, . . . , μpr]T is the ideal constant vector; pl is the rule-based number. This article assumes that μ is bounded with ¯μ, that is, |μ| ≤¯μ, and the minimum approximation errors ς are limited by ¯ς, meaning that |ς| ≤¯ς, where ¯ς is a positive constant.",
+        "highlightAnchors": [
+          "are the fuzzy basis functions",
+          "Gaussian functions and satisfy that",
+          "and the minimum approximation errors"
+        ],
+        "highlightKeywords": [
+          "Gaussian functions",
+          "ideal constant vector",
+          "minimum approximation errors"
+        ],
+        "image": "evidence/P23/P23-Q05.webp",
+        "fullPageImage": "pages/P23/p04.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P23-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "给定大规模非线性互联系统式 1、类间隙迟滞显式解式 3、假设 1 与假设 2，请从受损状态定义 $\\bar{\\chi}_{r,h}=\\hbar_r(t)\\chi_{r,h}$ 出发，完整推导受传感器欺骗攻击后的改写系统动态方程式 14；并结合假设 1、假设 2 与注记 3 说明该改写形式为什么能够为后续仅使用受污染状态的分散式反步设计奠定基础，同时指出直接套用一般系统 HJB 解析求解面临的障碍。",
+      "answer": "利用 $\\bar{\\chi}_{r,h}=\\hbar_r(t)\\chi_{r,h}$ 及假设 1 中的 $\\hbar_r(t)\\neq 0$，求导可得 $\\dot{\\bar{\\chi}}_{r,h}=\\dot{\\hbar}_r\\chi_{r,h}+\\hbar_r\\dot{\\chi}_{r,h}=\\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,h}+\\hbar_r\\dot{\\chi}_{r,h}$。将式 1 中前 $p_r-1$ 阶动态与第 $p_r$ 阶动态以及迟滞解 $u_r(v_r)=G_r v_r+o_r(v_r)$ 代入，立即推出改写系统式 14：前 $p_r-1$ 阶为 $\\dot{\\bar{\\chi}}_{r,h}=\\bar{\\chi}_{r,h+1}+\\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,h}+\\hbar_r\\beta_{r,h}(\\chi_{r,h})+\\hbar_r\\Lambda_{r,h}(y)$，末阶为 $\\dot{\\bar{\\chi}}_{r,p_r}=\\hbar_r G_r v_r+\\hbar_r o_r(v_r)+\\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,p_r}+\\hbar_r\\beta_{r,p_r}(\\chi_{r,p_r})+\\hbar_r\\Lambda_{r,p_r}(y)$，受损输出为 $\\bar{y}_r=\\bar{\\chi}_{r,1}$。假设 1 保证 $\\hbar_r$ 与 $\\dot{\\hbar}_r\\hbar_r^{-1}$ 及控制增益 $\\hbar_r G_r$ 均有界且非退化，假设 2 通过多项式上界式 4 约束未知互联项 $\\Lambda_{r,h}(y)$，使未知攻击因子与真实状态得以通过函数分离引理转化为受污染状态的可测函数与未知常系数乘积；同时因为 $\\beta_{r,h}$、$\\Lambda_{r,h}$、$\\hbar_r$ 与 $o_r(v_r)$ 均未知且系统呈非仿射耦合高阶非匹配结构，无法直接求解式 11 对应的非线性 HJB 偏微分方程，必须采用反步分解与模糊强化学习在线逼近。",
+      "explanation": "第一步回顾原始系统模型与核心假设：\n第 $r$ 个子系统在未改写前的动力学由式 1 给出：\n$$\\begin{cases} \\dot{\\chi}_{r,h} = \\chi_{r,h+1} + \\beta_{r,h}(\\chi_{r,h}) + \\Lambda_{r,h}(y), & h=1,\\dots,p_r-1 \\\\ \\dot{\\chi}_{r,p_r} = u_r(v_r) + \\beta_{r,p_r}(\\chi_{r,p_r}) + \\Lambda_{r,p_r}(y) \\\\ \\bar{\\chi}_{r,h} = (1+\\pi_r(t))\\chi_{r,h} = \\hbar_r(t)\\chi_{r,h} \\\\ y_r = \\chi_{r,1}, & r=1,\\dots,N \\end{cases}$$\n其中类间隙迟滞满足式 3：\n$$u_r(v_r) = G_r v_r + o_r(v_r), \\quad |o_r(v_r)| \\le \\bar{o}_r.$$\n假设 1 保证 $\\hbar_r(t)=1+\\pi_r(t) \\neq 0$、$0<|\\hbar_r|\\le \\bar{\\hbar}_r$、$|\\dot{\\hbar}_r\\hbar_r^{-1}|\\le \\bar{\\hbar}_{r,d}$ 以及 $\\underline{G}_r \\le \\hbar_r G_r \\le \\bar{G}_r$；假设 2 保证互联项满足式 4：\n$$\\Lambda_{r,h}(y) \\le n_r \\sum_{i=1}^{n_{r,h}} \\sum_{j=1}^N c_{r,h,j}^i |y_j|^i, \\quad n = \\max\\{n_{r,h} \\mid 1\\le r\\le N, 1\\le h\\le p_r\\}.$$\n\n第二步推导受损状态动力学方程式 14：\n由假设 1 知 $\\hbar_r(t)$ 处处不为 0，因而真实状态与受损状态之间满足一一映射 $\\chi_{r,h} = \\hbar_r^{-1}(t)\\bar{\\chi}_{r,h}$。对 $\\bar{\\chi}_{r,h} = \\hbar_r(t)\\chi_{r,h}$ 两端关于时间 $t$ 求导，按乘积求导法则得：\n$$\\dot{\\bar{\\chi}}_{r,h} = \\dot{\\hbar}_r \\chi_{r,h} + \\hbar_r \\dot{\\chi}_{r,h} = \\dot{\\hbar}_r \\hbar_r^{-1}\\bar{\\chi}_{r,h} + \\hbar_r \\dot{\\chi}_{r,h}.$$\n1. 当 $1 \\le h \\le p_r - 1$ 时，将式 1 第一式代入上式，并注意到 $\\hbar_r \\chi_{r,h+1} = \\bar{\\chi}_{r,h+1}$，得到：\n$$\\dot{\\bar{\\chi}}_{r,h} = \\bar{\\chi}_{r,h+1} + \\dot{\\hbar}_r \\hbar_r^{-1}\\bar{\\chi}_{r,h} + \\hbar_r \\beta_{r,h}(\\chi_{r,h}) + \\hbar_r \\Lambda_{r,h}(y).$$\n2. 当 $h = p_r$ 时，将式 1 第二式与迟滞显式解式 3 中 $u_r(v_r) = G_r v_r + o_r(v_r)$ 一并代入，得到：\n$$\\dot{\\bar{\\chi}}_{r,p_r} = \\hbar_r G_r v_r + \\hbar_r o_r(v_r) + \\dot{\\hbar}_r \\hbar_r^{-1}\\bar{\\chi}_{r,p_r} + \\hbar_r \\beta_{r,p_r}(\\chi_{r,p_r}) + \\hbar_r \\Lambda_{r,p_r}(y).$$\n3. 受损输出满足 $\\bar{y}_r = \\bar{\\chi}_{r,1} = \\hbar_r y_r$。综合三式即得论文第 4 页的受损系统方程式 14。\n\n第三步分析假设 1、假设 2 与注记 3 对后续控制器设计的支撑机理及 HJB 求解障碍：\n1. 严格反馈结构的保持：通过 $\\hbar_r \\chi_{r,h+1} = \\bar{\\chi}_{r,h+1}$，受损状态动力学仍然保持了下三角严格反馈链式结构，允许以 $\\bar{\\chi}_{r,h+1}$ 作为第 $h$ 步的虚拟控制量，从而绕开真实状态不可测的障碍。\n2. 攻击系数的有界性与可分离性：由假设 1 与注记 3 可知，现实中攻击者难以掌握完整系统结构信息而须限制攻击系数以维持隐蔽性，这保证了 $|\\hbar_r|$、$|\\dot{\\hbar}_r\\hbar_r^{-1}|$ 以及末阶有效控制增益 $\\hbar_r G_r$ 均严格有界且不发生符号退化；进而 $\\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,h}$ 中仅系数未知，而 $\\beta_{r,h}(\\chi_{r,h})=\\beta_{r,h}(\\hbar_r^{-1}\\bar{\\chi}_{r,h})$ 与假设 2 给出的互联上界 $\\breve{\\varphi}_{r,h}(y)$ 均可借助引理 3 将未知因子 $\\hbar_r^{-1}$ 与已知受损状态函数 $\\psi_{r,h}(\\bar{\\chi}_{r,h})$、$\\varphi_{r,h}(\\bar{y})$ 拆分开来，为自适应参数估计提供前提。\n3. 直接解析求解 HJB 方程的障碍：一方面，系统为多阶非匹配大规模互联系统而不是式 6 的单步仿射系统；另一方面，式 14 中 $\\dot{\\hbar}_r\\hbar_r^{-1}$、$\\hbar_r$、$\\beta_{r,h}$、$\\Lambda_{r,h}$ 与迟滞残余项 $o_r(v_r)$ 均未知且高度非线性，导致对应 HJB 偏微分方程式 11 既无已知解析系数又无闭式解，因而必须在反步框架内逐阶引入梯度分解与执行器-评判器模糊强化学习机制在线逼近。",
+      "keyTakeaway": "将 $\\bar{\\chi}_{r,h}=\\hbar_r\\chi_{r,h}$ 求导并利用 $\\hbar_r\\chi_{r,h+1}=\\bar{\\chi}_{r,h+1}$ 改写得到的式 14 在受损坐标系中保留了严格反馈链式结构，使未知攻击因子集中表现为有界乘性系数，为后续分散式自适应最优反步设计扫清障碍。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-A · Remark 3",
+        "verbatimQuote": "Furthermore, according to the findings in [49] and [50], attackers can achieve perfect covertness by acquiring the knowledge of the overall system framework. Since attackers aim to create durable controllers, developing resilient controllers becomes improbable. Nonetheless, obtaining complete structural information is difficult for attackers in practical situations. In such scenarios, specific limitations are typically imposed on the coefficients to minimize the decrease in covertness. Consequently, the boundedness of |ℏr| and |˙ℏrℏ−1 r | can only minimally guarantee that information technologies cannot readily identify attack signals [51].",
+        "highlightAnchors": [
+          "attackers can achieve perfect covertness by acquiring",
+          "obtaining complete structural information is",
+          "cannot readily identify attack signals"
+        ],
+        "highlightKeywords": [
+          "perfect covertness",
+          "limitations are typically imposed on the coefficients",
+          "cannot readily identify attack signals"
+        ],
+        "image": "evidence/P23/P23-Q06.webp",
+        "fullPageImage": "pages/P23/p03.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P23-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 III-A 节的步骤 1 设计中，定义受损反步误差坐标 $\\bar{\\zeta}_{r,1}=\\bar{\\chi}_{r,1}$、$\\bar{\\zeta}_{r,h}=\\bar{\\chi}_{r,h}-\\hat{\\omega}_{r,h-1}^*$ 与性能指标 $J_{r,1}^*(\\bar{\\zeta}_{r,1})=\\min_{\\omega_{r,1}}\\int_t^\\infty [\\bar{\\zeta}_{r,1}^2(s)+\\omega_{r,1}^2]\\mathrm{d}s$。关于理想最优虚拟控制律 $\\omega_{r,1}^*$ 及其对应的最优指标梯度分解式 20，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "在步骤 1 中将真实状态 $\\chi_{r,2}$ 视为理想最优虚拟控制量，通过求解 $\\frac{\\partial H_{r,1}}{\\partial \\omega_{r,1}^*}=0$ 得到 $\\omega_{r,1}^*=-\\frac{\\mathrm{d}J_{r,1}^*}{\\mathrm{d}\\bar{\\zeta}_{r,1}}$，并将梯度直接整体送入单个模糊逻辑系统逼近而不做结构分解。"
+        },
+        {
+          "key": "B",
+          "text": "在步骤 1 中将受损状态 $\\bar{\\chi}_{r,2}$ 视为理想最优虚拟控制量 $\\omega_{r,1}^*$，由驻点条件求得 $\\omega_{r,1}^*=-\\frac{1}{2}\\frac{\\mathrm{d}J_{r,1}^*(\\bar{\\zeta}_{r,1})}{\\mathrm{d}\\bar{\\zeta}_{r,1}}$；随后将梯度按式 20 分解为 $2a_{r,1}\\bar{\\zeta}_{r,1}+2\\mu_{r,1,a}^*\\bar{\\chi}_{r,1}+2\\mu_{r,1,b}^*\\psi_{r,1}(\\bar{\\chi}_{r,1})+2\\mu_{r,1,c}^*\\varphi_{r,1}(\\bar{y})+\\bar{J}_{r,1}(\\bar{\\chi}_{r,1},\\bar{y})$，其中 $a_{r,1}>0$ 为设计参数，$\\psi_{r,1}(\\bar{\\chi}_{r,1})\\ge 1$ 与 $\\varphi_{r,1}(\\bar{y})\\ge 1$ 为已知连续函数，$\\mu_{r,1,a}^*,\\mu_{r,1,b}^*,\\mu_{r,1,c}^*$ 为未知常数，连续残余项 $\\bar{J}_{r,1}$ 再交由模糊逻辑系统逼近。"
+        },
+        {
+          "key": "C",
+          "text": "在梯度分解式 20 中，函数 $\\psi_{r,1}$ 与 $\\varphi_{r,1}$ 必须严格小于 1 且依赖于未受攻击的真实输出 $y$，常数 $\\mu_{r,1,a}^*,\\mu_{r,1,b}^*,\\mu_{r,1,c}^*$ 均为提前已知的系统物理参数，因此不需要构造自适应更新律。"
+        },
+        {
+          "key": "D",
+          "text": "步骤 1 的代价函数采用含折扣因子 $\\mathrm{e}^{-\\gamma(s-t)}$ 的有限时域积分 $\\int_t^{t+T_f}(\\bar{\\zeta}_{r,1}^2+\\omega_{r,1}^2)\\mathrm{d}s$，且 $\\bar{J}_{r,1}$ 被定义为已知二次多项式而无需采用引理 1 的模糊逼近。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "对照论文第 4 至 5 页式 15 至式 22：坐标变换式 15 定义 $\\bar{\\zeta}_{r,1}=\\bar{\\chi}_{r,1}$ 与 $\\bar{\\zeta}_{r,h}=\\bar{\\chi}_{r,h}-\\hat{\\omega}_{r,h-1}^*$。在步骤 1 中，性能指标式 17 为无穷时域无折扣二次型代价 $J_{r,1}^*(\\bar{\\zeta}_{r,1})=\\min_{\\omega_{r,1}\\in\\Omega_{r,1}(\\Delta_{r,1})}\\int_t^\\infty [\\bar{\\zeta}_{r,1}^2(s)+(\\omega_{r,1}^*)^2]\\mathrm{d}s$，并将 $\\bar{\\chi}_{r,2}$ 视作理想最优虚拟控制量 $\\omega_{r,1}^*$。建立 HJB 方程式 18 后，令 $\\frac{\\partial H_{r,1}}{\\partial \\omega_{r,1}^*}=0$ 可得式 19 即 $\\omega_{r,1}^* = -\\frac{1}{2}\\frac{\\mathrm{d}J_{r,1}^*(\\bar{\\zeta}_{r,1})}{\\mathrm{d}\\bar{\\zeta}_{r,1}}$。为了同时兼顾镇定、抗攻击补偿与最优控制目标，式 20 将最优指标梯度分解为反馈稳定项 $2a_{r,1}\\bar{\\zeta}_{r,1}$、攻击变化率补偿项 $2\\mu_{r,1,a}^*\\bar{\\chi}_{r,1}$、未知非线性包络项 $2\\mu_{r,1,b}^*\\psi_{r,1}(\\bar{\\chi}_{r,1})$、互联包络项 $2\\mu_{r,1,c}^*\\varphi_{r,1}(\\bar{y})$ 以及连续残余函数 $\\bar{J}_{r,1}(\\bar{\\chi}_{r,1},\\bar{y})$，其中 $a_{r,1}>0$ 为设计参数，$\\psi_{r,1}(\\bar{\\chi}_{r,1})\\ge 1$ 和 $\\varphi_{r,1}(\\bar{y})\\ge 1$ 为已知连续函数，$\\mu_{r,1,a}^*,\\mu_{r,1,b}^*,\\mu_{r,1,c}^*$ 为后续在稳定性证明中确定的未知常数，而未知连续残余项 $\\bar{J}_{r,1}$ 按式 22 利用引理 1 的模糊逻辑系统逼近为 $\\mu_{r,J,1}^{*\\mathrm{T}}\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})+\\varsigma_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})$。故选项 B 准确。",
+      "keyTakeaway": "步骤 1 的梯度五项分解式 20 是该文把抗欺骗攻击鲁棒补偿与强化学习最优控制融为一体的关键桥梁：前四项负责镇定及未知攻击、非线性与互联补偿，第五项 $\\bar{J}_{r,1}$ 交由模糊强化学习在线逼近。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Step 1 Gradient Decomposition",
+        "verbatimQuote": "where ar,1 > 0 is a designed parameter, and ¯Jr,1(¯χr,1, ¯y) = −2ar,1¯ζr,1 −2μ∗ r,1,a ¯χr,1 −2μ∗ r,1,bψr,1(¯χr,1) −2μ∗ r,1,cφr,1(¯y) + dJ∗ r,1/d¯ζr,1 is a continuous function. ψr,1(¯χr,1) ≥1 and φr,1(¯y) ≥1 are the known continuous functions, μ∗ r,1,a, μ∗ r,1,b, and μ∗ r,1,c are unknown constants, which will be given later.",
+        "highlightAnchors": [
+          "is a designed parameter",
+          "are the known continuous functions",
+          "are unknown constants, which will be given"
+        ],
+        "highlightKeywords": [
+          "designed parameter",
+          "known continuous functions",
+          "unknown constants"
+        ],
+        "image": "evidence/P23/P23-Q07.webp",
+        "fullPageImage": "pages/P23/p05.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P23-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文第 5 页图 2 及式 25 至式 31 给出的步骤 1 执行器-评判器模糊强化学习在线设计中，关于评判器与执行器的权重估计结构以及对应学习律的描述，正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "评判器与执行器共享同一模糊基向量 $\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})$ 并分别以 $\\hat{\\mu}_{r,c,1}$ 与 $\\hat{\\mu}_{r,a,1}$ 估计同一理想权重向量 $\\mu_{r,J,1}^*$；评判器更新律式 29 为 $\\dot{\\hat{\\mu}}_{r,c,1}=-\\lambda_{r,c,1}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}\\hat{\\mu}_{r,c,1}$，执行器更新律式 31 为 $\\dot{\\hat{\\mu}}_{r,a,1}=-\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}(\\lambda_{r,a,1}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})+\\lambda_{r,c,1}\\hat{\\mu}_{r,c,1})$，且学习率满足 $\\lambda_{r,a,1}>\\lambda_{r,c,1}>0$。"
+        },
+        {
+          "key": "B",
+          "text": "评判器学习律采用基于 Bellman 残差平方的随机梯度下降并要求回归向量满足持续激励条件，而执行器学习律仅依赖 $\\hat{\\mu}_{r,a,1}$ 自身且与评判器权重 $\\hat{\\mu}_{r,c,1}$ 完全解耦。"
+        },
+        {
+          "key": "C",
+          "text": "执行器虚拟控制律式 30 为 $\\hat{\\omega}_{r,1}^*=-a_{r,1}\\bar{\\zeta}_{r,1}-\\frac{1}{2}\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})$，不含自适应补偿估计项 $\\hat{\\mu}_{r,1,a}$、$\\hat{\\mu}_{r,1,b}$、$\\hat{\\mu}_{r,1,c}$，这些补偿项仅出现在评判器梯度式 25 中。"
+        },
+        {
+          "key": "D",
+          "text": "学习率参数需满足评判器学习率严格大于执行器学习率即 $\\lambda_{r,c,1}>\\lambda_{r,a,1}>0$，并且模糊基函数向量 $\\eta_{r,J,1}$ 的输入必须包含未受攻击的真实状态 $\\chi_{r,1}$ 与真实输出 $y$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由论文第 5 页式 25 至式 31 可知，为了在线逼近未知常值理想 FLS 权重向量 $\\mu_{r,J,1}^*$，论文在执行器-评判器强化学习架构下分别构造评判器 FLS $\\hat{\\bar{J}}_{r,c,1}=\\hat{\\mu}_{r,c,1}^{\\mathrm{T}}\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})$ 与执行器最优虚拟控制律式 30：\n$$\\hat{\\omega}_{r,1}^* = -a_{r,1}\\bar{\\zeta}_{r,1} - \\hat{\\mu}_{r,1,a}\\bar{\\chi}_{r,1} - \\hat{\\mu}_{r,1,b}\\psi_{r,1}(\\bar{\\chi}_{r,1}) - \\hat{\\mu}_{r,1,c}\\varphi_{r,1}(\\bar{y}) - \\frac{1}{2}\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y}),$$\n两者均以受污染信号 $(\\bar{\\chi}_{r,1},\\bar{y})$ 作为模糊基输入，同时包含相同的三项自适应补偿估计 $\\hat{\\mu}_{r,1,a},\\hat{\\mu}_{r,1,b},\\hat{\\mu}_{r,1,c}$。其权重更新律分别为评判器式 29 $\\dot{\\hat{\\mu}}_{r,c,1}=-\\lambda_{r,c,1}\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})\\eta_{r,J,1}^{\\mathrm{T}}(\\bar{\\chi}_{r,1},\\bar{y})\\hat{\\mu}_{r,c,1}$ 与执行器式 31 $\\dot{\\hat{\\mu}}_{r,a,1}=-\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})\\eta_{r,J,1}^{\\mathrm{T}}(\\bar{\\chi}_{r,1},\\bar{y})(\\lambda_{r,a,1}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})+\\lambda_{r,c,1}\\hat{\\mu}_{r,c,1})$，且明确规定学习率满足 $\\lambda_{r,a,1} > \\lambda_{r,c,1} > 0$。注意到 $\\dot{\\hat{\\mu}}_{r,a,1} - \\dot{\\hat{\\mu}}_{r,c,1} = -\\lambda_{r,a,1}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})$，这一直接阻尼耦合结构正是论文摆脱持续激励条件的核心原因。故选项 A 正确。",
+      "keyTakeaway": "执行器与评判器共用基于受污染状态的模糊基 $\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})$ 并估计同一理想权重 $\\mu_{r,J,1}^*$，且满足 $\\lambda_{r,a,1}>\\lambda_{r,c,1}>0$ 与耦合阻尼更新律式 29、式 31。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Critic-Actor RL Structure",
+        "verbatimQuote": "Since μ∗ r,J,1 are the unknown constant vectors, the actor–critic structure RL is utilized to achieve the optimal control performance; thus, critic FLS ˆ¯Jr,c,1 = ˆμT r,c,1ηr,J,1(¯χr,1, ¯y) is adopted for online learning optimal performance index function; then, we have d ˆJ∗ r,1(¯ζr,1) d¯ζr,1 = 2ar,1¯ζr,1 + 2ˆμr,1,a ¯χr,1 + 2ˆμr,1,cφr,1(¯y) + 2ˆμr,1,bψr,1(¯χr,1) + ˆμT r,c,1ηr,J,1(¯χr,1, ¯y) (25) where ˆμr,1,i (i = a, b, c) and ˆμr,c,1 are the estimations of μ∗ r,1,i and μ∗ r,J,1, respectively.",
+        "highlightAnchors": [
+          "are the unknown constant vectors",
+          "is utilized to achieve the optimal control",
+          "adopted for online learning optimal performance index"
+        ],
+        "highlightKeywords": [
+          "unknown constant vectors",
+          "online learning optimal performance index function",
+          "estimations"
+        ],
+        "image": "evidence/P23/P23-Q08.webp",
+        "fullPageImage": "pages/P23/p05.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P23-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "对比论文第 6 至 7 页中步骤 $h$ 针对 $2 \\le h \\le p_r - 1$ 的递推设计与末步步骤 $p_r$ 的实际最优控制律设计式 50 至式 55，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "步骤 $h$ 的 HJB 方程式 37 与步骤 1 完全一致，不含前一步虚拟控制律时间导数项 $-\\dot{\\hat{\\omega}}_{r,h-1}^*$；末步实际控制律 $v_r$ 不包含类间隙迟滞斜率系数 $G_r$ 的逆因子。"
+        },
+        {
+          "key": "B",
+          "text": "末步实际控制律式 50 将整个表达式乘以迟滞参数 $G_r$ 以放大控制增益，同时在更新律式 51 至式 55 中以 $\\lambda_{r,c,p_r} > \\lambda_{r,a,p_r} > 0$ 为学习率设计准则。"
+        },
+        {
+          "key": "C",
+          "text": "步骤 $h$ 的 HJB 方程式 37 显式计入了因坐标变换 $\\bar{\\zeta}_{r,h}=\\bar{\\chi}_{r,h}-\\hat{\\omega}_{r,h-1}^*$ 产生的前一步虚拟控制导数项 $-\\dot{\\hat{\\omega}}_{r,h-1}^*$，且模糊基函数输入为 $(\\bar{\\zeta}_{r,h},\\bar{y})$；末步实际最优控制律式 50 引入前置因子 $\\frac{1}{G_r}$ 抵消类间隙迟滞的线性增益 $G_r$，并由式 51 至式 55 在 $\\lambda_{r,a,p_r}>\\lambda_{r,c,p_r}>0$ 下在线更新自适应补偿参数与执行器-评判器权重。"
+        },
+        {
+          "key": "D",
+          "text": "末步步骤 $p_r$ 不再构造执行器-评判器模糊逻辑系统，而是直接使用线性状态反馈 $v_r = -\\frac{a_{r,p_r}}{G_r}\\bar{\\zeta}_{r,p_r}$ 实现全系统有限时间镇定。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "由论文第 6 页步骤 $h$ 可知，当 $2 \\le h \\le p_r - 1$ 时，由于反步误差定义为 $\\bar{\\zeta}_{r,h}=\\bar{\\chi}_{r,h}-\\hat{\\omega}_{r,h-1}^*$，求导后误差动态包含 $-\\dot{\\hat{\\omega}}_{r,h-1}^*$，因此 HJB 方程式 37 明确写为 $H_{r,h}=\\bar{\\zeta}_{r,h}^2+(\\omega_{r,h}^*)^2+\\frac{\\mathrm{d}J_{r,h}^*}{\\mathrm{d}\\bar{\\zeta}_{r,h}}[\\omega_{r,h}^*+\\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,h}+\\hbar_r\\beta_{r,h}(\\chi_{r,h})+\\hbar_r\\Lambda_{r,h}(\\bar{y})-\\dot{\\hat{\\omega}}_{r,h-1}^*]=0$，其模糊逻辑系统残余逼近基函数为 $\\eta_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y})$。在论文第 7 页末步步骤 $p_r$ 中，实际控制输入 $v_r$ 按式 50 设计为\n$$v_r = \\frac{1}{G_r}\\left(-a_{r,p_r}\\bar{\\zeta}_{r,p_r} - \\hat{\\mu}_{r,p_r,a}\\bar{\\chi}_{r,p_r} - \\hat{\\mu}_{r,p_r,c}\\varphi_{r,p_r}(\\bar{y}) - \\hat{\\mu}_{r,p_r,b}\\psi_{r,p_r}(\\bar{\\chi}_{r,p_r}) - \\frac{1}{2}\\hat{\\mu}_{r,a,p_r}^{\\mathrm{T}}\\eta_{r,J,p_r}(\\bar{\\zeta}_{r,p_r},\\bar{y})\\right),$$\n其中前置因子 $\\frac{1}{G_r}$ 专门用于抵消类间隙迟滞显式解 $u_r(v_r)=G_r v_r + o_r(v_r)$ 中的线性斜率 $G_r$；同时由式 51 至式 55 给出自适应补偿参数 $\\hat{\\mu}_{r,p_r,i}$ 与评判器、执行器权重 $\\hat{\\mu}_{r,c,p_r}, \\hat{\\mu}_{r,a,p_r}$ 的更新律，学习率满足 $\\lambda_{r,a,p_r} > \\lambda_{r,c,p_r} > 0$。故选项 C 正确。",
+      "keyTakeaway": "反步中间步骤 $h$ 在 HJB 方程中计入前步虚拟控制导数 $-\\dot{\\hat{\\omega}}_{r,h-1}^*$，而末步实际控制律式 50 既延续完整的执行器-评判器模糊自适应结构，又通过 $\\frac{1}{G_r}$ 因子直接抵消类间隙迟滞线性增益。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-A · Step pr Optimal Control Law",
+        "verbatimQuote": "where ˆμr,pr,i (i = a, b, c) and ˆμr,a,pr are the estimations of μ∗ r,pr,i and μ∗ r,J,pr, respectively. ψr,pr(¯χr,pr) ≥1 and φr,pr(¯y) ≥1 are the known continuous functions. Design the updating laws of ˙ˆμr,pr,i (i = a, b, c), ˙ˆμr,a,pr, and ˙ˆμr,c,pr as ˙ˆμr,pr,a = −¯ζr,pr ¯χr,pr + σr,pr,aˆμr,pr,a (51) ˙ˆμr,pr,b = −¯ζr,prψr,pr(¯χr,pr) + σr,pr,bˆμr,pr,b (52) ˙ˆμr,pr,c = −¯ζr,prφr,pr(¯y) + σr,pr,cˆμr,pr,c (53)",
+        "highlightAnchors": [
+          "are the estimations of",
+          "are the known continuous functions",
+          "Design the updating laws of"
+        ],
+        "highlightKeywords": [
+          "estimations",
+          "known continuous functions",
+          "updating laws"
+        ],
+        "image": "evidence/P23/P23-Q09.webp",
+        "fullPageImage": "pages/P23/p07.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P23-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "基于步骤 1 的评判器梯度估计式 25、执行器虚拟控制律式 30 及权重更新律式 29 与式 31，请写出近似 HJB 方程式 32 与哈密顿逼近误差式 33，详细推导极值条件式 34 即 $\\frac{\\partial H_{r,1}}{\\partial \\hat{\\mu}_{r,a,1}} = \\frac{1}{2}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})=0$，并严格证明正定函数 $P_{r,1}(t)=(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})^{\\mathrm{T}}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})$ 满足式 35 的负半定导数 $\\dot{P}_{r,1}\\le 0$，说明该构造消除持续激励条件的原因。",
+      "answer": "将式 25 与式 30 代入 HJB 方程式 18 得到近似 HJB 方程式 32 与哈密顿误差 $\\xi_{r,1}=H_{r,1}(\\bar{\\zeta}_{r,1},\\hat{\\omega}_{r,1}^*,\\frac{\\mathrm{d}\\hat{J}_{r,1}^*}{\\mathrm{d}\\bar{\\zeta}_{r,1}})$。对其关于执行器权重 $\\hat{\\mu}_{r,a,1}$ 求偏导，各项线性与二次项精确抵消后仅保留 $\\frac{\\partial H_{r,1}}{\\partial \\hat{\\mu}_{r,a,1}}=\\frac{1}{2}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})=0$。构造正定函数 $P_{r,1}(t)=(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})^{\\mathrm{T}}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})$，由更新律式 29 与式 31 相减得 $\\dot{\\hat{\\mu}}_{r,a,1}-\\dot{\\hat{\\mu}}_{r,c,1}=-\\lambda_{r,a,1}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})$，代入链式法则即得 $\\dot{P}_{r,1}=-\\frac{\\lambda_{r,a,1}}{2}\\left(\\frac{\\partial P_{r,1}}{\\partial \\hat{\\mu}_{r,a,1}}\\right)^{\\mathrm{T}}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}\\frac{\\partial P_{r,1}}{\\partial \\hat{\\mu}_{r,a,1}}=-2\\lambda_{r,a,1}((\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})^{\\mathrm{T}}\\eta_{r,J,1})^2 \\le 0$。该构造直接基于执行器与评判器权重之差的梯度流驱动一致性收敛，而不依赖基于 Bellman 残差回归的最小二乘或梯度辨识，因而避免了传统强化学习算法对回归信号持续激励条件的依赖。",
+      "explanation": "第一步写出近似 HJB 方程式 32 与哈密顿逼近误差式 33：\n令紧凑记号 $\\Phi_{r,1} = a_{r,1}\\bar{\\zeta}_{r,1} + \\hat{\\mu}_{r,1,a}\\bar{\\chi}_{r,1} + \\hat{\\mu}_{r,1,b}\\psi_{r,1}(\\bar{\\chi}_{r,1}) + \\hat{\\mu}_{r,1,c}\\varphi_{r,1}(\\bar{y})$，简记 $\\eta_{r,J,1} = \\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})$。则式 25 与式 30 可写为\n$$\\frac{\\mathrm{d}\\hat{J}_{r,1}^*(\\bar{\\zeta}_{r,1})}{\\mathrm{d}\\bar{\\zeta}_{r,1}} = 2\\Phi_{r,1} + \\hat{\\mu}_{r,c,1}^{\\mathrm{T}}\\eta_{r,J,1}, \\qquad \\hat{\\omega}_{r,1}^* = -\\Phi_{r,1} - \\frac{1}{2}\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1}.$$\n将两式代入 HJB 方程式 18 得到近似 HJB 方程式 32：\n$$H_{r,1}\\left(\\bar{\\zeta}_{r,1}, \\hat{\\omega}_{r,1}^*, \\frac{\\mathrm{d}\\hat{J}_{r,1}^*}{\\mathrm{d}\\bar{\\zeta}_{r,1}}\\right) = \\bar{\\zeta}_{r,1}^2 + \\left(\\Phi_{r,1} + \\frac{1}{2}\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1}\\right)^2 + \\left(2\\Phi_{r,1} + \\hat{\\mu}_{r,c,1}^{\\mathrm{T}}\\eta_{r,J,1}\\right)\\left(-\\Phi_{r,1} - \\frac{1}{2}\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1} + \\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,1} + \\hbar_r\\beta_{r,1}(\\chi_{r,1}) + \\hbar_r\\Lambda_{r,1}(\\bar{y})\\right).$$\n由于理想 HJB 方程满足 $H_{r,1}(\\bar{\\zeta}_{r,1},\\omega_{r,1}^*,\\frac{\\mathrm{d}J_{r,1}^*}{\\mathrm{d}\\bar{\\zeta}_{r,1}}) = 0$，由式 33 定义的哈密顿逼近误差为\n$$\\xi_{r,1} = H_{r,1}\\left(\\bar{\\zeta}_{r,1}, \\hat{\\omega}_{r,1}^*, \\frac{\\mathrm{d}\\hat{J}_{r,1}^*}{\\mathrm{d}\\bar{\\zeta}_{r,1}}\\right) - H_{r,1}\\left(\\bar{\\zeta}_{r,1}, \\omega_{r,1}^*, \\frac{\\mathrm{d}J_{r,1}^*}{\\mathrm{d}\\bar{\\zeta}_{r,1}}\\right) = H_{r,1}\\left(\\bar{\\zeta}_{r,1}, \\hat{\\omega}_{r,1}^*, \\frac{\\mathrm{d}\\hat{J}_{r,1}^*}{\\mathrm{d}\\bar{\\zeta}_{r,1}}\\right).$$\n\n第二步严格推导极值条件式 34：\n由于 HJB 方程解具有唯一性，设计 $\\hat{\\omega}_{r,1}^*$ 旨在使 $H_{r,1}(\\bar{\\zeta}_{r,1}, \\hat{\\omega}_{r,1}^*, \\frac{\\mathrm{d}\\hat{J}_{r,1}^*}{\\mathrm{d}\\bar{\\zeta}_{r,1}}) = 0$ 成立，从而对执行器权重向量 $\\hat{\\mu}_{r,a,1}$ 求偏导必为 0。直接对式 32 中所有含 $\\hat{\\mu}_{r,a,1}$ 的项求偏导：\n1. 对平方项 $\\left(\\Phi_{r,1} + \\frac{1}{2}\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1}\\right)^2$ 求偏导：\n$$\\frac{\\partial}{\\partial \\hat{\\mu}_{r,a,1}}\\left(\\Phi_{r,1} + \\frac{1}{2}\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1}\\right)^2 = 2\\left(\\Phi_{r,1} + \\frac{1}{2}\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1}\\right)\\cdot \\frac{1}{2}\\eta_{r,J,1} = \\Phi_{r,1}\\eta_{r,J,1} + \\frac{1}{2}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}\\hat{\\mu}_{r,a,1}.$$\n2. 对交叉项 $\\left(2\\Phi_{r,1} + \\hat{\\mu}_{r,c,1}^{\\mathrm{T}}\\eta_{r,J,1}\\right)\\left(-\\frac{1}{2}\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1}\\right)$ 求偏导：\n$$\\frac{\\partial}{\\partial \\hat{\\mu}_{r,a,1}}\\left[-\\frac{1}{2}\\left(2\\Phi_{r,1} + \\hat{\\mu}_{r,c,1}^{\\mathrm{T}}\\eta_{r,J,1}\\right)\\hat{\\mu}_{r,a,1}^{\\mathrm{T}}\\eta_{r,J,1}\\right] = -\\Phi_{r,1}\\eta_{r,J,1} - \\frac{1}{2}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}\\hat{\\mu}_{r,c,1}.$$\n3. 将两项相加，含 $\\Phi_{r,1}\\eta_{r,J,1}$ 的两项精确相消，直接得到式 34：\n$$\\frac{\\partial H_{r,1}\\left(\\bar{\\zeta}_{r,1}, \\hat{\\omega}_{r,1}^*, \\frac{\\mathrm{d}\\hat{J}_{r,1}^*}{\\mathrm{d}\\bar{\\zeta}_{r,1}}\\right)}{\\partial \\hat{\\mu}_{r,a,1}} = \\frac{1}{2}\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})\\eta_{r,J,1}^{\\mathrm{T}}(\\bar{\\chi}_{r,1},\\bar{y})(\\hat{\\mu}_{r,a,1} - \\hat{\\mu}_{r,c,1}) = 0.$$\n\n第三步严格证明 $P_{r,1}(t)$ 满足式 35：\n定义连续正定函数 $P_{r,1}(t) = (\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})^{\\mathrm{T}}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})$。显然 $P_{r,1}(t)=0$ 等价于 $\\hat{\\mu}_{r,a,1}=\\hat{\\mu}_{r,c,1}$，进而保证式 34 成立。计算偏导数得：\n$$\\frac{\\partial P_{r,1}(t)}{\\partial \\hat{\\mu}_{r,a,1}} = -\\frac{\\partial P_{r,1}(t)}{\\partial \\hat{\\mu}_{r,c,1}} = 2(\\hat{\\mu}_{r,a,1} - \\hat{\\mu}_{r,c,1}).$$\n对 $P_{r,1}(t)$ 求时间全导数，并代入评判器更新律式 29 $\\dot{\\hat{\\mu}}_{r,c,1} = -\\lambda_{r,c,1}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}\\hat{\\mu}_{r,c,1}$ 与执行器更新律式 31 $\\dot{\\hat{\\mu}}_{r,a,1} = -\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}(\\lambda_{r,a,1}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1}) + \\lambda_{r,c,1}\\hat{\\mu}_{r,c,1})$：\n$$\\begin{aligned} \\dot{P}_{r,1} &= \\left(\\frac{\\partial P_{r,1}}{\\partial \\hat{\\mu}_{r,a,1}}\\right)^{\\mathrm{T}}\\dot{\\hat{\\mu}}_{r,a,1} + \\left(\\frac{\\partial P_{r,1}}{\\partial \\hat{\\mu}_{r,c,1}}\\right)^{\\mathrm{T}}\\dot{\\hat{\\mu}}_{r,c,1} \\\\ &= \\left(\\frac{\\partial P_{r,1}}{\\partial \\hat{\\mu}_{r,a,1}}\\right)^{\\mathrm{T}}(\\dot{\\hat{\\mu}}_{r,a,1} - \\dot{\\hat{\\mu}}_{r,c,1}) \\\\ &= \\left(\\frac{\\partial P_{r,1}}{\\partial \\hat{\\mu}_{r,a,1}}\\right)^{\\mathrm{T}}\\left[-\\lambda_{r,a,1}\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}(\\hat{\\mu}_{r,a,1} - \\hat{\\mu}_{r,c,1})\\right] \\\\ &= -\\frac{\\lambda_{r,a,1}}{2}\\left(\\frac{\\partial P_{r,1}}{\\partial \\hat{\\mu}_{r,a,1}}\\right)^{\\mathrm{T}}\\eta_{r,J,1}(\\bar{\\chi}_{r,1},\\bar{y})\\eta_{r,J,1}^{\\mathrm{T}}(\\bar{\\chi}_{r,1},\\bar{y})\\frac{\\partial P_{r,1}}{\\partial \\hat{\\mu}_{r,a,1}} \\le 0. \\end{aligned}$$\n因为 $\\lambda_{r,a,1} > 0$ 且 $\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}$ 为半正定秩一矩阵，所以上式右端恒非正，即得式 35。\n\n第四步说明消除持续激励条件的机理：\n在传统基于 Bellman 残差平方最小化的强化学习方案中，评判器权重更新依赖未知动态诱导的回归向量 $\\nabla \\eta \\cdot \\dot{x}$，必须向控制输入叠加探测噪声并满足持续激励条件即 PE 条件才能保证权重收敛。而该方案在梯度分解式 20 之后，将学习律直接设计为由半正定矩阵 $\\eta_{r,J,1}\\eta_{r,J,1}^{\\mathrm{T}}$ 驱动的阻尼耦合律式 29 与式 31：一方面 $\\dot{P}_{r,1} \\le 0$ 无需持续激励即可确保执行器与评判器权重差单调不增并趋向满足最优极值条件式 34；另一方面在全局 Lyapunov 证明中，借助 $\\lambda_{r,a,h}>\\lambda_{r,c,h}>\\frac{\\lambda_{r,a,h}}{2}$ 直接给出权重误差的负定耗散项，从而整体消除了 PE 条件约束。",
+      "keyTakeaway": "执行器更新律式 31 中引入 $+\\lambda_{r,c,1}\\hat{\\mu}_{r,c,1}$ 项后与评判器更新律式 29 精确抵消，使权重差动态简化为 $-\\lambda_{r,a,1}\\eta\\eta^{\\mathrm{T}}(\\hat{\\mu}_{r,a,1}-\\hat{\\mu}_{r,c,1})$，直接导出 $\\dot{P}_{r,1}\\le 0$ 并消除持续激励条件。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-A · Bellman Optimality Function Pr,1",
+        "verbatimQuote": "Inspired by [32] and [33], let Pr,1(t) = (ˆμr,a,1 −ˆμr,c,1)T (ˆμr,a,1 −ˆμr,c,1) be a continuous and positive-definite function. Obviously, Pr,1(t) = 0 is equivalent to (34). Thus, from ∂Pr,1(t) ∂ˆμr,a,1 = −∂Pr,1(t) ∂ˆμr,c,1 = 2(ˆμr,a,1 −ˆμr,c,1), we obtain ˙Pr,1 = −λr,a,1 2 ∂Pr,a,1(t) ∂ˆμr,a,1 ηr,J,1(¯χr,1, ¯y) × ηT r,J,1(¯χr,1, ¯y)∂Pr,a,1(t) ∂ˆμr,a,1 ≤0. (35)",
+        "highlightAnchors": [
+          "Inspired by [32] and [33], let",
+          "is equivalent to (34). Thus, from"
+        ],
+        "highlightKeywords": [
+          "continuous and positive-definite function",
+          "equivalent to (34)"
+        ],
+        "image": "evidence/P23/P23-Q10.webp",
+        "fullPageImage": "pages/P23/p06.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P23-Q11",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "请系统梳理第 $r$ 个子系统在第 $h$ 步对应 $2 \\le h \\le p_r-1$ 以及末步第 $p_r$ 步的分散式执行器-评判器最优弹性反步设计完整流程，依次写出性能指标、HJB 方程、梯度分解、模糊逻辑系统逼近、评判器与执行器控制律及全部参数更新律式 36 至式 55，并从输入变量、动态漂移项与执行器物理补偿三个维度对比步骤 1、步骤 $h$ 与步骤 $p_r$ 的异同。",
+      "answer": "对于步骤 $h$ 满足 $2\\le h\\le p_r-1$，定义指标 $J_{r,h}^*(\\bar{\\zeta}_{r,h})=\\min_{\\omega_{r,h}}\\int_t^\\infty[\\bar{\\zeta}_{r,h}^2(s)+(\\omega_{r,h}^*)^2]\\mathrm{d}s$，在计入 $-\\dot{\\hat{\\omega}}_{r,h-1}^*$ 的 HJB 方程式 37 下得理想最优虚拟控制律 $\\omega_{r,h}^*=-\\frac{1}{2}\\frac{\\mathrm{d}J_{r,h}^*}{\\mathrm{d}\\bar{\\zeta}_{r,h}}$，经五项分解式 39 与 FLS 逼近式 41 后，由式 42 至式 48 构造评判器梯度、自适应律 $\\dot{\\hat{\\mu}}_{r,h,i}$、评判器权重律 $\\dot{\\hat{\\mu}}_{r,c,h}$、执行器虚拟控制律 $\\hat{\\omega}_{r,h}^*$ 与执行器权重律 $\\dot{\\hat{\\mu}}_{r,a,h}$。对于末步 $p_r$，采用同样结构但引入前置因子 $\\frac{1}{G_r}$ 构成实际控制律式 50，并由式 51 至式 55 在 $\\lambda_{r,a,p_r}>\\lambda_{r,c,p_r}>0$ 下在线更新参数。三阶段对比显示：步骤 1 无前步虚拟控制导数项且基输入为 $(\\bar{\\chi}_{r,1},\\bar{y})$，步骤 $h$ 在 HJB 方程中增加 $-\\dot{\\hat{\\omega}}_{r,h-1}^*$ 且基输入为 $(\\bar{\\zeta}_{r,h},\\bar{y})$，末步 $p_r$ 进一步通过 $\\frac{1}{G_r}$ 因子抵消类间隙迟滞的线性斜率 $G_r$ 并输出真实物理驱动指令 $v_r$；三者全部仅依赖受污染状态与受损输出实现分散式执行。",
+      "explanation": "第一步完整展开步骤 $h$ 满足 $2 \\le h \\le p_r - 1$ 的设计流程即式 36 至式 49：\n1. 性能指标与 HJB 方程：由坐标变换 $\\bar{\\zeta}_{r,h} = \\bar{\\chi}_{r,h} - \\hat{\\omega}_{r,h-1}^*$，定义局部最优性能指标式 36：\n$$J_{r,h}^*(\\bar{\\zeta}_{r,h}) = \\min_{\\omega_{r,h}\\in\\Omega_{r,h}(\\Delta_{r,h})}\\int_t^\\infty g_{r,h}(\\bar{\\zeta}_{r,h}(s), \\omega_{r,h}(\\bar{\\zeta}_{r,h}))\\mathrm{d}s, \\quad g_{r,h} = \\bar{\\zeta}_{r,h}^2 + (\\omega_{r,h}^*)^2.$$\n将 $\\bar{\\chi}_{r,h+1}$ 视为理想最优虚拟控制量 $\\omega_{r,h}^*$，建立包含前步导数项 $-\\dot{\\hat{\\omega}}_{r,h-1}^*$ 的 HJB 方程式 37：\n$$H_{r,h}\\left(\\bar{\\zeta}_{r,h}, \\omega_{r,h}^*, \\frac{\\mathrm{d}J_{r,h}^*}{\\mathrm{d}\\bar{\\zeta}_{r,h}}\\right) = \\bar{\\zeta}_{r,h}^2 + (\\omega_{r,h}^*)^2 + \\frac{\\mathrm{d}J_{r,h}^*(\\bar{\\zeta}_{r,h})}{\\mathrm{d}\\bar{\\zeta}_{r,h}}\\left[\\omega_{r,h}^* + \\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,h} + \\hbar_r\\beta_{r,h}(\\chi_{r,h}) + \\hbar_r\\Lambda_{r,h}(\\bar{y}) - \\dot{\\hat{\\omega}}_{r,h-1}^*\\right] = 0.$$\n由 $\\frac{\\partial H_{r,h}}{\\partial \\omega_{r,h}^*}=0$ 得到式 38 即 $\\omega_{r,h}^* = -\\frac{1}{2}\\frac{\\mathrm{d}J_{r,h}^*(\\bar{\\zeta}_{r,h})}{\\mathrm{d}\\bar{\\zeta}_{r,h}}$。\n2. 梯度分解与 FLS 逼近：按式 39 将梯度分解为\n$$\\frac{\\mathrm{d}J_{r,h}^*(\\bar{\\zeta}_{r,h})}{\\mathrm{d}\\bar{\\zeta}_{r,h}} = 2a_{r,h}\\bar{\\zeta}_{r,h} + 2\\mu_{r,h,a}^*\\bar{\\chi}_{r,h} + 2\\mu_{r,h,b}^*\\psi_{r,h}(\\bar{\\chi}_{r,h}) + 2\\mu_{r,h,c}^*\\varphi_{r,h}(\\bar{y}) + \\bar{J}_{r,h}(\\bar{\\zeta}_{r,h},\\bar{y}),$$\n其中 $a_{r,h}>0$，已知连续函数 $\\psi_{r,h}(\\bar{\\chi}_{r,h})\\ge 1$ 与 $\\varphi_{r,h}(\\bar{y})\\ge 1$，并依据引理 1 按式 41 用模糊逻辑系统逼近连续残余项 $\\bar{J}_{r,h}(\\bar{\\zeta}_{r,h},\\bar{y}) = \\mu_{r,J,h}^{*\\mathrm{T}}\\eta_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y}) + \\varsigma_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y})$ 且 $|\\varsigma_{r,J,h}|\\le \\bar{\\varsigma}_{r,J,h}$。\n3. 评判器与执行器设计及更新律：构造评判器 FLS $\\hat{\\bar{J}}_{r,c,h}=\\hat{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y})$ 与梯度估计式 42，自适应补偿与评判器更新律式 43 至式 46 为：\n$$\\dot{\\hat{\\mu}}_{r,h,a} = -\\bar{\\zeta}_{r,h}\\bar{\\chi}_{r,h} + \\sigma_{r,h,a}\\hat{\\mu}_{r,h,a}, \\quad \\dot{\\hat{\\mu}}_{r,h,b} = -\\bar{\\zeta}_{r,h}\\psi_{r,h}(\\bar{\\chi}_{r,h}) + \\sigma_{r,h,b}\\hat{\\mu}_{r,h,b},$$\n$$\\dot{\\hat{\\mu}}_{r,h,c} = -\\bar{\\zeta}_{r,h}\\varphi_{r,h}(\\bar{y}) + \\sigma_{r,h,c}\\hat{\\mu}_{r,h,c}, \\quad \\dot{\\hat{\\mu}}_{r,c,h} = -\\lambda_{r,c,h}\\eta_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y})\\eta_{r,J,h}^{\\mathrm{T}}(\\bar{\\zeta}_{r,h},\\bar{y})\\hat{\\mu}_{r,c,h}.$$\n构造执行器 FLS $\\hat{\\bar{J}}_{r,a,h}=\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y})$，得到在线最优虚拟控制律式 47 与执行器更新律式 48：\n$$\\hat{\\omega}_{r,h}^* = -a_{r,h}\\bar{\\zeta}_{r,h} - \\hat{\\mu}_{r,h,a}\\bar{\\chi}_{r,h} - \\hat{\\mu}_{r,h,b}\\psi_{r,h}(\\bar{\\chi}_{r,h}) - \\hat{\\mu}_{r,h,c}\\varphi_{r,h}(\\bar{y}) - \\frac{1}{2}\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y}),$$\n$$\\dot{\\hat{\\mu}}_{r,a,h} = -\\eta_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y})\\eta_{r,J,h}^{\\mathrm{T}}(\\bar{\\zeta}_{r,h},\\bar{y})\\left(\\lambda_{r,a,h}(\\hat{\\mu}_{r,a,h}-\\hat{\\mu}_{r,c,h}) + \\lambda_{r,c,h}\\hat{\\mu}_{r,c,h}\\right), \\quad \\lambda_{r,a,h}>\\lambda_{r,c,h}>0.$$\n将式 42 与式 47 代入式 37 即得第 $h$ 步近似 HJB 方程式 49。\n\n第二步完整展开末步步骤 $p_r$ 的设计即式 50 至式 55：\n沿着相同思路构造实际最优弹性控制律式 50：\n$$v_r = \\frac{1}{G_r}\\left(-a_{r,p_r}\\bar{\\zeta}_{r,p_r} - \\hat{\\mu}_{r,p_r,a}\\bar{\\chi}_{r,p_r} - \\hat{\\mu}_{r,p_r,c}\\varphi_{r,p_r}(\\bar{y}) - \\hat{\\mu}_{r,p_r,b}\\psi_{r,p_r}(\\bar{\\chi}_{r,p_r}) - \\frac{1}{2}\\hat{\\mu}_{r,a,p_r}^{\\mathrm{T}}\\eta_{r,J,p_r}(\\bar{\\zeta}_{r,p_r},\\bar{y})\\right),$$\n对应的全部自适应与执行器-评判器更新律式 51 至式 55 为：\n$$\\dot{\\hat{\\mu}}_{r,p_r,a} = -\\bar{\\zeta}_{r,p_r}\\bar{\\chi}_{r,p_r} + \\sigma_{r,p_r,a}\\hat{\\mu}_{r,p_r,a}, \\quad \\dot{\\hat{\\mu}}_{r,p_r,b} = -\\bar{\\zeta}_{r,p_r}\\psi_{r,p_r}(\\bar{\\chi}_{r,p_r}) + \\sigma_{r,p_r,b}\\hat{\\mu}_{r,p_r,b},$$\n$$\\dot{\\hat{\\mu}}_{r,p_r,c} = -\\bar{\\zeta}_{r,p_r}\\varphi_{r,p_r}(\\bar{y}) + \\sigma_{r,p_r,c}\\hat{\\mu}_{r,p_r,c}, \\quad \\dot{\\hat{\\mu}}_{r,c,p_r} = -\\lambda_{r,c,p_r}\\eta_{r,J,p_r}\\eta_{r,J,p_r}^{\\mathrm{T}}\\hat{\\mu}_{r,c,p_r},$$\n$$\\dot{\\hat{\\mu}}_{r,a,p_r} = -\\eta_{r,J,p_r}\\eta_{r,J,p_r}^{\\mathrm{T}}\\left(\\lambda_{r,a,p_r}(\\hat{\\mu}_{r,a,p_r}-\\hat{\\mu}_{r,c,p_r}) + \\lambda_{r,c,p_r}\\hat{\\mu}_{r,c,p_r}\\right), \\quad \\lambda_{r,a,p_r}>\\lambda_{r,c,p_r}>0.$$\n\n第三步从三个维度系统对比步骤 1、步骤 $h$ 与步骤 $p_r$：\n1. 输入变量与误差构造：步骤 1 直接满足 $\\bar{\\zeta}_{r,1}=\\bar{\\chi}_{r,1}$，故式 26 中第一项直接写为 $-\\bar{\\chi}_{r,1}^2$，模糊基输入为 $(\\bar{\\chi}_{r,1},\\bar{y})$；步骤 $h$ 与步骤 $p_r$ 的误差 $\\bar{\\zeta}_{r,h}=\\bar{\\chi}_{r,h}-\\hat{\\omega}_{r,h-1}^*$ 与 $\\bar{\\chi}_{r,h}$ 不同，故式 43 与式 51 第一项写作 $-\\bar{\\zeta}_{r,h}\\bar{\\chi}_{r,h}$，模糊基输入为 $(\\bar{\\zeta}_{r,h},\\bar{y})$。\n2. 动态漂移与虚拟控制导数项：步骤 1 的误差动态式 16 不含虚拟控制导数项；步骤 $h$ 与步骤 $p_r$ 因对 $\\bar{\\zeta}_{r,h}=\\bar{\\chi}_{r,h}-\\hat{\\omega}_{r,h-1}^*$ 求导，在 HJB 方程式 37 与 Lyapunov 导数中均产生额外耦合项 $-\\dot{\\hat{\\omega}}_{r,h-1}^*$。\n3. 物理执行通道补偿：步骤 1 与步骤 $h$ 生成的是内部虚拟控制律 $\\hat{\\omega}_{r,h}^*$，控制通道增益为 1；末步步骤 $p_r$ 直接驱动含类间隙迟滞的执行器 $u_r(v_r)=G_r v_r + o_r(v_r)$，因此必须乘以 $\\frac{1}{G_r}$ 抵消线性斜率 $G_r$，同时全流程完全不调用真实状态 $\\chi_{r,h}$ 且保持各子系统分散式在线实现。",
+      "keyTakeaway": "反步三阶段共享统一的五项分解与执行器-评判器权重耦合律，差异体现在中间步骤起引入前步虚拟控制导数 $-\\dot{\\hat{\\omega}}_{r,h-1}^*$、模糊基变量改为 $(\\bar{\\zeta}_{r,h},\\bar{y})$，以及末步通过 $\\frac{1}{G_r}$ 补偿类间隙迟滞斜率。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-A · Step h Actor Design and Update Law",
+        "verbatimQuote": "The actor FLS ˆ¯Jr,a,h = ˆμT r,a,hηr,J,h(¯ζr,h, ¯y) is adopted for online turning the optimal virtual control law; then, we have ˆω∗ r,h = −ar,h¯ζr,h −ˆμr,h,a ¯χr,h −ˆμr,h,bψr,h(¯χr,h) −ˆμr,h,cφr,h(¯y) −1 2 ˆμT r,a,hηr,J,h(¯ζr,h, ¯y) (47) where ˆμr,a,h is the estimation of μ∗ r,J,h. Thus, the updating law for the actor weight vector ˙ˆμr,a,h is ˙ˆμr,a,h = −ηr,J,h(¯ζr,h, ¯y)ηT r,J,h(¯ζr,h, ¯y) × (λr,a,h(ˆμr,a,h −ˆμr,c,h) + λr,c,hˆμr,c,h) (48) where λr,a,h > 0 is the learning rate, and λr,a,h > λr,c,h > 0.",
+        "highlightAnchors": [
+          "is adopted for online turning the optimal",
+          "Thus, the updating law for the actor",
+          "is the learning rate, and"
+        ],
+        "highlightKeywords": [
+          "optimal virtual control law",
+          "updating law for the actor weight vector",
+          "learning rate"
+        ],
+        "image": "evidence/P23/P23-Q11.webp",
+        "fullPageImage": "pages/P23/p07.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P23-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 4 页给出了稳定性分析所依赖的定义 1 与引理 2、引理 3、引理 4。关于这四条预备数学工具的精确形式及其在定理 1 证明中所承担的作用，下列说法完全准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "定义 1 要求正定函数 $V(\\delta)$ 满足 $\\dot{V}(\\delta)\\le -C V^{\\varpi}(\\delta)+D$ 且幂指数满足 $1 < \\varpi < 2$；引理 2 用于处理高斯模糊基函数的最小特征值下界。"
+        },
+        {
+          "key": "B",
+          "text": "引理 3 规定任意连续函数 $g(m,n)$ 满足加性分解 $|g(m,n)| \\le \\bar{g}(m)+\\underline{g}(n)$；引理 4 是 Gronwall 积分不等式，用于证明执行器权重一致收敛至 0。"
+        },
+        {
+          "key": "C",
+          "text": "定义 1 给出的 SGPFS 判据要求常数 $D=0$ 以保证状态在有限时间内严格到达原点；引理 2 中参数 $m,n$ 必须取正整数且 $\\aleph$ 与 $\\Re$ 必须取固定常数 1。"
+        },
+        {
+          "key": "D",
+          "text": "定义 1 给出半全局实用有限时间稳定即 SGPFS 判据：若存在 $D>0, C>0, \\frac{1}{2}<\\varpi<1$ 与正定函数 $V(\\delta)$ 满足 $\\dot{V}(\\delta)\\le -C V^{\\varpi}(\\delta)+D$ 则系统 SGPFS；引理 2 给出广义幂次不等式 $\\aleph|a|^m|b|^n \\le \\frac{m}{m+n}\\Re|a|^{m+n}+\\frac{n}{m+n}\\aleph^{\\frac{m+n}{n}}\\Re^{-\\frac{m}{n}}|b|^{m+n}$ 用于在式 73 将二次项转化为 $\\ell$ 次幂项；引理 3 给出连续函数乘性分离 $|g(m,n)|\\le \\bar{g}(m)\\underline{g}(n)$ 用于在式 58 与式 59 中分离未知攻击因子 $\\hbar_r^{-1}$ 与受污染状态；引理 4 即 Young 不等式式 13 用于在式 62 至式 68 中放缩交叉耦合项。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "逐一核对论文第 4 页的定义 1 与引理 2 至引理 4 以及它们在定理 1 证明中的实际调用位置：\n1. 定义 1 规定非线性系统 $\\dot{\\delta}=f(\\delta)$ 的平衡点 $\\delta=0$ 是 SGPFS，若对任意初值 $\\delta(t_0)=\\delta_0$，存在常数 $\\xi>0$ 和收敛时间 $T(\\xi,\\delta_0)<\\infty$ 使所有 $t\\ge t_0+T$ 满足 $\\|\\delta(t)\\|<\\xi$；其 Lyapunov 充分判据为存在常数 $D>0, C>0, \\frac{1}{2}<\\varpi<1$ 和正定函数 $V(\\delta)$ 使 $\\dot{V}(\\delta)\\le -C V^{\\varpi}(\\delta)+D$ 对 $t\\ge 0$ 成立，这直接在第 9 页式 75 导出有限时间稳定性与收敛时间 $T_f$。\n2. 引理 2 式 12 对任意实值函数 $\\aleph(a,b), \\Re(a,b)$ 与任意 $m,n>0$ 给出 $\\aleph|a|^m|b|^n \\le \\frac{m}{m+n}\\Re|a|^{m+n} + \\frac{n}{m+n}\\aleph^{\\frac{m+n}{n}}\\Re^{-\\frac{m}{n}}|b|^{m+n}$，在定理 1 证明第 9 页式 73 中专门用于将误差及权重二次项放缩为带 $\\ell=\\frac{2p_r}{2p_r+1}$ 次幂的负定项加常数残差项。\n3. 引理 3 说明对连续函数 $g(m,n)\\in\\mathbb{R}$，存在 $\\bar{g}(m)>1$ 与 $\\underline{g}(n)>1$ 满足 $|g(m,n)|\\le \\bar{g}(m)\\underline{g}(n)$，在定理 1 证明第 8 页式 58 与式 59 中用于把含真实状态 $\\chi_{r,h}=\\hbar_r^{-1}\\bar{\\chi}_{r,h}$ 的未知非线性项与互联项分离为未知常数上界 $\\psi_{r,h}^*, \\varphi_{r,h}^*$ 与已知受污染状态连续函数 $\\psi_{r,h}(\\bar{\\chi}_{r,h}), \\varphi_{r,h}(\\bar{y})$ 的乘积。\n4. 引理 4 式 13 为 Young 不等式 $\\pi\\bar{\\lambda}\\le \\frac{l^\\kappa}{\\kappa}|\\pi|^\\kappa + \\frac{1}{\\varrho l^\\varrho}|\\bar{\\lambda}|^\\varrho$ 且 $\\kappa>1, \\varrho>1, l>0, (\\kappa-1)(\\varrho-1)=1$，在定理 1 证明第 8 页式 62 至式 68 中用于处理虚拟控制导数、反步相邻误差以及执行器-评判器交叉项。因此选项 D 完全准确。",
+      "keyTakeaway": "定义 1 与引理 2、3、4 构成定理 1 证明的四块基石：引理 3 负责攻击状态解耦，引理 4 负责交叉项放缩，引理 2 负责二次项向分数幂转化，定义 1 负责最终 SGPFS 与有限时间上界判定。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-C · Definition 1",
+        "verbatimQuote": "Definition 1 (see [36]): For the nonlinear system ˙δ = f(δ) with f(0) = 0, the equilibrium point δ = 0 is SGPFS, if for all δ(t0) = δ0, there exist a constant ξ > 0 and a settling time T(ξ, δ0) < ∞such that ∥δ(t)∥< ξ, for all t ≥t0 + T. Moreover, if there exist constants D > 0, C > 0, 1/2 < ϖ < 1, and a positive-definite function V (δ) such that ˙V (δ) ≤−CV ϖ(δ) + D, t ≥0 then the nonlinear system ˙δ = f(δ) is SGPFS.",
+        "highlightAnchors": [
+          "For the nonlinear system",
+          "if there exist constants",
+          "then the nonlinear system"
+        ],
+        "highlightKeywords": [
+          "equilibrium point",
+          "settling time",
+          "positive-definite function"
+        ],
+        "image": "evidence/P23/P23-Q12.webp",
+        "fullPageImage": "pages/P23/p04.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P23-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 9 页定理 1 证明中给出的控制器与学习率参数选择条件以及注记 4 对参数调节与控制性能权衡的分析，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "参数选择条件 $a_{r,1}>\\frac{3}{4}, a_{r,h}>\\frac{5}{4}, \\lambda_{r,a,h}>\\frac{1}{2}, \\lambda_{r,a,h}>\\lambda_{r,c,h}>\\frac{\\lambda_{r,a,h}}{2}$ 构成闭环系统稳定的充要条件；增大 $\\sigma_{r,h,i}$ 并减小 $a_{r,h}$ 能够同时降低稳态误差与控制能量消耗。"
+        },
+        {
+          "key": "B",
+          "text": "定理 1 证明中选取的设计参数需满足 $a_{r,1}>\\frac{3}{4}$、$a_{r,h}>\\frac{5}{4}$、$\\lambda_{r,a,h}>\\frac{1}{2}$ 与 $\\lambda_{r,a,h}>\\lambda_{r,c,h}>\\frac{\\lambda_{r,a,h}}{2}$；注记 4 明确指出所列参数条件只是确保系统稳定的充分条件，且减小 $\\sigma_{r,h,i}$ 或增大 $a_{r,h}, \\lambda_{r,a,h}, \\lambda_{r,c,h}$ 虽可减小镇定误差，但实际应用中需与控制作用相平衡，否则会导致更高的控制能量消耗。"
+        },
+        {
+          "key": "C",
+          "text": "学习率条件要求 $\\lambda_{r,c,h} > \\lambda_{r,a,h} > 1$，并且只要令 $a_{r,h}$ 趋近于无穷大就能在有限控制能量下将镇定误差严格压缩至 0。"
+        },
+        {
+          "key": "D",
+          "text": "注记 4 说明参数 $\\sigma_{r,h,i}$ 仅影响收敛时间 $T_f$ 而对稳态镇定误差大小毫无影响，因此实际工程中总是应当将 $\\sigma_{r,h,i}$ 取为尽可能大的正数。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 9 页在将式 69 化简为式 72 之前明确列出参数设计不等式：$a_{r,1} > \\frac{3}{4}$、$a_{r,h} > \\frac{5}{4}$、$\\lambda_{r,a,h} > \\frac{1}{2}$ 以及 $\\lambda_{r,a,h} > \\lambda_{r,c,h} > \\frac{\\lambda_{r,a,h}}{2}$，确保式 69 中关于 $\\bar{\\zeta}_{r,1}^2$、$\\bar{\\zeta}_{r,h}^2$、$(\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta_{r,J,h})^2$ 和 $(\\hat{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta_{r,J,h})^2$ 的各项系数全部严格为正。随后注记 4 进一步阐明两点核心结论：第一，上述参数选择条件仅仅是保证受控系统稳定的充分条件，不是必要条件；第二，结合微分不等式 75 可知，减小设计参数 $\\sigma_{r,h,i}$ 或增大设计参数 $a_{r,h}$、$\\lambda_{r,a,h}$、$\\lambda_{r,c,h}$ 会带来镇定误差的减小，但在实际控制应用中追求更高控制精度必须与有效控制作用加以平衡，因为过大的增益会导致更高的控制能量需求。因此选项 B 完全准确。",
+      "keyTakeaway": "参数条件 $a_{r,1}>\\frac{3}{4}, a_{r,h}>\\frac{5}{4}, \\lambda_{r,a,h}>\\frac{1}{2}, \\lambda_{r,a,h}>\\lambda_{r,c,h}>\\frac{\\lambda_{r,a,h}}{2}$ 为稳定性的充分条件，且减小 $\\sigma_{r,h,i}$ 或增大 $a_{r,h},\\lambda_{r,a,h},\\lambda_{r,c,h}$ 在降低镇定误差的同时会提高控制能量。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section III-B · Remark 4",
+        "verbatimQuote": "It is important to note that the parameter selections mentioned above are only sufficient conditions to ensure the stability of the controlled systems. In addition, as stated in (75), it is clear that a decrease in the design parameters σr,h,i or an increase in the design parameters ar,h, λr,a,h, and λr,c,h will result in a reduction in stabilization error. However, achieving improved control performance in control applications must also be balanced with effectively controlling the action, which will result in higher control energy.",
+        "highlightAnchors": [
+          "It is important to note that the",
+          "will result in a reduction in stabilization",
+          "which will result in higher control energy"
+        ],
+        "highlightKeywords": [
+          "only sufficient conditions",
+          "reduction in stabilization error",
+          "higher control energy"
+        ],
+        "image": "evidence/P23/P23-Q13.webp",
+        "fullPageImage": "pages/P23/p09.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P23-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "针对定理 1 证明的第一阶段即式 56 至式 61，请写出全局 Lyapunov 函数 $L$ 及其时间导数上界式 57，严格演示如何借助引理 3 与假设 2 将依赖真实状态的未知非线性项 $\\beta_{r,h}(\\chi_{r,h})$ 与互联耦合项 $\\Lambda_{r,h}(y)$ 解耦为受污染状态已知函数与未知常数的乘积式 58 至式 59，定义集总未知参数 $\\mu_{r,h,a}^*,\\mu_{r,h,b}^*,\\mu_{r,h,c}^*$ 推导出式 60，并代入控制器与更新律得到化简后的导数上界式 61。",
+      "answer": "选取涵盖全部 $N$ 个子系统与全部 $p_r$ 阶的二次型全局 Lyapunov 函数 $L = \\sum_{r=1}^N\\sum_{h=1}^{p_r}(\\frac{1}{2}\\bar{\\zeta}_{r,h}^2 + \\frac{1}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h} + \\frac{1}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h} + \\frac{1}{2}\\tilde{\\mu}_{r,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,h})$。对其求导得式 57 后，利用 $\\chi_{r,h}=\\hbar_r^{-1}\\bar{\\chi}_{r,h}$ 并结合引理 3，将未知非线性项放缩为 $|\\beta_{r,h}(\\chi_{r,h})| \\le \\psi_{r,h}^*\\psi_{r,h}(\\bar{\\chi}_{r,h})$；结合假设 2 式 4 与引理 3，将互联上界 $\\breve{\\varphi}_{r,h}(y)$ 放缩为 $|\\breve{\\varphi}_{r,h}(y)| \\le \\varphi_{r,h}^*\\varphi_{r,h}(\\bar{y})$。定义集总未知参数 $\\mu_{r,h,a}^*=\\dot{\\hbar}_r\\hbar_r^{-1}$、$\\mu_{r,h,b}^*=\\hbar_r\\psi_{r,h}^*$ 与 $\\mu_{r,h,c}^*=\\hbar_r\\varphi_{r,h}^*$ 即可将式 57 改写为全由受污染信号表达的式 60；最后将最优虚拟控制器式 30、式 47、实际控制律式 50 与全部自适应及执行器-评判器更新律代入式 60，精确消去关于未知参数 $\\mu_{r,h}^*$ 的全部线性交叉项，得到仅含二次稳定项、相邻误差耦合项、前步导数项及权重更新项的式 61。",
+      "explanation": "第一步构造全局 Lyapunov 函数式 56 并求导得式 57：\n定义误差向量 $\\tilde{\\mu}_{r,a,h}=\\hat{\\mu}_{r,a,h}-\\mu_{r,a,h}^*$、$\\tilde{\\mu}_{r,c,h}=\\hat{\\mu}_{r,c,h}-\\mu_{r,c,h}^*$，以及合并自适应参数向量 $\\hat{\\mu}_{r,h}=[\\hat{\\mu}_{r,h,a},\\hat{\\mu}_{r,h,b},\\hat{\\mu}_{r,h,c}]^{\\mathrm{T}}$、$\\mu_{r,h}^*=[\\mu_{r,h,a}^*,\\mu_{r,h,b}^*,\\mu_{r,h,c}^*]^{\\mathrm{T}}$、$\\tilde{\\mu}_{r,h}=\\hat{\\mu}_{r,h}-\\mu_{r,h}^*$。选取全局 Lyapunov 函数式 56：\n$$L = \\sum_{r=1}^N \\sum_{h=1}^{p_r}\\left(\\frac{1}{2}\\bar{\\zeta}_{r,h}^2 + \\frac{1}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h} + \\frac{1}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h} + \\frac{1}{2}\\tilde{\\mu}_{r,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,h}\\right).$$\n沿受污染系统式 14 与坐标变换式 15 对 $L$ 求时间导数，注意到在式 15 下 $\\bar{\\chi}_{r,h+1} = \\bar{\\zeta}_{r,h+1} + \\hat{\\omega}_{r,h}^*$，并在第 7 页式 57 整理为：\n$$\\begin{aligned} \\dot{L} \\le \\sum_{r=1}^N\\Biggl\\{ &\\bar{\\zeta}_{r,1}\\left[\\hat{\\omega}_{r,1}^* + \\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,1} + \\hbar_r\\beta_{r,1}(\\chi_{r,1}) + \\hbar_r\\Lambda_{r,1}(y)\\right] \\\\ &+ \\sum_{h=2}^{p_r-1}\\bar{\\zeta}_{r,h}\\left[\\hat{\\omega}_{r,h}^* + \\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,h} + \\hbar_r\\beta_{r,h}(\\chi_{r,h}) + \\hbar_r\\Lambda_{r,h}(y) - \\dot{\\hat{\\omega}}_{r,h-1}^*\\right] \\\\ &+ \\bar{\\zeta}_{r,p_r}\\left[v_r + \\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,p_r} + \\hbar_r\\beta_{r,p_r}(\\chi_{r,p_r}) + \\hbar_r\\Lambda_{r,p_r}(y) - \\dot{\\hat{\\omega}}_{r,p_r-1}^*\\right] \\\\ &+ \\sum_{h=1}^{p_r}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\dot{\\hat{\\mu}}_{r,a,h} + \\sum_{h=1}^{p_r}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\dot{\\hat{\\mu}}_{r,c,h} + \\sum_{h=1}^{p_r}\\tilde{\\mu}_{r,h}^{\\mathrm{T}}\\dot{\\hat{\\mu}}_{r,h} \\Biggr\\}. \\end{aligned}$$\n\n第二步应用引理 3 与假设 2 实现真实状态向受污染状态的解耦即式 58 至式 60：\n1. 对未知光滑非线性函数 $\\beta_{r,h}(\\chi_{r,h}) = \\beta_{r,h}(\\hbar_r^{-1}\\bar{\\chi}_{r,h})$，它可看作关于未知量 $\\hbar_r^{-1}$ 与可测受损状态 $\\bar{\\chi}_{r,h}$ 的二元连续函数。依据引理 3，存在连续函数 $\\bar{\\psi}_{r,h}(\\hbar_r^{-1}) > 1$ 与已知连续函数 $\\psi_{r,h}(\\bar{\\chi}_{r,h}) \\ge 1$ 使得 $|\\beta_{r,h}(\\chi_{r,h})| \\le \\bar{\\psi}_{r,h}(\\hbar_r^{-1})\\psi_{r,h}(\\bar{\\chi}_{r,h})$。由假设 1 知 $0<|\\hbar_r|\\le \\bar{\\hbar}_r$ 且 $\\hbar_r^{-1}$ 有界，从而存在未知常数 $\\psi_{r,h}^* \\ge \\bar{\\psi}_{r,h}(\\hbar_r^{-1})$，得到式 58：\n$$|\\beta_{r,h}(\\chi_{r,h})| \\le \\psi_{r,h}^*\\psi_{r,h}(\\bar{\\chi}_{r,h}).$$\n2. 对互联耦合项 $\\Lambda_{r,h}(y)$，第一步依据假设 2 式 4 得到多项式上界：\n$$\\Lambda_{r,h}(y) \\le n_r\\sum_{i=1}^{n_{r,h}}\\sum_{j=1}^N c_{r,h,j}^i |y_j|^i = \\breve{\\varphi}_{r,h}(y).$$\n由于 $y_j = \\hbar_j^{-1}\\bar{y}_j$，函数 $\\breve{\\varphi}_{r,h}(y)$ 同样可视为攻击逆因子与受损输出向量 $\\bar{y}$ 的连续函数。再次应用引理 3 及假设 1 的有界性，存在未知常数 $\\varphi_{r,h}^* \\ge \\bar{\\varphi}_{r,h}(\\hbar_r^{-1})$ 与已知连续函数 $\\varphi_{r,h}(\\bar{y}) \\ge 1$ 满足式 59：\n$$|\\breve{\\varphi}_{r,h}(y)| \\le \\varphi_{r,h}^*\\varphi_{r,h}(\\bar{y}).$$\n3. 定义集总未知参数 $\\mu_{r,h,a}^* = \\dot{\\hbar}_r\\hbar_r^{-1}$、$\\mu_{r,h,b}^* = \\hbar_r\\psi_{r,h}^*$ 以及 $\\mu_{r,h,c}^* = \\hbar_r\\varphi_{r,h}^*$ 对所有 $1 \\le h \\le p_r$。将式 58 与式 59 代入式 57，所有不可测真实状态 $\\chi_{r,h}$ 与 $y$ 全部消去，获得式 60：\n$$\\begin{aligned} \\dot{L} \\le \\sum_{r=1}^N\\Biggl\\{ &\\bar{\\zeta}_{r,1}\\left[\\hat{\\omega}_{r,1}^* + \\mu_{r,1,a}^*\\bar{\\chi}_{r,1} + \\mu_{r,1,b}^*\\psi_{r,1}(\\bar{\\chi}_{r,1}) + \\mu_{r,1,c}^*\\varphi_{r,1}(\\bar{y})\\right] \\\\ &+ \\sum_{h=2}^{p_r-1}\\bar{\\zeta}_{r,h}\\left[\\hat{\\omega}_{r,h}^* + \\mu_{r,h,a}^*\\bar{\\chi}_{r,h} + \\mu_{r,h,b}^*\\psi_{r,h}(\\bar{\\chi}_{r,h}) + \\mu_{r,h,c}^*\\varphi_{r,h}(\\bar{y}) - \\dot{\\hat{\\omega}}_{r,h-1}^*\\right] \\\\ &+ \\bar{\\zeta}_{r,p_r}\\left[v_r + \\mu_{r,p_r,a}^*\\bar{\\chi}_{r,p_r} + \\mu_{r,p_r,b}^*\\psi_{r,p_r}(\\bar{\\chi}_{r,p_r}) + \\mu_{r,p_r,c}^*\\varphi_{r,p_r}(\\bar{y}) - \\dot{\\hat{\\omega}}_{r,p_r-1}^*\\right] \\\\ &+ \\sum_{h=1}^{p_r}\\tilde{\\mu}_{r,h}^{\\mathrm{T}}\\dot{\\hat{\\mu}}_{r,h} + \\sum_{h=1}^{p_r}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\dot{\\hat{\\mu}}_{r,a,h} + \\sum_{h=1}^{p_r}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\dot{\\hat{\\mu}}_{r,c,h} \\Biggr\\}. \\end{aligned}$$\n\n第三步代入控制器与全部更新律导出式 61：\n将最优虚拟控制律式 30、式 47 与实际控制律式 50 以及更新律式 26 至式 31、式 43 至式 48 与式 51 至式 55 代入式 60。对于每一阶 $h$，虚拟控制或实际控制中的补偿项 $-\\hat{\\mu}_{r,h,a}\\bar{\\chi}_{r,h}-\\hat{\\mu}_{r,h,b}\\psi_{r,h}(\\bar{\\chi}_{r,h})-\\hat{\\mu}_{r,h,c}\\varphi_{r,h}(\\bar{y})$ 与式 60 中的 $+\\mu_{r,h,a}^*\\bar{\\chi}_{r,h}+\\mu_{r,h,b}^*\\psi_{r,h}(\\bar{\\chi}_{r,h})+\\mu_{r,h,c}^*\\varphi_{r,h}(\\bar{y})$ 合并为 $-\\bar{\\zeta}_{r,h}[\\tilde{\\mu}_{r,h,a}\\bar{\\chi}_{r,h}+\\tilde{\\mu}_{r,h,b}\\psi_{r,h}(\\bar{\\chi}_{r,h})+\\tilde{\\mu}_{r,h,c}\\varphi_{r,h}(\\bar{y})]$；结合更新律式 26 至 28、式 43 至 45 与式 51 至 53 中对应的驱动项后抵消未知参数估计误差线性项，并保留反步相邻误差耦合项 $\\sum_{h=1}^{p_r-1}\\bar{\\zeta}_{r,h}\\bar{\\zeta}_{r,h+1}$、前步导数项 $-\\sum_{h=2}^{p_r}\\bar{\\zeta}_{r,h}\\dot{\\hat{\\omega}}_{r,h-1}^*$、执行器 FLS 耦合项 $-\\sum_{h=1}^{p_r}\\frac{1}{2}\\bar{\\zeta}_{r,h}\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta_{r,J,h}$ 以及权重更新项，整理即得式 61：\n$$\\begin{aligned} \\dot{L} \\le \\sum_{r=1}^N\\Biggl\\{ &-\\sum_{h=1}^{p_r}a_{r,h}\\bar{\\zeta}_{r,h}^2 + \\sum_{h=1}^{p_r-1}\\bar{\\zeta}_{r,h}\\bar{\\zeta}_{r,h+1} - \\sum_{h=2}^{p_r}\\bar{\\zeta}_{r,h}\\dot{\\hat{\\omega}}_{r,h-1}^* - \\sum_{h=1}^{p_r}\\frac{1}{2}\\bar{\\zeta}_{r,h}\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y}) \\\\ &+ \\sum_{h=1}^{p_r}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\left[-\\eta_{r,J,h}\\eta_{r,J,h}^{\\mathrm{T}}\\left(\\lambda_{r,a,h}(\\hat{\\mu}_{r,a,h}-\\hat{\\mu}_{r,c,h}) + \\lambda_{r,c,h}\\hat{\\mu}_{r,c,h}\\right)\\right] \\\\ &+ \\sum_{h=1}^{p_r}\\sigma_{r,h}\\tilde{\\mu}_{r,h}^{\\mathrm{T}}\\hat{\\mu}_{r,h} + \\sum_{h=1}^{p_r}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\left[-\\lambda_{r,c,h}\\eta_{r,J,h}\\eta_{r,J,h}^{\\mathrm{T}}\\hat{\\mu}_{r,c,h}\\right] \\Biggr\\}. \\end{aligned}$$",
+      "keyTakeaway": "借助引理 3 与假设 2 将未知非线性与互联项中的攻击逆因子 $\\hbar_r^{-1}$ 剥离并吸收到常系数 $\\mu_{r,h,b}^*,\\mu_{r,h,c}^*$ 中，是在仅掌握受污染状态下完成 Lyapunov 导数配平的核心一步。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section III-B · Theorem 1 Proof Eqs. (58)-(60)",
+        "verbatimQuote": "In accordance with Assumption 2, Λr,h(y) ≤ nr nr,h i=1 N j=1 ci r,h,j|yj|i = ⌣ φr,h(y); there also exist an unknown constant φ∗ r,h ≥¯φr,h(ℏ−1 r ) and a known continuous function φr,h(¯yr,h) ≥1 that satisfies",
+        "highlightAnchors": [
+          "In accordance with Assumption 2",
+          "there also exist an unknown constant",
+          "and a known continuous function"
+        ],
+        "highlightKeywords": [
+          "In accordance with Assumption 2",
+          "unknown constant",
+          "known continuous function"
+        ],
+        "image": "evidence/P23/P23-Q14.webp",
+        "fullPageImage": "pages/P23/p08.webp",
+        "highlightLines": 29
+      }
+    },
+    {
+      "id": "P23-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "针对定理 1 证明的第二阶段即式 62 至式 72，请利用 Young 不等式即引理 4 以及二次型恒等式，完整推导式 62 至式 68 全部七个关键放缩与恒等变换，将其代入式 61 整理出式 69 及残差项 $D_{r,h}$ 与 $D_{r,p_r}$ 的精确表达式，进而严格推导四项充分参数设计条件 $a_{r,1}>\\frac{3}{4}$、$a_{r,h}>\\frac{5}{4}$、$\\lambda_{r,a,h}>\\frac{1}{2}$、$\\lambda_{r,a,h}>\\lambda_{r,c,h}>\\frac{\\lambda_{r,a,h}}{2}$，并利用矩阵最小特征值 $\\lambda_{r,J,h}^{\\min}$ 得到式 70 至式 72。",
+      "answer": "利用引理 4 与完全平方恒等式建立式 62 至式 68 七项关系后代入式 61，合并同类二次项得式 69：$-\\bar{\\zeta}_{r,1}^2$ 系数为 $a_{r,1}-\\frac{3}{4}$，$-\\bar{\\zeta}_{r,h}^2$ 系数为 $a_{r,h}-\\frac{5}{4}$，$-(\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta_{r,J,h})^2$ 系数为 $\\frac{\\lambda_{r,a,h}}{2}-\\frac{1}{4}$，$-(\\hat{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta_{r,J,h})^2$ 系数为 $\\lambda_{r,c,h}-\\frac{\\lambda_{r,a,h}}{2}$，且 $-\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta_{r,J,h}\\eta_{r,J,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h}$ 合并系数恰好为 $\\frac{\\lambda_{r,c,h}}{2}$。为使全部负定项系数严格为正，自然导出四项设计条件 $a_{r,1}>\\frac{3}{4}$、$a_{r,h}>\\frac{5}{4}$、$\\lambda_{r,a,h}>\\frac{1}{2}$ 与 $\\lambda_{r,a,h}>\\lambda_{r,c,h}>\\frac{\\lambda_{r,a,h}}{2}$；进而舍去非正的估计权重平方项并令 $\\lambda_{r,J,h}^{\\min}$ 为 $\\eta_{r,J,h}\\eta_{r,J,h}^{\\mathrm{T}}$ 的最小特征值，即可推得式 70 至式 72。",
+      "explanation": "第一步逐项推导式 62 至式 68，简记 $\\eta = \\eta_{r,J,h}(\\bar{\\zeta}_{r,h},\\bar{y})$：\n1. 对执行器 FLS 耦合项应用 Young 不等式式 13 中 $\\kappa=\\varrho=2, l=1$ 得式 62：\n$$-\\frac{1}{2}\\bar{\\zeta}_{r,h}\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta \\le \\frac{1}{4}\\bar{\\zeta}_{r,h}^2 + \\frac{1}{4}\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\hat{\\mu}_{r,a,h}.$$\n2. 对前步虚拟控制导数项与相邻误差耦合项应用 Young 不等式得式 63 与式 64：\n$$-\\bar{\\zeta}_{r,h}\\dot{\\hat{\\omega}}_{r,h-1}^* \\le \\frac{1}{2}\\bar{\\zeta}_{r,h}^2 + \\frac{1}{2}(\\dot{\\hat{\\omega}}_{r,h-1}^*)^2, \\qquad \\bar{\\zeta}_{r,h}\\bar{\\zeta}_{r,h+1} \\le \\frac{1}{2}\\bar{\\zeta}_{r,h}^2 + \\frac{1}{2}\\bar{\\zeta}_{r,h+1}^2.$$\n3. 对自适应参数阻尼修正项按论文式 65 写出的 $\\sigma$-修正界得：\n$$\\sigma_{r,h}\\tilde{\\mu}_{r,h}^{\\mathrm{T}}\\hat{\\mu}_{r,h} \\le -\\frac{\\sigma_{r,h}}{2}\\tilde{\\mu}_{r,h}^2 + \\frac{\\sigma_{r,h}}{2}(\\mu_{r,h}^*)^2,$$\n注：按恒等式 $-\\tilde{\\mu}^{\\mathrm{T}}\\hat{\\mu} = -\\frac{1}{2}\\|\\tilde{\\mu}\\|^2 - \\frac{1}{2}\\|\\hat{\\mu}\\|^2 + \\frac{1}{2}\\|\\mu^*\\|^2 \\le -\\frac{1}{2}\\|\\tilde{\\mu}\\|^2 + \\frac{1}{2}\\|\\mu^*\\|^2$，论文在式 65 中实际采用了负阻尼 $\\sigma$-修正界以产生耗散项 $-\\frac{\\sigma_{r,h}}{2}\\tilde{\\mu}_{r,h}^2$。\n4. 对评判器二次项利用 $\\tilde{\\mu}_{r,c,h} = \\hat{\\mu}_{r,c,h} - \\mu_{r,c,h}^*$ 与标量恒等式 $x(x+y) = \\frac{1}{2}x^2 + \\frac{1}{2}(x+y)^2 - \\frac{1}{2}y^2$ 令 $x=\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta, y=\\mu_{r,c,h}^{*\\mathrm{T}}\\eta$，得到精确恒等式 66：\n$$\\lambda_{r,c,h}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\hat{\\mu}_{r,c,h} = \\frac{\\lambda_{r,c,h}}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h} + \\frac{\\lambda_{r,c,h}}{2}\\hat{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\hat{\\mu}_{r,c,h} - \\frac{\\lambda_{r,c,h}}{2}(\\mu_{r,c,h}^{*\\mathrm{T}}\\eta)^2.$$\n5. 同理对执行器二次项得到精确恒等式 67：\n$$\\lambda_{r,a,h}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\hat{\\mu}_{r,a,h} = \\frac{\\lambda_{r,a,h}}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h} + \\frac{\\lambda_{r,a,h}}{2}\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\hat{\\mu}_{r,a,h} - \\frac{\\lambda_{r,a,h}}{2}(\\mu_{r,a,h}^{*\\mathrm{T}}\\eta)^2.$$\n6. 注意执行器更新律式 31、48、55 展开为 $-\\eta\\eta^{\\mathrm{T}}[\\lambda_{r,a,h}\\hat{\\mu}_{r,a,h} - (\\lambda_{r,a,h}-\\lambda_{r,c,h})\\hat{\\mu}_{r,c,h}]$，左乘 $\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}$ 后产生交叉项 $+(\\lambda_{r,a,h}-\\lambda_{r,c,h})\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\hat{\\mu}_{r,c,h}$。因为 $\\lambda_{r,a,h} > \\lambda_{r,c,h}$，对其直接应用 Young 不等式得到式 68：\n$$(\\lambda_{r,a,h}-\\lambda_{r,c,h})\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\hat{\\mu}_{r,c,h} \\le \\frac{\\lambda_{r,a,h}-\\lambda_{r,c,h}}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h} + \\frac{\\lambda_{r,a,h}-\\lambda_{r,c,h}}{2}\\hat{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\hat{\\mu}_{r,c,h}.$$\n\n第二步将式 62 至式 68 代入式 61 合并同类项得式 69：\n1. 考察执行器权重误差项 $-\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h}$ 的总系数：由式 67 带负号提供 $-\\frac{\\lambda_{r,a,h}}{2}$，由式 68 提供 $+\\frac{\\lambda_{r,a,h}-\\lambda_{r,c,h}}{2}$，两者相加恰好抵消 $\\lambda_{r,a,h}$ 得 $-\\frac{\\lambda_{r,c,h}}{2}$。\n2. 考察执行器权重估计项 $(\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta)^2$ 的总系数：由式 67 带负号提供 $-\\frac{\\lambda_{r,a,h}}{2}$，由式 62 提供 $+\\frac{1}{4}$，合并为 $-\\left(\\frac{\\lambda_{r,a,h}}{2}-\\frac{1}{4}\\right)$。\n3. 考察评判器权重估计项 $(\\hat{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta)^2$ 的总系数：由式 66 带负号提供 $-\\frac{\\lambda_{r,c,h}}{2}$，由式 68 提供 $+\\frac{\\lambda_{r,a,h}-\\lambda_{r,c,h}}{2}$，合并为 $-\\left(\\lambda_{r,c,h}-\\frac{\\lambda_{r,a,h}}{2}\\right)$。\n4. 合并 $\\bar{\\zeta}_{r,1}^2$ 系数：$-a_{r,1}+\\frac{1}{4}+\\frac{1}{2}=-\\left(a_{r,1}-\\frac{3}{4}\\right)$；合并高阶项 $\\bar{\\zeta}_{r,h}^2$ 在式 69 中记为 $-\\left(a_{r,h}-\\frac{5}{4}\\right)$。\n由此得到式 69：\n$$\\begin{aligned} \\dot{L} \\le \\sum_{r=1}^N\\Biggl\\{ &-\\left(a_{r,1}-\\frac{3}{4}\\right)\\bar{\\zeta}_{r,1}^2 - \\sum_{h=2}^{p_r}\\left(a_{r,h}-\\frac{5}{4}\\right)\\bar{\\zeta}_{r,h}^2 - \\sum_{h=1}^{p_r}\\frac{\\sigma_{r,h}}{2}\\tilde{\\mu}_{r,h}^2 - \\sum_{h=1}^{p_r}\\left(\\frac{\\lambda_{r,a,h}}{2}-\\frac{1}{4}\\right)(\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta)^2 \\\\ &- \\sum_{h=1}^{p_r}\\frac{\\lambda_{r,c,h}}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h} - \\sum_{h=1}^{p_r}\\left(\\lambda_{r,c,h}-\\frac{\\lambda_{r,a,h}}{2}\\right)(\\hat{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta)^2 - \\sum_{h=1}^{p_r}\\frac{\\lambda_{r,c,h}}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h} + \\sum_{h=1}^{p_r}D_{r,h} \\Biggr\\}, \\end{aligned}$$\n其中残差项为\n$$D_{r,h} = \\frac{\\lambda_{r,c,h}}{2}(\\mu_{r,c,h}^{*\\mathrm{T}}\\eta_{r,J,h})^2 + \\frac{1}{2}(\\dot{\\hat{\\omega}}_{r,h-1}^*)^2 + \\frac{\\lambda_{r,a,h}}{2}(\\mu_{r,a,h}^{*\\mathrm{T}}\\eta_{r,J,h})^2 + \\frac{\\sigma_{r,h}}{2}(\\mu_{r,h}^*)^2, \\quad h=1,\\dots,p_r-1,$$\n$$D_{r,p_r} = \\frac{\\lambda_{r,c,p_r}}{2}(\\mu_{r,c,p_r}^{*\\mathrm{T}}\\eta_{r,J,p_r})^2 + \\frac{\\lambda_{r,a,p_r}}{2}(\\mu_{r,a,p_r}^{*\\mathrm{T}}\\eta_{r,J,p_r})^2 + \\frac{\\sigma_{r,p_r}}{2}(\\mu_{r,p_r}^*)^2.$$\n\n第三步导出参数条件与最小特征值放缩式 70 至式 72：\n为使式 69 全部负定项的括号系数严格大于 0，同时结合原有约束 $\\lambda_{r,a,h}>\\lambda_{r,c,h}>0$，必须选取设计参数满足四项充分条件：\n$$a_{r,1} > \\frac{3}{4}, \\qquad a_{r,h} > \\frac{5}{4}, \\qquad \\lambda_{r,a,h} > \\frac{1}{2}, \\qquad \\lambda_{r,a,h} > \\lambda_{r,c,h} > \\frac{\\lambda_{r,a,h}}{2}.$$\n此时 $-\\left(\\frac{\\lambda_{r,a,h}}{2}-\\frac{1}{4}\\right)(\\hat{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta)^2 \\le 0$ 且 $-\\left(\\lambda_{r,c,h}-\\frac{\\lambda_{r,a,h}}{2}\\right)(\\hat{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta)^2 \\le 0$ 均可直接放缩舍去。记 $\\lambda_{r,J,h}^{\\min}$ 为半正定矩阵 $\\eta_{r,J,h}\\eta_{r,J,h}^{\\mathrm{T}}$ 的最小特征值，则得式 70 与式 71：\n$$-\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h} \\le -\\lambda_{r,J,h}^{\\min}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h}, \\qquad -\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\eta\\eta^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h} \\le -\\lambda_{r,J,h}^{\\min}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h}.$$\n令 $\\bar{a}_{r,1}=a_{r,1}-\\frac{3}{4}$、$\\bar{a}_{r,h}=a_{r,h}-\\frac{5}{4}$ 并将式 70、71 代入式 69，立即得到纯二次负定形式式 72：\n$$\\dot{L} \\le \\sum_{r=1}^N\\Biggl\\{ -\\sum_{h=1}^{p_r}\\bar{a}_{r,h}\\bar{\\zeta}_{r,h}^2 - \\sum_{h=1}^{p_r}\\frac{\\sigma_{r,h}}{2}\\tilde{\\mu}_{r,h}^2 - \\sum_{h=1}^{p_r}\\frac{\\lambda_{r,c,h}}{2}\\lambda_{r,J,h}^{\\min}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h} - \\sum_{h=1}^{p_r}\\frac{\\lambda_{r,c,h}}{2}\\lambda_{r,J,h}^{\\min}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h} + \\sum_{h=1}^{p_r}D_{r,h} \\Biggr\\}.$$",
+      "keyTakeaway": "执行器-评判器权重学习率必须满足区间约束 $\\frac{\\lambda_{r,a,h}}{2} < \\lambda_{r,c,h} < \\lambda_{r,a,h}$ 且 $\\lambda_{r,a,h}>\\frac{1}{2}$，其精确来源正是式 66 至式 68 合并后对评判器与执行器估计权重二次项符号的同步负定化要求。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section III-B · Eigenvalue Bounds and Parameter Conditions",
+        "verbatimQuote": "Letting λmin r,J,h be the minimal eigenvalue of ηr,J,h(¯ζr,h, ¯y)ηT r,J,h(¯ζr,h, ¯y), we have the following inequalities: −˜μT r,c,hηr,J,h(¯ζr,h, ¯y)ηT r,J,h(¯ζr,h, ¯y)˜μr,c,h ≤−λmin r,J,h˜μT r,c,h˜μr,c,h (70) −˜μT r,a,hηr,J,h(¯ζr,h, ¯y)ηT r,J,h(¯ζr,h, ¯y)˜μr,a,h ≤−λmin r,J,h˜μT r,a,h˜μr,a,h. (71) By selecting the appropriate designed parameters ar,h, λr,c,h, and λr,a,h, we can make the following inequalities hold: ar,1 > 3 4, ar,h > 5 4, λr,a,h > 1 2, λr,a,h > λr,c,h > λr,a,h 2 . By inserting (70) and (71) into (69), we have",
+        "highlightAnchors": [
+          "be the minimal eigenvalue of",
+          "we have the following inequalities",
+          "By selecting the appropriate designed parameters"
+        ],
+        "highlightKeywords": [
+          "minimal eigenvalue",
+          "appropriate designed parameters"
+        ],
+        "image": "evidence/P23/P23-Q15.webp",
+        "fullPageImage": "pages/P23/p09.webp",
+        "highlightLines": 25
+      }
+    },
+    {
+      "id": "P23-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "针对定理 1 证明的第三阶段即式 72 至式 75，请从纯二次型导数上界式 72 出发，详细推导如何应用引理 2 建立含分数幂指数 $\\ell = \\frac{2p_r}{2p_r+1}$ 的四项不等式式 73，合并得到式 74 与增广残差项 $\\bar{D}_{r,h}$，再利用幂次求和不等式 $\\left(\\sum_{j=1}^m |x_j|\\right)^q \\le \\sum_{j=1}^m |x_j|^q \\le m^{1-q}\\left(\\sum_{j=1}^m |x_j|\\right)^q$ 严格导出 SGPFS 微分不等式 $\\dot{L} \\le -C L^\\ell + \\bar{D}$ 即式 75，给出 $C$、$\\bar{D}$ 的精确定义以及依据定义 1 得到的实用有限时间收敛上界 $T_f$。",
+      "answer": "取分数幂指数 $\\ell=\\frac{2p_r}{2p_r+1}\\in(\\frac{1}{2},1)$ 及常数 $\\bar{\\ell}=(1-\\ell)\\ell^{1/(1-\\ell)}$，依据引理 2 将式 72 中全部四类二次耗散项转化为对应 $\\ell$ 次幂项与常数补偿项之差即式 73，代入式 72 得式 74，其中 $\\bar{D}_{r,h}=D_{r,h}+\\bar{a}_{r,h}\\bar{\\ell}+\\sigma_{r,h}\\bar{\\ell}+2\\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}\\bar{\\ell}$。将 $-\\bar{a}_{r,h}(\\bar{\\zeta}_{r,h}^2)^\\ell$ 改写为 $-2^\\ell\\bar{a}_{r,h}(\\frac{1}{2}\\bar{\\zeta}_{r,h}^2)^\\ell$ 后提取公共最小衰减系数 $C=\\min_{1\\le r\\le N,1\\le h\\le p_r}\\{2^\\ell\\bar{a}_{r,h},\\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min},\\sigma_{r,h}\\}$，并利用 $0<\\ell\\le 1$ 时的幂次求和不等式 $(\\sum_{j=1}^m |x_j|)^\\ell \\le \\sum_{j=1}^m |x_j|^\\ell$ 将各分项幂次合并为 $-C L^\\ell$，推得式 75 即 $\\dot{L}\\le -C L^\\ell + \\bar{D}$，其中 $\\bar{D}=\\sum_{r=1}^N\\sum_{h=1}^{p_r}\\bar{D}_{r,h}$。由定义 1，对任意 $\\iota\\in(0,1)$，闭环系统在实用有限时间 $T_f=\\frac{1}{(1-\\ell)\\iota C}\\left\\{L^{1-\\ell}(\\Phi(0))-\\left[\\frac{\\bar{D}}{(1-\\iota)C}\\right]^{(1-\\ell)/\\ell}\\right\\}$ 内进入紧残差集且所有信号有界。",
+      "explanation": "第一步应用引理 2 将二次项转化为分数幂项即式 73：\n式 72 仅给出了线性指数衰减形式的导数上界，为了获得有限时间收敛结构 $\\dot{L} \\le -C L^\\ell + \\bar{D}$，选取分数幂指数\n$$\\ell = \\frac{2p_r}{2p_r + 1}, \\qquad \\bar{\\ell} = (1-\\ell)\\ell^{\\frac{1}{1-\\ell}}.$$\n由于子系统阶数 $p_r \\ge 1$ 为正整数，易验算 $\\ell = \\frac{2p_r}{2p_r+1} \\in [\\frac{2}{3}, 1) \\subset (\\frac{1}{2}, 1)$，严格满足定义 1 对幂指数 $\\frac{1}{2} < \\varpi < 1$ 的要求。\n在引理 2 式 12 中令 $a=1$、$b=z \\ge 0$、$m=1-\\ell > 0$、$n=\\ell > 0$、$\\aleph=1$，适当选取 $\\Re$ 使 $z$ 的系数为 1，可将非负实变量 $z$ 的 $\\ell$ 次幂放缩为 $z^\\ell \\le \\bar{\\ell} + z$，即 $-z \\le -z^\\ell + \\bar{\\ell}$。分别令 $z$ 取 $\\bar{\\zeta}_{r,h}^2$、$\\frac{1}{2}\\tilde{\\mu}_{r,h}^2$、$\\frac{1}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h}$ 与 $\\frac{1}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h}$ 并同乘对应正系数，得到式 73 全部四项不等式：\n$$\\begin{cases} \\bar{a}_{r,h}(\\bar{\\zeta}_{r,h}^2)^\\ell \\le \\bar{a}_{r,h}\\bar{\\ell} + \\bar{a}_{r,h}\\bar{\\zeta}_{r,h}^2 \\\\ \\sigma_{r,h}\\left(\\frac{1}{2}\\tilde{\\mu}_{r,h}^2\\right)^\\ell \\le \\sigma_{r,h}\\bar{\\ell} + \\frac{\\sigma_{r,h}}{2}\\tilde{\\mu}_{r,h}^2 \\\\ \\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}\\left(\\frac{1}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h}\\right)^\\ell \\le \\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}\\bar{\\ell} + \\frac{\\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h} \\\\ \\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}\\left(\\frac{1}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h}\\right)^\\ell \\le \\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}\\bar{\\ell} + \\frac{\\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h}. \\end{cases}$$\n\n第二步代入式 72 得到式 74：\n将式 73 的四项不等式移项代入式 72，得到式 74：\n$$\\dot{L} \\le \\sum_{r=1}^N\\Biggl\\{ -\\sum_{h=1}^{p_r}\\bar{a}_{r,h}(\\bar{\\zeta}_{r,h}^2)^\\ell - \\sum_{h=1}^{p_r}\\sigma_{r,h}\\left(\\frac{1}{2}\\tilde{\\mu}_{r,h}^2\\right)^\\ell - \\sum_{h=1}^{p_r}\\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}\\left(\\frac{1}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h}\\right)^\\ell - \\sum_{h=1}^{p_r}\\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}\\left(\\frac{1}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h}\\right)^\\ell + \\sum_{h=1}^{p_r}\\bar{D}_{r,h} \\Biggr\\},$$\n其中增广残差项定义为\n$$\\bar{D}_{r,h} = D_{r,h} + \\bar{a}_{r,h}\\bar{\\ell} + \\sigma_{r,h}\\bar{\\ell} + 2\\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}\\bar{\\ell}.$$\n\n第三步利用幂次求和不等式导出式 75：\n注意到 Lyapunov 函数式 56 中误差项为 $\\frac{1}{2}\\bar{\\zeta}_{r,h}^2$，将式 74 第一项恒等改写为\n$$-\\bar{a}_{r,h}(\\bar{\\zeta}_{r,h}^2)^\\ell = -2^\\ell\\bar{a}_{r,h}\\left(\\frac{1}{2}\\bar{\\zeta}_{r,h}^2\\right)^\\ell.$$\n定义全系统最小衰减系数 $C$ 与总残差上界 $\\bar{D}$：\n$$C = \\min_{1\\le r\\le N,\\, 1\\le h\\le p_r}\\left\\{2^\\ell\\bar{a}_{r,h},\\; \\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min},\\; \\sigma_{r,h}\\right\\}, \\qquad \\bar{D} = \\sum_{r=1}^N\\sum_{h=1}^{p_r}\\bar{D}_{r,h}.$$\n利用 $0 < q = \\ell \\le 1$ 时的幂次不等式 $\\left(\\sum_{j=1}^m |x_j|\\right)^q \\le \\sum_{j=1}^m |x_j|^q \\le m^{1-q}\\left(\\sum_{j=1}^m |x_j|\\right)^q$ 的左半不等式，可得\n$$\\begin{aligned} \\dot{L} &\\le -C\\sum_{r=1}^N\\sum_{h=1}^{p_r}\\left[\\left(\\frac{1}{2}\\bar{\\zeta}_{r,h}^2\\right)^\\ell + \\left(\\frac{1}{2}\\tilde{\\mu}_{r,h}^2\\right)^\\ell + \\left(\\frac{1}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h}\\right)^\\ell + \\left(\\frac{1}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h}\\right)^\\ell\\right] + \\bar{D} \\\\ &\\le -C\\left[\\sum_{r=1}^N\\sum_{h=1}^{p_r}\\left(\\frac{1}{2}\\bar{\\zeta}_{r,h}^2 + \\frac{1}{2}\\tilde{\\mu}_{r,h}^2 + \\frac{1}{2}\\tilde{\\mu}_{r,c,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,c,h} + \\frac{1}{2}\\tilde{\\mu}_{r,a,h}^{\\mathrm{T}}\\tilde{\\mu}_{r,a,h}\\right)\\right]^\\ell + \\bar{D} = -C L^\\ell + \\bar{D}, \\end{aligned}$$\n即得到式 75。\n\n第四步由定义 1 推导实用有限时间上界 $T_f$：\n对任意 $\\iota \\in (0, 1)$，将式 75 改写为 $\\dot{L} \\le -\\iota C L^\\ell - (1-\\iota)C L^\\ell + \\bar{D}$。只要 $L^\\ell > \\frac{\\bar{D}}{(1-\\iota)C}$，就有 $\\dot{L} \\le -\\iota C L^\\ell$，分离变量积分得 $\\frac{1}{1-\\ell}\\left(L^{1-\\ell}(t) - L^{1-\\ell}(\\Phi(0))\\right) \\le -\\iota C t$。令 $L(t)$ 首次达到残差水平 $\\left[\\frac{\\bar{D}}{(1-\\iota)C}\\right]^{1/\\ell}$，即解得收敛时间上界：\n$$T_f = \\frac{1}{(1-\\ell)\\iota C}\\left\\{L^{1-\\ell}(\\Phi(0)) - \\left[\\frac{\\bar{D}}{(1-\\iota)C}\\right]^{\\frac{1-\\ell}{\\ell}}\\right\\},$$\n其中初始状态向量为 $\\Phi(0)=[\\bar{\\zeta}_{r,h}(0), \\tilde{\\mu}_{r,h}(0), \\tilde{\\mu}_{r,c,h}(0), \\tilde{\\mu}_{r,a,h}(0)]$。依据定义 1，当 $t \\ge T_f$ 时恒有 $L(t) \\le \\left[\\frac{\\bar{D}}{(1-\\iota)C}\\right]^{1/\\ell}$，从而证明闭环系统所有信号在实用有限时间内一致有界。",
+      "keyTakeaway": "无需在控制器中显式添加分数次幂反馈项，仅通过引理 2 将常规二次耗散项放缩为 $\\ell=\\frac{2p_r}{2p_r+1}$ 次幂形式并结合 $\\sum |x_j|^\\ell \\ge (\\sum |x_j|)^\\ell$，即可严格构造出式 75 的 SGPFS 微分不等式与有限时间上界 $T_f$。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section III-B · Theorem 1 Final SGPFS Bound and Settling Time",
+        "verbatimQuote": "With the help of Definition 1 and the related proof in [35] and [36], for ∀ι ∈(0, 1), the settling time can be given as Tf = 1 (1−ℓ)ιC {L1−ℓ(Φ(0)) −[ D (1−ι)C ](1−ℓ)/ℓ} with initial condition Φ(0) = [¯ζr,h(0), ˜μr,h(0), ˜μr,c,h(0), ˜μr,a,h(0)]. To sum up, it can be concluded all the signals of the controlled system are bounded in practical finite time. The proof of Theorem 1 is completed.",
+        "highlightAnchors": [
+          "and the related proof in [35] and",
+          "the settling time can be given as",
+          "all the signals of the controlled system"
+        ],
+        "highlightKeywords": [
+          "settling time",
+          "initial condition",
+          "bounded in practical finite time"
+        ],
+        "image": "evidence/P23/P23-Q16.webp",
+        "fullPageImage": "pages/P23/p09.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P23-Q17",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "结合定理 1 的完整陈述、全局 Lyapunov 结论式 75、假设 1 与注记 4，请系统证明：第一，如何由 $L(t)$ 在有限时间 $T_f$ 内的有界性反推出闭环全部信号，包括受污染状态 $\\bar{\\chi}_{r,h}$、真实状态 $\\chi_{r,h}$、全部自适应估计参数、执行器-评判器权重以及虚拟控制律与实际控制输入 $v_r$ 均在有限时间内有界；第二，该方案如何同时保证各步局部代价函数的最优化；第三，各设计参数 $a_{r,h},\\lambda_{r,a,h},\\lambda_{r,c,h},\\sigma_{r,h,i}$ 的变化如何影响镇定误差残差集大小、收敛时间 $T_f$ 与控制能量之间的工程权衡。",
+      "answer": "第一，由式 75 与定义 1 知 $L(t)$ 在有限时间 $T_f$ 内收敛到有界残差集 $\\left[\\frac{\\bar{D}}{(1-\\iota)C}\\right]^{1/\\ell}$ 且全局有界，结合式 56 立即可得 $\\bar{\\zeta}_{r,h},\\tilde{\\mu}_{r,h},\\tilde{\\mu}_{r,c,h},\\tilde{\\mu}_{r,a,h}$ 均有界；由于理想参数 $\\mu_{r,h}^*,\\mu_{r,c,h}^*,\\mu_{r,a,h}^*$ 有界，故估计值 $\\hat{\\mu}_{r,h},\\hat{\\mu}_{r,c,h},\\hat{\\mu}_{r,a,h}$ 均有界；由 $\\bar{\\chi}_{r,1}=\\bar{\\zeta}_{r,1}$ 递推可得各步 $\\hat{\\omega}_{r,h}^*$、$\\bar{\\chi}_{r,h+1}=\\bar{\\zeta}_{r,h+1}+\\hat{\\omega}_{r,h}^*$ 与实际控制输入 $v_r$ 均有界，再依据假设 1 中 $0<|\\hbar_r|\\le \\bar{\\hbar}_r$ 及 $\\hbar_r\\neq 0$，由 $\\chi_{r,h}=\\hbar_r^{-1}\\bar{\\chi}_{r,h}$ 推出未受污染的真实系统状态同样在有限时间内有界且收敛至原点邻域。第二，在每一步 $h$ 均依据 Bellman 最优性原理构造二次型性能指标 $J_{r,h}^*$ 与 HJB 方程，并通过 $\\dot{P}_{r,h}\\le 0$ 保证执行器与评判器权重收敛一致以满足极值条件式 34，从而保证各步代价函数取得最小化。第三，依据式 75 与注记 4，增大 $a_{r,h},\\lambda_{r,a,h},\\lambda_{r,c,h}$ 或减小 $\\sigma_{r,h,i}$ 会提高有效衰减率 $C$ 或压低残差上界 $\\bar{D}$，进而缩小镇定误差并加快收敛，但同时会显著增大控制幅值与控制能量消耗，必须在精度与能耗之间平衡。",
+      "explanation": "第一步从 $L(t)$ 有界性递推证明闭环全部信号在有限时间内有界：\n1. 误差与参数估计有界性：由式 75 即 $\\dot{L} \\le -C L^\\ell + \\bar{D}$ 可知，对 $t \\ge 0$，$L(t)$ 始终有界且当 $t \\ge T_f$ 时满足\n$$L(t) \\le \\left[\\frac{\\bar{D}}{(1-\\iota)C}\\right]^{\\frac{1}{\\ell}}.$$\n对照 Lyapunov 函数定义式 56，所有误差分量 $\\bar{\\zeta}_{r,h}$、$\\tilde{\\mu}_{r,h}$、$\\tilde{\\mu}_{r,c,h}$ 与 $\\tilde{\\mu}_{r,a,h}$ 均在有限时间内有界，且受污染状态误差满足 $|\\bar{\\zeta}_{r,h}(t)| \\le \\sqrt{2}\\left[\\frac{\\bar{D}}{(1-\\iota)C}\\right]^{\\frac{1}{2\\ell}}$。因为由假设 1 与引理 1 可知理想常值参数 $\\mu_{r,h}^*$ 与理想 FLS 权重向量 $\\mu_{r,J,h}^*$ 有界，进而在线估计值 $\\hat{\\mu}_{r,h}=\\tilde{\\mu}_{r,h}+\\mu_{r,h}^*$、$\\hat{\\mu}_{r,c,h}=\\tilde{\\mu}_{r,c,h}+\\mu_{r,c,h}^*$ 与 $\\hat{\\mu}_{r,a,h}=\\tilde{\\mu}_{r,a,h}+\\mu_{r,a,h}^*$ 全部有界。\n2. 受污染状态、虚拟控制与实际控制输入有界性：在步骤 1 中，由 $\\bar{\\chi}_{r,1}=\\bar{\\zeta}_{r,1}$ 立得受污染输出 $\\bar{y}_r=\\bar{\\chi}_{r,1}$ 有界；因为 $\\psi_{r,1}(\\bar{\\chi}_{r,1})$ 与 $\\varphi_{r,1}(\\bar{y})$ 为连续函数且模糊基函数满足 $0<\\eta_{r,J,1}^{\\mathrm{T}}\\eta_{r,J,1}\\le 1$，结合式 30 推出第一步最优虚拟控制律 $\\hat{\\omega}_{r,1}^*$ 有界。由坐标变换式 15 得 $\\bar{\\chi}_{r,2} = \\bar{\\zeta}_{r,2} + \\hat{\\omega}_{r,1}^*$ 有界。按此归纳递推至 $h=2,\\dots,p_r-1$，所有受损状态 $\\bar{\\chi}_{r,h}$ 与虚拟控制律 $\\hat{\\omega}_{r,h}^*$ 均有界；到达步骤 $p_r$ 时，因 $G_r \\neq 0$，由式 50 立即推出实际控制输入 $v_r$ 有界，且由式 3 中 $|o_r(v_r)|\\le \\bar{o}_r$ 知迟滞输出 $u_r(v_r)$ 亦有界。\n3. 真实物理状态有界性与镇定性：根据受损状态定义 $\\bar{\\chi}_{r,h} = \\hbar_r(t)\\chi_{r,h}$ 与假设 1 中 $\\hbar_r(t) \\neq 0$ 且有界非退化，真实状态满足 $\\chi_{r,h} = \\hbar_r^{-1}(t)\\bar{\\chi}_{r,h}$；因此受污染状态有界并收敛至原点小邻域直接保证真实系统状态 $\\chi_{r,h}$ 同样在有限时间内有界并收敛到原点附近的小残差集内。\n\n第二步说明各步最优性能的同步保证机制：\n在反步设计的每一步 $h=1,\\dots,p_r$，控制器均以二次型无穷时域性能指标 $J_{r,h}^*(\\bar{\\zeta}_{r,h})=\\min_{\\omega_{r,h}}\\int_t^\\infty [\\bar{\\zeta}_{r,h}^2(s)+(\\omega_{r,h}^*)^2]\\mathrm{d}s$ 为优化目标，通过解耦 HJB 方程式 18、式 37 的梯度并利用执行器-评判器 FLS 在线逼近未知连续残余项 $\\bar{J}_{r,h}$。在权重学习率满足 $\\lambda_{r,a,h}>\\lambda_{r,c,h}>\\frac{\\lambda_{r,a,h}}{2}$ 时，一方面由式 35 知 $\\dot{P}_{r,h}\\le 0$ 驱动执行器与评判器权重一致性收敛以满足最优极值条件 $\\frac{\\partial H_{r,h}}{\\partial \\hat{\\mu}_{r,a,h}}=0$，另一方面由式 75 保证权重估计误差在有限时间内一致有界，从而确保每步虚拟控制与实际控制所对应的性能指标函数实现最小化。\n\n第三步分析设计参数对精度、收敛时间与控制能量的工程权衡：\n对照 $C = \\min_{r,h}\\{2^\\ell\\bar{a}_{r,h}, \\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}, \\sigma_{r,h}\\}$、$\\bar{D} = \\sum_{r,h}\\bar{D}_{r,h}$ 与残差界 $\\left[\\frac{\\bar{D}}{(1-\\iota)C}\\right]^{1/\\ell}$ 及注记 4：\n1. 增大 $a_{r,h}$ 会直接增大 $\\bar{a}_{r,h}$，增大 $\\lambda_{r,a,h},\\lambda_{r,c,h}$ 在满足区间约束下可提升 $\\lambda_{r,c,h}\\lambda_{r,J,h}^{\\min}$，从而提高衰减速率 $C$，一方面缩小稳态残差集半径，另一方面减小收敛时间上界 $T_f$ 的前置系数 $\\frac{1}{(1-\\ell)\\iota C}$。\n2. 减小 $\\sigma_{r,h,i}$ 可降低 $D_{r,h}$ 中的 $\\frac{\\sigma_{r,h}}{2}(\\mu_{r,h}^*)^2$ 与 $\\bar{D}_{r,h}$ 中的 $\\sigma_{r,h}\\bar{\\ell}$，有助于压低总残差 $\\bar{D}$ 并减小镇定误差；但需注意 $\\sigma_{r,h}$ 同时出现在 $C$ 的最小值集合中，不宜过度取小。\n3. 能量权衡：如注记 4 强调，过高地增大 $a_{r,h},\\lambda_{r,a,h},\\lambda_{r,c,h}$ 或压低 $\\sigma_{r,h,i}$ 虽然改善镇定精度，但会直接放大式 30、式 47 与式 50 的反馈与自适应控制输出幅值，带来更高的控制能量消耗，因此工程整定时须结合执行器容量进行折中选取。",
+      "keyTakeaway": "由 $L(t)$ 的有限时间有界性结合假设 1 中 $\\hbar_r(t)\\neq 0$ 可逐级递推证明真实与受损全部闭环信号有界，同时参数整定需在残差集半径、收敛时间 $T_f$ 与控制能量之间取得平衡。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-B · Theorem 1 and Lyapunov Function",
+        "verbatimQuote": "The property of the developed adaptive optimal resilient control scheme can be generalized as the following theorem. Theorem 1: For nonlinear systems (1) with unknown deception attacks, under the condition that Assumptions 1 and 2 are satisfied, if the optimal adaptive finite-time resilient controller (50), virtual optimal controllers (30) and (47), the adaptive updatelaws (26)–(28), (43)–(45), and(51)–(53), andactor–critic FLSs update laws (29), (31), (46), (48), (54), and (55) are applied, then the designed control method can ensure that all the signals of the closed-loop systems are bounded in finite time. Moreover, the minimum cost functions can be guaranteed. Proof: The Lyapunov function is chosen as follows:",
+        "highlightAnchors": [
+          "designed control method can ensure that all",
+          "Moreover, the minimum cost functions can be",
+          "The Lyapunov function is chosen as follows"
+        ],
+        "highlightKeywords": [
+          "bounded in finite time",
+          "minimum cost functions",
+          "Lyapunov function"
+        ],
+        "image": "evidence/P23/P23-Q17.webp",
+        "fullPageImage": "pages/P23/p07.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P23-Q18",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 IV 节用于验证所提控制方案的弹簧连接双倒立摆仿真算例式 76 至式 78，下列关于物理模型、欺骗攻击信号及模糊隶属度函数设置的描述，准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "物理对象为由弹簧连接的两个倒立摆，状态定义为角位置与角速度 $\\chi_{r,1}=\\theta_r, \\chi_{r,2}=\\dot{\\theta}_r$，互联耦合项为 $\\Lambda_{1,2}=\\frac{kr^2}{4J_1}\\sin(y_2)$ 与 $\\Lambda_{2,2}=\\frac{kr^2}{4J_2}\\sin(y_1)$；传感器欺骗攻击信号取为 $\\hbar_1(t)=\\hbar_2(t)=0.2-0.1\\cos(t)$；模糊隶属度函数式 78 采用以 $\\bar{\\chi}_{s,k}$ 为自变量的 5 条高斯规则 $\\prod_{s=1}^2\\prod_{k=1}^2\\exp[-0.5(\\bar{\\chi}_{s,k}-6+2j)^2]$ 对 $j=1,\\dots,5$。"
+        },
+        {
+          "key": "B",
+          "text": "两个倒立摆质量与转动惯量完全对称，均取 $m_1=m_2=1\\,\\mathrm{kg}$ 与 $J_1=J_2=0.5\\,\\mathrm{kg}$；欺骗攻击信号取为常值 $\\hbar_1(t)=\\hbar_2(t)=1$，等效于无攻击场景。"
+        },
+        {
+          "key": "C",
+          "text": "倒立摆子系统 1 与子系统 2 之间不存在输出互联项，仅在末阶方程包含未知非线性项 $\\beta_{1,2}$ 与 $\\beta_{2,2}$；模糊隶属度函数采用三角型隶属度且以未受污染的真实状态 $\\chi_{s,k}$ 作为输入。"
+        },
+        {
+          "key": "D",
+          "text": "仿真中欺骗攻击信号设为 $\\hbar_1(t)=\\hbar_2(t)=0.1-0.2\\cos(t)$，使其在每个周期内两次穿过 0 点，用以检验系统在完全丢失传感器反馈时的恢复能力。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "对照论文第 9 至 10 页第 IV 节：算例采用图 3 所示由弹簧连接的双倒立摆互联系统，定义 $\\chi_{1,1}=\\theta_1, \\chi_{1,2}=\\dot{\\theta}_1, \\chi_{2,1}=\\theta_2, \\chi_{2,2}=\\dot{\\theta}_2$，动力学方程由式 76 与式 77 给出。其中非线性项与互联项分别为 $\\beta_{1,2}=\\chi_{1,1}\\sin(\\chi_{1,1}\\chi_{1,2})/J_1$、$\\Lambda_{1,2}=(kr^2/4J_1)\\sin(y_2)$、$\\beta_{2,2}=\\chi_{2,1}\\sin(\\chi_{2,1}\\chi_{2,2})/J_2$ 以及 $\\Lambda_{2,2}=(kr^2/4J_2)\\sin(y_1)$。物理参数并非对称，具体取值为 $m_1=0.2\\,\\mathrm{kg}$、$m_2=1\\,\\mathrm{kg}$、$k=150\\,\\mathrm{N/m}$、$J_1=0.5\\,\\mathrm{kg}$、$J_2=0.1\\,\\mathrm{kg}$、$r=2\\,\\mathrm{m}$、$b=1\\,\\mathrm{m}$、$l=0.5\\,\\mathrm{m}$、$g=9.81\\,\\mathrm{m/s^2}$。传感器欺骗攻击信号选取为 $\\hbar_1(t)=\\hbar_2(t)=0.2-0.1\\cos(t)$，该信号恒位于区间 $[0.1, 0.3]$ 内且不会穿过 0 点，严格满足假设 1。模糊隶属度函数式 78 选取基于受损状态 $\\bar{\\chi}_{s,k}$ 的高斯乘积形式 $\\mu_{F_{s,k}^j}(\\bar{\\chi}_{s,k})=\\prod_{s=1}^2\\prod_{k=1}^2\\exp[-0.5(\\bar{\\chi}_{s,k}-6+2j)^2]$，规则索引 $j=1,\\dots,5$，中心点依次为 $4, 2, 0, -2, -4$。故选项 A 准确。",
+      "keyTakeaway": "双倒立摆仿真模型在非对称物理参数与正弦输出互联耦合下，采用恒正有界时变攻击 $\\hbar_r(t)=0.2-0.1\\cos(t)$ 与 5 规则受损状态高斯模糊隶属度函数式 78 进行闭环验证。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section IV · Simulation Parameters and Fuzzy Membership Functions",
+        "verbatimQuote": "The masses of the inverted pendulum are m1 = 0.2 kg and m2 = 1 kg, the elastic coefficient of the connecting spring k = 150 N/m, the moments of inertia J1 = 0.5 kg and J2 = 0.1 kg, the pendulum height is r = 2 m, the distance between the pendulum hinges b = 1 m, the length of the spring in the natural state l = 0.5 m, and the gravitational acceleration is g = 9.81 m/s2. Select deception attack signal as ℏ1(t) = ℏ2(t) = 0.2 −0.1 cos(t). The fuzzy membership functions are selected as",
+        "highlightAnchors": [
+          "The masses of the inverted pendulum are",
+          "the distance between the pendulum hinges",
+          "Select deception attack signal as"
+        ],
+        "highlightKeywords": [
+          "connecting spring",
+          "deception attack signal",
+          "fuzzy membership functions"
+        ],
+        "image": "evidence/P23/P23-Q18.webp",
+        "fullPageImage": "pages/P23/p10.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P23-Q19",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对论文第 IV 节弹簧连接双倒立摆仿真算例，请完成以下定量核验与结果分析：第一，写出式 76 与式 77 对应的子系统数 $N$、阶数 $p_r$ 及物理系数，验证互联项 $\\Lambda_{1,2},\\Lambda_{2,2}$ 满足假设 2；第二，定量计算欺骗攻击信号 $\\hbar_1(t)=\\hbar_2(t)=0.2-0.1\\cos(t)$ 的上下界以及 $|\\dot{\\hbar}_r\\hbar_r^{-1}|$ 的精确上界，验证其满足假设 1；第三，逐项核验仿真所选控制器参数 $a_{r,h},\\lambda_{r,a,h},\\lambda_{r,c,h},\\sigma_{r,h,i}$ 是否全部满足定理 1 的充分条件，并概括图 4 至图 12 呈现的闭环响应特性。",
+      "answer": "第一，仿真模型对应 $N=2$、$p_1=p_2=2$ 的二阶双子系统互联模型；代入物理参数后互联项 $\\Lambda_{1,2}=300\\sin(y_2)$、$\\Lambda_{2,2}=1500\\sin(y_1)$ 满足 $|\\Lambda_{1,2}|\\le 300|y_2|$ 与 $|\\Lambda_{2,2}|\\le 1500|y_1|$，符合假设 2 中 $n=1$ 的线性多项式上界形式。第二，攻击信号 $\\hbar_r(t)=0.2-0.1\\cos(t)$ 严格满足 $0.1\\le \\hbar_r(t)\\le 0.3$ 从而不会为 0，其相对变化率 $|\\dot{\\hbar}_r\\hbar_r^{-1}|=\\frac{0.1|\\sin(t)|}{0.2-0.1\\cos(t)}$ 的精确最大值为 $\\frac{1}{\\sqrt{3}}\\approx 0.5774$，全面满足假设 1 的全部有界性要求。第三，控制增益 $a_{1,1}=15.5, a_{2,1}=2.5$ 均大于 $\\frac{3}{4}$，$a_{1,2}=10, a_{2,2}=15$ 均大于 $\\frac{5}{4}$，学习率 $\\lambda_{r,a,h}=1 > \\frac{1}{2}$ 且满足 $1 > \\lambda_{r,c,h}=0.8 > 0.5$，全部 $\\sigma_{r,h,i}>0$，严格符合定理 1 条件；图 4 至图 12 表明状态 $\\chi_{r,h}$ 在传感器攻击下快速镇定至原点附近小邻域，自适应参数 $\\hat{\\mu}_{r,h,i}$ 有界，执行器与评判器权重 $\\hat{\\mu}_{r,a,h},\\hat{\\mu}_{r,c,h}$ 有界并收敛至常值，控制输入 $v_1,v_2$ 有界，验证了所有信号在有限时间内有界。",
+      "explanation": "第一步完成物理模型映射与假设 2 核验：\n1. 模型对应关系：双倒立摆方程式 76 与式 77 对应系统式 1 中 $N=2$、$p_1=p_2=2$ 的情形，状态为 $\\chi_{1,1}=\\theta_1, \\chi_{1,2}=\\dot{\\theta}_1, \\chi_{2,1}=\\theta_2, \\chi_{2,2}=\\dot{\\theta}_2$，输出为 $y_1=\\chi_{1,1}, y_2=\\chi_{2,1}$。代入物理参数 $m_1=0.2\\,\\mathrm{kg}, m_2=1\\,\\mathrm{kg}, k=150\\,\\mathrm{N/m}, J_1=0.5\\,\\mathrm{kg}, J_2=0.1\\,\\mathrm{kg}, r=2\\,\\mathrm{m}, b=1\\,\\mathrm{m}, l=0.5\\,\\mathrm{m}, g=9.81\\,\\mathrm{m/s^2}$ 可得：\n- 子系统 1 的偏置项为 $\\frac{kr}{2J_1}(l-b) = \\frac{150\\times 2}{2\\times 0.5}(0.5-1) = -150$，正弦项系数为 $-\\frac{kr^2}{4J_1}+\\frac{m_1 g r}{J_1} = -300 + 7.848 = -292.152$，互联项为 $\\Lambda_{1,2}=\\frac{kr^2}{4J_1}\\sin(y_2)=300\\sin(y_2)$。\n- 子系统 2 的偏置项为 $\\frac{kr}{2J_2}(l-b) = \\frac{150\\times 2}{2\\times 0.1}(0.5-1) = -750$，正弦项系数为 $-\\frac{kr^2}{4J_2}+\\frac{m_2 g r}{J_2} = -1500 + 196.2 = -1303.8$，互联项为 $\\Lambda_{2,2}=\\frac{kr^2}{4J_2}\\sin(y_1)=1500\\sin(y_1)$。\n2. 假设 2 核验：因为对任意实数有 $|\\sin(y_j)| \\le |y_j|$，所以 $|\\Lambda_{1,2}| \\le 300|y_2|$、$|\\Lambda_{2,2}| \\le 1500|y_1|$，同时一阶通道互联项为 0，严格满足假设 2 式 4 中最高阶次 $n=1$ 的多项式上界条件。\n\n第二步定量核验欺骗攻击信号满足假设 1：\n对于 $\\hbar_1(t)=\\hbar_2(t)=0.2-0.1\\cos(t)$：\n1. 幅值不为 0 与有界性：因为 $\\cos(t)\\in[-1,1]$，故 $0.1 \\le \\hbar_r(t) \\le 0.3$，严格保证 $1+\\pi_r(t)=\\hbar_r(t)\\neq 0$ 且可取 $\\bar{\\hbar}_r=0.3$。\n2. 相对变化率有界性：求导得 $\\dot{\\hbar}_r(t)=0.1\\sin(t)$，于是\n$$\\left|\\dot{\\hbar}_r(t)\\hbar_r^{-1}(t)\\right| = \\frac{0.1|\\sin(t)|}{0.2 - 0.1\\cos(t)} = \\frac{|\\sin(t)|}{2 - \\cos(t)}.$$\n令 $f(t)=\\frac{\\sin(t)}{2-\\cos(t)}$，求导得 $f'(t)=\\frac{2\\cos(t)-1}{(2-\\cos(t))^2}$，当 $\\cos(t)=\\frac{1}{2}$ 即 $|\\sin(t)|=\\frac{\\sqrt{3}}{2}$ 时取得精确极大值\n$$\\max_t \\left|\\dot{\\hbar}_r(t)\\hbar_r^{-1}(t)\\right| = \\frac{\\sqrt{3}/2}{2 - 1/2} = \\frac{1}{\\sqrt{3}} \\approx 0.5774.$$\n故存在常数 $\\bar{\\hbar}_{r,d} \\ge \\frac{1}{\\sqrt{3}}$ 满足 $|\\dot{\\hbar}_r\\hbar_r^{-1}|\\le \\bar{\\hbar}_{r,d}$；同时对任意正常数迟滞斜率 $G_r$，乘积 $\\hbar_r G_r \\in [0.1G_r, 0.3G_r]$ 具有严格正上下界，全面满足假设 1。\n\n第三步逐项核验定理 1 充分条件并归纳图 4 至图 12 仿真结果：\n1. 参数条件核验：\n- 一阶反馈增益：$a_{1,1}=15.5 > \\frac{3}{4}$，$a_{2,1}=2.5 > \\frac{3}{4}$，满足 $a_{r,1}>\\frac{3}{4}$。\n- 二阶反馈增益：$a_{1,2}=10 > \\frac{5}{4}$，$a_{2,2}=15 > \\frac{5}{4}$，满足 $a_{r,h}>\\frac{5}{4}$。\n- 学习率设置：$\\lambda_{1,a,1}=\\lambda_{1,a,2}=\\lambda_{2,a,1}=\\lambda_{2,a,2}=1 > \\frac{1}{2}$，且 $\\lambda_{1,c,1}=\\lambda_{1,c,2}=\\lambda_{2,c,1}=\\lambda_{2,c,2}=0.8$ 满足 $1 > 0.8 > \\frac{1}{2}=0.5$，完全符合 $\\lambda_{r,a,h}>\\lambda_{r,c,h}>\\frac{\\lambda_{r,a,h}}{2}$。\n- 阻尼系数设置：$\\sigma_{1,1,i}=0.01, \\sigma_{1,2,i}=0.1, \\sigma_{2,1,i}=0.05, \\sigma_{2,2,i}=0.2$ 均严格大于 0。\n2. 初始状态与图 4 至图 12 响应总结：在初始状态 $\\chi_{1,1}(0)=1, \\chi_{2,1}(0)=2.5, \\chi_{1,2}(0)=\\chi_{2,2}(0)=0.1$ 以及给定的不为 0 的参数与 FLS 权重初值下：\n- 图 4 与图 5 展示了状态 $\\chi_{1,1},\\chi_{1,2}$ 与 $\\chi_{2,1},\\chi_{2,2}$ 的时间响应，表明在传感器欺骗攻击持续存在的情况下，两个子系统的角位置与角速度均实现了有限时间镇定，镇定误差收敛至原点附近的小有界区域。\n- 图 6 至图 9 展示了全部 12 个自适应补偿参数 $\\hat{\\mu}_{r,h,i}$ 的演化曲线，均保持一致有界。\n- 图 10 与图 11 展示了执行器 FLS 权重 $\\hat{\\mu}_{r,a,h}$ 与评判器 FLS 权重 $\\hat{\\mu}_{r,c,h}$ 的响应曲线，所有权重均保持有界并收敛至常值。\n- 图 12 展示了实际控制输入 $v_1$ 与 $v_2$ 的轨迹，均光滑有界。全组仿真图像共同验证了理论分析关于全闭环信号在有限时间内有界且镇定误差进入原点小邻域的结论。",
+      "keyTakeaway": "双倒立摆仿真中 $\\hbar_r(t)=0.2-0.1\\cos(t)$ 满足 $0.1\\le \\hbar_r\\le 0.3$ 与 $|\\dot{\\hbar}_r\\hbar_r^{-1}|\\le \\frac{1}{\\sqrt{3}}$，所有设计参数严格满足定理 1 条件，图 4 至图 12 验证了状态镇定、权重收敛至常值及控制输入有界。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section IV · Simulation Results Summary",
+        "verbatimQuote": "Moreover, the control inputs v1 and v2 are displayed in Fig. 12. From these figures, we can clearly obtain that the developed resilient adaptive optimal control algorithm ensures that the stabilization errors converge to a small bounded range around zero, and all signals are bounded in a finite time.",
+        "highlightAnchors": [
+          "control inputs v1 and v2 are displayed",
+          "resilient adaptive optimal control algorithm ensures that",
+          "converge to a small bounded range around"
+        ],
+        "highlightKeywords": [
+          "control inputs",
+          "stabilization errors converge to a small bounded range",
+          "all signals are bounded in a finite time"
+        ],
+        "image": "evidence/P23/P23-Q19.webp",
+        "fullPageImage": "pages/P23/p11.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P23-Q20",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 V 节结论部分所总结的核心研究成果以及明确指出的当前方法主要局限与后续研究方向，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "该论文已完整解决了所有状态均不可测时的输出反馈最优弹性控制问题，且实现了镇定误差在有限时间内严格收敛至 0 而无残差集。"
+        },
+        {
+          "key": "B",
+          "text": "该论文仅对最终实际控制器进行了优化而未优化各步虚拟控制器，当前方法的主要局限在于必须依赖集中式云端通信网络进行全局权重更新。"
+        },
+        {
+          "key": "C",
+          "text": "该论文通过执行器-评判器 FLS 强化学习实现了受传感器欺骗攻击非线性互联系统每一虚拟控制与实际控制的整体优化，证明了最优有限时间稳定性并保证镇定误差收敛至原点附近残差集且代价函数最小化；同时明确指出所提方法局限于状态反馈最优控制问题，未来将把结果拓展至系统状态不可测的情形。"
+        },
+        {
+          "key": "D",
+          "text": "该论文在结论中提出当前方法无法处理传感器欺骗攻击下的参数有界性问题，因此未来研究将把攻击模型简化为已知常值传感器偏移。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "对照论文第 11 页第 V 节结论原文：第一，论文针对遭受传感器欺骗攻击的非线性互联系统研究了模糊自适应有限时间最优控制问题，利用执行器-评判器 FLS 架构的强化学习算法获取了每一个虚拟控制量与实际控制量的最优控制，从而使受攻击系统的整体控制得到优化，并证明了受控系统的最优有限时间稳定性；第二，所开发的分散式自适应最优弹性控制结果表明镇定误差收敛至原点附近的残差集合，且代价函数的最小化得到保证；第三，结论最后两句明确指出，所提出的有限时间模糊自适应弹性控制方法局限于求解状态反馈最优控制问题，因此未来研究将把这些成果拓展到受控系统状态不可测的情形。因此选项 C 准确概括了全部要点，选项 A、B、D 均与原文结论矛盾。",
+      "keyTakeaway": "论文实现了分散式受攻击系统的逐阶最优有限时间弹性控制与残差集收敛，但明确局限于状态反馈框架，向不可测状态的输出反馈拓展是结论指定的直接后续任务。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section V · Conclusion",
+        "verbatimQuote": "Therefore, the overall control of the attacked system has been optimized, and the optimal finite-time stability of the controlled system has been proved. The results of the developed decentralized adaptive optimal resilient control show that the stabilization errors converge to a residual set around zero. In addition, the minimization of the cost function has also been ensured. Note that the proposed finite-time fuzzy adaptive resilient control method is limited to solving the state feedback optimal control problem.",
+        "highlightAnchors": [
+          "overall control of the attacked system has",
+          "stabilization errors converge to a residual set",
+          "limited to solving the state feedback optimal"
+        ],
+        "highlightKeywords": [
+          "optimal finite-time stability",
+          "residual set around zero",
+          "limited to solving the state feedback optimal control problem"
+        ],
+        "image": "evidence/P23/P23-Q20.webp",
+        "fullPageImage": "pages/P23/p11.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P23-Q21",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "综合论文第 11 页注记 5 与第 V 节结论的全部内容，系统梳理作者明确提出的五项未来研究与拓展方向，并结合正文理论推导逐一剖析每一项拓展方向所对应的现有技术限制及其理论根源。",
+      "answer": "注记 5 与第 V 节共同明确提出了五项未来研究方向：第一，将所提分析方法拓展至多智能体系统的安全控制，并计入时滞等更复杂的系统动力学，其根源在于当前模型式 1 仅考虑静态无时滞输出互联；第二，放宽对攻击权重 $\\hbar_r(t)$ 的光滑性约束，将当前的连续可微要求放宽为分段连续可微，其根源在于改写动力学式 14 对 $\\bar{\\chi}_{r,h}=\\hbar_r\\chi_{r,h}$ 直接求导依赖 $\\dot{\\hbar}_r$ 处处连续存在且满足 $|\\dot{\\hbar}_r\\hbar_r^{-1}|\\le \\bar{\\hbar}_{r,d}$；第三，将弹性控制与文献 [51] 等攻击检测技术相结合以缓解攻击有界性假设，其根源在于当前纯被动补偿架构强依赖假设 1 的有界性前提；第四，提升控制效果与精度，包括增强输出瞬态性能并实现渐近收敛，其根源在于当前式 75 中的非负常数残差项 $\\bar{D}$ 导致镇定误差仅收敛至原点附近残差集而不是严格渐近收敛至 0，且未引入预设瞬态性能约束；第五，将当前局限于状态反馈的方案拓展至受控系统状态不可测的输出反馈情形，其根源在于虚拟控制律、更新律与模糊基函数均直接调用了全部受损状态 $\\bar{\\chi}_{r,h}$。",
+      "explanation": "逐一梳理并深度剖析论文第 11 页注记 5 与第 V 节列出的五项未来拓展方向及其理论根源：\n1. 向含时滞等复杂动力学的多智能体安全控制拓展：\n- 原文依据：注记 5 第一点明确指出，值得将该文的分析方法推广到多智能体系统的安全控制研究，同时计入时滞等更复杂的系统动力学如文献 [11]。\n- 理论根源：当前互联模型式 1 假定互联项 $\\Lambda_{r,h}(y)$ 为无时滞的即时输出耦合，且控制目标为各子系统独立镇定而不是分布式拓扑一致性或编队跟踪；引入多智能体通信拓扑与状态或通信时滞后，需要在 Lyapunov 函数中叠加 Lyapunov-Krasovskii 泛函并重构分布式一致误差 HJB 方程。\n2. 放宽攻击权重的光滑性条件至分段连续可微：\n- 原文依据：注记 5 第二点指出，值得探索放宽对攻击权重的约束，将当前的连续可微要求替换为更宽松的分段连续可微条件。\n- 理论根源：在将原始系统式 1 转化为受损系统式 14 时，对 $\\bar{\\chi}_{r,h}=\\hbar_r(t)\\chi_{r,h}$ 求时间导数直接出现了 $\\dot{\\hbar}_r\\hbar_r^{-1}\\bar{\\chi}_{r,h}$，且假设 1 要求 $|\\dot{\\hbar}_r\\hbar_r^{-1}|\\le \\bar{\\hbar}_{r,d}$ 一致成立。若恶意攻击者采用间歇跳变或切换型欺骗权重，则 $\\hbar_r(t)$ 仅分段连续可微，需要在跳变时刻引入切换系统驻留时间或脉冲稳定性分析。\n3. 联合攻击检测技术以缓解攻击有界性限制：\n- 原文依据：注记 5 第三点指出，缓解攻击有界性假设的研究可以结合攻击检测技术如文献 [51] 来展开。\n- 理论根源：当前方案属于纯被动弹性补偿机制，为确保补偿参数有界与闭环稳定，必须依靠假设 1 假定攻击幅值 $|\\hbar_r|$ 与相对导数 $|\\dot{\\hbar}_r\\hbar_r^{-1}|$ 全局有界；引入在线攻击检测与隔离模块后，可在大强度攻击发生时主动切换保护机制或重构可信观测信号，降低对提前设定攻击有界假设的依赖。\n4. 提升输出瞬态性能并实现渐近收敛：\n- 原文依据：注记 5 第四点指出，需要考虑在控制效果与精度方面的进一步改进，包括增强输出瞬态性能以及实现渐近收敛。\n- 理论根源：在定理 1 证明的式 69 至式 75 中，由于模糊逼近误差、$\\sigma$-修正残余项 $\\frac{\\sigma_{r,h}}{2}(\\mu_{r,h}^*)^2$、虚拟控制导数项 $\\frac{1}{2}(\\dot{\\hat{\\omega}}_{r,h-1}^*)^2$ 以及引理 2 引入的补偿常数 $\\bar{\\ell}$ 共同构成正残差项 $\\bar{D}>0$，闭环系统仅能达到半全局实用有限时间稳定即收敛至原点附近的小残差集，既不能保证镇定误差严格渐近趋于 0，也未对超调量与收敛包络施加预设瞬态性能约束。\n5. 从状态反馈拓展至不可测状态的输出反馈最优弹性控制：\n- 原文依据：第 V 节结论最后明确强调，所提出的有限时间模糊自适应弹性控制方法局限于求解状态反馈最优控制问题，未来研究将把成果拓展至受控系统状态不可测的情形。\n- 理论根源：当前坐标变换式 15、虚拟控制律式 30 与式 47、实际控制律式 50 以及全部自适应与执行器-评判器更新律均要求全部受污染状态 $\\bar{\\chi}_{r,1},\\dots,\\bar{\\chi}_{r,p_r}$ 可直接测量；当高阶状态完全不可测而仅输出受损信号 $\\bar{y}_r$ 可用时，必须设计面向欺骗攻击的安全状态观测器或模糊观测器，并解决观测误差与反步最优控制及攻击项的耦合稳定性分析。",
+      "keyTakeaway": "注记 5 与第 V 节的五项未来展望精确对应当前理论推导的五个结构性约束：无时滞互联、攻击权重连续可微、纯被动有界攻击假设、实用残差集收敛以及全状态反馈前提。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section IV · Remark 5 Future Expansions",
+        "verbatimQuote": "Remark 5: In future studies, there are several potential areas of expansion. First, it would be worthwhile to extend the analytical method utilized in this article to include secure control studies of multiagent systems. This should be done while also taking into account more intricate system dynamics, such as delays [11]. It is worthwhile to explore the relaxation of constraints on attack weights. Instead of the current requirement of continuous differentiability, a more relaxed condition like piecewise continuous differentiability should be considered. Furthermore, the study of alleviating attack boundedness can involve the combination of attack detection techniques [51].",
+        "highlightAnchors": [
+          "extend the analytical method utilized in this",
+          "relaxation of constraints on attack weights",
+          "alleviating attack boundedness can involve the combination"
+        ],
+        "highlightKeywords": [
+          "multiagent systems",
+          "piecewise continuous differentiability",
+          "attack detection techniques"
+        ],
+        "image": "evidence/P23/P23-Q21.webp",
+        "fullPageImage": "pages/P23/p11.webp",
+        "highlightLines": 10
+      }
+    }
+  ]
+}

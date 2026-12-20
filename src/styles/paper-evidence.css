@@ -1,0 +1,119 @@
+/* =====================================================================
+ * Minimal Paper-Evidence Addon on top of exact ds-exam-studio CSS
+ * Strictly inherits tokens from tokens.css / app.css / suncoast-theme.css
+ * ===================================================================== */
+
+.paper-evidence-section {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.paper-evidence-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.paper-evidence-head__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: var(--text-14);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.paper-evidence-shot {
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-viewer-canvas);
+  box-shadow: var(--shadow-xs);
+}
+
+.paper-evidence-shot__img {
+  width: 100%;
+  display: block;
+  cursor: zoom-in;
+  background: #ffffff;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.paper-evidence-shot__img:hover {
+  transform: scale(1.01);
+}
+
+.paper-evidence-shot__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 8px 12px;
+  background: var(--color-surface-2);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-12);
+  color: var(--color-text-2);
+  flex-wrap: wrap;
+}
+
+.paper-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.paper-coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-12);
+}
+
+.paper-coverage-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text-2);
+}
+
+.paper-reader-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.katex-block {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+.katex-inline-wrap {
+  background: var(--color-math-inline-bg);
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+.btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .paper-reader-grid {
+    grid-template-columns: 1fr;
+  }
+  .paper-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}

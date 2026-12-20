@@ -1,0 +1,928 @@
+{
+  "paperId": "P16",
+  "code": "P16",
+  "order": 16,
+  "title": "Event-Triggered Local Control for Nonlinear Interconnected Systems Through Particle Swarm Optimization-Based Adaptive Dynamic Programming",
+  "titleZh": "基于粒子群优化自适应动态规划的非线性互联系统事件触发局部控制",
+  "authors": "Bo Zhao, Guang Shi, and Derong Liu",
+  "year": 2023,
+  "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+  "venueShort": "TSMC-S",
+  "volIssuePages": "Vol. 53, No. 12, pp. 7342-7353, December 2023",
+  "doi": "10.1109/TSMC.2023.3298065",
+  "url": "https://ieeexplore.ieee.org/document/10214258/",
+  "pdfFilename": "16 Zhao et al. - 2023 - TSMC-S - Event-Triggered Local Control Through PSO-Based ADP.pdf",
+  "pageCount": 12,
+  "tags": [
+    "非线性互联系统",
+    "事件触发局部控制",
+    "粒子群优化",
+    "自适应动态规划",
+    "单一评判网络",
+    "芝诺行为排除"
+  ],
+  "summaryZh": "该论文针对连续时间非线性互联系统提出一种结合粒子群优化与自适应动态规划的事件触发局部控制方法。每个子系统仅依据局部信息构建无限时域局部值函数，并采用由粒子群优化算法训练权重的单隐层局部评判神经网络近似求解局部哈密顿-雅可比-贝尔曼方程，再结合零阶保持器间接导出事件触发局部控制策略。论文通过构建全局李雅普诺夫函数在未触发区间与触发时刻两种情形下严格证明了闭环互联系统的渐近稳定性，并给出最小采样间隔的严格正下界以排除芝诺行为。硬弹簧连接并联倒立摆与四阶互联系统两组各 50 次仿真验证了该方法在大幅降低通信交互次数与显著提升运行成功率方面的效果。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "大规模互联系统集中式控制结构随维数急剧膨胀，局部去中心化控制仅依赖子系统局部信息",
+        "传统时间触发控制固定周期传输数据，造成计算、通信带宽与能量开销偏高",
+        "现有 ADP 文献采用梯度下降或最速下降法训练评判网络权重，对初值与学习率高度敏感且易训练失败",
+        "粒子群优化通过群体随机搜索整合个体记忆与全局社会信息，提高求得最优权重与系统运行成功的概率",
+        "论文三大核心贡献：面向互联系统的事件触发局部控制、ADP 与事件触发结合降耗、PSO 替代 GD 训练局部评判网络"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P3",
+      "keyPoints": [
+        "第 i 个非线性互联子系统动力学模型式 1 及标称子系统模型式 3",
+        "假设 1：漂移项与输入矩阵已知，漂移项、输入矩阵与互联项均可微且满足李普希茨条件，原点平衡且子系统可控，推出互联项线性范数上界式 2",
+        "局部无限时域值函数式 4、定义 1 容许局部控制策略四项条件、局部李雅普诺夫方程式 5、哈密顿函数式 6 与局部 HJBE 式 7 至式 9",
+        "零阶保持器采样机制与事件触发误差定义式 10",
+        "假设 2 局部最优控制策略李普希茨连续式 11 与假设 3 漂移项在紧集上一致线性增长上界"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P4-P5, P7-P8",
+      "keyPoints": [
+        "图 1 单一局部评判网络事件触发控制架构：不含执行网络与辨识网络，由哈密顿逼近误差驱动 PSO 调权",
+        "单隐层局部评判神经网络式 12 至式 15 及事件采样近似哈密顿误差式 16 至式 17",
+        "PSO 适应度函数式 18、速度与位置更新律式 19 至式 20、线性递增惯性权重及注记 1 与注记 2 参数分析",
+        "时间触发最优策略式 21、关键恒等式 22、事件触发最优策略式 23 与近似事件触发局部控制律式 24",
+        "注记 4 集中式、分布式与局部控制架构对比及利用矩阵 R_i 抵消互联项影响的机理",
+        "算法 1 共 14 步完整流程：PSO 搜索与局部非线性李雅普诺夫策略迭代式 41 至式 46"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P5-P7",
+      "keyPoints": [
+        "引理 1：粒子群系统参数元组均方收敛至全局最优位置的代数不等式与多项式条件",
+        "定义 2：K 类函数定义；定理 1：闭环互联系统渐近稳定性及事件触发判据式 25",
+        "定理 1 情形 1 证明：构造李雅普诺夫候选函数式 26，经配方式 28、范数放缩式 29 至式 30、杨氏不等式与系数拆分式 31 导出负定性",
+        "定理 1 情形 2 证明：触发时刻一阶差分式 32、连续性式 33、严格递减式 34 与 K 类函数负上界式 35",
+        "注记 3：事件触发判据中参数 beta_i 对系统稳定性与更新频次的权衡机制",
+        "定义 3：芝诺行为与芝诺时间；定理 2：利用假设 3 与比较微分不等式式 37 至式 40 导出最小采样间隔严格正下界式 36"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P7-P11",
+      "keyPoints": [
+        "算例 1：硬弹簧连接并联倒立摆动力学式 47 至式 48、表 I 参数、2-3-1 局部评判网络与图 2 至图 6 结果",
+        "算例 1 的 50 次统计对比表 II：PSO-ADP 平均通信交互降至 288.55 与 239.00 次、节省率 71.15% 与 76.10%、成功率 78%，对比 GD-ADP 成功率仅 2%",
+        "算例 2：四阶互联系统式 49、表 III 参数、4-10-1 局部评判网络、10 项二次基函数与图 7 至图 11 结果",
+        "算例 2 的 50 次统计表 II：150 代前适应度收敛至 1，首次成功仅更新 265 与 224 次，通信交互约减少 60%，成功率超过 60%"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P11",
+      "keyPoints": [
+        "验证 PSO-ADP 事件触发局部控制在非线性互联系统稳定性、降耗与提高运行成功率方面的综合效果",
+        "显式指出的工程应用对象：多机电力系统、可重构模块化机器人或机械臂、交通系统、过程工业系统",
+        "文中体现的方法局限与拓展方向：模型已知假设、PSO 与神经网络参数依赖试错选取、全局耦合上界保守性与随机运行成功率提升"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P16-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文在第 1 节指出，现有基于自适应动态规划的控制器大多采用最速下降法或梯度下降法训练评判神经网络权重，而在实际仿真与工程实现中经常难以整定甚至失败。关于论文引入粒子群优化算法替代传统梯度下降法的核心动因，下列说法最准确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "梯度下降法依赖权重初值与学习率且仅以单个搜索点更新，粒子群优化通过多种群粒子融合自身记忆与群体社会信息增加搜索方向随机性，从而更有机会收敛至全局最优并提高系统运行成功率。"
+        },
+        {
+          "key": "B",
+          "text": "梯度下降法要求互联子系统的非线性漂移函数与输入矩阵完全未知，而粒子群优化能够直接在线辨识未知互联项并消除所有神经网络重构误差。"
+        },
+        {
+          "key": "C",
+          "text": "梯度下降法无法应用于连续时间非线性系统的哈密顿-雅可比-贝尔曼方程求解，只能用于离散时间线性系统的离线策略评估。"
+        },
+        {
+          "key": "D",
+          "text": "粒子群优化完全不需要设置任何算法参数即可确定性地在单步迭代内求得理想权重向量，从而彻底消除迭代计算开销。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "第 1 节第 2 页明确指出，已有文献通常采用最速下降法训练评判神经网络权重向量，但实际仿真与实现表明其高度依赖初始值与学习率的选取，往往难以调优甚至训练失败。与之对比，粒子群优化算法属于基于群体的随机优化方法，每个粒子借助自身历史记忆以及从全部其他粒子收集的社会信息在实值搜索空间中更新，大量粒子共同增强了搜索方向的随机性；相比仅依赖单个“粒子”的最速下降法，粒子群优化具备更大概率搜索到全局最优解，进而显著提高系统运行成功率。选项 B 错误，论文假设漂移项与输入矩阵已知且仍存在有界重构误差 $\\varepsilon_{ic}$；选项 C 错误，既有文献 [16]、[18]、[32]、[33] 均在连续时间非线性互联系统中使用过梯度下降法；选项 D 错误，注记 1 明确说明粒子群优化仍需试错选取惯性权重、加速度因子与粒子数量等参数且需多步演化迭代。",
+      "keyTakeaway": "PSO 替代 GD 的核心动因在于克服权重初值与学习率敏感性，利用群体个体记忆与全局社会信息扩大全局寻优概率，提高系统运行成功率。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction and Motivation",
+        "verbatimQuote": "Each particle randomly searches the solution space by updating itself through its own memory and the social information gathered from all other particles. Thus, PSO can be utilized to search the global maximum or minimum in a real-valued search space. That is to say, a large population of particles is employed to increase the randomness of the search direction by gathering the information not only from itself but also from all other particles. Therefore, PSO presents a better opportunity to reach the optimum than the steepest descent algorithm where a single “particle” is utilized. Hence, PSO assists to increase the success rate of system operation.",
+        "highlightAnchors": [
+          "Each particle randomly searches the solution space",
+          "gathering the information not only from itself",
+          "increase the success rate of system operation"
+        ],
+        "highlightKeywords": [
+          "own memory and the social information",
+          "steepest descent algorithm where a single",
+          "increase the success rate of system operation"
+        ],
+        "image": "evidence/P16/P16-Q01.webp",
+        "fullPageImage": "pages/P16/p02.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P16-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合论文第 1 节对集中式控制、传统时间触发自适应动态规划以及梯度下降评判网络训练方法的梳理，系统阐述该论文的研究动机与明确列举的三项主要创新贡献，并分别说明每项贡献所针对的已有文献局限。",
+      "answer": "该论文面向大规模非线性互联系统在维数灾难、通信计算能耗以及评判网络训练易失败三方面的突出瓶颈，提出了三项核心创新贡献：第一，相较现有事件触发集中式控制，面向非线性互联系统设计事件触发局部控制器，各子系统仅依据局部信息独立确定自身采样触发时刻；第二，相较既有时间触发局部控制方法，将自适应动态规划与事件触发机制相结合，在保证近似最优控制性能的同时大幅削减计算、通信与能量开销；第三，相较既有采用梯度下降法训练评判网络权重的方案，改用粒子群优化算法对随机生成的权重候选群体进行适应度评估与寻优，缓解计算负担并显著提升系统运行成功率。",
+      "explanation": "一、研究背景与既有文献的三大瓶颈\n1. **控制架构复杂度瓶颈**：随着现代工业与工程系统规模扩大及相互耦合加深，传统集中式控制器的结构复杂度随互联系统总维数增长而迅速攀升，参数整定困难；仅利用局部信息的去中心化或局部控制对大规模互联系统更具可行性。\n2. **固定周期传输的资源开销瓶颈**：虽然动态规划与自适应动态规划解决了非线性最优控制中的“维数灾难”问题，但已有大量非线性互联系统 ADP 方案如文献 [7]、[15]、[16]、[18] 均运行在时间触发框架下，按固定周期持续传输系统状态与控制信号，导致高频通信交互、较重计算负担以及不必要的能量消耗。\n3. **梯度下降训练评判网络的收敛瓶颈**：即便已有部分文献引入了事件触发机制如 [25] 至 [33]，其局部或集中式评判神经网络的权重向量仍普遍依赖最速下降法或梯度下降法训练。在实际仿真与工程实现中，梯度下降法仅相当于单点搜索，对权重初值与学习率选择极为敏感，极易出现调参困难或系统运行失败。\n\n二、论文第 1 节明确列举的三项主要创新贡献\n1. **面向非线性互联系统的事件触发局部控制架构**：区别于文献 [25]、[27]、[28]、[30] 等事件触发集中式控制工作，该论文将事件触发机制引入非线性互联系统的局部控制器设计。每个互联子系统的采样触发时刻相互独立，完全由该子系统的局部状态与局部信息决定，无需获取整个互联系统的全局状态信息，更适合大规模互联系统部署。\n2. **自适应动态规划与事件触发机制的融合**：区别于文献 [7]、[15]、[16]、[21] 中采用时间触发方式的局部控制策略，该方案把 ADP 最优学习与事件触发采样更新相结合。系统在仅于事件发生时刻更新控制律的前提下，既能驱使非线性互联系统逼近最优控制性能，又能显著节约计算资源、通信带宽与能量开销。\n3. **基于粒子群优化的局部评判神经网络权重训练**：区别于文献 [10]、[16]、[21] 依赖梯度下降法训练评判网络权重向量、难以挑选恰当初值与学习率以保障稳定性和成功率的做法，该论文引入粒子群优化算法。通过随机初始化一组包含 $P_i$ 个候选权重向量的粒子群体并依据适应度函数迭代寻优，借助粒子个体历史最优与群体全局最优信息克服单点梯度搜索局限，在缓解调参计算负担的同时大幅提高系统运行成功率。",
+      "keyTakeaway": "三大贡献逐一对应三大痛点：局部独立事件采样对抗集中式高维瓶颈、ADP 结合事件触发对抗时间触发高能耗、PSO 群体寻优对抗 GD 初值学习率敏感性。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Main Contributions",
+        "verbatimQuote": "1) Different from existing works on the event-triggered centralized control [25], [27], [28], [30], the local controller is designed by introducing the event-triggering mechanism for nonlinear interconnected systems. It implies that the independent sampling time instants of each interconnected subsystem are determined by its local information, rather than the global information of the entire interconnected systems, which is more feasible for such systems.",
+        "highlightAnchors": [
+          "Different from existing works on the event-triggered",
+          "determined by its local information, rather than",
+          "more feasible for such systems"
+        ],
+        "highlightKeywords": [
+          "event-triggering mechanism for nonlinear interconnected systems",
+          "independent sampling time instants",
+          "determined by its local information"
+        ],
+        "image": "evidence/P16/P16-Q02.webp",
+        "fullPageImage": "pages/P16/p02.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P16-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文第 2 节中的定义 1，针对第 $i$ 个非线性互联子系统式 1 及局部无限时域值函数 $V_i(x_i(t), u_i) = \\int_t^{\\infty} (x_i^{\\mathsf{T}}(\\tau)Q_i x_i(\\tau) + u_i^{\\mathsf{T}}(\\tau)R_i u_i(\\tau))\\mathrm{d}\\tau$，局部控制策略 $u_i(x_i)$ 被称为关于式 4 容许的，必须同时满足哪一组完整条件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$u_i(x_i)$ 在集合 $\\Omega_i$ 上连续、$u_i(0)=0$、$u_i(x_i)$ 能够镇定互联子系统式 1，且对所有 $x_i \\in \\Omega_i$ 局部值函数 $V_i(x_{i0})$ 均为有限值。"
+        },
+        {
+          "key": "B",
+          "text": "$u_i(x_i)$ 在全局空间 $\\mathbb{R}^{n_i}$ 上二阶连续可微、$u_i(0)=0$、$u_i(x_i)$ 仅需镇定标称子系统式 3，且 $V_i(x_{i0}) \\le 1$。"
+        },
+        {
+          "key": "C",
+          "text": "$u_i(x_i)$ 在集合 $\\Omega_i$ 上分段常数、$u_i(0)=0$、使局部哈密顿函数恒等于 $0$，且满足有界幅值约束 $\\|u_i\\| \\le u_{iM}$。"
+        },
+        {
+          "key": "D",
+          "text": "$u_i(x_i)$ 在集合 $\\Omega_i$ 上连续、$\\nabla u_i(0)=0$、镇定互联子系统式 1，且对所有 $x_i \\in \\Omega_i$ 有 $V_i(x_{i0}) = 0$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 3 页定义 1 明确给出容许局部控制策略的四项必要且充分条件：第一，$u_i(x_i)$ 在集合 $\\Omega_i \\in \\mathbb{R}^{n_i}$ 上连续；第二，$u_i(0)=0$ 以保证原点为平衡点；第三，$u_i(x_i)$ 能够镇定互联子系统式 1；第四，对任意 $x_i \\in \\Omega_i$，由初态 $x_{i0} = x_i(0)$ 对应的无穷时域值函数 $V_i(x_{i0})$ 均有限。选项 B 将连续性过度加强为全局二阶可微且错将镇定对象缩窄为标称子系统、错把有限值改为不超过 $1$；选项 C 混淆了零阶保持器离散化后的分段常数执行信号与容许控制策略集合 $\\psi_i(\\Omega_i)$ 的定义，且论文不含输入饱和约束；选项 D 错将 $u_i(0)=0$ 写成梯度为 $0$ 且错将有限值写成恒为 $0$。",
+      "keyTakeaway": "定义 1 的容许局部控制四要素为：集合 Omega_i 上连续、原点处控制输入取 0、镇定互联子系统式 1、局部值函数在初态处有限。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Definition 1",
+        "verbatimQuote": "Definition 1: For the ith interconnected subsystem (1), a local control policy ui(xi) is defined to be admissible with respect to (4) if ui(xi) is continuous on a set  i ∈Rni, ui(0) = 0, ui(xi) stabilizes the interconnected subsystem (1), and Vi(xi0) in (4) is finite for all xi ∈ i, where xi0 = xi(0) is the initial state of xi.",
+        "highlightAnchors": [
+          "For the ith interconnected subsystem",
+          "is continuous on a set",
+          "stabilizes the interconnected subsystem"
+        ],
+        "highlightKeywords": [
+          "admissible with respect to (4)",
+          "stabilizes the interconnected subsystem (1)",
+          "is finite for all"
+        ],
+        "image": "evidence/P16/P16-Q03.webp",
+        "fullPageImage": "pages/P16/p03.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P16-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 2 节给出的假设 1、假设 2 与假设 3 的精确数学内容及其在后续证明中的作用，下列判断正确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "假设 1 假定 $f_i(x_i)$ 与 $g_i(x_i)$ 未知但光滑有界，假设 2 要求互联项 $h_i(x)$ 满足一致上界，假设 3 要求局部最优控制策略满足李普希茨条件。"
+        },
+        {
+          "key": "B",
+          "text": "假设 1 假定 $f_i(x_i)$ 与 $g_i(x_i)$ 已知且 $f_i, g_i, h_i$ 可微且满足李普希茨条件并有 $f_i(0)=0, h_i(0)=0$ 及可控性；假设 2 假定局部最优控制 $u_i^*$ 满足 $\\|u_i^*(x_i)-u_i^*(x_{ij})\\| \\le k_i\\|e_{ij}\\|$；假设 3 假定 $\\sup_{x_i\\in\\Omega_i}\\|f_i(x_i)\\| \\le b_{i\\mathrm{f}}\\|x_i\\|$。"
+        },
+        {
+          "key": "C",
+          "text": "假设 2 直接用于定理 2 排除芝诺行为中对 $\\|\\dot{e}_{ij}\\|$ 的线性放缩，而假设 3 仅用于定理 1 情形 1 中建立触发阈值中的系数 $k_i^2$。"
+        },
+        {
+          "key": "D",
+          "text": "假设 1 要求互联项李普希茨常数 $d_{ik}$ 必须全部精确已知并直接写入事件触发判据式 25，因此每个子系统必须实时接收全局状态向量 $x(t)$。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "逐条核对第 3 页三条假设：假设 1 明确指出非线性漂移项 $f_i(x_i)$ 与控制输入矩阵 $g_i(x_i)$ 均已知，二者与互联项 $h_i(x)$ 均对其自变量可微且满足李普希茨条件，满足 $f_i(0)=0$ 与 $h_i(0)=0$，并且子系统式 1 可控，由此直接推出互联项满足全局状态范数上界 $\\|h_i(x)\\| \\le \\sum_{k=1}^N d_{ik}\\|x_k\\|$，其中 $d_{ik} \\ge 0$ 为未知李普希茨常数。假设 2 规定局部最优控制策略 $u_i^*$ 满足李普希茨连续性，存在正常数 $k_i$ 使 $\\|u_i^*(x_i)-u_i^*(x_{ij})\\| \\le k_i\\|x_i-x_{ij}\\| = k_i\\|e_{ij}\\|$，该不等式在定理 1 情形 1 的式 29 中将采样控制偏差转化为 $2\\lambda_{\\max}(R_i)k_i^2\\|e_{ij}\\|^2$。假设 3 规定漂移项 $f_i(x_i)$ 在 $\\Omega_i$ 上一致受限于 $\\sup_{x_i\\in\\Omega_i}\\|f_i(x_i)\\| \\le b_{i\\mathrm{f}}\\|x_i\\|$，该不等式在定理 2 的式 38 中用于放缩 $\\|\\dot{e}_{ij}\\| = \\|\\dot{x}_i\\|$ 并求解最小采样间隔正下界。因此选项 B 完全正确；选项 A 颠倒了三条假设的内容且错把已知模型写成未知模型；选项 C 颠倒了假设 2 与假设 3 的证明用途；选项 D 与文中 $d_{ik}$ 未知且控制器仅用局部信息的设定直接矛盾。",
+      "keyTakeaway": "三条假设各司其职：假设 1 支撑已知局部模型与互联项线性界式 2，假设 2 支撑定理 1 稳定性证明中的触发误差项，假设 3 支撑定理 2 芝诺排除中的微分不等式。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Assumptions 2 and 3",
+        "verbatimQuote": "For the convenience of controller design and stability analysis, we present the following assumptions. Assumption 2 [33], [37]: The local optimal control policy u∗ i is Lipschitz continuous, i.e., there exists a positive Lipschitz constant ki for each state pair (xi, xij) such that u∗ i (xi) −u∗ i xij ≤ki xi −xij = ki eij . (11) Assumption 3 [28], [32]: The nonlinear term fi(xi) is uniformly bounded on i, i.e., supxi∈ i ∥fi(xi)∥≤bif∥xi∥, where bif is a positive constant.",
+        "highlightAnchors": [
+          "For the convenience of controller design",
+          "there exists a positive Lipschitz constant",
+          "is a positive constant"
+        ],
+        "highlightKeywords": [
+          "Lipschitz continuous",
+          "positive Lipschitz constant",
+          "uniformly bounded"
+        ],
+        "image": "evidence/P16/P16-Q04.webp",
+        "fullPageImage": "pages/P16/p03.webp",
+        "highlightLines": 20
+      }
+    },
+    {
+      "id": "P16-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整写出论文第 2 节的非线性互联系统数学模型、互联项上界、标称子系统动力学、局部无限时域值函数、局部李雅普诺夫方程、局部哈密顿函数、局部 HJBE、零阶保持事件采样误差定义以及三条假设与定义 1，并说明从时间触发局部 HJBE 过渡到事件触发局部控制问题的核心思路。",
+      "answer": "第 $i$ 个非线性互联子系统为 $\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))u_i(x_i(t)) + h_i(x(t))$，互联项在假设 1 下满足 $\\|h_i(x)\\| \\le \\sum_{k=1}^N d_{ik}\\|x_k\\|$。针对标称动力学 $\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i(t)$ 定义二次型局部值函数 $V_i(x_i(t), u_i) = \\int_t^{\\infty} (x_i^{\\mathsf{T}}Q_i x_i + u_i^{\\mathsf{T}}R_i u_i)\\mathrm{d}\\tau$，导出局部哈密顿函数 $H_i(x_i, \\nabla V_i, u_i) = \\nabla V_i^{\\mathsf{T}}(x_i)\\dot{x}_i + x_i^{\\mathsf{T}}Q_i x_i + u_i^{\\mathsf{T}}R_i u_i$ 与局部 HJBE $\\min_{u_i\\in\\psi_i(\\Omega_i)} H_i = 0$。通过引入单调递增采样时刻序列 $\\{t_j\\}_{j=0}^{\\infty}$、零阶保持器以及事件触发误差 $e_{ij}(t) = x_i(t) - x_{ij}$，将连续更新的控制律转为在 $[t_j, t_{j+1})$ 上保持常值的事件触发局部控制策略 $u_i(x_{ij})$，最终在假设 1 至假设 3 支撑下驱动全部子系统状态渐近收敛至平衡点。",
+      "explanation": "一、非线性互联系统与标称子系统建模\n1. **第 $i$ 个互联子系统动力学式 1**：对 $i = 1, 2, \\dots, N$，子系统状态方程为\n$$\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))u_i(x_i(t)) + h_i(x(t))$$\n其中 $x_i(t) \\in \\mathbb{R}^{n_i}$ 为局部状态向量，$u_i(x_i(t)) \\in \\mathbb{R}^{m_i}$ 为局部控制输入向量，全局状态为 $x = [x_1^{\\mathsf{T}}, x_2^{\\mathsf{T}}, \\dots, x_N^{\\mathsf{T}}]^{\\mathsf{T}} \\in \\mathbb{R}^n$ 且 $n = \\sum_{i=1}^N n_i$；$f_i(x_i)$、$g_i(x_i)$、$h_i(x)$ 依次表示漂移函数、控制输入矩阵与全局耦合互联项。\n2. **假设 1 与互联项范数上界式 2**：假设 $f_i(x_i)$ 与 $g_i(x_i)$ 已知，三项非线性函数 $f_i, g_i, h_i$ 均可微且满足李普希茨条件，满足 $f_i(0)=0$、$h_i(0)=0$，且子系统式 1 可控。由 $h_i(x)$ 的李普希茨性及 $h_i(0)=0$，直接推出\n$$\\|h_i(x)\\| \\le \\sum_{k=1}^{N} d_{ik}\\|x_k\\|$$\n其中 $d_{ik} \\ge 0$ 为未知李普希茨常数。\n3. **标称子系统动力学式 3**：去掉互联项后，第 $i$ 个子系统的标称模型为\n$$\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i(t).$$\n\n二、局部最优控制问题与局部 HJBE\n1. **局部无限时域值函数式 4**：\n$$V_i(x_i(t), u_i) = \\int_t^{\\infty} \\big(x_i^{\\mathsf{T}}(\\tau)Q_i x_i(\\tau) + u_i^{\\mathsf{T}}(\\tau)R_i u_i(\\tau)\\big)\\mathrm{d}\\tau$$\n其中 $Q_i \\in \\mathbb{R}^{n_i \\times n_i}$ 与 $R_i \\in \\mathbb{R}^{m_i \\times m_i}$ 均为正定对称加权矩阵。\n2. **定义 1 容许局部控制策略**：若 $u_i(x_i)$ 在 $\\Omega_i \\in \\mathbb{R}^{n_i}$ 上连续、满足 $u_i(0)=0$、镇定互联子系统式 1 且对所有 $x_i \\in \\Omega_i$ 使 $V_i(x_{i0})$ 有限，则称 $u_i(x_i) \\in \\psi_i(\\Omega_i)$ 为关于式 4 的容许局部控制策略。\n3. **局部李雅普诺夫方程与哈密顿函数式 5 至式 6**：当 $V_i(x_i)$ 连续可微且 $u_i \\in \\psi_i(\\Omega_i)$ 时，式 4 的无穷小微分形式为\n$$\\nabla V_i^{\\mathsf{T}}(x_i)\\dot{x}_i + x_i^{\\mathsf{T}}Q_i x_i + u_i^{\\mathsf{T}}R_i u_i = 0$$\n其中 $\\nabla V_i^{\\mathsf{T}}(x_i) = \\partial V_i(x_i)/\\partial x_i$。相应定义局部哈密顿函数\n$$H_i(x_i, \\nabla V_i, u_i) = \\nabla V_i^{\\mathsf{T}}(x_i)\\dot{x}_i + x_i^{\\mathsf{T}}Q_i x_i + u_i^{\\mathsf{T}}R_i u_i.$$\n4. **局部 HJBE 与最优控制式 7 至式 9**：依据贝尔曼最优性原理，局部最优值函数 $V_i^*(x_i)$ 满足局部 HJBE\n$$\\min_{u_i \\in \\psi_i(\\Omega_i)} H_i(x_i, \\nabla V_i, u_i) = 0$$\n且 $V_i^*(x_i(t), u_i^*) = \\int_t^{\\infty}(x_i^{\\mathsf{T}}Q_i x_i + u_i^{*\\mathsf{T}}R_i u_i^*)\\mathrm{d}\\tau$、$V_i^*(0,0)=0$；假定极小值存在唯一，局部最优控制输入为\n$$u_i^*(x_i) = \\arg\\min_{u_i \\in \\psi_i(\\Omega_i)} H_i(x_i, \\nabla V_i, u_i).$$\n\n三、事件触发采样机制、补充假设与控制目标\n1. **从时间触发向事件触发的转化**：式 7 对应的时间调度最优策略需要持续计算与传输，造成执行器与被控对象之间的通信带宽和能量浪费。论文引入单调递增采样时刻序列 $\\{t_j\\}_{j=0}^{\\infty}$，满足 $0 \\le t_0 < t_1 < \\dots < t_j < \\dots$ 且 $\\lim_{j\\to\\infty} t_j = \\infty$。采样状态记为 $x_{ij} \\triangleq x_i(t_j)$，在区间 $t \\in [t_j, t_{j+1})$ 上由零阶保持器保持不变，从而将离散采样状态映射为连续时间分段常值输入 $u_i(x_{ij})$。\n2. **事件触发误差式 10**：定义子系统当前状态与最近一次采样状态之差\n$$e_{ij}(t) = x_i(t) - x_{ij}, \\quad \\forall t \\in [t_j, t_{j+1}), \\; j \\in \\mathbb{N}.$$\n一旦事件触发判据被打破，立即对局部状态重新采样为 $x_{ij}$，将 $e_{ij}(t)$ 复位为 $0$ 并更新控制输入。\n3. **假设 2 与假设 3**：\n   - 假设 2 式 11：存在正常数 $k_i$ 使 $\\|u_i^*(x_i) - u_i^*(x_{ij})\\| \\le k_i\\|x_i - x_{ij}\\| = k_i\\|e_{ij}\\|$。\n   - 假设 3：存在正常数 $b_{i\\mathrm{f}}$ 使 $\\sup_{x_i \\in \\Omega_i} \\|f_i(x_i)\\| \\le b_{i\\mathrm{f}}\\|x_i\\|$。\n4. **总控制目标**：设计基于 PSO-ADP 的事件触发局部控制策略集合 $u_1(x_{1j}), \\dots, u_N(x_{Nj})$，在最小化各自局部值函数的同时驱动全部子系统实际状态渐近趋于平衡点，保证整个闭环非线性互联系统渐近稳定。",
+      "keyTakeaway": "第 2 节建立了完整建模链条：式 1 至式 3 刻画互联与标称动力学，式 4 至式 9 导出局部 HJBE，式 10 与零阶保持器构建事件触发误差，三条假设与定义 1 奠定后续证明前提。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Problem Statement and Assumption 1",
+        "verbatimQuote": "The nonlinear terms fi(xi), gi(xi), and hi(x) denote the drift function, the control input matrix, and the interconnection, respectively. Assumption 1 [3], [11], [36]: The nonlinear terms fi(xi) and gi(xi) are known, both them and hi(x) are differentiable and Lipschitz in their arguments satisfying fi(0) = 0 and hi(0) = 0, and the subsystem (1) is controllable. Since the interconnection term hi(x) is relevant to the global states of the entire interconnected system and satisfies the Lipschitz condition according to Assumption 1, it implies ∥hi(x)∥≤ N k=1 dik∥xk∥ (2) where dik ≥0 is an unknown Lipschitz constant.",
+        "highlightAnchors": [
+          "denote the drift function, the control input matrix",
+          "differentiable and Lipschitz in their arguments",
+          "relevant to the global states of the entire"
+        ],
+        "highlightKeywords": [
+          "drift function, the control input matrix, and the interconnection",
+          "differentiable and Lipschitz in their arguments",
+          "unknown Lipschitz constant"
+        ],
+        "image": "evidence/P16/P16-Q05.webp",
+        "fullPageImage": "pages/P16/p03.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P16-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 3-A 节基于粒子群优化的单隐层局部评判神经网络设计中，近似局部哈密顿误差记为 $e_{icp}$，第 $p$ 个粒子的适应度函数定义为 $\\mathrm{fit}_{ip} = \\exp(-\\|e_{icp}\\|)$。结合式 16 至式 18 以及注记 2，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "适应度函数 $\\mathrm{fit}_{ip}$ 取值被约束在区间 $(0, 1]$ 内，当且仅当 $\\mathrm{fit}_{ip}$ 趋近于 $1$ 时对应 $e_{icp}$ 趋近于 $0$，即找到最优粒子位置与最优评判网络权重向量。"
+        },
+        {
+          "key": "B",
+          "text": "适应度函数 $\\mathrm{fit}_{ip}$ 取值范围为 $[0, +\\infty)$，优化目标是令 $\\mathrm{fit}_{ip}$ 趋近于 $0$ 从而使近似哈密顿函数趋近于负无穷。"
+        },
+        {
+          "key": "C",
+          "text": "式 18 是唯一允许使用的适应度函数形式，若改用其他有界函数将直接破坏事件触发判据式 25 的成立。"
+        },
+        {
+          "key": "D",
+          "text": "局部评判网络必须配合独立的局部执行神经网络与局部互联辨识神经网络，三者权重同时编码进同一粒子位置向量中。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由式 16 与式 17 可知，在理想情形下局部哈密顿函数满足 $H_i(x_i, \\nabla V_i^*(x_i), u_i^*(x_i)) = 0$，因此近似局部哈密顿值 $\\hat{H}_i(x_{ij}, \\nabla \\hat{V}_i(x_{ij}), \\hat{u}_i(x_{ij})) = \\nabla \\hat{V}_i^{\\mathsf{T}}(x_{ij})\\dot{x}_{ij}(t) + x_{ij}^{\\mathsf{T}}Q_i x_{ij} + \\hat{u}_i^{\\mathsf{T}}(x_{ij})R_i \\hat{u}_i(x_{ij}) = e_{ic}$ 即为哈密顿逼近误差。引入粒子群优化后，第 $p$ 个粒子代表一个候选评判网络权重向量 $W_{icp}$，其适应度函数式 18 为 $\\mathrm{fit}_{ip} = \\exp(-\\|e_{icp}\\|)$。由于 $\\|e_{icp}\\| \\ge 0$，函数值严格落在 $(0, 1]$ 内且随 $\\|e_{icp}\\|$ 减小而单调增大，当 $\\mathrm{fit}_{ip}$ 趋近于 $1$ 时表示 $e_{icp}$ 趋近于 $0$，对应粒子即为最优评判网络权重向量。选项 B 搞反了单调方向与值域；选项 C 与注记 2 直接矛盾，注记 2 明确说明只要函数值保持有界并能反映 $e_{ic}$ 的演化趋势，也可选取其他适应度函数；选项 D 错误，论文图 1 采用仅含单个局部评判神经网络的结构，控制策略由式 24 间接导出，无需执行网络与辨识网络。",
+      "keyTakeaway": "PSO 将评判网络权重训练转化为适应度最大化问题：指数适应度 fit_ip 严格落在 0 到 1 之间，越接近 1 表示哈密顿误差越小，且可替换为其他能反映 e_ic 演化的有界函数。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · PSO Fitness Function",
+        "verbatimQuote": "Based on the definition of eic, the local Hamiltonian can be approximated precisely as long as eic reaches zero or a small neighborhood. In order to attain this objective, the local critic NN is obtained by tuning its weight vector, which will be trained by introducing the PSO algorithm next. In the PSO algorithm, each particle is aspected by two parameters, namely, position and velocity. The particle position is evaluated by a fitness value to be optimized.",
+        "highlightAnchors": [
+          "local Hamiltonian can be approximated precisely",
+          "tuning its weight vector, which will be",
+          "two parameters, namely, position and velocity"
+        ],
+        "highlightKeywords": [
+          "local Hamiltonian can be approximated precisely",
+          "trained by introducing the PSO algorithm",
+          "evaluated by a fitness value to be optimized"
+        ],
+        "image": "evidence/P16/P16-Q06.webp",
+        "fullPageImage": "pages/P16/p04.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P16-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在论文第 3-A 节式 19 至式 20 的粒子速度与位置更新公式及注记 1 中，加速度因子 $c_{i1}$、$c_{i2}$ 与惯性权重 $\\omega_i$ 的表达式及其参数选取影响，下列描述完全符合原文的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "惯性权重按 $\\omega_i = \\omega_{i\\min} + (m_i / M_i)(\\omega_{i\\max} - \\omega_{i\\min})$ 随迭代步 $m_i$ 变化；加速度因子 $c_{i1}, c_{i2}$ 过大易使粒子越过最优解，过小则会延长搜索耗时并消耗更多计算资源，实际通过试错选取。"
+        },
+        {
+          "key": "B",
+          "text": "惯性权重按 $\\omega_i = \\omega_{i\\max} - (m_i / M_i)(\\omega_{i\\max} - \\omega_{i\\min})$ 递减；加速度因子 $c_{i1}, c_{i2}$ 越大越能保证无超调地单调收敛至局部极值。"
+        },
+        {
+          "key": "C",
+          "text": "随机系数 $r_{i1}, r_{i2}$ 取值于区间 $[-1, 1]$，加速度因子 $c_{i1}$ 推动粒子向全局最优 $p_{igb}$ 移动，而 $c_{i2}$ 推动粒子向个体历史最优 $p_{iplb}$ 移动。"
+        },
+        {
+          "key": "D",
+          "text": "加速度因子 $c_{i1}$ 与 $c_{i2}$ 可由局部加权矩阵 $Q_i$ 与 $R_i$ 的最小特征值直接解析计算得出，无需依赖仿真搜索表现进行试错调节。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "核对第 4 页末至第 5 页首的式 19、式 20 及注记 1：粒子速度更新为 $v_{icp}(t+1) = \\omega_i v_{icp}(t) + c_{i1}r_{i1}(p_{iplb}(t) - W_{icp}(t)) + c_{i2}r_{i2}(p_{igb} - W_{icp}(t))$，位置更新为 $W_{icp}(t+1) = W_{icp}(t) + v_{icp}(t+1)$。其中惯性权重严格写为 $\\omega_i = \\omega_{i\\min} + (m_i/M_i)(\\omega_{i\\max} - \\omega_{i\\min})$，$m_i$ 与 $M_i$ 分别为当前迭代步与最大迭代步数；$r_{i1}, r_{i2} \\in (0, 1)$ 为随机常数；$c_{i1}$ 对应个体历史最优 $p_{iplb}$ 的认知加速项，$c_{i2}$ 对应群体全局最优 $p_{igb}$ 的社会加速项。注记 1 明确指出：若 $c_{i1}, c_{i2}$ 选得过大，粒子可能直接跨过最优解；若选得过小，搜索过程将十分耗时并消耗更多计算资源；因此需根据实际搜索性能通过“试错”方法权衡粒子位置与速度。选项 B 写反了 $\\omega_i$ 的公式并违背了过大易越过最优解的结论；选项 C 写错了 $r_{i1}, r_{i2}$ 的区间并互换了 $c_{i1}, c_{i2}$ 对应的牵引目标；选项 D 违背了注记 1 关于试错选取的明确说明。",
+      "keyTakeaway": "式 19 中惯性权重按当前迭代比例在最小值与最大值之间线性递增，加速度因子过大易跨过最优解、过小则搜索耗时，实际须按搜索效果试错权衡。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Remark 1",
+        "verbatimQuote": "The acceleration factors ci1 and ci2 represent the weights of the stochastic acceleration items which push each particle toward piplb and pigb. Thus, on the one hand, if they are selected too large, the particles may cross the optimal solution, but on the other hand, if they are selected too small, the search process will be time consuming and spends more computational resources. That is to say, ci1, ci2, and other parameters in the learning process cannot be chosen too large or too small since they are employed to tradeoff the position and velocity of particles.",
+        "highlightAnchors": [
+          "the weights of the stochastic acceleration items",
+          "the particles may cross the optimal solution",
+          "tradeoff the position and velocity of particles"
+        ],
+        "highlightKeywords": [
+          "may cross the optimal solution",
+          "time consuming and spends more computational resources",
+          "tradeoff the position and velocity of particles"
+        ],
+        "image": "evidence/P16/P16-Q07.webp",
+        "fullPageImage": "pages/P16/p05.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P16-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "论文第 3-E 节注记 4 对比了集中式、分布式与局部三种控制架构，并解释了局部控制方案如何处理未知全局互联项 $h_i(x)$ 的耦合影响。下列说法完全符合注记 4 论述的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "分布式控制完全不需要相邻子系统间的数据传输，因而比局部控制结构更简单且通信安全性更高。"
+        },
+        {
+          "key": "B",
+          "text": "集中式控制随系统规模扩大而结构复杂且调参困难，分布式控制需要邻近子系统交互信息从而占用通信资源并影响通信安全；局部控制仅用局部信息，并在稳定性分析中借助恰当选取的权重矩阵 $R_i$ 依据式 31 抵消互联项的影响。"
+        },
+        {
+          "key": "C",
+          "text": "局部控制必须增设一个全局互联观测器来实时重构 $h_i(x)$，再将其反向注入控制输入 $\\hat{u}_i(x_{ij})$ 以精确对消耦合项。"
+        },
+        {
+          "key": "D",
+          "text": "局部控制仅适用于各子系统之间互联项严格等于 $0$ 的完全解耦系统，无法保证存在不为 $0$ 的互联项 $h_i(x)$ 时的闭环稳定性。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "注记 4 在第 7 页从架构对比与互联项抵消机理两方面进行了系统说明：在架构层面，集中式控制需要掌握整个系统的全部状态信息，随着系统规模增大结构愈发复杂、控制参数难以选取；分布式控制依赖相邻子系统之间必要的信息交换，既占用通信资源又影响通信安全；局部控制仅采用各自子系统的局部信息，显著简化设计步骤与控制器结构。在互联项处理层面，一方面依据假设 1 的李普希茨性可将互联项 $h_i(x)$ 放缩为范数上界式 2；另一方面稳定性分析式 31 表明，局部值函数隐含的二次控制惩罚项 $-\\frac{1}{4}\\nabla V_i^{*\\mathsf{T}} g_i R_i^{-1} g_i^{\\mathsf{T}}\\nabla V_i^*$ 可以通过合理选择权重矩阵 $R_i$ 满足 $R_i < \\frac{1}{2D^2}I_{m_i}$ 来抵消互联项带来的正定二次项 $\\frac{D^2}{2}\\|\\nabla V_i^{*\\mathsf{T}}g_i\\|^2$，从而消除互联耦合对 $\\dot{L} \\le 0$ 的不利影响。选项 A 与注记 4 相反；选项 C 与 D 均不符合该方案无需互联观测器且可镇定强耦合非线性互联系统的事实。",
+      "keyTakeaway": "局部控制相较集中式与分布式避免了高维结构复杂度和邻间通信安全隐患，并通过按式 31 选取足够小的权重矩阵 R_i 来抵消互联项耦合影响。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-E · Remark 4",
+        "verbatimQuote": "Moreover, it is noted that one of the main challenges in developing the local control scheme is how to deal with the effect of interconnection terms hi(x). On the one hand, the interconnection term hi(x) is converted into (2) since it is assumed to be Lipschitz based on Assumption 1, and then placed in the local optimal value function (4) in [16]. On the other hand, from the stability analysis, we can see that the local value function (4) contains the interconnection information, which can be counteracted with the help of the parameter Ri. Thus, the influence of the interconnection can be removed.",
+        "highlightAnchors": [
+          "one of the main challenges in developing",
+          "converted into (2) since it is assumed",
+          "counteracted with the help of the parameter"
+        ],
+        "highlightKeywords": [
+          "deal with the effect of interconnection terms",
+          "counteracted with the help of the parameter Ri",
+          "influence of the interconnection can be removed"
+        ],
+        "image": "evidence/P16/P16-Q08.webp",
+        "fullPageImage": "pages/P16/p07.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P16-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "从局部哈密顿函数式 6 与局部 HJBE 式 7 出发，逐步推导时间触发局部最优控制律式 21、关键变换恒等式 22、事件触发局部最优控制律式 23 以及基于单隐层评判神经网络的事件触发近似局部控制律式 24，并结合图 1 完整说明闭环控制架构的各功能模块及信号流向。",
+      "answer": "由局部哈密顿函数关于控制输入的一阶最优性条件 $\\partial H_i / \\partial u_i = 0$ 得时间触发局部最优控制律 $u_i^*(x_i) = -\\frac{1}{2}R_i^{-1}g_i^{\\mathsf{T}}(x_i)\\nabla V_i^*(x_i)$ 及恒等式 $\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i) = -2u_i^{*\\mathsf{T}}(x_i)R_i$。在触发区间 $[t_j, t_{j+1})$ 上引入零阶保持器采样状态 $x_{ij}$ 后得到事件触发最优策略 $u_i^*(x_{ij}) = -\\frac{1}{2}R_i^{-1}g_i^{\\mathsf{T}}(x_{ij})\\nabla V_i^*(x_{ij})$；再将局部评判神经网络梯度 $\\nabla \\hat{V}_i(x_{ij}) = \\nabla \\sigma_{ic}^{\\mathsf{T}}(x_{ij})\\hat{W}_{ic}$ 代入，间接导出事件触发局部控制律 $\\hat{u}_i(x_{ij}) = -\\frac{1}{2}R_i^{-1}g_i^{\\mathsf{T}}(x_{ij})\\nabla \\sigma_{ic}^{\\mathsf{T}}(x_{ij})\\hat{W}_{ic}$。图 1 采用仅含单个局部评判神经网络的闭环结构，由近似哈密顿与理想哈密顿之差 $e_{ic}$ 驱动 PSO 调权，再将更新后的评判网络输出送入事件触发局部控制律与零阶保持器作用于子系统。",
+      "explanation": "一、时间触发与事件触发局部控制律推导\n1. **时间触发局部最优控制律式 21**：针对标称子系统 $\\dot{x}_i = f_i(x_i) + g_i(x_i)u_i$，局部哈密顿函数为\n$$H_i(x_i, \\nabla V_i, u_i) = \\nabla V_i^{\\mathsf{T}}(x_i)\\big(f_i(x_i) + g_i(x_i)u_i\\big) + x_i^{\\mathsf{T}}Q_i x_i + u_i^{\\mathsf{T}}R_i u_i.$$\n由于 $R_i > 0$ 且式 7 极小值存在唯一，对 $H_i$ 关于 $u_i$ 求偏导并令其为 $0$：\n$$\\frac{\\partial H_i}{\\partial u_i} = g_i^{\\mathsf{T}}(x_i)\\nabla V_i^*(x_i) + 2R_i u_i^*(x_i) = 0$$\n解得时间触发局部最优控制律式 21：\n$$u_i^*(x_i) = -\\frac{1}{2}R_i^{-1}g_i^{\\mathsf{T}}(x_i)\\nabla V_i^*(x_i).$$\n2. **关键恒等式 22**：对式 21 两边取转置并右乘正定对称矩阵 $R_i$，整理得到用于后续李雅普诺夫导数展开的关键关系式 22：\n$$\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i) = -2u_i^{*\\mathsf{T}}(x_i)R_i.$$\n3. **事件触发最优控制律式 23**：在任意触发间隔 $t \\in [t_j, t_{j+1})$ 上，状态通过采样保持环节固定为 $x_{ij} = x_i(t_j)$，将式 21 在触发时刻 $t_j$ 离散采样并通过零阶保持器维持为常值，可得式 23：\n$$u_i^*(x_{ij}) = -\\frac{1}{2}R_i^{-1}g_i^{\\mathsf{T}}(x_{ij})\\nabla V_i^*(x_{ij}).$$\n在未满足下一次触发判据前，零阶保持器维持该控制信号不变。\n4. **基于局部评判神经网络的事件触发近似控制律式 24**：采用单隐层局部评判神经网络 $\\hat{V}_i(x_i) = \\hat{W}_{ic}^{\\mathsf{T}}\\sigma_{ic}(x_i)$ 逼近 $V_i^*(x_i)$，其梯度为 $\\nabla \\hat{V}_i(x_i) = \\nabla \\sigma_{ic}^{\\mathsf{T}}(x_i)\\hat{W}_{ic}$。结合假设 2，用 $\\nabla \\hat{V}_i(x_{ij})$ 替换式 23 中的未知理想梯度 $\\nabla V_i^*(x_{ij})$，间接导出可实现的事件触发局部控制律式 24：\n$$\\hat{u}_i(x_{ij}) = -\\frac{1}{2}R_i^{-1}g_i^{\\mathsf{T}}(x_{ij})\\nabla \\hat{V}_i(x_{ij}) = -\\frac{1}{2}R_i^{-1}g_i^{\\mathsf{T}}(x_{ij})\\nabla \\sigma_{ic}^{\\mathsf{T}}(x_{ij})\\hat{W}_{ic}.$$\n\n二、图 1 闭环控制架构与信号流向\n论文第 4 页图 1 展示了仅包含单一局部评判神经网络的闭环架构，不包含执行网络与辨识网络，由以下回路协同工作：\n1. **底部前向控制通道**：事件触发判据模块式 25 将触发信号送入事件触发局部控制策略模块式 24，随后经零阶保持器输出分段常值控制信号 $\\hat{u}_i$ 驱动互联子系统式 1，子系统输出状态导数 $\\dot{x}_i$ 经积分器 $\\frac{1}{s}$ 生成实时状态 $x_i$。\n2. **事件触发检测反馈回路**：实时状态 $x_i$ 与当前保持的控制输入 $\\hat{u}_i$ 同步反馈至事件触发判据模块式 25，用于实时计算误差范数 $\\|e_{ij}\\|^2$ 与状态依赖阈值 $e_{iT}$。\n3. **哈密顿误差与 PSO 权重更新回路**：信号 $x_i$、$\\dot{x}_i$ 与 $\\hat{u}_i$ 分别送入理想哈密顿模块与近似哈密顿模块，二者相减形成哈密顿逼近误差 $e_{ic} = \\hat{H}_i - H_i$ 送入 PSO 算法模块式 18 至式 20；PSO 算法依据适应度函数 $\\mathrm{fit}_{ip} = \\exp(-\\|e_{icp}\\|)$ 更新局部评判神经网络式 14 的权重向量 $\\hat{W}_{ic}$，更新后的局部评判网络梯度直接送入事件触发局部控制策略模块式 24 完成策略改进。",
+      "keyTakeaway": "控制律采用单一局部评判网络间接导出：由局部 HJBE 一阶最优性条件得式 21 与式 22，再借零阶保持器与评判网络梯度得式 23 至式 24，图 1 中由 e_ic 驱动 PSO 调权。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-B · Event-Triggered Local Control",
+        "verbatimQuote": "Since the ZOH is introduced, we can observe from (23) that the control input signal keeps unchanged when the event is not triggered, and u∗ i (xij) is a discretized value of (21) at the triggering time instant tj. Hence, according to Assumption 2, the event-triggered local control policy (23) can be approximated by",
+        "highlightAnchors": [
+          "in the event-triggered case, the local optimal",
+          "control input signal keeps unchanged when the event",
+          "according to Assumption 2, the event-triggered local"
+        ],
+        "highlightKeywords": [
+          "keeps unchanged when the event is not triggered",
+          "discretized value of (21)",
+          "event-triggered local control policy (23)"
+        ],
+        "image": "evidence/P16/P16-Q09.webp",
+        "fullPageImage": "pages/P16/p05.webp",
+        "highlightLines": 28
+      }
+    },
+    {
+      "id": "P16-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整写出论文第 8 页算法 1 即基于粒子群优化的自适应动态规划局部控制算法的全部核心步骤与数学公式式 41 至式 46，重点剖析条件分支 $q_i \\le M_i$ 与 $q_i > M_i$ 的差异以及迭代终止判定机制。",
+      "answer": "算法 1 将粒子群权重搜索嵌入局部策略迭代框架：初始化迭代计数器 $q_i = 0$、$V_i^{(0)} = 0$、初始容许局部控制策略 $u_i^{(0)}(x_{ij})$、最大演化代数 $M_i$、搜索维数 $l_i$、$P_i$ 个随机粒子及精度阈值 $\\xi_i$；按式 41 至式 44 计算初始哈密顿误差、适应度并更新粒子速度与位置；进入循环 $q_i = q_i + 1$ 后，若 $q_i \\le M_i$ 则在执行粒子群演化寻优的同时求解局部非线性李雅普诺夫方程式 45 并按式 46 更新控制策略，若 $q_i > M_i$ 则冻结已求得的最优粒子位置 $W_{ic}$ 并继续执行式 45 策略评估与式 46 策略更新；两条分支均以相邻两步值函数偏差 $\\|V_i^{(q_i)}(x_{ij}) - V_i^{(q_i-1)}(x_{ij})\\| \\le \\xi_i$ 作为迭代收敛终止判据。",
+      "explanation": "一、算法 1 完整执行流程与核心方程\n1. **步骤 1 初始化**：针对第 $i$ 个子系统，定义 $q_i$ 为第 $q$ 次采样迭代序号，设 $q_i = 0$、$V_i^{(0)} = 0$，从给定的初始容许局部控制策略 $u_i^{(0)}(x_{ij})$ 出发。选定最大演化迭代步数 $M_i$、搜索维数 $l_i$，随机生成 $P_i$ 个初始粒子，并设定一组较小的正常数收敛阈值 $\\xi_i$。\n2. **步骤 2 初始误差与适应度评估**：对每个初始粒子 $p = 1, 2, \\dots, P_i$，按式 41 计算局部评判神经网络的哈密顿逼近误差：\n$$e_{icp} = x_{ij}^{\\mathsf{T}}Q_i x_{ij} + u_i^{(0)\\mathsf{T}}R_i u_i^{(0)} + \\hat{W}_{icp}^{\\mathsf{T}}\\nabla \\sigma_{ic}(x_{ij})\\dot{x}_{ij}.$$\n随后按式 42 计算适应度值：\n$$\\mathrm{fit}_{ip} = \\exp(-\\|e_{icp}\\|).$$\n据此确定各粒子的局部最优位置 $p_{iplb}$ 以及全群体的全局最优位置 $p_{igb}$。\n3. **步骤 3 粒子速度与位置初次更新**：按式 43 更新第 $p$ 个粒子的速度：\n$$v_{icp}(t+1) = \\omega_i v_{icp}(t) + c_{i1}r_{i1}\\big(p_{iplb}(t) - W_{icp}(t)\\big) + c_{i2}r_{i2}\\big(p_{igb} - W_{icp}(t)\\big)$$\n并按式 44 更新粒子位置即候选权重向量：\n$$W_{icp}(t+1) = W_{icp}(t) + v_{icp}(t+1).$$\n4. **步骤 4 计数递增**：令 $q_i = q_i + 1$。\n5. **步骤 5 至步骤 9 主演化分支 $q_i \\le M_i$**：\n   - 步骤 6：重新由式 41 计算误差 $e_{icp}$、由式 42 计算适应度 $\\mathrm{fit}_{ip}$，刷新 $p_{iplb}$ 与 $p_{igb}$，并继续更新速度 $v_{icp}$ 与位置 $W_{icp}$。\n   - 步骤 7 策略评估：使用上一轮控制策略 $u_i^{(q_i - 1)}(x_{ij})$ 求解局部非线性李雅普诺夫方程式 45：\n     $$0 = \\nabla V_i^{(q_i)\\mathsf{T}}(x_{ij})\\big(f_i(x_{ij}) + g_i(x_{ij})u_i^{(q_i-1)}\\big) + U_i\\big(x_{ij}, u_i^{(q_i-1)}\\big)$$\n     其中局部效用函数 $U_i(x_{ij}, u_i^{(q_i-1)}) = x_{ij}^{\\mathsf{T}}Q_i x_{ij} + u_i^{(q_i-1)\\mathsf{T}}R_i u_i^{(q_i-1)}$。\n   - 步骤 8 策略改进：由式 42 计算当前适应度值，并按式 46 更新局部控制策略：\n     $$u_i^{(q_i)}(x_{ij}) = -\\frac{1}{2}R_i^{-1}g_i^{\\mathsf{T}}(x_{ij})\\nabla V_i^{(q_i)}(x_{ij}).$$\n   - 步骤 9 终止检验：若满足 $\\|V_i^{(q_i)}(x_{ij}) - V_i^{(q_i-1)}(x_{ij})\\| \\le \\xi_i$，则停止迭代并输出近似局部最优控制律；否则返回步骤 4。\n6. **步骤 10 至步骤 14 权重锁定分支 $q_i > M_i$**：\n   - 步骤 11：停止粒子群继续演化，提取并固定当前最优粒子位置作为最终评判网络权重 $W_{ic}$。\n   - 步骤 12：继续利用式 45 求解局部非线性李雅普诺夫方程，并由式 46 更新局部控制策略。\n   - 步骤 13 至步骤 14：检验 $\\|V_i^{(q_i)}(x_{ij}) - V_i^{(q_i-1)}(x_{ij})\\| \\le \\xi_i$，满足则停止并返回近似局部最优控制律，否则回到步骤 4。\n\n二、双分支设计与算法特性分析\n设置 $q_i \\le M_i$ 与 $q_i > M_i$ 两个分支的作用在于把粒子群的随机演化预算严格控制在最大代数 $M_i$ 以内：在 $M_i$ 步以内持续并行开展全局权重搜索与策略迭代，一旦超过 $M_i$ 步即锁定最优权重 $W_{ic}$ 以避免粒子群陷入无限搜索消耗算力，同时保留式 45 与式 46 的策略评估改进环路直至满足值函数收敛精度 $\\xi_i$。",
+      "keyTakeaway": "算法 1 将 PSO 粒子搜索与策略迭代式 45 至式 46 结合：q_i <= M_i 时边搜索权重边更新策略，q_i > M_i 时锁定最优权重 W_ic，统一以相邻值函数差范数不超过 xi_i 终止。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section III-E · Algorithm 1",
+        "verbatimQuote": "1: For the ith subsystem, define qi as the qth sampling time-instant. Let qi = 0 and V(0) i = 0, and start from a given initial admissible local control policy u(0) i (xij). Select the maximum evolutionary iterations Mi, the search dimension li, Pi initial particles randomly, and a set of small positive constants ξi.",
+        "highlightAnchors": [
+          "start from a given initial admissible local control",
+          "Select the maximum evolutionary iterations",
+          "set the local best particle position"
+        ],
+        "highlightKeywords": [
+          "initial admissible local control policy",
+          "maximum evolutionary iterations",
+          "small positive constants"
+        ],
+        "image": "evidence/P16/P16-Q10.webp",
+        "fullPageImage": "pages/P16/p08.webp",
+        "highlightLines": 31
+      }
+    },
+    {
+      "id": "P16-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "根据论文第 5 页引理 1 给出的粒子群系统均方收敛定理，给定非负参数 $\\omega_i, c_{i1}, c_{i2} \\ge 0$，参数元组 $\\{\\omega_i, c_{i1}, c_{i2}\\}$ 使粒子群系统均方收敛至全局最优位置 $g_{igb}$ 必须同时满足的一组完整代数不等式是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0 \\le \\omega_i < 1$、$c_{i1} + c_{i2} > 0$，且 $0 < \\zeta(1) < \\dfrac{c_{i2}^2(1 + \\omega_i)}{6}$，其中 $\\zeta(1) = -(c_{i1}+c_{i2})\\omega_i^2 + \\left(\\frac{1}{6}c_{i1}^2 + \\frac{1}{6}c_{i2}^2 + \\frac{1}{2}c_{i1}c_{i2}\\right)\\omega_i + c_{i1} + c_{i2} - \\frac{1}{3}c_{i1}^2 - \\frac{1}{3}c_{i2}^2 - \\frac{1}{2}c_{i1}c_{i2}$。"
+        },
+        {
+          "key": "B",
+          "text": "$0 < \\omega_i \\le 1$、$c_{i1} c_{i2} > 0$，且 $0 < \\zeta(1) < \\dfrac{c_{i1}^2(1 - \\omega_i)}{6}$，其中 $\\zeta(1) = (c_{i1}+c_{i2})\\omega_i^2 - \\frac{1}{2}c_{i1}c_{i2}\\omega_i + c_{i1} + c_{i2}$。"
+        },
+        {
+          "key": "C",
+          "text": "$0 \\le \\omega_i < 1$、$c_{i1} + c_{i2} > 4$，且 $\\zeta(1) \\ge \\dfrac{(c_{i1} + c_{i2})^2(1 + \\omega_i)}{6}$。"
+        },
+        {
+          "key": "D",
+          "text": "$\\omega_i > 1$、$c_{i1} = c_{i2} > 0$，且只要粒子数 $P_i \\ge 200$ 即保证粒子位置依概率 $1$ 收敛至理想权重 $W_{ic}^*$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 5 页引理 1 援引文献 [38] 精确给出了粒子群参数元组 $\\{\\omega_i, c_{i1}, c_{i2}\\}$ 的均方收敛充分条件：在 $\\omega_i, c_{i1}, c_{i2} \\ge 0$ 前提下，必须同时满足三条不等式，即 $0 \\le \\omega_i < 1$、$c_{i1} + c_{i2} > 0$ 以及 $0 < \\zeta(1) < c_{i2}^2(1 + \\omega_i)/6$，其中多项式严格定义为 $\\zeta(1) = -(c_{i1}+c_{i2})\\omega_i^2 + (\\frac{1}{6}c_{i1}^2 + \\frac{1}{6}c_{i2}^2 + \\frac{1}{2}c_{i1}c_{i2})\\omega_i + c_{i1} + c_{i2} - \\frac{1}{3}c_{i1}^2 - \\frac{1}{3}c_{i2}^2 - \\frac{1}{2}c_{i1}c_{i2}$。在此条件下，局部最优位置 $p_{iplb}$ 以概率 $1$ 收敛至全局最优位置 $p_{igb}$，局部评判神经网络权重向量 $W_{icp}(t)$ 随机演化并均方收敛至全局最优位置 $g_{igb}$。选项 B 篡改了惯性权重区间、上界分子因子与 $\\zeta(1)$ 多项式；选项 C 颠倒了 $\\zeta(1)$ 的不等号方向并虚构了 $c_{i1}+c_{i2}>4$；选项 D 将 $\\omega_i$ 错写成大于 $1$ 且错将收敛目标写成理想权重 $W_{ic}^*$，与引理 1 不符。",
+      "keyTakeaway": "引理 1 给出 PSO 均方收敛至全局最优位置的三条精确约束：惯性权重落在 0 到 1 之间、两加速度因子之和大于 0，以及多项式 zeta 严格大于 0 且小于规定上界。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Lemma 1",
+        "verbatimQuote": "Lemma 1: Given ωi, ci1, ci2 ≥0, if 0 ≤ωi < 1, ci1 + ci2 > 0, and 0 < ζ(1) < (c2 i2(1 + ωi)/6) are all satisfied together, the particle swarm system determined by parameter tuple {ωi, ci1, ci2} will converge in mean square to the global best position gigb, where ζ(1) = −(ci1 + ci2)ω2 i + ([1/6]c2 i1 + (1/6)c2 i2 + (1/2)ci1ci2)ωi + ci1 + ci2 −(1/3)c2 i1 −(1/3)c2 i2 − (1/2)ci1ci2. It indicates that the local best position piplb converges to the global best position pigb with probability 1.",
+        "highlightAnchors": [
+          "the particle swarm system determined by parameter",
+          "converge in mean square to the global best",
+          "converges to the global best position"
+        ],
+        "highlightKeywords": [
+          "converge in mean square",
+          "global best position",
+          "with probability 1"
+        ],
+        "image": "evidence/P16/P16-Q11.webp",
+        "fullPageImage": "pages/P16/p05.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P16-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 2,
+      "stem": "关于论文定理 1 中保证闭环非线性互联系统渐近稳定的事件触发判据式 25 以及配套的矩阵参数约束，下列各项表述完全正确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "触发判据为 $\\|e_{ij}\\|^2 \\le \\dfrac{\\Lambda_i(1-\\beta_i^2)\\|x_i\\|^2 + \\lambda_{\\min}(R_i)\\|\\hat{u}_i(x_{ij})\\|^2}{2\\lambda_{\\max}(R_i)k_i^2} - \\dfrac{2\\delta_i}{k_i^2} = e_{iT}$，其中 $\\Lambda_i = \\lambda_{\\min}(Q_i) - \\frac{1}{2}$、$\\delta_i = W_{icM}^2\\sigma_{icM}^2 + \\varepsilon_{icM}^2$，且须满足 $\\lambda_{\\min}(Q_i) > \\frac{1}{2}$ 与 $R_i < \\frac{1}{2D^2}I_{m_i}$。"
+        },
+        {
+          "key": "B",
+          "text": "触发判据为 $\\|e_{ij}\\|^2 \\le \\dfrac{\\Lambda_i(1-\\beta_i^2)\\|x_i\\|^2 + \\lambda_{\\max}(R_i)\\|\\hat{u}_i(x_{ij})\\|^2}{2\\lambda_{\\min}(R_i)k_i^2} + \\dfrac{2\\delta_i}{k_i^2} = e_{iT}$，其中 $+\\frac{2\\delta_i}{k_i^2}$ 用于补偿评判网络逼近误差并放宽阈值。"
+        },
+        {
+          "key": "C",
+          "text": "系数定义为 $\\Lambda_i = \\lambda_{\\max}(Q_i) + \\frac{1}{2}$，矩阵约束为 $R_i > 2D^2 I_{m_i}$，其中 $D = \\min_{k \\in N}\\{d_{ik}\\}$ 表示互联耦合强度的最小下界。"
+        },
+        {
+          "key": "D",
+          "text": "定理 1 仅保证闭环系统状态最终一致有界，无法证明闭环非线性互联系统的渐近稳定性，且触发阈值 $e_{iT}$ 允许取任意负实数。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "对照第 5 页定理 1 式 25 与第 6 页式 31 下方约束条件：事件触发判据严格写为\n$$\\|e_{ij}\\|^2 \\le \\frac{\\Lambda_i(1 - \\beta_i^2)\\|x_i\\|^2 + \\lambda_{\\min}(R_i)\\|\\hat{u}_i(x_{ij})\\|^2}{2\\lambda_{\\max}(R_i)k_i^2} - \\frac{2\\delta_i}{k_i^2} = e_{iT}$$\n其中 $\\Lambda_i = \\lambda_{\\min}(Q_i) - \\frac{1}{2}$，$0 < \\beta_i < 1$，$\\delta_i = W_{icM}^2\\sigma_{icM}^2 + \\varepsilon_{icM}^2$，$e_{iT} \\ge 0$。为了在式 31 中使 $-\\beta_i^2(\\lambda_{\\min}(Q_i) - \\frac{1}{2})\\|x_i\\|^2 < 0$ 且 $-\\frac{1}{2}(\\frac{1}{2}R_i^{-1} - D^2 I_{m_i})\\|\\nabla V_i^{*\\mathsf{T}} g_i\\|^2 \\le 0$，必须满足 $\\lambda_{\\min}(Q_i) > \\frac{1}{2}$ 以及 $R_i < \\frac{1}{2D^2}I_{m_i}$，其中 $D = N \\cdot \\max_{k \\in N}\\{d_{ik}\\}$。此外，式 31 中存在正定误差残项 $+4\\lambda_{\\max}(R_i)\\delta_i$，移项合并入触发阈值后必须以负号 $-\\frac{2\\delta_i}{k_i^2}$ 收紧 $e_{iT}$ 才能将其完全吸收，从而证明渐近稳定性。选项 B 搞反了 $\\lambda_{\\min}(R_i)$ 与 $\\lambda_{\\max}(R_i)$ 位置并把 $-\\frac{2\\delta_i}{k_i^2}$ 错写成正号；选项 C 写错了 $\\Lambda_i$、$R_i$ 方向与 $D$ 定义；选项 D 与文中证明渐近稳定性及要求 $e_{iT} \\ge 0$ 矛盾。",
+      "keyTakeaway": "式 25 必须扣除与逼近误差常数 delta_i 成正比的负项来吸收评判网络残差，并配合 Q_i 最小特征值大于 1/2 与 R_i 小于全局耦合反比上界以保证闭环渐近稳定。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-C · Theorem 1",
+        "verbatimQuote": "Considering the nonlinear interconnected system consisted of (1), the PSO algorithm (18)–(20) tuned local critic NN (14), and Assumptions 1 and 2, the event-triggered local control policy (24) can demonstrate the asymptotic stability of the closed-loop nonlinear interconnected system with the triggering condition as eij 2 ≤ i 1 −β2 i ∥xi∥2 + λmin(Ri) ˆui xij 2 2λmax(Ri)k2 i −2δi k2 i = eiT (25) where i = λmin(Qi) −(1/2), 0 < βi < 1 is a constant, δi = W2 icMσ 2 icM + ε2 icM, eiT ≥0 is the threshold, and λmax(·) and λmin(·) indicate the maximum and minimum eigenvalues of the matrix, respectively.",
+        "highlightAnchors": [
+          "Considering the nonlinear interconnected system consisted of",
+          "the asymptotic stability of the closed-loop nonlinear",
+          "indicate the maximum and minimum eigenvalues of"
+        ],
+        "highlightKeywords": [
+          "asymptotic stability of the closed-loop nonlinear interconnected system",
+          "is the threshold",
+          "maximum and minimum eigenvalues"
+        ],
+        "image": "evidence/P16/P16-Q12.webp",
+        "fullPageImage": "pages/P16/p05.webp",
+        "highlightLines": 40
+      }
+    },
+    {
+      "id": "P16-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "完整写出论文定理 1 情形 1 即事件未触发区间 $t \\in [t_j, t_{j+1})$ 的全部数学证明过程：构造全局李雅普诺夫候选函数式 26，逐步完成求导式 27、配方展开式 28、范数与互联项放缩式 29 至式 30、杨氏不等式与系数拆分式 31，最终严格导出事件触发判据式 25、矩阵约束条件及 $\\dot{L} < 0$ 的结论。",
+      "answer": "选取全局李雅普诺夫候选函数 $L = \\sum_{i=1}^N (V_i^*(x_i) + V_i^*(x_{ij}))$。在未触发区间 $t \\in [t_j, t_{j+1})$ 上，因 $\\dot{V}_i^*(x_{ij}) = 0$ 得 $\\dot{L} = \\sum_{i=1}^N \\nabla V_i^{*\\mathsf{T}}(x_i)\\dot{x}_i$。联立局部 HJBE、恒等式 22、配方展开、平方和不等式 $\\|a+b\\|^2 \\le 2\\|a\\|^2 + 2\\|b\\|^2$、假设 2、评判网络误差有界性、互联项上界式 2 以及杨氏不等式 $D\\|\\nabla V_i^{*\\mathsf{T}} g_i\\|\\|x_i\\| \\le \\frac{D^2}{2}\\|\\nabla V_i^{*\\mathsf{T}} g_i\\|^2 + \\frac{1}{2}\\|x_i\\|^2$，并引入 $0 < \\beta_i < 1$ 拆分状态二次项，得到式 31。当满足 $\\lambda_{\\min}(Q_i) > \\frac{1}{2}$、$R_i < \\frac{1}{2D^2}I_{m_i}$ 且式 25 成立时，对任意 $x_i \\ne 0$ 均有 $\\dot{L} \\le -\\sum_{i=1}^N \\beta_i^2(\\lambda_{\\min}(Q_i) - \\frac{1}{2})\\|x_i\\|^2 < 0$。",
+      "explanation": "一、李雅普诺夫候选函数与导数式 26 至式 27\n1. 构造涵盖全部 $N$ 个子系统的全局李雅普诺夫候选函数式 26：\n$$L = \\sum_{i=1}^{N}\\big(V_i^*(x_i) + V_i^*(x_{ij})\\big).$$\n由局部值函数式 4 的正定性可知，对任意 $x_i \\ne 0$ 有 $V_i^*(x_i) > 0$ 且 $V_i^*(0) = 0$。\n2. 在事件未触发区间 $t \\in [t_j, t_{j+1})$ 内，采样状态 $x_{ij} = x_i(t_j)$ 保持常值，因此 $\\dot{V}_i^*(x_{ij}) = 0$，直接得到式 27：\n$$\\dot{L} = \\sum_{i=1}^{N} \\dot{V}_i^*(x_i) = \\sum_{i=1}^{N} \\nabla V_i^{*\\mathsf{T}}(x_i)\\dot{x}_i.$$\n\n二、利用局部 HJBE 与恒等式 22 展开并配方得式 28\n1. 在局部 HJBE 满足 $\\nabla V_i^{*\\mathsf{T}}(x_i)f_i(x_i) = -x_i^{\\mathsf{T}}Q_i x_i - u_i^{*\\mathsf{T}}(x_i)R_i u_i^*(x_i) - \\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)u_i^*(x_i)$ 的基础上，将闭环子系统动力学与实际施加的近似控制律 $\\hat{u}_i(x_{ij})$ 代入 $\\dot{L}$，并按照论文式 28 采用与输入通道匹配的互联项形式 $+\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)h_i(x)$ 及式 22 关系 $\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i) = -2u_i^{*\\mathsf{T}}(x_i)R_i$，得到：\n$$\\dot{L} = \\sum_{i=1}^{N}\\Big(-x_i^{\\mathsf{T}}Q_i x_i - u_i^{*\\mathsf{T}}(x_i)R_i u_i^*(x_i) + 2u_i^{*\\mathsf{T}}(x_i)R_i\\big(u_i^*(x_i) - \\hat{u}_i(x_{ij})\\big) + \\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)h_i(x)\\Big).$$\n2. 借助代数恒等式 $2u_i^{*\\mathsf{T}}R_i(u_i^* - \\hat{u}_i) = (u_i^* - \\hat{u}_i)^{\\mathsf{T}}R_i(u_i^* - \\hat{u}_i) + u_i^{*\\mathsf{T}}R_i u_i^* - \\hat{u}_i^{\\mathsf{T}}R_i \\hat{u}_i$ 并在差项 $u_i^*(x_i) - \\hat{u}_i(x_{ij})$ 中插入并减去 $u_i^*(x_{ij})$，按论文式 28 写为：\n$$\\begin{aligned}\n\\dot{L} &= \\sum_{i=1}^{N}\\Big(-x_i^{\\mathsf{T}}Q_i x_i - u_i^{*\\mathsf{T}}(x_i)R_i u_i^*(x_i) \\\\\n&\\quad + \\big(u_i^*(x_i) - u_i^*(x_{ij}) + u_i^*(x_{ij}) - \\hat{u}_i(x_{ij})\\big)^{\\mathsf{T}} R_i \\big(u_i^*(x_i) - u_i^*(x_{ij}) + u_i^*(x_{ij}) - \\hat{u}_i(x_{ij})\\big) \\\\\n&\\quad - \\hat{u}_i^{\\mathsf{T}}(x_{ij})R_i \\hat{u}_i(x_{ij}) + \\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)h_i(x)\\Big).\n\\end{aligned}$$\n\n三、利用假设 2、逼近误差上界与互联项上界放缩得式 29 至式 30\n1. 利用矩阵瑞利商上界 $v^{\\mathsf{T}}R_i v \\le \\lambda_{\\max}(R_i)\\|v\\|^2$ 以及平方和不等式 $\\|a+b\\|^2 \\le 2\\|a\\|^2 + 2\\|b\\|^2$，结合 $x_i^{\\mathsf{T}}Q_i x_i \\ge \\lambda_{\\min}(Q_i)\\|x_i\\|^2$、假设 2 式 11 的 $\\|u_i^*(x_i)-u_i^*(x_{ij})\\| \\le k_i\\|e_{ij}\\|$ 以及互联项上界式 2，得到式 29：\n$$\\begin{aligned}\n\\dot{L} &\\le \\sum_{i=1}^{N}\\Big(-\\lambda_{\\min}(Q_i)\\|x_i\\|^2 - u_i^{*\\mathsf{T}}(x_i)R_i u_i^*(x_i) + 2\\lambda_{\\max}(R_i)k_i^2\\|e_{ij}\\|^2 - \\hat{u}_i^{\\mathsf{T}}(x_{ij})R_i\\hat{u}_i(x_{ij}) \\\\\n&\\quad + 2\\lambda_{\\max}(R_i)\\big\\|\\tilde{W}_{ic}^{\\mathsf{T}}\\sigma_{ic}(x_{ij}) + \\varepsilon_{ic}(x_{ij})\\big\\|^2\\Big) + \\sum_{i=1}^{N} \\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)\\sum_{j=1}^{N} d_{ij}\\|x_j\\|.\n\\end{aligned}$$\n2. 假定权重估计误差、激活函数与重构误差分别有界：$\\|\\tilde{W}_{ic}\\| \\le W_{icM}$、$\\|\\sigma_{ic}(x_{ij})\\| \\le \\sigma_{icM}$、$\\|\\varepsilon_{ic}\\| \\le \\varepsilon_{icM}$，再次应用 $\\|a+b\\|^2 \\le 2\\|a\\|^2 + 2\\|b\\|^2$ 可得\n$$2\\lambda_{\\max}(R_i)\\big\\|\\tilde{W}_{ic}^{\\mathsf{T}}\\sigma_{ic}(x_{ij}) + \\varepsilon_{ic}(x_{ij})\\big\\|^2 \\le 4\\lambda_{\\max}(R_i)\\big(W_{icM}^2\\sigma_{icM}^2 + \\varepsilon_{icM}^2\\big) = 4\\lambda_{\\max}(R_i)\\delta_i.$$\n对互联求和项，记 $D = N \\cdot \\max_{k \\in N}\\{d_{ik}\\}$，放缩整理为式 30：\n$$\\begin{aligned}\n\\dot{L} &\\le \\sum_{i=1}^{N}\\Big(-\\lambda_{\\min}(Q_i)\\|x_i\\|^2 - u_i^{*\\mathsf{T}}(x_i)R_i u_i^*(x_i) + 2\\lambda_{\\max}(R_i)k_i^2\\|e_{ij}\\|^2 - \\hat{u}_i^{\\mathsf{T}}(x_{ij})R_i\\hat{u}_i(x_{ij}) \\\\\n&\\quad + 4\\lambda_{\\max}(R_i)\\delta_i\\Big) + \\sum_{i=1}^{N} D\\big\\|\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)\\big\\|\\|x_i\\|.\n\\end{aligned}$$\n\n四、杨氏不等式、系数拆分与导出事件触发判据式 31 及式 25\n1. 将式 21 代入 $-u_i^{*\\mathsf{T}}(x_i)R_i u_i^*(x_i)$ 得 $-\\frac{1}{4}\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)R_i^{-1}g_i^{\\mathsf{T}}(x_i)\\nabla V_i^*(x_i)$，并对互联交叉项应用杨氏不等式：\n$$D\\big\\|\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)\\big\\|\\|x_i\\| \\le \\frac{D^2}{2}\\big\\|\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)\\big\\|^2 + \\frac{1}{2}\\|x_i\\|^2.$$\n2. 合并含 $\\|x_i\\|^2$ 的项为 $-(\\lambda_{\\min}(Q_i) - \\frac{1}{2})\\|x_i\\|^2 = -\\Lambda_i\\|x_i\\|^2$，引入常数 $0 < \\beta_i < 1$ 将其拆分为 $-(1-\\beta_i^2)\\Lambda_i\\|x_i\\|^2 - \\beta_i^2\\Lambda_i\\|x_i\\|^2$，同时合并含 $\\|\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)\\|^2$ 的项，即得式 31：\n$$\\begin{aligned}\n\\dot{L} &\\le \\sum_{i=1}^{N}\\bigg(-(1 - \\beta_i^2)\\left(\\lambda_{\\min}(Q_i) - \\frac{1}{2}\\right)\\|x_i\\|^2 - \\beta_i^2\\left(\\lambda_{\\min}(Q_i) - \\frac{1}{2}\\right)\\|x_i\\|^2 \\\\\n&\\quad - \\hat{u}_i^{\\mathsf{T}}(x_{ij})R_i\\hat{u}_i(x_{ij}) + 2\\lambda_{\\max}(R_i)\\big(k_i^2\\|e_{ij}\\|^2 + 2\\delta_i\\big) \\\\\n&\\quad - \\frac{1}{2}\\left(\\frac{1}{2}R_i^{-1} - D^2 I_{m_i}\\right)\\big\\|\\nabla V_i^{*\\mathsf{T}}(x_i)g_i(x_i)\\big\\|^2\\bigg).\n\\end{aligned}$$\n3. 令矩阵约束 $\\lambda_{\\min}(Q_i) > \\frac{1}{2}$ 保证 $\\Lambda_i > 0$，令 $R_i < \\frac{1}{2D^2}I_{m_i}$ 保证 $\\frac{1}{2}R_i^{-1} - D^2 I_{m_i} > 0$ 从而最后一项非正；同时利用 $\\hat{u}_i^{\\mathsf{T}}(x_{ij})R_i\\hat{u}_i(x_{ij}) \\ge \\lambda_{\\min}(R_i)\\|\\hat{u}_i(x_{ij})\\|^2$，只要事件触发判据式 25 成立：\n$$2\\lambda_{\\max}(R_i)\\big(k_i^2\\|e_{ij}\\|^2 + 2\\delta_i\\big) \\le \\Lambda_i(1 - \\beta_i^2)\\|x_i\\|^2 + \\lambda_{\\min}(R_i)\\|\\hat{u}_i(x_{ij})\\|^2$$\n整理即为式 25：\n$$\\|e_{ij}\\|^2 \\le \\frac{\\Lambda_i(1 - \\beta_i^2)\\|x_i\\|^2 + \\lambda_{\\min}(R_i)\\|\\hat{u}_i(x_{ij})\\|^2}{2\\lambda_{\\max}(R_i)k_i^2} - \\frac{2\\delta_i}{k_i^2} = e_{iT}.$$\n此时式 31 直接简化为对任意 $x_i \\ne 0$ 成立：\n$$\\dot{L} \\le -\\sum_{i=1}^{N}\\beta_i^2\\left(\\lambda_{\\min}(Q_i) - \\frac{1}{2}\\right)\\|x_i\\|^2 < 0$$\n由此严格证明了未触发区间内闭环系统的渐近稳定性。",
+      "keyTakeaway": "定理 1 情形 1 的核心链条：对式 26 求导，用局部 HJBE 与式 22 配方成式 28，用假设 2 与式 2 放缩至式 30，用杨氏不等式与 beta_i 拆分得式 31，再由 Q_i 与 R_i 矩阵约束及式 25 证得 Ldot 负定。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-C · Theorem 1 Proof Case 1",
+        "verbatimQuote": "Hence, (31) implies that ˙L ≤− N i=1 β2 i (λmin(Qi) − (1/2))∥xi∥2 < 0 for any xi̸ = 0 when λmin(Qi) > (1/2) and Ri < (1/2D2)Imi, where Imi is an identity matrix with mi dimensions, and the triggering condition (25) is satisfied. Thus, the stability when events are not triggered is guaranteed.",
+        "highlightAnchors": [
+          "an identity matrix with",
+          "and the triggering condition",
+          "the stability when events are not triggered"
+        ],
+        "highlightKeywords": [
+          "identity matrix",
+          "triggering condition (25) is satisfied",
+          "events are not triggered is guaranteed"
+        ],
+        "image": "evidence/P16/P16-Q13.webp",
+        "fullPageImage": "pages/P16/p06.webp",
+        "highlightLines": 3
+      }
+    },
+    {
+      "id": "P16-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "给出论文第 5 页定义 2 中 $\\mathcal{K}$ 类函数的准确定义，并完整推导定理 1 情形 2 即事件触发时刻 $t = t_{j+1}$ 的差分稳定性证明过程式 32 至式 35，说明为何必须将情形 1 与情形 2 结合才能最终确立闭环非线性互联系统的渐近稳定性。",
+      "answer": "定义 2 规定：连续函数 $\\alpha : [0, a) \\to [0, \\infty)$ 若严格单调递增且满足 $\\alpha(0) = 0$，则称为 $\\mathcal{K}$ 类函数。在触发时刻 $t = t_{j+1}$，由于采样状态 $x_{ij}$ 发生跳变，必须分析李雅普诺夫候选函数的一阶差分 $\\Delta L = \\sum_{i=1}^N \\Delta V_i^*(x_i(t)) + \\sum_{i=1}^N \\Delta V_i^*(x_{ij}(t))$：由连续性得第一项 $\\sum_{i=1}^N \\Delta V_i^*(x_i(t)) \\le 0$，由情形 1 区间内渐近递减性质与定义 2 得第二项 $\\sum_{i=1}^N \\Delta V_i^*(x_{ij}(t)) \\le -\\sum_{i=1}^N \\mathcal{K}(\\|e_{i(j+1)}(t_j)\\|)$，因此 $\\Delta L \\le -\\sum_{i=1}^N \\mathcal{K}(\\|e_{i(j+1)}(t_j)\\|)$。联立情形 1 的 $\\dot{L} < 0$ 与情形 2 的 $\\Delta L \\le 0$，可证明全局李雅普诺夫函数在全部连续区间与离散跳变点上均单调递减，从而确保闭环非线性互联系统渐近稳定。",
+      "explanation": "一、定义 2 $\\mathcal{K}$ 类函数\n论文第 5 页定义 2 援引文献 [39] 给出：称连续函数 $\\alpha : [0, a) \\to [0, \\infty)$ 为 $\\mathcal{K}$ 类函数，当且仅当 $\\alpha$ 在 $[0, a)$ 上严格单调递增并且满足 $\\alpha(0) = 0$。\n\n二、定理 1 情形 2 触发时刻 $t = t_{j+1}$ 的完整差分证明\n1. **构造一阶差分式 32**：在事件触发瞬间 $t = t_{j+1}$，采样保持状态从 $x_{ij}$ 跳变为 $x_{i(j+1)}$，候选函数 $L = \\sum_{i=1}^N (V_i^*(x_i) + V_i^*(x_{ij}))$ 存在离散跳跃，不能用普通时间导数刻画，应考察其在 $t_{j+1}$ 处的一阶差分式 32：\n$$\\begin{aligned}\n\\Delta L &= L\\big(x_{ij}(t_{j+1})\\big) - L\\big(x_{ij}(t_{j+1}^-)\\big) \\\\\n&= \\sum_{i=1}^{N} \\Delta V_i^*(x_i(t)) + \\sum_{i=1}^{N} \\Delta V_i^*(x_{ij}(t))\n\\end{aligned}$$\n其中左极限定义为 $x_{ij}(t_{j+1}^-) = \\lim_{\\nu \\to 0} x_{ij}(t_{j+1} - \\nu)$。\n2. **分析连续状态对应项式 33**：由于每个互联子系统的实际连续状态轨迹 $x_i(t)$ 与局部最优值函数 $V_i^*(x_i)$ 关于时间均连续，在触发时刻 $t_{j+1}$ 不会产生正向跳变，对所有 $j$ 满足式 33：\n$$\\sum_{i=1}^{N} \\Delta V_i^*(x_i(t)) = \\sum_{i=1}^{N} V_i^*(t_{j+1}) - \\sum_{i=1}^{N} V_i^*(t_{j+1}^-) \\le 0.$$\n3. **分析采样保持状态跳变项式 34 至式 35**：根据情形 1 在触发区间 $[t_j, t_{j+1})$ 上已证明的渐近稳定与能量耗散结论，子系统状态从 $t_j$ 演化至 $t_{j+1}$ 时最优值函数严格下降，即满足式 34：\n$$V_i^*\\big(x_{ij}(t_{j+1})\\big) - V_i^*\\big(x_{ij}(t_j)\\big) < 0.$$\n因此采样状态对应的最优值函数序列随触发序号 $j$ 递增而严格递减。依据定义 2 中 $\\mathcal{K}$ 类函数的存在性，记相邻两次采样状态之差为 $e_{i(j+1)}(t_j) = x_{i(j+1)} - x_{ij}$，则有式 35：\n$$\\sum_{i=1}^{N} \\Delta V_i^*(x_{ij}(t)) = \\sum_{i=1}^{N} V_i^*\\big(x_{ij}(t_{j+1})\\big) - \\sum_{i=1}^{N} V_i^*\\big(x_{ij}(t_j)\\big) \\le -\\sum_{i=1}^{N} \\mathcal{K}\\big(\\|e_{i(j+1)}(t_j)\\|\\big).$$\n4. **合并两项得到差分负定性**：将式 33 与式 35 代入式 32，可得\n$$\\Delta L \\le -\\sum_{i=1}^{N} \\mathcal{K}\\big(\\|e_{i(j+1)}(t_j)\\|\\big).$$\n这表明整个李雅普诺夫候选函数 $L$ 在所有事件触发时刻 $t = t_{j+1}$ 上均非增且只要发生不为 $0$ 的采样更新即严格减小。\n\n三、联立两种情形确立整体渐近稳定的必要性\n事件触发闭环系统属于连续流与离散采样重置并存的混杂动态系统：仅靠情形 1 只能说明在各个开区间 $(t_j, t_{j+1})$ 内李雅普诺夫函数持续衰减；若触发时刻 $t = t_{j+1}$ 的状态重置引发 $V_i^*(x_{ij})$ 向上跃升，则系统仍可能失稳。情形 2 严格排除了触发瞬间的能量回升，与情形 1 共同保证 $L$ 在整个时间轴 $[0, \\infty)$ 上单调衰减至 $0$，从而完整证得闭环非线性互联系统的渐近稳定性。",
+      "keyTakeaway": "事件触发系统属混杂动态，必须在未触发区间证明 Ldot 负定的同时，在触发瞬间借助状态连续性与 K 类函数证明李雅普诺夫函数一阶差分非正，防止采样重置引起能量跃升。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-C · Theorem 1 Proof Case 2",
+        "verbatimQuote": "According to Definition 2, we have N i=1 V∗ i xij(t) = N i=1 V∗ i xij tj+1 − N i=1 V∗ i xij tj ≤ − N i=1 K ei(j+1) tj (35) where K(·) denotes a class-K function and ei(j+1)(tj) = xi(j+1) −xij. Therefore, L ≤− N i=1 K(∥ei(j+1)(tj)∥), which implies that the entire Lyapunov function candidate L = N i=1(V∗ i (xi) + V∗ i (xij)) is decreasing at all triggering time instants t = tj+1.",
+        "highlightAnchors": [
+          "is asymptotically stable under proper conditions",
+          "According to Definition 2, we have",
+          "decreasing at all triggering time instants"
+        ],
+        "highlightKeywords": [
+          "According to Definition 2",
+          "denotes a class-K function",
+          "decreasing at all triggering time instants"
+        ],
+        "image": "evidence/P16/P16-Q14.webp",
+        "fullPageImage": "pages/P16/p06.webp",
+        "highlightLines": 70
+      }
+    },
+    {
+      "id": "P16-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "给出论文第 7 页定义 3 中芝诺行为与芝诺时间的精确数学定义，并完整推导定理 2 排除芝诺行为的全过程式 36 至式 40，明确指出假设 3 及常数 $\\kappa_i$ 与 $\\lambda_i$ 在推导中的具体表达式与作用。",
+      "answer": "定义 3 指出：若事件采样时刻序列满足 $\\lim_{j\\to\\infty} t_j = \\sum_{j=0}^{\\infty} \\Delta t_j = t_\\infty < \\infty$，其中 $\\Delta t_j = t_{j+1} - t_j$，则称非线性系统存在芝诺行为，有限时刻 $t_\\infty$ 称为芝诺时间。在区间 $t \\in [t_j, t_{j+1})$ 上，事件触发误差动力学满足 $\\dot{e}_{ij} = \\dot{x}_i$。利用假设 3 $\\|f_i(x_i)\\| \\le b_{i\\mathrm{f}}\\|x_i\\| \\le b_{i\\mathrm{f}}\\|e_{ij}\\| + b_{i\\mathrm{f}}\\|x_{ij}\\|$ 及有界常数 $\\|g_i\\| \\le g_{iM}$、$\\|\\nabla \\sigma_{ic}(x_{ij})\\| \\le \\sigma_{icm}$、$\\|\\hat{W}_{ic}\\| \\le W_{icm}$，得微分不等式 $\\|\\dot{e}_{ij}\\| \\le b_{i\\mathrm{f}}\\|e_{ij}\\| + b_{i\\mathrm{f}}\\|x_{ij}\\| + \\kappa_i$，其中 $\\kappa_i = \\frac{1}{2}\\lambda_{\\max}(R_i^{-1})g_{iM}^2\\sigma_{icm}W_{icm}$。求解该一阶线性微分不等式得 $\\|e_{ij}\\| \\le \\lambda_i (e^{b_{i\\mathrm{f}}(t-t_j)} - 1)$，其中 $\\lambda_i = (b_{i\\mathrm{f}}\\|x_{ij}\\| + \\kappa_i)/b_{i\\mathrm{f}} > 0$，反解时间即得最小采样间隔严格正下界 $\\Delta t_{\\min} \\ge \\frac{1}{b_{i\\mathrm{f}}}\\ln(\\frac{\\|e_{ij}\\|}{\\lambda_i} + 1) > 0$，从而排除芝诺行为。",
+      "explanation": "一、采样间隔记号与定义 3 芝诺行为\n对于第 $i$ 个子系统，定义第 $j$ 次事件触发采样间隔为 $\\Delta t_j = t_{j+1} - t_j$，最小采样间隔为 $\\Delta t_{\\min} = \\min_{j \\in \\mathbb{N}}\\{t_{j+1} - t_j\\}$。若 $\\Delta t_{\\min}$ 退化为 $0$，则可能在有限时间内出现无穷多次触发。定义 3 援引文献 [21] 严格表述：若触发时刻序列满足\n$$\\lim_{j \\to \\infty} t_j = \\sum_{j=0}^{\\infty} \\Delta t_j = t_{\\infty} < \\infty$$\n则称该非线性系统发生芝诺行为，且有限极限时刻 $t_{\\infty}$ 称为芝诺时间。只要证明 $\\Delta t_{\\min}$ 存在严格大于 $0$ 的正下界，即可排除芝诺行为。\n\n二、定理 2 的完整逐步数学证明式 36 至式 40\n1. **事件触发误差动力学式 37**：由式 10 定义 $e_{ij}(t) = x_i(t) - x_{ij}$。在触发间隔 $t \\in [t_j, t_{j+1})$ 上，采样保持值 $x_{ij} = x_i(t_j)$ 为常向量，其时间导数 $\\dot{x}_{ij} = 0$，因此误差动力学满足式 37：\n$$\\dot{e}_{ij} = \\dot{x}_i - \\dot{x}_{ij} \\equiv \\dot{x}_i, \\quad \\forall t \\in [t_j, t_{j+1}), \\; j \\in \\mathbb{N}.$$\n2. **利用假设 3 与控制律式 24 建立微分不等式式 38**：将式 24 事件触发近似局部控制律 $\\hat{u}_i(x_{ij}) = -\\frac{1}{2}R_i^{-1}g_i^{\\mathsf{T}}(x_{ij})\\nabla \\sigma_{ic}^{\\mathsf{T}}(x_{ij})\\hat{W}_{ic}$ 代入标称子系统闭环动力学，由三角不等式 $x_i = e_{ij} + x_{ij}$ 可得 $\\|x_i\\| \\le \\|e_{ij}\\| + \\|x_{ij}\\|$。结合假设 3 的一致线性增长界 $\\sup_{x_i \\in \\Omega_i}\\|f_i(x_i)\\| \\le b_{i\\mathrm{f}}\\|x_i\\|$，按论文式 38 推得：\n$$\\begin{aligned}\n\\|\\dot{e}_{ij}\\| = \\|\\dot{x}_i\\| &\\le b_{i\\mathrm{f}}\\|e_{ij}\\| + b_{i\\mathrm{f}}\\|x_{ij}\\| + \\frac{1}{2}\\Big\\|g_i(x_i)R_i^{-1}g_i^{\\mathsf{T}}(x_{ij})\\nabla \\sigma_{ic}^{\\mathsf{T}}(x_{ij})\\hat{W}_{ic}\\Big\\| \\\\\n&\\le b_{i\\mathrm{f}}\\|e_{ij}\\| + b_{i\\mathrm{f}}\\|x_{ij}\\| + \\kappa_i.\n\\end{aligned}$$\n注：在式 38 中，论文在紧集上假定 $\\|g_i\\| \\le g_{iM}$、$\\|\\nabla \\sigma_{ic}(x_{ij})\\| \\le \\sigma_{icm}$ 以及 $\\|\\hat{W}_{ic}\\| \\le W_{icm}$，三者均为正常数，由此定义正常数\n$$\\kappa_i = \\frac{1}{2}\\lambda_{\\max}(R_i^{-1})g_{iM}^2\\sigma_{icm}W_{icm}.$$\n同时应注意，论文式 38 在对 $\\|\\dot{x}_i\\|$ 放缩时按标称闭环形式展开而未显式写出互联项 $h_i(x)$。\n3. **求解线性一阶微分不等式得式 39**：利用 $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\|e_{ij}(t)\\| \\le \\|\\dot{e}_{ij}(t)\\|$，可得关于标量函数 $y(t) = \\|e_{ij}(t)\\|$ 的常微分不等式\n$$\\dot{y}(t) \\le b_{i\\mathrm{f}} y(t) + \\big(b_{i\\mathrm{f}}\\|x_{ij}\\| + \\kappa_i\\big), \\quad y(t_j) = \\|e_{ij}(t_j)\\| = 0.$$\n两边同乘积分因子 $e^{-b_{i\\mathrm{f}}(t-t_j)}$ 并在 $[t_j, t]$ 上积分：\n$$e^{-b_{i\\mathrm{f}}(t-t_j)}\\|e_{ij}(t)\\| - 0 \\le \\int_{t_j}^{t} e^{-b_{i\\mathrm{f}}(\\tau - t_j)}\\big(b_{i\\mathrm{f}}\\|x_{ij}\\| + \\kappa_i\\big)\\mathrm{d}\\tau = \\frac{b_{i\\mathrm{f}}\\|x_{ij}\\| + \\kappa_i}{b_{i\\mathrm{f}}}\\big(1 - e^{-b_{i\\mathrm{f}}(t-t_j)}\\big).$$\n两边同乘 $e^{b_{i\\mathrm{f}}(t-t_j)}$，即得对任意 $t \\in [t_j, t_{j+1})$ 成立的式 39：\n$$\\|e_{ij}(t)\\| \\le \\frac{b_{i\\mathrm{f}}\\|x_{ij}\\| + \\kappa_i}{b_{i\\mathrm{f}}}\\Big(e^{b_{i\\mathrm{f}}(t - t_j)} - 1\\Big).$$\n4. **反解最小采样间隔正下界得式 40 与式 36**：令正常数\n$$\\lambda_i = \\frac{b_{i\\mathrm{f}}\\|x_{ij}\\| + \\kappa_i}{b_{i\\mathrm{f}}} > 0.$$\n当 $t$ 趋近下一次触发时刻 $t_{j+1}$ 时，误差范数达到触发阈值所对应的大于 $0$ 的水平 $\\|e_{ij}\\| > 0$，由 $\\|e_{ij}\\| \\le \\lambda_i (e^{b_{i\\mathrm{f}}(t_{j+1}-t_j)} - 1)$ 移项整理并取自然对数，得式 40：\n$$t_{j+1} - t_j \\ge \\frac{1}{b_{i\\mathrm{f}}}\\ln\\left(\\frac{\\|e_{ij}\\|}{\\lambda_i} + 1\\right) > 0.$$\n对所有 $j \\in \\mathbb{N}$ 取下确界即得式 36：\n$$\\Delta t_{\\min} = \\min_{j \\in \\mathbb{N}}\\{t_{j+1} - t_j\\} \\ge \\frac{1}{b_{i\\mathrm{f}}}\\ln\\left(\\frac{\\|e_{ij}\\|}{\\lambda_i} + 1\\right) > 0.$$\n由此证明任意两次事件触发之间至少存在严格正的时间间隔，从而排除了芝诺行为。",
+      "keyTakeaway": "定理 2 的核心步骤：由假设 3 与参数上界 kappa_i 建立关于 ||e_ij|| 的一阶线性微分不等式，经积分因子求得指数增长包络式 39，再取对数反解出严格正下界式 36 排除芝诺行为。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Definition 3 and Theorem 2",
+        "verbatimQuote": "For the ith subsystem, the jth intersampling time of the event-triggered local control input can be presented as tj = tj+1 −tj. The minimal intersampling time tmin = minj∈N{tj+1 −tj} might be zero, which may lead to the undesired Zeno behavior. Definition 3 (Zeno Behavior [21]): The nonlinear system is Zeno if limj→∞tj = ∞ j=0 tj = t∞< ∞, where t∞is called the Zeno time. In the following, the Zeno behavior will be avoided by proving that the lower bound of the minimal intersampling time is larger than zero.",
+        "highlightAnchors": [
+          "intersampling time of the event-triggered local control",
+          "is called the Zeno time",
+          "minimal intersampling time is larger than zero"
+        ],
+        "highlightKeywords": [
+          "minimal intersampling time",
+          "called the Zeno time",
+          "larger than zero"
+        ],
+        "image": "evidence/P16/P16-Q15.webp",
+        "fullPageImage": "pages/P16/p07.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P16-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "综合分析引理 1、定理 1 式 25 与式 31 以及注记 3 之间的理论耦合关系：第一，对参数元组 $\\{\\omega_i, c_{i1}, c_{i2}\\} = \\{0.6, 1.5, 1.5\\}$ 严格验算引理 1 的全部收敛不等式，并说明 PSO 均方收敛如何支撑定理 1 中的有界性假设 $\\|\\tilde{W}_{ic}\\| \\le W_{icM}$ 与误差项 $\\delta_i$；第二，依据式 31 与式 25 分析参数 $\\beta_i \\in (0, 1)$、$Q_i$、$R_i$、$k_i$ 与 $\\delta_i$ 对收敛速率和事件触发阈值的具体影响，并客观评述注记 3 关于 $\\beta_i$ 调节触发频次的陈述与式 25 显式表达式之间的关系。",
+      "answer": "第一，对 $\\omega_i = 0.6$、$c_{i1} = c_{i2} = 1.5$ 逐项代入引理 1 可得 $0 \\le 0.6 < 1$、$c_{i1}+c_{i2} = 3 > 0$、$\\zeta(1) = 0.42$ 且上界 $c_{i2}^2(1+\\omega_i)/6 = 0.60$，严格满足 $0 < 0.42 < 0.60$，保证粒子群均方收敛至全局最优位置，进而控制权重误差上界 $W_{icM}$ 并压低 $\\delta_i = W_{icM}^2\\sigma_{icM}^2 + \\varepsilon_{icM}^2$，防止式 25 中负偏移 $-2\\delta_i / k_i^2$ 破坏阈值非负性 $e_{iT} \\ge 0$。第二，在式 31 中 $\\beta_i \\in (0,1)$ 将状态耗散项 $-\\Lambda_i\\|x_i\\|^2$ 拆分为决定收敛速率的 $-\\beta_i^2\\Lambda_i\\|x_i\\|^2$ 与构成触发阈值分子的 $-(1-\\beta_i^2)\\Lambda_i\\|x_i\\|^2$：从式 25 的严格代数形式来看，增大 $\\beta_i$ 会使 $1-\\beta_i^2$ 减小从而降低阈值 $e_{iT}$、加快收敛但增加更新频次，而注记 3 在文字表述中将增大 $\\beta_i$ 写为降低更新频次，阅读与应用该公式时须以式 25 与式 31 的精确代数拆分作为调参准绳。",
+      "explanation": "一、引理 1 数值验算及其与定理 1 误差项 $\\delta_i$ 的耦合\n1. **严格验算引理 1 的全部条件**：取参数元组 $\\omega_i = 0.6$、$c_{i1} = 1.5$、$c_{i2} = 1.5$：\n   - 非负性与惯性权重条件：$\\omega_i, c_{i1}, c_{i2} \\ge 0$ 且 $0 \\le \\omega_i = 0.6 < 1$，满足。\n   - 加速度因子和条件：$c_{i1} + c_{i2} = 3.0 > 0$，满足。\n   - 计算多项式 $\\zeta(1)$：注意到 $c_{i1}^2 = c_{i2}^2 = c_{i1}c_{i2} = 2.25$，逐项代入：\n     $$\\begin{aligned}\n     \\zeta(1) &= -(c_{i1}+c_{i2})\\omega_i^2 + \\left(\\frac{1}{6}c_{i1}^2 + \\frac{1}{6}c_{i2}^2 + \\frac{1}{2}c_{i1}c_{i2}\\right)\\omega_i + c_{i1} + c_{i2} - \\frac{1}{3}c_{i1}^2 - \\frac{1}{3}c_{i2}^2 - \\frac{1}{2}c_{i1}c_{i2} \\\\\n     &= -3 \\times 0.36 + \\frac{5}{6} \\times 2.25 \\times 0.6 + 3 - \\frac{7}{6} \\times 2.25 \\\\\n     &= -1.08 + 1.125 + 3 - 2.625 = 0.42.\n     \\end{aligned}$$\n   - 计算上界：$\\dfrac{c_{i2}^2(1 + \\omega_i)}{6} = \\dfrac{2.25 \\times 1.6}{6} = 0.60$。\n   - 验证双边不等式：$0 < 0.42 < 0.60$ 严格成立。由此按引理 1，粒子群权重 $W_{icp}(t)$ 均方收敛至全局最优位置 $g_{igb}$，局部最优 $p_{iplb}$ 以概率 $1$ 收敛至 $p_{igb}$。\n2. **与定理 1 中 $W_{icM}$ 和 $\\delta_i$ 的理论耦合**：在定理 1 式 29 至式 30 的证明中，需要将局部评判网络权重逼近误差 $\\tilde{W}_{ic}$ 限制在正上界 $W_{icM}$ 以内，并定义综合逼近误差常数 $\\delta_i = W_{icM}^2\\sigma_{icM}^2 + \\varepsilon_{icM}^2$。由式 25：\n$$e_{iT} = \\frac{\\Lambda_i(1 - \\beta_i^2)\\|x_i\\|^2 + \\lambda_{\\min}(R_i)\\|\\hat{u}_i(x_{ij})\\|^2}{2\\lambda_{\\max}(R_i)k_i^2} - \\frac{2\\delta_i}{k_i^2} \\ge 0.$$\n若 PSO 不满足收敛条件或搜索停滞在较差局部极值，导致权重误差 $W_{icM}$ 与 $\\delta_i$ 过大，则负项 $-2\\delta_i / k_i^2$ 将压缩触发阈值 $e_{iT}$ 甚至破坏 $e_{iT} \\ge 0$，迫使系统高频触发或无法保障渐近稳定；因此引理 1 提供的 PSO 收敛性是压低 $\\delta_i$、保障式 25 有效性的前提。\n\n二、关键参数对稳定性与触发阈值的综合作用及注记 3 辨析\n1. **各参数在式 25 与式 31 中的耦合角色**：\n   - $Q_i$ 与 $\\Lambda_i = \\lambda_{\\min}(Q_i) - \\frac{1}{2}$：必须满足 $\\lambda_{\\min}(Q_i) > \\frac{1}{2}$；增大 $\\lambda_{\\min}(Q_i)$ 同时增大耗散率 $\\beta_i^2\\Lambda_i$ 与触发阈值 $e_{iT}$。\n   - $R_i$ 与全局互联上界 $D = N\\max_{k\\in N}\\{d_{ik}\\}$：必须满足 $R_i < \\frac{1}{2D^2}I_{m_i}$ 才能在式 31 中抵消耦合项 $\\frac{D^2}{2}\\|\\nabla V_i^{*\\mathsf{T}} g_i\\|^2$；同时式 25 分子含 $\\lambda_{\\min}(R_i)$ 而分母含 $\\lambda_{\\max}(R_i)$，矩阵条件数越小对保持较高触发阈值越有利。\n   - 李普希茨常数 $k_i$：出现在式 25 分母 $k_i^2$ 中，控制策略对状态变化越敏感即 $k_i$ 越大，允许的触发误差平方阈值 $e_{iT}$ 越小。\n2. **关于 $\\beta_i \\in (0, 1)$ 与注记 3 的严谨辨析**：\n   在式 31 中，常数 $\\beta_i \\in (0, 1)$ 将负定状态二次项拆分为两份：\n   $$-\\Lambda_i\\|x_i\\|^2 = -(1 - \\beta_i^2)\\Lambda_i\\|x_i\\|^2 - \\beta_i^2\\Lambda_i\\|x_i\\|^2.$$\n   其中第一份 $-(1-\\beta_i^2)\\Lambda_i\\|x_i\\|^2$ 用于补偿事件触发采样误差并构成式 25 阈值分子，第二份 $-\\beta_i^2\\Lambda_i\\|x_i\\|^2$ 留在 $\\dot{L}$ 右端保证闭环渐近衰减速率。从该显式代数关系可知：增大 $\\beta_i$ 会扩大剩余耗散项 $\\beta_i^2\\Lambda_i\\|x_i\\|^2$ 从而提升状态衰减裕度，但同时会缩小系数 $1-\\beta_i^2$，使触发阈值 $e_{iT}$ 降低、控制律更新更频繁；减小 $\\beta_i$ 则扩大 $1-\\beta_i^2$、抬高触发阈值 $e_{iT}$ 并减少通信更新次数。注记 3 正确指出了 $\\beta_i \\in (0, 1)$ 用于在稳定性与控制更新频次之间进行权衡，但其文字中把较大 $\\beta_i$ 对应为较低更新频次，与式 25 的分子因子 $(1-\\beta_i^2)$ 方向相反，工程整定时应当直接依据式 25 与式 31 的精确解析式调节 $\\beta_i$。",
+      "keyTakeaway": "引理 1 保障 PSO 权重误差有界以压低 delta_i，式 31 利用参数 beta_i 在状态衰减率系数与触发阈值分子系数之间权衡，实操应以式 25 的精确代数方向为准。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-C · Remark 3",
+        "verbatimQuote": "From the above analysis of the two cases, we can conclude that the PSO-ADP-based event-triggered local control scheme (24) and the triggering condition (25) can demonstrate the asymptotic stability of the closed-loop nonlinear interconnected system. This ends the proof. Remark 3: In the event-triggering condition (25), the parameter βi is chosen within (0, 1) to guarantee the stability of the closed-loop system. However, its value reflects the updating frequency of the local control policy, i.e., when a large value of βi is chosen, the local control policy is updated less frequently, and thus the computation, the communication, and energy costs are reduced to some extend. And vice versa.",
+        "highlightAnchors": [
+          "From the above analysis of the two cases",
+          "the stability of the closed-loop system",
+          "updated less frequently, and thus the computation"
+        ],
+        "highlightKeywords": [
+          "parameter βi is chosen within (0, 1)",
+          "updating frequency of the local control policy",
+          "reduced to some extend"
+        ],
+        "image": "evidence/P16/P16-Q16.webp",
+        "fullPageImage": "pages/P16/p07.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P16-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 4-A 节算例 1 即硬弹簧连接并联倒立摆系统的 50 次重复仿真实验中，将所提 PSO-ADP 事件触发局部控制方法与文献 [16] 的基于梯度下降的 GD-ADP 局部控制方法在相同模型与相同控制参数下进行对比，表 II 给出的核心统计结果准确无误的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "PSO-ADP 两个子系统的平均通信交互次数由时间触发的 1000 次分别降至 288.55 次与 239.00 次，通信节省率分别为 71.15\\% 与 76.10\\%，50 次运行成功率为 78\\%；而 GD-ADP 在 50 次运行中仅成功 1 次，成功率为 2\\%。"
+        },
+        {
+          "key": "B",
+          "text": "PSO-ADP 与 GD-ADP 的 50 次运行成功率均为 100\\%，但 PSO-ADP 每次仿真都需要耗费比时间触发多一倍的通信采样次数。"
+        },
+        {
+          "key": "C",
+          "text": "算例 1 首次运行中两个子系统分别使用 265 次与 224 次采样，平均通信节省率分别为 56.90\\% 与 60.82\\%，GD-ADP 成功率为 60\\%。"
+        },
+        {
+          "key": "D",
+          "text": "为保证对比公平，GD-ADP 采用与 PSO-ADP 相同的 500 粒子群体初始化，并在第 1 次运行中就达到了比 PSO-ADP 更低的通信交互次数。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "核对第 9 页正文及表 II 的完整统计数据：算例 1 总仿真时长 $20\\;\\mathrm{s}$、时间触发基线为 $1000$ 次采样，首次运行中事件触发方案的两个子系统仅分别采样 $669$ 次与 $395$ 次；从 50 次重复运行的统计结果来看，两个子系统的平均通信交互次数降至 $288.55$ 次与 $239.00$ 次，对应通信节省率分别为 $71.15\\%$ 与 $76.10\\%$，PSO-ADP 在 50 次运行中共有 $39$ 次成功，成功率为 $78\\%$。在与文献 [16] 的 GD-ADP 方法对比时，采用完全相同的系统动力学模型与控制参数，仅将局部评判神经网络初始权重在 $[-1, 1]$ 内随机选取并同样运行 50 次，结果表 II 显示 GD-ADP 仅在第 17 次运行中成功 1 次，成功率仅为 $2\\%$。选项 B 违背统计数据；选项 C 混淆了算例 2 的更新次数与节省率；选项 D 错误，GD-ADP 为单点梯度更新方法而不是粒子群体优化。",
+      "keyTakeaway": "算例 1 的 50 次统计对比显示：PSO-ADP 平均通信节省 71.15% 与 76.10%、成功率达 78%，显著高于随机权重初值下 GD-ADP 仅 2% 的成功率。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV-A · Example 1 GD-ADP Comparison",
+        "verbatimQuote": "To further demonstrate the contribution of introducing the PSO algorithm, the GD-based local control scheme via ADP which was developed in [16] is employed as the comparison method. For the sake of fairness in the simulation, we choose the same system dynamic model and the same control parameter values, except randomly choosing the weights of the local critic NN within [ −1, 1]. The simulation is also accomplished for 50 runs, whose results are also provided in Table II. According to the statistical results, the system operation has achieved success only once. Thus, it implies that the PSO algorithm contributes much for improving the success rate of system operation.",
+        "highlightAnchors": [
+          "the contribution of introducing the PSO algorithm",
+          "choose the same system dynamic model and",
+          "improving the success rate of system operation"
+        ],
+        "highlightKeywords": [
+          "GD-based local control scheme via ADP",
+          "achieved success only once",
+          "improving the success rate of system operation"
+        ],
+        "image": "evidence/P16/P16-Q17.webp",
+        "fullPageImage": "pages/P16/p09.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P16-Q18",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 4-B 节算例 2 高阶非线性互联系统式 49 的神经网络配置、表 III 参数设置以及 50 次仿真的定量表现，下列各项完全符合原文的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "每个四阶子系统配置 2-3-1 局部评判神经网络，粒子数 $P_i = 500$、$Q_i = I_2$、$R_i = 0.04$，适应度在 50 代前收敛至 1。"
+        },
+        {
+          "key": "B",
+          "text": "每个四阶子系统配置 4-10-1 局部评判神经网络与 10 项二次多项式基函数 $\\sigma_{ic}(x_i)$，表 III 设定 $P_i = 200$、$M_i = 300$、$Q_i = \\mathrm{diag}[10, 20, 10, 20]$、$R_i = 50$；150 代前适应度逼近 1，首次成功仅分别更新 265 与 224 次，状态 10 s 内收敛，50 次统计约减少 60\\% 通信交互且成功率超过 60\\%。"
+        },
+        {
+          "key": "C",
+          "text": "算例 2 的两个互联向量为非线性正弦耦合 $H_1 = [\\sin x_{21}, 0, 0, 0]^{\\mathsf{T}}$ 与 $H_2 = [\\sin x_{11}, 0, 0, 0]^{\\mathsf{T}}$，状态需超过 50 s 才能收敛至平衡点。"
+        },
+        {
+          "key": "D",
+          "text": "算例 2 在表 II 中也同步对比了 GD-ADP 的 50 次仿真结果，并且 GD-ADP 在四阶高维系统上的成功率反超 PSO-ADP。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "核对第 10 页算例 2 的正文、式 49、表 III 以及第 9 页表 II：每个子系统为四阶动力学 $\\dot{x}_i = A_i x_i + B_i u_i + H_i$，其中 $x_i = [x_{i1}, x_{i2}, x_{i3}, x_{i4}]^{\\mathsf{T}}$、$B_i = [0,0,0,10]^{\\mathsf{T}}$、$H_1 = [0.1x_{21}, 0, 0, 0]^{\\mathsf{T}}$、$H_2 = [0.1x_{11}, 0, 0, 0]^{\\mathsf{T}}$。局部评判神经网络采用 4-10-1 结构，权重向量 $\\hat{W}_{ic} \\in \\mathbb{R}^{10}$，激活函数取全部 10 项二阶交叉与平方单调基函数 $\\sigma_{ic}(x_i) = [x_{i1}^2, x_{i1}x_{i2}, x_{i1}x_{i3}, x_{i1}x_{i4}, x_{i2}^2, x_{i2}x_{i3}, x_{i2}x_{i4}, x_{i3}^2, x_{i3}x_{i4}, x_{i4}^2]^{\\mathsf{T}}$。表 III 设定 $P_i = 200$、$M_i = 300$、$x_{10} = [0.5;-0.5;0.5;-0.5]$、$x_{20} = [1;-1;1;-1]$、$k_i = 0.5$、$\\delta_i = 0.0001$、$\\omega_{i\\max} = 0.9$、$\\omega_{i\\min} = 0.4$、$R_i = 50$、$c_i = [2; 2]$、$\\Lambda_i = 0.1$、$Q_i = \\mathrm{diag}[10, 20, 10, 20]$。仿真结果表明：两子系统适应度在 150 代前逼近 1，首次成功运行仅非周期更新 265 次与 224 次，状态在 10 s 内收敛至平衡点；50 次统计中表 II 给出平均通信次数 258.63 与 235.09 次、节省率 56.90\\% 与 60.82\\%，正文总结通信交互约减少 60\\% 且成功率超过 60\\%。选项 A 混淆了算例 1 参数；选项 C 篡改了耦合项与收敛时间；选项 D 虚构了算例 2 的 GD-ADP 对比列，表 II 算例 2 仅列出了 PSO-ADP 稳态结果。",
+      "keyTakeaway": "算例 2 验证高阶系统扩展性：4-10-1 评判网络配合 200 粒子在 150 代前收敛，首次成功仅更新 265 与 224 次，状态 10 s 内收敛，通信减少约 60% 且成功率超 60%。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section IV-B · Example 2 Simulation Results",
+        "verbatimQuote": "Fig. 8 illustrates the sampling period of each subsystem, which indicates that the control policies are updated aperiodically with 265 and 224 updating times only. Fig. 9 shows the evolution process of the triggering condition. Fig. 10 provides the state evolution curves of each subsystem, they can converge to equilibrium within 10 s with the control input curves shown in Fig. 11, which are computed according to the PSO-ADP-based event-triggered local control method. From the simulation results of 50 operations provided in Table II, about 60% communication exchanges can be reduced, and the success rate achieves more than 60% since introducing the event-triggering mechanism.",
+        "highlightAnchors": [
+          "approach the optimal value 1 before 150 iterations",
+          "the control policies are updated aperiodically with",
+          "communication exchanges can be reduced, and the"
+        ],
+        "highlightKeywords": [
+          "updated aperiodically with 265 and 224 updating times",
+          "converge to equilibrium within 10 s",
+          "about 60% communication exchanges can be reduced"
+        ],
+        "image": "evidence/P16/P16-Q18.webp",
+        "fullPageImage": "pages/P16/p10.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P16-Q19",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "全面梳理并对比论文第 4 节的两个仿真算例：写出算例 1 硬弹簧连接并联倒立摆式 47 至式 48 与算例 2 四阶互联系统式 49 的精确动力学方程、物理与算法参数表 I 与表 III、局部评判神经网络结构、系统运行成功判定准则以及表 II 与图 2 至图 11 的全部关键定量指标。",
+      "answer": "算例 1 为硬弹簧连接双并联倒立摆二阶非线性互联系统，采用 2-3-1 局部评判网络、$P_i = 500$、$M_i = 300$、$Q_i = I_2$、$R_i = 0.04$、$k_i = 90$，在 100 代内适应度收敛至 1，首次运行采样 669 与 395 次，50 次统计平均通信降至 288.55 与 239.00 次、节省率 71.15\\% 与 76.10\\%、成功率 78\\%，远高于 GD-ADP 仅 2\\% 的成功率。算例 2 为四阶高维互联系统，采用 4-10-1 局部评判网络、$P_i = 200$、$M_i = 300$、$Q_i = \\mathrm{diag}[10, 20, 10, 20]$、$R_i = 50$、$k_i = 0.5$，在 150 代前适应度逼近 1，首次成功更新 265 与 224 次，状态 10 s 内收敛，50 次统计平均通信 258.63 与 235.09 次、节省率 56.90\\% 与 60.82\\%，约减少 60\\% 通信交互且成功率超过 60\\%。两算例均以“适应度达到最优值 1 且各子系统状态收敛至平衡点”作为成功判据，并指出网络激活函数与参数通过反复仿真试错确定。",
+      "explanation": "一、算例 1：硬弹簧连接并联倒立摆系统\n1. **物理模型与状态空间方程 式 47 至式 48**：\n$$\\begin{aligned}\nm_1 l_1^2 \\ddot{\\theta}_1 - m_1 g l_1 \\sin\\theta_1 + b_1\\dot{\\theta}_1 - F a_1 \\cos(\\theta_1 - \\beta) &= \\delta_1 u_1 \\\\\nm_2 l_2^2 \\ddot{\\theta}_2 - m_2 g l_2 \\sin\\theta_2 + b_2\\dot{\\theta}_2 - F a_2 \\cos(\\theta_2 - \\beta) &= \\delta_2 u_2\n\\end{aligned}$$\n其中硬弹簧非线性恢复力与几何关系为\n$$F = \\eta\\big[1 + A^2(l_k - l_0)^2\\big](l_k - l_0), \\quad |A(l_k - l_0)| < 1$$\n$$\\beta = \\arctan\\left(\\frac{a_1\\cos\\theta_1 - a_2\\cos\\theta_2}{l_0 - a_1\\sin\\theta_1 + a_2\\sin\\theta_2}\\right), \\quad l_k = \\big[(l_0 - a_1\\sin\\theta_1 + a_2\\sin\\theta_2)^2 + (a_1\\cos\\theta_1 + a_2\\cos\\theta_2)^2\\big]^2.$$\n物理参数设为 $\\delta_i = 1$、$m_i = 1\\;\\mathrm{kg}$、$l_i = 0.5\\;\\mathrm{m}$、$l_0 = 1\\;\\mathrm{m}$、$g = 9.8\\;\\mathrm{m/s}^2$、$b_i = 0.009$、$\\eta = 30$、$A = 0.1$、$a_i = 0.1$。令 $x_i = [x_{i1}, x_{i2}]^{\\mathsf{T}} = [\\theta_i, \\dot{\\theta}_i]^{\\mathsf{T}} \\in \\mathbb{R}^2$，化为式 48：\n$$\\dot{x}_{i1} = x_{i2}, \\quad \\dot{x}_{i2} = u_i + f_i(x_i) + h_i(x)$$\n其中 $f_i(x_i) = 5.88\\sin x_{i1} - 0.036 x_{i2}$，$h_i(x) = 4 F a_i \\cos(x_{i1} - \\beta)$。\n2. **神经网络与表 I 参数**：构建 2-3-1 单隐层局部评判网络，权重向量 $\\hat{W}_{ic} = [\\hat{W}_{ic1}, \\hat{W}_{ic2}, \\hat{W}_{ic3}]^{\\mathsf{T}}$，激活函数 $\\sigma_{ic}(x_i) = [x_{i1}^2, x_{i1}x_{i2}, x_{i2}^2]^{\\mathsf{T}}$，PSO 在三维空间寻优。表 I 参数：$P_i = 500$、$M_i = 300$、$x_{10} = [0.5; -0.5]$、$x_{20} = [-0.3; 0.3]$、$k_i = 90$、$\\delta_i = 0.0001$、$\\omega_{i\\max} = 0.9$、$\\omega_{i\\min} = 0.4$、$r_{i1} = \\mathrm{rand}(1)$、$r_{i2} = \\mathrm{rand}(1)$、$R_i = 0.04$、$c_i = [2; 2]$、$\\Lambda_i = 0.1$、$Q_i = I_2$。\n3. **运行成功判据、试错说明与定量结果**：论文以适应度函数式 42 达到最优值 $1$ 且子系统状态收敛至平衡点作为单次运行成功判据，并明确指出局部评判网络激活函数与参数缺乏统一选取理论指南，通过反复仿真试错选定。图 2 显示两子系统适应度均在 100 代内达到 $1$；图 3 与图 4 显示首次运行仅采样 669 次与 395 次，对比 20 s 内按 0.02 s 步长运行的 1000 次时间触发采样大幅减少；图 5 与图 6 显示两子系统状态与零阶保持分段常值控制输入约在 5 至 6 s 内平稳收敛至 $0$。50 次重复运行统计见表 II：PSO-ADP 平均通信交互为 288.55 与 239.00 次、节省率 71.15\\% 与 76.10\\%、成功 39 次即成功率 78\\%；同等条件仅将评判网络权重在 $[-1, 1]$ 随机初始化的 GD-ADP [16] 仅成功 1 次即成功率 2\\%。\n\n二、算例 2：四阶高维非线性互联系统\n1. **动力学模型 式 49**：对 $x_i = [x_{i1}, x_{i2}, x_{i3}, x_{i4}]^{\\mathsf{T}}$，子系统方程为 $\\dot{x}_i = A_i x_i + B_i u_i + H_i$，其中\n$$A_i = \\begin{bmatrix} 0 & 1 & 0 & 0 \\\\ 0 & -\\dfrac{5}{8} & -\\dfrac{25}{2}\\pi & 0 \\\\ 0 & 0 & -\\dfrac{20}{7} & \\dfrac{20}{7} \\\\ 0 & -\\dfrac{2}{\\pi} & 0 & -10 \\end{bmatrix}, \\quad B_i = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\\\ 10 \\end{bmatrix}, \\quad H_1 = \\begin{bmatrix} 0.1 x_{21} \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\quad H_2 = \\begin{bmatrix} 0.1 x_{11} \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}.$$\n2. **神经网络与表 III 参数**：采用 4-10-1 局部评判网络，$\\hat{W}_{ic} = [\\hat{W}_{ic1}, \\dots, \\hat{W}_{ic10}]^{\\mathsf{T}}$，激活函数取 10 项二次基 $\\sigma_{ic}(x_i) = [x_{i1}^2, x_{i1}x_{i2}, x_{i1}x_{i3}, x_{i1}x_{i4}, x_{i2}^2, x_{i2}x_{i3}, x_{i2}x_{i4}, x_{i3}^2, x_{i3}x_{i4}, x_{i4}^2]^{\\mathsf{T}}$。表 III 参数：$P_i = 200$、$M_i = 300$、$x_{10} = [0.5; -0.5; 0.5; -0.5]$、$x_{20} = [1; -1; 1; -1]$、$k_i = 0.5$、$\\delta_i = 0.0001$、$\\omega_{i\\max} = 0.9$、$\\omega_{i\\min} = 0.4$、$r_{i1} = \\mathrm{rand}(1)$、$r_{i2} = \\mathrm{rand}(1)$、$R_i = 50$、$c_i = [2; 2]$、$\\Lambda_i = 0.1$、$Q_i = \\mathrm{diag}[10, 20, 10, 20]$。\n3. **定量结果与两算例对比**：图 7 显示两子系统适应度在 150 代前逼近 $1$；图 8 与图 9 显示首次成功运行仅非周期更新 265 次与 224 次；图 10 与图 11 显示各子系统状态在 10 s 内收敛至平衡点。表 II 给出 50 次运行的平均通信交互为 258.63 与 235.09 次、节省率 56.90\\% 与 60.82\\%，正文总结通信交互约减少 60\\% 且运行成功率超过 60\\%。与算例 1 相比，算例 2 状态维数翻倍、权重搜索维数由 3 维升至 10 维且粒子数缩减为 200，导致收敛代数由 100 代内增至 150 代内、成功率由 78\\% 略降至 60\\% 以上，但仍大幅降低了通信与能耗开销。",
+      "keyTakeaway": "两算例形成互补验证：算例 1 在物理倒立摆上以 78% 对 2% 证明 PSO 相对 GD 的成功率优势，算例 2 在四阶十维搜索空间中验证约 60% 通信节省与高阶可扩展性。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV-A · Example 1 NN Setup and Success Criterion",
+        "verbatimQuote": "The sampling period is 0.05 s. A total of 50 runs have been carried out with the same parameters. Based on the definition of fitness function (42), the control process will be deemed to be successful as long as the fitness value reaches the optimal value and the subsystem states converge to the equilibrium point. It is worth pointing out that the activation function and parameters of the local critic NN are selected by trial and error with repeated simulations since there is no guidance to select them.",
+        "highlightAnchors": [
+          "two input neurons, three hidden neurons, and one",
+          "the control process will be deemed to be",
+          "selected by trial and error with repeated simulations"
+        ],
+        "highlightKeywords": [
+          "deemed to be successful",
+          "converge to the equilibrium point",
+          "selected by trial and error with repeated simulations"
+        ],
+        "image": "evidence/P16/P16-Q19.webp",
+        "fullPageImage": "pages/P16/p08.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P16-Q20",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "论文第 5 节结论部分在总结 PSO-ADP 事件触发局部控制方法的综合优势后，明确列举了哪四类可建模为互联子系统集合的潜在工程应用对象？",
+      "options": [
+        {
+          "key": "A",
+          "text": "多机电力系统、可重构模块化机器人或机械臂、交通系统以及过程工业系统。"
+        },
+        {
+          "key": "B",
+          "text": "量子计算芯片冷却系统、深海载人潜器声呐阵列、基因编辑微流控芯片以及单星姿态控制。"
+        },
+        {
+          "key": "C",
+          "text": "仅限于硬弹簧连接的双倒立摆实验平台与四阶线性定常数值算例，无法推广至物理工程系统。"
+        },
+        {
+          "key": "D",
+          "text": "多机电力系统、无人机编队视觉建图、金融高频量化交易以及语音识别深度网络。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 11 页第 5 节结论末句明确指出，作为一种有效的局部控制方案，该方法具有应用于动力学可描述为一组互联子系统的实际工程对象的潜力，并逐一列举了四类典型领域：多机电力系统、可重构模块化机器人或机械臂、交通系统以及过程工业系统。这四类系统也与第 1 节第 2 页引言回顾的 ADP 工程应用场景相呼应。选项 B、C、D 均包含文中未列举的领域或错误限定。",
+      "keyTakeaway": "第 5 节明确列出的四大工程应用方向为：多机电力系统、可重构模块化机器人或机械臂、交通系统与过程工业系统。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section V · Conclusion Applications",
+        "verbatimQuote": "Compared to the existing methods, the present approach is not only feasible to nonlinear interconnected systems but also reduces the computation, communication, and energy costs, and increases the success rate of system operation. As an effective local control scheme, this approach is potentially applied to the systems whose dynamics can be described as a set of interconnected subsystems, such as multiple machine power systems, reconfigurable modular robots or manipulators, traffic systems, process industrial systems, etc.",
+        "highlightAnchors": [
+          "the computation, communication, and energy costs",
+          "described as a set of interconnected subsystems",
+          "power systems, reconfigurable modular robots or"
+        ],
+        "highlightKeywords": [
+          "reduces the computation, communication, and energy costs",
+          "increases the success rate of system operation",
+          "multiple machine power systems, reconfigurable modular robots or manipulators, traffic systems, process industrial systems"
+        ],
+        "image": "evidence/P16/P16-Q20.webp",
+        "fullPageImage": "pages/P16/p11.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P16-Q21",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "系统总结论文第 5 节得出的核心研究结论，结合全文各章节显式提及的理论前提与仿真现象，客观剖析该 PSO-ADP 事件触发局部控制方法当前存在的主要理论与工程局限，并提出针对性的后续研究拓展方向。",
+      "answer": "第 5 节的核心结论为：针对非线性互联系统提出基于粒子群优化自适应动态规划的事件触发局部控制策略，借由 PSO 调权的单隐层局部评判网络求解局部 HJBE 并间接导出局部控制器，通过李雅普诺夫直接法确保闭环系统渐近稳定、严格排除了芝诺行为并在两组仿真中验证了其在降低计算通信能耗与大幅提高运行成功率方面的效果，潜在适用于多机电力系统、可重构模块化机器人或机械臂、交通系统及过程工业系统。全文显式体现的五大局限包括：局部模型已知前提、PSO 与评判网络参数缺乏理论选取准则须靠试错、权重矩阵条件 $R_i < \\frac{1}{2D^2}I_{m_i}$ 依赖未知全局耦合上界 $D$、随机粒子群在 50 次独立运行中仍存在一定失败率、以及证明中按匹配互联形式展开且未覆盖输入饱和与时滞等因素。据此可向无模型数据驱动学习、自适应参数整定、非匹配强耦合与约束处理以及确定性收敛增强等方向拓展。",
+      "explanation": "一、论文第 5 节的核心研究结论\n1. **控制设计闭环完整**：针对每个非线性互联子系统构造局部值函数并借助 PSO 驱动的局部评判神经网络求解局部 HJBE，进而无需额外执行网络即可间接导出事件触发局部控制律。\n2. **理论保障充分**：基于李雅普诺夫直接法，在未触发连续演化与触发瞬间离散重置两种情形下确保闭环非线性互联系统渐近稳定；同时导出最小采样间隔严格正下界以排除芝诺行为。\n3. **综合性能与工程潜力突出**：相比现有集中式事件触发、时间触发局部控制及梯度下降 ADP 方法，该方法兼顾非线性互联系统可行性、通信计算与能量节约以及运行成功率大幅提升，具备应用于多机电力系统、可重构模块化机器人或机械臂、交通系统与过程工业系统的工程潜力。\n\n二、全文各章节显式反映的理论与实践局限\n1. **依赖已知局部动力学模型**：假设 1 明确要求漂移函数 $f_i(x_i)$ 与输入矩阵 $g_i(x_i)$ 精确已知，尚未摆脱对子系统解析模型的依赖，在动态不确定或外部扰动场景中需要进一步拓展。\n2. **超参数与网络结构缺乏解析设计准则**：注记 1 与第 4-A 节均明确指出，粒子群加速度因子 $c_{i1}, c_{i2}$、惯性权重区间、粒子数 $P_i$ 以及局部评判神经网络的激活函数形式目前缺乏系统理论指导，必须依赖反复仿真试错选取。\n3. **全局耦合常数带来的保守性与匹配化推导**：定理 1 式 31 要求 $R_i < \\frac{1}{2D^2}I_{m_i}$，其中 $D = N \\cdot \\max_{k\\in N}\\{d_{ik}\\}$ 取决于系统规模 $N$ 与未知全局互联李普希茨常数 $d_{ik}$，在大规模强耦合系统中会使 $R_i$ 上界过小；同时，式 28 推导采用了与 $g_i(x_i)$ 匹配的互联项形式 $+\\nabla V_i^{*\\mathsf{T}} g_i h_i$，且式 38 排除芝诺行为时未将 $h_i(x)$ 显式纳入 $\\|\\dot{e}_{ij}\\|$ 放缩。\n4. **随机优化的非 100\\% 单次运行成功率与维度退化**：表 II 显示，尽管 PSO-ADP 在算例 1 上将 50 次成功率从 GD-ADP 的 2\\% 提升至 78\\%，但在状态维数更高的算例 2 中成功率降至 60\\% 以上且仍有失败运行，说明在高维搜索空间下纯随机 PSO 仍可能陷入次优解。\n5. **未纳入实际工业物理约束**：全文未考虑执行器输入饱和、状态输出约束、通信时滞与数据包丢失等实际网络化工业场景常见问题。\n\n三、针对性的后续研究拓展方向\n1. **无模型或辨识器辅助的 PSO-ADP 局部控制**：结合积分强化学习、离策略数据驱动更新或局部神经网络辨识器，放松假设 1 中 $f_i(x_i)$ 与 $g_i(x_i)$ 必须已知的限制。\n2. **非匹配互联与物理约束联合处理**：引入非二次型控制代价函数处理对称或非对称输入饱和，结合自适应动态事件触发或自触发机制降低通信更新频次并解除 $R_i < \\frac{1}{2D^2}I_{m_i}$ 对未知全局常数 $D$ 的依赖。\n3. **混合启发式优化与确定性微调融合**：将粒子群全局粗搜索与经验回放或并发学习局部精调相结合，设计自适应惯性权重与加速度因子调度律，在高维互联系统中兼顾接近 100\\% 的运行成功率与更低的在线演化计算量。",
+      "keyTakeaway": "第 5 节总结了稳定性、芝诺排除、降耗与提成功率四大成果并指向四类工程系统；结合全文可见，无模型扩展、非匹配耦合与约束处理、自适应调参及高维搜索成功率提升是最直接的后续突破口。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section V · Conclusion",
+        "verbatimQuote": "For each subsystem, the proper local HJBE was solved by constructing a local value function, which was approximated by the PSO-aided local critic NN. With the help of that, the local controller was obtained indirectly. Through Lyapunov’s direct method, the closed loop of the nonlinear interconnected system was ensured to be asymptotically stable under the novel event-triggering condition. The avoidance of Zeno behavior and the simulation verification were performed in detail.",
+        "highlightAnchors": [
+          "For each subsystem, the proper local",
+          "approximated by the PSO-aided local critic NN",
+          "ensured to be asymptotically stable under the novel"
+        ],
+        "highlightKeywords": [
+          "PSO-aided local critic NN",
+          "local controller was obtained indirectly",
+          "avoidance of Zeno behavior"
+        ],
+        "image": "evidence/P16/P16-Q21.webp",
+        "fullPageImage": "pages/P16/p11.webp",
+        "highlightLines": 7
+      }
+    }
+  ]
+}

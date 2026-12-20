@@ -1,0 +1,871 @@
+{
+  "paperId": "P19",
+  "code": "P19",
+  "order": 19,
+  "title": "Decentralized Control for Large-Scale Nonlinear Systems With Unknown Mismatched Interconnections via Policy Iteration",
+  "titleZh": "基于策略迭代的未知非匹配互联大规模非线性系统分散控制",
+  "authors": "Bo Zhao, Ding Wang, Guang Shi, Derong Liu, and Yuanchun Li",
+  "year": 2018,
+  "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+  "venueShort": "TSMC-S",
+  "volIssuePages": "Vol. 48, No. 10, pp. 1725-1735, Oct. 2018",
+  "doi": "10.1109/TSMC.2017.2690665",
+  "url": "https://ieeexplore.ieee.org/document/7907159/",
+  "pdfFilename": "19 Zhao et al. - 2018 - TSMC-S - Decentralized Control With Unknown Mismatched Interconnections via Policy Iteration.pdf",
+  "pageCount": 11,
+  "tags": [
+    "大规模非线性系统",
+    "未知非匹配互联",
+    "分散最优控制",
+    "策略迭代",
+    "自适应动态规划",
+    "替代参考状态观测器"
+  ],
+  "summaryZh": "该论文针对具有未知非匹配互联项的大规模非线性系统，提出一种基于局部策略迭代算法的分散最优控制方案。方案利用孤立子系统的局部状态与耦合子系统的替代参考状态，借助局部状态观测器与径向基函数神经网络在线逼近未知非匹配互联项，并通过构造包含自适应估计项的改进局部性能指标函数来反映神经网络输入替代误差。依托单一反向传播评判神经网络求解哈密顿-雅可比-贝尔曼方程，无需单独训练执行神经网络即可直接导出近似分散最优控制策略，并结合五个定理严格证明了观测误差、评判权值误差、整体闭环系统状态的一致最终有界性以及局部在线策略迭代算法的收敛性。最后通过二子系统非线性数值模型与硬弹簧连接平行倒立摆物理系统仿真验证了该控制方案的有效性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "大规模复杂系统采用集中控制存在分析与综合困难，利用子系统局部状态的分散控制具有更高工程可行性",
+        "自适应动态规划借助神经网络逼近器求解非线性 HJB 方程，规避维数灾难，涵盖 HDP、DHP、ADHDP、ADDHP、GDHP 与 ADGDHP 六类框架",
+        "既有 ADP 分散控制文献多局限于线性系统，或者依赖互联项满足匹配条件以及已知互联上界这两项强假设",
+        "提出两项核心贡献：构造反映替代误差的改进局部性能指标函数以扩展 ADP 算法，以及利用局部状态与耦合子系统替代参考状态设计局部观测器从而移除匹配条件与互联上界假设"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P3",
+      "keyPoints": [
+        "由 $N$ 个互联子系统构成的大规模非线性系统动力学方程 1 与方程 2，其中 $f_i, g_i$ 已知、局部利普希茨且可微并满足 $f_i(0)=0$，$h_i(x)$ 为未知非匹配互联项",
+        "高斯基函数 RBFNN 逼近形式方程 3 及假设 1，即逼近误差有界 $|\\varepsilon_i(x)| \\le \\phi_{i1}$",
+        "参考状态替代分解方程 4、替代误差 $\\Delta_i(x, x_{iD})$ 的全局利普希茨上界 $\\|\\Delta_i\\| \\le \\sum_{j \\ne i} d_{ij} E_j$、孤立子系统方程 5 及注记 1 与注记 2 对互联子系统、孤立子系统与耦合子系统的概念区分",
+        "改进局部无穷时域性能指标函数方程 6 与定义 1 的容许控制策略四项条件"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P7",
+      "keyPoints": [
+        "改进局部值函数方程 7、局部非线性李雅普诺夫方程 8、局部哈密顿函数、HJB 方程 10 与最优局部控制策略方程 11",
+        "基于 RBFNN 的局部状态观测器方程 15、互联项逼近器方程 16 及权值更新律方程 17",
+        "单层 BPNN 评判网络方程 20 至方程 21、哈密顿残差方程 22、最速下降权值更新律方程 23、权值误差动态方程 24 与无执行网络直接导出的近似最优策略方程 25",
+        "注记 6 说明观测器采用 RBFNN 与评判网络采用 BPNN 的异构选型权衡，注记 7 与方程 26 给出自适应项 $\\hat{\\delta}_i$ 的更新律与正定性保障，算法 1 给出局部在线策略迭代流程方程 28 至方程 29"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4-P7",
+      "keyPoints": [
+        "定理 1 与注记 3：借助 $\\sum_{j=1}^N E_j = N E_i - \\sum_{j=1}^N (E_i - E_j)$ 与 $\\delta_i = N \\max_{ij}\\{d_{ij}\\}$ 将互联替代误差解耦，证明最优局部控制律使全局闭环系统 UUB 并解释移除匹配条件的机理",
+        "定理 2 与注记 4 至注记 5：构造李雅普诺夫函数 $L_{i1}$ 证明观测增益满足 $\\lambda_{\\min}(l_i) > D_{if}$ 时观测误差 UUB，阐明稳定性基于状态有界而不是互联项上界假设",
+        "定理 3：构造 $L_{i2} = \\frac{1}{2 l_{ic}} \\tilde{W}_{ic}^T \\tilde{W}_{ic}$ 并结合杨氏不等式证明评判网络权值估计误差 UUB",
+        "定理 4 与定理 5：构造含自适应参数估计误差的复合李雅普诺夫函数 $L_{i3}$ 证明整体闭环系统 UUB，并证明局部在线 PI 算法在 $N$ 个孤立子系统上的一致收敛性"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P7-P9",
+      "keyPoints": [
+        "算例 1：二阶双子系统非线性数值互联模型、2-7-1 观测器 RBFNN 与 2-3-1 评判网络配置、多项式基函数 $\\sigma_{ic}(x_i)=[x_{i1}^2, x_{i1}x_{i2}, x_{i2}^2]^T$、图 1 至图 3 收敛结果与注记 8 说明",
+        "算例 2：硬弹簧连接平行倒立摆物理系统方程 32、弹簧力 $F$ 与几何角 $\\beta$ 表达式、状态空间变换、参数配置与图 4 至图 7 的估计误差、评判权值及状态收敛结果"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P9-P10",
+      "keyPoints": [
+        "总结基于局部 PI 算法、参考状态替代逼近与改进局部性能指标函数的未知非匹配互联分散控制完整闭环 UUB 结论",
+        "结合论文假设与理论结构，归纳局部动态已知、运行前共享参考状态、初始容许控制需求、复合残差有界性假设及 UUB 收敛精度等现存前提与后续拓展方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P19-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据第 I 节引言对论文核心贡献的概括，所提出的基于策略迭代的分散最优控制方案与既有 ADP 分散控制方法相比，直接移除了哪两项常见假设？",
+      "options": [
+        {
+          "key": "A",
+          "text": "互联项满足匹配条件的假设，以及大规模非线性系统互联项具有上界的假设"
+        },
+        {
+          "key": "B",
+          "text": "子系统内部标称动态 $f_i(x_i)$ 已知的假设，以及输入增益矩阵 $g_i(x_i)$ 局部利普希茨连续的假设"
+        },
+        {
+          "key": "C",
+          "text": "神经网络逼近误差存在未知正上界的假设，以及迭代初始控制策略满足容许条件的假设"
+        },
+        {
+          "key": "D",
+          "text": "子系统在原点处满足平衡点条件 $f_i(0)=0$ 的假设，以及局部观测器增益矩阵正定的假设"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 1 页摘要与第 2 页第 I 节明确指出，既有基于 ADP 的分散控制方法大多要求被控对象为线性系统，或者要求互联项满足匹配条件并具备可用的上界假设。该论文通过利用孤立子系统局部状态与耦合子系统替代参考状态构造局部观测器来估计未知非匹配互联项，同时结合反映替代误差的改进局部性能指标函数，从而成功移除了互联项满足匹配条件与互联项上界这两项常见假设。选项 B 错误，论文第 2 页明确假设 $f_i(\\cdot)$ 与 $g_i(\\cdot)$ 已知且局部利普希茨连续；选项 C 错误，假设 1 保留了神经网络逼近误差有界性条件，算法 1 仍需从初始容许策略出发；选项 D 错误，论文仍要求 $f_i(0)=0$ 且观测器增益矩阵 $l_i$ 对角元素全为正数。",
+      "keyTakeaway": "论文最突出的理论推进在于同时移除既有 ADP 分散控制中常见的互联匹配条件假设与互联项上界假设。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "2) The unknown mismatched interconnection is estimated by local observer, which utilizes the local states and the substituted reference states of the coupled subsystems. As a result, the proposed scheme avoids the common assumptions on satisfying matching condition and upper boundedness of interconnections of large-scale nonlinear systems in previous ADP-based approaches.",
+        "highlightAnchors": [
+          "unknown mismatched interconnection is estimated by local",
+          "substituted reference states of the coupled subsystems.",
+          "assumptions on satisfying matching condition and upper"
+        ],
+        "highlightKeywords": [
+          "estimated by local observer",
+          "substituted reference states of the coupled subsystems",
+          "satisfying matching condition and upper boundedness of interconnections"
+        ],
+        "image": "evidence/P19/P19-Q01.webp",
+        "fullPageImage": "pages/P19/p02.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P19-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 I 节引言内容，系统梳理既有基于 ADP 的大规模系统分散控制文献存在的共性瓶颈，并完整阐述该论文针对这些瓶颈提出的两项主要贡献与整体技术路线。",
+      "answer": "既有 ADP 分散控制文献主要聚焦于线性被控对象，或依赖互联项满足匹配条件及已知互联上界等强假设，未能覆盖互联项既未知又非匹配的非线性场景。论文的两项主要贡献分别是：第一，构造反映替代误差的改进局部性能指标函数，将 ADP 策略迭代推广至含未知非匹配互联的大规模非线性系统分散控制问题；第二，采用融合局部状态与耦合子系统替代参考状态的局部观测器在线估计未知非匹配互联项，从而同时避免匹配条件与互联项上界假设。整体技术路线包含四个顺次衔接环节：替代参考状态 RBFNN 互联逼近、改进局部性能指标函数构造、单评判神经网络在线策略迭代求解 HJB 方程以及基于李雅普诺夫定理的全局闭环 UUB 证明。",
+      "explanation": "第一步，梳理大规模系统控制背景与既有文献瓶颈。论文第 1 页至第 2 页指出，生态系统、通信系统、交通系统、城市路网与电力系统等大规模复杂系统由多个相互耦合的子系统组成，采用集中控制面临严重的分析与综合困难，因此仅依赖局部状态的分散控制更为有效。在非线性最优控制中，HJB 方程难以解析求解，自适应动态规划即 ADP 通过神经网络等函数逼近器克服维数灾难，发展出 HDP、DHP、ADHDP、ADDHP、GDHP 与 ADGDHP 六类框架。既有分散最优控制文献中，Saberi 建立了分散最优控制框架，Jiang 等结合鲁棒 ADP 与策略迭代处理参数与动态不确定性，Bian 等推广至非匹配不确定性，Lu 等与 Molina 等针对电力系统设计直接 HDP 或虚拟发电机方案，Bernstein 等研究分散部分可观马尔可夫决策过程，Liu 等提出在线学习与积分策略迭代分散最优控制方法，Karimi 等结合反步法与强化学习调节电力系统增益，Mehraeen 等研究离散互联非线性系统的近最优调节。然而，这些工作大多局限在线性对象或假定互联项满足匹配条件与已知上界条件，未解决非线性系统互联项同时未知且非匹配的 ADP 分散控制问题。\n\n第二步，阐述论文的两项核心贡献。第一项贡献是在控制指标设计层面，针对未知非匹配互联项带来的耦合问题，引入自适应估计项构造改进局部性能指标函数，使局部性能指标显式反映神经网络输入替代所产生的替代误差，进而将 ADP 策略迭代算法有效扩展到未知非匹配互联大规模非线性系统。第二项贡献是在互联估计与假设松弛层面，设计仅使用孤立子系统局部状态和耦合子系统替代参考状态的局部状态观测器来在线逼近未知非匹配互联项，将重构后的替代互联项并入孤立子系统动态，从而避免了既有 ADP 方法中互联满足匹配条件以及互联项上界可用的两项强假设。\n\n第三步，概括整体技术路线。第一步在建模阶段，利用高斯基函数 RBFNN 逼近未知非匹配互联项，并通过加减替代参考状态输入项将其分解为仅依赖局部状态的替代互联项、全局利普希茨有界的替代误差项以及逼近残差项；接着在优化设计阶段，将替代互联项纳入孤立子系统，构造含自适应项 $\\hat{\\delta}_i \\|\\nabla V_i^T(x_i)\\| E_i$ 的改进局部值函数与局部 HJB 方程；随后在网络实现与算法阶段，使用 RBFNN 局部观测器在线辨识互联项，使用单一 BPNN 评判网络配合局部在线策略迭代算法求解 HJB 方程并直接导出近似分散最优控制律，省去执行网络训练；最后借助李雅普诺夫稳定性理论证明观测误差、评判权值误差与全局闭环系统的 UUB 稳定性以及 PI 算法收敛性，并通过两个仿真算例加以验证。",
+      "keyTakeaway": "论文直击既有 ADP 分散控制对线性模型、匹配条件与互联上界的依赖，通过替代参考状态局部观测器与改进局部性能指标函数实现非匹配未知互联系统的分散策略迭代控制。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "However, most previously mentioned literature focused on the plants in linear or satisfying assumed matching conditions. Actually, interconnections are always unknown and mismatched in many applications. However, ADP-based decentralized control approaches were not presented in previous works for systems in these situations.",
+        "highlightAnchors": [
+          "most previously mentioned literature focused on the plants",
+          "interconnections are always unknown and mismatched",
+          "ADP-based decentralized control approaches were not presented"
+        ],
+        "highlightKeywords": [
+          "satisfying assumed matching conditions",
+          "unknown and mismatched",
+          "ADP-based decentralized control approaches were not presented"
+        ],
+        "image": "evidence/P19/P19-Q02.webp",
+        "fullPageImage": "pages/P19/p02.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P19-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "依据第 II 节注记 1 与注记 2 对三类子系统概念的区分，关于互联子系统方程 2、孤立子系统方程 5 与耦合子系统的表述，下列哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "与第 $i$ 个子系统存在互联关系的所有其他子系统统称为耦合子系统；方程 2 中的 $h_i(x(t))$ 含有全部子系统的实际状态，而方程 5 中的 $h_{id}(x_{iD})$ 仅依赖第 $i$ 个子系统的局部状态与运行前共享的耦合子系统替代参考状态"
+        },
+        {
+          "key": "B",
+          "text": "孤立子系统方程 5 通过直接令未知互联项 $h_i(x(t)) \\equiv 0$ 得到，因此不包含任何与耦合子系统参考状态相关的函数项"
+        },
+        {
+          "key": "C",
+          "text": "方程 5 中的替代互联项 $h_{id}(x_{iD})$ 在线运行期间需要实时采集全部耦合子系统的实际状态向量 $x_j(t)$ 以维持精度"
+        },
+        {
+          "key": "D",
+          "text": "互联子系统与耦合子系统是完全相同的概念，均指代第 $i$ 个子系统自身的局部标称动态方程"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 3 页注记 1 与注记 2 明确界分了三组概念：第一，所有与第 $i$ 个子系统相互关联的子系统称为耦合子系统；第二，方程 2 因互联项 $h_i(x(t))$ 包含全体子系统的实际状态而称为互联子系统；第三，方程 5 中的 $h_{id}(x_{iD}) = W_{ih}^T \\sigma_{ih}(x_{iD})$ 仅依赖于第 $i$ 个子系统自身的局部状态 $x_i$ 以及系统运行前提前共享的耦合子系统参考状态 $x_{jd}$，不依赖实际互联状态 $h_i(x(t))$，因此方程 5 称为孤立子系统。选项 B 忽略了方程 5 中显式保留的 $h_{id}(x_{iD})$ 项；选项 C 与分散控制仅利用局部状态及提前共享参考状态的机制相反；选项 D 混淆了互联子系统与耦合子系统的定义。",
+      "keyTakeaway": "孤立子系统方程 5 并非直接丢弃互联项，而是把仅依赖局部状态与预共享参考状态的替代互联项 $h_{id}(x_{iD})$ 吸收进局部动态之中。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Remark 2",
+        "verbatimQuote": "Remark 2: To eliminate confusions, it is necessary to distinguish the concepts of interconnected subsystems, isolated subsystems, and coupled subsystems. In this paper, we call all the subsystems interconnected with the ith one as coupled subsystems. On the other hand, we call (2) interconnected subsystem, since hi(x(t)) contains the actual states of all the subsystems. Different from it, hid(xiD) in the isolated subsystem (5) depends only on the local states and the substituted reference states of the coupled subsystems. That is to say, hid(xiD) is independent from interconnection hi(x(t)). So it can be called isolated subsystem.",
+        "highlightAnchors": [
+          "To eliminate confusions, it is necessary to",
+          "all the subsystems interconnected with the ith one",
+          "depends only on the local states and"
+        ],
+        "highlightKeywords": [
+          "interconnected subsystems, isolated subsystems, and coupled subsystems",
+          "depends only on the local states and the substituted reference states",
+          "independent from interconnection"
+        ],
+        "image": "evidence/P19/P19-Q03.webp",
+        "fullPageImage": "pages/P19/p03.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P19-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "根据第 III-A 节定义 1，针对孤立子系统方程 5 与改进局部性能指标函数方程 6，一个局部反馈控制策略 $u_i(x_i)$ 被称为容许控制策略，必须同时满足哪些条件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仅需 $u_i(x_i)$ 在集合 $\\Omega_i$ 上连续且使互联子系统方程 2 渐近稳定，对性能指标 $J_i(x_{i0})$ 是否有限无要求"
+        },
+        {
+          "key": "B",
+          "text": "$u_i(x_i)$ 在集合 $\\Omega_i \\in \\mathbb{R}^{n_i}$ 上连续，满足 $u_i(0)=0$，能够镇定孤立子系统方程 5，并且对所有 $x_i \\in \\Omega_i$ 使改进局部性能指标函数 $J_i(x_{i0})$ 有限"
+        },
+        {
+          "key": "C",
+          "text": "$u_i(x_i)$ 必须具有线性状态反馈形式 $u_i(x_i) = -K_i x_i$，且直接使局部哈密顿函数恒等于负定二次型"
+        },
+        {
+          "key": "D",
+          "text": "$u_i(x_i)$ 在全局空间 $\\mathbb{R}^n$ 上二次可微，且能够将未知非匹配互联项 $h_i(x)$ 与逼近误差 $\\varepsilon_i(x)$ 完全抵消为零"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 3 页定义 1 明确给出孤立子系统方程 5 关于改进局部性能指标函数方程 6 的容许控制策略定义，必须同时满足四项条件：第一，$u_i(x_i)$ 在集合 $\\Omega_i \\in \\mathbb{R}^{n_i}$ 上连续；第二，在原点处满足 $u_i(0)=0$；第三，$u_i(x_i)$ 能够镇定孤立子系统方程 5；第四，对于任意 $x_i \\in \\Omega_i$，方程 6 所定义的改进局部无穷时域性能指标函数 $J_i(x_{i0})$ 取值有限。选项 A 遗漏了 $u_i(0)=0$ 和指标有限性且混淆了孤立子系统与互联子系统；选项 C 与 D 施加了定义 1 中并不存在的线性形式或完全抵消要求。",
+      "keyTakeaway": "定义 1 的容许控制由连续性、零点归零、镇定孤立子系统方程 5 以及改进性能指标有限这四项条件共同构成，是后续值函数微分方程与 PI 算法初始化的前提。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Definition 1",
+        "verbatimQuote": "Definition 1: For the ith isolated subsystem (5), a control policy ui(xi) is defined to be admissible with respect to (6) if ui(xi) is continuous on a set Ωi ∈ Rni, ui(0) = 0 and ui(xi) stabilizes the isolated subsystem (5), and Ji(xi0) in (6), where xi0 is the initial state of xi, is finite for all xi ∈ Ωi.",
+        "highlightAnchors": [
+          "For the ith isolated subsystem (5), a",
+          "stabilizes the isolated subsystem (5), and",
+          "is the initial state of"
+        ],
+        "highlightKeywords": [
+          "admissible with respect to (6)",
+          "stabilizes the isolated subsystem (5)",
+          "is finite for all"
+        ],
+        "image": "evidence/P19/P19-Q04.webp",
+        "fullPageImage": "pages/P19/p03.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P19-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整写出论文考虑的 $N$ 子系统大规模非线性系统数学模型方程 1 至方程 2 与 RBFNN 高斯基逼近形式方程 3；给出假设 1，详细推导基于替代参考状态的互联项分解方程 4、替代误差 $\\Delta_i(x, x_{iD})$ 的全局利普希茨范数上界，以及孤立子系统方程 5 的构造过程，并结合注记 1 说明该分解如何放松传统文献对互联项上界的假设。",
+      "answer": "互联子系统模型为 $\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t)) u_i(x_i(t)) + h_i(x(t))$，$i = 1, \\dots, N$。在紧集 $\\Omega \\in \\mathbb{R}^n$ 上以高斯基 RBFNN 表达 $h_i(x) = W_{ih}^T \\sigma_{ih}(x) + \\varepsilon_i(x)$，由假设 1 有 $|\\varepsilon_i(x)| \\le \\phi_{i1}$。引入替代状态向量 $x_{iD} = [x_{1d}, x_{2d}, \\dots, x_i, \\dots, x_{Nd}]^T$ 并加减 $h_{id}(x_{iD}) = W_{ih}^T \\sigma_{ih}(x_{iD})$，得到分解 $h_i(x) = h_{id}(x_{iD}) + \\Delta_i(x, x_{iD}) + \\varepsilon_i(x_i)$，其中替代误差满足 $\\|\\Delta_i\\| \\le \\sum_{j=1, j \\ne i}^N d_{ij} E_j$ 且 $E_j = \\|x_j - x_{jd}\\|$。将 $h_{id}(x_{iD})$ 并入局部动态构造孤立子系统 $\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t))u_i(x_i(t)) + h_{id}(x_{iD})$，使未知互联项主体转化为仅依赖局部状态与预共享参考状态的局部项，而替代误差的界由高斯基函数全局利普希茨性质自动导出，不再要求对 $h_i(x)$ 提前假设已知上界函数。",
+      "explanation": "第一步，建立大规模非线性互联系统模型。考虑由 $N$ 个子系统通过未知非匹配互联耦合构成的大规模非线性系统，其第 $i$ 个互联子系统动力学描述为方程 2：\n$$\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t)) u_i(x_i(t)) + h_i(x(t)), \\quad i = 1, 2, \\dots, N$$\n其中 $x_i(t) \\in \\mathbb{R}^{n_i}$ 与 $u_i(x_i(t)) \\in \\mathbb{R}^{m_i}$ 分别为第 $i$ 个子系统的局部状态向量与局部控制输入向量，全系统状态为 $x = [x_1, x_2, \\dots, x_N]^T \\in \\mathbb{R}^n$ 且满足 $n = \\sum_{i=1}^N n_i$。对于每个子系统，$f_i(\\cdot)$ 和 $g_i(\\cdot)$ 已知、在其自变量上局部利普希茨连续且可微，并满足原点平衡条件 $f_i(0)=0$；$h_i(x(t))$ 为未知非匹配互联项。\n\n第二步，建立 RBFNN 逼近表示与假设 1。在给定紧集 $\\Omega \\in \\mathbb{R}^n$ 上，采用径向基函数神经网络 RBFNN 逼近未知互联项 $h_i(x(t))$，如方程 3 所示：\n$$h_i(x(t)) = W_{ih}^T \\sigma_{ih}(x(t)) + \\varepsilon_i(x(t))$$\n其中高斯基函数定义为\n$$\\sigma_{ih}(x) = \\exp\\left( -\\frac{(x - c_i)^T (x - c_i)}{b_i^2} \\right)$$\n常量向量 $c_i$ 为基函数中心，正实数 $b_i > 0$ 为基函数宽度。最优权值向量 $W_{ih} = [w_{i1}, w_{i2}, \\dots, w_{ik}]^T$ 定义为\n$$W_{ih} = \\arg\\min_{\\hat{W}_{ih} \\in \\mathbb{R}^k} \\left\\{ \\sup_{x \\in \\Omega} \\left| h_i(x) - \\hat{W}_{ih}^T \\sigma_{ih}(x(t)) \\right| \\right\\}$$\n逼近误差 $\\varepsilon_i(x)$ 可通过增加隐含层节点数 $k$ 加以减小。假设 1 规定：神经网络逼近误差 $\\varepsilon_i$ 存在上界，即 $|\\varepsilon_i(x)| \\le \\phi_{i1}$，其中 $\\phi_{i1} > 0$ 为未知正常数。\n\n第三步，推导参考状态替代分解方程 4 与替代误差上界。为了放松对互联项自身的上界假设并仅使用局部可用信息，将 RBFNN 输入向量 $x$ 中所有耦合子系统的实际状态 $x_j$ 替换为其参考状态 $x_{jd}$，构造替代输入向量 $x_{iD} = [x_{1d}, x_{2d}, \\dots, x_i, \\dots, x_{Nd}]^T$。在方程 3 右端加减 $W_{ih}^T \\sigma_{ih}(x_{iD})$，得到方程 4：\n$$h_i(x) = W_{ih}^T \\sigma_{ih}(x_{iD}) + \\Delta_i(x, x_{iD}) + \\varepsilon_i(x_i) = h_{id}(x_{iD}) + \\Delta_i(x, x_{iD}) + \\varepsilon_i(x_i)$$\n其中 $h_{id}(x_{iD}) = W_{ih}^T \\sigma_{ih}(x_{iD})$ 为替代互联项，而\n$$\\Delta_i(x, x_{iD}) = W_{ih}^T \\sigma_{ih}(x) - W_{ih}^T \\sigma_{ih}(x_{iD})$$\n称为因神经网络输入替换而产生的替代误差。由于高斯径向基函数 $\\sigma_{ih}(\\cdot)$ 满足全局利普希茨条件，且 $x$ 与 $x_{iD}$ 仅在 $j \\ne i$ 的耦合子系统分量上存在差值 $x_j - x_{jd}$，从而可导出替代误差的范数上界：\n$$\\|\\Delta_i\\| \\le \\sum_{j=1, j \\ne i}^N d_{ij} E_j, \\quad E_j = \\|x_j - x_{jd}\\|$$\n其中 $d_{ij} > 0$ 为未知全局利普希茨常数。\n\n第四步，构造孤立子系统并阐明注记 1 的松弛机理。将仅依赖局部状态与提前共享参考状态的替代互联项 $h_{id}(x_{iD})$ 合并入局部子系统动态，得到方程 5 所示第 $i$ 个孤立子系统：\n$$\\dot{x}_i(t) = f_i(x_i(t)) + g_i(x_i(t)) u_i(x_i(t)) + h_{id}(x_{iD})$$\n由于 $f_i(\\cdot)$ 与 $g_i(\\cdot)$ 在集合 $\\Omega_i \\in \\mathbb{R}^{n_i}$ 上局部利普希茨连续，孤立子系统方程 5 可控且不依赖任何耦合子系统的在线实时状态。如注记 1 指出，方程 4 仅通过加减可由 RBFNN 逼近的 $h_{id}(x_{iD})$ 实现分解，无需像传统分散 ADP 文献那样直接对未知互联项 $h_i(x)$ 设定已知范数上界函数；未知互联项中随全局状态变化的耦合偏差全部归入满足高斯全局利普希茨性质的替代误差 $\\Delta_i$，后续通过改进局部性能指标中的自适应项统一处理。",
+      "keyTakeaway": "加减替代互联项 $h_{id}(x_{iD})$ 是全文放松互联上界与匹配条件假设的起点：主体部分并入孤立子系统在线逼近，残余耦合偏差由高斯基函数全局利普希茨性质转化为 $\\sum_{j \\ne i} d_{ij} E_j$。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Equation (4) and Remark 1",
+        "verbatimQuote": "To relax the upper boundedness assumption of interconnections, we approximate the interconnection term in the ith subsystem by RBFNN using the states of local subsystem and the reference states of the coupled subsystems, that is hi(x) = WTih σih(xiD) + Δi(x, xiD) + εi(xi) = hid(xiD) + Δi(x, xiD) + εi(xi) (4) where xiD = [x1d, x2d, . . . , xi, . . . , xNd]T, xid indicates the reference states of the coupled subsystems, hid(xiD) = WTih σih(xiD), Δi(x, xiD) = WTih σih(x) − WTih σih(xiD) is the substitution error since it arises from the substitution of NN inputs.",
+        "highlightAnchors": [
+          "To relax the upper boundedness assumption of",
+          "using the states of local subsystem and",
+          "arises from the substitution of NN inputs"
+        ],
+        "highlightKeywords": [
+          "relax the upper boundedness assumption of interconnections",
+          "reference states of the coupled subsystems",
+          "substitution error"
+        ],
+        "image": "evidence/P19/P19-Q05.webp",
+        "fullPageImage": "pages/P19/p03.webp",
+        "highlightLines": 28
+      }
+    },
+    {
+      "id": "P19-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在第 III-A 节构造改进局部值函数方程 7、局部非线性李雅普诺夫方程 8 与局部 HJB 方程 10 后，最优局部控制策略 $u_i^*(x_i)$ 的闭式表达式方程 11 是如何得到的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在 $V_i^*(x_i)$ 存在且连续可微的条件下，对局部哈密顿函数 $H_i(x_i, u_i, \\nabla V_i^*(x_i))$ 关于 $u_i$ 求偏导并令其为零，由于改进项 $\\hat{\\delta}_i \\|\\nabla V_i^{*T}(x_i)\\| E_i$ 与 $u_i$ 无关，解得 $u_i^*(x_i) = -\\frac{1}{2} R_i^{-1} g_i^T(x_i) \\nabla V_i^*(x_i)$"
+        },
+        {
+          "key": "B",
+          "text": "最优策略表达式中必须显式减去替代互联项补偿，写为 $u_i^*(x_i) = -\\frac{1}{2} R_i^{-1} g_i^T(x_i) \\nabla V_i^*(x_i) - g_i^+(x_i) h_{id}(x_{iD})$"
+        },
+        {
+          "key": "C",
+          "text": "由于改进局部值函数包含 $\\hat{\\delta}_i \\|\\nabla V_i^T(x_i)\\| E_i$，对 $u_i$ 求一阶驻点条件时会在控制律中产生额外增益因子 $\\hat{\\delta}_i^{-1}$"
+        },
+        {
+          "key": "D",
+          "text": "最优控制策略直接由效用函数状态加权阵 $Q_i$ 决定，写为 $u_i^*(x_i) = -\\frac{1}{2} Q_i^{-1} g_i^T(x_i) \\nabla V_i^*(x_i)$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "局部哈密顿函数定义为 $H_i(x_i, u_i, \\nabla V_i(x_i)) = \\hat{\\delta}_i \\|\\nabla V_i^T(x_i)\\| E_i + x_i^T Q_i x_i + u_i^T R_i u_i + \\nabla V_i^T(x_i)(f_i(x_i) + g_i(x_i) u_i(x_i) + h_{id}(x_{iD}))$。在最优值函数 $V_i^*(x_i)$ 存在且连续可微的前提下，依据最优控制一阶必要条件 $\\frac{\\partial H_i}{\\partial u_i} = 0$ 可得 $2 R_i u_i^* + g_i^T(x_i) \\nabla V_i^*(x_i) = 0$，从而直接解得方程 11：$u_i^*(x_i) = -\\frac{1}{2} R_i^{-1} g_i^T(x_i) \\nabla V_i^*(x_i)$。替代互联项 $h_{id}(x_{iD})$ 与自适应替代误差惩罚项 $\\hat{\\delta}_i \\|\\nabla V_i^{*T}(x_i)\\| E_i$ 均不显式含 $u_i$，它们通过影响 HJB 方程的解 $V_i^*(x_i)$ 及其梯度 $\\nabla V_i^*(x_i)$ 间接作用于最优控制策略，而不是在 $u_i^*$ 的代数形式中附加逆矩阵或 $\\hat{\\delta}_i^{-1}$。选项 B、C、D 均与方程 11 不符。",
+      "keyTakeaway": "改进项 $\\hat{\\delta}_i \\|\\nabla V_i^T\\| E_i$ 与替代互联项 $h_{id}(x_{iD})$ 均通过改变 HJB 方程的解 $\\nabla V_i^*(x_i)$ 隐式调节控制作用，因此最优策略仍保持标准二次型驻点形式方程 11。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Equations (10) and (11)",
+        "verbatimQuote": "According to optimal control theory, V*i(xi) satisfies HJB equation 0 = min ui∈Ψi(Ω) Hi(xi, ui, ∇V*i(xi)) (10) where ∇V*i(xi) = (∂V*i(xi)/∂xi). Assume the solution V*i(xi) exists and is continuously differentiable, the local optimal control policy can be described as u*i(xi) = − 1/2 R−1i gTi(xi)∇V*i(xi). (11)",
+        "highlightAnchors": [
+          "According to optimal control theory,",
+          "exists and is continuously differentiable, the local",
+          "optimal control policy can be described as"
+        ],
+        "highlightKeywords": [
+          "satisfies HJB equation",
+          "exists and is continuously differentiable",
+          "local optimal control policy"
+        ],
+        "image": "evidence/P19/P19-Q06.webp",
+        "fullPageImage": "pages/P19/p04.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P19-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在第 III-B 节的神经网络实现方案与注记 6 中，论文为什么对局部状态观测器与局部评判神经网络选择了两种不同的网络结构，且不再需要训练执行神经网络？",
+      "options": [
+        {
+          "key": "A",
+          "text": "观测器采用 BPNN 以提升收敛速率，评判网络采用 RBFNN 以降低求导计算量；执行网络被省略是因为系统为线性定常模型"
+        },
+        {
+          "key": "B",
+          "text": "RBFNN 收敛速度高于 BPNN，因此被选用于局部状态观测器方程 15；但局部控制策略方程 25 需要计算评判网络的偏导数，若评判网络采用 RBFNN 会带来沉重计算负担，因此评判网络选用 BPNN 以折中收敛速度与计算开销，且策略直接由评判网络梯度导出从而省去执行网络"
+        },
+        {
+          "key": "C",
+          "text": "RBFNN 无法在紧集上逼近标量值函数，而 BPNN 无法逼近矢量互联函数，因此二者被迫分开使用"
+        },
+        {
+          "key": "D",
+          "text": "局部状态观测器与评判网络实际采用完全相同的 RBFNN 结构，仅隐含层神经元个数不同"
+        }
+      ],
+      "answer": "B",
+      "explanation": "论文第 6 页方程 25 下方明确指出，近似局部控制策略 $\\hat{u}_i(x_i) = -\\frac{1}{2} R_i^{-1} g_i^T(x_i)(\\nabla \\sigma_{ic}(x_i))^T \\hat{W}_{ic}$ 可直接由评判神经网络的权值估计 $\\hat{W}_{ic}$ 与激活函数梯度 $\\nabla \\sigma_{ic}(x_i)$ 计算得到，因此不再需要训练独立的执行神经网络。随后注记 6 进一步解释了两个网络采用异构结构的原因：一方面，RBFNN 的收敛速率高于反向传播神经网络 BPNN，因而被应用于局部状态观测器方程 15 以快速在线逼近未知互联项；另一方面，控制策略方程 25 需要求取局部评判网络的偏导数，若评判网络采用 RBFNN 将引发沉重的计算负担，为了在收敛速率与计算开销之间取得平衡，局部评判网络选用了 BPNN。选项 A 将两者理由完全颠倒；选项 C 与 D 均违背注记 6 原文表述。",
+      "keyTakeaway": "观测器用 RBFNN 追求快速收敛，评判网络用 BPNN 降低偏导计算负担，且利用已知 $g_i(x_i)$ 与评判网络梯度直接导出控制律从而构成无执行网络架构。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-B · Remark 6",
+        "verbatimQuote": "Remark 6: Since the convergence rate of RBFNN is higher than that of back propagation NN (BPNN), the RBFNN is employed by the developed local state observer (15). However, the local control policy (25) requires the partial derivative of local critic NN, which has heavy computational burden if RBFNN is employed. To tradeoff between the convergence rate and computational burden, BPNN is selected for local critic NN. Thus, different structures are chosen for these two NNs.",
+        "highlightAnchors": [
+          "Since the convergence rate of RBFNN is",
+          "requires the partial derivative of local critic",
+          "different structures are chosen for these two"
+        ],
+        "highlightKeywords": [
+          "convergence rate of RBFNN is higher",
+          "partial derivative of local critic NN",
+          "tradeoff between the convergence rate and computational burden"
+        ],
+        "image": "evidence/P19/P19-Q07.webp",
+        "fullPageImage": "pages/P19/p06.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P19-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于改进局部值函数方程 7 中的自适应参数 $\\hat{\\delta}_i$ 及其更新律方程 26 与注记 7 的讨论，下列哪一项表述准确无误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "更新律 $\\dot{\\hat{\\delta}}_i = \\Gamma_{i\\delta} \\|(\\nabla V_i^*(x_i))^T\\| E_i$ 在 $t > 0$ 时右端项始终为正，因此只要选取初始值 $\\hat{\\delta}_{i0} \\ge 0$，就能保证 $\\hat{\\delta}_i$ 在整个运行期间保持正值，从而保证方程 7 构成有效的正定李雅普诺夫函数"
+        },
+        {
+          "key": "B",
+          "text": "更新律方程 26 自动保证了无论初值 $\\hat{\\delta}_{i0}$ 取正还是取任意负数，$\\hat{\\delta}_i(t)$ 在 $t=0$ 时刻都立即为正"
+        },
+        {
+          "key": "C",
+          "text": "更新律方程 26 中包含负阻尼泄漏项 $-\\kappa_i \\hat{\\delta}_i$，以确保 $\\hat{\\delta}_i(t)$ 严格收敛到零"
+        },
+        {
+          "key": "D",
+          "text": "$\\hat{\\delta}_i$ 在线保持为提前给定的固定常数，不随局部状态与参考状态偏差 $E_i$ 变化"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 6 页方程 26 给出自适应更新律 $\\dot{\\hat{\\delta}}_i = \\Gamma_{i\\delta} \\|(\\nabla V_i^*(x_i))^T\\| E_i$，其中 $\\Gamma_{i\\delta} > 0$ 为正常数。第 7 页注记 7 明确指出，仅靠更新律方程 26 自身无法保证更新起始瞬间 $\\hat{\\delta}_i$ 为正；但由于 $t > 0$ 时方程 26 右端项为正，只要在更新开始时选取恰当的非负初始值 $\\hat{\\delta}_{i0} \\ge 0$，即可确保 $\\hat{\\delta}_i$ 在全部时间内持续为正，从而保证改进局部值函数方程 7 具备正定性并成为有效的李雅普诺夫方程。选项 B 忽视了初值约束 $\\hat{\\delta}_{i0} \\ge 0$；选项 C 虚构了论文中不存在的泄漏项；选项 D 与 $\\hat{\\delta}_i$ 的自适应更新特性相悖。",
+      "keyTakeaway": "方程 26 右端非负单调递增，配合非负初值 $\\hat{\\delta}_{i0} \\ge 0$ 即可保证 $\\hat{\\delta}_i(t) > 0$ 恒成立，进而维护改进局部值函数方程 7 的正定李雅普诺夫性质。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-C · Remark 7",
+        "verbatimQuote": "Remark 7: The positive function δ̂i defined in (6) can be updated by (26). It cannot guarantee δ̂i to be positive at the very beginning of updating. Noticing that the right hand side of (26) is positive when t > 0, δ̂i will be guaranteed to be positive all the time as long as its initial value δ̂i0 ≥ 0 for updating. Thus, (7) can be guaranteed to be a Lyapunov equation with a proper initial value.",
+        "highlightAnchors": [
+          "to be positive at the very beginning",
+          "right hand side of (26) is positive",
+          "guaranteed to be a Lyapunov equation with"
+        ],
+        "highlightKeywords": [
+          "at the very beginning of updating",
+          "right hand side of (26) is positive",
+          "proper initial value"
+        ],
+        "image": "evidence/P19/P19-Q08.webp",
+        "fullPageImage": "pages/P19/p07.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P19-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "系统推导第 III-B 节中两类神经网络模块的设计方程：第一，写出基于 RBFNN 的局部状态观测器方程 15、互联项在线逼近形式方程 16 与观测器权值更新律方程 17；第二，从单层评判神经网络方程 20 至方程 21 出发，严格推导理想哈密顿逼近误差 $e_{icH}$ 方程 22、近似哈密顿误差 $e_{ic}$、基于最速下降法的评判权值更新律方程 23、权值估计误差动态方程 24，以及无执行网络近似分散控制律方程 25。",
+      "answer": "局部观测器模块为 $\\dot{\\hat{x}}_i = f_i(\\hat{x}_i) + g_i(\\hat{x}_i) u_i + \\hat{h}_{id}(\\hat{x}_{iD}) + l_i e_i$，配合 $\\hat{h}_{id} = \\hat{W}_{ih}^T \\sigma_{ih}(\\hat{x}_{iD})$ 与权值更新律 $\\dot{\\hat{W}}_{ih} = \\Gamma_{ih} e_i^T \\sigma_{ih}(\\hat{x}_{iD})$。评判网络模块采用 $\\hat{V}_i(x_i) = \\hat{W}_{ic}^T \\sigma_{ic}(x_i)$，定义 $\\upsilon_i = \\|\\nabla V_i^T(x_i)\\| - \\|\\nabla \\hat{V}_i^T(x_i)\\|$ 与 $\\theta_i = \\nabla \\sigma_{ic}(x_i)\\dot{x}_i$，导出精确残差 $e_{icH} = -\\hat{\\delta}_i \\upsilon_i E_i - \\nabla \\varepsilon_{ic}^T(x_i)\\dot{x}_i$ 以及近似残差 $e_{ic} = e_{icH} - \\tilde{W}_{ic}^T \\theta_i$；最小化 $E_{ic} = \\frac{1}{2} e_{ic}^T e_{ic}$ 得最速下降更新律 $\\dot{\\hat{W}}_{ic} = -l_{ic} e_{ic} \\theta_i$ 与权值误差动态 $\\dot{\\tilde{W}}_{ic} = l_{ic}(e_{icH} - \\tilde{W}_{ic}^T \\theta_i)\\theta_i$；直接代入最优控制式得近似分散策略 $\\hat{u}_i(x_i) = -\\frac{1}{2} R_i^{-1} g_i^T(x_i)(\\nabla \\sigma_{ic}(x_i))^T \\hat{W}_{ic}$，无需训练执行神经网络。",
+      "explanation": "第一步，设计用于逼近未知非匹配互联项的局部状态观测器与 RBFNN 更新律。针对第 $i$ 个互联子系统方程 2，构造如下局部状态观测器方程 15：\n$$\\dot{\\hat{x}}_i(t) = f_i(\\hat{x}_i) + g_i(\\hat{x}_i) u_i + \\hat{h}_{id}(\\hat{x}_{iD}) + l_i e_i$$\n其中 $e_i = x_i - \\hat{x}_i$ 为局部状态观测误差，$l_i = \\operatorname{diag}[l_{i1}, l_{i2}, \\dots, l_{in}] \\in \\mathbb{R}^{n_i \\times n_i}$ 为全正对角观测器增益矩阵，$\\hat{x}_{iD}$ 由观测状态 $\\hat{x}_i$ 与耦合子系统参考状态构成。未知非匹配互联项的替代分量由 RBFNN 在线逼近，如方程 16 所示：\n$$\\hat{h}_{id} = \\hat{W}_{ih}^T \\sigma_{ih}(\\hat{x}_{iD})$$\n其权值向量更新律设计为方程 17：\n$$\\dot{\\hat{W}}_{ih} = \\Gamma_{ih} e_i^T \\sigma_{ih}(\\hat{x}_{iD})$$\n其中 $\\Gamma_{ih} > 0$ 为正的学习率常数。\n\n第二步，建立单层评判神经网络及其梯度表达。改进局部值函数方程 7 中的梯度项 $\\nabla V_i(x_i)$ 未知，需在紧集 $\\Omega_i$ 上以单层神经网络逼近值函数 $V_i(x_i)$，即方程 20：\n$$V_i(x_i) = W_{ic}^T \\sigma_{ic}(x_i) + \\varepsilon_{ic}(x_i)$$\n其中 $W_{ic} \\in \\mathbb{R}^{l_i}$ 为理想权值向量，$\\sigma_{ic}(x_i) \\in \\mathbb{R}^{l_i}$ 为激活函数向量，$l_i$ 为隐含层神经元个数，$\\varepsilon_{ic}(x_i)$ 为逼近误差。对局部状态 $x_i$ 求梯度得方程 21：\n$$\\nabla V_i(x_i) = (\\nabla \\sigma_{ic}(x_i))^T W_{ic} + \\nabla \\varepsilon_{ic}^T(x_i)$$\n其中 $\\nabla \\sigma_{ic}(x_i) = \\frac{\\partial \\sigma_{ic}(x_i)}{\\partial x_i} \\in \\mathbb{R}^{l_i \\times n_i}$。相应地，近似评判网络及其梯度表达为\n$$\\hat{V}_i(x_i) = \\hat{W}_{ic}^T \\sigma_{ic}(x_i), \\quad \\nabla \\hat{V}_i(x_i) = (\\nabla \\sigma_{ic}(x_i))^T \\hat{W}_{ic}$$\n\n第三步，推导哈密顿残差与评判权值更新律。将方程 21 代入孤立子系统非线性李雅普诺夫方程 8，可得\n$$0 = \\hat{\\delta}_i \\|\\nabla V_i^T(x_i)\\| E_i + U_i(x_i, u_i) + \\left( W_{ic}^T \\nabla \\sigma_{ic}(x_i) + \\nabla \\varepsilon_{ic}^T(x_i) \\right)(f_i(x_i) + g_i(x_i) u_i(x_i) + h_{id}(x_{iD}))$$\n令梯度范数差为 $\\upsilon_i = \\|\\nabla V_i^T(x_i)\\| - \\|\\nabla \\hat{V}_i^T(x_i)\\|$，则对于互联子系统方程 2，理想权值下的局部哈密顿函数写为方程 22：\n$$H_i(x_i, u_i, W_{ic}) = \\hat{\\delta}_i \\|\\nabla \\hat{V}_i^T(x_i)\\| E_i + U_i(x_i, u_i) + W_{ic}^T \\nabla \\sigma_{ic}(x_i) \\dot{x}_i = -\\hat{\\delta}_i \\upsilon_i E_i - \\nabla \\varepsilon_{ic}^T(x_i)\\dot{x}_i = e_{icH}$$\n其中 $e_{icH}$ 为评判网络的哈密顿逼近误差。用估计权值 $\\hat{W}_{ic}$ 替代 $W_{ic}$，得到近似局部哈密顿残差：\n$$H_i(x_i, u_i, \\hat{W}_{ic}) = \\hat{\\delta}_i \\|\\nabla \\hat{V}_i^T(x_i)\\| E_i + U_i(x_i, u_i) + \\hat{W}_{ic}^T \\nabla \\sigma_{ic}(x_i) \\dot{x}_i = e_{ic}$$\n记回归向量 $\\theta_i = \\nabla \\sigma_{ic}(x_i) \\dot{x}_i$。为了调节评判权值 $\\hat{W}_{ic}$，构造平方误差目标函数 $E_{ic} = \\frac{1}{2} e_{ic}^T e_{ic}$，按最速下降法对 $\\hat{W}_{ic}$ 求负梯度：\n$$\\dot{\\hat{W}}_{ic} = -l_{ic} \\frac{\\partial E_{ic}}{\\partial \\hat{W}_{ic}} = -l_{ic} e_{ic} \\theta_i$$\n即得到方程 23，其中 $l_{ic} > 0$ 为学习率。定义权值估计误差 $\\tilde{W}_{ic} = W_{ic} - \\hat{W}_{ic}$，将 $H_i(x_i, u_i, \\hat{W}_{ic})$ 与方程 22 相减立即得\n$$e_{ic} = e_{icH} - \\tilde{W}_{ic}^T \\theta_i$$\n因为 $W_{ic}$ 为常理想权值，求导即得方程 24 的权值估计误差动态方程：\n$$\\dot{\\tilde{W}}_{ic} = -\\dot{\\hat{W}}_{ic} = l_{ic} \\left( e_{icH} - \\tilde{W}_{ic}^T \\theta_i \\right) \\theta_i$$\n\n第四步，导出近似分散最优控制策略。将方程 21 代入最优策略方程 11，理想控制策略可表示为\n$$u_i(x_i) = -\\frac{1}{2} R_i^{-1} g_i^T(x_i) \\left( (\\nabla \\sigma_{ic}(x_i))^T W_{ic} + \\nabla \\varepsilon_{ic}^T(x_i) \\right)$$\n用估计梯度 $\\nabla \\hat{V}_i(x_i) = (\\nabla \\sigma_{ic}(x_i))^T \\hat{W}_{ic}$ 进行近似，即得方程 25：\n$$\\hat{u}_i(x_i) = -\\frac{1}{2} R_i^{-1} g_i^T(x_i) (\\nabla \\sigma_{ic}(x_i))^T \\hat{W}_{ic}$$\n可见每个子系统的局部控制律直接由评判神经网络生成，不再需要单独构建与训练执行神经网络。",
+      "keyTakeaway": "观测器 RBFNN 负责在线重构替代互联项，单一 BPNN 评判网络通过最速下降最小化哈密顿残差，并依托梯度解析式直接产生分散控制策略，实现无执行网络的高效实现。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-B · Equations (22)-(25)",
+        "verbatimQuote": "By the steepest descent algorithm, the objective function Eic = (1/2)eTic eic can be minimized in order to adjust the weight vector of the critic NN Ŵic, which should be updated by Ŵ̇ic = −lic eic θi (23) where lic > 0 is the learning rate. Define the weight approximation error as W̃ic = Wic − Ŵic, according to (22) and (23), one has eic = eicH − W̃Tic θi. The critic NN weight approximation error can be updated by W̃̇ic = −Ŵ̇ic = lic(eicH − W̃Tic θi)θi. (24)",
+        "highlightAnchors": [
+          "By the steepest descent algorithm, the objective",
+          "adjust the weight vector of the critic",
+          "weight approximation error can be updated by"
+        ],
+        "highlightKeywords": [
+          "steepest descent algorithm",
+          "adjust the weight vector of the critic NN",
+          "weight approximation error"
+        ],
+        "image": "evidence/P19/P19-Q09.webp",
+        "fullPageImage": "pages/P19/p06.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P19-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "完整写出第 III-D 节算法 1 即局部在线策略迭代算法的四个执行步骤与数学表达式方程 28 至方程 29，并阐明初始值函数设置、局部策略评估、局部策略改进、终止判据以及该算法与状态观测器、评判网络和自适应参数 $\\hat{\\delta}_i$ 在线协同运行的逻辑关系。",
+      "answer": "算法 1 由四步构成：第一步初始化，对 $i=1,\\dots,N$ 选取小正常数 $\\xi_i$，置迭代计数 $p=0$ 与 $V_i^{(0)}(x_i)=0$，并从初始容许控制策略 $u_i^{(0)}(x_i)$ 启动；第二步局部策略评估，针对 $p > 0$ 基于当前策略 $u_i^{(p)}(x_i)$ 求解含 $\\hat{\\delta}_i \\|\\nabla V_i^{(p)T}(x_i)\\| E_i$ 的局部非线性李雅普诺夫方程 28；第三步局部策略改进，按方程 29 更新 $u_i^{(p+1)}(x_i) = -\\frac{1}{2} R_i^{-1} g_i^T(x_i) \\nabla V_i^{(p)}(x_i)$；第四步收敛判别，若 $\\|V_i^{(p+1)}(x_i) - V_i^{(p)}(x_i)\\| \\le \\xi_i$ 则停止并输出近似最优控制策略，否则令 $p = p + 1$ 返回第二步。在线执行时，局部观测器方程 15 至方程 17 提供替代互联估计 $\\hat{h}_{id}$，方程 26 同步更新 $\\hat{\\delta}_i$，评判 BPNN 按方程 23 近似求解方程 28 并按方程 25 实现方程 29 的策略更新。",
+      "explanation": "第一步，完整呈现算法 1 的四个迭代步骤。局部在线策略迭代算法以方程 8 和方程 11 为基础，面向全部 $N$ 个子系统并行独立执行：\n1. 初始化：对于 $i = 1, 2, \\dots, N$，选取一组小正常数收敛阈值 $\\xi_i > 0$，令迭代指标 $p = 0$，设定初始值函数 $V_i^{(0)}(x_i) = 0$，并给定满足定义 1 的初始容许局部控制策略 $u_i^{(0)}(x_i)$。\n2. 局部策略评估：对于 $p > 0$，基于当前第 $p$ 步的局部控制策略 $u_i^{(p)}(x_i)$，求解如下局部非线性李雅普诺夫方程 28 以获得值函数 $V_i^{(p)}(x_i)$：\n$$0 = \\hat{\\delta}_i \\left\\| \\nabla V_i^{(p)T}(x_i) \\right\\| E_i + U_i\\left(x_i, u_i^{(p)}\\right) + \\nabla V_i^{(p)T}(x_i) \\left( f_i(x_i) + g_i(x_i) u_i(x_i) + h_{id}(x_{iD}) \\right)$$\n3. 局部策略改进：利用已评估得到的值函数梯度 $\\nabla V_i^{(p)}(x_i)$，按方程 29 更新局部控制策略：\n$$u_i^{(p+1)}(x_i) = -\\frac{1}{2} R_i^{-1} g_i^T(x_i) \\nabla V_i^{(p)}(x_i)$$\n4. 终止检验：检查连续两步局部值函数之差是否满足判据\n$$\\left\\| V_i^{(p+1)}(x_i) - V_i^{(p)}(x_i) \\right\\| \\le \\xi_i$$\n若满足则停止迭代并得到第 $i$ 个子系统的近似最优分散控制策略；否则令 $p = p + 1$，返回第 2 步继续交替评估与改进。\n\n第二步，分析算法 1 的关键设计要素。与值迭代相比，策略迭代要求给定初始容许控制策略 $u_i^{(0)}(x_i) \\in \\Psi_i(\\Omega_i)$，确保迭代开始时孤立子系统闭环稳定且改进性能指标有限，从而维持后续每一步改进策略的容许性。算法 1 显式要求 $V_i^{(0)}(x_i) = 0$ 作为迭代起点，并通过小正常数 $\\xi_i$ 调节数值收敛精度。\n\n第三步，说明算法 1 与在线观测器、评判网络及自适应律的协同机理。在连续时间实际运行中，未知的替代互联项 $h_{id}(x_{iD})$ 由局部状态观测器方程 15 与 RBFNN 方程 16 至方程 17 在线重构为 $\\hat{h}_{id}(\\hat{x}_{iD})$；反映替代误差权重的正函数 $\\hat{\\delta}_i$ 由方程 26 随局部状态误差 $E_i = \\|x_i - x_{id}\\|$ 与梯度范数同步自适应更新；非线性李雅普诺夫方程 28 的求解由单层 BPNN 评判网络借助最速下降更新律方程 23 在线近似完成；策略改进方程 29 则通过方程 25 直接用评判网络权值 $\\hat{W}_{ic}$ 与激活函数梯度 $\\nabla \\sigma_{ic}(x_i)$ 闭式计算。全部运算均只依赖第 $i$ 个子系统的局部状态与提前共享的参考状态，不发生子系统间实时状态通信，构成完全分散的在线学习框架。",
+      "keyTakeaway": "算法 1 通过交替执行改进局部李雅普诺夫策略评估方程 28 与梯度闭式策略改进方程 29 求解各子系统 HJB 方程，在线实现时与 RBFNN 观测器、BPNN 评判网络及 $\\hat{\\delta}_i$ 自适应律协同闭环运行。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Algorithm 1",
+        "verbatimQuote": "Here, a local online PI algorithm is introduced to solve HJB equations. The local online PI algorithm consists of the local policy evaluation based on (8) and the local policy improvement based on (11), and its iteration process can be described as Algorithm 1. From Algorithm 1, we can see that V(0)i(xi) = 0 is required.",
+        "highlightAnchors": [
+          "local online PI algorithm is introduced to",
+          "consists of the local policy evaluation based",
+          "iteration process can be described as Algorithm"
+        ],
+        "highlightKeywords": [
+          "local policy evaluation based on (8)",
+          "local policy improvement based on (11)",
+          "Algorithm 1"
+        ],
+        "image": "evidence/P19/P19-Q10.webp",
+        "fullPageImage": "pages/P19/p07.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P19-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在定理 1 的证明与注记 3 中，论文通过哪一项关键代数变形把全局交叉项 $\\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| \\sum_{j=1}^N E_j$ 转化为可与各子系统局部改进项 $-\\hat{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i$ 合并的形式，并最终得到怎样的状态一致最终有界紧集 $\\Omega_{x_i}$？",
+      "options": [
+        {
+          "key": "A",
+          "text": "利用 $E_i \\ge 0$ 补全 $j=i$ 项后写成 $\\sum_{j=1}^N E_j = N E_i - \\sum_{j=1}^N (E_i - E_j)$ 并令 $\\delta_i = N \\cdot \\max_{ij}\\{d_{ij}\\}$，最终得到紧集 $\\Omega_{x_i} = \\left\\{ x_i : \\|x_i\\| \\le \\sqrt{\\frac{\\Phi_i}{\\lambda_{\\min}(Q_i)}} \\right\\}$"
+        },
+        {
+          "key": "B",
+          "text": "直接假设所有交叉误差项 $E_j$ 对 $j \\ne i$ 恒满足 $E_j \\le E_i$，令 $\\delta_i = \\max_{ij}\\{d_{ij}\\}$，得到紧集 $\\Omega_{x_i} = \\left\\{ x_i : \\|x_i\\| \\le \\frac{\\Phi_i}{\\lambda_{\\min}(Q_i)} \\right\\}$"
+        },
+        {
+          "key": "C",
+          "text": "利用互联项满足匹配条件 $h_i(x) = g_i(x_i) \\bar{h}_i(x)$ 将全部交叉项吸收进控制输入二次型 $u_i^T R_i u_i$，从而证明全局原点渐近稳定"
+        },
+        {
+          "key": "D",
+          "text": "对 $\\sum_{j \\ne i} d_{ij} E_j$ 施加已知全局常数上界 $M_i$，因此无需引入 $\\delta_i$ 与差值项 $E_i - E_j$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "在论文第 4 页至第 5 页定理 1 的证明中，将不等式 13 补上非负项 $E_i = \\|x_i - x_{id}\\| \\ge 0$ 后得到 $\\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| \\sum_{j=1}^N E_j$，随即利用恒等拆解 $\\sum_{j=1}^N E_j = N E_i - \\sum_{j=1}^N (E_i - E_j)$，将其写成 $N \\cdot \\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| E_i - \\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| \\sum_{j=1}^N (E_i - E_j)$。定义未知理想常数 $\\delta_i = N \\cdot \\max_{ij}\\{d_{ij}\\}$ 与估计误差 $\\tilde{\\delta}_i = \\delta_i - \\hat{\\delta}_i$ 即得方程 14；再将剩余项合并为 $\\eta_{i1}$ 并设 $|\\eta_{i1}| \\le \\Phi_i$，由 $\\dot{V}^* \\le \\sum_{i=1}^N (\\Phi_i - \\lambda_{\\min}(Q_i)\\|x_i\\|^2)$ 推出在紧集 $\\Omega_{x_i} = \\{x_i : \\|x_i\\| \\le \\sqrt{\\Phi_i / \\lambda_{\\min}(Q_i)}\\}$ 之外满足 $\\dot{V}^* < 0$。如注记 3 指出，这一推导把替代互联项移入孤立子系统并保留有界项 $\\|\\nabla V_i^*\\| \\phi_{i1}$，从而直接保证整个大规模非线性系统方程 1 的 UUB 稳定性，移除了文献 44 所依赖的匹配条件。选项 B 缺少系数 $N$ 且漏掉了平方根；选项 C 与 D 均与论文移除匹配条件和互联上界的核心机理相反。",
+      "keyTakeaway": "补全 $E_i$ 并拆分为 $N E_i - \\sum_{j=1}^N (E_i - E_j)$ 是把跨子系统耦合项转化为局部分散可处理结构的关键代数技巧，最终得出带平方根半径的 UUB 紧集。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Remark 3",
+        "verbatimQuote": "Remark 3: In [44], the interconnection term is required to satisfy the assumed matching condition, which plays an important role in guaranteeing the closed-loop isolated subsystem to be stable. Unlike the method in [44], in this paper, we can see from the detailed proof that the strong assumption is relaxed by moving the substituted interconnection into the isolated subsystem, and leaving the bounded term ‖∇V*i(xi)‖φi1 to be handled. Furthermore, the UUB stability is guaranteed for the large-scale nonlinear system (1), rather than the isolated subsystem (5). Therefore, the assumption on the matched interconnection can be removed.",
+        "highlightAnchors": [
+          "the interconnection term is required to satisfy",
+          "strong assumption is relaxed by moving the",
+          "assumption on the matched interconnection can be"
+        ],
+        "highlightKeywords": [
+          "moving the substituted interconnection into the isolated subsystem",
+          "UUB stability is guaranteed for the large-scale nonlinear system (1)",
+          "assumption on the matched interconnection can be removed"
+        ],
+        "image": "evidence/P19/P19-Q11.webp",
+        "fullPageImage": "pages/P19/p05.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P19-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在定理 2 关于局部状态观测器误差 $e_i = x_i - \\hat{x}_i$ 的 UUB 稳定性证明与注记 5 中，观测器对角增益矩阵 $l_i$ 必须满足怎样的特征值条件，且对应的误差最终紧集 $\\Omega_{e_i}$ 半径表达式是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "增益矩阵满足 $\\lambda_{\\min}(l_i) > D_{if}$，观测误差最终进入紧集 $\\Omega_{e_i} = \\left\\{ e_i : \\|e_i\\| < \\frac{\\phi_{i2}}{\\lambda_{\\min}(l_i) - D_{if}} \\right\\}$"
+        },
+        {
+          "key": "B",
+          "text": "增益矩阵满足 $\\lambda_{\\max}(l_i) < D_{if}$，观测误差最终进入紧集 $\\Omega_{e_i} = \\left\\{ e_i : \\|e_i\\| < \\sqrt{\\frac{\\phi_{i2}}{D_{if} - \\lambda_{\\max}(l_i)}} \\right\\}$"
+        },
+        {
+          "key": "C",
+          "text": "增益矩阵满足 $\\lambda_{\\min}(l_i) > D_{if} + D_{ig}$，观测误差最终进入紧集 $\\Omega_{e_i} = \\left\\{ e_i : \\|e_i\\| < \\sqrt{\\frac{\\phi_{i2}}{\\lambda_{\\min}(l_i) - D_{if} - D_{ig}}} \\right\\}$"
+        },
+        {
+          "key": "D",
+          "text": "对增益矩阵 $l_i$ 无下界要求，只要 $\\Gamma_{ih} > 0$ 即可保证观测误差渐近收敛到零"
+        }
+      ],
+      "answer": "A",
+      "explanation": "在论文第 5 页定理 2 证明中，将组合残差记为 $\\eta_{i2} = D_{ig}\\|e_i\\| u_i + \\Delta_i(x, x_{iD}) + \\varepsilon_i$ 并假设 $\\|\\eta_{i2}\\| \\le \\phi_{i2}$。对李雅普诺夫候选函数 $L_{i1} = \\frac{1}{2} e_i^T e_i + \\frac{1}{2} \\tilde{W}_{ih}^T \\Gamma_{ih}^{-1} \\tilde{W}_{ih}$ 求时间导数并代入更新律方程 17 抵消权值误差项后，得到 $\\dot{L}_{i1} \\le \\|e_i\\| ( (-\\lambda_{\\min}(l_i) + D_{if}) \\|e_i\\| + \\phi_{i2} )$。因此，当且仅当观测器增益满足 $\\lambda_{\\min}(l_i) > D_{if}$ 时，只要 $e_i$ 位于紧集 $\\Omega_{e_i} = \\left\\{ e_i : \\|e_i\\| < \\frac{\\phi_{i2}}{\\lambda_{\\min}(l_i) - D_{if}} \\right\\}$ 之外即有 $\\dot{L}_{i1} \\le 0$，证明观测误差 UUB。注意此处因子 $\\|e_i\\|$ 提出后括号内为关于 $\\|e_i\\|$ 的一次不等式，因此紧集半径无平方根。注记 5 进一步说明，定理 1 与定理 2 的结论依托于 $\\eta_{i1}$ 与 $\\eta_{i2}$ 的有界性，即建立在状态有界基础上，而不是文献 44 所要求的互联项上界假设。选项 B 符号颠倒，选项 C 多出了 $D_{ig}$ 与平方根，选项 D 忽略了 $f_i$ 的利普希茨常数 $D_{if}$ 及残差项 $\\phi_{i2}$。",
+      "keyTakeaway": "局部状态观测器增益下界由已知漂移项局部利普希茨常数 $D_{if}$ 决定，要求 $\\lambda_{\\min}(l_i) > D_{if}$，且紧集半径为线性分式 $\\frac{\\phi_{i2}}{\\lambda_{\\min}(l_i) - D_{if}}$。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-B · Theorem 2 Proof and Remark 5",
+        "verbatimQuote": "According to the Lyapunov's direct method, the observation error is UUB with the approximation and substitution of the unknown mismatched interconnection. This completes the proof. Remark 5: From Theorems 1 and 2, we can see that the summaries are obtained by the boundedness assumptions of ηi1 and ηi2. It indicates that the stability verifications are based on the boundedness of the states, rather than the boundedness on interconnections. Thus, it removes the assumption on available upper boundedness of interconnections in [44].",
+        "highlightAnchors": [
+          "the observation error is UUB with the",
+          "based on the boundedness of the states,",
+          "removes the assumption on available upper boundedness"
+        ],
+        "highlightKeywords": [
+          "observation error is UUB",
+          "based on the boundedness of the states",
+          "removes the assumption on available upper boundedness of interconnections"
+        ],
+        "image": "evidence/P19/P19-Q12.webp",
+        "fullPageImage": "pages/P19/p05.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P19-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完整证明定理 1：设 $V_i^*(x_i)$ 为局部 HJB 方程 10 对应于改进局部值函数方程 7 的最优解，$u_i^*(x_i)$ 为方程 11 给出的最优局部控制策略，证明集合 $\\{u_1^*(x_1), u_2^*(x_2), \\dots, u_N^*(x_N)\\}$ 构成大规模非线性互联系统方程 1 的分散镇定控制律，使全体子系统状态一致最终有界。要求写出完整李雅普诺夫候选函数、沿互联子系统轨迹的导数放缩过程方程 12 至方程 14、$E_i - E_j$ 拆分步骤、最终紧集 $\\Omega_{x_i}$ 表达式，并结合注记 3 与注记 4 阐明 $\\eta_{i1}$ 有界性与移除匹配条件的作用。",
+      "answer": "取全局李雅普诺夫候选函数 $V^*(x) = \\sum_{i=1}^N V_i^*(x_i)$。沿互联子系统方程 2 求导并代入局部非线性李雅普诺夫方程 8、假设 1 与高斯利普希茨上界得不等式 13；补齐非负项 $E_i$ 后改写为 $\\sum_{j=1}^N E_j = N E_i - \\sum_{j=1}^N (E_i - E_j)$，记 $\\delta_i = N \\cdot \\max_{ij}\\{d_{ij}\\}$ 与 $\\tilde{\\delta}_i = \\delta_i - \\hat{\\delta}_i$ 得方程 14；将剩余项记为 $\\eta_{i1}$ 并利用 $|\\eta_{i1}| \\le \\Phi_i$ 放缩得 $\\dot{V}^* \\le \\sum_{i=1}^N (\\Phi_i - \\lambda_{\\min}(Q_i) \\|x_i\\|^2)$。因此当 $x_i$ 位于紧集 $\\Omega_{x_i} = \\left\\{ x_i : \\|x_i\\| \\le \\sqrt{\\frac{\\Phi_i}{\\lambda_{\\min}(Q_i)}} \\right\\}$ 之外时 $\\dot{V}^* < 0$，证明闭环大规模非线性系统方程 1 一致最终有界。",
+      "explanation": "第一步，验证 $V_i^*(x_i)$ 与全局候选函数 $V^*(x)$ 的正定性。由改进局部最优值函数方程 9 中各积分项均为非负且二次型效用函数 $U_i(x_i, u_i) = x_i^T Q_i x_i + u_i^T R_i u_i$ 正定，可知对任意 $x_i \\ne 0$ 有 $V_i^*(x_i) > 0$，且 $V_i^*(0) = 0$。故 $V_i^*(x_i)$ 为正定函数，进而全局李雅普诺夫候选函数 $V^*(x) = \\sum_{i=1}^N V_i^*(x_i)$ 也是正定函数。\n\n第二步，计算单个子系统值函数沿闭环互联子系统方程 2 轨迹的时间导数。结合分解式方程 4，得到方程 12：\n$$\\dot{V}_i^*(x_i) = (\\nabla V_i^*(x_i))^T \\dot{x}_i = (\\nabla V_i^*(x_i))^T \\left( f_i(x_i) + g_i(x_i) u_i(x_i) + h_{id}(x_{iD}) + \\Delta_i + \\varepsilon_i \\right)$$\n为简化记号，令 $\\nabla V_i^{*T} = (\\nabla V_i^*(x_i))^T$。由局部非线性李雅普诺夫方程 8 可知 $\\nabla V_i^{*T}(f_i(x_i) + g_i(x_i) u_i(x_i) + h_{id}(x_{iD})) = -\\hat{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i - U_i(x_i, u_i)$。将其代入方程 12 并应用柯西-施瓦茨不等式，有\n$$\\dot{V}_i^*(x_i) = -\\hat{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i - U_i(x_i, u_i) + \\nabla V_i^{*T}(\\Delta_i + \\varepsilon_i) \\le -\\hat{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i - U_i(x_i, u_i) + \\|\\nabla V_i^{*T}\\| \\|\\Delta_i\\| + \\|\\nabla V_i^{*T}\\| \\|\\varepsilon_i\\|$$\n\n第三步，代入假设 1 与高斯基函数全局利普希茨上界并跨子系统求和。由假设 1 有 $|\\varepsilon_i| \\le \\phi_{i1}$，由替代误差利普希茨上界有 $\\|\\Delta_i\\| \\le \\sum_{j=1, j \\ne i}^N d_{ij} E_j \\le \\max_{ij}\\{d_{ij}\\} \\sum_{j=1, j \\ne i}^N E_j$，代入上式得\n$$\\dot{V}_i^*(x_i) \\le -\\hat{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i - U_i(x_i, u_i) + \\max_{ij}\\{d_{ij}\\} \\|\\nabla V_i^{*T}\\| \\sum_{j=1, j \\ne i}^N E_j + \\|\\nabla V_i^{*T}\\| \\phi_{i1}$$\n对 $i = 1, 2, \\dots, N$ 求和即得到不等式 13：\n$$\\dot{V}^* = \\sum_{i=1}^N \\dot{V}_i^* \\le \\sum_{i=1}^N \\left( -\\hat{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i - U_i(x_i, u_i) + \\|\\nabla V_i^{*T}\\| \\phi_{i1} \\right) + \\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| \\sum_{j=1, j \\ne i}^N E_j$$\n\n第四步，执行核心代数解耦拆分以导出方程 14。由于 $E_i = \\|x_i - x_{id}\\| \\ge 0$，将内层求和补全 $j = i$ 项不改变不等号方向，随后恒等改写为\n$$\\begin{aligned}\n\\dot{V}^* &\\le \\sum_{i=1}^N \\left( -\\hat{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i - U_i(x_i, u_i) + \\|\\nabla V_i^{*T}\\| \\phi_{i1} \\right) + \\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| \\sum_{j=1}^N E_j \\\\\n&= \\sum_{i=1}^N \\left( -\\hat{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i - U_i(x_i, u_i) + \\|\\nabla V_i^{*T}\\| \\phi_{i1} \\right) + N \\cdot \\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| E_i - \\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| \\sum_{j=1}^N (E_i - E_j)\n\\end{aligned}$$\n令 $\\delta_i = N \\cdot \\max_{ij}\\{d_{ij}\\}$ 并定义参数估计误差 $\\tilde{\\delta}_i = \\delta_i - \\hat{\\delta}_i$，合并同类型局部项后得到方程 14：\n$$\\dot{V}^* \\le \\sum_{i=1}^N \\left( \\tilde{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i - U_i(x_i, u_i) + \\|\\nabla V_i^{*T}\\| \\phi_{i1} \\right) - \\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| \\sum_{j=1}^N (E_i - E_j)$$\n\n第五步，利用复合项有界性得出 UUB 紧集。定义复合剩余项 $\\eta_{i1} = \\tilde{\\delta}_i \\|\\nabla V_i^{*T}\\| E_i + \\|\\nabla V_i^{*T}\\| \\phi_{i1} - \\max_{ij}\\{d_{ij}\\} \\sum_{i=1}^N \\|\\nabla V_i^{*T}\\| \\sum_{j=1}^N (E_i - E_j)$ 并假设其有界 $|\\eta_{i1}| \\le \\Phi_i$，结合 $u_i^T R_i u_i \\ge 0$ 与 $x_i^T Q_i x_i \\ge \\lambda_{\\min}(Q_i) \\|x_i\\|^2$，可得\n$$\\dot{V}^* \\le \\sum_{i=1}^N \\left( \\Phi_i - x_i^T Q_i x_i - u_i^T R_i u_i \\right) \\le \\sum_{i=1}^N \\left( \\Phi_i - x_i^T Q_i x_i \\right) \\le \\sum_{i=1}^N \\left( \\Phi_i - \\lambda_{\\min}(Q_i) \\|x_i\\|^2 \\right)$$\n其中 $\\lambda_{\\min}(Q_i)$ 表示正定矩阵 $Q_i$ 的最小特征值。因此，当局部状态 $x_i$ 位于如下紧集之外时，必有 $\\dot{V}^* < 0$：\n$$\\Omega_{x_i} = \\left\\{ x_i : \\|x_i\\| \\le \\sqrt{\\frac{\\Phi_i}{\\lambda_{\\min}(Q_i)}} \\right\\}$$\n这表明 $V^*(x)$ 构成全局李雅普诺夫函数，无论初始位置如何，闭环状态 $x_i(t)$ 最终收敛至原点附近的小邻域，证毕。\n\n第六步，结合注记 3 与注记 4 补充机理说明。注记 3 指出，文献 44 依赖匹配条件来保证孤立子系统闭环稳定，而上述证明通过把替代互联项 $h_{id}(x_{iD})$ 移入孤立子系统，仅留下有界残余项 $\\|\\nabla V_i^*\\| \\phi_{i1}$ 并直接建立整体互联系统方程 1 的 UUB 稳定性，从而彻底移除匹配条件。注记 4 解释，因无法提前判断 $\\eta_{i1}$ 恒正或恒负，假设其有界对确保 UUB 是必要的，实际收敛邻域可能小于 $\\Omega_{x_i}$ 但不会超出该紧集。",
+      "keyTakeaway": "定理 1 证明了经改进局部性能指标构造的分散最优策略可直接充当大规模非匹配互联系统的全局 UUB 镇定律，核心在于方程 13 至方程 14 的跨子系统解耦恒等变换。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Theorem 1 Proof",
+        "verbatimQuote": "Theorem 1: For the ith interconnected subsystem (2) with the improved local value function (7), V*i(xi) is the optimal solution of the HJB (10), and u*i(xi) is the optimal control policy by (11). It implies that the control policies u*1(x1), u*2(x2), . . . , u*N(xN) are the decentralized control law of large-scale nonlinear system (1). Proof: The theorem can be proved by showing that V*i(xi) is a Lyapunov function. From the definition of each term in (9), we can observe that V*i(xi) > 0 for any xi ≠ 0 and V*i(xi) = 0 for xi = 0, which implies that V*i(xi) is a positive definite function.",
+        "highlightAnchors": [
+          "For the ith interconnected subsystem (2) with",
+          "are the decentralized control law of large-scale",
+          "is a positive definite function."
+        ],
+        "highlightKeywords": [
+          "optimal solution of the HJB (10)",
+          "decentralized control law of large-scale nonlinear system (1)",
+          "positive definite function"
+        ],
+        "image": "evidence/P19/P19-Q13.webp",
+        "fullPageImage": "pages/P19/p04.webp",
+        "highlightLines": 20
+      }
+    },
+    {
+      "id": "P19-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整证明定理 2：针对互联子系统方程 2、局部状态观测器方程 15、未知非匹配互联项的 RBFNN 逼近器方程 16 及权值更新律方程 17，严格推导观测误差动态方程 $\\dot{e}_i$，构造李雅普诺夫候选函数 $L_{i1}$ 方程 18，推导出时间导数放缩式方程 19，证明观测误差 $e_i$ 一致最终有界并给出增益条件与最终紧集 $\\Omega_{e_i}$。",
+      "answer": "结合方程 2、方程 4 与方程 15 并利用 $f_i, g_i$ 局部利普希茨常数 $D_{if}, D_{ig} > 0$，导出误差动态 $\\dot{e}_i \\le D_{if}\\|e_i\\| + \\tilde{W}_{ih}^T \\sigma_{ih}(\\hat{x}_{iD}) + \\eta_{i2} - l_i e_i$，其中 $\\eta_{i2} = D_{ig}\\|e_i\\| u_i + \\Delta_i(x, x_{iD}) + \\varepsilon_i$ 满足 $\\|\\eta_{i2}\\| \\le \\phi_{i2}$。选取 $L_{i1} = \\frac{1}{2} e_i^T e_i + \\frac{1}{2} \\tilde{W}_{ih}^T \\Gamma_{ih}^{-1} \\tilde{W}_{ih}$，求导并代入更新律方程 17 消去权值估计误差项，得到 $\\dot{L}_{i1} \\le \\|e_i\\|((-\\lambda_{\\min}(l_i) + D_{if})\\|e_i\\| + \\phi_{i2})$。当增益矩阵满足 $\\lambda_{\\min}(l_i) > D_{if}$ 时，只要 $e_i$ 处于紧集 $\\Omega_{e_i} = \\left\\{ e_i : \\|e_i\\| < \\frac{\\phi_{i2}}{\\lambda_{\\min}(l_i) - D_{if}} \\right\\}$ 之外便有 $\\dot{L}_{i1} \\le 0$，由李雅普诺夫直接法证得观测误差 $e_i$ 一致最终有界。",
+      "explanation": "第一步，推导局部状态观测误差动态方程。定义观测误差 $e_i = x_i - \\hat{x}_i$ 以及互联逼近权值误差 $\\tilde{W}_{ih} = W_{ih} - \\hat{W}_{ih}$。将方程 4 代入互联子系统方程 2，再减去局部状态观测器方程 15，得到\n$$\\dot{e}_i = \\left( f_i(x_i) - f_i(\\hat{x}_i) \\right) + \\left( g_i(x_i) - g_i(\\hat{x}_i) \\right) u_i + h_{id}(x_{iD}) + \\Delta_i(x, x_{iD}) + \\varepsilon_i - \\hat{h}_{id}(\\hat{x}_{iD}) - l_i e_i$$\n由于已知非线性函数 $f_i(\\cdot)$ 与 $g_i(\\cdot)$ 局部利普希茨连续，存在正常数 $D_{if} > 0$ 与 $D_{ig} > 0$，结合方程 16 可得放缩关系：\n$$\\dot{e}_i \\le D_{if}\\|e_i\\| + D_{ig}\\|e_i\\| u_i + \\tilde{W}_{ih}^T \\sigma_{ih}(\\hat{x}_{iD}) + \\Delta_i(x, x_{iD}) + \\varepsilon_i - l_i e_i$$\n记复合扰动误差为\n$$\\eta_{i2} = D_{ig}\\|e_i\\| u_i + \\Delta_i(x, x_{iD}) + \\varepsilon_i$$\n\n第二步，构造李雅普诺夫候选函数并求时间导数。按方程 18 选取局部观测器李雅普诺夫候选函数：\n$$L_{i1} = \\frac{1}{2} e_i^T e_i + \\frac{1}{2} \\tilde{W}_{ih}^T \\Gamma_{ih}^{-1} \\tilde{W}_{ih}$$\n由于理想权值 $W_{ih}$ 为常量，有 $\\dot{\\tilde{W}}_{ih} = -\\dot{\\hat{W}}_{ih}$。对 $L_{i1}$ 关于时间求导并代入误差动态不等式，得到\n$$\\dot{L}_{i1} = e_i^T \\dot{e}_i - \\tilde{W}_{ih}^T \\Gamma_{ih}^{-1} \\dot{\\hat{W}}_{ih} \\le e_i^T \\left( D_{if}\\|e_i\\| + \\tilde{W}_{ih}^T \\sigma_{ih}(x_{iD}) + \\eta_{i2} - l_i e_i \\right) - \\tilde{W}_{ih}^T \\Gamma_{ih}^{-1} \\dot{\\hat{W}}_{ih}$$\n\n第三步，利用复合误差上界与权值更新律方程 17 化简。假设复合误差范数满足 $\\|\\eta_{i2}\\| \\le \\phi_{i2}$，其中 $\\phi_{i2} > 0$ 为未知正常数。利用 $e_i^T l_i e_i \\ge \\lambda_{\\min}(l_i)\\|e_i\\|^2$ 与柯西-施瓦茨不等式 $e_i^T \\eta_{i2} \\le \\|e_i\\| \\phi_{i2}$，并重组含 $\\tilde{W}_{ih}^T$ 的两项，得到方程 19：\n$$\\dot{L}_{i1} \\le -\\left( \\lambda_{\\min}(l_i) - D_{if} \\right) \\|e_i\\|^2 + \\|e_i\\| \\phi_{i2} + \\tilde{W}_{ih}^T \\left( e_i^T \\sigma_{ih}(x_{iD}) - \\Gamma_{ih}^{-1} \\dot{\\hat{W}}_{ih} \\right)$$\n将 RBFNN 权值更新律方程 17 即 $\\dot{\\hat{W}}_{ih} = \\Gamma_{ih} e_i^T \\sigma_{ih}(\\hat{x}_{iD})$ 代入方程 19，使括号内权值误差耦合项完全抵消，从而得到\n$$\\dot{L}_{i1} \\le -\\left( \\lambda_{\\min}(l_i) - D_{if} \\right) \\|e_i\\|^2 + \\|e_i\\| \\phi_{i2} = \\|e_i\\| \\left( \\left( -\\lambda_{\\min}(l_i) + D_{if} \\right) \\|e_i\\| + \\phi_{i2} \\right)$$\n\n第四步，确立增益设计条件与 UUB 紧集。选取正对角观测器增益矩阵 $l_i$ 使其最小特征值满足\n$$\\lambda_{\\min}(l_i) > D_{if}$$\n则只要观测误差 $e_i$ 处于如下紧集之外，即有 $\\dot{L}_{i1} \\le 0$：\n$$\\Omega_{e_i} = \\left\\{ e_i : \\|e_i\\| < \\frac{\\phi_{i2}}{\\lambda_{\\min}(l_i) - D_{if}} \\right\\}$$\n根据李雅普诺夫直接法，在未知非匹配互联项采用替代参考状态与 RBFNN 在线逼近的条件下，状态观测误差 $e_i$ 是一致最终有界的。结合注记 5 可见，增大观测器增益 $\\lambda_{\\min}(l_i)$ 可以压缩紧集 $\\Omega_{e_i}$ 的半径，进而提升未知互联项在线估计精度，且整个证明未对互联项 $h_i(x)$ 施加提前给定的上界假设。",
+      "keyTakeaway": "定理 2 通过权值更新律方程 17 精确抵消观测误差动态中的 $\\tilde{W}_{ih}$ 耦合项，只要观测器增益满足 $\\lambda_{\\min}(l_i) > D_{if}$ 即可确保观测误差进入半径可控的 UUB 紧集。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-B · Theorem 2",
+        "verbatimQuote": "Theorem 2: Consider the interconnected subsystem (2), as well as the approximation of the unknown mismatched interconnection (16) and with the updated law as (17), the observation error ei which is derived by combining (2) with the developed state observer (15) is guaranteed to be UUB.",
+        "highlightAnchors": [
+          "Consider the interconnected subsystem (2), as well",
+          "approximation of the unknown mismatched interconnection",
+          "developed state observer (15) is guaranteed to"
+        ],
+        "highlightKeywords": [
+          "unknown mismatched interconnection (16)",
+          "observation error",
+          "guaranteed to be UUB"
+        ],
+        "image": "evidence/P19/P19-Q14.webp",
+        "fullPageImage": "pages/P19/p05.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P19-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整证明定理 3：在互联子系统方程 2 下，当评判神经网络权值估计误差 $\\tilde{W}_{ic} = W_{ic} - \\hat{W}_{ic}$ 按方程 24 更新时，构造李雅普诺夫候选函数 $L_{i2}$，详细执行时间求导与杨氏不等式放缩步骤，证明评判网络权值估计误差向量 $\\tilde{W}_{ic}$ 的动态是一致最终有界的，并给出最终紧集 $\\Omega_{\\tilde{W}_{ic}}$ 表达式。",
+      "answer": "选取李雅普诺夫候选函数 $L_{i2} = \\frac{1}{2 l_{ic}} \\tilde{W}_{ic}^T \\tilde{W}_{ic}$。沿评判权值误差动态方程 24 $\\dot{\\tilde{W}}_{ic} = l_{ic}(e_{icH} - \\tilde{W}_{ic}^T \\theta_i)\\theta_i$ 求导得 $\\dot{L}_{i2} = \\tilde{W}_{ic}^T e_{icH} \\theta_i - \\|\\tilde{W}_{ic}^T \\theta_i\\|^2$。应用杨氏不等式 $\\tilde{W}_{ic}^T \\theta_i e_{icH} \\le \\frac{1}{2} e_{icH}^2 + \\frac{1}{2}\\|\\tilde{W}_{ic}^T \\theta_i\\|^2$ 化简为 $\\dot{L}_{i2} \\le \\frac{1}{2} e_{icH}^2 - \\frac{1}{2}\\|\\tilde{W}_{ic}^T \\theta_i\\|^2$。在 $\\|\\theta_i\\| \\le \\theta_{iM}$ 下，当 $\\tilde{W}_{ic}$ 处于紧集 $\\Omega_{\\tilde{W}_{ic}} = \\left\\{ \\tilde{W}_{ic} : \\|\\tilde{W}_{ic}\\| \\le \\left| \\frac{e_{icH}}{\\theta_{iM}} \\right| \\right\\}$ 之外时满足 $\\dot{L}_{i2} < 0$，由李雅普诺夫稳定性定理证得评判权值误差向量 UUB。",
+      "explanation": "第一步，明确评判网络权值估计误差动态方程。由方程 22 与近似局部哈密顿函数相减得到残差关系 $e_{ic} = e_{icH} - \\tilde{W}_{ic}^T \\theta_i$，其中 $\\theta_i = \\nabla \\sigma_{ic}(x_i) \\dot{x}_i$，$e_{icH} = -\\hat{\\delta}_i \\upsilon_i E_i - \\nabla \\varepsilon_{ic}^T(x_i) \\dot{x}_i$ 为评判网络哈密顿逼近误差。结合最速下降更新律方程 23 即 $\\dot{\\hat{W}}_{ic} = -l_{ic} e_{ic} \\theta_i$，评判权值误差 $\\tilde{W}_{ic} = W_{ic} - \\hat{W}_{ic}$ 满足方程 24：\n$$\\dot{\\tilde{W}}_{ic} = -\\dot{\\hat{W}}_{ic} = l_{ic} \\left( e_{icH} - \\tilde{W}_{ic}^T \\theta_i \\right) \\theta_i$$\n其中学习率 $l_{ic} > 0$。\n\n第二步，构造李雅普诺夫候选函数并计算其时间导数。为抵消更新律中的学习率系数 $l_{ic}$，选取正定二次型候选函数：\n$$L_{i2} = \\frac{1}{2 l_{ic}} \\tilde{W}_{ic}^T \\tilde{W}_{ic}$$\n沿方程 24 的轨迹对 $L_{i2}$ 求时间导数，展开内积得\n$$\\begin{aligned}\n\\dot{L}_{i2} &= \\frac{1}{l_{ic}} \\tilde{W}_{ic}^T \\dot{\\tilde{W}}_{ic} \\\\\n&= \\tilde{W}_{ic}^T \\left( e_{icH} - \\tilde{W}_{ic}^T \\theta_i \\right) \\theta_i \\\\\n&= \\tilde{W}_{ic}^T e_{icH} \\theta_i - \\left\\| \\tilde{W}_{ic}^T \\theta_i \\right\\|^2\n\\end{aligned}$$\n注意 $\\tilde{W}_{ic}^T \\theta_i$ 与 $e_{icH}$ 均为标量，因而 $\\tilde{W}_{ic}^T (\\tilde{W}_{ic}^T \\theta_i) \\theta_i = (\\tilde{W}_{ic}^T \\theta_i)^2 = \\|\\tilde{W}_{ic}^T \\theta_i\\|^2$。\n\n第三步，利用杨氏不等式消去交叉项。对标量乘积项 $\\tilde{W}_{ic}^T \\theta_i e_{icH}$ 应用杨氏不等式 $ab \\le \\frac{1}{2} a^2 + \\frac{1}{2} b^2$，取 $a = e_{icH}$、$b = \\tilde{W}_{ic}^T \\theta_i$，有\n$$\\tilde{W}_{ic}^T e_{icH} \\theta_i \\le \\frac{1}{2} e_{icH}^2 + \\frac{1}{2} \\left\\| \\tilde{W}_{ic}^T \\theta_i \\right\\|^2$$\n将其代回 $\\dot{L}_{i2}$ 表达式，立即得到\n$$\\dot{L}_{i2} \\le \\frac{1}{2} e_{icH}^2 + \\frac{1}{2} \\left\\| \\tilde{W}_{ic}^T \\theta_i \\right\\|^2 - \\left\\| \\tilde{W}_{ic}^T \\theta_i \\right\\|^2 = \\frac{1}{2} e_{icH}^2 - \\frac{1}{2} \\left\\| \\tilde{W}_{ic}^T \\theta_i \\right\\|^2$$\n\n第四步，得出 UUB 紧集与稳定性结论。在论文中记 $\\|\\theta_i\\| \\le \\theta_{iM}$，其中 $\\theta_{iM} > 0$ 为正常数，由此论文给出当 $\\tilde{W}_{ic}$ 位于如下紧集之外时满足 $\\dot{L}_{i2} < 0$：\n$$\\Omega_{\\tilde{W}_{ic}} = \\left\\{ \\tilde{W}_{ic} : \\left\\| \\tilde{W}_{ic} \\right\\| \\le \\left| \\frac{e_{icH}}{\\theta_{iM}} \\right| \\right\\}$$\n根据李雅普诺夫稳定性定理，评判神经网络权值估计误差向量 $\\tilde{W}_{ic}$ 的动态是一致最终有界的，证毕。此外需要从理论严谨性角度指出，由 $\\frac{1}{2} e_{icH}^2 - \\frac{1}{2}\\|\\tilde{W}_{ic}^T \\theta_i\\|^2 < 0$ 推出权值误差严格衰减，实际运行中还要求回归信号 $\\theta_i$ 具备充分激励性以保证 $\\theta_i$ 不退化为零，而随着评判网络隐含层神经元数量增加，逼近残差 $e_{icH}$ 减小，最终紧集半径同步缩小。",
+      "keyTakeaway": "定理 3 借助 $L_{i2} = \\frac{1}{2 l_{ic}} \\tilde{W}_{ic}^T \\tilde{W}_{ic}$ 与杨氏不等式将最速下降更新律的负二次项保留一半用于压制哈密顿残差 $e_{icH}^2$，直接保证单评判网络权值估计误差 UUB。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-B · Theorem 3 Proof",
+        "verbatimQuote": "Theorem 3: Consider the interconnected subsystem (2), the weight of the critic NN is updated by (24), the dynamics of the weight approximation error vector can be guaranteed to be UUB. Proof: Select the Lyapunov function candidate as Li2 = 1/(2lic) W̃Tic W̃ic. Its time derivative is L̇i2 = 1/lic W̃Tic W̃̇ic = W̃Tic(eicH − W̃Tic θi)θi = W̃Tic eicH θi − ‖W̃Tic θi‖2 ≤ 1/2 e2icH − 1/2 ‖W̃Tic θi‖2.",
+        "highlightAnchors": [
+          "the weight of the critic NN is",
+          "weight approximation error vector can be guaranteed",
+          "Select the Lyapunov function candidate as"
+        ],
+        "highlightKeywords": [
+          "weight approximation error vector can be guaranteed to be UUB",
+          "Select the Lyapunov function candidate",
+          "time derivative"
+        ],
+        "image": "evidence/P19/P19-Q15.webp",
+        "fullPageImage": "pages/P19/p06.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P19-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完整证明定理 4 与定理 5：第一，针对互联子系统方程 2、改进局部值函数方程 7、自适应参数更新律方程 26 以及 $N$ 个近似分散控制策略方程 25，构造含自适应参数估计误差的复合李雅普诺夫候选函数 $L_{i3}$，推导不等式 27 并证明全局闭环大规模非线性系统方程 1 一致最终有界，同时给出紧集 $\\Omega_{x_i}$ 表达式；第二，在给定 $N$ 个初始容许策略 $u_i^{(0)}(x_i)$ 的条件下，证明局部在线 PI 算法方程 28 至方程 29 满足一致收敛不等式方程 30 至方程 31 并推广至全部 $N$ 个孤立子系统。",
+      "answer": "对于定理 4，构造复合李雅普诺夫函数 $L_{i3} = \\sum_{i=1}^N \\left( V_i^* + \\frac{1}{2} \\tilde{\\delta}_i^T \\Gamma_{i\\delta}^{-1} \\tilde{\\delta}_i \\right)$，求导并结合方程 8 与方程 14 得不等式 27，代入更新律 $\\dot{\\hat{\\delta}}_i = \\Gamma_{i\\delta} \\|(\\nabla V_i^*(x_i))^T\\| E_i$ 精确消去 $\\tilde{\\delta}_i$ 耦合项，导出 $\\dot{L}_{i3} \\le \\sum_{i=1}^N (-\\lambda_{\\min}(Q_i)\\|x_i\\|^2 + \\|\\nabla V_i^{*T}\\| \\phi_i)$，从而在紧集 $\\Omega_{x_i} = \\left\\{ x_i : \\|x_i\\| < \\sqrt{\\frac{\\|\\nabla V_i^{*T}\\| \\phi_i}{\\lambda_{\\min}(Q_i)}} \\right\\}$ 之外导数非正，证得全局闭环系统 UUB。对于定理 5，初始容许策略 $u_i^{(0)} \\in \\Psi_i(\\Omega_i)$ 保证全部迭代步均满足 $u_i^{(p)} \\in \\Psi_i(\\Omega_i)$ 且对任意 $\\zeta_i > 0$ 存在 $p_{0i}$ 使 $p \\ge p_{0i}$ 时式 30 与式 31 在 $\\Omega_i$ 上一致成立；取 $p_0 = \\max\\{p_{0i}\\}$ 与 $\\zeta = \\max\\{\\zeta_i\\}$ 即推广到全部 $N$ 个孤立子系统，证得当 $p \\to \\infty$ 时 $V_i^{(p)}(x_i) \\to J_i^*(x_i)$ 且 $u_i^{(p)}(x_i) \\to u_i^*(x_i)$。",
+      "explanation": "第一步，证明定理 4 之复合李雅普诺夫候选函数构造与求导。考虑由 $N$ 个互联子系统方程 2 组成的大规模非线性系统方程 1，引入未知理想参数 $\\delta_i$ 与自适应估计 $\\hat{\\delta}_i$ 之误差 $\\tilde{\\delta}_i = \\delta_i - \\hat{\\delta}_i$，构造包含最优值函数与自适应参数估计误差二次型的复合李雅普诺夫候选函数：\n$$L_{i3} = \\sum_{i=1}^N \\left( V_i^* + \\frac{1}{2} \\tilde{\\delta}_i^T \\Gamma_{i\\delta}^{-1} \\tilde{\\delta}_i \\right)$$\n其中 $\\Gamma_{i\\delta} > 0$ 为自适应更新率常数。由于 $\\delta_i$ 为常量，有 $\\dot{\\tilde{\\delta}}_i = -\\dot{\\hat{\\delta}}_i$。对 $L_{i3}$ 求时间导数得\n$$\\dot{L}_{i3} = \\sum_{i=1}^N \\left( \\nabla V_i^{*T} \\dot{x}_i - \\tilde{\\delta}_i^T \\Gamma_{i\\delta}^{-1} \\dot{\\hat{\\delta}}_i \\right)$$\n依据局部非线性李雅普诺夫方程 8 与定理 1 推导的全局导数展开式方程 14，可得不等式 27：\n$$\\dot{L}_{i3} \\le \\sum_{i=1}^N \\left( \\tilde{\\delta}_i^T \\|\\nabla V_i^{*T}\\| E_i - U_i(x_i, u_i) + \\|\\nabla V_i^{*T}\\| \\phi_i - \\tilde{\\delta}_i^T \\Gamma_{i\\delta}^{-1} \\dot{\\hat{\\delta}}_i \\right)$$\n\n第二步，代入自适应更新律方程 26 并确定定理 4 的 UUB 紧集。将方程 26 即\n$$\\dot{\\hat{\\delta}}_i = \\Gamma_{i\\delta} \\left\\| (\\nabla V_i^*(x_i))^T \\right\\| E_i$$\n代入不等式 27，可见 $\\tilde{\\delta}_i^T \\|\\nabla V_i^{*T}\\| E_i$ 与 $-\\tilde{\\delta}_i^T \\Gamma_{i\\delta}^{-1} \\dot{\\hat{\\delta}}_i$ 两项完全抵消，化简并利用 $U_i(x_i, u_i) = x_i^T Q_i x_i + u_i^T R_i u_i \\ge \\lambda_{\\min}(Q_i) \\|x_i\\|^2$ 后得到\n$$\\dot{L}_{i3} \\le \\sum_{i=1}^N \\left( -U_i(x_i, u_i) + \\|\\nabla V_i^{*T}\\| \\phi_i \\right) \\le \\sum_{i=1}^N \\left( -\\lambda_{\\min}(Q_i) \\|x_i\\|^2 + \\|\\nabla V_i^{*T}\\| \\phi_i \\right)$$\n因此，当局部状态 $x_i$ 位于如下紧集之外时，李雅普诺夫导数非正：\n$$\\Omega_{x_i} = \\left\\{ x_i : \\|x_i\\| < \\sqrt{\\frac{\\|\\nabla V_i^{*T}\\| \\phi_i}{\\lambda_{\\min}(Q_i)}} \\right\\}$$\n同时依据注记 7，只要初始值满足 $\\hat{\\delta}_{i0} \\ge 0$，更新律方程 26 右端非负保证了 $\\hat{\\delta}_i(t) > 0$ 对所有 $t > 0$ 成立，从而保证改进局部值函数方程 7 的正定性。由李雅普诺夫稳定性定理可得，所构造的 $N$ 个近似分散控制策略保证闭环大规模非线性系统方程 1 一致最终有界。\n\n第三步，证明定理 5 之单个孤立子系统策略迭代一致收敛性。对于第 $i$ 个孤立子系统方程 5，在给定满足定义 1 的初始容许控制策略 $u_i^{(0)}(x_i) \\in \\Psi_i(\\Omega_i)$ 后，算法 1 通过方程 28 执行局部策略评估并通过方程 29 执行局部策略改进，可保证对所有迭代步 $p \\ge 0$ 均保持策略容许性 $u_i^{(p)}(x_i) \\in \\Psi_i(\\Omega_i)$。并且，对于任意给定的精度常数 $\\zeta_i > 0$，存在正整数 $p_{0i}$，使得对一切 $p \\ge p_{0i}$，以下两条一致收敛不等式方程 30 与方程 31 在紧集 $\\Omega_i$ 上同时成立：\n$$\\sup_{x_i \\in \\Omega_i} \\left| V_i^{(p)}(x_i) - J_i^*(x_i) \\right| < \\zeta_i$$\n$$\\sup_{x_i \\in \\Omega_i} \\left| u_i^{(p)}(x_i) - u_i^*(x_i) \\right| < \\zeta_i$$\n\n第四步，完成向 $N$ 个孤立子系统的全局推广。由于各孤立子系统的局部在线 PI 算法彼此独立运行，针对全部 $i = 1, 2, \\dots, N$，定义统一迭代步阈值 $p_0 = \\max\\{p_{0i}\\}$ 以及统一误差上界 $\\zeta = \\max\\{\\zeta_i\\}$。由此对任意 $\\zeta > 0$，均存在整数 $p_0$ 使得当 $p \\ge p_0$ 时，方程 30 与方程 31 对全部 $i = 1, 2, \\dots, N$ 同时成立，即随着 $p \\to \\infty$，所有 $N$ 个孤立子系统的改进局部值函数与局部控制策略分别一致收敛到最优值函数 $J_i^*(x_i)$ 与最优控制策略 $u_i^*(x_i)$，证毕。",
+      "keyTakeaway": "定理 4 通过在复合李雅普诺夫函数中配对 $\\tilde{\\delta}_i$ 二次项并利用更新律方程 26 消去自适应参数误差，补全了全局闭环 UUB 稳定性；定理 5 利用最大步长 $p_0 = \\max\\{p_{0i}\\}$ 把单子系统 PI 一致收敛性严格推广至全体 $N$ 个孤立子系统。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-D · Theorem 5 Proof",
+        "verbatimQuote": "Theorem 5: For the ith isolated subsystem (5), given N initial admissible control policies u(0)i(xi), where i = 1, 2, . . . , N. Then, using the local PI algorithm described by (28) and (29), the improved local value functions and control policies converge to the optimal ones as p → ∞, i.e., V(p)i(xi) → J*i(xi) and u(p)i(xi) → u*i(xi). Proof: For the ith subsystem, we have u(p)i(xi) ∈ Ψ(Ωi) for any p ≥ 0 with a given initial admissible control policy u(0)i(xi).",
+        "highlightAnchors": [
+          "given N initial admissible control policies",
+          "improved local value functions and control policies",
+          "with a given initial admissible control policy"
+        ],
+        "highlightKeywords": [
+          "initial admissible control policies",
+          "improved local value functions and control policies",
+          "converge to the optimal ones"
+        ],
+        "image": "evidence/P19/P19-Q16.webp",
+        "fullPageImage": "pages/P19/p07.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P19-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 IV 节算例 1 数值互联非线性系统仿真中的网络结构、关键参数设置与注记 8 的结论，下列哪一项与论文记载完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由于是调节问题，耦合子系统参考状态取 $x_{id} = 0$；局部观测器 RBFNN 结构为 2-7-1，评判网络结构为 2-3-1 且激活函数为 $\\sigma_{ic}(x_i) = [x_{i1}^2, x_{i1}x_{i2}, x_{i2}^2]^T$；加权阵与学习率设为 $Q_i = 20 I_2, R_i = 20 I, \\Gamma_{ih} = 10, l_{ic} = 0.05, \\Gamma_{i\\delta} = 0.0001, l_i = 10 I_2$"
+        },
+        {
+          "key": "B",
+          "text": "局部观测器采用 2-3-1 结构的 BPNN，评判网络采用 2-7-1 结构的 RBFNN，且观测器初值与系统实际初值完全一致均为 $[1, -1]^T$"
+        },
+        {
+          "key": "C",
+          "text": "两个子系统的评判网络权值分别从零向量初始化，最终均收敛到相同的稳态向量 $[2.297408, -0.339473, 1.384527]^T$"
+        },
+        {
+          "key": "D",
+          "text": "注记 8 指出，在状态观测误差 UUB 之前必须离线辨识出未知互联项的解析表达式，否则无法估计已知动态 $f_i$ 与 $g_i$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 7 页至第 8 页算例 1 详细记载：系统初值为 $x_{10} = x_{20} = [1, -1]^T$，观测器初值为 $\\hat{x}_{10} = [2, -2]^T$、$\\hat{x}_{20} = [1.5, -1.5]^T$；因属于调节问题，耦合子系统参考状态选为 $x_{id} = 0$；局部观测器中 RBFNN 结构为 2-7-1，评判网络结构为 2-3-1，其激活函数为 $\\sigma_{ic}(x_i) = [x_{i1}^2, x_{i1}x_{i2}, x_{i2}^2]^T$，初始权值 $W_{1c0} = [1.6, 0.4, 0.6]^T$ 与 $W_{2c0} = [0.3, 0.4, 1.3]^T$；控制器与学习参数设为 $Q_i = 20 I_2, R_i = 20 I, \\Gamma_{ih} = 10, l_{ic} = 0.05, \\Gamma_{i\\delta} = 0.0001, l_i = 10 I_2$。最终两评判网络权值分别收敛到 $[2.297408, -0.339473, 1.384527]^T$ 与 $[2.838536, -1.982101, 3.267496]^T$，而不是相同向量。注记 8 指出，当观测误差保证 UUB 时，已知动态 $f_i(x_i)$ 与 $g_i(x_i)$ 被良好估计，从而未知非匹配互联项能够成功逼近。因此选项 B、C、D 均有明显错误。",
+      "keyTakeaway": "算例 1 清晰展示了 2-7-1 RBFNN 观测器与 2-3-1 二次多项式基评判网络在调节问题中的完整配置，以及存在初始观测偏差时估计误差、权值与系统状态的协同收敛。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section IV · Example 1 and Remark 8",
+        "verbatimQuote": "In this simulation, the RBFNN in the local observer is chosen as 2–7–1 with 2 input neurons, 7 hidden neurons, and 1 output neuron. Meanwhile, the improved local value function (6) is approximated by a critic NN, whose structure is chosen as 2–3–1 with 2 input neurons, 3 hidden neurons, and 1 output neuron, and the weight vector as Ŵic = [Ŵic1, Ŵic2, Ŵic3]T with the initial values W1c0 = [1.6, 0.4, 0.6]T and W2c0 = [0.3, 0.4, 1.3]T.",
+        "highlightAnchors": [
+          "the RBFNN in the local observer is",
+          "improved local value function (6) is approximated",
+          "3 hidden neurons, and 1 output neuron,"
+        ],
+        "highlightKeywords": [
+          "RBFNN in the local observer is chosen as 2–7–1",
+          "critic NN, whose structure is chosen as 2–3–1",
+          "initial values"
+        ],
+        "image": "evidence/P19/P19-Q17.webp",
+        "fullPageImage": "pages/P19/p08.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P19-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "系统总结第 IV 节算例 2 硬弹簧连接平行倒立摆物理系统的建模方程 32、物理参数取值与状态空间转换结果，将其控制器与神经网络参数配置同算例 1 进行逐项对比，并定量说明图 5 至图 7 所呈现的观测误差、评判权值及系统状态收敛结果。",
+      "answer": "算例 2 机械方程为 $m_i l_i^2 \\ddot{\\theta}_i - m_i g l_i \\sin\\theta_i + b_i \\dot{\\theta}_i - F a_i \\cos(\\theta_i - \\beta) = \\delta_i u_i$，$i = 1, 2$，其中硬弹簧力 $F = k(1 + A^2(l_k - l_0)^2)(l_k - l_0)$。取状态 $x_i = [\\theta_i, \\dot{\\theta}_i]^T$ 并代入物理参数后转化为 $\\dot{x}_{i1} = x_{i2}, \\dot{x}_{i2} = \\delta_i u_i + f_i(x_i) + h_i(x)$，其中 $f_i(x_i) = 5.88 \\sin x_{i1} - 0.036 x_{i2}$，$h_i(x) = 4 F a_i \\cos(x_{i1} - \\beta)$。与算例 1 相比，算例 2 保持相同的状态初值、观测器与评判网络结构及观测增益 $l_i = 10 I_2$，但将加权阵缩减为 $Q_i = 0.1 I_2, R_i = 0.01 I$ 并显著提高三项学习更新率至 $\\Gamma_{ih} = 100, l_{ic} = 0.2, \\Gamma_{i\\delta} = 0.001$。图 5 表明未知互联项可在线成功估计，图 6 显示两评判权值分别收敛至 $[0.896337, 1.932218, 1.369870]^T$ 与 $[0.621462, 1.340702, 1.113269]^T$，图 7 验证两倒立摆状态稳定收敛到零。",
+      "explanation": "第一步，梳理硬弹簧连接平行倒立摆的机械动力学方程与物理参数。算例 2 采用文献 50 与文献 51 的硬弹簧耦合平行倒立摆作为物理验证对象，如图 4 所示，其动力学方程为方程 32：\n$$m_1 l_1^2 \\ddot{\\theta}_1 - m_1 g l_1 \\sin\\theta_1 + b_1 \\dot{\\theta}_1 - F a_1 \\cos(\\theta_1 - \\beta) = \\delta_1 u_1$$\n$$m_2 l_2^2 \\ddot{\\theta}_2 - m_2 g l_2 \\sin\\theta_2 + b_2 \\dot{\\theta}_2 - F a_2 \\cos(\\theta_2 - \\beta) = \\delta_2 u_2$$\n其中 $b_1, b_2$ 为阻尼系数，硬弹簧非线性耦合力 $F$ 与弹簧夹角 $\\beta$ 分别为\n$$F = k \\left( 1 + A^2 (l_k - l_0)^2 \\right)(l_k - l_0), \\quad |A(l_k - l_0)| < 1$$\n$$\\beta = \\arctan\\left( \\frac{a_1 \\cos\\theta_1 - a_2 \\cos\\theta_2}{l_0 - a_1 \\sin\\theta_1 + a_2 \\sin\\theta_2} \\right)$$\n弹簧瞬时长度 $l_k$ 由两摆杆弹簧挂点几何距离确定，论文第 8 页印作 $\\{(l_0 - a_1 \\sin\\theta_1 + a_2 \\sin\\theta_2)^2 + (a_1 \\cos\\theta_1 + a_2 \\cos\\theta_2)^2\\}^2$，物理几何上为开平方关系。所选物理参数为：$\\delta_1 = \\delta_2 = 1$，$m_1 = m_2 = 1\\,\\mathrm{kg}$，$l_1 = l_2 = 0.5\\,\\mathrm{m}$，$l_0 = 1\\,\\mathrm{m}$，$g = 9.8\\,\\mathrm{m/s^2}$，$b_1 = b_2 = 0.009$，$k = 30$，$A = 0.1$，弹簧安装位置 $a_1 = a_2 = 0.1$。\n\n第二步，给出状态空间标准形式。选取状态向量 $x_i = [x_{i1}, x_{i2}]^T = [\\theta_i, \\dot{\\theta}_i]^T \\in \\mathbb{R}^2$，则方程 32 改写为互联非线性状态空间方程：\n$$\\dot{x}_{11} = x_{12}, \\quad \\dot{x}_{12} = \\delta_1 u_1 + f_1(x_1) + h_1(x)$$\n$$\\dot{x}_{21} = x_{22}, \\quad \\dot{x}_{22} = \\delta_2 u_2 + f_2(x_2) + h_2(x)$$\n论文给出的局部标称动态与互联耦合项分别为 $f_1(x_1) = 5.88 \\sin x_{11} - 0.036 x_{12}$，$f_2(x_2) = 5.88 \\sin x_{21} - 0.036 x_{22}$，$h_1(x) = 4 F a_1 \\cos(x_{11} - \\beta)$ 以及 $h_2(x) = 4 F a_2 \\cos(x_{21} - \\beta)$，其中系数 $4$ 源自 $1/(m_i l_i^2) = 1/0.25 = 4$ 且 $b_i/(m_i l_i^2) = 0.009/0.25 = 0.036$。\n\n第三步，将算例 2 与算例 1 的参数配置逐项对比。\n1. 相同配置：两算例均采用系统初始状态 $x_{10} = x_{20} = [1, -1]^T$，相同的 2-3-1 评判网络结构与激活函数 $\\sigma_{ic}(x_i) = [x_{i1}^2, x_{i1}x_{i2}, x_{i2}^2]^T$，以及相同的局部状态观测器增益矩阵 $l_i = 10 I_2$。\n2. 差异配置：算例 1 的评判初始权值为 $W_{1c0} = [1.6, 0.4, 0.6]^T$ 与 $W_{2c0} = [0.3, 0.4, 1.3]^T$，加权阵为 $Q_i = 20 I_2, R_i = 20 I$，学习更新率为 $\\Gamma_{ih} = 10, l_{ic} = 0.05, \\Gamma_{i\\delta} = 0.0001$；而算例 2 将评判初始权值设为 $W_{1c0} = [1, 1.8, 1.6]^T$ 与 $W_{2c0} = [1.6, 1, 1.2]^T$，性能加权阵缩小为 $Q_i = 0.1 I_2, R_i = 0.01 I$，并将三类在线学习更新率全面提升十倍或四倍，即 $\\Gamma_{ih} = 100$、$l_{ic} = 0.2$、$\\Gamma_{i\\delta} = 0.001$，以适配物理倒立摆强非线性硬弹簧耦合的快速动态响应。\n\n第四步，定量解读图 5 至图 7 的仿真结果。图 5 显示两倒立摆子系统的状态观测误差迅速收敛至原点附近，证实基于替代参考状态的 RBFNN 局部观测器能够在线成功估计复杂非线性弹簧互联项；图 6 展示两个评判神经网络的权值向量分别平稳收敛至 $[0.896337, 1.932218, 1.369870]^T$ 与 $[0.621462, 1.340702, 1.113269]^T$；图 7 表明在所得近似分散最优控制律作用下，两平行倒立摆的角位移与角速度状态均平稳收敛到零平衡点。两个算例从抽象数值模型与实际机械物理对象两个维度，共同验证了所提分散策略迭代方案对未知非匹配互联系统的有效性。",
+      "keyTakeaway": "算例 2 将所提方案应用到含非线性硬弹簧耦合的平行倒立摆物理系统，在缩小权重矩阵并增大三类学习更新率后实现观测误差趋近于零、评判权值定量收敛与闭环镇定。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV · Example 2",
+        "verbatimQuote": "Let initial values of the weight vectors, respectively, be W1c0 = [1, 1.8, 1.6]T and W2c0 = [1.6, 1, 1.2]T, Qi = 0.1I2, and Ri = 0.01I, the weight learning rates of the approximated interconnection and the critic NN be Γih = 100 and lic = 0.2, the updated rate of δ̂i in value function (7) be Γiδ = 0.001, and the state observer gain matrix be li = 10I2, respectively. The simulation results are illustrated in Figs. 5–7. Fig. 5 illustrates the unknown interconnection can be estimated successful online.",
+        "highlightAnchors": [
+          "Let initial values of the weight vectors,",
+          "state observer gain matrix be",
+          "unknown interconnection can be estimated successful online."
+        ],
+        "highlightKeywords": [
+          "weight learning rates of the approximated interconnection",
+          "state observer gain matrix",
+          "unknown interconnection can be estimated successful online"
+        ],
+        "image": "evidence/P19/P19-Q18.webp",
+        "fullPageImage": "pages/P19/p09.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P19-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据第 V 节结论部分对全文方法逻辑链条的总结，下列哪一项准确概括了从松弛互联上界假设到保证闭环稳定性的完整因果关系？",
+      "options": [
+        {
+          "key": "A",
+          "text": "采用孤立子系统局部状态与耦合子系统替代参考状态逼近互联项以放松互联有界性假设，进而建立反映神经网络替代误差的改进局部性能指标函数，最终依据李雅普诺夫稳定性定理保证闭环大规模非线性系统一致最终有界"
+        },
+        {
+          "key": "B",
+          "text": "依赖全局集中式观测器实时广播全部子系统状态以消除替代误差，再通过经典二次型指标函数保证闭环系统在有限时间内精确收敛至原点"
+        },
+        {
+          "key": "C",
+          "text": "通过把互联项约束在输入通道值域内满足匹配条件，再利用值迭代算法与执行-评判双网络证明闭环系统全局指数稳定"
+        },
+        {
+          "key": "D",
+          "text": "仅依靠两个仿真算例的数值结果外推闭环稳定性，未在理论上借助李雅普诺夫定理证明大系统整体有界性"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 9 页至第 10 页第 V 节结论按照清晰的四段因果结构概括了全文成果：第一，面向具有未知非匹配互联的大规模非线性系统提出基于局部 PI 算法的分散控制方案；第二，为放松互联项的常见有界假设，采用孤立子系统局部状态和耦合子系统替代参考状态逼近互联项；第三，建立改进局部性能指标函数以显式反映神经网络输入替代误差；第四，依托李雅普诺夫稳定性定理保证闭环大规模非线性系统实现 UUB 稳定，并由仿真结果验证方案有效性。选项 B、C、D 分别在通信架构、收敛类型、匹配条件以及理论证明四个方面违背结论原文。",
+      "keyTakeaway": "第 V 节结论凝练了全文四环相扣的逻辑：参考状态替代逼近放松互联有界假设、改进性能指标反映替代误差、局部 PI 求解分散策略以及李雅普诺夫 UUB 理论保证。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section V · Conclusion",
+        "verbatimQuote": "states of isolated subsystem and the substituted reference states of coupled subsystems are employed to approximate interconnection terms. Then, an improved local performance index function is established to reflect the NN substitution error. At last, by the Lyapunov stability theorem, the closed-loop large-scale nonlinear system is guaranteed to be UUB via the developed decentralized control scheme. The simulation results ensure that the proposed decentralized control scheme is effective.",
+        "highlightAnchors": [
+          "states of isolated subsystem and the substituted",
+          "improved local performance index function is established",
+          "nonlinear system is guaranteed to be UUB"
+        ],
+        "highlightKeywords": [
+          "substituted reference states of coupled subsystems",
+          "reflect the NN substitution error",
+          "guaranteed to be UUB"
+        ],
+        "image": "evidence/P19/P19-Q19.webp",
+        "fullPageImage": "pages/P19/p10.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P19-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合第 V 节结论与全文各节的模型假设、算法要求及注记内容，全面总结该分散策略迭代控制方案已达成的理论成果，同时客观剖析该方案在模型已知条件、运行前提、稳定性精度与理论假设层面仍保留的约束条件，并据此提出针对性的后续研究拓展方向。",
+      "answer": "该方案在理论上成功移除了既有 ADP 分散控制对匹配条件与互联上界的依赖，实现了仅需单评判 BPNN 与 RBFNN 观测器的分散在线 PI 控制并保证了全局闭环 UUB 稳定。但全文建模与证明仍保留五项关键前提：第一，局部标称动态 $f_i(x_i)$ 与输入矩阵 $g_i(x_i)$ 须已知且满足 $f_i(0)=0$；第二，耦合子系统的参考状态 $x_{jd}$ 必须在系统运行前提前共享，且仿真仅验证了 $x_{id}=0$ 的调节情形；第三，局部在线 PI 算法 1 启动前必须已知初始容许控制策略 $u_i^{(0)}(x_i)$；第四，定理 1 与定理 2 仍依赖复合残差 $\\eta_{i1}$ 与 $\\eta_{i2}$ 的有界性假设，且仅得 UUB 而不是精确渐近稳定；第五，未计及输入饱和、执行器故障、时变时滞或事件触发通信等工程约束。对应后续拓展方向包括无模型积分强化学习或离策略 PI、免初始容许策略的值迭代与广义策略迭代、未知时变参考轨迹的分散跟踪控制，以及结合输入约束、容错控制与事件触发机制的大规模非匹配互联系统最优控制。",
+      "explanation": "第一步，归纳论文第 V 节总结的既得理论与方法成果。论文提出了一种面向未知非匹配互联大规模非线性系统的局部策略迭代分散控制框架：在结构层面，采用孤立子系统局部状态与耦合子系统替代参考状态构建 RBFNN 局部状态观测器，将未知互联项主体转化为仅依赖局部信息的替代项并吸收进孤立子系统；在优化层面，将自适应估计项 $\\hat{\\delta}_i \\|\\nabla V_i^T\\| E_i$ 引入改进局部性能指标函数以补偿替代误差，并采用异构双网络架构即 RBFNN 观测器加单层 BPNN 评判网络省去执行网络训练；在理论与验证层面，通过五个定理系统证明了互联最优律闭环 UUB、观测误差 UUB、评判权值误差 UUB、含自适应参数更新律的全局闭环 UUB 以及 $N$ 子系统局部在线 PI 一致收敛性，并在数值系统与硬弹簧平行倒立摆物理系统上得到验证。\n\n第二步，逐项剖析全文模型与证明中保留的理论与工程约束条件。\n1. 局部动力学模型已知要求：第 II 节明确假定每个子系统的 $f_i(\\cdot)$ 与 $g_i(\\cdot)$ 已知、局部利普希茨连续且可微，同时近似控制律方程 25 显式调用 $g_i^T(x_i)$。当子系统内部动态或输入通道增益未知时，现有控制律与观测器无法直接运行。\n2. 预共享参考状态与调节任务限制：注记 1 要求耦合子系统的参考状态 $x_{jd}$ 在运行前共享给各个子系统，且第 IV 节两个算例均属于 $x_{id}=0$ 的镇定调节问题。若耦合子系统参考轨迹在线动态变化或不可提前广播，替代输入向量 $x_{iD}$ 的构造将受到限制。\n3. 策略迭代的初始容许策略前提：算法 1 与定理 5 要求对全部 $N$ 个孤立子系统提前提供初始容许控制策略 $u_i^{(0)}(x_i) \\in \\Psi_i(\\Omega_i)$，对于高维强非线性或含未知替代互联项的孤立子系统，构造初始镇定控制律在工程上存在门槛。\n4. 复合残差有界性假设与 UUB 收敛精度：注记 4 与注记 5 指出，定理 1 与定理 2 虽移除了互联项自身的上界假设，但仍需假设复合残差 $\\eta_{i1}$ 与 $\\eta_{i2}$ 有界，且受神经网络逼近误差 $\\varepsilon_i$ 与 $\\varepsilon_{ic}$ 影响，闭环系统只能保证状态收敛至原点邻域紧集 $\\Omega_{x_i}$ 内的 UUB 稳定，不能保证精确渐近收敛到原点；此外，定理 4 证明中的式 27 与更新律方程 26 直接使用了理想梯度 $\\nabla V_i^*$，实际执行时采用的是评判网络估计梯度 $\\nabla \\hat{V}_i$，两者耦合误差可在更精细的联合李雅普诺夫分析中进一步显式刻画。\n5. 复杂工程非理想因素尚未纳入：引言提及了输入饱和、时变时滞、外部扰动、未建模动态与执行器故障等问题，但全文主体控制器设计尚未将控制输入约束、容错补偿与通信降载机制纳入统一模型。\n\n第三步，提出结构清晰且与论文脉络衔接的后续研究拓展方向。第一，结合积分强化学习或离策略策略迭代思想，消除对局部已知动态 $f_i(x_i)$ 与 $g_i(x_i)$ 的依赖，发展完全无模型的未知非匹配互联分散最优控制；第二，引入广义策略迭代或自适应值迭代框架，去除算法 1 对初始容许控制策略 $u_i^{(0)}(x_i)$ 的硬性需求；第三，将静态参考状态替代推广至含增广跟踪误差系统的时变轨迹跟踪问题，结合事件触发机制或分布式一致性观测器在低通信开销下更新耦合参考信息；第四，在联合李雅普诺夫函数框架中把观测误差 $e_i$、评判权值误差 $\\tilde{W}_{ic}$、状态 $x_i$ 与自适应参数误差 $\\tilde{\\delta}_i$ 耦合分析，并进一步融合非二次型输入饱和代价泛函与执行器故障容错机制，提升复杂工业大规模系统的工程实用性。",
+      "keyTakeaway": "全面评价该方案既要看到其在松弛匹配条件与互联上界假设上的实质突破，也要准确识别已知局部动态、预共享参考状态、初始容许策略及 UUB 残余误差这几项核心前提，并据此明确无模型化与工程约束扩展方向。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section V · Conclusion",
+        "verbatimQuote": "Then, an improved local performance index function is established to reflect the NN substitution error. At last, by the Lyapunov stability theorem, the closed-loop large-scale nonlinear system is guaranteed to be UUB via the developed decentralized control scheme. The simulation results ensure that the proposed decentralized control scheme is effective.",
+        "highlightAnchors": [
+          "an improved local performance index function is",
+          "At last, by the Lyapunov stability theorem,",
+          "proposed decentralized control scheme is effective"
+        ],
+        "highlightKeywords": [
+          "improved local performance index function",
+          "Lyapunov stability theorem",
+          "guaranteed to be UUB"
+        ],
+        "image": "evidence/P19/P19-Q20.webp",
+        "fullPageImage": "pages/P19/p10.webp",
+        "highlightLines": 7
+      }
+    }
+  ]
+}

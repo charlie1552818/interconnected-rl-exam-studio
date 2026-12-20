@@ -1,0 +1,872 @@
+{
+  "paperId": "P27",
+  "code": "P27",
+  "order": 27,
+  "title": "Robust Policy Iteration of Uncertain Interconnected Systems With Imperfect Data",
+  "titleZh": "基于不完美数据的不确定互联系统鲁棒策略迭代控制",
+  "authors": "Omar Qasem and Weinan Gao",
+  "year": 2024,
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "venueShort": "T-ASE",
+  "volIssuePages": "Vol. 21, No. 2, pp. 1214-1222, April 2024",
+  "doi": "10.1109/TASE.2023.3276369",
+  "url": "https://ieeexplore.ieee.org/document/10132368/",
+  "pdfFilename": "27 Qasem and Gao - 2024 - T-ASE - Robust Policy Iteration of Uncertain Interconnected Systems With Imperfect Data.pdf",
+  "pageCount": 9,
+  "tags": [
+    "鲁棒策略迭代",
+    "不确定互联系统",
+    "不完美数据",
+    "小增益定理",
+    "自适应动态规划"
+  ],
+  "summaryZh": "该论文研究一类连续时间部分线性不确定互联系统的鲁棒最优控制问题，系统同时存在非线性动态不确定性与未知有界外部扰动，导致在线采集的数据包含噪声且不完整。作者设计了一种数据驱动鲁棒策略迭代算法，无需已知系统矩阵、非线性互联动态或外部扰动，仅利用部分状态与控制输入数据即可迭代逼近最优反馈增益。理论分析结合输入到输出稳定性、强无界可观性与非线性小增益定理证明了闭环解的一致最终有界性，并给出了扰动上界条件以保证迭代增益收敛至真实最优策略的小邻域内。最后通过含调速器的双机电力系统仿真，在四组不同初始增益与扰动幅值配置下验证了算法的有效性与鲁棒性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "策略迭代由策略评估与策略改进两步交替构成，依托牛顿-拉夫森机制具备二次收敛速率，相较值迭代更具收敛优势",
+        "现有鲁棒自适应动态规划与 HJI 方法在学习阶段要求精确测量动态不确定性，且忽略不完美数据引发的计算误差",
+        "现有鲁棒动态规划与鲁棒策略迭代方法多针对加性或乘性扰动，通常未将非线性动态不确定性纳入模型",
+        "区分算法对学习误差的鲁棒性与控制器对物理不确定性的鲁棒性，并提出六项主要贡献与表 I 四维对比"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P3",
+      "keyPoints": [
+        "给出范数、克罗内克积、算子 $\\mathcal{H}(U,Z)$、伪逆 $Z^\\dagger$、对称向量化 $\\operatorname{vecs}$ 与 $\\operatorname{vecv}$ 以及 $\\mathcal{K}$ 类与 $\\mathcal{KL}$ 类函数记号",
+        "建立连续时间部分线性互联系统方程 1 与方程 2，其中 $A, B, g, \\Delta_0$ 均未知且合并扰动定义为 $\\Delta_z \\triangleq \\Delta + \\Delta_0(z, y)$",
+        "给出假设 1 至假设 4：动态不确定性仅在学习阶段可测、外部扰动全程不可测且有界、可控可观性以及 $z$ 子系统的 IOS 与 SUO 性质",
+        "构建标称二次型最优控制问题、代数黎卡提方程 7 与 Kleinman 模型驱动策略迭代引理 1，剖析精确模型缺失与提前终止引发的策略偏差"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P4-P6",
+      "keyPoints": [
+        "给出鲁棒最优控制策略定义，结合权重矩阵比例放缩不变性与注 1 说明 $R \\succ I_m$ 为 $R \\succ 0$ 的特例",
+        "基于重写系统方程 24 与李雅普诺夫导数推导克罗内克积微分等式 25 与积分回归方程 26 至 28，分离不可测扰动项 $w = 2\\mathcal{I}_{x\\Delta}\\operatorname{vec}(L_k)$",
+        "构造精确块矩阵 $G(\\hat{P}_k)$ 与数据估计块矩阵 $\\hat{G}_k$，结合注 2 持续激励秩条件 31 设计十步数据驱动鲁棒策略迭代算法 1",
+        "通过注 3、注 4 与表 I 阐明算法 1 在处理非线性互联动态不确定性与学习计算误差方面与既有方法的差异"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P3-P6",
+      "keyPoints": [
+        "验证引理 1 中 Kleinman 迭代的赫尔维茨保持性、值矩阵单调非增性 $P^\\star \\preceq P_{k+1} \\preceq P_k$ 与渐近收敛性",
+        "证明定理 1：通过配方法放缩 $\\dot{V}$ 建立 $x$ 子系统的 ISS 与 IOS 增益 $\\gamma_1$，结合无偏移 SUO、假设 3 至 4 及小增益条件 10 证明闭环 UUB",
+        "证明定理 2 前半部分：引入阈值 $a_k$ 与条件 $|\\Delta G_k|_F < a_k$，证明 $[\\hat{G}_k]_{uu}$ 可逆性、单位球上李雅普诺夫负定性 35 与闭环 UUB 保持性",
+        "证明定理 2 后半部分：构造无噪声对照解 $\\bar{\\mathcal{Y}}_k$，推导 $|\\Delta G_k|_F$ 上界 39、可行集 $\\mathcal{F}$、伪逆扰动上界 40 及增益上极限误差估计 41"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P6-P7",
+      "keyPoints": [
+        "构建含调速器的双机电力系统动力学方程 42 至 45，完成向偏差形式方程 46 至 48 的坐标变换与互联项 $|d_i(t)|$ 上界放缩",
+        "给出表 II 全部物理参数与权重 $Q = 10^6 I_3, R = 1$、探索时段 $[0, 2.5\\,\\mathrm{s}]$、初始状态 $x_0, z(0)$ 及四组 $K^1, K^2$ 与 $\\xi = 0.01, 2.50$ 实验配置",
+        "分析图 2 四种工况下的最终值矩阵误差 $0.1393, 0.1983, 0.6499, 1.0216$ 与迭代次数 $5, 7, 8, 10$，以及图 3 联合状态范数的 UUB 收敛特征"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P7",
+      "keyPoints": [
+        "总结第 V 节核心结论：仅凭部分状态与输入的不完美数据即可同时应对 PI 计算误差、动态不确定性与未知有界外部扰动",
+        "梳理文中显式依赖的理论前提与工程限制，包括初始稳定增益邻域要求、学习期 $\\Delta_0$ 可测性、小扰动上界 $h$、小增益条件 10 与持续激励秩条件 31",
+        "结合上述限制给出后续可拓展的研究方向，例如去除初始稳定策略依赖、放宽学习期不确定性可测假设与拓展至全非线性非匹配互联系统"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P27-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据引言第 I 节对自适应动态规划方法的综述，关于策略迭代与值迭代的机制及收敛特性，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "策略迭代从任意初始半正定值函数出发直接迭代更新值函数，无需交替执行策略评估与策略改进。"
+        },
+        {
+          "key": "B",
+          "text": "策略迭代交替执行策略评估与策略改进两步，由于其机理基于牛顿-拉夫森方法，具备二次收敛速率并优于其他自适应动态规划方法。"
+        },
+        {
+          "key": "C",
+          "text": "值迭代依赖牛顿-拉夫森更新格式，因此在连续时间与离散时间系统中均具有比策略迭代更快的二次收敛速率。"
+        },
+        {
+          "key": "D",
+          "text": "广义策略迭代与混合迭代方法被提出的主要目的是替代动态规划框架，使控制器完全脱离值函数更新过程。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "在引言第 I 节第 1 页中，作者指出自适应动态规划包含策略迭代 PI 与值迭代 VI 两类方法。策略迭代依赖策略评估与策略改进两个步骤循环重复直至收敛；值迭代则是从任意初始半正定值函数出发持续更新值函数，因此选项 A 与选项 C 将两者的机制和收敛速率混淆。广义策略迭代与混合迭代是为了提升现有自适应动态规划方法的学习效率，并非脱离值函数更新，故选项 D 错误。论文明确指出，基于策略迭代的算法之所以优于其他自适应动态规划方法，核心原因在于其以牛顿-拉夫森方法为基础，拥有二次收敛速率，因此正确答案为 B。",
+      "keyTakeaway": "策略迭代通过交替执行策略评估与策略改进实现牛顿-拉夫森型二次收敛，而值迭代从任意半正定初始值函数起步更新值函数。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "The implementation of PI is done upon two steps, i.e., policy evaluation and policy improvement, and these steps are iteratively repeated until the convergence is achieved. On the other hand, the VI method relies on updating the value function using an arbitrary initial positive semidefinite value function; see [12], [13], [14], and [15] and references therein. Moreover, generalized PI [16], [17] and hybrid iteration [18], [19], [20] techniques have been presented to improve the learning efficiency of existing ADP methods. However, PI-based algorithms are superior to other ADP methods due to their quadratic convergence rate, since they are based on Newton-Raphson method.",
+        "highlightAnchors": [
+          "policy evaluation and policy improvement",
+          "arbitrary initial positive semidefinite value function",
+          "due to their quadratic convergence rate"
+        ],
+        "highlightKeywords": [
+          "policy evaluation and policy improvement",
+          "arbitrary initial positive semidefinite value function",
+          "quadratic convergence rate, since they are based on Newton-Raphson method"
+        ],
+        "image": "evidence/P27/P27-Q01.webp",
+        "fullPageImage": "pages/P27/p01.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P27-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 I 节与表 I，系统回答以下三个问题：第一，现有鲁棒自适应动态规划 RADP、HJI 方法以及传统鲁棒动态规划方法分别存在哪些核心局限？第二，论文如何区分强化学习与动态规划领域中的两类“鲁棒性”概念？第三，完整列出论文总结的六项主要贡献，并给出表 I 中四种方法在四个维度上的对比结论。",
+      "answer": "1. 现有方法局限：传统 RADP 与 HJI 方法在学习阶段要求精确测量动态不确定性，且未考虑由不完美数据与近似计算引发的学习计算误差；传统鲁棒动态规划与既有鲁棒策略迭代虽考虑小幅加性或乘性扰动，但通常忽略非线性动态不确定性。\n2. 两类鲁棒性区分：一类是学习算法自身对学习过程误差、数值计算误差及数据污染的鲁棒性；另一类是所设计闭环控制器对物理外部扰动与动态不确定性的鲁棒性。同时论文将学习迭代过程视为动态系统，从而引入控制理论工具分析算法收敛。\n3. 六项主要贡献涵盖部分线性互联系统鲁棒 PI 框架、同步考虑动态不确定性与 PI 迭代计算误差、未知有界外部扰动建模、扰动上界邻域逼近条件、基于 IOS 与 SUO 及小增益定理的邻域收敛条件、以及无模型仅依赖部分状态与输入数据的实现方式。\n4. 表 I 对比结论：该论文方法在动态不确定性、计算误差、外部扰动、非线性四项上全部满足；RADP 仅支持动态不确定性与非线性；传统鲁棒 PI 仅支持计算误差；HJI 支持动态不确定性、外部扰动与非线性但未处理计算误差。",
+      "explanation": "第一步，分析现有文献的核心局限。\n在物理工程中，数学模型往往经过简化，真实系统与简化模型之间的偏差构成动态不确定性，使非线性反馈控制变得困难。传统鲁棒自适应动态规划 RADP 将 ADP、输入到状态稳定性 ISS 与非线性小增益技术结合以应对动态不确定性，而基于哈密顿-雅可比-艾萨克斯方程 HJI 的离策略强化学习方法则用于求解不确定互联系统的分散最优控制。然而这两类方法存在两个共同短板：一是学习阶段必须精确测量动态不确定性，限制了工程实用性；二是未计入使用不完美数据与数值近似所产生的学习计算误差。另一方面，传统鲁棒动态规划与鲁棒策略迭代研究主要关注小幅加性外部未知扰动、加性输入不确定性或乘性加性噪声，但通常不处理由互联子系统产生的动态不确定性。\n\n第二步，区分文献中两类鲁棒性概念。\n第 2 页明确指出，研究 DP、ADP 与 RL 算法对学习过程所引入误差的鲁棒性，与利用学习方法设计一个对外部扰动和动态不确定性具备鲁棒性的控制器，是两个不同的研究层面。同时，近年来的重要趋势是将学习迭代过程直接视为动态系统，从而运用控制理论中的稳定性与鲁棒性工具刻画强化学习算法的渐近行为。该论文将两类鲁棒性整合在同一框架中。\n\n第三步，完整梳理第 I-A 节给出的六项主要贡献。\n1. 针对一类连续时间部分线性互联系统，提出一种基于鲁棒策略迭代的新型数据驱动 ADP 方法。\n2. 与传统 RADP 不同，该方法同时考虑并分析动态不确定性以及策略迭代过程引入的计算误差。\n3. 假设互联系统同时受到外部、未知且有界的扰动影响。\n4. 推导出不确定性与扰动上界的条件，使得当外部扰动足够小时，所学控制策略足够接近真实最优策略。\n5. 借助输入到输出稳定性 IOS、强无界可观性 SUO 与小增益定理给出充分条件，保证只要初始镇定策略位于最优策略的某一邻域内且未知扰动有界，算法便收敛至最优策略的一个小邻域。\n6. 整个实现无需已知系统动力学或扰动信息，仅使用由部分状态与控制输入组成的不完美数据即可获得近似最优控制策略。\n\n第四步，给出表 I 四种方法的四维完整对比。\n在动态不确定性维度：该论文方法为是，RADP 为是，鲁棒 PI 为否，HJI 为是。\n在计算误差维度：该论文方法为是，RADP 为否，鲁棒 PI 为是，HJI 为否。\n在外部扰动维度：该论文方法为是，RADP 为否，鲁棒 PI 为否，HJI 为是。\n在非线性维度：该论文方法为是，RADP 为是，鲁棒 PI 为否，HJI 为是。\n可见，该论文方法是表 I 中唯一同时覆盖动态不确定性、计算误差、外部扰动与非线性四个维度的方案。",
+      "keyTakeaway": "该论文的核心创新在于打通了传统 RADP/HJI 处理非线性动态不确定性与传统鲁棒 PI 处理学习计算误差之间的断层，同步覆盖表 I 全部四个维度。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I-A · Main Contributions",
+        "verbatimQuote": "The contributions of this work are summarized in six folds: 1) A novel data-driven ADP method based on robust PI is proposed for a class of continuous-time, partially linear, interconnected systems. 2) The proposed data-driven method is different from the traditional RADP in the sense that both dynamic uncer- tainties and computational errors induced by the iterative method of PI are considered and investigated. 3) It is assumed that the interconnected system is under the influence of external, unknown and bounded disturbances.",
+        "highlightAnchors": [
+          "The contributions of this work are summarized",
+          "computational errors induced by the iterative method",
+          "influence of external, unknown and bounded disturbances"
+        ],
+        "highlightKeywords": [
+          "continuous-time, partially linear, interconnected systems",
+          "both dynamic uncer- tainties and computational errors",
+          "external, unknown and bounded disturbances"
+        ],
+        "image": "evidence/P27/P27-Q02.webp",
+        "fullPageImage": "pages/P27/p02.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P27-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "针对连续时间部分线性互联系统 $\\dot{x} = Ax + B(u + \\Delta_0(z, y) + \\Delta)$ 与 $\\dot{z} = g(z, y),\\; y = Cx$，下列关于模型结构与假设 1、假设 2 的表述，哪一项完全符合第 II 节的设定？",
+      "options": [
+        {
+          "key": "A",
+          "text": "动态不确定性 $\\Delta_0(z, y)$ 与外部扰动 $\\Delta$ 在整个学习阶段均必须精确可测，且系统矩阵 $A, B, C$ 全部未知。"
+        },
+        {
+          "key": "B",
+          "text": "动态不确定性 $\\Delta_0(z, y)$ 在任何时刻均不可测，而外部扰动 $\\Delta$ 在学习阶段可测且满足 $\\|\\Delta(t)\\| \\le h$。"
+        },
+        {
+          "key": "C",
+          "text": "动态不确定性 $\\Delta_0(z, y)$ 仅在学习阶段可测，外部扰动 $\\Delta$ 在任意时刻均不可测且满足 $\\|\\Delta(t)\\| \\le h$；矩阵对 $(A, B)$ 可控且 $(C, A)$ 可观。"
+        },
+        {
+          "key": "D",
+          "text": "非线性映射 $\\Delta_0(\\cdot,\\cdot)$ 与 $g(\\cdot,\\cdot)$ 需满足全局利普希茨条件，且仅要求 $(A, B)$ 可镇定，不要求 $(C, A)$ 可观。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "逐项核对第 II 节第 3 页的系统定义与假设 1、假设 2。在系统方程 1 与方程 2 中，$A \\in \\mathbb{R}^{n \\times n}$ 与 $B \\in \\mathbb{R}^{n \\times m}$ 未知，而输出矩阵 $C \\in \\mathbb{R}^{p \\times n}$ 映射得到 $y = Cx$；未知函数 $\\Delta_0(\\cdot,\\cdot): \\mathbb{R}^q \\times \\mathbb{R}^p \\to \\mathbb{R}^m$ 与 $g(\\cdot,\\cdot): \\mathbb{R}^q \\times \\mathbb{R}^p \\to \\mathbb{R}^q$ 满足局部利普希茨条件以及平衡点条件 $g(0, 0) = 0$ 与 $\\Delta_0(0, 0) = 0$，并非全局利普希茨条件，因此选项 D 错误。假设 1 明确规定：动态不确定性 $\\Delta_0(z, y)$ 仅在学习阶段可测，而外部扰动 $\\Delta$ 在任何时刻都不可测且满足 $\\|\\Delta(t)\\| \\le h$，由此直接排除选项 A 与选项 B。假设 2 明确要求矩阵对 $(A, B)$ 可控且矩阵对 $(C, A)$ 可观。因此选项 C 完全准确。",
+      "keyTakeaway": "假设 1 严格区分了学习期可测的互联动态不确定性 $\\Delta_0(z,y)$ 与全程不可测的有界外部扰动 $\\Delta$，假设 2 规定 $(A,B)$ 可控且 $(C,A)$ 可观。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Assumptions 1–2",
+        "verbatimQuote": "The main goal is to develop a robust data-driven PI algo- rithm to learn a robust optimal control policy for the system described by (1)-(2). By means of input-to-output-stability (IOS), strong unboundedness observability (SUO) property and small-gain theorem, we show that the solution of the interconnected system in closed-loop with the learned control policy is uniformly ultimately bounded (UUB). Throughout this paper, the following assumptions are considered. Assumption 1: The dynamic uncertainty 10(z, y) is only measurable during the learning phase, while the external disturbance 1 is unmeasurable anytime and ∥1(t)∥≤h. Assumption 2: The pairs (A, B) and (C, A) are control- lable and observable, respectively.",
+        "highlightAnchors": [
+          "Throughout this paper, the following assumptions are considered",
+          "only measurable during the learning phase, while the external",
+          "The pairs (A, B) and (C, A)"
+        ],
+        "highlightKeywords": [
+          "only measurable during the learning phase",
+          "unmeasurable anytime",
+          "uniformly ultimately bounded (UUB)"
+        ],
+        "image": "evidence/P27/P27-Q03.webp",
+        "fullPageImage": "pages/P27/p03.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P27-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于第 II 节中针对 $z$ 子系统 $\\dot{z} = g(z, y)$ 提出的假设 3 与假设 4，下列数学表述与稳定性含义的对应关系哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "假设 3 给出 $|\\Delta_0(t)| \\le \\beta_\\Delta(|z(0)|, t) + \\gamma_\\Delta(\\|y\\|)$，刻画以 $y$ 为输入、$\\Delta_0$ 为输出的输入到输出稳定性 IOS；假设 4 给出 $|z(t)| \\le \\beta^0(|z(0)|, t) + \\gamma^0(\\|[y_t^{\\mathrm{T}}, z_t^{\\mathrm{T}}]^{\\mathrm{T}}\\|)$，刻画强无界可观性 SUO。"
+        },
+        {
+          "key": "B",
+          "text": "假设 3 要求 $\\beta_\\Delta$ 与 $\\gamma_\\Delta$ 均为 $\\mathcal{K}$ 类函数，用于保证 $z$ 子系统在无输入时具有全局指数稳定性。"
+        },
+        {
+          "key": "C",
+          "text": "假设 4 中的 $y_t$ 与 $z_t$ 分别表示 $y$ 与 $z$ 在无穷区间 $[t, \\infty)$ 上的尾部截断函数，用于直接替代小增益条件。"
+        },
+        {
+          "key": "D",
+          "text": "假设 3 刻画 $x$ 子系统的输入到状态稳定性 ISS，而假设 4 刻画闭环系统相对于外部扰动 $\\Delta$ 的一致最终有界性 UUB。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "核对第 3 页方程 3 与方程 4 以及第 4 页定理 1 证明中的说明。假设 3 要求存在 $\\mathcal{KL}$ 类函数 $\\beta_\\Delta$ 与 $\\mathcal{K}$ 类函数 $\\gamma_\\Delta$，使得对任意初值 $z(0)$ 与局部实质有界可测信号 $y(\\cdot)$，在右极大存在区间内均有 $|\\Delta_0(t)| \\le \\beta_\\Delta(|z(0)|, t) + \\gamma_\\Delta(\\|y\\|)$，这正是 $z$ 子系统以 $y$ 为输入、$\\Delta_0$ 为输出的输入到输出稳定性 IOS；选项 B 误称 $\\beta_\\Delta$ 为 $\\mathcal{K}$ 类函数且推出指数稳定，故错。假设 4 要求存在 $\\mathcal{KL}$ 类函数 $\\beta^0$ 与 $\\mathcal{K}$ 类函数 $\\gamma^0$，使得对任意定义在 $[0, T)$ 上的可测 $y(\\cdot)$ 及右极大存在区间 $[0, T')$，均有 $|z(t)| \\le \\beta^0(|z(0)|, t) + \\gamma^0(\\|[y_t^{\\mathrm{T}}, z_t^{\\mathrm{T}}]^{\\mathrm{T}}\\|)$，其中 $y_t$ 与 $z_t$ 是 $y$ 与 $z$ 在有限时间区间 $[0, t]$ 上的截断函数，而不是 $[t, \\infty)$ 上的尾部截断，由此排除选项 C。第 4 页明确指出假设 3 与假设 4 共同赋予 $z$ 子系统以 $y$ 为输入、$\\Delta_0$ 为输出的 SUO 与 IOS 性质，不是描述 $x$ 子系统，故选项 D 错误。正确答案为 A。",
+      "keyTakeaway": "假设 3 通过 $\\beta_\\Delta \\in \\mathcal{KL}$ 与 $\\gamma_\\Delta \\in \\mathcal{K}$ 刻画 $z$ 子系统的 IOS 增益，假设 4 通过区间 $[0, t]$ 截断信号赋予 $z$ 子系统 SUO 性质，两者为应用非线性小增益定理的前提。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Assumptions 3–4",
+        "verbatimQuote": "Assumption 3: There exist a class KL function β1, and a class K function γ1, such that for any initial state z(0), any measurable locally essentially bounded y(·) on [0, ∞) and any time t in the right maximal interval of definition of the corresponding solution of (2), we have |10(t)| ≤β1(|z(0)|, t) + γ1(∥y∥). (3) Assumption 4: There exist a class KL function β0, and a class K function γ 0, such that for any measurable y(·) defined on [0, T ) with (0 < T ≤∞), the solution z(t) of (2) right maximally defined on [0, T ′) (0 < T ′ ≤T ) satisfies",
+        "highlightAnchors": [
+          "measurable locally essentially bounded",
+          "right maximal interval of definition of the corresponding",
+          "truncated functions of y and z over"
+        ],
+        "highlightKeywords": [
+          "measurable locally essentially bounded",
+          "right maximal interval of definition",
+          "solution z(t) of (2) right maximally defined"
+        ],
+        "image": "evidence/P27/P27-Q04.webp",
+        "fullPageImage": "pages/P27/p03.webp",
+        "highlightLines": 22
+      }
+    },
+    {
+      "id": "P27-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "完整写出第 II 节中的连续时间部分线性互联系统模型、全部四个核心假设、无扰下标称线性二次型最优控制问题与代数黎卡提方程，并写出 Kleinman 模型驱动策略迭代即引理 1 的迭代公式与三条性质，同时说明为何直接套用引理 1 会在实际物理系统中导致有偏控制策略。",
+      "answer": "1. 系统模型：$\\dot{x} = Ax + B(u + \\Delta_0(z, y) + \\Delta)$，$\\dot{z} = g(z, y)$，$y = Cx$，其中 $A, B, g, \\Delta_0$ 未知，$\\Delta_z \\triangleq \\Delta + \\Delta_0(z, y)$，$g(0,0)=0$，$\\Delta_0(0,0)=0$ 且局部利普希茨。\n2. 四项假设：假设 1 规定 $\\Delta_0$ 仅在学习期可测、$\\Delta$ 全程不可测且 $\\|\\Delta(t)\\| \\le h$；假设 2 规定 $(A,B)$ 可控、$(C,A)$ 可观；假设 3 给出 $z$ 子系统的 IOS 界 $|\\Delta_0(t)| \\le \\beta_\\Delta(|z(0)|,t) + \\gamma_\\Delta(\\|y\\|)$；假设 4 给出 $z$ 子系统的 SUO 界 $|z(t)| \\le \\beta^0(|z(0)|,t) + \\gamma^0(\\|[y_t^{\\mathrm{T}}, z_t^{\\mathrm{T}}]^{\\mathrm{T}}\\|)$。\n3. 标称 LQR 与 ARE：在 $\\Delta_z \\equiv 0$ 下最小化 $J(x_0, u) = \\int_0^\\infty (x^{\\mathrm{T}} Q x + u^{\\mathrm{T}} R u)\\,\\mathrm{d}t$，$Q \\succeq 0, R \\succ 0$，$(A,\\sqrt{Q})$ 可观；最优策略为 $u^\\star = -K^\\star x$，$K^\\star = R^{-1} B^{\\mathrm{T}} P^\\star$，其中 $P^\\star = (P^\\star)^{\\mathrm{T}} \\succ 0$ 满足 $A^{\\mathrm{T}} P^\\star + P^\\star A + Q - P^\\star B R^{-1} B^{\\mathrm{T}} P^\\star = 0$。\n4. 引理 1 迭代公式与性质：从镇定增益 $K_0$ 出发，交替求解李雅普诺夫方程 $(A - B K_k)^{\\mathrm{T}} P_k + P_k (A - B K_k) + Q + K_k^{\\mathrm{T}} R K_k = 0$ 与更新 $K_k = R^{-1} B^{\\mathrm{T}} P_{k-1}$，满足 $A - BK_k$ 赫尔维茨、$P^\\star \\preceq P_{k+1} \\preceq P_k$ 以及 $(K_k, P_k) \\to (K^\\star, P^\\star)$。\n5. 偏差成因：引理 1 强依赖精确系统矩阵 $(A, B)$；实际系统经过线性化或仅掌握部分动态时，矩阵误差、迭代学习估计误差以及策略迭代提前终止均会导致学习后策略偏离真实最优解。",
+      "explanation": "第一步，建立连续时间部分线性互联系统模型。\n由第 2 页方程 1 与第 3 页方程 2，系统写为\n$$\\dot{x} = Ax + B\\big(u + \\Delta_0(z, y) + \\Delta\\big), \\qquad \\dot{z} = g(z, y), \\qquad y = Cx$$\n其中状态向量 $x \\in \\mathbb{R}^n$ 具有初值 $x_0 \\triangleq x(0)$，控制输入 $u \\in \\mathbb{R}^m$，系统输出 $y \\in \\mathbb{R}^p$，实矩阵 $A \\in \\mathbb{R}^{n \\times n}$ 与 $B \\in \\mathbb{R}^{n \\times m}$ 未知，$C \\in \\mathbb{R}^{p \\times n}$ 为输出矩阵。合并扰动定义为 $\\Delta_z \\triangleq \\Delta + \\Delta_0(z, y)$，未知函数 $\\Delta_0: \\mathbb{R}^q \\times \\mathbb{R}^p \\to \\mathbb{R}^m$ 与 $g: \\mathbb{R}^q \\times \\mathbb{R}^p \\to \\mathbb{R}^q$ 满足局部利普希茨条件且 $g(0, 0) = 0$、$\\Delta_0(0, 0) = 0$。\n\n第二步，列出全部四项核心假设。\n假设 1：动态不确定性 $\\Delta_0(z, y)$ 仅在学习阶段可测量，外部扰动 $\\Delta$ 在任意时刻均不可测量且满足 $\\|\\Delta(t)\\| \\le h$。\n假设 2：矩阵对 $(A, B)$ 可控，矩阵对 $(C, A)$ 可观。\n假设 3：存在 $\\mathcal{KL}$ 类函数 $\\beta_\\Delta$ 与 $\\mathcal{K}$ 类函数 $\\gamma_\\Delta$，使得对任意初值 $z(0)$、任意 $[0, \\infty)$ 上可测且局部实质有界的 $y(\\cdot)$ 以及相应解右极大存在区间内的任意时间 $t$，满足\n$$|\\Delta_0(t)| \\le \\beta_\\Delta(|z(0)|, t) + \\gamma_\\Delta(\\|y\\|).$$\n假设 4：存在 $\\mathcal{KL}$ 类函数 $\\beta^0$ 与 $\\mathcal{K}$ 类函数 $\\gamma^0$，使得对任意定义于 $[0, T)$ 且 $0 < T \\le \\infty$ 的可测信号 $y(\\cdot)$，方程 2 在右极大存在区间 $[0, T')$ 且 $0 < T' \\le T$ 上的解 $z(t)$ 满足\n$$|z(t)| \\le \\beta^0(|z(0)|, t) + \\gamma^0\\!\\left(\\left\\|\\begin{bmatrix} y_t \\\\ z_t \\end{bmatrix}\\right\\|\\right), \\quad \\forall t \\in [0, T'),$$\n其中 $y_t$ 与 $z_t$ 分别为 $y$ 与 $z$ 在 $[0, t]$ 上的截断函数。\n\n第三步，阐述标称最优控制问题与代数黎卡提方程。\n当无动态不确定性与外部扰动即 $\\Delta_z \\equiv 0$ 时，标称代价函数定义为\n$$J(x_0, u) = \\int_0^\\infty \\left(x^{\\mathrm{T}} Q x + u^{\\mathrm{T}} R u\\right)\\mathrm{d}t,$$\n其中权重矩阵满足 $Q \\succeq 0$、$R \\succ 0$ 且 $(A, \\sqrt{Q})$ 可观。最优状态反馈律为 $u^\\star = -K^\\star x$，最优增益矩阵 $K^\\star = R^{-1} B^{\\mathrm{T}} P^\\star$，对称正定矩阵 $P^\\star = (P^\\star)^{\\mathrm{T}} \\succ 0$ 是非线性代数黎卡提方程的唯一正定解：\n$$A^{\\mathrm{T}} P^\\star + P^\\star A + Q - P^\\star B R^{-1} B^{\\mathrm{T}} P^\\star = 0.$$\n\n第四步，给出引理 1 即 Kleinman 策略迭代方法及其局限。\n取任意使 $A - B K_0$ 为赫尔维茨矩阵的初始镇定增益 $K_0 \\in \\mathbb{R}^{m \\times n}$，对每个 $k \\in \\mathbb{Z}_+$ 求解线性李雅普诺夫方程\n$$(A - B K_k)^{\\mathrm{T}} P_k + P_k (A - B K_k) + Q + K_k^{\\mathrm{T}} R K_k = 0,$$\n并对 $k = 1, 2, \\dots$ 递推更新增益 $K_k = R^{-1} B^{\\mathrm{T}} P_{k-1}$。引理 1 保证对任意 $k \\in \\mathbb{Z}_+$ 同时成立三条性质：第一，$A - B K_k$ 为赫尔维茨矩阵；第二，$P^\\star \\preceq P_{k+1} \\preceq P_k$ 单调非增且有下界；第三，$\\lim_{k \\to \\infty} K_k = K^\\star$ 且 $\\lim_{k \\to \\infty} P_k = P^\\star$。\n然而，引理 1 的实施严格要求精确获知系统矩阵 $(A, B)$。在真实物理对象中，动力学模型往往经过线性化或仅具部分知识，不准确的矩阵参数、迭代学习过程中的估计误差以及策略迭代的提前终止叠加在一起，必然导致学习得到的控制策略产生系统性偏差。这正是第 III 节转向无模型数据驱动鲁棒策略迭代并在计算误差、动态不确定性与外部扰动并存条件下研究邻域收敛性的直接动因。",
+      "keyTakeaway": "模型驱动的 Kleinman 迭代将非线性 ARE 转化为线性李雅普诺夫方程序列，但精确矩阵缺失、动态不确定性、测量噪声与提前终止都会破坏其无偏收敛性。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Lemma 1 Limitations",
+        "verbatimQuote": "Based on Lemma 1, given an initial stabilizing control gain matrix K0, and by repeating (8)-(9), the pair (Kk, Pk) will converge to (K ⋆, P⋆) as k →∞. It is notable that the method in Lemma 1 requires the exact knowledge of the system matrices (A, B). If the real physical systems’ models are linearized, or approximated by the partial knowledge of system’s dynamics, the inaccurate system matri- ces and the estimation errors induced by the iterative learning process and early termination of the PI method, will result in biased control policies after learning.",
+        "highlightAnchors": [
+          "given an initial stabilizing control gain matrix",
+          "requires the exact knowledge of the system matrices",
+          "result in biased control policies after learning"
+        ],
+        "highlightKeywords": [
+          "requires the exact knowledge of the system matrices",
+          "estimation errors induced by the iterative learning process",
+          "biased control policies after learning"
+        ],
+        "image": "evidence/P27/P27-Q05.webp",
+        "fullPageImage": "pages/P27/p03.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P27-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在第 III 节数据驱动回归方程 26 至 28 以及注 2 的持续激励设计中，数据矩阵拼接 $[\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}]$ 必须满足的满秩条件方程 31 为何值？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\operatorname{rank}([\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}]) = n^2 + nm$"
+        },
+        {
+          "key": "B",
+          "text": "$\\operatorname{rank}([\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}]) = \\frac{n(n+1)}{2} + nm$"
+        },
+        {
+          "key": "C",
+          "text": "$\\operatorname{rank}([\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}]) = n(n+1) + 2nm$"
+        },
+        {
+          "key": "D",
+          "text": "$\\operatorname{rank}([\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}]) = \\frac{n(n+1)}{2} + 2nm$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "核对第 5 页方程 26 至 28 与注 2 方程 31。在克罗内克积数据矩阵中，$x \\in \\mathbb{R}^n$，$u \\in \\mathbb{R}^m$，动态不确定性 $\\Delta_0 \\in \\mathbb{R}^m$。其中 $x \\otimes x$ 因对称性仅有 $\\frac{n(n+1)}{2}$ 个线性无关分量，对应对称矩阵 $P_k$ 的向量化 $\\operatorname{vecs}(P_k)$ 的维数；$x \\otimes u$ 含有 $nm$ 个分量，$x \\otimes \\Delta_0$ 同样含有 $nm$ 个分量。因此，为在数据采集阶段满足持续激励并保证回归矩阵 $\\Theta(\\hat{K}_k)$ 列满秩，注 2 明确要求向控制输入加入探索噪声以满足方程 31：$\\operatorname{rank}([\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}]) = \\frac{n(n+1)}{2} + 2nm$。选项 B 漏掉了互联不确定性数据块 $\\mathcal{I}_{x\\Delta_0}$ 所贡献的 $nm$ 维，选项 A 与选项 C 的对称矩阵自由度计算错误。因此正确答案为 D。",
+      "keyTakeaway": "因 $P_k$ 对称自由度为 $\\frac{n(n+1)}{2}$，且输入 $u$ 与不确定性 $\\Delta_0$ 同属 $\\mathbb{R}^m$ 各自贡献 $nm$ 列，持续激励满秩条件为 $\\frac{n(n+1)}{2} + 2nm$。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III · Remark 2 & Eq. (31)",
+        "verbatimQuote": "With that, we are now ready to present the data-driven robust PI algorithm, given in Algorithm 1, with its proof of convergence presented in Theorem 2. Remark 2: To satisfy the persistent excitation, exploration noise is added to the control input during the data collection phase in order to satisfy the following rank condition:",
+        "highlightAnchors": [
+          "present the data-driven robust PI algorithm",
+          "To satisfy the persistent excitation, exploration noise",
+          "in order to satisfy the following rank condition"
+        ],
+        "highlightKeywords": [
+          "persistent excitation",
+          "exploration noise is added to the control input",
+          "following rank condition"
+        ],
+        "image": "evidence/P27/P27-Q06.webp",
+        "fullPageImage": "pages/P27/p05.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P27-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于算法 1 即数据驱动鲁棒策略迭代的执行流程、矩阵更新公式与终止准则，下列说法哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "算法 1 可以从任意非镇定控制增益 $\\hat{K}_0$ 启动，且选取参数 $\\gamma_x \\in (0, 1)$ 满足 $Q \\succ \\gamma_x I_n$。"
+        },
+        {
+          "key": "B",
+          "text": "算法 1 从初始镇定策略 $\\hat{K}_0$ 出发，取 $\\gamma_x > 1$ 使 $Q \\succ \\gamma_x I_n$，在线采集数据满足满秩条件 31 后迭代求解 $\\hat{\\mathcal{Y}}_k$、构造 $\\hat{G}_k$ 并更新 $\\hat{K}_{k+1}$，直至 $k \\ge N$ 或 $|\\bar{P}_k - \\bar{P}_{k-1}| \\le \\hat{\\varepsilon}$。"
+        },
+        {
+          "key": "C",
+          "text": "在每次迭代循环中，算法 1 均需重新向实际物理系统施加探索噪声并重新采集时间窗口 $[t_0, t_s]$ 上的数据以重建矩阵 $\\Theta(\\hat{K}_k)$。"
+        },
+        {
+          "key": "D",
+          "text": "由于外部扰动在最小二乘求解中被精确抵消，算法 1 中的估计矩阵 $\\hat{G}_k$ 与理论矩阵 $G(\\hat{P}_k)$ 在每次迭代中始终严格相等。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "逐条核对第 5 页算法 1 的第 1 步至第 10 步以及第 6 页关于 $G(\\hat{P}_k)$ 与 $\\hat{G}_k$ 的说明。第 1 步要求选取初始镇定策略 $\\hat{K}_0 \\in \\mathbb{R}^{m \\times n}$ 与小常数 $\\hat{\\varepsilon} > 0$，第 2 步设置最大迭代次数 $N \\in \\mathbb{Z}_+$ 并选取 $\\gamma_x > 1$ 使 $Q \\succ \\gamma_x I_n$，由此排除选项 A。第 3 步在时段 $[t_0, t_s]$ 施加含探索噪声 $e$ 的实质有界控制输入采集数据直至满足秩条件 31，随后进入 repeat-until 循环，在循环内复用所采集的数据矩阵计算 $\\hat{\\mathcal{Y}}_k$ 与 $\\hat{G}_k$，按 $\\hat{K}_{k+1} = [\\hat{G}_k]_{uu}^{-1} [\\hat{G}_k]_{xu}$ 即利用 $\\hat{G}_k$ 的相应子块更新增益，直到满足 $k \\ge N$ 或 $|\\bar{P}_k - \\bar{P}_{k-1}| \\le \\hat{\\varepsilon}$ 时停止；无需在每次策略改进循环中重新向物理系统注入探索噪声采集轨迹，故选项 C 错误。第 6 页明确指出，由于学习计算误差与物理系统结构不确定性引发的噪声测量，一般情形下 $G(\\hat{P}_k)$ 与 $\\hat{G}_k$ 并不相等，故选项 D 错误。正确答案为 B。",
+      "keyTakeaway": "算法 1 属于离策略数据驱动框架：一次满足秩条件 31 的数据采集即可支撑多轮迭代，并在迭代步数到达 $N$ 或连续值矩阵估计差满足 $|\\bar{P}_k - \\bar{P}_{k-1}| \\le \\hat{\\varepsilon}$ 时终止。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III · Algorithm 1",
+        "verbatimQuote": "1: Choose a stabilizing policy ˆK 0 ∈Rm×n and a small constant ˆε > 0. k ←0. 2: Set the maximum number of iterations as N ∈Z+, and choose γx > 1 such that Q ≻γx In. 3: Apply an essentially bounded input u = −ˆK k + e, where e is the exploration noise, over [t0, ts] and collect the data from the dynamic system (1)-(2) until (31) is satisfied. 4: Compute 2( ˆK k) from (27). 5: repeat 6: Compute ˆYk and ˆGk from (28) and (30), respectively.",
+        "highlightAnchors": [
+          "Choose a stabilizing policy",
+          "where e is the exploration noise",
+          "Use the approximated control gain matrix"
+        ],
+        "highlightKeywords": [
+          "Choose a stabilizing policy",
+          "exploration noise",
+          "collect the data from the dynamic system"
+        ],
+        "image": "evidence/P27/P27-Q07.webp",
+        "fullPageImage": "pages/P27/p05.webp",
+        "highlightLines": 24
+      }
+    },
+    {
+      "id": "P27-Q08",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "从重写后的动力学方程 24 与二次型李雅普诺夫函数 $V_k = x^{\\mathrm{T}} P_k x$ 出发，完整推导克罗内克积微分等式 25、时间区间积分后的线性回归方程 26 至 27，写明数据矩阵 $\\delta_{\\theta\\theta}$、$\\mathcal{I}_{\\theta\\phi}$ 与不可测扰动项 $w$ 的精确定义，并说明如何由方程 26 得到近似最小二乘估计式 28。",
+      "answer": "1. 微分等式 25：令 $A_k = A - BK_k$、$Q_k = Q + K_k^{\\mathrm{T}} R K_k$、$L_k = B^{\\mathrm{T}} P_k$，沿 $\\dot{x} = A_k x + B(u + K_k x) + B(\\Delta_0 + \\Delta)$ 对 $V_k = x^{\\mathrm{T}} P_k x$ 求导并结合李雅普诺夫方程与克罗内克积恒等式，可得 $\\dot{V}_k = -(x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})\\operatorname{vec}(Q_k) + 2(x^{\\mathrm{T}} \\otimes u^{\\mathrm{T}})\\operatorname{vec}(L_k) + 2(x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})(I_n \\otimes K_k^{\\mathrm{T}})\\operatorname{vec}(L_k) + 2(x^{\\mathrm{T}} \\otimes \\Delta_0^{\\mathrm{T}})\\operatorname{vec}(L_k) + 2(x^{\\mathrm{T}} \\otimes \\Delta^{\\mathrm{T}})\\operatorname{vec}(L_k)$。\n2. 积分回归方程 26 至 27：在递增采样序列 $\\{t_l\\}_{l=0}^s$ 上逐段积分可得 $\\Theta(K_k)\\begin{bmatrix}\\operatorname{vecs}(P_k) \\\\ \\operatorname{vec}(L_k)\\end{bmatrix} = -\\mathcal{I}_{xx}\\operatorname{vec}(Q_k) + w$，其中 $\\Theta(K_k) = [\\delta_{xx},\\; -2\\mathcal{I}_{xu} - 2\\mathcal{I}_{xx}(I_n \\otimes K_k^{\\mathrm{T}}) - 2\\mathcal{I}_{x\\Delta_0}]$，不可测扰动项 $w \\triangleq 2\\mathcal{I}_{x\\Delta}\\operatorname{vec}(L_k)$。\n3. 近似求解式 28：因 $w$ 由不可测但有界的外部扰动 $\\Delta$ 生成，在学习期有界却无法获取，故舍去未知项 $w$ 并采用伪逆最小二乘构造近似解 $\\hat{\\mathcal{Y}}_k \\triangleq \\begin{bmatrix}\\operatorname{vecs}(\\bar{P}_k) \\\\ \\operatorname{vec}(\\hat{L}_k)\\end{bmatrix} = \\Theta(\\hat{K}_k)^\\dagger \\Xi(\\hat{K}_k)$，其中 $\\Xi(\\hat{K}_k) = -\\mathcal{I}_{xx}\\operatorname{vec}(Q + \\hat{K}_k^{\\mathrm{T}} R \\hat{K}_k)$。",
+      "explanation": "第一步，重写系统方程并求取 $V_k$ 的时间导数。\n给定任意镇定控制增益矩阵 $K_k$，记 $A_k = A - B K_k$，将原 $x$ 子系统方程 1 恒等改写为方程 24：\n$$\\dot{x} = A_k x + B(u + K_k x) + B(\\Delta_0 + \\Delta).$$\n令 $Q_k = Q + K_k^{\\mathrm{T}} R K_k$，并设对称正定矩阵 $P_k \\succ 0$ 满足李雅普诺夫方程 $A_k^{\\mathrm{T}} P_k + P_k A_k = -Q_k$。取二次型李雅普诺夫函数 $V_k = x^{\\mathrm{T}} P_k x$，沿方程 24 的轨迹对时间求导：\n$$\\begin{aligned}\n\\dot{V}_k &= \\dot{x}^{\\mathrm{T}} P_k x + x^{\\mathrm{T}} P_k \\dot{x} \\\\\n&= x^{\\mathrm{T}}(A_k^{\\mathrm{T}} P_k + P_k A_k)x + 2(u + K_k x)^{\\mathrm{T}} B^{\\mathrm{T}} P_k x + 2\\Delta_0^{\\mathrm{T}} B^{\\mathrm{T}} P_k x + 2\\Delta^{\\mathrm{T}} B^{\\mathrm{T}} P_k x.\n\\end{aligned}$$\n代入 $A_k^{\\mathrm{T}} P_k + P_k A_k = -Q_k$ 并定义 $L_k = B^{\\mathrm{T}} P_k \\in \\mathbb{R}^{m \\times n}$，整理得到\n$$\\dot{V}_k = 2\\left(u^{\\mathrm{T}} L_k x + x^{\\mathrm{T}} K_k^{\\mathrm{T}} L_k x + \\Delta_0^{\\mathrm{T}} L_k x + \\Delta^{\\mathrm{T}} L_k x\\right) - x^{\\mathrm{T}} Q_k x.$$\n\n第二步，利用克罗内克积恒等式推导方程 25。\n利用矩阵向量化恒等式 $a^{\\mathrm{T}} M b = (b^{\\mathrm{T}} \\otimes a^{\\mathrm{T}})\\operatorname{vec}(M)$ 与混合乘积性质 $(I_n \\otimes K_k^{\\mathrm{T}})\\operatorname{vec}(L_k) = \\operatorname{vec}(K_k^{\\mathrm{T}} L_k)$，逐项展开得：\n- $x^{\\mathrm{T}} Q_k x = (x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})\\operatorname{vec}(Q_k)$；\n- $u^{\\mathrm{T}} L_k x = (x^{\\mathrm{T}} \\otimes u^{\\mathrm{T}})\\operatorname{vec}(L_k)$；\n- $x^{\\mathrm{T}} K_k^{\\mathrm{T}} L_k x = (x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})\\operatorname{vec}(K_k^{\\mathrm{T}} L_k) = (x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})(I_n \\otimes K_k^{\\mathrm{T}})\\operatorname{vec}(L_k)$；\n- $\\Delta_0^{\\mathrm{T}} L_k x = (x^{\\mathrm{T}} \\otimes \\Delta_0^{\\mathrm{T}})\\operatorname{vec}(L_k)$；\n- $\\Delta^{\\mathrm{T}} L_k x = (x^{\\mathrm{T}} \\otimes \\Delta^{\\mathrm{T}})\\operatorname{vec}(L_k)$。\n代回 $\\dot{V}_k$ 表达式即得方程 25：\n$$\\begin{aligned}\n\\dot{V}_k &= -(x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})\\operatorname{vec}(Q_k) + 2(x^{\\mathrm{T}} \\otimes u^{\\mathrm{T}})\\operatorname{vec}(L_k) + 2(x^{\\mathrm{T}} \\otimes x^{\\mathrm{T}})(I_n \\otimes K_k^{\\mathrm{T}})\\operatorname{vec}(L_k) \\\\\n&\\quad + 2(x^{\\mathrm{T}} \\otimes \\Delta_0^{\\mathrm{T}})\\operatorname{vec}(L_k) + 2(x^{\\mathrm{T}} \\otimes \\Delta^{\\mathrm{T}})\\operatorname{vec}(L_k).\n\\end{aligned}$$\n\n第三步，分段积分构造数据回归方程 26 与方程 27。\n在时间区间 $[t_0, t_s]$ 上取等步长递增采样序列 $\\{t_l\\}_{l=0}^s$，满足 $t_l = t_{l-1} + \\Delta t$ 且 $\\Delta t > 0$。对任意向量信号 $\\theta$ 与 $\\phi$，定义状态二次差分矩阵与克罗内克积分矩阵：\n$$\\delta_{\\theta\\theta} = \\left[\\operatorname{vecv}(\\theta)\\big|_{t_0}^{t_1},\\; \\operatorname{vecv}(\\theta)\\big|_{t_1}^{t_2},\\; \\dots,\\; \\operatorname{vecv}(\\theta)\\big|_{t_{s-1}}^{t_s}\\right]^{\\mathrm{T}},$$\n$$\\mathcal{I}_{\\theta\\phi} = \\left[\\int_{t_0}^{t_1} (\\theta \\otimes \\phi)\\,\\mathrm{d}\\tau,\\; \\int_{t_1}^{t_2} (\\theta \\otimes \\phi)\\,\\mathrm{d}\\tau,\\; \\dots,\\; \\int_{t_{s-1}}^{t_s} (\\theta \\otimes \\phi)\\,\\mathrm{d}\\tau\\right]^{\\mathrm{T}}.$$\n注意到在每个子区间 $[t_{l-1}, t_l]$ 上，左侧积分 $\\int_{t_{l-1}}^{t_l} \\dot{V}_k\\,\\mathrm{d}\\tau = x^{\\mathrm{T}} P_k x\\big|_{t_{l-1}}^{t_l} = \\operatorname{vecv}(x)^{\\mathrm{T}}\\big|_{t_{l-1}}^{t_l}\\operatorname{vecs}(P_k)$。将 $s$ 个子区间按行堆叠并把所有含 $\\operatorname{vec}(L_k)$ 的可测项移到左侧，即得到方程 26：\n$$\\Theta(K_k) \\begin{bmatrix} \\operatorname{vecs}(P_k) \\\\ \\operatorname{vec}(L_k) \\end{bmatrix} = -\\mathcal{I}_{xx}\\operatorname{vec}(Q_k) + w,$$\n其中数据回归矩阵为方程 27：\n$$\\Theta(K_k) = \\left[\\delta_{xx},\\; -2\\mathcal{I}_{xu} - 2\\mathcal{I}_{xx}(I_n \\otimes K_k^{\\mathrm{T}}) - 2\\mathcal{I}_{x\\Delta_0}\\right],$$\n不可测的扰动向量定义为 $w \\triangleq 2\\mathcal{I}_{x\\Delta}\\operatorname{vec}(L_k)$。式 26 完全消去了未知矩阵 $A$ 与 $B$，仅依赖可测数据 $x, u, \\Delta_0$ 与当前策略增益 $K_k$。\n\n第四步，建立近似最小二乘求解方程 28。\n由假设 1 可知外部扰动与加性噪声 $\\Delta$ 满足 $\\|\\Delta\\|$ 有界，因此在有限学习区间内 $w$ 同样有界；但因 $\\Delta$ 在任意时刻不可测量，$w$ 无法获知。在迭代策略增益 $\\hat{K}_k$ 处，定义右侧已知向量 $\\Xi(\\hat{K}_k) = -\\mathcal{I}_{xx}\\operatorname{vec}(Q + \\hat{K}_k^{\\mathrm{T}} R \\hat{K}_k)$，略去未知项 $w$ 并利用左伪逆 $\\Theta(\\hat{K}_k)^\\dagger = (\\Theta(\\hat{K}_k)^{\\mathrm{T}}\\Theta(\\hat{K}_k))^{-1}\\Theta(\\hat{K}_k)^{\\mathrm{T}}$ 求得方程 26 的近似解即方程 28：\n$$\\hat{\\mathcal{Y}}_k \\triangleq \\begin{bmatrix} \\operatorname{vecs}(\\bar{P}_k) \\\\ \\operatorname{vec}(\\hat{L}_k) \\end{bmatrix} = \\Theta(\\hat{K}_k)^\\dagger \\Xi(\\hat{K}_k).$$\n由于略去了不为 $0$ 的误差项 $w$，求出的 $\\bar{P}_k$ 与 $\\hat{L}_k$ 分别是真实李雅普诺夫解 $\\hat{P}_k$ 与真实矩阵 $\\bar{L}_k = B^{\\mathrm{T}} \\hat{P}_k$ 的含误差估计值。",
+      "keyTakeaway": "通过克罗内克积与分段积分消去未知矩阵 $A, B$ 后，不可测外部扰动被集中表达为有界项 $w = 2\\mathcal{I}_{x\\Delta}\\operatorname{vec}(L_k)$，从而用伪逆回归式 28 实现无模型逼近。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III · Eqs. (26)–(28)",
+        "verbatimQuote": "where the sequence {tl}s l=0 is an increasing sequence with tl = tl−1 + 1t and 1t > 0. Since the unknown disturbance and additive noise applied to the system are represented by 1, and by Assumption 1 we know that ∥1∥is bounded, it is concluded that w is also bounded during the learning phase. However, since w is unmeasurable, we can only approximate the solution to the equation (26) by solving the following equation.",
+        "highlightAnchors": [
+          "Since the unknown disturbance and additive noise applied",
+          "is also bounded during the learning phase",
+          "approximate the solution to the equation"
+        ],
+        "highlightKeywords": [
+          "is also bounded during the learning phase",
+          "since w is unmeasurable",
+          "approximate the solution to the equation (26)"
+        ],
+        "image": "evidence/P27/P27-Q08.webp",
+        "fullPageImage": "pages/P27/p05.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P27-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "综合阐述第 III 节中算法 1 的整体结构与关键设计机制，具体回答以下四个部分：第一，说明权重矩阵缩放性质 $\\tilde{\\alpha} Q \\succ I_n, \\; \\tilde{\\alpha} R \\succ I_m$ 与注 1 的含义；第二，写出矩阵 $G(\\hat{P}_k)$、$\\hat{G}_k$ 及通用分块结构 $\\mathcal{G}(\\cdot)$，并解释一般情形下为何 $G(\\hat{P}_k) \\neq \\hat{G}_k$；第三，完整列出算法 1 的迭代流程并剖析持续激励秩条件 31 的维数来源；第四，结合注 3 与注 4 说明算法 1 相比文献 23、36 以及文献 34、58 至 60 的实质优势。",
+      "answer": "1. 权重放缩与注 1：总能取标量 $\\tilde{\\alpha} > 1$ 使 $\\tilde{\\alpha} Q \\succ I_n$ 且 $\\tilde{\\alpha} R \\succ I_m$，线性二次型最优增益 $K^\\star$ 在同步数乘放缩下保持不变；注 1 指出定理 1 证明仅依赖 $R \\succ 0$ 且未使用 $\\lambda_m(R)$，故 $R \\succ I_m$ 是定理 1 的特例。\n2. 分块矩阵与偏差成因：$G(\\hat{P}_k)$ 与 $\\hat{G}_k$ 分别由 $\\bar{L}_k = B^{\\mathrm{T}} \\hat{P}_k$ 与数据估计量 $\\hat{L}_k$ 构造，右下块均为 $R$，左下块为 $[\\mathcal{G}]_{ux}$ 对应 $\\bar{L}_k$ 或 $\\hat{L}_k$。由于学习计算误差以及物理系统结构不确定性带来的含噪测量，$\\hat{L}_k \\neq \\bar{L}_k$，因而 $G(\\hat{P}_k) \\neq \\hat{G}_k$。\n3. 算法 1 与秩条件：初始化镇定增益 $\\hat{K}_0$、阈值 $\\hat{\\varepsilon}$、最大迭代数 $N$ 及 $\\gamma_x > 1$ 使 $Q \\succ \\gamma_x I_n$，施加含探索噪声的输入采集数据直至 $\\operatorname{rank}([\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}]) = \\frac{n(n+1)}{2} + 2nm$，计算 $\\Theta(\\hat{K}_k)$ 后循环求解 $\\hat{\\mathcal{Y}}_k$、构造 $\\hat{G}_k$ 并更新 $\\hat{K}_{k+1} = [\\hat{G}_k]_{uu}^{-1}[\\hat{G}_k]_{xu}$，直至 $k \\ge N$ 或 $|\\bar{P}_k - \\bar{P}_{k-1}| \\le \\hat{\\varepsilon}$。\n4. 注 3 与注 4 优势：注 3 表明将 $w$ 视作有界未知外部扰动与加性噪声后，近似解 28 仍能将策略引导至最优策略邻域；注 4 指出算法 1 相较文献 23、36 可处理含非线性动态不确定性的互联系统，相较文献 34、58 至 60 计入了学习计算误差与受污染数据，工程适用面更广。",
+      "explanation": "第一步，解析权重矩阵放缩不变性与注 1。\n在第 4 页定理 1 证明之后，作者指出在不失一般性的前提下可假定 $Q \\succ I_n$ 且 $R \\succ I_m$。原因在于对任意正定权重矩阵 $Q \\succ 0$ 与 $R \\succ 0$，总能找到足够大的常数 $\\tilde{\\alpha} > 1$ 使得 $\\tilde{\\alpha} Q \\succ I_n$ 且 $\\tilde{\\alpha} R \\succ I_m$；将代数黎卡提方程 7 两端同乘 $\\tilde{\\alpha}$ 后，新解为 $\\tilde{P}^\\star = \\tilde{\\alpha} P^\\star$，从而最优增益满足\n$$\\tilde{K}^\\star = (\\tilde{\\alpha} R)^{-1} B^{\\mathrm{T}} (\\tilde{\\alpha} P^\\star) = R^{-1} B^{\\mathrm{T}} P^\\star = K^\\star,$$\n最优控制策略完全不变。注 1 进一步强调，定理 1 的证明过程只依赖条件 $R \\succ 0$，完全不需要出现 $\\lambda_m(R)$，因此条件 $R \\succ I_m$ 自然包含在定理 1 的一般结论之内。\n\n第二步，分析分块矩阵 $G(\\hat{P}_k)$、$\\hat{G}_k$ 与一般差异原因。\n记噪声为 $0$ 时对应策略 $\\hat{K}_k$ 的精确李雅普诺夫解为 $\\hat{P}_k$，并定义 $\\bar{L}_k = B^{\\mathrm{T}} \\hat{P}_k$，同时从方程 28 取出数据估计量 $\\hat{L}_k$。论文在第 5 页方程 29 与方程 30 中构造对称分块形式，通用分块记为\n$$\\mathcal{G}(\\cdot) \\triangleq \\begin{bmatrix} [\\mathcal{G}(\\cdot)]_{xx} & [\\mathcal{G}(\\cdot)]_{ux}^{\\mathrm{T}} \\\\ [\\mathcal{G}(\\cdot)]_{ux} & [\\mathcal{G}(\\cdot)]_{uu} \\end{bmatrix},$$\n对应精确矩阵与估计矩阵分别为\n$$G(\\hat{P}_k) = \\begin{bmatrix} \\hat{K}_k^{\\mathrm{T}} \\bar{L}_k + \\bar{L}_k^{\\mathrm{T}} \\hat{K}_k - \\hat{K}_k^{\\mathrm{T}} R \\hat{K}_k & \\bar{L}_k^{\\mathrm{T}} \\\\ \\bar{L}_k & R \\end{bmatrix}, \\qquad \\hat{G}_k = \\begin{bmatrix} \\hat{K}_k^{\\mathrm{T}} \\hat{L}_k + \\hat{L}_k^{\\mathrm{T}} \\hat{K}_k - \\hat{K}_k^{\\mathrm{T}} R \\hat{K}_k & \\hat{L}_k^{\\mathrm{T}} \\\\ \\hat{L}_k & R \\end{bmatrix},$$\n说明原文在方程 29 与方程 30 左上角印刷时省略了第二项 $\\bar{L}_k$ 与 $\\hat{L}_k$ 的转置符号，但在后续差值矩阵 $\\Delta G_k$ 的推导中明确写回了 $(\\hat{L}_k - \\bar{L}_k)^{\\mathrm{T}} \\hat{K}_k$ 以保持对称性。第 6 页明确指出，由于学习过程引入的计算误差以及物理系统结构不确定性造成的带噪测量，$\\hat{L}_k$ 偏离 $\\bar{L}_k$，因此一般情形下 $G(\\hat{P}_k) \\neq \\hat{G}_k$。\n\n第三步，梳理算法 1 完整流程与持续激励秩条件。\n算法 1 的执行步骤如下：\n1. 初始化：选取初始镇定增益 $\\hat{K}_0 \\in \\mathbb{R}^{m \\times n}$ 与小收敛阈值 $\\hat{\\varepsilon} > 0$，置 $k \\leftarrow 0$；设定最大迭代次数 $N \\in \\mathbb{Z}_+$，选取 $\\gamma_x > 1$ 使 $Q \\succ \\gamma_x I_n$。\n2. 在线数据采集：在 $[t_0, t_s]$ 上向系统 1 至 2 施加含探索噪声 $e$ 的实质有界控制输入，原文伪代码简记为 $u = -\\hat{K}_k + e$ 实际对应带探索噪声的反馈控制 $u = -\\hat{K}_k x + e$，采集状态与不确定性数据直至满足方程 31 的秩条件：\n$$\\operatorname{rank}\\!\\left([\\mathcal{I}_{xx},\\; \\mathcal{I}_{xu},\\; \\mathcal{I}_{x\\Delta_0}]\\right) = \\frac{n(n+1)}{2} + 2nm.$$\n维数来源明确：对称积 $x \\otimes x$ 的独立分量数为 $\\frac{n(n+1)}{2}$，交叉项 $x \\otimes u$ 与 $x \\otimes \\Delta_0$ 各为 $n \\times m$ 维，总计 $\\frac{n(n+1)}{2} + 2nm$，满足该满秩条件即可确保矩阵 $\\Theta(\\hat{K}_k)$ 具备列满秩从而伪逆存在。\n3. 策略迭代循环：按方程 27 计算 $\\Theta(\\hat{K}_k)$，在 repeat 循环中由方程 28 求得 $\\hat{\\mathcal{Y}}_k$ 并由方程 30 构造 $\\hat{G}_k$，再计算下一步增益 $\\hat{K}_{k+1} = [\\hat{G}_k]_{uu}^{-1} [\\hat{G}_k]_{xu}$，其中原文印刷下标 $xu$ 对应分块定义中的 $(2,1)$ 子块 $[\\hat{G}_k]_{ux} = \\hat{L}_k$ 与右下块 $[\\hat{G}_k]_{uu} = R$，即实现 $\\hat{K}_{k+1} = R^{-1} \\hat{L}_k$；随后更新 $k \\leftarrow k + 1$。\n4. 终止与输出：当满足 $k \\ge N$ 或 $|\\bar{P}_k - \\bar{P}_{k-1}| \\le \\hat{\\varepsilon}$ 时退出循环，输出 $\\hat{K}_k$ 作为 $K^\\star$ 的近似控制增益。\n\n第四步，依据注 3 与注 4 概括算法优势。\n注 3 说明定理 2 保证了将方程 26 中的不可测项 $w$ 视作有界未知外部扰动与加性噪声时，仅求解近似最小二乘方程 28 就能把所得策略锁定在真实最优控制策略的小邻域内。注 4 从两类代表文献定位了算法 1 的关键突破：相较文献 23 与文献 36 的纯线性鲁棒牛顿或鲁棒 PI 方法，算法 1 能够直接应用于包含非线性动态不确定性的互联系统；相较文献 34 与文献 58 至 60 的事件触发 HJI 与传统 RADP 方法，算法 1 显式考虑了学习计算误差与受污染的不完美数据，因而更适合真实工程场景。",
+      "keyTakeaway": "算法 1 将权重缩放、满秩数据矩阵回归、分块矩阵 $\\hat{G}_k$ 构造与小误差扰动容忍结合起来，在同时存在非线性动态不确定性与学习计算误差时保持有效。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III · Remarks 3–4",
+        "verbatimQuote": "Remark 3: Theorem 2 shows that, by treating w in (26) as a bounded unknown external disturbance and additive noise, we can find a policy in the neighborhood of the actual optimal control policy by using the approximated solution in (28). Remark 4: Algorithm 1 is different from [23] and [36] in the sense that it is applicable for interconnected systems with nonlinear dynamic uncertainties, and different from [34], [58], [59], and [60] in the sense that the computational errors induced by learning and corrupted data are taken into account, which makes it suitable for a broader domain of real life applications.",
+        "highlightAnchors": [
+          "bounded unknown external disturbance and additive noise",
+          "applicable for interconnected systems with nonlinear dynamic uncertainties",
+          "computational errors induced by learning and corrupted data"
+        ],
+        "highlightKeywords": [
+          "bounded unknown external disturbance and additive noise",
+          "interconnected systems with nonlinear dynamic uncertainties",
+          "computational errors induced by learning and corrupted data"
+        ],
+        "image": "evidence/P27/P27-Q09.webp",
+        "fullPageImage": "pages/P27/p06.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P27-Q10",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在定理 1 给出的非线性小增益条件 $(\\mathrm{I}_{\\mathrm{d}} + \\rho_2) \\circ \\gamma_1 \\circ (\\mathrm{I}_{\\mathrm{d}} + \\rho_1) \\circ \\gamma_\\Delta(s) \\le s \\; (\\forall s \\ge 0)$ 中，关于增益常数 $\\gamma_1$ 的精确表达式与注 1 的结论，下列哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\gamma_1 = |C|\\sqrt{\\frac{\\lambda_m(P^\\star)\\lambda_m(R)}{\\lambda_M(P^\\star)\\gamma_x}}$，且定理 1 的证明必须依赖 $\\lambda_m(R) > 1$ 才能完成。"
+        },
+        {
+          "key": "B",
+          "text": "$\\gamma_1 = |C|\\frac{\\lambda_M(P^\\star)\\lambda_M(R)}{\\lambda_m(P^\\star)\\gamma_x}$，且 $\\rho_1, \\rho_2$ 均为 $\\mathcal{KL}$ 类函数。"
+        },
+        {
+          "key": "C",
+          "text": "$\\gamma_1 = |C|\\sqrt{\\frac{\\lambda_M(P^\\star)\\lambda_M(R)}{\\lambda_m(P^\\star)\\gamma_x}}$，其中 $\\rho_1, \\rho_2$ 为 $\\mathcal{K}$ 类函数；证明过程仅需 $R \\succ 0$，无需使用 $\\lambda_m(R)$。"
+        },
+        {
+          "key": "D",
+          "text": "$\\gamma_1 = |B|\\sqrt{\\frac{\\lambda_M(P^\\star)\\lambda_M(Q)}{\\lambda_m(P^\\star)\\gamma_x}}$，且在该条件下闭环系统满足全局渐近稳定而不是 UUB。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "核对第 3 页定理 1 方程 10 至 11 及第 4 页注 1。定理 1 要求对称矩阵满足 $Q \\succ \\gamma_x I_n$ 且 $R \\succ 0$，其中 $\\gamma_x \\in \\mathbb{R}_+$；当存在 $\\mathcal{K}$ 类函数 $\\rho_1, \\rho_2$ 使得小增益条件 $(\\mathrm{I}_{\\mathrm{d}} + \\rho_2) \\circ \\gamma_1 \\circ (\\mathrm{I}_{\\mathrm{d}} + \\rho_1) \\circ \\gamma_\\Delta(s) \\le s$ 对所有 $s \\ge 0$ 成立时，闭环系统 1 至 2 在最优控制律 6 下一致最终有界 UUB，其中 $x$ 子系统的输出增益由方程 11 给出：$\\gamma_1 = |C|\\sqrt{\\frac{\\lambda_M(P^\\star)\\lambda_M(R)}{\\lambda_m(P^\\star)\\gamma_x}}$。选项 A 将最大最小特征值完全颠倒且错误声称依赖 $\\lambda_m(R) > 1$；选项 B 漏掉根号且误将 $\\rho_1, \\rho_2$ 说成 $\\mathcal{KL}$ 类函数；选项 D 将 $|C|$ 误作 $|B|$、$\\lambda_M(R)$ 误作 $\\lambda_M(Q)$ 且在外部扰动 $\\Delta$ 持续存在时只能得到 UUB 而不是渐近稳定。注 1 明确说明定理 1 证明仅依赖 $R \\succ 0$ 而不需要 $\\lambda_m(R)$。故正确答案为 C。",
+      "keyTakeaway": "增益 $\\gamma_1 = |C|\\sqrt{\\frac{\\lambda_M(P^\\star)\\lambda_M(R)}{\\lambda_m(P^\\star)\\gamma_x}}$ 仅涉及 $\\lambda_M(R)$ 而不含 $\\lambda_m(R)$，且 $\\rho_1, \\rho_2$ 为 $\\mathcal{K}$ 类函数。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III · Theorem 1",
+        "verbatimQuote": "In this section, we will reach a small-gain condition in Theorem 1 such that the solution of the system (1)-(2) in closed-loop with the controller (6) remains UUB even with the existence of the unknown disturbance. Then, we will propose a data-driven robust PI algorithm, i.e., Algorithm 1, such that the collected data of the underlying dynamic system is corrupted due to the existence of external disturbances 1(t), and the uncertainties generated by (2). The design of small-gain condition and the proposed algorithm rely on neither the knowledge of the system’s dynamics A, B, g and 10, nor the measurements of the external disturbance 1.",
+        "highlightAnchors": [
+          "rely on neither the knowledge of the",
+          "if the following small-gain condition is satisfied",
+          "in closed-loop with the control policy"
+        ],
+        "highlightKeywords": [
+          "small-gain condition in Theorem 1",
+          "remains UUB even with the existence of the unknown disturbance",
+          "rely on neither the knowledge of the system’s dynamics"
+        ],
+        "image": "evidence/P27/P27-Q10.webp",
+        "fullPageImage": "pages/P27/p03.webp",
+        "highlightLines": 16
+      }
+    },
+    {
+      "id": "P27-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 2,
+      "stem": "关于第 5 页定理 2 的结论及条件设定，下列哪一项表述准确无误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "给定 $Q \\succ \\max\\{\\gamma_x, 1\\} I_n$ 并从任意初始镇定增益 $\\hat{K}_0$ 出发，对任意 $\\epsilon > 0$ 存在 $h > 0$，当 $|w|_\\infty < h$ 且满足秩条件 31 时，所有 $\\hat{K}_k$ 均为镇定增益，且满足 $\\limsup_{N \\to \\infty} |\\hat{P}_N - P^\\star| < \\epsilon$ 与 $\\limsup_{N \\to \\infty} |\\hat{K}_N - K^\\star| < \\epsilon$，其中 $\\hat{P}_N$ 满足 $\\mathcal{H}(G(\\hat{P}_N), \\hat{K}_N) = 0$。"
+        },
+        {
+          "key": "B",
+          "text": "只要外部扰动向量满足任意有限上界 $|w|_\\infty < \\infty$，无需对 $h$ 施加小性限制，算法 1 即可保证 $\\lim_{N \\to \\infty} |\\hat{K}_N - K^\\star| = 0$ 精确收敛至误差为 $0$。"
+        },
+        {
+          "key": "C",
+          "text": "定理 2 中要求 $Q \\succ \\min\\{\\gamma_x, 1\\} I_n$，且 $\\hat{P}_N$ 定义为算法 1 直接通过方程 28 求出的含噪声矩阵 $\\bar{P}_N$，满足 $\\mathcal{H}(\\hat{G}_N, \\hat{K}_N) = 0$。"
+        },
+        {
+          "key": "D",
+          "text": "定理 2 证明中要求扰动矩阵误差满足 $|\\Delta G_k|_F > a_k$ 才能确保 $[\\hat{G}_k]_{uu}$ 非奇异并满足方程 33 中的上界小于 $0.5$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对第 5 页定理 2 陈述与证明起始部分。定理 2 的前提是 $Q \\succ \\max\\{\\gamma_x, 1\\} I_n$，从而同时满足 $Q \\succ I_n$ 用于保证单位球上李雅普诺夫负定性方程 35 以及 $Q \\succ \\gamma_x I_n$ 用于保证闭环系统 UUB，因此选项 C 中的 $\\min$ 错误；同时定理 2 第 2 条明确说明 $\\hat{P}_N$ 满足无扰算子方程 $\\mathcal{H}(G(\\hat{P}_N), \\hat{K}_N) = 0$ 即对应策略 $\\hat{K}_N$ 的真实李雅普诺夫方程解，而不是方程 28 直接求出的含噪估计 $\\bar{P}_N$。由于存在不可测误差项 $w$，定理 2 只能保证对给定 $\\epsilon > 0$ 存在足够小的 $h > 0$ 使得当 $|w|_\\infty < h$ 时得到上极限邻域收敛 $\\limsup_{N\\to\\infty}|\\hat{P}_N - P^\\star| < \\epsilon$ 与 $\\limsup_{N\\to\\infty}|\\hat{K}_N - K^\\star| < \\epsilon$，而不是对任意大扰动精确收敛到 $0$，故选项 B 错误。证明中要求误差严格小于阈值即 $|\\Delta G_k|_F < a_k$，从而推出方程 33 的矩阵扰动范数严格小于 $a_k\\sqrt{m} < 0.5$ 并由矩阵摄动引理保证 $[\\hat{G}_k]_{uu}$ 可逆，故选项 D 将不等号方向颠倒。因此正确答案为 A。",
+      "keyTakeaway": "定理 2 要求 $Q \\succ \\max\\{\\gamma_x, 1\\} I_n$ 与足够小的 $|w|_\\infty < h$，在 $|\\Delta G_k|_F < a_k$ 下保证全过程增益镇定与 $(\\hat{P}_N, \\hat{K}_N)$ 的 $\\epsilon$-邻域上极限收敛。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III · Theorem 2 Statement",
+        "verbatimQuote": "Theorem 2: In Algorithm 1, given Q ≻max{γx, 1}In, M ∈ Z+, 1t ∈R+ and t0 ∈R+, starting from any initial stabilizing control gain ˆK 0, for any ϵ > 0, there exist a positive constant h such that if |w|∞< h and the rank condition (31) is satisfied, then we have the following: 1) ˆK k is stabilizing for all k = 0, 1, 2, . . . , N.",
+        "highlightAnchors": [
+          "starting from any initial stabilizing control gain",
+          "there exist a positive constant",
+          "is stabilizing for all"
+        ],
+        "highlightKeywords": [
+          "starting from any initial stabilizing control gain",
+          "if |w|∞< h and the rank condition (31) is satisfied",
+          "is stabilizing for all"
+        ],
+        "image": "evidence/P27/P27-Q11.webp",
+        "fullPageImage": "pages/P27/p05.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P27-Q12",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "完整证明定理 1：给定对称矩阵 $Q \\succ \\gamma_x I_n$、$R \\succ 0$ 与 $\\gamma_x \\in \\mathbb{R}_+$，若满足小增益条件 $(\\mathrm{I}_{\\mathrm{d}} + \\rho_2) \\circ \\gamma_1 \\circ (\\mathrm{I}_{\\mathrm{d}} + \\rho_1) \\circ \\gamma_\\Delta(s) \\le s \\; (\\forall s \\ge 0)$，其中 $\\gamma_1 = |C|\\sqrt{\\frac{\\lambda_M(P^\\star)\\lambda_M(R)}{\\lambda_m(P^\\star)\\gamma_x}}$ 且 $\\rho_1, \\rho_2 \\in \\mathcal{K}$，证明互联系统 1 至 2 在最优控制策略 $u^\\star = -K^\\star x$ 闭环下是一致最终有界 UUB 的。要求写出方程 12 至 23 的全部推导步骤与图 1 的互联增益闭环结构。",
+      "answer": "1. 李雅普诺夫导数放缩：取 $V = x^{\\mathrm{T}} P^\\star x$，结合代数黎卡提方程 7 与配方法消去交叉项，得到 $\\dot{V} \\le -x^{\\mathrm{T}} Q x + \\Delta_z^{\\mathrm{T}} R \\Delta_z \\le -\\gamma_x |x|^2 + \\lambda_M(R)|\\Delta_z|^2$。\n2. 微分不等式积分与 ISS 界：结合 $\\lambda_m(P^\\star)|x|^2 \\le V \\le \\lambda_M(P^\\star)|x|^2$ 积分得 $V(t) \\le \\exp\\!\\left(-\\frac{\\gamma_x}{\\lambda_M(P^\\star)}t\\right)\\lambda_M(P^\\star)|x_0|^2 + \\frac{\\lambda_M(P^\\star)\\lambda_M(R)}{\\gamma_x}\\|\\Delta_z\\|^2$，开方即得 $|x(t)| \\le \\beta_0(|x_0|, t) + \\gamma_0(\\|\\Delta_z\\|)$，证明 $x$ 子系统关于 $\\Delta_z$ 是 ISS 的。\n3. IOS 与 SUO 推导：由 $y = Cx$ 得 $|y(t)| \\le \\beta_1(|x_0|, t) + \\gamma_1(\\|\\Delta_z\\|)$，其中 $\\beta_1 = |C|\\beta_0$、$\\gamma_1 = |C|\\gamma_0$，故 $x$ 子系统具备偏移量为 0 的 SUO 与以 $\\Delta_z = \\Delta_0 + \\Delta$ 为输入、$y$ 为输出的 IOS；同时假设 3 至 4 保证 $z$ 子系统具备以 $y$ 为输入、$\\Delta_0$ 为输出的 SUO 与 IOS。\n4. 小增益与 UUB 结论：在图 1 所示互联反馈结构中应用非线性小增益定理，由条件 10 得出组合系统 1 至 2 关于输入 $\\Delta_z$ 具有 ISS 性质；结合假设 1 中外部扰动 $\\Delta$ 有界，存在常数 $b, c > 0$ 及对任意 $a \\in (0, c)$ 存在 $\\mathcal{E}(a, b) > 0$ 满足 $|[x^{\\mathrm{T}}(0), z^{\\mathrm{T}}(0)]^{\\mathrm{T}}| \\le a$ 时对一切 $t \\ge \\mathcal{E}$ 有 $|[x^{\\mathrm{T}}(t), z^{\\mathrm{T}}(t)]^{\\mathrm{T}}| \\le b$，闭环解为 UUB。",
+      "explanation": "第一步，构造李雅普诺夫函数并利用配方法推导方程 12 与方程 13。\n选取二次型李雅普诺夫候选函数 $V(x) = x^{\\mathrm{T}} P^\\star x$，其中 $P^\\star = (P^\\star)^{\\mathrm{T}} \\succ 0$ 是代数黎卡提方程 7 的正定解。在闭环控制律 $u^\\star = -K^\\star x = -R^{-1} B^{\\mathrm{T}} P^\\star x$ 下，方程 1 变为 $\\dot{x} = (A - B K^\\star)x + B \\Delta_z$，其中 $\\Delta_z = \\Delta_0(z, y) + \\Delta$。沿闭环轨迹求导：\n$$\\begin{aligned}\n\\dot{V} &= \\dot{x}^{\\mathrm{T}} P^\\star x + x^{\\mathrm{T}} P^\\star \\dot{x} \\\\\n&= x^{\\mathrm{T}}\\left((A - B K^\\star)^{\\mathrm{T}} P^\\star + P^\\star (A - B K^\\star)\\right)x + 2\\Delta_z^{\\mathrm{T}} B^{\\mathrm{T}} P^\\star x.\n\\end{aligned}$$\n展开 $(A - B K^\\star)^{\\mathrm{T}} P^\\star + P^\\star (A - B K^\\star) = A^{\\mathrm{T}} P^\\star + P^\\star A - 2 P^\\star B R^{-1} B^{\\mathrm{T}} P^\\star$，并利用代数黎卡提方程 $A^{\\mathrm{T}} P^\\star + P^\\star A = -Q + P^\\star B R^{-1} B^{\\mathrm{T}} P^\\star$ 代入，可得\n$$\\dot{V} = -x^{\\mathrm{T}}\\left(Q + P^\\star B R^{-1} B^{\\mathrm{T}} P^\\star\\right)x + 2\\Delta_z^{\\mathrm{T}} B^{\\mathrm{T}} P^\\star x.$$\n对交叉项与负二次项做配平方处理：\n$$-x^{\\mathrm{T}} P^\\star B R^{-1} B^{\\mathrm{T}} P^\\star x + 2\\Delta_z^{\\mathrm{T}} B^{\\mathrm{T}} P^\\star x = -\\left|x^{\\mathrm{T}} P^\\star B R^{-1/2} - \\Delta_z^{\\mathrm{T}} R^{1/2}\\right|^2 + \\Delta_z^{\\mathrm{T}} R \\Delta_z \\le \\Delta_z^{\\mathrm{T}} R \\Delta_z.$$\n由此立即得到方程 12：\n$$\\dot{V} \\le -x^{\\mathrm{T}} Q x + \\Delta_z^{\\mathrm{T}} R \\Delta_z.$$\n再利用条件 $Q \\succ \\gamma_x I_n$ 得 $x^{\\mathrm{T}} Q x \\ge \\gamma_x |x|^2$，以及瑞利商上界 $\\Delta_z^{\\mathrm{T}} R \\Delta_z \\le \\lambda_M(R)|\\Delta_z|^2$，推导出方程 13：\n$$\\dot{V} \\le -\\gamma_x |x|^2 + \\lambda_M(R)|\\Delta_z|^2.$$\n\n第二步，求解微分不等式并推导方程 14 至方程 17。\n由对称正定矩阵 $P^\\star$ 的特征值界即方程 14：\n$$\\lambda_m(P^\\star)|x|^2 \\le V \\le \\lambda_M(P^\\star)|x|^2,$$\n可知 $-|x|^2 \\le -\\frac{1}{\\lambda_M(P^\\star)}V$，代入方程 13 并用 $|\\Delta_z(t)| \\le \\|\\Delta_z\\|$ 放缩得一阶线性微分不等式：\n$$\\dot{V} \\le -\\frac{\\gamma_x}{\\lambda_M(P^\\star)} V + \\lambda_M(R)\\|\\Delta_z\\|^2.$$\n两端同乘积分因子 $\\exp\\!\\left(\\frac{\\gamma_x}{\\lambda_M(P^\\star)} t\\right)$ 并在 $[0, t]$ 上积分：\n$$\\begin{aligned}\nV(t) &\\le \\exp\\!\\left(-\\frac{\\gamma_x}{\\lambda_M(P^\\star)} t\\right) V(0) + \\lambda_M(R)\\|\\Delta_z\\|^2 \\int_0^t \\exp\\!\\left(-\\frac{\\gamma_x}{\\lambda_M(P^\\star)}(t - \\tau)\\right)\\mathrm{d}\\tau \\\\\n&\\le \\exp\\!\\left(-\\frac{\\gamma_x}{\\lambda_M(P^\\star)} t\\right) V(0) + \\frac{\\lambda_M(P^\\star)\\lambda_M(R)}{\\gamma_x}\\|\\Delta_z\\|^2,\n\\end{aligned}$$\n此即方程 15。对任意初值 $x_0 \\in \\mathbb{R}^n$，代入方程 16 即 $V(0) \\le \\lambda_M(P^\\star)|x_0|^2$，得到方程 17：\n$$V(t) \\le \\exp\\!\\left(-\\frac{\\gamma_x}{\\lambda_M(P^\\star)} t\\right) \\lambda_M(P^\\star)|x_0|^2 + \\frac{\\lambda_M(P^\\star)\\lambda_M(R)}{\\gamma_x}\\|\\Delta_z\\|^2.$$\n\n第三步，导出 $x$ 子系统的 ISS 与 IOS 显式增益即方程 18 至方程 23。\n联立方程 14 左侧 $\\lambda_m(P^\\star)|x(t)|^2 \\le V(t)$ 与方程 17，两端同除 $\\lambda_m(P^\\star)$ 后开平方，并利用基础不等式 $\\sqrt{u + v} \\le \\sqrt{u} + \\sqrt{v}$ 对非负实数 $u, v$ 成立，可得方程 18：\n$$|x(t)| \\le \\beta_0(|x_0|, t) + \\gamma_0(\\|\\Delta_z\\|),$$\n其中比较函数由方程 19 与方程 20 显式给出：\n$$\\beta_0(|x_0|, t) = \\exp\\!\\left(-\\frac{\\gamma_x}{2\\lambda_M(P^\\star)} t\\right)\\sqrt{\\frac{\\lambda_M(P^\\star)}{\\lambda_m(P^\\star)}}|x_0|, \\qquad \\gamma_0(\\|\\Delta_z\\|) = \\sqrt{\\frac{\\lambda_M(P^\\star)\\lambda_M(R)}{\\lambda_m(P^\\star)\\gamma_x}}\\|\\Delta_z\\|.$$\n显然 $\\beta_0$ 属于 $\\mathcal{KL}$ 类函数，$\\gamma_0$ 属于 $\\mathcal{K}$ 类函数，因此 $x$ 子系统关于输入 $\\Delta_z$ 具有输入到状态稳定性 ISS。再由输出方程 $y = Cx$ 得 $|y(t)| \\le |C||x(t)|$，由此得到方程 21 至 23：\n$$|y(t)| \\le \\beta_1(|x_0|, t) + \\gamma_1(\\|\\Delta_z\\|), \\qquad \\beta_1(|x_0|, t) = |C|\\beta_0(|x_0|, t), \\qquad \\gamma_1(\\|\\Delta_z\\|) = |C|\\gamma_0(\\|\\Delta_z\\|).$$\n\n第四步，结合图 1 的互联结构与非线性小增益定理完成 UUB 证明。\n如图 1 所示，互联闭环系统由两个相互反馈的模块组成：上方模块为闭环 $x$ 子系统 $\\dot{x} = (A - BK^\\star)x + B(\\Delta_0 + \\Delta)$ 与 $y = Cx$，受外部扰动 $\\Delta(t)$ 与下方反馈信号 $\\Delta_0$ 共同驱动并输出 $y$，对应增益为 $\\gamma_1$，由方程 18 与方程 21 可知其具有偏移量为 0 的强无界可观性 SUO 以及以 $\\Delta_z := \\Delta_0 + \\Delta$ 为输入、$y$ 为输出的 IOS 性质；下方模块为非线性 $z$ 子系统 $\\dot{z} = g(z, y)$，受 $y$ 驱动并反馈输出 $\\Delta_0$，对应增益为 $\\gamma_\\Delta$，由假设 3 与假设 4 可知其具有以 $y$ 为输入、$\\Delta_0$ 为输出的 SUO 与 IOS 性质。根据文献 32 的非线性小增益定理，在小增益条件 10 即 $(\\mathrm{I}_{\\mathrm{d}} + \\rho_2) \\circ \\gamma_1 \\circ (\\mathrm{I}_{\\mathrm{d}} + \\rho_1) \\circ \\gamma_\\Delta(s) \\le s$ 成立时，组合互联系统 1 至 2 在最优控制律 6 闭环下关于输入 $\\Delta_z$ 具有 ISS 性质。最后，由假设 1 知外部扰动 $\\Delta$ 有界，结合 ISS 性质总能找到正常数 $b, c$，使得对任意 $a \\in (0, c)$ 均存在时间常数 $\\mathcal{E} = \\mathcal{E}(a, b) > 0$，当 $\\left|[x^{\\mathrm{T}}(0), z^{\\mathrm{T}}(0)]^{\\mathrm{T}}\\right| \\le a$ 时，对一切 $t \\ge \\mathcal{E}$ 满足 $\\left|[x^{\\mathrm{T}}(t), z^{\\mathrm{T}}(t)]^{\\mathrm{T}}\\right| \\le b$。依据文献 55 定义 4.6，整体闭环系统解是一致最终有界 UUB 的。证毕。",
+      "keyTakeaway": "定理 1 证明的核心链条是：配方法消去交叉项得到 $\\dot{V}$ 负定加扰动二次上界，积分开方导出线性增益 $\\gamma_1$，再与假设 3 至 4 的 $z$ 子系统增益 $\\gamma_\\Delta$ 经非线性小增益定理合成为闭环 ISS 与 UUB。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III · Theorem 1 Proof",
+        "verbatimQuote": "Therefore, as depicted in Fig. 1, the x–system has the SUO property with zero-offset and the IOS property [32] with y as its output and 1z := 10 + 1 as its input. On the other hand, Assumptions 3-4 imply that the z−system described in (2) has the SUO and IOS properties with y as its input and 10 as its output. Under the small-gain condition (10), one can conclude that the composed system (1)-(2) with the x−system in closed-loop with (6) has the ISS property regarding 1z as its input; see [32].",
+        "highlightAnchors": [
+          "has the SUO property with zero-offset",
+          "Assumptions 3-4 imply that",
+          "has the ISS property regarding"
+        ],
+        "highlightKeywords": [
+          "SUO property with zero-offset and the IOS property",
+          "Under the small-gain condition (10)",
+          "has the ISS property"
+        ],
+        "image": "evidence/P27/P27-Q12.webp",
+        "fullPageImage": "pages/P27/p04.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P27-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "给出第 II 节引理 1 即 Kleinman 模型驱动策略迭代三条性质的完整数学证明：在 $(A, B)$ 可控、$(A, \\sqrt{Q})$ 可观且 $Q \\succeq 0, R \\succ 0$ 下，从满足 $A - B K_0$ 赫尔维茨的初始增益 $K_0$ 出发，沿方程 8 与方程 9 迭代，证明对一切 $k \\in \\mathbb{Z}_+$ 成立：第一，$A - B K_k$ 为赫尔维茨矩阵；第二，$P^\\star \\preceq P_{k+1} \\preceq P_k$；第三，$\\lim_{k \\to \\infty} P_k = P^\\star$ 且 $\\lim_{k \\to \\infty} K_k = K^\\star$。同时说明引理 1 与定理 2 中算子等式 $\\mathcal{H}(G(\\hat{P}_k), \\hat{K}_k) = 0$ 的内在联系。",
+      "answer": "1. 赫尔维茨保持性：以数学归纳法证明，由 $A - BK_k$ 赫尔维茨得李雅普诺夫方程 8 存在唯一对称正定解 $P_k \\succ 0$；对 $A - BK_{k+1}$ 重写方程 8 得 $(A - B K_{k+1})^{\\mathrm{T}} P_k + P_k (A - B K_{k+1}) = -Q - K_{k+1}^{\\mathrm{T}} R K_{k+1} - (K_k - K_{k+1})^{\\mathrm{T}} R (K_k - K_{k+1}) \\preceq 0$，结合 $(A, \\sqrt{Q})$ 可观及拉萨尔不变原理得出 $A - B K_{k+1}$ 赫尔维茨。\n2. 单调非增与下界：将 $k$ 步与 $k+1$ 步的方程 8 相减得 $(A - BK_{k+1})^{\\mathrm{T}}(P_k - P_{k+1}) + (P_k - P_{k+1})(A - BK_{k+1}) = -(K_k - K_{k+1})^{\\mathrm{T}} R (K_k - K_{k+1}) \\preceq 0$，由 $A - B K_{k+1}$ 赫尔维茨立得 $P_k - P_{k+1} \\succeq 0$；同理与 ARE 方程 7 相减得 $P_k \\succeq P^\\star$。\n3. 收敛性：单调非增且有下界的对称正定矩阵序列 $\\{P_k\\}$ 必收敛于对称正定极限 $P_\\infty$，令 $k \\to \\infty$ 取极限得 $K_\\infty = R^{-1} B^{\\mathrm{T}} P_\\infty$ 且 $P_\\infty$ 满足 ARE 方程 7，由唯一正定解性即得 $P_\\infty = P^\\star$ 与 $K_\\infty = K^\\star$。\n4. 与定理 2 的联系：在无噪声条件下，算法 1 的理想策略评估对应 $G(\\hat{P}_k)$ 满足 $x^{\\mathrm{T}} \\mathcal{H}(G(\\hat{P}_k), \\hat{K}_k) x = 0$，其实质正是引理 1 的李雅普诺夫方程 8 经二次型展开后的等价表达，定理 2 则是在该精确迭代上叠加数据误差 $\\Delta G_k$ 后的鲁棒摄动推广。",
+      "explanation": "第一步，用数学归纳法证明性质 1 即 $A - B K_k$ 对任意 $k \\in \\mathbb{Z}_+$ 均为赫尔维茨矩阵。\n基础步 $k = 0$ 由假设 $A - B K_0$ 赫尔维茨直接成立。归纳假设设第 $k$ 步满足 $A_k \\triangleq A - B K_k$ 为赫尔维茨矩阵。因 $Q \\succeq 0$、$R \\succ 0$ 且 $(A, \\sqrt{Q})$ 可观，可知 $(A_k, \\sqrt{Q + K_k^{\\mathrm{T}} R K_k})$ 亦可观，故线性李雅普诺夫方程 8\n$$A_k^{\\mathrm{T}} P_k + P_k A_k + Q + K_k^{\\mathrm{T}} R K_k = 0$$\n具有唯一的对称正定解 $P_k = P_k^{\\mathrm{T}} \\succ 0$。\n按方程 9 定义下一步增益 $K_{k+1} = R^{-1} B^{\\mathrm{T}} P_k$，记 $A_{k+1} \\triangleq A - B K_{k+1} = A_k + B(K_k - K_{k+1})$。利用 $P_k B = K_{k+1}^{\\mathrm{T}} R$ 将李雅普诺夫方程 8 按 $A_{k+1}$ 重组：\n$$\\begin{aligned}\nA_{k+1}^{\\mathrm{T}} P_k + P_k A_{k+1} &= A_k^{\\mathrm{T}} P_k + P_k A_k + (K_k - K_{k+1})^{\\mathrm{T}} B^{\\mathrm{T}} P_k + P_k B (K_k - K_{k+1}) \\\\\n&= -Q - K_k^{\\mathrm{T}} R K_k + (K_k - K_{k+1})^{\\mathrm{T}} R K_{k+1} + K_{k+1}^{\\mathrm{T}} R (K_k - K_{k+1}) \\\\\n&= -Q - K_{k+1}^{\\mathrm{T}} R K_{k+1} - (K_k - K_{k+1})^{\\mathrm{T}} R (K_k - K_{k+1}).\n\\end{aligned}$$\n检验上式第三行展开：$-K_{k+1}^{\\mathrm{T}} R K_{k+1} - K_k^{\\mathrm{T}} R K_k + K_k^{\\mathrm{T}} R K_{k+1} + K_{k+1}^{\\mathrm{T}} R K_k - K_{k+1}^{\\mathrm{T}} R K_{k+1} = -K_k^{\\mathrm{T}} R K_k + K_k^{\\mathrm{T}} R K_{k+1} + K_{k+1}^{\\mathrm{T}} R K_k - 2 K_{k+1}^{\\mathrm{T}} R K_{k+1}$，与第二行严格恒等。假设 $A_{k+1}$ 存在特征值 $\\lambda$ 满足 $\\operatorname{Re}(\\lambda) \\ge 0$ 及不为 $0$ 的特征向量 $v \\neq 0$，两端左乘 $v^*$ 右乘 $v$ 得：\n$$2\\operatorname{Re}(\\lambda) v^* P_k v = -|\\sqrt{Q} v|^2 - |R^{1/2} K_{k+1} v|^2 - |R^{1/2}(K_k - K_{k+1})v|^2 \\le 0.$$\n因 $P_k \\succ 0$ 且 $\\operatorname{Re}(\\lambda) \\ge 0$，左右两端必同为 0，从而 $\\sqrt{Q} v = 0$ 且 $K_{k+1} v = 0$。于是 $Av = (A - B K_{k+1})v = \\lambda v$ 且 $\\sqrt{Q} v = 0$，这与 PBH 可观性判据下 $(A, \\sqrt{Q})$ 可观相矛盾。故 $\\operatorname{Re}(\\lambda) < 0$，$A_{k+1}$ 必为赫尔维茨矩阵。由归纳法性质 1 对所有 $k \\in \\mathbb{Z}_+$ 成立。\n\n第二步，证明性质 2 即 $P^\\star \\preceq P_{k+1} \\preceq P_k$。\n因为 $A_{k+1}$ 是赫尔维茨矩阵，第 $k+1$ 步李雅普诺夫方程 $A_{k+1}^{\\mathrm{T}} P_{k+1} + P_{k+1} A_{k+1} + Q + K_{k+1}^{\\mathrm{T}} R K_{k+1} = 0$ 有唯一对称正定解 $P_{k+1}$。用第一步中重组后的 $P_k$ 方程减去 $P_{k+1}$ 的李雅普诺夫方程，立即得到：\n$$A_{k+1}^{\\mathrm{T}}(P_k - P_{k+1}) + (P_k - P_{k+1})A_{k+1} = -(K_k - K_{k+1})^{\\mathrm{T}} R (K_k - K_{k+1}) \\preceq 0.$$\n由于 $A_{k+1}$ 赫尔维茨，由李雅普诺夫积分表达\n$$P_k - P_{k+1} = \\int_0^\\infty \\mathrm{e}^{A_{k+1}^{\\mathrm{T}} t} (K_k - K_{k+1})^{\\mathrm{T}} R (K_k - K_{k+1}) \\mathrm{e}^{A_{k+1} t}\\,\\mathrm{d}t \\succeq 0,$$\n即证 $P_{k+1} \\preceq P_k$。\n接着证明下界 $P^\\star \\preceq P_k$。将代数黎卡提方程 7 按 $A_k = A - B K_k$ 重写，利用 $P^\\star B = (K^\\star)^{\\mathrm{T}} R$ 可验证\n$$A_k^{\\mathrm{T}} P^\\star + P^\\star A_k + Q + K_k^{\\mathrm{T}} R K_k = (K_k - K^\\star)^{\\mathrm{T}} R (K_k - K^\\star) \\succeq 0.$$\n将其与第 $k$ 步方程 8 相减，可得\n$$A_k^{\\mathrm{T}}(P_k - P^\\star) + (P_k - P^\\star)A_k = -(K_k - K^\\star)^{\\mathrm{T}} R (K_k - K^\\star) \\preceq 0.$$\n再次因 $A_k$ 赫尔维茨得 $P_k - P^\\star \\succeq 0$，即 $P^\\star \\preceq P_{k+1} \\preceq P_k$ 对一切 $k \\in \\mathbb{Z}_+$ 成立。\n\n第三步，证明性质 3 即收敛性。\n因为对称矩阵序列 $\\{P_k\\}$ 单调非增且有正定下界 $P^\\star \\succ 0$，对任意 $x \\in \\mathbb{R}^n$ 实数列 $x^{\\mathrm{T}} P_k x$ 单调递减且有下界，故必收敛；由极化恒等式推知矩阵极限 $P_\\infty = \\lim_{k \\to \\infty} P_k$ 存在且满足 $P_\\infty = P_\\infty^{\\mathrm{T}} \\succeq P^\\star \\succ 0$。相应地，增益极限 $K_\\infty = \\lim_{k \\to \\infty} K_{k+1} = R^{-1} B^{\\mathrm{T}} P_\\infty$ 也存在。在方程 8 两端令 $k \\to \\infty$ 取极限：\n$$(A - B K_\\infty)^{\\mathrm{T}} P_\\infty + P_\\infty (A - B K_\\infty) + Q + K_\\infty^{\\mathrm{T}} R K_\\infty = 0.$$\n将 $K_\\infty = R^{-1} B^{\\mathrm{T}} P_\\infty$ 代入化简，恰好得到代数黎卡提方程 7：\n$$A^{\\mathrm{T}} P_\\infty + P_\\infty A + Q - P_\\infty B R^{-1} B^{\\mathrm{T}} P_\\infty = 0.$$\n在 $(A, B)$ 可控与 $(A, \\sqrt{Q})$ 可观条件下，ARE 的对称正定解唯一，故 $P_\\infty = P^\\star$，进而 $K_\\infty = R^{-1} B^{\\mathrm{T}} P^\\star = K^\\star$。\n\n第四步，阐明引理 1 与定理 2 算子方程 $\\mathcal{H}(G(\\hat{P}_k), \\hat{K}_k) = 0$ 的联系。\n展开算子定义 $\\mathcal{H}(G(\\hat{P}_k), \\hat{K}_k) = \\begin{bmatrix} I_n & -\\hat{K}_k^{\\mathrm{T}} \\end{bmatrix} G(\\hat{P}_k) \\begin{bmatrix} I_n \\\\ -\\hat{K}_k \\end{bmatrix}$。将方程 29 中 $\\bar{L}_k = B^{\\mathrm{T}} \\hat{P}_k$ 代入：\n$$\\begin{aligned}\n\\mathcal{H}(G(\\hat{P}_k), \\hat{K}_k) &= \\left(\\hat{K}_k^{\\mathrm{T}} \\bar{L}_k + \\bar{L}_k^{\\mathrm{T}} \\hat{K}_k - \\hat{K}_k^{\\mathrm{T}} R \\hat{K}_k\\right) - \\hat{K}_k^{\\mathrm{T}} \\bar{L}_k - \\bar{L}_k^{\\mathrm{T}} \\hat{K}_k + \\hat{K}_k^{\\mathrm{T}} R \\hat{K}_k = 0.\n\\end{aligned}$$\n该恒等式表面化简为 $0$ 的同时，将 $G(\\hat{P}_k)$ 视作由精准李雅普诺夫解 $\\hat{P}_k$ 所确定的无扰迭代算子，其对应李雅普诺夫方程正是引理 1 的方程 8；而当策略更新改用带数据误差的 $\\hat{G}_k = G(\\hat{P}_k) + \\Delta G_k$ 时，只要误差 $|\\Delta G_k|_F$ 足够小，定理 2 便能把引理 1 中的赫尔维茨保持性与收敛性推广至不完美数据场景下的邻域收敛。",
+      "keyTakeaway": "引理 1 通过重组李雅普诺夫方程与特征值反证法严格建立赫尔维茨保持性、值矩阵单调递减与向 ARE 唯一正定解的收敛，是定理 2 鲁棒摄动分析的理论基石。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Lemma 1",
+        "verbatimQuote": "An efficient model- based PI method was developed by Kleinman in [22] to solve P⋆in (7), summarized by the following lemma. Lemma 1 [22]: Let K0 ∈Rm×n be a stabilizing feedback gain matrix such that A −BK0 is Hurwitz, and Pk be the symmetric positive definite solution of the Lyapunov equation (A −BKk)T Pk + Pk(A −BKk) + Q + K T k RKk = 0, (8) k ∈Z+, and the control gain matrix Kk, with k = 1, 2, . . ., is defined recursively by: Kk = R−1BT Pk−1. (9) Then the following properties hold for any k ∈Z+: 1) A −BKk is Hurwitz.",
+        "highlightAnchors": [
+          "developed by Kleinman in",
+          "symmetric positive definite solution of the Lyapunov equation",
+          "Then the following properties hold for any"
+        ],
+        "highlightKeywords": [
+          "model- based PI method was developed by Kleinman",
+          "symmetric positive definite solution of the Lyapunov equation",
+          "A −BKk is Hurwitz"
+        ],
+        "image": "evidence/P27/P27-Q13.webp",
+        "fullPageImage": "pages/P27/p03.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P27-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "完整推导定理 2 证明的前半部分即方程 32 至方程 35：写出阈值 $a_k$ 的定义，详细说明当误差矩阵满足 $|\\Delta G_k|_F < a_k$ 时，如何得出策略增益序列镇定性、有界性估计式 32、矩阵摄动界式 33 与 $[\\hat{G}_k]_{uu}$ 的可逆性、单位球上的算子恒等式 34 与李雅普诺夫负定不等式 35，并解释条件 $Q \\succ \\max\\{\\gamma_x, 1\\} I_n$ 在这一步中的双重作用。",
+      "answer": "1. 阈值与有界性：定义 $a_k = \\left(m(\\sqrt{n} + |\\hat{K}_k|)^2 + m(\\sqrt{n} + |\\hat{K}_{k+1}|)^2\\right)^{-1}$。只要 $|\\Delta G_k|_F < a_k$，由文献 36 引理 7 可知 $\\{\\hat{K}_k\\}_{k=0}^{\\bar{k}}$ 全部镇定、$\\{[\\hat{G}_k]_{uu}\\}_{k=0}^{\\bar{k}}$ 全部非奇异、$\\{\\hat{P}_k\\}_{k=0}^{\\bar{k}}$ 有界，且增益满足上界 $|\\hat{K}_{k+1}|_F \\le 2|R^{-1}|_F(1 + |B^{\\mathrm{T}} \\hat{P}_k|_F)$。\n2. 矩阵可逆性证明：利用 $|\\Delta G_k|_F < a_k$ 与 $R \\succ I_m$ 推导得 $|[G(\\hat{P}_k)]_{uu}^{-1}([\\hat{G}_k]_{uu} - [G(\\hat{P}_k)]_{uu})|_F < a_k \\sqrt{m} < 0.5$，由文献 56 引理 5.8 推出 $[\\hat{G}_k]_{uu}$ 严格可逆。\n3. 单位球李雅普诺夫负定性：对单位球上任意 $x \\in \\mathbb{R}^n$ 均有 $x^{\\mathrm{T}} \\mathcal{H}(G(\\hat{P}_k), \\hat{K}_k) x = 0$，结合 $Q \\succ I_n$ 与小误差条件 $|\\Delta G_k|_F < a_k$ 推出 $x^{\\mathrm{T}}((A - B\\hat{K}_{k+1})^{\\mathrm{T}} \\hat{P}_k + \\hat{P}_k (A - B\\hat{K}_{k+1})) x < 0$，从而 $A - B\\hat{K}_{k+1}$ 为赫尔维茨矩阵。\n4. $Q \\succ \\max\\{\\gamma_x, 1\\} I_n$ 的双重作用：$Q \\succ I_n$ 保障每一步数据更新所得新策略保持赫尔维茨镇定性；$Q \\succ \\gamma_x I_n$ 结合小增益定理保障互联闭环系统关于输入 $\\Delta_z$ 在原点处维持一致最终有界 UUB。",
+      "explanation": "第一步，引入摄动阈值 $a_k$ 与增益有界性估计式 32。\n因为初始策略 $\\hat{K}_0$ 是镇定增益，按第 5 页定理 2 证明定义与当前及下一步增益相关的正阈值：\n$$a_k = \\left(m(\\sqrt{n} + |\\hat{K}_k|)^2 + m(\\sqrt{n} + |\\hat{K}_{k+1}|)^2\\right)^{-1}.$$\n注意由于 $m \\ge 1, n \\ge 1$，有 $m(\\sqrt{n} + |\\hat{K}_k|)^2 + m(\\sqrt{n} + |\\hat{K}_{k+1}|)^2 \\ge 2m n \\ge 2m$，从而自然满足 $a_k \\le \\frac{1}{2m} \\le \\frac{1}{2\\sqrt{m}}$，即 $a_k \\sqrt{m} \\le 0.5$ 并在一般不为 $0$ 的增益下严格成立 $a_k \\sqrt{m} < 0.5$。\n设数据估计块矩阵与精确块矩阵之差为 $\\Delta G_k = \\hat{G}_k - G(\\hat{P}_k)$。只要误差矩阵满足 $|\\Delta G_k|_F < a_k$，依据文献 36 引理 7，对步数 $k = 0, 1, \\dots, \\bar{k}$ 可同步保证三项性质：第一，序列 $\\{\\hat{K}_k\\}_{k=0}^{\\bar{k}}$ 中每一个控制增益均是镇定的；第二，右下分块序列 $\\{[\\hat{G}_k]_{uu}\\}_{k=0}^{\\bar{k}}$ 中每一个矩阵均非奇异；第三，精确值矩阵序列 $\\{\\hat{P}_k\\}_{k=0}^{\\bar{k}}$ 保持有界。并且下一步更新增益满足方程 32：\n$$|\\hat{K}_{k+1}|_F \\le 2|R^{-1}|_F\\left(1 + |B^{\\mathrm{T}} \\hat{P}_k|_F\\right).$$\n该界可由 $\\hat{K}_{k+1} = [\\hat{G}_k]_{uu}^{-1}[\\hat{G}_k]_{ux}$ 结合逆矩阵摄动界 $\\|[\\hat{G}_k]_{uu}^{-1}\\| \\le 2\\|R^{-1}\\|$ 与 $|[\\hat{G}_k]_{ux}|_F \\le |\\bar{L}_k|_F + |\\Delta L_k|_F \\le |B^{\\mathrm{T}} \\hat{P}_k|_F + 1$ 直接理解。\n\n第二步，推导方程 33 并证明 $[\\hat{G}_k]_{uu}$ 可逆。\n记 $[G(\\hat{P}_k)]_{uu} = R$。在权重缩放设定 $R \\succ I_m$ 下，有 $|R^{-1}|_F \\le \\sqrt{m}|R^{-1}| < \\sqrt{m}$。因为 $[\\hat{G}_k]_{uu} - [G(\\hat{P}_k)]_{uu}$ 是 $\\Delta G_k$ 的右下子块，其弗罗贝尼乌斯范数不超过 $|\\Delta G_k|_F$。由此应用范数次乘性得到方程 33：\n$$\\left|[G(\\hat{P}_k)]_{uu}^{-1}\\left([\\hat{G}_k]_{uu} - [G(\\hat{P}_k)]_{uu}\\right)\\right|_F \\le |[G(\\hat{P}_k)]_{uu}^{-1}|_F\\,|\\Delta G_k|_F < \\sqrt{m}\\,a_k < 0.5.$$\n在矩阵分析中，由文献 56 引理 5.8，对任意矩阵 $E$ 只要某个相容矩阵范数满足 $\\|E\\| < 1$，则 $I_m + E$ 必然可逆。这里令 $E = [G(\\hat{P}_k)]_{uu}^{-1}([\\hat{G}_k]_{uu} - [G(\\hat{P}_k)]_{uu})$，其范数严格小于 $0.5 < 1$，于是\n$$[\\hat{G}_k]_{uu} = [G(\\hat{P}_k)]_{uu}(I_m + E)$$\n为两个可逆矩阵之积，严格可逆，从而算法 1 第 7 步的求逆更新合法且良定。\n\n第三步，推导单位球上的等式 34 与李雅普诺夫负定不等式 35。\n在第一步中，因为 $\\hat{P}_k$ 满足策略 $\\hat{K}_k$ 对应的李雅普诺夫方程 $(A - B\\hat{K}_k)^{\\mathrm{T}} \\hat{P}_k + \\hat{P}_k (A - B\\hat{K}_k) + Q + \\hat{K}_k^{\\mathrm{T}} R \\hat{K}_k = 0$，且由方程 29 直接计算 $\\mathcal{H}(G(\\hat{P}_k), \\hat{K}_k) = 0$，故对单位球 $|x| = 1$ 上的任意向量 $x \\in \\mathbb{R}^n$ 均有方程 34：\n$$x^{\\mathrm{T}} \\mathcal{H}\\!\\left(G(\\hat{P}_k), \\hat{K}_k\\right) x = 0.$$\n其次，沿新闭环矩阵 $A - B\\hat{K}_{k+1}$ 计算二次型 $x^{\\mathrm{T}}\\left((A - B\\hat{K}_{k+1})^{\\mathrm{T}} \\hat{P}_k + \\hat{P}_k(A - B\\hat{K}_{k+1})\\right)x$。将其改写为与旧策略 $\\hat{K}_k$ 之差并代入 $\\hat{P}_k$ 的李雅普诺夫方程，可得：\n$$\\begin{aligned}\n&x^{\\mathrm{T}}\\left((A - B\\hat{K}_{k+1})^{\\mathrm{T}} \\hat{P}_k + \\hat{P}_k(A - B\\hat{K}_{k+1})\\right)x \\\\\n&= -x^{\\mathrm{T}} Q x - x^{\\mathrm{T}} \\hat{K}_k^{\\mathrm{T}} R \\hat{K}_k x + 2 x^{\\mathrm{T}}(\\hat{K}_k - \\hat{K}_{k+1})^{\\mathrm{T}} \\bar{L}_k x \\\\\n&= -x^{\\mathrm{T}} Q x + x^{\\mathrm{T}} \\mathcal{H}\\!\\left(G(\\hat{P}_k), \\hat{K}_{k+1}\\right) x - x^{\\mathrm{T}} \\hat{K}_{k+1}^{\\mathrm{T}} R \\hat{K}_{k+1} x \\\\\n&\\quad + x^{\\mathrm{T}}\\left(-\\mathcal{H}(G(\\hat{P}_k), \\hat{K}_k)\\right)x.\n\\end{aligned}$$\n因为 $\\hat{K}_{k+1}$ 最小化的是含误差二次型 $\\mathcal{H}(\\hat{G}_k, K)$，于是有\n$$x^{\\mathrm{T}} \\mathcal{H}(\\hat{G}_k, \\hat{K}_{k+1}) x \\le x^{\\mathrm{T}} \\mathcal{H}(\\hat{G}_k, \\hat{K}_k) x.$$\n将上式中的 $\\hat{G}_k$ 拆为 $G(\\hat{P}_k) + \\Delta G_k$，在单位球 $|x| = 1$ 上利用 $\\left|\\begin{bmatrix} x \\\\ -\\hat{K}_k x \\end{bmatrix}\\right| \\le \\sqrt{n} + |\\hat{K}_k|$ 与 $\\left|\\begin{bmatrix} x \\\\ -\\hat{K}_{k+1} x \\end{bmatrix}\\right| \\le \\sqrt{n} + |\\hat{K}_{k+1}|$，得到误差项总上界：\n$$\\left|x^{\\mathrm{T}} \\mathcal{H}(\\Delta G_k, \\hat{K}_k) x - x^{\\mathrm{T}} \\mathcal{H}(\\Delta G_k, \\hat{K}_{k+1}) x\\right| \\le |\\Delta G_k|_F\\left((\\sqrt{n} + |\\hat{K}_k|)^2 + (\\sqrt{n} + |\\hat{K}_{k+1}|)^2\\right) < \\frac{1}{m} \\le 1.$$\n再结合 $Q \\succ I_n$ 使得单位球上 $-x^{\\mathrm{T}} Q x < -1$，负项严格压过误差上界 $1$，由此立即导出方程 35：\n$$x^{\\mathrm{T}}\\left((A - B\\hat{K}_{k+1})^{\\mathrm{T}} \\hat{P}_k + \\hat{P}_k(A - B\\hat{K}_{k+1})\\right)x < 0, \\quad \\forall |x| = 1.$$\n由齐次性该负定性对所有不为 $0$ 的 $x \\in \\mathbb{R}^n$ 成立，结合 $\\hat{P}_k \\succ 0$ 即证 $A - B\\hat{K}_{k+1}$ 必为赫尔维茨矩阵。\n\n第四步，阐明条件 $Q \\succ \\max\\{\\gamma_x, 1\\} I_n$ 的双重作用。\n当 $Q \\succ \\max\\{\\gamma_x, 1\\} I_n$ 时，一方面满足 $Q \\succ I_n$，确保上述方程 35 成立，使不完美数据迭代每一步产生的新增益 $\\hat{K}_{k+1}$ 仍保持镇定性；另一方面满足 $Q \\succ \\gamma_x I_n$，结合定理 1 的推导逻辑保证在动态不确定性与外部扰动共同作用下，互联闭环系统以 $\\Delta_z$ 为输入在原点处继续维持一致最终有界 UUB。",
+      "keyTakeaway": "通过将阈值 $a_k$ 设计为增益平方和的倒数，$|\\Delta G_k|_F < a_k$ 同时锁定了 $[\\hat{G}_k]_{uu}$ 的可逆性、增益有界性与单位球上误差小于 $1$，再借助 $Q \\succ I_n$ 保证每步新策略严格镇定。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III · Theorem 2 Proof Eqs. (32)–(35)",
+        "verbatimQuote": "for all x in the unit ball. Furthermore, for any Q ≻γx In it has been shown that the overall system will remain UUB at the origin with 1z as the input. Let 2⋆(·) and 4⋆(·) be the functions defined in (28) associ- ated with δ⋆ xx, I⋆ xx, I⋆ xu and I⋆ x10. Then by assuming that (31) is satisfied and by [24, Lemma 6, Theorem 7]",
+        "highlightAnchors": [
+          "In addition, for any",
+          "for all x in the unit ball",
+          "overall system will remain UUB at the origin"
+        ],
+        "highlightKeywords": [
+          "for all x in the unit ball",
+          "overall system will remain UUB at the origin",
+          "by assuming that (31) is satisfied"
+        ],
+        "image": "evidence/P27/P27-Q14.webp",
+        "fullPageImage": "pages/P27/p05.webp",
+        "highlightLines": 20
+      }
+    },
+    {
+      "id": "P27-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "拔高",
+      "points": 10,
+      "stem": "完整推导定理 2 证明的后半部分即方程 36 至方程 41：构造无噪声估计向量 $\\bar{\\mathcal{Y}}_k$，推导出误差块矩阵 $\\Delta G_k$ 的向量化形式 37 与弗罗贝尼乌斯范数上界式 38、39，定义紧可行集 $\\mathcal{F}$，利用伪逆扰动不等式 40 与线性系统数据误差界说明为何存在 $h > 0$ 使结论 1 与结论 2 成立，并基于不等式 41 完成结论 3 即 $\\limsup_{N \\to \\infty} |\\hat{K}_N - K^\\star| < \\epsilon$ 的证明。",
+      "answer": "1. 无噪声对照解 36：记无外部扰动时的精确数据矩阵为 $\\Theta^\\star(\\cdot)$ 与 $\\Xi^\\star(\\cdot)$，在满秩条件 31 下由文献 24 引理 6 与定理 7 得 $\\bar{\\mathcal{Y}}_k \\triangleq \\begin{bmatrix}\\operatorname{vecs}(\\hat{P}_k) \\\\ \\operatorname{vec}(\\bar{L}_k)\\end{bmatrix} = \\Theta^\\star(\\hat{K}_k)^\\dagger \\Xi^\\star(\\hat{K}_k)$。\n2. 误差矩阵界 37 至 39：令 $\\Delta L_k \\triangleq \\hat{L}_k - \\bar{L}_k$，由 $\\Delta G_k$ 的分块展开与 $|\\operatorname{vec}(\\Delta L_k)|_F = |\\operatorname{vec}(\\Delta L_k^{\\mathrm{T}})|_F$ 逐步放缩得 $|\\Delta G_k|_F \\le \\sqrt{\\left(2 + |(I_n \\otimes \\hat{K}_k^{\\mathrm{T}}) + (\\hat{K}_k^{\\mathrm{T}} \\otimes I_n)|_F^2\\right)|\\operatorname{vec}(\\Delta L_k)|_F^2}$，进而结合向量差范数得核心不等式 39：$|\\Delta G_k|_F \\le \\sqrt{2 + 4|\\hat{K}_k|_F^2}\\,|\\hat{\\mathcal{Y}}_k - \\bar{\\mathcal{Y}}_k|$。\n3. 可行集 $\\mathcal{F}$ 与结论 1、2：由 $|\\Delta G_k|_F < \\delta_2$ 得 $|\\hat{P}_k|_F < M_0$、$|\\hat{K}_k|_F < M_1$，取 $\\bar{M} = \\max(M_0, M_1)$ 定义可行集 $\\mathcal{F}$。利用伪逆扰动界 40 与线性系统理论给出的数据矩阵偏差界 $|[\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}] - [\\mathcal{I}_{xx}^\\star, \\mathcal{I}_{xu}^\\star, \\mathcal{I}_{x\\Delta_0}^\\star]|_F < \\gamma_1(|w|_\\infty)$，可知总存在足够小的 $h < h'$ 使当 $|w|_\\infty < h$ 时 $|\\Delta G_k|_F$ 任意小，进而保证所有 $\\hat{K}_k$ 镇定且 $\\limsup_{N\\to\\infty}|\\hat{P}_N - P^\\star| < \\epsilon$。\n4. 结论 3 证明：由式 41 即 $|\\hat{K}_N - K^\\star|_F \\le |R^{-1}|_F|\\Delta G_{N-1}|_F + |R^{-1}B^{\\mathrm{T}}|_F|\\hat{P}_{N-1} - P^\\star|_F$，结合式 39 与结论 2 直接得出 $\\limsup_{N \\to \\infty} |\\hat{K}_N - K^\\star| < \\epsilon$。",
+      "explanation": "第一步，构造无噪声精确解式 36 与误差矩阵 $\\Delta G_k$ 式 37。\n设 $\\Theta^\\star(\\cdot)$ 与 $\\Xi^\\star(\\cdot)$ 是将方程 28 中的含噪采集数据替换为理想无外部扰动数据 $\\delta_{xx}^\\star, \\mathcal{I}_{xx}^\\star, \\mathcal{I}_{xu}^\\star, \\mathcal{I}_{x\\Delta_0}^\\star$ 后得到的对应函数。在持续激励秩条件 31 满足时，依据文献 24 引理 6 与定理 7，精确李雅普诺夫解 $\\hat{P}_k$ 与精确矩阵 $\\bar{L}_k = B^{\\mathrm{T}} \\hat{P}_k$ 唯一满足方程 36：\n$$\\bar{\\mathcal{Y}}_k \\triangleq \\begin{bmatrix} \\operatorname{vecs}(\\hat{P}_k) \\\\ \\operatorname{vec}(\\bar{L}_k) \\end{bmatrix} = \\Theta^\\star(\\hat{K}_k)^\\dagger \\Xi^\\star(\\hat{K}_k).$$\n将方程 30 与方程 29 相减并定义 $\\Delta L_k \\triangleq \\hat{L}_k - \\bar{L}_k$，注意两个矩阵的右下块均为 $R$ 相减得 $0$，且左上块中 $-\\hat{K}_k^{\\mathrm{T}} R \\hat{K}_k$ 相互抵消，得到\n$$\\Delta G_k = \\hat{G}_k - G(\\hat{P}_k) = \\begin{bmatrix} \\hat{K}_k^{\\mathrm{T}} \\Delta L_k + \\Delta L_k^{\\mathrm{T}} \\hat{K}_k & \\Delta L_k^{\\mathrm{T}} \\\\ \\Delta L_k & 0 \\end{bmatrix}.$$\n对左上子块应用克罗内克积向量化规则 $\\operatorname{vec}(\\hat{K}_k^{\\mathrm{T}} \\Delta L_k) = (I_n \\otimes \\hat{K}_k^{\\mathrm{T}})\\operatorname{vec}(\\Delta L_k)$ 以及 $\\operatorname{vec}(\\Delta L_k^{\\mathrm{T}} \\hat{K}_k) = (\\hat{K}_k^{\\mathrm{T}} \\otimes I_n)\\operatorname{vec}(\\Delta L_k^{\\mathrm{T}})$，即写成方程 37 的表示形式：\n$$\\Delta G_k = \\begin{bmatrix} (I_n \\otimes \\hat{K}_k^{\\mathrm{T}})\\operatorname{vec}(\\Delta L_k) + (\\hat{K}_k^{\\mathrm{T}} \\otimes I_n)\\operatorname{vec}(\\Delta L_k^{\\mathrm{T}}) & \\Delta L_k^{\\mathrm{T}} \\\\ \\Delta L_k & 0 \\end{bmatrix}.$$\n\n第二步，推导弗罗贝尼乌斯范数链式 38 与核心上界式 39。\n计算 $\\Delta G_k$ 的弗罗贝尼乌斯范数，由于右上与左下两块满足 $|\\Delta L_k^{\\mathrm{T}}|_F^2 = |\\Delta L_k|_F^2 = |\\operatorname{vec}(\\Delta L_k)|_F^2$，且 $|\\operatorname{vec}(\\Delta L_k^{\\mathrm{T}})|_F = |\\operatorname{vec}(\\Delta L_k)|_F$，故\n$$\\begin{aligned}\n|\\Delta G_k|_F &= \\sqrt{2|\\operatorname{vec}(\\Delta L_k)|_F^2 + \\left|(I_n \\otimes \\hat{K}_k^{\\mathrm{T}})\\operatorname{vec}(\\Delta L_k) + (\\hat{K}_k^{\\mathrm{T}} \\otimes I_n)\\operatorname{vec}(\\Delta L_k^{\\mathrm{T}})\\right|_F^2}.\n\\end{aligned}$$\n利用三角不等式与矩阵范数相容性放缩，原文在方程 38 中给出\n$$|\\Delta G_k|_F \\le \\sqrt{\\left(2 + \\left|(I_n \\otimes \\hat{K}_k^{\\mathrm{T}}) + (\\hat{K}_k^{\\mathrm{T}} \\otimes I_n)\\right|_F^2\\right)|\\operatorname{vec}(\\Delta L_k)|_F^2}.$$\n进一步注意到 $|\\operatorname{vec}(\\Delta L_k)|_F \\le |\\hat{\\mathcal{Y}}_k - \\bar{\\mathcal{Y}}_k|$，因为 $\\operatorname{vec}(\\Delta L_k)$ 仅是向量差 $\\hat{\\mathcal{Y}}_k - \\bar{\\mathcal{Y}}_k = \\begin{bmatrix} \\operatorname{vecs}(\\bar{P}_k - \\hat{P}_k) \\\\ \\operatorname{vec}(\\Delta L_k) \\end{bmatrix}$ 的下半子向量；同时由 $|\\hat{K}_k^{\\mathrm{T}} \\Delta L_k + \\Delta L_k^{\\mathrm{T}} \\hat{K}_k|_F \\le 2|\\hat{K}_k|_F|\\Delta L_k|_F$ 平方得 $4|\\hat{K}_k|_F^2|\\Delta L_k|_F^2$，联立方程 28、36 与 38 即可导出关键上界式 39：\n$$|\\Delta G_k|_F \\le \\sqrt{2 + 4|\\hat{K}_k|_F^2}\\,|\\hat{\\mathcal{Y}}_k - \\bar{\\mathcal{Y}}_k|.$$\n\n第三步，构造可行集 $\\mathcal{F}$ 并通过伪逆摄动式 40 证明结论 1 与结论 2。\n依据文献 36 定理 2，存在正常数 $\\delta_2 > 0$，只要 $|\\Delta G_k|_F < \\delta_2$，就有 $|\\hat{P}_k|_F < M_0$ 且 $|\\hat{K}_k|_F < M_1$ 对某 $M_0, M_1 > 0$ 成立。记 $\\bar{M} = \\max(M_0, M_1)$，定义一致有界的镇定策略集合：\n$$\\mathcal{F} = \\left\\{K \\in \\mathbb{R}^{m \\times n},\\; \\gamma_1(\\|\\Delta_z\\|) \\in \\mathcal{K} : |K|_F \\le \\bar{M},\\; |P_K|_F \\le \\bar{M},\\; (A - BK) \\text{ 为赫尔维茨矩阵, 且满足小增益条件 10}\\right\\},$$\n其中 $P_K$ 是策略 $K$ 对应的方程 8 之解。在集合 $\\mathcal{F}$ 上，式 39 中的系数 $\\sqrt{2 + 4|K|_F^2}$ 有一致上界 $\\sqrt{2 + 4\\bar{M}^2}$，而 $|\\hat{\\mathcal{Y}}_k - \\bar{\\mathcal{Y}}_k| = |\\Theta(\\hat{K}_k)^\\dagger \\Xi(\\hat{K}_k) - \\Theta^\\star(\\hat{K}_k)^\\dagger \\Xi^\\star(\\hat{K}_k)|$。因此，为使式 39 满足充分小要求，只需对所有 $K \\in \\mathcal{F}$ 及 $|w|_\\infty < h'$ 证明伪逆扰动不等式 40：\n$$\\left|\\Theta(K)^\\dagger \\Xi(K) - \\Theta^\\star(K)^\\dagger \\Xi^\\star(K)\\right| < \\alpha_1\\left(\\alpha_2|\\Theta(K) - \\Theta^\\star(K)|_F + |\\Xi(K) - \\Xi^\\star(K)|_F\\right).$$\n根据线性系统理论即文献 57，数据矩阵在外部扰动 $w$ 下的偏差满足\n$$\\left|[\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}] - [\\mathcal{I}_{xx}^\\star, \\mathcal{I}_{xu}^\\star, \\mathcal{I}_{x\\Delta_0}^\\star]\\right|_F < \\gamma_1(|w|_\\infty),$$\n其中 $\\gamma_1$ 为方程 23 定义的 $\\mathcal{K}$ 类函数。由于 $\\gamma_1$ 连续且 $\\gamma_1(0) = 0$，总能选取充分小的 $h < h'$，使得当 $|w|_\\infty < h$ 时，方程 40 右端足够小，进而保证 $|\\Delta G_k|_F < \\min\\{a_k, \\delta_2\\}$ 沿迭代归纳成立。由此不仅所有 $\\hat{K}_k$ 保持镇定，且当连续迭代值矩阵差满足 $|P_k - P_{k+1}| < \\epsilon$ 时可推出 $|P_k - P^\\star| < \\epsilon$，即 $\\limsup_{N \\to \\infty} |\\hat{P}_N - P^\\star| < \\epsilon$，结论 1 与结论 2 得证。\n\n第四步，通过不等式 41 证明结论 3。\n注意 $\\hat{K}_N = R^{-1} \\hat{L}_{N-1}$ 且 $K^\\star = R^{-1} B^{\\mathrm{T}} P^\\star$，插入中间项 $R^{-1} \\bar{L}_{N-1} = R^{-1} B^{\\mathrm{T}} \\hat{P}_{N-1}$ 作三角分解：\n$$\\hat{K}_N - K^\\star = R^{-1}(\\hat{L}_{N-1} - \\bar{L}_{N-1}) + R^{-1} B^{\\mathrm{T}}(\\hat{P}_{N-1} - P^\\star).$$\n取弗罗贝尼乌斯范数并利用 $|\\hat{L}_{N-1} - \\bar{L}_{N-1}|_F = |\\Delta L_{N-1}|_F \\le |\\Delta G_{N-1}|_F$，立即得到方程 41：\n$$|\\hat{K}_N - K^\\star|_F \\le |R^{-1}|_F|\\Delta G_{N-1}|_F + |R^{-1} B^{\\mathrm{T}}|_F|\\hat{P}_{N-1} - P^\\star|_F.$$\n结合式 39 可将 $|\\Delta G_{N-1}|_F$ 通过充分小的 $|w|_\\infty < h$ 压制到任意小，同时结论 2 已证 $\\limsup_{N \\to \\infty} |\\hat{P}_N - P^\\star| < \\epsilon$，故总能通过适当选取 $h$ 得到 $\\limsup_{N \\to \\infty} |\\hat{K}_N - K^\\star| < \\epsilon$。至此定理 2 全部三条结论证明完毕。",
+      "keyTakeaway": "定理 2 后半部分通过误差传导链 $|w|_\\infty \\to \\text{数据矩阵偏差} \\to |\\hat{\\mathcal{Y}}_k - \\bar{\\mathcal{Y}}_k| \\to |\\Delta G_k|_F \\to (|\\hat{P}_N - P^\\star|, |\\hat{K}_N - K^\\star|)$ 建立了扰动上界与策略邻域精度之间的定量联系。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III · Theorem 2 Proof Eqs. (38)–(41)",
+        "verbatimQuote": "By [36, Theorem 2], if |1Gk|F < δ2, we have | ˆPk|F < M0, | ˆK k|F < M1 for some M1 > 0. Let ¯M = max(M0, M1) and define a set F = {K ∈Rm×n, γ1(∥1z∥) ∈K : |K|F ≤¯M, |PK|F ≤¯M, (A −BK) is Hurwitz, and (10) is satisfied} where PK is the solution to (8). Then to fulfill (39), it is sufficient to prove that for all K ∈F and |w|∞< h′ we have |2(K)†4(K) −2⋆(K)†4⋆(K)| < α1(α2|2(K) −2⋆(K)|F + |4(K) −4⋆(K)|F) (40) for any K ∈F.",
+        "highlightAnchors": [
+          "is Hurwitz, and (10) is satisfied",
+          "it is sufficient to prove that for all",
+          "Item 3) is proved by using the fact"
+        ],
+        "highlightKeywords": [
+          "(A −BK) is Hurwitz, and (10) is satisfied",
+          "it is sufficient to prove that for all",
+          "for any K ∈F"
+        ],
+        "image": "evidence/P27/P27-Q15.webp",
+        "fullPageImage": "pages/P27/p06.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P27-Q16",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 IV 节含调速器的双机电力系统仿真实验中，关于子系统划分、权重矩阵、初始状态与四组工况参数的设置，下列哪一项与论文第 6 至第 7 页完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一台发电机作为参考的 $z$ 子系统，第二台发电机作为受控的 $x$ 子系统，权重矩阵取 $Q = 10^3 I_3$ 与 $R = 10$。"
+        },
+        {
+          "key": "B",
+          "text": "探索噪声在 $[0, 10\\,\\mathrm{s}]$ 内持续施加，外部未知扰动设为高斯白噪声并分别按 $\\xi = 0.1$ 与 $\\xi = 1.0$ 缩放。"
+        },
+        {
+          "key": "C",
+          "text": "初始增益 $K^1 = [1500, 2239.8, 1519.5]$ 接近最优增益而 $K^2 = [1010, 1508.1, 1023.1]$ 远离最优增益。"
+        },
+        {
+          "key": "D",
+          "text": "第一台发电机对应 $x$ 子系统且第二台为参考的 $z$ 子系统；权重取 $Q = 10^6 I_3, R = 1$；探索噪声施加于 $[0, 2.5\\,\\mathrm{s}]$；外部扰动取 $\\Delta = \\xi\\sin(30t)$ 并测试 $\\xi = 0.01$ 与 $\\xi = 2.50$，以及初始增益 $K^1 = [1010, 1508.1, 1023.1]$ 与 $K^2 = [1500, 2239.8, 1519.5]$。"
+        }
+      ],
+      "answer": "D",
+      "explanation": "核对第 6 页末尾与第 7 页表 II 及正文设置。实验中第一台发电机施加有界加性正弦噪声并对应受控的 $x$ 子系统，第二台发电机作为参考机对应 $z$ 子系统，故选项 A 颠倒了主从角色与权重设置。实际权重矩阵为 $Q = 10^6 I_3$ 与 $R = 1$，探索噪声施加时段为 $[0, 2.5\\,\\mathrm{s}]$，外部扰动设为正弦信号 $\\Delta = \\xi\\sin(30t)$ 且缩放系数取 $\\xi = 0.01$ 与 $\\xi = 2.50$，故选项 B 错误。两组初始镇定增益中，$K^1 = [1010, 1508.1, 1023.1]$ 靠近最优增益，其初始值矩阵误差 $|P_{K^1} - P^\\star|_F = 20.6293$；$K^2 = [1500, 2239.8, 1519.5]$ 远离最优增益，其初始误差 $|P_{K^2} - P^\\star|_F = 1031.5$，故选项 C 将 $K^1$ 与 $K^2$ 互换。综上正确答案为 D。",
+      "keyTakeaway": "双机电力系统仿真以 1 号机为 $x$ 子系统、2 号机为参考 $z$ 子系统，采用 $Q = 10^6 I_3, R = 1$、$[0, 2.5\\,\\mathrm{s}]$ 探索期、正弦扰动 $\\Delta = \\xi\\sin(30t)$ 及 $K^1, K^2$ 与 $\\xi = 0.01, 2.50$ 组成的四组实验。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV · Simulation Parameters",
+        "verbatimQuote": "We consider two different initial control gain matrices ˆK 0, and two different scaling values ξ. The two different initial control gain matrices are considered such that K 1 = [1010, 1508.1, 1023.1] is a control gain near the optimal one with |PK 1 −P⋆|F = 20.6293 and K 2 = [1500, 2239.8, 1519.5] is a control gain far from the optimal one with |PK 2 −P⋆|F = 1031.5. The unknown disturbance 1(t) is scaled by ξ = 0.01 and ξ = 2.50. For simulation purposes we assume 1 = ξ sin (30t). The results of the experiments conducted are depicted in Figs. 2-3.",
+        "highlightAnchors": [
+          "is a control gain near the optimal one",
+          "is a control gain far from the optimal one",
+          "results of the experiments conducted are depicted"
+        ],
+        "highlightKeywords": [
+          "control gain near the optimal one",
+          "control gain far from the optimal one",
+          "scaled by ξ = 0.01 and ξ = 2.50"
+        ],
+        "image": "evidence/P27/P27-Q16.webp",
+        "fullPageImage": "pages/P27/p07.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P27-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "观察第 7 页图 2 与图 3 给出的四组实验结果，关于最终值矩阵误差 $|\\bar{P}_k - P^\\star|_F$、收敛步数与系统状态范数响应，下列分析哪一项正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当扰动缩放系数增大至 $\\xi = 2.50$ 且初始增益取远离最优解的 $K^2$ 时，算法 1 发生发散，无法收敛到 $P^\\star$ 附近。"
+        },
+        {
+          "key": "B",
+          "text": "四种工况均成功收敛至近似最优解，最终 $|\\bar{P}_k - P^\\star|_F$ 分别为 $0.1393$、$0.1983$、$0.6499$ 与 $1.0216$，对应迭代步数分别为 $5$、$7$、$8$、$10$，增大 $\\xi$ 或选用 $K^2$ 会增大残余误差与迭代次数。"
+        },
+        {
+          "key": "C",
+          "text": "在图 2 的四种工况下，无论 $\\xi$ 取 $0.01$ 还是 $2.50$，最终误差 $|\\bar{P}_k - P^\\star|_F$ 均在第 5 步精确衰减至 $0$。"
+        },
+        {
+          "key": "D",
+          "text": "图 3 表明只有在 $\\xi = 0.01$ 时联合状态范数 $\\|[x^{\\mathrm{T}}, z^{\\mathrm{T}}]^{\\mathrm{T}}\\|$ 才能收敛，而在 $\\xi = 2.50$ 时状态范数始终高于 $10$。"
+        }
+      ],
+      "answer": "B",
+      "explanation": "直接核对第 7 页图 2 与图 3 的曲线标注与文字分析。图 2 四个子图分别对应四组 $(\\xi, \\hat{K}_0)$ 配置下的 $|\\bar{P}_k - P^\\star|_F$ 迭代收敛曲线：\n- 工况一 $\\xi = 0.01, \\hat{K}_0 = K^1$：从约 $20.63$ 迅速下降，在第 $k = 5$ 步收敛至标注终值 $0.1393$；\n- 工况二 $\\xi = 0.01, \\hat{K}_0 = K^2$：从约 $1031.5$ 迅速下降，在第 $k = 7$ 步收敛至标注终值 $0.1983$；\n- 工况三 $\\xi = 2.50, \\hat{K}_0 = K^1$：从约 $20.63$ 下降，在第 $k = 8$ 步收敛至标注终值 $0.6499$；\n- 工况四 $\\xi = 2.50, \\hat{K}_0 = K^2$：从约 $1031.5$ 下降，在第 $k = 10$ 步收敛至标注终值 $1.0216$。\n由此可见，即使同时存在较大扰动 $\\xi = 2.50$ 与远离最优解的初始增益 $K^2$，算法 1 依然稳定收敛到 $P^\\star$ 附近的小邻域，并非发散，故排除选项 A；由于不可测外部扰动持续作用，终值维持在半径大于 $0$ 的小邻域内且随 $\\xi$ 与初始距离增大而略有增加，并非在第 5 步精确降为 0，故排除选项 C。图 3 中四个工况的联合状态范数 $\\|[x^{\\mathrm{T}}, z^{\\mathrm{T}}]^{\\mathrm{T}}\\|$ 在 $[0, 2.5\\,\\mathrm{s}]$ 探索阶段后均快速衰减并在约 $5$ 至 $6\\,\\mathrm{s}$ 后趋近于 $0$ 且稳定保持至 $15\\,\\mathrm{s}$，故选项 D 错误。正确答案为 B。",
+      "keyTakeaway": "四组工况均验证了定理 2 的邻域收敛特性：误差终值按 $(\\xi=0.01, K^1) < (\\xi=0.01, K^2) < (\\xi=2.50, K^1) < (\\xi=2.50, K^2)$ 依次为 $0.1393, 0.1983, 0.6499, 1.0216$，状态范数均保持一致最终有界。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV · Simulation Results Discussion",
+        "verbatimQuote": "It is noticed that even with the existence of the dynamic uncertainties and external disturbance, the algorithm still con- verges to a near optimal solution for all four cases, considering those cases with K 2 as an initial stabilizing control policy which is far from the optimal control policy. The efficiency of the proposed method is also revealed with increasing the bound of the unknown disturbance, and by starting with a control policy far from the optimal control policy. Notably, the learned policy will still converge as long as the initial value matrix P0 is within some neighborhood of P⋆.",
+        "highlightAnchors": [
+          "even with the existence of the dynamic uncertainties",
+          "increasing the bound of the unknown disturbance",
+          "is within some neighborhood of"
+        ],
+        "highlightKeywords": [
+          "near optimal solution for all four cases",
+          "increasing the bound of the unknown disturbance",
+          "initial value matrix P0 is within some neighborhood of P⋆"
+        ],
+        "image": "evidence/P27/P27-Q17.webp",
+        "fullPageImage": "pages/P27/p07.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P27-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "针对第 IV 节含调速器的双机电力系统仿真实例，完整完成以下推导与分析：第一，写出原始动力学方程 42 至 45 并推导偏差形式方程 46 至 48 与耦合项 $d_i(t)$ 的上界估计；第二，说明该双机系统如何对应到部分线性互联模型 1 至 2，并列出表 II 的全部物理参数、初值与控制设置；第三，定量对比图 2 与图 3 在四组 $(\\xi, \\hat{K}_0)$ 工况下的收敛表现，归纳实验揭示的核心规律。",
+      "answer": "1. 模型变换与耦合界：定义偏差变量 $\\Delta \\delta_i = \\delta_i - \\delta_{i0}$、$\\Delta \\omega_i = \\omega_i - \\omega_{i0}$、$\\Delta P_{mi} = P_{mi} - P_{ei}$ 与等效输入 $u_i = u_{gi} - P_{ei}$，将方程 42 至 45 化为 $\\Delta \\dot{\\delta}_i = \\Delta \\omega_i$、$\\Delta \\dot{\\omega}_i = -\\frac{D_i}{2H_i}\\Delta \\omega_i + \\frac{\\omega_0}{2H_i}\\Delta P_{mi}$ 与 $\\Delta \\dot{P}_{mi} = \\frac{1}{T_i}(-\\Delta P_{mi} + u_i - d_i)$，其中耦合项 $d_i(t) = E'_{qi} \\sum_{j=1, j\\neq i}^2 E'_{qj}[B_{ij}\\cos\\delta_{ij} - G_{ij}\\sin\\delta_{ij}](\\Delta \\omega_i - \\Delta \\omega_j)$；取 $\\beta > \\max_{1\\le i,j\\le 2}[E'_{qi}E'_{qj}(|B_{ij}|+|G_{ij}|)]$ 可得 $|d_i(t)| \\le \\beta \\sum_{j=1}^2 |\\Delta \\omega_i - \\Delta \\omega_j|$。\n2. 互联映射与参数：将 1 号机设为 $x$ 子系统、2 号机设为参考 $z$ 子系统，令 $y_1 = \\Delta \\omega_1$ 并把 1 号机上的 $d_1$ 对应为 $\\Delta_0(z, y)$，施加外部正弦扰动 $\\Delta = \\xi\\sin(30t)$。表 II 参数为 $D_1=6.4, D_2=3\\,\\mathrm{p.u.}$，$H_1=100, H_2=6.4\\,\\mathrm{s}$，$T_1=6, T_2=6.3\\,\\mathrm{s}$，$\\omega_0=314.159\\,\\mathrm{rad/s}$，$B_{12}=0.1875, G_{12}=0.05194\\,\\Omega^{-1}$，$\\delta_{10}=1.9, \\delta_{20}=1.7\\,\\mathrm{rad}$，$E'_{q1}=1.2, E'_{q2}=1.5\\,\\mathrm{p.u.}$；权重 $Q=10^6 I_3, R=1$，初值 $x_0=[3.5, 10, 9]^{\\mathrm{T}}, z(0)=[-10, 6, -5]^{\\mathrm{T}}$。\n3. 四组工况定量规律：图 2 中四组终值 $|\\bar{P}_k - P^\\star|_F$ 与迭代步数依次为 $(\\xi=0.01, K^1)$ 于 $k=5$ 达 $0.1393$、$(\\xi=0.01, K^2)$ 于 $k=7$ 达 $0.1983$、$(\\xi=2.50, K^1)$ 于 $k=8$ 达 $0.6499$、$(\\xi=2.50, K^2)$ 于 $k=10$ 达 $1.0216$；图 3 显示四组工况的联合状态范数均在约 $5$ 至 $6\\,\\mathrm{s}$ 后衰减至 $0$ 附近，验证了只要 $P_0$ 处于 $P^\\star$ 的适当邻域内，增大扰动幅值与远离最优初始增益时算法仍具鲁棒收敛性。",
+      "explanation": "第一步，写出双机电力系统原始方程 42 至 45 并推导偏差方程 46 至 48。\n对于第 $i \\in \\{1, 2\\}$ 台带调速器的同步发电机，第 6 页给出动态方程：\n$$\\begin{aligned}\n\\dot{\\delta}_i(t) &= \\omega_i(t), \\\\\n\\dot{\\omega}_i(t) &= -\\frac{D_i}{2H_i}\\omega_i + \\frac{\\omega_0}{2H_i}\\left(P_{mi}(t) + P_{ei}(t)\\right), \\\\\n\\dot{P}_{mi}(t) &= \\frac{1}{T_i}\\left(-P_{mi} + u_{gi}(t)\\right), \\\\\nP_{ei}(t) &= E'_{qi} \\sum_{j=1}^2 E'_{qj}\\left[B_{ij}\\sin\\delta_{ij}(t) + G_{ij}\\cos\\delta_{ij}(t)\\right],\n\\end{aligned}$$\n其中 $\\delta_i(t)$ 为第 $i$ 台发电机功角，$\\delta_{ij} = \\delta_i(t) - \\delta_j(t)$ 为两机功角差，$\\omega_i(t)$ 为相对转子转速，$P_{mi}(t)$ 与 $P_{ei}(t)$ 分别为机械功率与电磁功率，$u_{gi}(t)$ 为调速器控制信号。\n定义平衡点偏差状态 $\\Delta \\delta_i(t) = \\delta_i(t) - \\delta_{i0}$、$\\Delta \\omega_i(t) = \\omega_i(t) - \\omega_{i0}$、$\\Delta P_{mi}(t) = P_{mi}(t) - P_{ei}(t)$ 及等效控制输入 $u_i(t) = u_{gi}(t) - P_{ei}(t)$。对 $P_{ei}(t)$ 求时间导数并注意到 $\\dot{\\delta}_{ij} = \\Delta \\omega_i - \\Delta \\omega_j$，得互联功率变化率：\n$$d_i(t) = E'_{qi} \\sum_{j=1,\\; j \\neq i}^2 E'_{qj}\\left[B_{ij}\\cos\\delta_{ij} - G_{ij}\\sin\\delta_{ij}\\right]\\left(\\Delta \\omega_i(t) - \\Delta \\omega_j(t)\\right).$$\n相应地，在忽略标称符号差异并按平衡态整理后得到论文方程 46 至 48：\n$$\\begin{aligned}\n\\Delta \\dot{\\delta}_i(t) &= \\Delta \\omega_i(t), \\\\\n\\Delta \\dot{\\omega}_i(t) &= -\\frac{D_i}{2H_i}\\Delta \\omega_i(t) + \\frac{\\omega_0}{2H_i}\\Delta P_{mi}(t), \\\\\n\\Delta \\dot{P}_{mi}(t) &= \\frac{1}{T_i}\\left(-\\Delta P_{mi}(t) + u_i(t) - d_i(t)\\right).\n\\end{aligned}$$\n因 $|\\cos\\delta_{ij}| \\le 1$ 且 $|\\sin\\delta_{ij}| \\le 1$，取已知正常数 $\\beta > 0$ 满足\n$$\\max_{1 \\le i, j \\le 2}\\left[E'_{qi} E'_{qj}\\left(|B_{ij}| + |G_{ij}|\\right)\\right] < \\beta,$$\n利用三角不等式立得 $|B_{ij}\\cos\\delta_{ij} - G_{ij}\\sin\\delta_{ij}| \\le |B_{ij}| + |G_{ij}|$，于是耦合非线性项满足线性增长上界\n$$|d_i(t)| \\le \\beta \\sum_{j=1}^2 |\\Delta \\omega_i - \\Delta \\omega_j|,$$\n这验证了动态不确定性相对转速输出具备有界增益特征，与假设 3 的 IOS 结构相容。\n\n第二步，建立向互联模型 1 至 2 的映射并汇总实验参数。\n作者将 1 号机视为受控的 $x$ 子系统，2 号机视为参考的 $z$ 子系统，并在原文中定义状态向量 $x = [\\delta_1(t),\\; \\Delta\\omega_1(t),\\; \\Delta P_{e1}(t)]^{\\mathrm{T}}$、$z = [\\delta_2(t),\\; \\Delta\\omega_2(t),\\; \\Delta P_{e2}(t)]^{\\mathrm{T}}$、输出 $y_1 = \\Delta\\omega_1(t)$ 及互联不确定性 $\\Delta_0(z, y) = E'_{q1} E'_{q2}[B_{ij}\\cos\\delta_{ij} - G_{ij}\\sin\\delta_{ij}][\\Delta\\omega_i(t) - \\Delta\\omega_j(t)]$，同时对 1 号机施加有界正弦外部扰动 $\\Delta(t) = \\xi\\sin(30t)$。\n表 II 给出的全部物理参数数值为：\n- 阻尼系数 $D_1 = 6.4\\,\\mathrm{p.u.}$、$D_2 = 3\\,\\mathrm{p.u.}$；\n- 惯性时间常数 $H_1 = 100\\,\\mathrm{s}$、$H_2 = 6.4\\,\\mathrm{s}$；\n- 调速器时间常数 $T_1 = 6\\,\\mathrm{s}$、$T_2 = 6.3\\,\\mathrm{s}$；\n- 同步角频率 $\\omega_0 = 314.159\\,\\mathrm{rad/s}$；\n- 线路电纳与电导 $B_{12} = 0.1875\\,\\Omega^{-1}$、$G_{12} = 0.05194\\,\\Omega^{-1}$；\n- 平衡功角 $\\delta_{10} = 1.9\\,\\mathrm{rad}$、$\\delta_{20} = 1.7\\,\\mathrm{rad}$；\n- 暂态电势 $E'_{q1} = 1.2\\,\\mathrm{p.u.}$、$E'_{q2} = 1.5\\,\\mathrm{p.u.}$。\n控制与学习设置为：权重矩阵 $Q = 10^6 I_3$、$R = 1$；在 $[0, 2.5\\,\\mathrm{s}]$ 内施加探索噪声采集数据；初值 $x_0 = [3.5,\\; 10,\\; 9]^{\\mathrm{T}}$、$z(0) = [-10,\\; 6,\\; -5]^{\\mathrm{T}}$；两组初始镇定增益为接近最优的 $K^1 = [1010,\\; 1508.1,\\; 1023.1]$ 对应 $|P_{K^1} - P^\\star|_F = 20.6293$，以及远离最优的 $K^2 = [1500,\\; 2239.8,\\; 1519.5]$ 对应 $|P_{K^2} - P^\\star|_F = 1031.5$；两组扰动缩放因子为 $\\xi = 0.01$ 与 $\\xi = 2.50$。\n\n第三步，定量剖析图 2 与图 3 的四组实验结果。\n在图 2 的值矩阵收敛误差 $|\\bar{P}_k - P^\\star|_F$ 对比中：\n1. $\\xi = 0.01, \\hat{K}_0 = K^1$：第 0 步为 $20.6293$，第 1 步即骤降至约 $1.7$，第 5 步收敛到 $0.1393$；\n2. $\\xi = 0.01, \\hat{K}_0 = K^2$：第 0 步高达 $1031.5$，前 3 步快速跌落至 $1$ 以下，第 7 步收敛到 $0.1983$；\n3. $\\xi = 2.50, \\hat{K}_0 = K^1$：扰动放大 250 倍后收敛步数增至 8 步，终值误差为 $0.6499$；\n4. $\\xi = 2.50, \\hat{K}_0 = K^2$：在最严苛组合下仍于第 10 步稳定收敛，终值误差为 $1.0216$，相对初始误差 $1031.5$ 下降三个数量级。\n在图 3 的状态轨迹范数 $\\|[x^{\\mathrm{T}}, z^{\\mathrm{T}}]^{\\mathrm{T}}\\|$ 响应中，四组工况的整体时间历程高度一致：从初始约 $18.8$ 至 $21$ 量级迅速下降，在 $[0, 2.5\\,\\mathrm{s}]$ 探索噪声区间内呈现局部平缓波动，如各面板中 $t \\in [0, 4.5\\,\\mathrm{s}]$ 放大插图所示，结束探索并切入所学鲁棒最优增益后平滑衰减，至 $t \\approx 5$ 至 $6\\,\\mathrm{s}$ 进入 0 附近并保持至 $15\\,\\mathrm{s}$。\n综合图 2 与图 3 可归纳三条核心规律：第一，算法 1 具有接近牛顿型的快速初期下降特性；第二，增大外部扰动幅值 $\\xi$ 或拉大初始增益与最优增益的距离，均会轻微扩大终值残差邻域半径并增加 2 至 5 次迭代，但不会破坏收敛性；第三，只要初始值矩阵 $P_0$ 处于 $P^\\star$ 的某一邻域内，所学控制策略就能同时抵御动态不确定性与未知外部扰动。",
+      "keyTakeaway": "双机电力系统通过偏差变换把电磁功率变化率转化为符合小增益结构的互联不确定性 $d_i(t)$，四组量化结果验证了残差邻域半径随扰动幅值 $\\xi$ 增长但全程稳定收敛。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV · Two-Machine Power System Setup",
+        "verbatimQuote": "In addition, we consider 1(t) to be some additive bounded noise generated by sinusoidal signals where these additive noises are applied to the first machine, which represents the x-system. The second machine, which represents the z-system, is considered to be the reference machine. The values of the parameters used in the simulation are shown in Table II, with their descriptions given in [62]. The weight matrices are chosen to be Q = 106I3 and R = 1. Algorithm 1 is applied on the described system with applying exploration noise over the time period [0, 2.5(s)].",
+        "highlightAnchors": [
+          "additive bounded noise generated by sinusoidal signals",
+          "is considered to be the reference machine",
+          "exploration noise over the time period"
+        ],
+        "highlightKeywords": [
+          "first machine, which represents the x-system",
+          "second machine, which represents the z-system",
+          "exploration noise over the time period"
+        ],
+        "image": "evidence/P27/P27-Q18.webp",
+        "fullPageImage": "pages/P27/p06.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P27-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 V 节结论部分所总结的核心研究成果，下列哪一项与论文陈述完全吻合？",
+      "options": [
+        {
+          "key": "A",
+          "text": "论文提出的方法虽然无需已知系统动态，但必须依赖全状态测量以及外部扰动的实时精确观测值。"
+        },
+        {
+          "key": "B",
+          "text": "论文针对离散时间纯非线性切换系统设计了值迭代算法，并证明了闭环状态可在固定时间内收敛至原点。"
+        },
+        {
+          "key": "C",
+          "text": "论文提出了面向连续时间部分线性互联系统的数据驱动鲁棒策略迭代方法，同时考虑 PI 迭代计算误差、动态不确定性与未知有界外部扰动，给出了新的外部扰动上界条件，并借助 IOS、SUO 与小增益理论仅凭部分状态与输入的不完美数据保证了闭环 UUB。"
+        },
+        {
+          "key": "D",
+          "text": "论文在结论中证明了无论外部扰动上界多大，所提出的数据驱动策略迭代算法都能将闭环控制策略精确收敛至真实最优策略且误差严格为 0。"
+        }
+      ],
+      "answer": "C",
+      "explanation": "逐句核对第 7 页第 V 节 Conclusion。结论明确指出：论文针对连续时间部分线性互联系统的鲁棒最优控制问题提出了一种新型数据驱动鲁棒策略迭代方法，由此排除针对离散时间切换系统与值迭代、固定时间收敛的选项 B。该方法同时考虑了策略迭代过程引发的计算误差、动态不确定性与未知有界扰动，建立了关于外部扰动上界的新条件，使所学策略接近真实鲁棒最优策略，而不是在任意大扰动下实现误差严格为 0 的精确收敛，故排除选项 D。同时，论文特别强调该方法既不依赖系统动力学知识，也不依赖外部扰动测量，仅利用由部分状态与控制输入组成的不完美数据，结合输入到输出稳定性、强无界可观性与小增益理论保证了闭环解的一致最终有界性 UUB，故排除要求全状态与扰动精确测量的选项 A。正确答案为 C。",
+      "keyTakeaway": "第 V 节核心结论概括为四要素：连续时间部分线性互联对象、三类误差与不确定性并行处理、新外部扰动上界条件、以及仅凭不完美数据的 IOS/SUO/小增益 UUB 保障。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section V · Conclusion",
+        "verbatimQuote": "In this paper, a novel data-driven robust policy iteration (PI) method is proposed for solving the robust optimal control problem of continuous-time, partially linear, interconnected systems. The proposed method considers computational errors resulted from the iterative process of PI, the dynamic uncer- tainties and unknown bounded disturbances. We have reached a new condition on the bound of the external disturbances such that the learned policy is close to the actual robust optimal policy. Through the properties of input-to-output stability and strong unboundedness observability, and the small-gain theory, the solution of the closed-loop system is guaranteed to be uniformly ultimately bounded.",
+        "highlightAnchors": [
+          "novel data-driven robust policy iteration",
+          "new condition on the bound of the external disturbances",
+          "guaranteed to be uniformly ultimately bounded"
+        ],
+        "highlightKeywords": [
+          "computational errors resulted from the iterative process of PI",
+          "new condition on the bound of the external disturbances",
+          "guaranteed to be uniformly ultimately bounded"
+        ],
+        "image": "evidence/P27/P27-Q19.webp",
+        "fullPageImage": "pages/P27/p07.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P27-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "综合",
+      "points": 10,
+      "stem": "综合第 V 节结论与全篇假设、定理及仿真讨论，系统回答以下三个问题：第一，归纳第 V 节明确给出的核心结论；第二，逐项梳理论文框架在理论前提与工程实施层面显式存在的局限与约束条件，并明确说明第 V 节是否单列未来工作段落；第三，针对上述每一项显式限制，提出逻辑自洽、与该领域衔接的后续研究拓展方向。",
+      "answer": "1. 第 V 节核心结论：针对连续时间部分线性互联系统提出无模型数据驱动鲁棒策略迭代方法，并行应对 PI 计算误差、动态不确定性与未知有界外部扰动，建立外部扰动上界条件使所学策略逼近真实鲁棒最优策略，依托 IOS、SUO 与小增益理论仅凭部分状态与输入的不完美数据保证闭环解 UUB，并通过双机电力系统仿真完成验证。\n2. 显式局限与约束：第 V 节为紧凑的一段式总结，并未单独列出未来工作小节；但结合全篇假设、定理与仿真讨论，显式约束包括六项：第一，算法 1 必须给定初始镇定增益 $\\hat{K}_0$ 且第 7 页指出 $P_0$ 需位于 $P^\\star$ 的某一邻域内；第二，假设 1 仍要求动态不确定性 $\\Delta_0(z, y)$ 在学习阶段可测量；第三，定理 2 要求不可测扰动项满足充分小上界 $|w|_\\infty < h$ 仅得 $\\epsilon$-邻域收敛；第四，系统需满足小增益条件 10 与假设 3 至 4 的 IOS/SUO 性质；第五，在线采集阶段必须注入探索噪声满足 $\\frac{n(n+1)}{2} + 2nm$ 维持续激励秩条件 31；第六，模型局限于部分线性且扰动与不确定性均经控制通道 $B$ 匹配的互联结构。\n3. 后续拓展方向：结合值迭代或混合迭代消除对初始镇定增益与初始邻域的依赖；引入扰动观测器或动态输出反馈去除学习期 $\\Delta_0$ 可测需求；融合经验回放或并发学习放宽持续激励条件；将鲁棒 PI 拓展至非匹配互联、全非线性系统、多智能体分散协同及含通信约束与输入饱和的实际工业系统。",
+      "explanation": "第一步，准确归纳第 V 节的核心结论。\n第 7 页第 V 节以凝练的一段总结了全文成果，共涵盖五个要点：\n1. 研究对象与方法：面向连续时间部分线性互联系统的鲁棒最优控制问题，提出一种新型数据驱动鲁棒策略迭代 PI 方法。\n2. 误差与不确定性统一建模：同步将策略迭代引发的计算误差、动态不确定性与未知有界外部扰动纳入分析。\n3. 扰动上界条件：建立了新的外部扰动上界条件，确保迭代所得控制策略落在真实鲁棒最优策略的小邻域内。\n4. 闭环稳定性保障与数据需求：无需已知系统动力学或外部扰动，仅依托部分状态与控制输入的不完美数据，利用 IOS、SUO 与小增益理论证明闭环解一致最终有界 UUB。\n5. 实例验证：通过双机电力系统调速器控制算例验证了方法的有效性与实用性。\n\n第二步，客观核查全篇显式存在的理论前提与实践限制。\n需要如实说明，论文第 V 节原文并未单独撰写未来展望段落，但从全篇的假设 1 至 4、定理 1、定理 2、算法 1 与第 IV 节实验讨论中可以清晰提炼出六项显式约束：\n1. 初始镇定策略与邻域限制：算法 1 第 1 步要求提前获知一个镇定控制增益 $\\hat{K}_0$，第 2 页贡献第 5 条与第 7 页仿真讨论进一步强调，初始策略或初始值矩阵 $P_0$ 需位于最优解 $P^\\star$ 的某一邻域之内。\n2. 学习期动态不确定性可测限制：假设 1 虽免除了外部扰动 $\\Delta$ 的测量要求，也免除了实施期对 $\\Delta_0$ 的测量，但仍要求互联动态不确定性 $\\Delta_0(z, y)$ 在学习数据采集阶段可测，用于构造回归矩阵 $\\Theta(\\hat{K}_k)$ 中的 $-2\\mathcal{I}_{x\\Delta_0}$ 项。\n3. 小扰动上界与邻域残差：定理 2 依赖未知正上界 $h$ 满足 $|w|_\\infty < h$，当扰动过大时可能破坏 $|\\Delta G_k|_F < a_k$ 与镇定保持性；且只要存在不为 $0$ 的外部扰动，最终策略只能收敛至 $\\epsilon$-邻域，图 2 中 $\\xi = 2.50$ 时残余误差增至 $0.6499$ 至 $1.0216$。\n4. 小增益与子系统结构条件：定理 1 依赖 $z$ 子系统满足假设 3 至 4 的 IOS 与 SUO 性质，且互联增益必须满足严格小增益条件 10；对强耦合高增益互联系统可能难以直接满足。\n5. 持续激励秩条件与探索噪声注入：注 2 方程 31 要求在线施加探索噪声直至 $[\\mathcal{I}_{xx}, \\mathcal{I}_{xu}, \\mathcal{I}_{x\\Delta_0}]$ 达到 $\\frac{n(n+1)}{2} + 2nm$ 满秩，高维系统中数据采集窗口长度与激励能量均会显著上升。\n6. 部分线性匹配结构限制：方程 1 假定主子系统为线性结构，且动态不确定性 $\\Delta_0$ 与外部扰动 $\\Delta$ 均通过输入矩阵 $B$ 进入系统，属于匹配不确定性结构，尚未覆盖非匹配互联或完全非线性动态。\n\n第三步，针对上述限制提出严谨的未来研究拓展方向。\n1. 解除初始镇定策略依赖：结合引言提及的值迭代 VI、混合迭代或同伦策略迭代思想，在未知动力学与含噪数据条件下实现无初始镇定策略启动，并进一步衔接鲁棒 PI 的二次收敛阶段。\n2. 去除学习期 $\\Delta_0$ 可测假设并弱化状态测量需求：引入基于输出数据的状态观测器或互联扰动估计器，使学习阶段仅需局部输出与输入信号，同时量化观测误差对鲁棒 PI 摄动阈值 $a_k$ 的影响。\n3. 放宽持续激励与降低数据维数：结合历史数据经验回放、事件触发采样或降维子空间投影，在低激励甚至无持续探索噪声条件下降低对物理设备的扰动。\n4. 拓展至非匹配与全非线性大规模互联网络：利用神经网络或模糊逻辑函数逼近器结合小增益设计，将鲁棒 PI 的扰动摄动分析推广至非匹配互联、输入饱和、时变拓扑及含通信时延的分布式多机电力系统与微电网控制。",
+      "keyTakeaway": "准确把握论文成果既要总结第 V 节的五项显式结论，也要客观识别初始稳定策略邻域、学习期 $\\Delta_0$ 可测性、小扰动上界 $h$、小增益条件、持续激励秩条件与匹配结构这六项核心约束。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section V · Conclusion & Scope",
+        "verbatimQuote": "We have reached a new condition on the bound of the external disturbances such that the learned policy is close to the actual robust optimal policy. Through the properties of input-to-output stability and strong unboundedness observability, and the small-gain theory, the solution of the closed-loop system is guaranteed to be uniformly ultimately bounded. Notably, the proposed method does not require the knowledge of the system dynamics or the disturbances, but the imperfect data, i.e., partial states and inputs. An illustrative example is applied, and its simulation results validate the efficacy of the proposed PI method.",
+        "highlightAnchors": [
+          "new condition on the bound of the external disturbances",
+          "does not require the knowledge of the system dynamics",
+          "validate the efficacy of the proposed"
+        ],
+        "highlightKeywords": [
+          "close to the actual robust optimal policy",
+          "does not require the knowledge of the system dynamics or the disturbances",
+          "imperfect data, i.e., partial states and inputs"
+        ],
+        "image": "evidence/P27/P27-Q20.webp",
+        "fullPageImage": "pages/P27/p07.webp",
+        "highlightLines": 10
+      }
+    }
+  ]
+}

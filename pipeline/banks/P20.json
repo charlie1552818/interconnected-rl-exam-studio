@@ -1,0 +1,872 @@
+{
+  "paperId": "P20",
+  "code": "P20",
+  "order": 20,
+  "title": "Optimized Backstepping Tracking Control Using Reinforcement Learning for Quadrotor Unmanned Aerial Vehicle System",
+  "titleZh": "基于强化学习的四旋翼无人机系统优化反步跟踪控制",
+  "authors": "Guoxing Wen, Wei Hao, Weiwei Feng, and Kaizhou Gao",
+  "year": 2022,
+  "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+  "venueShort": "TSMC-S",
+  "volIssuePages": "Vol. 52, No. 8, pp. 5004-5015, August 2022",
+  "doi": "10.1109/TSMC.2021.3112688",
+  "url": "https://ieeexplore.ieee.org/document/9546986/",
+  "pdfFilename": "20 Wen et al. - 2022 - TSMC-S - Optimized Backstepping Tracking Control Using RL for Quadrotor UAV.pdf",
+  "pageCount": 12,
+  "tags": [
+    "四旋翼无人机",
+    "优化反步控制",
+    "执行-评判强化学习",
+    "径向基神经网络",
+    "欠驱动耦合系统",
+    "免持续激励条件"
+  ],
+  "summaryZh": "该文将强化学习与反步控制相结合，面向具有欠驱动特征与强非线性耦合的四旋翼无人机系统提出一种优化反步跟踪控制方案。文中将四旋翼动力学划分为经由旋转矩阵耦合的平动位置外环与转动姿态内环两个互联子系统，通过引入中间控制向量处理平动子系统的欠驱动问题，并在位置与姿态两步反步设计的终端步骤中构造简化执行-评判神经网络强化学习算法以逼近哈密顿-雅可比-贝尔曼方程最优梯度解。该强化学习更新律由近似哈密顿函数的驻点条件与权值差正定函数导出，结构简化，不依赖精确模型动态知识，且无需传统强化学习所需的持续激励条件。最终利用复合李雅普诺夫函数与比较引理证明闭环误差信号满足半全局一致最终有界性，并通过 MATLAB 2016b 螺旋轨迹跟踪仿真验证位置与姿态跟踪效果、权值有界性及代价函数收敛特性。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "四旋翼无人机四输入六输出的欠驱动特性以及平动与转动动力学强耦合、未知非线性难题",
+        "反步法无需满足匹配条件的递归设计优势与传统最优控制求解非线性 HJB 方程的解析困难",
+        "将优化反步技术推广至欠驱动强耦合四旋翼系统的挑战及三项主要贡献：算法简化、不依赖精确模型知识、免除持续激励条件"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P4, P7",
+      "keyPoints": [
+        "最优控制无穷时域积分性能指标、定义 1 可容许控制集合、最优控制定义及 HJB 方程式 5 至式 7",
+        "高斯径向基神经网络万能逼近表达式、理想权值定义与有界逼近误差性质",
+        "体坐标系牛顿-欧拉方程向惯性系平动动力学式 16 与欧拉角姿态动力学式 20 的完整坐标变换及姿态矩阵奇异点分析",
+        "假设 1 与假设 2、注释 1 旋翼转速与推力力矩分配关系、注释 2 中间控制向量与总推力反解及期望滚转俯仰角修正公式"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P4-P8",
+      "keyPoints": [
+        "位置外环两步优化反步设计：虚拟控制律、梯度拆分、神经网络逼近与简化执行-评判权值更新律及参数条件式 46",
+        "注释 3 简化强化学习更新律核心推导：近似 HJB 驻点条件与权值误差正定函数单调非增性质",
+        "姿态内环两步优化反步设计：嵌入姿态输入矩阵二次加权代价函数以直接抵消惯性阵与变换阵耦合",
+        "姿态内环梯度拆分、评判与执行网络控制律、权值更新律及参数条件式 84"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P3, P5-P9",
+      "keyPoints": [
+        "定义 2 半全局一致最终有界 SGUUB 与引理 1 一阶线性微分不等式指数衰减上界证明",
+        "位置外环李雅普诺夫候选函数 L1 与 L2 求导、柯西-施瓦茨与杨氏不等式放缩、迹配方法恒等式及交叉项消去过程",
+        "姿态内环李雅普诺夫候选函数 L3 与 L4 求导、结合假设 1 处理未知非线性漂移项并导出 L4 微分不等式",
+        "定理 1 复合李雅普诺夫函数 L=L2+L4 稳定性证明及通过调节增益 k1 至 k4 控制稳态跟踪精度"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P9-P10",
+      "keyPoints": [
+        "MATLAB 2016b 数值仿真平台、表 I 四旋翼物理参数、三维螺旋参考轨迹与偏航角指令设定",
+        "位置 16 节点与姿态 6 节点神经网络结构配置、两环控制器参数与初始状态及权值设定",
+        "图 2 至图 7 位置与姿态跟踪性能、评判-执行权值范数有界性以及代价函数稳态收敛规律分析"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P10-P11",
+      "keyPoints": [
+        "总结强化学习与反步法融合实现四旋翼双耦合子系统优化跟踪控制的核心理论与仿真结论",
+        "结合全文假设、奇异性条件与数值实验设计剖析欧拉角奇异、模型有界假设、稳态误差与无外部扰动等工程局限",
+        "提出四元数无奇异姿态优化、抗扰与执行器饱和约束、有限时间收敛及实物飞行对比验证等后续方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P20-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "根据论文第 I 节引言的阐述，四旋翼无人机系统控制设计面临的核心物理与数学困难是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一方面该系统具有四个控制输入与六个输出，属于欠驱动系统；另一方面其动力学包含未知非线性项，且平动动力学与转动动力学之间存在强耦合"
+        },
+        {
+          "key": "B",
+          "text": "该系统具有六个独立执行器与四个自由度，属于过驱动系统，主要难题在于控制分配矩阵不满秩导致的冗余解选择"
+        },
+        {
+          "key": "C",
+          "text": "该系统的平动动力学与转动动力学完全解耦，主要困难仅来源于固定翼气动升力与螺旋桨尾流之间的时滞效应"
+        },
+        {
+          "key": "D",
+          "text": "该系统满足严格匹配条件且为线性时不变结构，但在采用反步法设计时无法构造递归虚拟控制律"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 1 页第 I 节明确指出，四旋翼无人机控制设计的挑战来自两方面：其一，四旋翼只有四个控制输入即四个旋翼提供的推力与力矩组合，却需要控制三维空间位置与三维姿态共六个输出，因此是典型的欠驱动系统；其二，系统动力学包含未知非线性特性，并且平动动力学与转动动力学之间存在强耦合关系。选项 B 将欠驱动错写为过驱动；选项 C 违背平动与转动强耦合的事实且引入了与四旋翼无关的固定翼气动时滞；选项 D 与反步法不要求匹配条件、适用于非线性反馈系统的论述相反。",
+      "keyTakeaway": "四旋翼无人机控制的两大核心难点在于四输入六输出的欠驱动结构，以及包含未知非线性的平动-转动强耦合动力学。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "For a QUAV system, the control design is one of the key issues. However, on the one hand, it is an underactuated system because it has four inputs but six outputs [9]. On the other hand, its dynamic contains the unknown nonlinearity and strong coupling of both translational and rotational dynamics. These features make quadrotor control become a challenging problem.",
+        "highlightAnchors": [
+          "the control design is one of the key",
+          "four inputs but six outputs",
+          "strong coupling of both translational and rotational"
+        ],
+        "highlightKeywords": [
+          "underactuated system",
+          "four inputs but six outputs",
+          "unknown nonlinearity and strong coupling"
+        ],
+        "image": "evidence/P20/P20-Q01.webp",
+        "fullPageImage": "pages/P20/p01.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P20-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "结合第 I 节引言内容，说明为何需要在四旋翼无人机反步跟踪控制中引入最优控制与强化学习，阐述将优化反步法应用于四旋翼系统时面临的技术障碍，并逐条完整说明论文提出的三项主要贡献。",
+      "answer": "引入最优控制是为了在期望跟踪目标与可用控制能量之间取得平衡，满足搜索、救援与探测等高能耗任务中的节能需求；引入强化学习是为了克服非线性 HJB 方程难以解析求解的障碍。将面向严格反馈系统的优化反步法推广到四旋翼时，必须克服其四输入六输出欠驱动特性以及平动与转动动力学强耦合带来的技术挑战。论文的三项主要贡献为：第一，所提优化控制算法比绝大多数已发表的强化学习最优方法更简单，便于实际工程执行；第二，强化学习更新律不需要精确的系统模型知识，适用于复杂工况；第三，算法放宽并取消了大多数强化学习最优控制所必需的持续激励条件，可推广至更广泛的无人机系统。",
+      "explanation": "第一步，阐明引入最优控制与强化学习的研究动机。论文第 1 至第 2 页指出，反步法针对非线性反馈系统具有系统化、标准化且不要求满足匹配条件的优势，已广泛用于四旋翼跟踪控制。然而传统反步控制主要关注稳定性与跟踪精度，未能兼顾能量消耗。四旋翼在执行搜索、救援与探测等特殊任务时能量消耗较大，因此有必要引入最优控制以极小化预定义性能指标，从而在控制目标与可用控制资源之间达到平衡。理论上，非线性系统最优控制依赖于哈密顿-雅可比-贝尔曼方程即 HJB 方程的解，但该偏微分方程具有强非线性，难以用解析方法直接求解。强化学习能够在线逼近 HJB 方程的解，但在该文发表前，基于强化学习的四旋翼优化控制研究仍较少见。\n\n第二步，分析优化反步法推广至四旋翼的技术障碍。优化反步法近期被提出用于严格反馈系统，其核心思路是将最优控制融入反步递归设计，使每一步的虚拟控制与实际控制成为对应子系统的优化解，从而实现整体优化。尽管四旋翼动力学可写成严格反馈形式，但与一般单链严格反馈系统不同，四旋翼属于欠驱动系统，只有四个输入却要控制六个自由度输出，并且平动位置子系统与转动姿态子系统经由三维旋转矩阵强耦合，因此无法直接套用标准严格反馈优化反步方案，需要构建外环中间控制与内外环互联结构。\n\n第三步，逐条列出并解释论文第 2 页明确给出的三项主要贡献：\n1. 算法显著简化且易于工程实施：论文基于近似 HJB 方程的驻点条件构造执行-评判权值更新律，省去了传统方法中复杂的哈密顿残差梯度积分或辨识器结构，比多数已有强化学习最优方法更简单。\n2. 不依赖精确模型知识：评判网络与执行网络的权值更新律仅依赖径向基函数向量与当前网络权值，不含未知非线性动态项，因此在复杂或模型不准确环境下仍可运行。\n3. 取消持续激励条件：绝大多数强化学习最优控制依赖持续激励条件以保证权值收敛，而实际飞行中向控制通道持续注入探测噪声往往不可行；该文通过简化更新律与李雅普诺夫稳定性设计，在无持续激励条件下实现误差与权值有界，从而可扩展至更广泛类型的无人机系统。",
+      "keyTakeaway": "论文将强化学习优化反步法拓展至欠驱动强耦合四旋翼系统，核心亮点集中在算法结构简化、免精确模型知识以及免除持续激励条件三点。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "Being motivated by the above discussions, the article develops an adaptive RL OB control for the QUAV system, the main contributions are listed as follows. 1) The proposed optimized QUAV control can be easily executedforthepracticalapplicationbecauseitsalgorithm is simpler than most of the published RL optimal methods. 2) The proposed optimized QUAV control can be applicable for some complex situations because its RL laws do not need the accurate model knowledge. 3) The proposed optimized QUAV control can be extended to a wide class of UAV systems because it can release the persistence excitation condition, which is required for most RL-based optimal control.",
+        "highlightAnchors": [
+          "develops an adaptive RL OB control for the QUAV",
+          "RL laws do not need the accurate model knowledge",
+          "release the persistence excitation condition"
+        ],
+        "highlightKeywords": [
+          "simpler than most of the published RL optimal methods",
+          "do not need the accurate model knowledge",
+          "release the persistence excitation condition"
+        ],
+        "image": "evidence/P20/P20-Q02.webp",
+        "fullPageImage": "pages/P20/p02.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P20-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "针对第 II-A 节一般输入仿射非线性系统 $\\dot{x}(t) = f(x) + g(x)u(x)$ 与无穷时域性能指标 $J(x(0)) = \\int_0^{\\infty} (x^T Q x + u^T P u)\\,\\mathrm{d}s$，依据定义 1 与 HJB 方程推导，下列哪一项陈述完全正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "控制律 $u(x) \\in \\Psi(\\Omega)$ 被称为集合 $\\Omega$ 上的可容许控制，须同时满足 $u(0_n) = 0_m$、函数连续、使性能指标有限以及在 $\\Omega$ 上镇定系统；由驻点条件 $\\partial H / \\partial u^* = 0$ 可得 $u^*(x) = -\\frac{1}{2} P^{-1} g^T(x) J_x^*(x)$"
+        },
+        {
+          "key": "B",
+          "text": "只要控制律 $u(x)$ 在集合 $\\Omega$ 上连续且使性能指标有限即可称为可容许控制，无需满足 $u(0_n) = 0_m$ 与系统镇定条件；其最优控制律为 $u^*(x) = -2 P^{-1} g^T(x) J_x^*(x)$"
+        },
+        {
+          "key": "C",
+          "text": "将最优控制 $u^*(x)$ 代入 HJB 方程后得到的方程为 $x^T Q x + J_x^{*T} f(x) + \\frac{1}{4} J_x^{*T} g P^{-1} g^T J_x^* = 0$，由于不含控制输入项因此可直接解析求得闭式解"
+        },
+        {
+          "key": "D",
+          "text": "对称矩阵 $Q$ 与 $P$ 只需满足半负定条件即可确保存在唯一最优控制 $u^*(x) = -\\frac{1}{2} Q^{-1} g^T(x) J_x^*(x)$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 2 页第 II-A 节定义 1 明确给出集合 $\\Omega$ 上可容许控制 $u(x) \\in \\Psi(\\Omega)$ 的四条必要条件：原点取值为 $u(0_n) = 0_m$、连续、使无穷时域积分性能指标式 2 有限、能够在 $\\Omega$ 上镇定系统式 1。对 HJB 方程式 5 $H(x, u^*, J_x^*) = x^T Q x + u^{*T} P u^* + J_x^{*T}(x)(f(x) + g(x)u^*(x)) = 0$ 关于 $u^*$ 求偏导并令其等于 0，得 $2 P u^* + g^T(x) J_x^*(x) = 0$，从而解出式 6 $u^*(x) = -\\frac{1}{2} P^{-1} g^T(x) J_x^*(x)$。选项 B 遗漏两条可容许条件且系数错误；选项 C 中代回 HJB 方程后的二次梯度项符号应为负号 $-\\frac{1}{4} J_x^{*T} g P^{-1} g^T J_x^*$ 且该偏微分方程具有强非线性，无法直接解析求解；选项 D 中 $Q$ 与 $P$ 必须为正定对称矩阵且逆矩阵为 $P^{-1}$。",
+      "keyTakeaway": "可容许控制必须同时具备原点取零、连续性、代价有限与镇定性四条性质；HJB 驻点条件导出最优控制中的系数为 -1/2 乘以 P 逆与输入增益转置及值函数梯度。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II-A · Definition 1 and HJB Equation",
+        "verbatimQuote": "Definition 1 [27]: The control protocol u for (1) is called as the admissible control on set , which is denoted by u(x) ∈ ( ), if it has the zero-initial value u(0n) = 0m, and is continuous, and makes the performance index (2) finite, and stabilizes the system (1) on . Optimal Control [28]: A admissible control, i.e., u(x) ∈ ( ), of system (1) is said to be optimal if it can minimize the performance index (2) for fulfilling the control task.",
+        "highlightAnchors": [
+          "The control protocol u for",
+          "makes the performance index",
+          "minimize the performance index"
+        ],
+        "highlightKeywords": [
+          "admissible control",
+          "makes the performance index",
+          "minimize the performance index"
+        ],
+        "image": "evidence/P20/P20-Q03.webp",
+        "fullPageImage": "pages/P20/p02.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P20-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于第 III-A 节四旋翼无人机物理构型、参考坐标系、旋转矩阵与姿态变换奇异性的描述，下列哪一项说法存在错误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "四旋翼系统采用地球固连惯性坐标系 $E = \\{x_E, y_E, z_E\\}$ 与机体固连坐标系 $B = \\{x_B, y_B, z_B\\}$ 进行描述，并经由旋转矩阵 $R(\\eta_1) \\in SO(3)$ 将体坐标系向量变换到惯性坐标系"
+        },
+        {
+          "key": "B",
+          "text": "为避免旋翼反扭力矩引起偏航漂移，四个旋翼分为两组，旋翼 1 与旋翼 3 按顺时针旋转，旋翼 2 与旋翼 4 按逆时针旋转"
+        },
+        {
+          "key": "C",
+          "text": "欧拉角向量 $\\eta_1(t) = [\\phi(t), \\theta(t), \\psi(t)]^T$ 的取值范围为 $-\\pi/2 < \\phi < \\pi/2$、$-\\pi/2 < \\theta < \\pi/2$ 与 $-\\pi < \\psi < \\pi$，姿态转换矩阵 $\\Phi(\\eta_1)$ 在俯仰角 $\\theta = \\pm \\pi/2$ 处存在奇异性"
+        },
+        {
+          "key": "D",
+          "text": "位置外环负责直接产生滚转、俯仰与偏航三轴控制力矩 $\\tau$，而姿态内环仅负责利用修正模块生成三维期望位置参考轨迹 $\\xi_{re}(t)$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "论文第 3 页第 III-A 节指出，四旋翼控制系统由外部回路即位置控制与内部回路即姿态控制两个互联回路构成：外部回路通过操控位置状态 $x, y, z$ 实现位置跟踪，同时结合提前给定的偏航参考信号经由修正模块生成滚转角与俯仰角指令信号送给内部回路；内部回路通过控制力矩 $\\tau$ 操控滚转、俯仰与偏航三个姿态角以辅助外环完成位置控制。选项 D 将内外环的功能完全颠倒，因此是错误项。选项 A、B、C 均与第 3 页与第 4 页原文严格一致：惯性系 $E$ 与机体系 $B$、旋翼 1 和 3 顺时针、旋翼 2 和 4 逆时针消除反扭力矩偏航漂移、欧拉角范围以及矩阵 $\\Phi(\\eta_1)$ 因包含 $\\tan(\\theta)$ 与 $\\sec(\\theta)$ 在 $\\theta = \\pm \\pi/2$ 处奇异。",
+      "keyTakeaway": "外环负责位置控制并借助偏航指令解算滚转与俯仰参考角，内环负责姿态角跟踪以支撑外环推力定向；成对反向旋转旋翼用于抵消反扭偏航漂移。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section III-A · Dynamic Model and Problem Statement",
+        "verbatimQuote": "For avoiding the yaw drift produced from the reactive torque, four rotors are grouped into two pairs of (1, 3) under clockwise rotation and (2, 4) under counterclockwise rotation. In mathematics, a quadrotor system is modeled by the two individual dynamic equations: 1) translational and 2) rotational. However, the two dynamical equations are coupled via the rotation matrix (14), so they can be treated as two connected subsystems. A control scheme for the whole QUAV system contains both external loop and internal loop controls corresponding to the two subsystems.",
+        "highlightAnchors": [
+          "avoiding the yaw drift produced from",
+          "coupled via the rotation matrix",
+          "both external loop and internal loop"
+        ],
+        "highlightKeywords": [
+          "avoiding the yaw drift produced from the reactive torque",
+          "coupled via the rotation matrix (14)",
+          "both external loop and internal loop controls"
+        ],
+        "image": "evidence/P20/P20-Q04.webp",
+        "fullPageImage": "pages/P20/p03.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P20-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "从机体坐标系 $B$ 中的牛顿-欧拉平动方程 $\\bar{m}\\dot{V} = -\\Omega \\dot{\\times} \\bar{m}V + F$ 与转动方程 $\\bar{I}\\dot{\\Omega} = -\\Omega \\dot{\\times} \\bar{I}\\Omega + \\tau$ 出发，完整推导惯性坐标系 $E$ 中的平动动力学方程与欧拉角姿态动力学方程，明确写出非线性函数 $f(\\eta_1, \\eta_2)$ 的表达式，并陈述第 III-A 节的控制系统目标、假设 1 与假设 2。",
+      "answer": "惯性系平动动力学为 $\\dot{\\xi}_1(t) = \\xi_2(t)$ 与 $\\dot{\\xi}_2(t) = -[0, 0, g]^T + R(\\eta_1)[0, 0, 1/\\bar{m}]^T u_p$；欧拉角姿态动力学为 $\\dot{\\eta}_1(t) = \\eta_2(t)$ 与 $\\dot{\\eta}_2(t) = f(\\eta_1, \\eta_2) + \\Phi(\\eta_1)\\bar{I}^{-1}\\tau$，其中 $f(\\eta_1, \\eta_2) = -\\Phi(\\eta_1)\\bar{I}^{-1}(\\Phi^{-1}(\\eta_1)\\eta_2 \\dot{\\times} \\bar{I}\\Phi^{-1}(\\eta_1)\\eta_2) + \\dot{\\Phi}(\\eta_1)\\Phi^{-1}(\\eta_1)\\eta_2$。控制目标为保证闭环所有误差信号 SGUUB 且以期望精度跟踪 $\\xi_{re}(t)$；假设 1 要求 $f(\\eta_1, \\eta_2)$ 有未知正常数上界，假设 2 要求 $\\xi_{re}(t)$ 及其导数 $\\dot{\\xi}_{re}(t)$ 已知且有界。",
+      "explanation": "第一步，推导惯性坐标系 $E$ 下的平动动力学方程式 16。设 $\\xi_1(t) = [x(t), y(t), z(t)]^T \\in \\mathbb{R}^3$ 与 $\\xi_2(t) = [\\dot{x}(t), \\dot{y}(t), \\dot{z}(t)]^T \\in \\mathbb{R}^3$ 分别为四旋翼在惯性系 $E$ 中的位置与线速度状态，满足运动学关系 $\\dot{\\xi}_1(t) = \\xi_2(t)$ 以及速度坐标变换关系 $\\xi_2(t) = R(\\eta_1)V$。对 $\\xi_2(t) = R(\\eta_1)V$ 两端关于时间求导，并代入体坐标系平动方程式 11 $\\dot{V} = -\\Omega \\dot{\\times} V + \\frac{1}{\\bar{m}}F$，可得：\n$$\\dot{\\xi}_2(t) = \\dot{R}(\\eta_1)V + R(\\eta_1)\\dot{V} = \\dot{R}(\\eta_1)V - R(\\eta_1)(\\Omega \\dot{\\times} V) + \\frac{1}{\\bar{m}} R(\\eta_1) F$$\n利用刚体旋转矩阵的运动学恒等式 $\\dot{R}(\\eta_1)V = R(\\eta_1)(\\Omega \\dot{\\times} V)$，等式右端前两项精确抵消。再将体坐标系下的总外力表达式式 13 $F = -R^T(\\eta_1)[0, 0, \\bar{m}g]^T + [0, 0, 1]^T u_p$ 代入，结合旋转矩阵正交性 $R(\\eta_1)R^T(\\eta_1) = I_3$，得到惯性系平动动力学方程式 16：\n$$\\dot{\\xi}_1(t) = \\xi_2(t), \\qquad \\dot{\\xi}_2(t) = -\\begin{bmatrix} 0 \\\\ 0 \\\\ g \\end{bmatrix} + R(\\eta_1)\\begin{bmatrix} 0 \\\\ 0 \\\\ 1/\\bar{m} \\end{bmatrix} u_p$$\n\n第二步，推导欧拉角表示下的姿态动力学方程式 20。记欧拉角速率向量 $\\eta_2(t) = \\dot{\\eta}_1(t) = [\\dot{\\phi}(t), \\dot{\\theta}(t), \\dot{\\psi}(t)]^T \\in \\mathbb{R}^3$，其与机体角速度 $\\Omega = [\\Omega_1, \\Omega_2, \\Omega_3]^T$ 之间满足式 17：\n$$\\eta_2(t) = \\dot{\\eta}_1(t) = \\Phi(\\eta_1)\\Omega$$\n其中变换矩阵为：\n$$\\Phi(\\eta_1) = \\begin{bmatrix} 1 & \\sin\\phi\\tan\\theta & \\cos\\phi\\tan\\theta \\\\ 0 & \\cos\\phi & -\\sin\\phi \\\\ 0 & \\sin\\phi\\sec\\theta & \\cos\\phi\\sec\\theta \\end{bmatrix}$$\n当俯仰角满足 $-\\pi/2 < \\theta < \\pi/2$ 时，$\\Phi(\\eta_1)$ 非奇异，其逆矩阵为：\n$$\\Phi^{-1}(\\eta_1) = \\begin{bmatrix} 1 & 0 & -\\sin\\theta \\\\ 0 & \\cos\\phi & \\sin\\phi\\cos\\theta \\\\ 0 & -\\sin\\phi & \\cos\\phi\\cos\\theta \\end{bmatrix}$$\n由此解出 $\\Omega = \\Phi^{-1}(\\eta_1)\\eta_2(t)$。对式 17 两端关于时间求导并代入体坐标系转动方程式 12 $\\dot{\\Omega} = -\\bar{I}^{-1}(\\Omega \\dot{\\times} \\bar{I}\\Omega) + \\bar{I}^{-1}\\tau$，得到式 19：\n$$\\ddot{\\eta}_1(t) = \\Phi(\\eta_1)\\dot{\\Omega} + \\dot{\\Phi}(\\eta_1)\\Omega = -\\Phi(\\eta_1)\\bar{I}^{-1}\\left(\\Phi^{-1}(\\eta_1)\\eta_2(t) \\dot{\\times} \\bar{I}\\Phi^{-1}(\\eta_1)\\eta_2(t)\\right) + \\dot{\\Phi}(\\eta_1)\\Phi^{-1}(\\eta_1)\\eta_2(t) + \\Phi(\\eta_1)\\bar{I}^{-1}\\tau$$\n定义非线性函数：\n$$f(\\eta_1, \\eta_2) = -\\Phi(\\eta_1)\\bar{I}^{-1}\\left(\\Phi^{-1}(\\eta_1)\\eta_2(t) \\dot{\\times} \\bar{I}\\Phi^{-1}(\\eta_1)\\eta_2(t)\\right) + \\dot{\\Phi}(\\eta_1)\\Phi^{-1}(\\eta_1)\\eta_2(t)$$\n即可将姿态动力学写成二阶严格反馈标准形式式 20：\n$$\\dot{\\eta}_1(t) = \\eta_2(t), \\qquad \\dot{\\eta}_2(t) = f(\\eta_1, \\eta_2) + \\Phi(\\eta_1)\\bar{I}^{-1}\\tau$$\n\n第三步，明确控制目标与两条核心假设。论文第 4 页规定控制目标为基于反步法与强化学习策略设计神经网络自适应优化位置和姿态控制器，使得：第一，整个四旋翼闭环系统的所有误差信号满足半全局一致最终有界即 SGUUB；第二，四旋翼以期望精度跟踪参考轨迹 $\\xi_{re}(t) = [x_{re}(t), y_{re}(t), z_{re}(t)]^T$。为支持后续李雅普诺夫分析，文中列出两条假设：假设 1 规定非线性动态函数 $f(\\eta_1, \\eta_2)$ 由某个未知正常数所上界约束；假设 2 规定期望参考轨迹 $\\xi_{re}(t)$ 及其时间导数 $\\dot{\\xi}_{re}(t)$ 均已知且有界，在控制设计中可直接获取。",
+      "keyTakeaway": "平动坐标变换利用旋转矩阵导数恒等式消去叉乘项并依靠正交性简化重力项，姿态变换则将体角速度映射为欧拉角速率并把哥氏离心耦合归入有界未知项 f。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Control Objective and Assumptions 1–2",
+        "verbatimQuote": "Control Objective: In the light of the backstepping technique, design the NN-based adaptive optimized controls using the RL strategy for both translational and rotational dynamics described in (16) and (20), respectively, such that: 1) all error signals of the entire UAV closed loop control are SGUUB and 2) the QUAV is steered to follow the desired reference trajectory ξre(t) = [xre(t), yre(t), zre(t)]T ∈R3 in the desired accuracy. Assumption 1: The nonlinear dynamic function f(η1, η2) is bounded by a positive unknown constant. Assumption 2: The desired reference ξre(t) and its derivations ˙ξre(t) are known and bounded, thus, they are available signals in the UAV control design.",
+        "highlightAnchors": [
+          "all error signals of the entire UAV",
+          "bounded by a positive unknown constant",
+          "available signals in the UAV control design"
+        ],
+        "highlightKeywords": [
+          "error signals of the entire UAV closed loop control are SGUUB",
+          "bounded by a positive unknown constant",
+          "known and bounded"
+        ],
+        "image": "evidence/P20/P20-Q05.webp",
+        "fullPageImage": "pages/P20/p04.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P20-Q06",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对四旋翼平动动力学式 16 的欠驱动问题，论文第 III-B 节与第 III-C 节引入了中间控制向量 $U = [U_1, U_2, U_3]^T$。请根据旋转矩阵 $R(\\eta_1)$ 写出 $U_1, U_2, U_3$ 的显式表达式，由此严格推导总推力 $u_p$ 的反解公式以及在给定偏航角参考信号 $\\psi_{re}(t)$ 下滚转角参考指令 $\\phi_{re}(t)$ 与俯仰角参考指令 $\\theta_{re}(t)$ 的解析表达式，并说明注释 1 中动力分配板如何将 $(u_p, \\tau_\\phi, \\tau_\\theta, \\tau_\\psi)$ 分配到四个旋翼转速 $\\omega_i(t)$。",
+      "answer": "总推力反解公式为 $u_p = \\bar{m}\\sqrt{U_1^2 + U_2^2 + U_3^2}$；修正模块给出的滚转角与俯仰角参考指令为 $\\phi_{re}(t) = \\arcsin\\left(\\frac{\\bar{m}(U_1\\sin\\psi_{re} - U_2\\cos\\psi_{re})}{u_p}\\right)$ 与 $\\theta_{re}(t) = \\arctan\\left(\\frac{U_1\\cos\\psi_{re} + U_2\\sin\\psi_{re}}{U_3}\\right)$；动力分配板依据式 21 将总推力与三轴力矩线性映射至四个旋翼角速度平方 $\\omega_1^2, \\omega_2^2, \\omega_3^2, \\omega_4^2$。",
+      "explanation": "第一步，写出中间控制向量 $U$ 的各分量表达式。在平动方程式 16 中，控制输入仅包含标量总推力 $u_p$，而位置状态为三维向量，属于欠驱动子系统。为此引入三维中间控制向量 $U = R(\\eta_1)[0, 0, 1/\\bar{m}]^T u_p$，使式 16 改写为三维完全驱动形式 $\\dot{\\xi}_1 = \\xi_2$ 与 $\\dot{\\xi}_2 = -[0, 0, g]^T + U$。提取旋转矩阵式 14 的第三列，可得注释 2 式 23 中 $U_1, U_2, U_3$ 的显式形式：\n$$U_1 = \\frac{(\\cos\\phi \\sin\\theta \\cos\\psi + \\sin\\phi \\sin\\psi) u_p}{\\bar{m}}$$\n$$U_2 = \\frac{(\\cos\\phi \\sin\\theta \\sin\\psi - \\sin\\phi \\cos\\psi) u_p}{\\bar{m}}$$\n$$U_3 = \\frac{\\cos\\phi \\cos\\theta \\, u_p}{\\bar{m}}$$\n\n第二步，推导总推力 $u_p$ 的反解公式式 24。计算 $U_1^2 + U_2^2 + U_3^2$，由于旋转矩阵 $R(\\eta_1) \\in SO(3)$ 的第三列为单位正交列向量，直接展开亦可验证：\n$$(\\cos\\phi\\sin\\theta\\cos\\psi + \\sin\\phi\\sin\\psi)^2 + (\\cos\\phi\\sin\\theta\\sin\\psi - \\sin\\phi\\cos\\psi)^2 + (\\cos\\phi\\cos\\theta)^2$$\n$$= \\cos^2\\phi\\sin^2\\theta(\\cos^2\\psi + \\sin^2\\psi) + \\sin^2\\phi(\\sin^2\\psi + \\cos^2\\psi) + \\cos^2\\phi\\cos^2\\theta = \\cos^2\\phi(\\sin^2\\theta + \\cos^2\\theta) + \\sin^2\\phi = 1$$\n因此 $U_1^2 + U_2^2 + U_3^2 = (u_p / \\bar{m})^2$。由于螺旋桨升力 $u_p \\ge 0$ 且质量 $\\bar{m} > 0$，立即得到总推力反解公式式 24：\n$$u_p = \\bar{m}\\sqrt{U_1^2 + U_2^2 + U_3^2}$$\n\n第三步，推导姿态参考角 $\\phi_{re}(t)$ 与 $\\theta_{re}(t)$ 的解算公式式 62。将 $\\phi, \\theta, \\psi$ 替换为对应的期望指令 $\\phi_{re}, \\theta_{re}, \\psi_{re}$，对式 23 的前两式作线性组合消去 $\\theta_{re}$：\n$$U_1 \\sin\\psi_{re} - U_2 \\cos\\psi_{re} = \\frac{u_p}{\\bar{m}}\\left[\\cos\\phi_{re}\\sin\\theta_{re}\\cos\\psi_{re}\\sin\\psi_{re} + \\sin\\phi_{re}\\sin^2\\psi_{re} - \\cos\\phi_{re}\\sin\\theta_{re}\\sin\\psi_{re}\\cos\\psi_{re} + \\sin\\phi_{re}\\cos^2\\psi_{re}\\right] = \\frac{u_p}{\\bar{m}} \\sin\\phi_{re}$$\n在 $-\\pi/2 < \\phi_{re} < \\pi/2$ 范围内取反正弦，即得滚转参考角：\n$$\\phi_{re}(t) = \\arcsin\\left(\\frac{\\bar{m}(U_1 \\sin\\psi_{re} - U_2 \\cos\\psi_{re})}{u_p}\\right)$$\n类似地，构造另一组正交线性组合消去 $\\sin\\phi_{re}$：\n$$U_1 \\cos\\psi_{re} + U_2 \\sin\\psi_{re} = \\frac{u_p}{\\bar{m}}\\left[\\cos\\phi_{re}\\sin\\theta_{re}(\\cos^2\\psi_{re} + \\sin^2\\psi_{re})\\right] = \\frac{u_p}{\\bar{m}} \\cos\\phi_{re} \\sin\\theta_{re}$$\n将其与 $U_3 = \\frac{u_p}{\\bar{m}} \\cos\\phi_{re} \\cos\\theta_{re}$ 相除，在 $\\cos\\phi_{re} \\ne 0$ 与 $u_p > 0$ 时约去 $\\frac{u_p}{\\bar{m}}\\cos\\phi_{re}$ 得 $\\tan\\theta_{re} = \\frac{U_1 \\cos\\psi_{re} + U_2 \\sin\\psi_{re}}{U_3}$，取反正切即得俯仰参考角式 62：\n$$\\theta_{re}(t) = \\arctan\\left(\\frac{U_1 \\cos\\psi_{re} + U_2 \\sin\\psi_{re}}{U_3}\\right)$$\n需要说明，论文第 7 页式 62 印刷中将滚转角分子简写为 $\\bar{m}U_1\\sin(\\psi_{re}) - U_2\\cos(\\psi_{re})$，按量纲与式 23 严格推导应为 $\\bar{m}(U_1\\sin\\psi_{re} - U_2\\cos\\psi_{re})$。\n\n第四步，说明注释 1 的旋翼动力分配关系式 21。四旋翼的直接物理输入是四个旋翼的转速 $\\omega_i(t)$，其中 $i = 1, 2, 3, 4$。一旦位置外环求得总推力 $u_p$ 且姿态内环求得三轴力矩 $\\tau = [\\tau_\\phi, \\tau_\\theta, \\tau_\\psi]^T$，动力分配板通过下述满秩线性关系将其分配至四个旋翼转速平方：\n$$u_p = \\beta(\\omega_1^2 + \\omega_2^2 + \\omega_3^2 + \\omega_4^2), \\quad \\tau_\\phi = \\beta l(\\omega_2^2 - \\omega_4^2), \\quad \\tau_\\theta = \\beta l(-\\omega_1^2 + \\omega_3^2), \\quad \\tau_\\psi = \\gamma(\\omega_1^2 - \\omega_2^2 + \\omega_3^2 - \\omega_4^2)$$\n其中 $\\beta$ 为推力系数，$\\gamma$ 为阻力系数，$l$ 为旋翼中心到机身质心的距离。因系数矩阵非奇异，可唯一反求各旋翼所需转速。",
+      "keyTakeaway": "中间控制向量 U 借助旋转矩阵第三列的单位范数解耦出总推力 up，再通过与偏航指令的正交三角组合解算出滚转和俯仰角指令，最终由动力分配板映射至四旋翼转速。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Remark 1",
+        "verbatimQuote": "Remark 1: In fact, the rotational velocities ωi(t), i = 1, 2, 3, 4 of four rotors are the direct control input of QUAV. They have the following relationship with both total thrust up and control toque τ. When up and τ are specified by designing, a power board will distribute the control input commands to the four rotors by the relationship",
+        "highlightAnchors": [
+          "the direct control input of QUAV",
+          "relationship with both total thrust",
+          "distribute the control input commands to the four rotors"
+        ],
+        "highlightKeywords": [
+          "rotational velocities",
+          "total thrust up and control toque",
+          "power board will distribute the control input commands"
+        ],
+        "image": "evidence/P20/P20-Q06.webp",
+        "fullPageImage": "pages/P20/p04.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P20-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在位置外环第二步的优化反步强化学习设计中，作者将最优性能指标梯度拆分为 $\\frac{\\mathrm{d}J_1^*}{\\mathrm{d}e_{\\xi 2}} = 2k_2 e_{\\xi 2} + J_1^o(e_{\\xi 2})$ 并构造评判-执行神经网络更新律式 43 与式 45。下列关于执行控制器表达式与设计参数约束条件式 46 的说法哪一项准确无误？",
+      "options": [
+        {
+          "key": "A",
+          "text": "执行控制器为 $\\hat{U}^* = -k_2 e_{\\xi 2}(t) - \\frac{1}{2}\\hat{W}_{a1}^T(t) S_1(e_{\\xi 2})$，且参数需满足 $k_2 > 2$、$\\kappa_{a1} > \\frac{1}{2}$ 以及 $\\kappa_{a1} > \\kappa_{c1} > \\frac{1}{2}\\kappa_{a1}$"
+        },
+        {
+          "key": "B",
+          "text": "执行控制器为 $\\hat{U}^* = -2k_2 e_{\\xi 2}(t) - \\hat{W}_{a1}^T(t) S_1(e_{\\xi 2})$，且参数需满足 $k_2 > \\frac{1}{2}$ 与 $\\kappa_{c1} > \\kappa_{a1} > 1$"
+        },
+        {
+          "key": "C",
+          "text": "执行网络更新律为 $\\dot{\\hat{W}}_{a1} = -\\kappa_{a1} S_1(e_{\\xi 2}) S_1^T(e_{\\xi 2}) \\hat{W}_{a1}$，与评判网络权值 $\\hat{W}_{c1}$ 完全解耦，参数只需满足 $\\kappa_{a1} > 0$ 与 $\\kappa_{c1} > 0$"
+        },
+        {
+          "key": "D",
+          "text": "执行控制器直接采用评判网络权值 $\\hat{W}_{c1}$ 构成 $\\hat{U}^* = -k_2 e_{\\xi 2}(t) - \\frac{1}{2}\\hat{W}_{c1}^T(t) S_1(e_{\\xi 2})$，且要求 $\\kappa_{c1} < \\frac{1}{2}\\kappa_{a1}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 5 页与第 6 页式 42 至式 46 给出位置外环执行-评判强化学习完整设计：由 HJB 驻点条件得 $U^* = -\\frac{1}{2}\\frac{\\mathrm{d}J_1^*}{\\mathrm{d}e_{\\xi 2}}$，代入梯度拆分式 37 $\\frac{\\mathrm{d}J_1^*}{\\mathrm{d}e_{\\xi 2}} = 2k_2 e_{\\xi 2} + J_1^o(e_{\\xi 2})$ 与神经网络逼近式 39 后，执行网络输出式 44 为 $\\hat{U}^* = -k_2 e_{\\xi 2}(t) - \\frac{1}{2}\\hat{W}_{a1}^T(t) S_1(e_{\\xi 2})$；评判网络更新律式 43 为 $\\dot{\\hat{W}}_{c1} = -\\kappa_{c1} S_1 S_1^T \\hat{W}_{c1}$，执行网络更新律式 45 为 $\\dot{\\hat{W}}_{a1} = -S_1 S_1^T [\\kappa_{a1}(\\hat{W}_{a1} - \\hat{W}_{c1}) + \\kappa_{c1} \\hat{W}_{c1}]$；参数约束式 46 为 $k_2 > 2$、$\\kappa_{a1} > \\frac{1}{2}$、$\\kappa_{a1} > \\kappa_{c1} > \\frac{1}{2}\\kappa_{a1}$。选项 B 系数与增益大小关系均错；选项 C 混淆了评判与执行更新律；选项 D 错用评判权值且不等号方向相反。",
+      "keyTakeaway": "梯度拆分把线性稳定反馈项 -k2*e 与待逼近非线性最优残差项分离，参数满足 ka1 > kc1 > ka1/2 且 ka1 > 1/2 是后续李雅普诺夫消项的关键。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-B · Actor Design and Parameter Conditions (44)–(46)",
+        "verbatimQuote": "The actor for performing the control action is designed as ˆU∗= −k2eξ2(t) −1 2 ˆWT a1(t)S1 eξ2 (44) where ˆWa1(t) ∈Rp1×3 is the actor NN weight and is tuned via the following law: ˙ˆWa1(t) = −S1 eξ2 ST 1 eξ2 × κa1 ˆWa1(t) −ˆWc1(t) + κc1 ˆWc1(t) (45) where κa1 ∈R is the positive actor gain parameter. These design parameters k2, κc1, and κa1 are selected to satisfy the following conditions: k2 > 2, κa1 > 1 2, κa1 > κc1 > 1 2κa1. (46)",
+        "highlightAnchors": [
+          "The actor for performing the control action",
+          "where κa1",
+          "selected to satisfy the following conditions"
+        ],
+        "highlightKeywords": [
+          "actor for performing the control action",
+          "positive actor gain parameter",
+          "satisfy the following conditions"
+        ],
+        "image": "evidence/P20/P20-Q07.webp",
+        "fullPageImage": "pages/P20/p06.webp",
+        "highlightLines": 32
+      }
+    },
+    {
+      "id": "P20-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在第 III-C 节姿态内环第二步优化控制设计中，作者将代价函数选为 $V_2(e_{\\eta 2}, \\tau) = e_{\\eta 2}^T(t) e_{\\eta 2}(t) + \\tau^T (\\Phi(\\eta_1)\\bar{I}^{-1})^T (\\Phi(\\eta_1)\\bar{I}^{-1}) \\tau$，采取这种含矩阵权重 $(\\Phi(\\eta_1)\\bar{I}^{-1})^T (\\Phi(\\eta_1)\\bar{I}^{-1})$ 的特殊形式所带来的直接数学效果是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由 HJB 驻点条件 $\\partial H_2 / \\partial \\tau^* = 0$ 解出的最优力矩显式含逆矩阵 $\\bar{I}\\Phi^{-1}(\\eta_1)$，从而在代入姿态误差动力学 $\\dot{e}_{\\eta 2} = f(\\eta_1, \\eta_2) + \\Phi(\\eta_1)\\bar{I}^{-1}\\tau - \\dot{\\alpha}_\\eta$ 时精确抵消输入矩阵 $\\Phi(\\eta_1)\\bar{I}^{-1}$"
+        },
+        {
+          "key": "B",
+          "text": "该权重矩阵使未知非线性项 $f(\\eta_1, \\eta_2)$ 从 HJB 方程中完全消失，因而无需任何假设 1 对 $f(\\eta_1, \\eta_2)$ 的有界性约束"
+        },
+        {
+          "key": "C",
+          "text": "该权重矩阵能够消除姿态变换矩阵 $\\Phi(\\eta_1)$ 在俯仰角 $\\theta = \\pm \\pi/2$ 处的奇异性，使控制器在全姿态球面上无奇点运行"
+        },
+        {
+          "key": "D",
+          "text": "该权重矩阵把姿态力矩转化为标量总推力 $u_p$，从而允许位置外环与姿态内环共用同一组 16 节点径向基神经网络权值"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由第 8 页式 71 至式 74 可知，姿态误差动力学式 63 中的控制输入矩阵为 $g_\\eta(\\eta_1) = \\Phi(\\eta_1)\\bar{I}^{-1}$。在代价函数中选取控制加权阵 $P_2(\\eta_1) = g_\\eta^T g_\\eta = (\\Phi(\\eta_1)\\bar{I}^{-1})^T (\\Phi(\\eta_1)\\bar{I}^{-1})$ 后，对 HJB 方程式 73 求偏导 $\\frac{\\partial H_2}{\\partial \\tau^*} = 2 g_\\eta^T g_\\eta \\tau^* + g_\\eta^T \\frac{\\mathrm{d}J_2^*}{\\mathrm{d}e_{\\eta 2}} = 0$，由于在 $-\\pi/2 < \\theta < \\pi/2$ 内 $g_\\eta$ 可逆，左消去 $g_\\eta^T$ 即得 $g_\\eta \\tau^* = -\\frac{1}{2}\\frac{\\mathrm{d}J_2^*}{\\mathrm{d}e_{\\eta 2}}$，从而解出式 74 $\\tau^* = -\\frac{1}{2}\\bar{I}\\Phi^{-1}(\\eta_1)\\frac{\\mathrm{d}J_2^*}{\\mathrm{d}e_{\\eta 2}}$。将对应的执行网络控制器式 82 $\\hat{\\tau}^* = -\\bar{I}\\Phi^{-1}(\\eta_1)(k_4 e_{\\eta 2} + \\frac{1}{2}\\hat{W}_{a2}^T S_2(e_{\\eta 2}))$ 代回误差动力学 $\\dot{e}_{\\eta 2}$ 时，$\\Phi(\\eta_1)\\bar{I}^{-1}$ 与 $\\bar{I}\\Phi^{-1}(\\eta_1)$ 恰好乘积为单位阵，使姿态环的李雅普诺夫导数形式与位置环保持高度一致。选项 B 错误，因 $f(\\eta_1, \\eta_2)$ 仍出现在式 73 与式 86 中且依赖假设 1 放缩；选项 C 错误，因 $\\hat{\\tau}^*$ 显式包含 $\\Phi^{-1}(\\eta_1)$ 仍受 $\\theta = \\pm \\pi/2$ 限制；选项 D 与仿真中位置 16 节点、姿态 6 节点独立设计的事实不符。",
+      "keyTakeaway": "在姿态代价函数中以输入增益矩阵的平方作为控制加权阵，可使最优控制律自动带有其逆矩阵，进而将耦合输入矩阵精准抵消为单位阵。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section III-C · Attitude Cost Function and Optimal Torque (71)–(74)",
+        "verbatimQuote": "Step 2: In the final backstepping step, the optimized UAV attitude control is derived from RL. Consider the following performance index function associated with the second error dynamic of (63): J2 eη2 = ∞ t V2 eη2, τ ds (71) where V2(eη2, τ) = eT η2(t)eη2(t)+τ T( (η1)¯I−1)T( (η1)¯I−1)τ is the cost function. Denoting τ ∗as the optimal UAV attitude control, the optimal performance index function can be formulated as",
+        "highlightAnchors": [
+          "associated with the second error dynamic",
+          "is the cost function",
+          "optimal performance index function can be formulated"
+        ],
+        "highlightKeywords": [
+          "performance index function",
+          "cost function",
+          "optimal UAV attitude control"
+        ],
+        "image": "evidence/P20/P20-Q08.webp",
+        "fullPageImage": "pages/P20/p08.webp",
+        "highlightLines": 31
+      }
+    },
+    {
+      "id": "P20-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整推导第 III-B 节位置外环的两步优化反步控制器结构，重点给出注释 3 中由近似 HJB 方程驻点条件式 48 构造正定误差函数 $P(t)$ 并证明 $\\frac{\\mathrm{d}P(t)}{\\mathrm{d}t} \\le 0$ 的全部数学步骤，据此说明为何该强化学习更新律相比文献 20、23、27、35 的方法显著简化且不需要精确模型知识。",
+      "answer": "第一步虚拟控制为 $\\alpha_\\xi = -k_1 e_{\\xi 1} + \\dot{\\xi}_{re}$；第二步经由梯度拆分与径向基神经网络逼近构造评判估计 $\\frac{\\mathrm{d}\\hat{J}_1^*}{\\mathrm{d}e_{\\xi 2}} = 2k_2 e_{\\xi 2} + \\hat{W}_{c1}^T S_1(e_{\\xi 2})$、执行控制 $\\hat{U}^* = -k_2 e_{\\xi 2} - \\frac{1}{2}\\hat{W}_{a1}^T S_1(e_{\\xi 2})$ 以及更新律式 43 和式 45。在注释 3 中，近似 HJB 方程关于 $\\hat{W}_{a1}$ 的偏导等于 $0$ 时等价于 $P(t) = \\operatorname{Tr}\\{(\\hat{W}_{a1} - \\hat{W}_{c1})^T(\\hat{W}_{a1} - \\hat{W}_{c1})\\} = 0$，沿更新律式 43 与式 45 求导恰得 $\\frac{\\mathrm{d}P(t)}{\\mathrm{d}t} = -\\frac{\\kappa_{a1}}{2}\\operatorname{Tr}\\left\\{\\frac{\\partial P}{\\partial \\hat{W}_{a1}^T} S_1 S_1^T \\frac{\\partial P}{\\partial \\hat{W}_{a1}}\\right\\} \\le 0$，促使执行与评判权值一致并满足近似 HJB 驻点条件，且更新律完全不含系统动态项与重力项。",
+      "explanation": "第一步，梳理位置外环两步优化反步设计流程。定义位置误差 $e_{\\xi 1} = \\xi_1 - \\xi_{re}$ 与速度误差 $e_{\\xi 2} = \\xi_2 - \\alpha_\\xi$，误差动力学为式 25：$\\dot{e}_{\\xi 1} = \\alpha_\\xi + e_{\\xi 2} - \\dot{\\xi}_{re}$ 与 $\\dot{e}_{\\xi 2} = -[0, 0, g]^T + U - \\dot{\\alpha}_\\xi$。在第 1 步中设计虚拟控制律式 27：\n$$\\alpha_\\xi = -k_1 e_{\\xi 1}(t) + \\dot{\\xi}_{re}(t), \\qquad k_1 > \\frac{1}{2}$$\n在第 2 步中，针对第二误差子系统定义无穷时域性能指标式 33 $J_1(e_{\\xi 2}) = \\int_t^{\\infty} (e_{\\xi 2}^T e_{\\xi 2} + U^T U)\\,\\mathrm{d}s$，写出 HJB 方程式 35 并令 $\\partial H_1 / \\partial U^* = 0$ 得最优位置控制式 36：\n$$U^* = -\\frac{1}{2} \\frac{\\mathrm{d}J_1^*}{\\mathrm{d}e_{\\xi 2}}$$\n随后实施梯度拆分式 37：将未知梯度拆为线性稳定部分与未知连续余项，$\\frac{\\mathrm{d}J_1^*}{\\mathrm{d}e_{\\xi 2}} = 2k_2 e_{\\xi 2}(t) + J_1^o(e_{\\xi 2})$，于是 $U^* = -k_2 e_{\\xi 2}(t) - \\frac{1}{2} J_1^o(e_{\\xi 2})$。在紧集 $\\Omega_U$ 上采用含 $p_1$ 个神经元的径向基神经网络逼近 $J_1^o(e_{\\xi 2}) = W_1^{*T} S_1(e_{\\xi 2}) + \\varepsilon_1(e_{\\xi 2})$。因为理想权值 $W_1^*$ 未知，分别引入评判权值 $\\hat{W}_{c1}(t)$ 与执行权值 $\\hat{W}_{a1}(t)$ 构造式 42 至式 45：\n$$\\frac{\\mathrm{d}\\hat{J}_1^*}{\\mathrm{d}e_{\\xi 2}} = 2k_2 e_{\\xi 2}(t) + \\hat{W}_{c1}^T(t) S_1(e_{\\xi 2}), \\qquad \\dot{\\hat{W}}_{c1}(t) = -\\kappa_{c1} S_1(e_{\\xi 2}) S_1^T(e_{\\xi 2}) \\hat{W}_{c1}(t)$$\n$$\\hat{U}^* = -k_2 e_{\\xi 2}(t) - \\frac{1}{2} \\hat{W}_{a1}^T(t) S_1(e_{\\xi 2}), \\qquad \\dot{\\hat{W}}_{a1}(t) = -S_1(e_{\\xi 2}) S_1^T(e_{\\xi 2})\\left[\\kappa_{a1}(\\hat{W}_{a1}(t) - \\hat{W}_{c1}(t)) + \\kappa_{c1} \\hat{W}_{c1}(t)\\right]$$\n\n第二步，完整推导注释 3 的近似 HJB 驻点条件与单调收敛证明。将式 42 与式 44 代入 HJB 方程式 35，得到近似哈密顿函数式 47：\n$$H_1\\left(e_{\\xi 2}, \\hat{U}^*, \\frac{\\mathrm{d}\\hat{J}_1^*}{\\mathrm{d}e_{\\xi 2}}\\right) = e_{\\xi 2}^T e_{\\xi 2} + \\left(-k_2 e_{\\xi 2} - \\frac{1}{2}\\hat{W}_{a1}^T S_1\\right)^T \\left(-k_2 e_{\\xi 2} - \\frac{1}{2}\\hat{W}_{a1}^T S_1\\right) + \\left(2k_2 e_{\\xi 2} + \\hat{W}_{c1}^T S_1\\right)^T \\left(-k_2 e_{\\xi 2} - \\frac{1}{2}\\hat{W}_{a1}^T S_1 - \\begin{bmatrix}0 \\\\ 0 \\\\ g\\end{bmatrix} - \\dot{\\alpha}_\\xi\\right)$$\n对近似哈密顿函数 $H_1$ 关于执行权值矩阵 $\\hat{W}_{a1}$ 求偏导，注意到第二项求导给出 $S_1 (k_2 e_{\\xi 2}^T + \\frac{1}{2} S_1^T \\hat{W}_{a1})$，第三项求导给出 $-\\frac{1}{2} S_1 (2k_2 e_{\\xi 2}^T + S_1^T \\hat{W}_{c1})$，其中含 $k_2 e_{\\xi 2}^T$ 的项恰好抵消，剩下的部分即对应式 48 的驻点必要条件：\n$$\\frac{\\partial H_1}{\\partial \\hat{W}_{a1}(t)} = \\frac{1}{2} S_1(e_{\\xi 2}) S_1^T(e_{\\xi 2})(\\hat{W}_{a1}(t) - \\hat{W}_{c1}(t)) = 0_{p_1 \\times 3}$$\n论文式 48 省去非 $0$ 常数因子 $1/2$ 写作 $S_1(e_{\\xi 2}) S_1^T(e_{\\xi 2})(\\hat{W}_{a1}(t) - \\hat{W}_{c1}(t)) = 0_{p_1 \\times 3}$。据此构造非负标量函数式 49：\n$$P(t) = \\operatorname{Tr}\\left\\{(\\hat{W}_{a1}(t) - \\hat{W}_{c1}(t))^T (\\hat{W}_{a1}(t) - \\hat{W}_{c1}(t))\\right\\}$$\n易知 $P(t) = 0$ 时 $\\hat{W}_{a1} = \\hat{W}_{c1}$，从而自动满足式 48。计算梯度关系得：\n$$\\frac{\\partial P(t)}{\\partial \\hat{W}_{a1}(t)} = -\\frac{\\partial P(t)}{\\partial \\hat{W}_{c1}(t)} = 2(\\hat{W}_{a1}(t) - \\hat{W}_{c1}(t))$$\n将 $P(t)$ 沿更新律式 43 与式 45 关于时间求全导数，得到式 50：\n$$\\frac{\\mathrm{d}P(t)}{\\mathrm{d}t} = \\operatorname{Tr}\\left\\{\\frac{\\partial P}{\\partial \\hat{W}_{c1}^T}\\dot{\\hat{W}}_{c1} + \\frac{\\partial P}{\\partial \\hat{W}_{a1}^T}\\dot{\\hat{W}}_{a1}\\right\\}$$\n$$= \\operatorname{Tr}\\left\\{-\\kappa_{c1}\\frac{\\partial P}{\\partial \\hat{W}_{c1}^T} S_1 S_1^T \\hat{W}_{c1} - \\frac{\\partial P}{\\partial \\hat{W}_{a1}^T} S_1 S_1^T \\left[\\kappa_{a1}(\\hat{W}_{a1} - \\hat{W}_{c1}) + \\kappa_{c1}\\hat{W}_{c1}\\right]\\right\\}$$\n由于 $-\\frac{\\partial P}{\\partial \\hat{W}_{c1}^T} = \\frac{\\partial P}{\\partial \\hat{W}_{a1}^T}$，含 $\\kappa_{c1}\\hat{W}_{c1}$ 的两项一正一负精确抵消，余下部分代入 $\\hat{W}_{a1} - \\hat{W}_{c1} = \\frac{1}{2}\\frac{\\partial P}{\\partial \\hat{W}_{a1}}$ 即得：\n$$\\frac{\\mathrm{d}P(t)}{\\mathrm{d}t} = -\\frac{\\kappa_{a1}}{2} \\operatorname{Tr}\\left\\{\\frac{\\partial P(t)}{\\partial \\hat{W}_{a1}^T(t)} S_1(e_{\\xi 2}) S_1^T(e_{\\xi 2}) \\frac{\\partial P(t)}{\\partial \\hat{W}_{a1}(t)}\\right\\} \\le 0$$\n因为 $S_1 S_1^T$ 半正定且 $\\kappa_{a1} > 0$，所以 $P(t)$ 单调非增并驱动 $\\hat{W}_{a1}$ 趋近 $\\hat{W}_{c1}$，使近似 HJB 驻点条件成立。\n\n第三步，解释其简化与免模型优势。与文献 20、23、27、35 中通过最小化近似 HJB 残差平方 $e_H^2$ 来推导梯度下降律不同，那些传统方法需要在更新律中显式出现系统漂移项、控制输入矩阵与回归向量归一化分母，且往往需要额外设计系统辨识器。而该文利用驻点条件 $\\partial H_1 / \\partial \\hat{W}_{a1} = 0$ 直接消去了含重力 $g$ 与虚拟控制导数 $\\dot{\\alpha}_\\xi$ 的系统动态项，最终更新律式 43 与式 45 仅包含径向基函数外积 $S_1 S_1^T$ 和权值线性组合，因此计算开销低、结构简单，并且无需精确的系统模型知识。",
+      "keyTakeaway": "近似 HJB 对执行权值求偏导自动消去了重力与虚拟控制导数项，使正定差函数 P 的时间导数严格非正且更新律完全免去系统模型项。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-B · Remark 3",
+        "verbatimQuote": "The above inequality (50) means that the RL laws (43) and (45) can guarantee P(t) = 0 to be arrived finally, so that (48) can be satisfied as well. Thus, the RL laws can train the NN weights to achieve the optimal control. One of the main advantages in the control design idea is that the optimized control can be significantly simple in comparison with the existing optimal methods, such as [20], [23], [27], and [35].",
+        "highlightAnchors": [
+          "The above inequality",
+          "can train the NN weights to achieve",
+          "in comparison with the existing optimal methods"
+        ],
+        "highlightKeywords": [
+          "guarantee P(t) = 0 to be arrived finally",
+          "train the NN weights to achieve the optimal control",
+          "significantly simple in comparison with the existing optimal methods"
+        ],
+        "image": "evidence/P20/P20-Q09.webp",
+        "fullPageImage": "pages/P20/p06.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P20-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "完整推导第 III-C 节姿态内环的两步优化反步控制器、HJB 方程、评判与执行神经网络更新律及设计参数条件式 84，并系统比较位置外环与姿态内环在控制输入矩阵处理、未知非线性动态项处理、网络节点配置与内外环信号耦合方面的异同。",
+      "answer": "姿态内环虚拟控制律为 $\\alpha_\\eta = -k_3 e_{\\eta 1} + \\dot{\\eta}_{re}$ 且 $k_3 > 1/2$；第二步采用加权代价函数 $V_2(e_{\\eta 2}, \\tau) = e_{\\eta 2}^T e_{\\eta 2} + \\tau^T (\\Phi(\\eta_1)\\bar{I}^{-1})^T (\\Phi(\\eta_1)\\bar{I}^{-1}) \\tau$，由 HJB 驻点条件导出最优力矩 $\\tau^* = -\\frac{1}{2}\\bar{I}\\Phi^{-1}(\\eta_1)\\frac{\\mathrm{d}J_2^*}{\\mathrm{d}e_{\\eta 2}}$，经梯度拆分与神经网络逼近得到执行控制器 $\\hat{\\tau}^* = -\\bar{I}\\Phi^{-1}(\\eta_1)(k_4 e_{\\eta 2} + \\frac{1}{2}\\hat{W}_{a2}^T S_2(e_{\\eta 2}))$、更新律式 81 与式 83 以及参数条件 $k_4 > 2, \\kappa_{a2} > 1/2, \\kappa_{a2} > \\kappa_{c2} > \\kappa_{a2}/2$。两环共享相同的两步反步与简化执行-评判结构，差异集中在输入矩阵耦合抵消方式、姿态未知非线性漂移项处理、指令耦合方向与网络规模上。",
+      "explanation": "第一步，建立姿态误差动力学与第 1 步虚拟控制律。记姿态参考指令向量 $\\eta_{re}(t) = [\\phi_{re}(t), \\theta_{re}(t), \\psi_{re}(t)]^T$，定义姿态角跟踪误差 $e_{\\eta 1}(t) = \\eta_1(t) - \\eta_{re}(t)$ 与角速率误差 $e_{\\eta 2}(t) = \\eta_2(t) - \\alpha_\\eta$。由姿态方程式 20 得误差动力学式 63：\n$$\\dot{e}_{\\eta 1}(t) = \\alpha_\\eta + e_{\\eta 2}(t) - \\dot{\\eta}_{re}(t), \\qquad \\dot{e}_{\\eta 2}(t) = f(\\eta_1, \\eta_2) + \\Phi(\\eta_1)\\bar{I}^{-1}\\tau - \\dot{\\alpha}_\\eta$$\n在第 1 步中设计虚拟控制律式 65：\n$$\\alpha_\\eta = -k_3 e_{\\eta 1}(t) + \\dot{\\eta}_{re}(t), \\qquad k_3 > \\frac{1}{2}$$\n\n第二步，推导第 2 步最优姿态力矩与执行-评判强化学习算法。定义无穷时域性能指标式 71 至式 72：\n$$J_2^*(e_{\\eta 2}) = \\min_{\\tau \\in \\Psi(\\Omega_\\tau)} \\int_t^{\\infty} \\left[e_{\\eta 2}^T(s) e_{\\eta 2}(s) + \\tau^T (\\Phi(\\eta_1)\\bar{I}^{-1})^T (\\Phi(\\eta_1)\\bar{I}^{-1}) \\tau\\right] \\mathrm{d}s$$\n对应的 HJB 方程式 73 为：\n$$H_2\\left(e_{\\eta 2}, \\tau^*, \\frac{\\mathrm{d}J_2^*}{\\mathrm{d}e_{\\eta 2}}\\right) = e_{\\eta 2}^T e_{\\eta 2} + \\tau^{*T} (\\Phi(\\eta_1)\\bar{I}^{-1})^T (\\Phi(\\eta_1)\\bar{I}^{-1}) \\tau^* + \\frac{\\mathrm{d}J_2^*}{\\mathrm{d}e_{\\eta 2}^T}\\left(f(\\eta_1, \\eta_2) + \\Phi(\\eta_1)\\bar{I}^{-1}\\tau^* - \\dot{\\alpha}_\\eta\\right) = 0$$\n对 $\\tau^*$ 求偏导并令其为零：\n$$2(\\Phi(\\eta_1)\\bar{I}^{-1})^T (\\Phi(\\eta_1)\\bar{I}^{-1})\\tau^* + (\\Phi(\\eta_1)\\bar{I}^{-1})^T \\frac{\\mathrm{d}J_2^*}{\\mathrm{d}e_{\\eta 2}} = 0$$\n因 $-\\pi/2 < \\theta < \\pi/2$ 时 $\\Phi(\\eta_1)$ 可逆且惯性矩阵 $\\bar{I}$ 正定，解出最优姿态力矩式 74：\n$$\\tau^* = -\\frac{1}{2} \\bar{I}\\Phi^{-1}(\\eta_1) \\frac{\\mathrm{d}J_2^*}{\\mathrm{d}e_{\\eta 2}}$$\n再将最优梯度拆分为 $\\frac{\\mathrm{d}J_2^*}{\\mathrm{d}e_{\\eta 2}} = 2k_4 e_{\\eta 2}(t) + J_2^o(e_{\\eta 2})$，用含 $p_2$ 个节点的径向基神经网络逼近 $J_2^o(e_{\\eta 2}) = W_2^{*T} S_2(e_{\\eta 2}) + \\varepsilon_2(e_{\\eta 2})$。由此构造评判网络式 80 至式 81 与执行网络式 82 至式 83：\n$$\\frac{\\mathrm{d}\\hat{J}_2^*}{\\mathrm{d}e_{\\eta 2}} = 2k_4 e_{\\eta 2}(t) + \\hat{W}_{c2}^T(t) S_2(e_{\\eta 2}), \\qquad \\dot{\\hat{W}}_{c2}(t) = -\\kappa_{c2} S_2(e_{\\eta 2}) S_2^T(e_{\\eta 2}) \\hat{W}_{c2}(t)$$\n$$\\hat{\\tau}^* = -\\bar{I}\\Phi^{-1}(\\eta_1)\\left(k_4 e_{\\eta 2}(t) + \\frac{1}{2} \\hat{W}_{a2}^T(t) S_2(e_{\\eta 2})\\right)$$\n$$\\dot{\\hat{W}}_{a2}(t) = -S_2(e_{\\eta 2}) S_2^T(e_{\\eta 2})\\left[\\kappa_{a2}(\\hat{W}_{a2}(t) - \\hat{W}_{c2}(t)) + \\kappa_{c2} \\hat{W}_{c2}(t)\\right]$$\n其中设计参数须满足条件式 84：$k_4 > 2$、$\\kappa_{a2} > \\frac{1}{2}$、$\\kappa_{a2} > \\kappa_{c2} > \\frac{1}{2}\\kappa_{a2}$。\n\n第三步，系统比较位置外环与姿态内环的异同。\n1. 相同点：两环均采用两步优化反步结构，均在第 2 步实施线性-非线性梯度拆分，均利用结构完全对称的简化评判-执行权值更新律与相同形式的增益不等式条件式 46 与式 84，且更新律均不依赖精确非线性漂移项。\n2. 差异点一即控制输入矩阵处理：位置环引入中间控制向量 $U$ 后输入矩阵为单位阵 $I_3$，代价函数采用标准单位权阵 $U^T U$；姿态环输入矩阵为状态依赖的 $\\Phi(\\eta_1)\\bar{I}^{-1}$，因此代价函数专门引入状态加权阵 $(\\Phi(\\eta_1)\\bar{I}^{-1})^T(\\Phi(\\eta_1)\\bar{I}^{-1})$，使控制器前置 $\\bar{I}\\Phi^{-1}(\\eta_1)$ 抵消耦合。\n3. 差异点二即漂移项处理：位置环误差动力学中的常值扰动项为已知重力向量 $-[0, 0, g]^T$，而在姿态环中则为强非线性耦合函数 $f(\\eta_1, \\eta_2)$，需借助假设 1 的未知有界性在李雅普诺夫分析中以 $\\frac{1}{2}\\|f(\\eta_1, \\eta_2)\\|^2$ 约束上界。\n4. 差异点三即信号耦合与网络规模：位置外环输出中间控制 $\\hat{U}^*$ 不仅直接生成总推力 $u_p$，还通过式 62 向姿态内环输送实时参考指令 $\\phi_{re}, \\theta_{re}$；在仿真配置中，位置环由于空间状态变动范围较大采用 16 节点且中心覆盖 $[-8, 8]$，而姿态环采用 6 节点且中心覆盖 $[-3, 3]$。",
+      "keyTakeaway": "姿态内环与位置外环共享一致的两步优化反步与简化强化学习架构，但姿态环依赖状态加权代价矩阵抵消输入增益耦合，并依靠假设 1 吸收强非线性漂移项。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section III-C · Attitude Critic RL Design (80)–(81)",
+        "verbatimQuote": "However, since the ideal weight W∗ 2 ∈Rp2×3 is an unknown constant matrix, the optimal attitude control (79) is unavailable. In order to derive the available optimized control, the critic–actor RL is constructed in the following. The critic with the NN updating law is designed as dˆJ∗ 2 deη2 = 2k4eη2(t) + ˆWT c2(t)S2 eη2 (80) ˙ˆWc2(t) = −κc2S2 eη2 ST 2 eη2 ˆWc2(t) (81) where (dˆJ∗ 2/deη2) is the estimation of (dJ∗ 2/deη2), ˆWc2(t) ∈ Rp2×3 is the critic NN weight, and κc2 ∈R is the positive critic gain parameter.",
+        "highlightAnchors": [
+          "is an unknown constant matrix",
+          "The critic with the NN updating law",
+          "is the positive critic gain parameter"
+        ],
+        "highlightKeywords": [
+          "unknown constant matrix",
+          "critic–actor RL is constructed",
+          "positive critic gain parameter"
+        ],
+        "image": "evidence/P20/P20-Q10.webp",
+        "fullPageImage": "pages/P20/p08.webp",
+        "highlightLines": 53
+      }
+    },
+    {
+      "id": "P20-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于第 II-C 节定义 2 半全局一致最终有界即 SGUUB 以及支撑引理 1 的精确数学表述，下列哪一项与原文完全一致？",
+      "options": [
+        {
+          "key": "A",
+          "text": "若正连续函数 $\\Psi(t) \\in \\mathbb{R}$ 初值 $\\Psi(0)$ 有界且满足 $\\dot{\\Psi}(t) \\le -\\alpha \\Psi(t) + \\beta$，其中 $\\alpha > 0$ 且 $\\beta > 0$ 为常数，则必成立 $\\Psi(t) \\le \\mathrm{e}^{-\\alpha t}\\Psi(0) + \\frac{\\beta}{\\alpha}(1 - \\mathrm{e}^{-\\alpha t})$"
+        },
+        {
+          "key": "B",
+          "text": "定义 2 要求任意初始状态 $x(0) \\in \\mathbb{R}^n$ 不受紧集限制，且当 $t \\to \\infty$ 时解必须严格收敛到原点 $\\|x(t)\\| = 0$"
+        },
+        {
+          "key": "C",
+          "text": "引理 1 要求 $\\alpha > 0$ 且 $\\beta = 0$，其结论为 $\\Psi(t) \\le \\mathrm{e}^{-\\alpha t}\\Psi(0) + \\beta t$"
+        },
+        {
+          "key": "D",
+          "text": "在引理 1 的结论中，当 $t \\to \\infty$ 时 $\\Psi(t)$ 的最终渐近上界为 $\\alpha / \\beta$，因此增大衰减系数 $\\alpha$ 会导致最终误差上界同步增大"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 3 页第 II-C 节定义 2 指出，对于非线性系统 $\\dot{x}(t) = f(x, t)$，若对紧集 $\\Omega$ 内初值 $x(0) \\in \\Omega$，存在常数 $\\sigma$ 与 $T(\\sigma, x(0))$ 使得当 $t > T(\\sigma, x(0))$ 时恒有 $\\|x(t)\\| \\le \\sigma$，则解 $x(t)$ 称为 SGUUB。引理 1 指出，若正连续函数 $\\Psi(t) \\in \\mathbb{R}$ 的初值 $\\Psi(0)$ 有界且满足微分不等式 $\\dot{\\Psi}(t) \\le -\\alpha \\Psi(t) + \\beta$，其中 $\\alpha > 0$ 与 $\\beta > 0$ 为常数，则有式 10 $\\Psi(t) \\le \\mathrm{e}^{-\\alpha t}\\Psi(0) + \\frac{\\beta}{\\alpha}(1 - \\mathrm{e}^{-\\alpha t})$。选项 B 混淆了半全局一致最终有界与全局渐近稳定；选项 C 错写条件与积分结果；选项 D 将渐近上界 $\\beta / \\alpha$ 颠倒为 $\\alpha / \\beta$。",
+      "keyTakeaway": "SGUUB 描述紧集初值下的有限时间入界特性，而引理 1 给出形如 dPsi/dt <= -alpha*Psi + beta 微分不等式的指数衰减与最终上界 beta/alpha 估计。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-C · Definition 2 and Lemma 1",
+        "verbatimQuote": "Definition 2 (Semiglobally Uniformly Ultimately Bounded (SGUUB) [27]): The solution x(t) ∈Rn of nonlinear system ˙x(t) = f(x, t) is said to be SGUUB, if it holds ∥x(t)∥≤σ for t > T(σ, x(0)), where σ and T(σ, x(0)) are two constants, x(0) ∈ , and is a compact set. Lemma 1 [31]: Let (t) ∈R be a positive continuous function, and its initial value (0) is bounded. If it satisfies ˙ (t) ≤−α (t) + β, where α > 0 and β > 0 are two constants, then the following inequality can be held:",
+        "highlightAnchors": [
+          "Semiglobally Uniformly Ultimately Bounded",
+          "be a positive continuous function",
+          "the following inequality can be held"
+        ],
+        "highlightKeywords": [
+          "Semiglobally Uniformly Ultimately Bounded",
+          "positive continuous function",
+          "the following inequality can be held"
+        ],
+        "image": "evidence/P20/P20-Q11.webp",
+        "fullPageImage": "pages/P20/p03.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P20-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "在位置外环李雅普诺夫导数 $\\dot{L}_2(t)$ 从式 55 推导至式 60 的过程中，参数约束条件式 46 中的三个不等式 $\\kappa_{a1} > \\kappa_{c1}$、$\\kappa_{c1} > \\frac{1}{2}\\kappa_{a1}$ 以及 $\\kappa_{a1} > \\frac{1}{2}$ 分别起到了什么精确的数学作用？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\kappa_{a1} > \\kappa_{c1}$ 保证交叉项系数 $\\kappa_{a1} - \\kappa_{c1} > 0$ 从而可应用杨氏不等式式 58 拆分；$\\kappa_{c1} > \\frac{1}{2}\\kappa_{a1}$ 使式 59 中含 $\\hat{W}_{c1}$ 的二次迹项系数 $-(\\kappa_{c1} - \\frac{\\kappa_{a1}}{2}) < 0$ 可直接舍去；$\\kappa_{a1} > \\frac{1}{2}$ 使含 $\\hat{W}_{a1}$ 的二次迹项系数 $-(\\frac{\\kappa_{a1}}{2} - \\frac{1}{4}) < 0$ 可直接舍去"
+        },
+        {
+          "key": "B",
+          "text": "这三个不等式仅用于确保径向基函数矩阵 $S_1(e_{\\xi 2}) S_1^T(e_{\\xi 2})$ 的最小特征值 $\\lambda_{S_1}^{\\min}$ 严格大于 1"
+        },
+        {
+          "key": "C",
+          "text": "$\\kappa_{a1} > \\kappa_{c1}$ 用于消除重力项 $g^2 / 2$；$\\kappa_{c1} > \\frac{1}{2}\\kappa_{a1}$ 用于消除虚拟控制导数项 $\\frac{1}{2}\\|\\dot{\\alpha}_\\xi\\|^2$；$\\kappa_{a1} > \\frac{1}{2}$ 用于抵消第一步残余项 $\\frac{1}{2} e_{\\xi 2}^T e_{\\xi 2}$"
+        },
+        {
+          "key": "D",
+          "text": "这三个不等式保证理想权值二次项 $\\frac{\\kappa_{a1} + \\kappa_{c1}}{2} \\operatorname{Tr}\\{W_1^{*T} S_1 S_1^T W_1^*\\}$ 恒为非正数，从而实现渐近误差趋近于 $0$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对第 7 页式 55 至式 60 的推导：第一步，在式 55 中出现交叉项 $+(\\kappa_{a1} - \\kappa_{c1})\\operatorname{Tr}\\{\\tilde{W}_{a1}^T S_1 S_1^T \\hat{W}_{c1}\\}$，因为 $\\kappa_{a1} > \\kappa_{c1}$ 即系数为正，才得以应用杨氏不等式式 58 将其上界放缩为 $\\frac{\\kappa_{a1} - \\kappa_{c1}}{2}\\operatorname{Tr}\\{\\tilde{W}_{a1}^T S_1 S_1^T \\tilde{W}_{a1}\\} + \\frac{\\kappa_{a1} - \\kappa_{c1}}{2}\\operatorname{Tr}\\{\\hat{W}_{c1}^T S_1 S_1^T \\hat{W}_{c1}\\}$。第二步，将式 56、式 57 与式 58 代回式 55 后合并同类项得到式 59：含 $\\hat{W}_{c1}$ 的迹项系数为 $-\\frac{\\kappa_{c1}}{2} + \\frac{\\kappa_{a1} - \\kappa_{c1}}{2} = -(\\kappa_{c1} - \\frac{\\kappa_{a1}}{2})$，当 $\\kappa_{c1} > \\frac{1}{2}\\kappa_{a1}$ 时该项非正，可安全放缩舍去；含 $\\hat{W}_{a1}$ 的迹项系数为 $-\\frac{\\kappa_{a1}}{2} + \\frac{1}{4} = -(\\frac{\\kappa_{a1}}{2} - \\frac{1}{4})$，当 $\\kappa_{a1} > \\frac{1}{2}$ 时该项同样非正，可安全舍去。最终得以留下纯负定的权值误差二次项 $-\\frac{\\kappa_{c1}}{2}\\lambda_{S_1}^{\\min}\\operatorname{Tr}\\{\\tilde{W}_{c1}^T \\tilde{W}_{c1}\\}$ 与 $-\\frac{\\kappa_{c1}}{2}\\lambda_{S_1}^{\\min}\\operatorname{Tr}\\{\\tilde{W}_{a1}^T \\tilde{W}_{a1}\\}$。选项 B、C、D 均与推导机理不符。",
+      "keyTakeaway": "参数条件 ka1 > kc1 > ka1/2 且 ka1 > 1/2 恰好对应三步不等式放缩：正系数杨氏拆分、舍去评判权值非正二次项以及舍去执行权值非正二次项。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section III-B · Lyapunov Derivative Simplification (58)–(61)",
+        "verbatimQuote": "Based on the condition (46) and the result (32) of the first backstepping step, inequality (59) can become ˙L2(t) ≤−(2k1 −1)L1(t) − k2 −13 4 eT ξ2(t)eξ2(t) −κc1 2 λmin S1 Tr ˜WT c1(t) ˜Wc1(t) −κc1 2 λmin S1 Tr ˜WT a1(t) ˜Wa1(t) + C1(t) (60) where λmin S1 is the minimal eigenvalue of S1(eξ2)ST 1 (eξ2), C1(t) = [(κc1 +κa1)/2]∥W∗T 1 S1(eξ2)∥2 +(1/2)∥˙αξ∥2 +(g2/2). Because all terms of C1(t) are bounded, there must exist a constant c1 such that |C1(t)| ≤c1.",
+        "highlightAnchors": [
+          "of the first backstepping step",
+          "is the minimal eigenvalue of",
+          "Because all terms of"
+        ],
+        "highlightKeywords": [
+          "condition (46)",
+          "minimal eigenvalue",
+          "all terms of C1(t) are bounded"
+        ],
+        "image": "evidence/P20/P20-Q12.webp",
+        "fullPageImage": "pages/P20/p07.webp",
+        "highlightLines": 30
+      }
+    },
+    {
+      "id": "P20-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "依据第 III-D 节定理 1 及其证明式 91 至式 93，关于整个四旋翼闭环系统的复合李雅普诺夫分析与跟踪精度调节结论，下列哪一项表述准确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "选取复合李雅普诺夫函数 $L(t) = L_2(t) + L_4(t)$，取 $a = \\min\\{a_1, a_2\\}$ 且 $c = c_1 + c_2$，可得 $\\dot{L}(t) \\le -aL(t) + c$；由引理 1 推出 $L(t) \\le \\mathrm{e}^{-at}L(0) + \\frac{c}{a}(1 - \\mathrm{e}^{-at})$，从而保证全系统误差信号 SGUUB，且将 $k_1, k_2, k_3, k_4$ 选得足够大时可达到期望跟踪精度"
+        },
+        {
+          "key": "B",
+          "text": "定理 1 仅要求增益 $k_1, k_2, k_3, k_4 > 0$，无需满足 $k_1, k_3 > 1/2$ 与 $k_2, k_4 > 2$，即可推出全局指数渐近稳定 $\\lim_{t \\to \\infty} L(t) = 0$"
+        },
+        {
+          "key": "C",
+          "text": "复合李雅普诺夫函数取 $L(t) = L_1(t) + L_3(t)$，衰减率取 $a = \\max\\{a_1, a_2\\}$，常数项取 $c = \\min\\{c_1, c_2\\}$"
+        },
+        {
+          "key": "D",
+          "text": "由式 93 可知闭环误差最终上界与初始李雅普诺夫函数值 $L(0)$ 成正比，即使时间趋于无穷大，$\\mathrm{e}^{-at}L(0)$ 项也不会衰减"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 9 页定理 1 明确规定：当位置控制采用虚拟控制式 27、实际控制式 44 与更新律式 43、式 45，姿态控制采用虚拟控制式 65、实际控制式 82 与更新律式 81、式 83，且参数满足 $k_1, k_3 > 1/2$、式 46 与式 84 时，构造整体李雅普诺夫函数式 91 $L(t) = L_2(t) + L_4(t)$。联立式 61 $\\dot{L}_2 \\le -a_1 L_2 + c_1$ 与式 90 $\\dot{L}_4 \\le -a_2 L_4 + c_2$，令 $a = \\min\\{a_1, a_2\\}$ 及 $c = c_1 + c_2$，得到式 92 $\\dot{L}(t) \\le -aL(t) + c$。再应用引理 1 得出式 93 $L(t) \\le \\mathrm{e}^{-at}L(0) + \\frac{c}{a}(1 - \\mathrm{e}^{-at})$。由于 $a > 0$，当 $t \\to \\infty$ 时 $\\mathrm{e}^{-at}L(0) \\to 0$，最终上界为 $c / a$，因而所有闭环误差信号 SGUUB，且通过增大设计增益 $k_1, k_2, k_3, k_4$ 提升收敛率 $a$ 可减小跟踪误差上界。选项 B、C、D 均与定理 1 原文推导相矛盾。",
+      "keyTakeaway": "整体稳定性将位置与姿态两环的李雅普诺夫函数相加，以 a1 与 a2 的较小值作为综合衰减率、c1 与 c2 之和作为常数上界构成统一比较不等式，再由引理 1 确立 SGUUB 结论。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section III-D · Theorem 1",
+        "verbatimQuote": "Theorem 1: The QUAV system shown in Fig. 1 is modeled by the translational dynamic (16) and rotational dynamic (20). If the OB UAV position control is executed via the virtual control (27) and the actual control (44) with RL updating laws (43) and (45); the OB UAV attitude control is executed via the virtual control (65) and the actual control (82) with RL updating laws (81) and (83); and the design parameters satisfy the conditions k1, k3 > (1/2) and (46) and (84), respectively. Then, the optimized control can be guaranteed that:",
+        "highlightAnchors": [
+          "modeled by the translational dynamic",
+          "executed via the virtual control",
+          "the design parameters satisfy the conditions"
+        ],
+        "highlightKeywords": [
+          "translational dynamic (16) and rotational dynamic (20)",
+          "RL updating laws",
+          "design parameters satisfy the conditions"
+        ],
+        "image": "evidence/P20/P20-Q13.webp",
+        "fullPageImage": "pages/P20/p09.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P20-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请完成以下两项完整数学证明：第一，利用积分因子法由 $\\dot{\\Psi}(t) \\le -\\alpha\\Psi(t) + \\beta$ 严格证明引理 1 的不等式结论式 10；第二，写出位置外环李雅普诺夫函数 $L_1(t)$ 与 $L_2(t)$ 的完整求导与放缩过程，包括式 31、式 54 的杨氏不等式、式 56 与式 57 的迹配方法恒等式、式 58 的交叉项放缩，最终严格导出 $\\dot{L}_2(t) \\le -a_1 L_2(t) + c_1$。",
+      "answer": "利用积分因子 $\\mathrm{e}^{\\alpha t}$ 对 $\\dot{\\Psi} + \\alpha\\Psi \\le \\beta$ 在 $[0, t]$ 积分即得 $\\Psi(t) \\le \\mathrm{e}^{-\\alpha t}\\Psi(0) + \\frac{\\beta}{\\alpha}(1 - \\mathrm{e}^{-\\alpha t})$。对位置外环 $L_1 = \\frac{1}{2}e_{\\xi 1}^T e_{\\xi 1}$ 与 $L_2 = L_1 + \\frac{1}{2}e_{\\xi 2}^T e_{\\xi 2} + \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{c1}^T\\tilde{W}_{c1}\\} + \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{a1}^T\\tilde{W}_{a1}\\}$ 依次应用柯西-施瓦茨不等式、杨氏不等式、迹配方法恒等式以及参数条件式 46，最终得到 $\\dot{L}_2(t) \\le -a_1 L_2(t) + c_1$，其中理论严格衰减率为 $a_1 = \\min\\{2k_1 - 1, 2k_2 - \\frac{7}{2}, \\kappa_{c1}\\lambda_{S_1}^{\\min}\\}$。",
+      "explanation": "第一部分：证明引理 1。\n已知 $\\Psi(t) \\in \\mathbb{R}$ 为正连续函数，$\\Psi(0)$ 有界，且满足 $\\dot{\\Psi}(t) + \\alpha\\Psi(t) \\le \\beta$，其中 $\\alpha > 0, \\beta > 0$。两边同乘正函数 $\\mathrm{e}^{\\alpha t}$，左端恰好构成全导数：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\mathrm{e}^{\\alpha t}\\Psi(t)\\right) = \\mathrm{e}^{\\alpha t}\\left(\\dot{\\Psi}(t) + \\alpha\\Psi(t)\\right) \\le \\beta \\mathrm{e}^{\\alpha t}$$\n对上式在区间 $[0, t]$ 上关于时间积分，可得：\n$$\\mathrm{e}^{\\alpha t}\\Psi(t) - \\Psi(0) \\le \\int_0^t \\beta \\mathrm{e}^{\\alpha s}\\,\\mathrm{d}s = \\frac{\\beta}{\\alpha}\\left(\\mathrm{e}^{\\alpha t} - 1\\right)$$\n移项并两边同乘 $\\mathrm{e}^{-\\alpha t}$，立即证得式 10：\n$$\\Psi(t) \\le \\mathrm{e}^{-\\alpha t}\\Psi(0) + \\frac{\\beta}{\\alpha}\\left(1 - \\mathrm{e}^{-\\alpha t}\\right)$$\n\n第二部分：位置外环两步反步李雅普诺夫完整推导。\n1. 第 1 步推导式 28 至式 32。选取 $L_1(t) = \\frac{1}{2} e_{\\xi 1}^T(t) e_{\\xi 1}(t)$，沿 $\\dot{e}_{\\xi 1} = \\alpha_\\xi + e_{\\xi 2} - \\dot{\\xi}_{re}$ 求导并代入虚拟控制 $\\alpha_\\xi = -k_1 e_{\\xi 1} + \\dot{\\xi}_{re}$：\n$$\\dot{L}_1(t) = -k_1 e_{\\xi 1}^T e_{\\xi 1} + e_{\\xi 1}^T e_{\\xi 2}$$\n由柯西-布尼亚科夫斯基-施瓦茨不等式与杨氏不等式，有 $e_{\\xi 1}^T e_{\\xi 2} \\le \\frac{1}{2}e_{\\xi 1}^T e_{\\xi 1} + \\frac{1}{2}e_{\\xi 2}^T e_{\\xi 2}$，代回得式 32：\n$$\\dot{L}_1(t) \\le -\\left(k_1 - \\frac{1}{2}\\right) e_{\\xi 1}^T e_{\\xi 1} + \\frac{1}{2} e_{\\xi 2}^T e_{\\xi 2} = -(2k_1 - 1)L_1(t) + \\frac{1}{2} e_{\\xi 2}^T e_{\\xi 2}$$\n\n2. 第 2 步构造 $L_2(t)$ 并求导式 51 至式 53。定义权值误差 $\\tilde{W}_{c1} = \\hat{W}_{c1} - W_1^*$ 与 $\\tilde{W}_{a1} = \\hat{W}_{a1} - W_1^*$，选取：\n$$L_2(t) = L_1(t) + \\frac{1}{2} e_{\\xi 2}^T e_{\\xi 2} + \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{c1}^T \\tilde{W}_{c1}\\} + \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{a1}^T \\tilde{W}_{a1}\\}$$\n沿式 25、式 43、式 45 求导并代入执行控制律式 44 $\\hat{U}^* = -k_2 e_{\\xi 2} - \\frac{1}{2}\\hat{W}_{a1}^T S_1(e_{\\xi 2})$，由于 $\\dot{\\tilde{W}}_{c1} = \\dot{\\hat{W}}_{c1}$ 与 $\\dot{\\tilde{W}}_{a1} = \\dot{\\hat{W}}_{a1}$，并拆分执行更新律中的 $\\kappa_{a1}(\\hat{W}_{a1} - \\hat{W}_{c1}) + \\kappa_{c1}\\hat{W}_{c1} = \\kappa_{a1}\\hat{W}_{a1} - (\\kappa_{a1} - \\kappa_{c1})\\hat{W}_{c1}$，得到：\n$$\\dot{L}_2(t) = \\dot{L}_1(t) - e_{\\xi 2}^T \\begin{bmatrix} 0 \\\\ 0 \\\\ g \\end{bmatrix} - k_2 e_{\\xi 2}^T e_{\\xi 2} - \\frac{1}{2} e_{\\xi 2}^T \\hat{W}_{a1}^T S_1 - e_{\\xi 2}^T \\dot{\\alpha}_\\xi - \\kappa_{c1}\\operatorname{Tr}\\{\\tilde{W}_{c1}^T S_1 S_1^T \\hat{W}_{c1}\\} - \\kappa_{a1}\\operatorname{Tr}\\{\\tilde{W}_{a1}^T S_1 S_1^T \\hat{W}_{a1}\\} + (\\kappa_{a1} - \\kappa_{c1})\\operatorname{Tr}\\{\\tilde{W}_{a1}^T S_1 S_1^T \\hat{W}_{c1}\\}$$\n\n3. 应用三组杨氏不等式式 54：\n$$-e_{\\xi 2}^T \\begin{bmatrix} 0 \\\\ 0 \\\\ g \\end{bmatrix} \\le \\frac{1}{2} e_{\\xi 2}^T e_{\\xi 2} + \\frac{g^2}{2}, \\qquad -e_{\\xi 2}^T \\dot{\\alpha}_\\xi \\le \\frac{1}{2} e_{\\xi 2}^T e_{\\xi 2} + \\frac{1}{2}\\|\\dot{\\alpha}_\\xi\\|^2$$\n$$-\\frac{1}{2} e_{\\xi 2}^T \\hat{W}_{a1}^T S_1 \\le \\frac{1}{4} e_{\\xi 2}^T e_{\\xi 2} + \\frac{1}{4}\\|\\hat{W}_{a1}^T S_1\\|^2 = \\frac{1}{4} e_{\\xi 2}^T e_{\\xi 2} + \\frac{1}{4}\\operatorname{Tr}\\{\\hat{W}_{a1}^T S_1 S_1^T \\hat{W}_{a1}\\}$$\n合并 $e_{\\xi 2}^T e_{\\xi 2}$ 系数得 $k_2 - \\frac{1}{2} - \\frac{1}{2} - \\frac{1}{4} = k_2 - \\frac{5}{4}$，即得式 55。\n\n4. 应用迹配方法恒等式式 56 与式 57。利用恒等式 $2(A - B)^T A = (A - B)^T(A - B) + A^T A - B^T B$ 对权值矩阵向量乘积 $S_1^T \\tilde{W}_{c1}$ 与 $S_1^T \\hat{W}_{c1}$ 展开，立即得：\n$$\\operatorname{Tr}\\{\\tilde{W}_{c1}^T S_1 S_1^T \\hat{W}_{c1}\\} = \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{c1}^T S_1 S_1^T \\tilde{W}_{c1}\\} + \\frac{1}{2}\\operatorname{Tr}\\{\\hat{W}_{c1}^T S_1 S_1^T \\hat{W}_{c1}\\} - \\frac{1}{2}\\operatorname{Tr}\\{W_1^{*T} S_1 S_1^T W_1^*\\}$$\n$$\\operatorname{Tr}\\{\\tilde{W}_{a1}^T S_1 S_1^T \\hat{W}_{a1}\\} = \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{a1}^T S_1 S_1^T \\tilde{W}_{a1}\\} + \\frac{1}{2}\\operatorname{Tr}\\{\\hat{W}_{a1}^T S_1 S_1^T \\hat{W}_{a1}\\} - \\frac{1}{2}\\operatorname{Tr}\\{W_1^{*T} S_1 S_1^T W_1^*\\}$$\n再结合条件式 46 中 $\\kappa_{a1} - \\kappa_{c1} > 0$，由杨氏不等式对交叉项作式 58 放缩：\n$$(\\kappa_{a1} - \\kappa_{c1})\\operatorname{Tr}\\{\\tilde{W}_{a1}^T S_1 S_1^T \\hat{W}_{c1}\\} \\le \\frac{\\kappa_{a1} - \\kappa_{c1}}{2}\\operatorname{Tr}\\{\\tilde{W}_{a1}^T S_1 S_1^T \\tilde{W}_{a1}\\} + \\frac{\\kappa_{a1} - \\kappa_{c1}}{2}\\operatorname{Tr}\\{\\hat{W}_{c1}^T S_1 S_1^T \\hat{W}_{c1}\\}$$\n\n5. 代入并整理至式 59 至式 61。将式 56 至式 58 与式 32 一并代入，得到：\n$$\\dot{L}_2(t) \\le -(2k_1 - 1)L_1(t) - \\left(k_2 - \\frac{7}{4}\\right) e_{\\xi 2}^T e_{\\xi 2} - \\frac{\\kappa_{c1}}{2}\\operatorname{Tr}\\{\\tilde{W}_{c1}^T S_1 S_1^T \\tilde{W}_{c1}\\} - \\frac{\\kappa_{c1}}{2}\\operatorname{Tr}\\{\\tilde{W}_{a1}^T S_1 S_1^T \\tilde{W}_{a1}\\}$$\n$$- \\left(\\kappa_{c1} - \\frac{\\kappa_{a1}}{2}\\right)\\operatorname{Tr}\\{\\hat{W}_{c1}^T S_1 S_1^T \\hat{W}_{c1}\\} - \\left(\\frac{\\kappa_{a1}}{2} - \\frac{1}{4}\\right)\\operatorname{Tr}\\{\\hat{W}_{a1}^T S_1 S_1^T \\hat{W}_{a1}\\} + C_1(t)$$\n其中 $C_1(t) = \\frac{\\kappa_{c1} + \\kappa_{a1}}{2}\\|W_1^{*T} S_1(e_{\\xi 2})\\|^2 + \\frac{1}{2}\\|\\dot{\\alpha}_\\xi\\|^2 + \\frac{g^2}{2}$。依条件式 46，含 $\\hat{W}_{c1}$ 与 $\\hat{W}_{a1}$ 的两项系数均为负可舍去，记 $\\lambda_{S_1}^{\\min}$ 为 $S_1 S_1^T$ 的最小特征值，并记 $|C_1(t)| \\le c_1$，则得式 60 与式 61：\n$$\\dot{L}_2(t) \\le -(2k_1 - 1)L_1(t) - \\left(2k_2 - \\frac{7}{2}\\right)\\frac{1}{2}e_{\\xi 2}^T e_{\\xi 2} - \\kappa_{c1}\\lambda_{S_1}^{\\min}\\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{c1}^T\\tilde{W}_{c1}\\} - \\kappa_{c1}\\lambda_{S_1}^{\\min}\\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{a1}^T\\tilde{W}_{a1}\\} + c_1 \\le -a_1 L_2(t) + c_1$$\n其中按系数严格对应应取 $a_1 = \\min\\{2k_1 - 1, 2k_2 - \\frac{7}{2}, \\kappa_{c1}\\lambda_{S_1}^{\\min}\\}$；原文第 7 页式 61 前将第二项下标误印作 $2k_4 - 3\\frac{1}{2}$，实质即为位置环增益 $2k_2 - \\frac{7}{2}$。",
+      "keyTakeaway": "位置环稳定性证明的核心在于将迹交叉项配成完全平方差，并利用 ka1 > kc1 > ka1/2 且 ka1 > 1/2 把所有仅含估计权值的非正二次项一并消去。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section III-B · Position Lyapunov Candidate and Derivative (51)–(53)",
+        "verbatimQuote": "In the final backstepping step, the Lyapunov function candidate for the entire position control is considered as L2(t) = L1(t) + 1 2eT ξ2(t)eξ2(t) + 1 2Tr ˜WT c1(t) ˜Wc1(t) + 1 2Tr ˜WT a1(t) ˜Wa1(t) (51) where ˜Wc1(t) = ˆWc1(t) −W∗ 1 and ˜Wa1(t) = ˆWa1(t) −W∗ 1 are the critic and actor NN weight errors, respectively. Calculating the time derivative of L2(t) along (25), (43), and (45) has",
+        "highlightAnchors": [
+          "the Lyapunov function candidate for the entire position",
+          "are the critic and actor NN weight errors",
+          "Calculating the time derivative of"
+        ],
+        "highlightKeywords": [
+          "Lyapunov function candidate for the entire position control",
+          "critic and actor NN weight errors",
+          "time derivative"
+        ],
+        "image": "evidence/P20/P20-Q14.webp",
+        "fullPageImage": "pages/P20/p06.webp",
+        "highlightLines": 20
+      }
+    },
+    {
+      "id": "P20-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完整推导第 III-C 节姿态内环李雅普诺夫候选函数 $L_3(t)$ 与 $L_4(t)$ 的时间导数不等式，重点说明姿态控制器 $\\hat{\\tau}^*$ 代入后输入矩阵的抵消机制、式 87 三组不等式放缩、迹项化简以及由式 88 导出 $\\dot{L}_4(t) \\le -a_2 L_4(t) + c_2$ 的完整过程，并逐项说明余项 $C_2(t)$ 存在常数上界 $c_2$ 的理论依据。",
+      "answer": "第 1 步对 $L_3 = \\frac{1}{2}e_{\\eta 1}^T e_{\\eta 1}$ 求导并应用杨氏不等式得 $\\dot{L}_3 \\le -(2k_3 - 1)L_3 + \\frac{1}{2}e_{\\eta 2}^T e_{\\eta 2}$；第 2 步对 $L_4 = L_3 + \\frac{1}{2}e_{\\eta 2}^T e_{\\eta 2} + \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{c2}^T\\tilde{W}_{c2}\\} + \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{a2}^T\\tilde{W}_{a2}\\}$ 求导，执行力矩 $\\hat{\\tau}^*$ 抵消 $\\Phi(\\eta_1)\\bar{I}^{-1}$，再经由式 87 杨氏放缩、迹配方法与参数条件式 84 得到 $\\dot{L}_4(t) \\le -a_2 L_4(t) + c_2$，其中 $a_2 = \\min\\{2k_3 - 1, 2k_4 - 4, \\kappa_{c2}\\lambda_{S_2}^{\\min}\\}$。余项 $C_2(t)$ 的三项分别依靠高斯基函数与理想权值有界性、假设 1 对 $f(\\eta_1, \\eta_2)$ 的有界约束以及虚拟控制导数 $\\dot{\\alpha}_\\eta$ 在紧集上的有界性得到统一上界 $c_2$。",
+      "explanation": "第一步，推导姿态内环第 1 步李雅普诺夫导数式 66 至式 70。选取 $L_3(t) = \\frac{1}{2}e_{\\eta 1}^T(t) e_{\\eta 1}(t)$，沿 $\\dot{e}_{\\eta 1} = \\alpha_\\eta + e_{\\eta 2} - \\dot{\\eta}_{re}$ 求导并代入虚拟控制式 65 $\\alpha_\\eta = -k_3 e_{\\eta 1} + \\dot{\\eta}_{re}$，得到：\n$$\\dot{L}_3(t) = -k_3 e_{\\eta 1}^T e_{\\eta 1} + e_{\\eta 1}^T e_{\\eta 2}$$\n应用柯西-施瓦茨与杨氏不等式 $e_{\\eta 1}^T e_{\\eta 2} \\le \\frac{1}{2}e_{\\eta 1}^T e_{\\eta 1} + \\frac{1}{2}e_{\\eta 2}^T e_{\\eta 2}$，化简为式 70：\n$$\\dot{L}_3(t) \\le -(2k_3 - 1)L_3(t) + \\frac{1}{2}e_{\\eta 2}^T e_{\\eta 2}$$\n\n第二步，构造姿态内环整体李雅普诺夫候选函数 $L_4(t)$ 并求导式 85 至式 86。记姿态评判与执行权值误差为 $\\tilde{W}_{c2} = \\hat{W}_{c2} - W_2^*$ 与 $\\tilde{W}_{a2} = \\hat{W}_{a2} - W_2^*$，选取：\n$$L_4(t) = L_3(t) + \\frac{1}{2}e_{\\eta 2}^T e_{\\eta 2} + \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{c2}^T \\tilde{W}_{c2}\\} + \\frac{1}{2}\\operatorname{Tr}\\{\\tilde{W}_{a2}^T \\tilde{W}_{a2}\\}$$\n沿姿态误差动力学式 63 以及强化学习更新律式 81 与式 83 求时间导数，并将姿态执行控制器式 82 $\\hat{\\tau}^* = -\\bar{I}\\Phi^{-1}(\\eta_1)(k_4 e_{\\eta 2} + \\frac{1}{2}\\hat{W}_{a2}^T S_2(e_{\\eta 2}))$ 代入 $\\Phi(\\eta_1)\\bar{I}^{-1}\\hat{\\tau}^*$。因为 $\\Phi(\\eta_1)\\bar{I}^{-1} \\cdot \\bar{I}\\Phi^{-1}(\\eta_1) = I_3$，耦合输入矩阵完全消去，于是得到式 86：\n$$\\dot{L}_4(t) = \\dot{L}_3(t) + e_{\\eta 2}^T f(\\eta_1, \\eta_2) - k_4 e_{\\eta 2}^T e_{\\eta 2} - \\frac{1}{2} e_{\\eta 2}^T \\hat{W}_{a2}^T S_2 - e_{\\eta 2}^T \\dot{\\alpha}_\\eta$$\n$$- \\kappa_{c2}\\operatorname{Tr}\\{\\tilde{W}_{c2}^T S_2 S_2^T \\hat{W}_{c2}\\} - \\kappa_{a2}\\operatorname{Tr}\\{\\tilde{W}_{a2}^T S_2 S_2^T \\hat{W}_{a2}\\} + (\\kappa_{a2} - \\kappa_{c2})\\operatorname{Tr}\\{\\tilde{W}_{a2}^T S_2 S_2^T \\hat{W}_{c2}\\}$$\n需要说明，原文式 86 与式 88 中将该处增益误印为 $k_2$，按控制器式 82 与后续式 89 实为 $k_4$。\n\n第三步，应用式 87 三组不等式放缩与迹配方法化简。分别对虚拟控制导数项、未知非线性漂移项与执行网络项应用杨氏不等式：\n$$-e_{\\eta 2}^T \\dot{\\alpha}_\\eta \\le \\frac{1}{2} e_{\\eta 2}^T e_{\\eta 2} + \\frac{1}{2}\\|\\dot{\\alpha}_\\eta\\|^2, \\qquad e_{\\eta 2}^T f(\\eta_1, \\eta_2) \\le \\frac{1}{2} e_{\\eta 2}^T e_{\\eta 2} + \\frac{1}{2}\\|f(\\eta_1, \\eta_2)\\|^2$$\n$$-\\frac{1}{2} e_{\\eta 2}^T \\hat{W}_{a2}^T S_2(e_{\\eta 2}) \\le \\frac{1}{4} e_{\\eta 2}^T e_{\\eta 2} + \\frac{1}{4}\\operatorname{Tr}\\{\\hat{W}_{a2}^T S_2 S_2^T \\hat{W}_{a2}\\}$$\n同时对三个迹项实施与位置环完全平行的平方展开与交叉项放缩，代入 $\\dot{L}_3$ 的上界式 70 后，注意到 $\\frac{1}{2} + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{2} = \\frac{7}{4} < 2$，论文在式 88 至式 89 中作保守放大取 $-(k_4 - 2) e_{\\eta 2}^T e_{\\eta 2}$。再根据参数条件式 84 $\\kappa_{a2} > \\kappa_{c2} > \\frac{1}{2}\\kappa_{a2}$ 与 $\\kappa_{a2} > \\frac{1}{2}$，舍去非正项 $-(\\kappa_{c2} - \\frac{\\kappa_{a2}}{2})\\operatorname{Tr}\\{\\hat{W}_{c2}^T S_2 S_2^T \\hat{W}_{c2}\\}$ 与 $-(\\frac{\\kappa_{a2}}{2} - \\frac{1}{4})\\operatorname{Tr}\\{\\hat{W}_{a2}^T S_2 S_2^T \\hat{W}_{a2}\\}$，并利用 $S_2(e_{\\eta 2}) S_2^T(e_{\\eta 2})$ 的最小特征值 $\\lambda_{S_2}^{\\min}$，得到式 89：\n$$\\dot{L}_4(t) \\le -(2k_3 - 1)L_3(t) - (k_4 - 2)e_{\\eta 2}^T e_{\\eta 2} - \\frac{\\kappa_{c2}}{2}\\lambda_{S_2}^{\\min}\\operatorname{Tr}\\{\\tilde{W}_{c2}^T\\tilde{W}_{c2}\\} - \\frac{\\kappa_{c2}}{2}\\lambda_{S_2}^{\\min}\\operatorname{Tr}\\{\\tilde{W}_{a2}^T\\tilde{W}_{a2}\\} + C_2(t)$$\n其中余项为 $C_2(t) = \\frac{\\kappa_{c2} + \\kappa_{a2}}{2}\\|W_2^{*T} S_2(e_{\\eta 2})\\|^2 + \\frac{1}{2}\\|f(\\eta_1, \\eta_2)\\|^2 + \\frac{1}{2}\\|\\dot{\\alpha}_\\eta\\|^2$。取 $a_2 = \\min\\{2k_3 - 1, 2k_4 - 4, \\kappa_{c2}\\lambda_{S_2}^{\\min}\\}$ 且 $|C_2(t)| \\le c_2$，即得式 90：$\\dot{L}_4(t) \\le -a_2 L_4(t) + c_2$。\n\n第四步，逐项核查 $C_2(t)$ 有界性的严格依据：\n1. $\\frac{\\kappa_{c2} + \\kappa_{a2}}{2}\\|W_2^{*T} S_2(e_{\\eta 2})\\|^2$：理想权值 $W_2^*$ 为常值有限矩阵，高斯径向基函数分量满足 $0 < s_i(\\cdot) \\le 1$，故 $\\|S_2\\|^2 \\le p_2$ 有界；\n2. $\\frac{1}{2}\\|f(\\eta_1, \\eta_2)\\|^2$：直接由第 III-A 节假设 1 保证非线性动态函数 $f(\\eta_1, \\eta_2)$ 受未知正常数上界约束；\n3. $\\frac{1}{2}\\|\\dot{\\alpha}_\\eta\\|^2$：虚拟控制导数依赖于有界状态与期望姿态指令导数，在紧集内有界。因此存在正常数 $c_2$ 使得 $|C_2(t)| \\le c_2$ 成立。",
+      "keyTakeaway": "姿态环李雅普诺夫证明借助控制器前置逆矩阵抵消输入增益，再利用假设 1 吸收未知耦合项 f，并由保守放缩导出 k4 > 2 与收敛率 a2。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section III-C · Attitude Lyapunov Bound (89)–(90)",
+        "verbatimQuote": "Based on condition (84) and inequality (70), inequality (88) can become ˙L4(t) ≤−(2k3 −1)L3(t) −(k4 −2)eT η2(t)eη2(t) −κc2 2 λmin S2 Tr ˜WT c2(t) ˜Wc2(t) −κc2 2 λmin S2 Tr ˜WT a2(t) ˜Wa2(t) + C2(t) (89) where λmin S2 is the minimal eigenvalue of S2(eη2)ST 2 (eη2), C2(t) = [(κc2 + κa2)/2]∥W∗T 2 S2(eη2)∥2 + (1/2)∥f(η1, η2)∥2 + (1/2)∥˙αη∥2, which can be bounded by a constant c2 because all its terms are bounded, i.e., |C2(t)| ≤c2. Letting a2 = min{2k3 −1, 2k4 −4, κc2λmin S2 }, then (89) can become the following one:",
+        "highlightAnchors": [
+          "Based on condition",
+          "can be bounded by a constant",
+          "can become the following one"
+        ],
+        "highlightKeywords": [
+          "minimal eigenvalue",
+          "bounded by a constant c2",
+          "all its terms are bounded"
+        ],
+        "image": "evidence/P20/P20-Q15.webp",
+        "fullPageImage": "pages/P20/p09.webp",
+        "highlightLines": 29
+      }
+    },
+    {
+      "id": "P20-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "挑战",
+      "points": 10,
+      "stem": "完整写出第 III-D 节定理 1 的证明过程，并从式 93 出发显式推导出位置跟踪误差 $\\|e_{\\xi 1}(t)\\|$、速度误差 $\\|e_{\\xi 2}(t)\\|$、姿态角误差 $\\|e_{\\eta 1}(t)\\|$、角速率误差 $\\|e_{\\eta 2}(t)\\|$ 以及评判-执行权值误差 Frobenius 范数的具体上界表达式，深入分析设计参数 $k_1, k_2, k_3, k_4$ 与 $\\kappa_{c1}, \\kappa_{c2}$ 如何共同决定收敛速度与稳态跟踪精度。",
+      "answer": "令整体李雅普诺夫函数 $L(t) = L_2(t) + L_4(t)$，结合式 61 与式 90 取 $a = \\min\\{a_1, a_2\\}$ 与 $c = c_1 + c_2$，得 $\\dot{L}(t) \\le -aL(t) + c$；应用引理 1 得 $L(t) \\le \\mathrm{e}^{-at}L(0) + \\frac{c}{a}(1 - \\mathrm{e}^{-at})$。所有状态跟踪误差范数与权值误差 Frobenius 范数均受 $\\sqrt{2\\mathrm{e}^{-at}L(0) + \\frac{2c}{a}(1 - \\mathrm{e}^{-at})}$ 约束，最终收敛至半径 $\\sqrt{2c/a}$ 之内。增大 $k_1, k_2, k_3, k_4$ 以及匹配增大的 $\\kappa_{c1}, \\kappa_{c2}$ 可提升综合收敛率 $a$，从而加快衰减并压缩稳态误差上界。",
+      "explanation": "第一步，完整证明定理 1。为分析四旋翼位置外环与姿态内环构成的整体闭环系统，构造复合李雅普诺夫候选函数式 91：\n$$L(t) = L_2(t) + L_4(t) = \\frac{1}{2}\\|e_{\\xi 1}\\|^2 + \\frac{1}{2}\\|e_{\\xi 2}\\|^2 + \\frac{1}{2}\\|\\tilde{W}_{c1}\\|_F^2 + \\frac{1}{2}\\|\\tilde{W}_{a1}\\|_F^2 + \\frac{1}{2}\\|e_{\\eta 1}\\|^2 + \\frac{1}{2}\\|e_{\\eta 2}\\|^2 + \\frac{1}{2}\\|\\tilde{W}_{c2}\\|_F^2 + \\frac{1}{2}\\|\\tilde{W}_{a2}\\|_F^2$$\n其中 $\\|\\cdot\\|_F$ 表示矩阵 Frobenius 范数，满足 $\\|\\tilde{W}\\|_F^2 = \\operatorname{Tr}\\{\\tilde{W}^T\\tilde{W}\\}$。在条件 $k_1, k_3 > \\frac{1}{2}$、式 46 与式 84 下，由位置环结论式 61 $\\dot{L}_2(t) \\le -a_1 L_2(t) + c_1$ 与姿态环结论式 90 $\\dot{L}_4(t) \\le -a_2 L_4(t) + c_2$，相加可得：\n$$\\dot{L}(t) = \\dot{L}_2(t) + \\dot{L}_4(t) \\le -a_1 L_2(t) - a_2 L_4(t) + c_1 + c_2$$\n令 $a = \\min\\{a_1, a_2\\} > 0$ 且 $c = c_1 + c_2 > 0$，由于 $L_2(t) \\ge 0$ 且 $L_4(t) \\ge 0$，立即得到式 92：\n$$\\dot{L}(t) \\le -a(L_2(t) + L_4(t)) + c = -aL(t) + c$$\n显然 $L(t)$ 为正定连续函数且在紧集初值下 $L(0)$ 有界，直接应用引理 1 证得式 93：\n$$L(t) \\le \\mathrm{e}^{-at}L(0) + \\frac{c}{a}\\left(1 - \\mathrm{e}^{-at}\\right)$$\n\n第二步，显式推导各误差信号的瞬态上界与最终一致有界半径。观察 $L(t)$ 的各项非负结构，对任意一项误差均成立 $\\frac{1}{2}\\|z(t)\\|^2 \\le L(t)$，其中 $z$ 代表 $e_{\\xi 1}, e_{\\xi 2}, e_{\\eta 1}, e_{\\eta 2}$ 任一向量或 $\\tilde{W}_{c1}, \\tilde{W}_{a1}, \\tilde{W}_{c2}, \\tilde{W}_{a2}$ 任一矩阵。于是：\n$$\\|e_{\\xi 1}(t)\\| \\le \\sqrt{2\\mathrm{e}^{-at}L(0) + \\frac{2c}{a}(1 - \\mathrm{e}^{-at})}, \\qquad \\|e_{\\xi 2}(t)\\| \\le \\sqrt{2\\mathrm{e}^{-at}L(0) + \\frac{2c}{a}(1 - \\mathrm{e}^{-at})}$$\n$$\\|e_{\\eta 1}(t)\\| \\le \\sqrt{2\\mathrm{e}^{-at}L(0) + \\frac{2c}{a}(1 - \\mathrm{e}^{-at})}, \\qquad \\|e_{\\eta 2}(t)\\| \\le \\sqrt{2\\mathrm{e}^{-at}L(0) + \\frac{2c}{a}(1 - \\mathrm{e}^{-at})}$$\n并且四个神经网络权值估计误差矩阵均满足：\n$$\\|\\tilde{W}_{ci}(t)\\|_F \\le \\sqrt{2\\mathrm{e}^{-at}L(0) + \\frac{2c}{a}(1 - \\mathrm{e}^{-at})}, \\qquad \\|\\tilde{W}_{ai}(t)\\|_F \\le \\sqrt{2\\mathrm{e}^{-at}L(0) + \\frac{2c}{a}(1 - \\mathrm{e}^{-at})}, \\qquad i = 1, 2$$\n当时间 $t \\to \\infty$ 时，指数衰减项 $\\mathrm{e}^{-at}L(0) \\to 0$，全部误差信号均一致最终收敛到以原点为中心、半径为 $\\sigma = \\sqrt{2c/a}$ 的紧球内，严格满足定义 2 的 SGUUB 性质。\n\n第三步，分析增益参数对收敛速率与跟踪精度的耦合作用。回看衰减率的定义：\n$$a = \\min\\left\\{2k_1 - 1,\\; 2k_2 - \\frac{7}{2},\\; \\kappa_{c1}\\lambda_{S_1}^{\\min},\\; 2k_3 - 1,\\; 2k_4 - 4,\\; \\kappa_{c2}\\lambda_{S_2}^{\\min}\\right\\}$$\n以及上界常数 $c = c_1 + c_2$，其中 $C_1(t)$ 包含 $\\frac{\\kappa_{c1}+\\kappa_{a1}}{2}\\|W_1^{*T}S_1\\|^2 + \\frac{1}{2}\\|\\dot{\\alpha}_\\xi\\|^2 + \\frac{g^2}{2}$，$C_2(t)$ 包含 $\\frac{\\kappa_{c2}+\\kappa_{a2}}{2}\\|W_2^{*T}S_2\\|^2 + \\frac{1}{2}\\|f(\\eta_1,\\eta_2)\\|^2 + \\frac{1}{2}\\|\\dot{\\alpha}_\\eta\\|^2$。由此可见：第一，增大 $k_1, k_2, k_3, k_4$ 直接提高状态通道衰减项 $2k_1-1, 2k_2-7/2, 2k_3-1, 2k_4-4$，若权值通道衰减项 $\\kappa_{c1}\\lambda_{S_1}^{\\min}$ 与 $\\kappa_{c2}\\lambda_{S_2}^{\\min}$ 同步保持足够大，则综合衰减率 $a$ 增大，比值 $c/a$ 缩小，跟踪精度提高；第二，由于 $\\kappa_{c1}, \\kappa_{a1}, \\kappa_{c2}, \\kappa_{a2}$ 同时出现在 $c_1, c_2$ 的分子中且 $k_1, k_3$ 增大也会影响 $\\|\\dot{\\alpha}_\\xi\\|$ 与 $\\|\\dot{\\alpha}_\\eta\\|$，因此在实际调参时需协同权衡跟踪精度、控制能量代价与执行器承载能力。",
+      "keyTakeaway": "由复合李雅普诺夫不等式式 93 可直接导出所有状态误差与权值误差的最终收敛半径，增益参数共同决定指数衰减速率与稳态跟踪精度。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section III-D · Proof of Theorem 1 (91)–(93)",
+        "verbatimQuote": "Proof: Choose the Lyapunov candidate for overall QUAV control as L(t) = L2(t) + L4(t). (91) According to the previous results (61) and (90), letting a = min{a1, a2} and c = c1 + c2, the time derivation of L(t) can satisfy the following one: ˙L(t) ≤−aL(t) + c. (92) Applying Lemma 1 to (92) has the following one: L(t) ≤e−atL(0) + c a 1 −e−at . (93) The above inequality means that all error signals are SGUUB and the tracking errors can reach the desired accuracy by selecting k1, k2, k3, and k4 large enough.",
+        "highlightAnchors": [
+          "Choose the Lyapunov candidate for overall",
+          "the time derivation of",
+          "tracking errors can reach the desired accuracy"
+        ],
+        "highlightKeywords": [
+          "L(t) = L2(t) + L4(t)",
+          "all error signals are SGUUB",
+          "selecting k1, k2, k3, and k4 large enough"
+        ],
+        "image": "evidence/P20/P20-Q16.webp",
+        "fullPageImage": "pages/P20/p09.webp",
+        "highlightLines": 18
+      }
+    },
+    {
+      "id": "P20-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在第 IV 节基于 MATLAB 2016b 开展的四旋翼数值仿真中，关于表 I 物理参数、参考轨迹以及神经网络结构的设定，下列哪一项与论文数据完全相符？",
+      "options": [
+        {
+          "key": "A",
+          "text": "机体质量 $\\bar{m} = 0.5\\,\\mathrm{kg}$，滚转与俯仰惯量 $\\bar{I}_x = \\bar{I}_y = 4.85 \\times 10^{-3}\\,\\mathrm{kg}\\cdot\\mathrm{m}^2$，偏航惯量 $\\bar{I}_z = 8.81 \\times 10^{-3}\\,\\mathrm{kg}\\cdot\\mathrm{m}^2$；期望轨迹为螺旋线 $\\xi_{re}(t) = [5\\sin(t), 5\\cos(t), t]^T$ 且偏航指令 $\\psi_{re} = \\pi/4$；位置与姿态神经网络分别含 16 个与 6 个节点"
+        },
+        {
+          "key": "B",
+          "text": "机体质量 $\\bar{m} = 2.0\\,\\mathrm{kg}$，重力加速度 $g = 10\\,\\mathrm{m/s}^2$；期望轨迹为平面圆周 $[2\\sin(t), 2\\cos(t), 1]^T$；位置与姿态神经网络均采用 10 个节点且中心分布于 $[-5, 5]$"
+        },
+        {
+          "key": "C",
+          "text": "旋翼臂长 $l = 0.5\\,\\mathrm{m}$，推力系数 $\\beta = 1.12 \\times 10^{-7}$，阻力系数 $\\gamma = 2.92 \\times 10^{-6}$；偏航指令 $\\psi_{re} = 0$，滚转与俯仰指令均恒定为 0"
+        },
+        {
+          "key": "D",
+          "text": "仿真中将所提优化反步强化学习方法与传统 PID、滑模控制及 LQR 进行了同工况量化能耗对比，并在表 I 中列出了四种方法的均方根跟踪误差"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对第 9 页表 I 与第 9 至第 10 页第 IV 节仿真设定：四旋翼物理参数引自文献 10，分别为 $\\bar{I}_x = \\bar{I}_y = 4.85 \\times 10^{-3}\\,\\mathrm{kg}\\cdot\\mathrm{m}^2$、$\\bar{I}_z = 8.81 \\times 10^{-3}\\,\\mathrm{kg}\\cdot\\mathrm{m}^2$、$\\bar{m} = 0.5\\,\\mathrm{kg}$、$g = 9.81\\,\\mathrm{m/s}^2$、$l = 0.2\\,\\mathrm{m}$、$\\beta = 2.92 \\times 10^{-6}$ 与 $\\gamma = 1.12 \\times 10^{-7}$；期望位置轨迹为三维上升螺旋线 $\\xi_{re}(t) = [5\\sin(t), 5\\cos(t), t]^T$，偏航角指令固定为 $\\psi_{re} = \\pi/4$，滚转与俯仰指令由修正模块式 62 在线产生；位置控制神经网络设置 16 个节点且中心 $\\varsigma_i$ 均匀分布于 $[-8, 8]$，姿态控制神经网络设置 6 个节点且中心均匀分布于 $[-3, 3]$。选项 B 的质量、轨迹与节点数均错误；选项 C 颠倒了推力系数 $\\beta$ 与阻力系数 $\\gamma$ 且偏航指令错误；选项 D 虚构了对比算法实验，表 I 实际仅列出四旋翼模型物理参数。",
+      "keyTakeaway": "表 I 给出了 0.5 kg 四旋翼的八项物理参数，仿真测试三维螺旋轨迹追踪与常值偏航角 pi/4，位置和姿态神经网络分别配置 16 节点与 6 节点。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section IV · Simulation Setup",
+        "verbatimQuote": "For further demonstrating the proposed optimized UAV control, a numerical QUAV simulation is executed by MATLAB 2016b. The UAV model parameters are listed in Table I, which refers to [10]. The desired position trajectory is ξre(t) = [5 sin(t), 5 cos(t), t]T with the initial position ξre(0) = [0.3, 0.3, 0.3]T and is shown in Fig. 2. The yaw command angle is predefined as ψre = π/4, then the roll and pitch command signals φre and θre can be produced from (62) and are shown in Fig. 5.",
+        "highlightAnchors": [
+          "a numerical QUAV simulation is executed",
+          "The UAV model parameters are listed",
+          "yaw command angle is predefined"
+        ],
+        "highlightKeywords": [
+          "MATLAB 2016b",
+          "Table I",
+          "roll and pitch command signals"
+        ],
+        "image": "evidence/P20/P20-Q17.webp",
+        "fullPageImage": "pages/P20/p09.webp",
+        "highlightLines": 20
+      }
+    },
+    {
+      "id": "P20-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "系统汇总第 IV 节位置外环与姿态内环的控制器参数、初始状态与权值初值设定以及图 2 至图 7 呈现的仿真结果；逐项检验所选仿真参数是否满足定理 1 中的条件式 46 与式 84，并从平动动力学方程出发定量解释为何图 4 中位置代价函数 $V_1(e_{\\xi 2}, U)$ 在稳态阶段收敛至约 $121$ 而不是趋近于 $0$。",
+      "answer": "位置外环参数 $k_1=18, k_2=12, \\kappa_{a1}=15, \\kappa_{c1}=12$ 全部严格满足 $k_1>1/2$ 与条件式 46；姿态内环参数 $k_3=2.6, \\kappa_{a2}=8, \\kappa_{c2}=6$ 满足 $k_3>1/2$ 与强化学习增益不等式，但所选 $k_4=1.8$ 略小于定理 1 的充分条件 $k_4>2$，表明式 84 为保守充分条件。图 2 至图 7 表明位置与姿态均准确跟踪指令，两环评判-执行权值范数分别稳定在约 $3.86$ 与 $1.16$。图 4 位置代价函数稳态值约为 $121$ 是因为跟踪上升螺旋线 $\\xi_{re}=[5\\sin t, 5\\cos t, t]^T$ 时，即便误差 $e_{\\xi 2} \\to 0$，仍需持续施加中间控制 $U = \\ddot{\\xi}_{re} + [0,0,g]^T = [-5\\sin t, -5\\cos t, 9.81]^T$ 克服重力与提供向心加速度，从而使瞬时运行代价 $V_1 \\approx \\|U\\|^2 = 5^2 + 9.81^2 = 121.24$。",
+      "explanation": "第一步，完整汇总位置外环与姿态内环的仿真参数与初值。\n1. 位置外环：采用 16 节点 RBF 网络，中心均匀分布于 $[-8, 8]$；设计参数为 $k_1 = 18$、$k_2 = 12$、$\\kappa_{a1} = 15$、$\\kappa_{c1} = 12$；初始状态设为 $\\xi_1(0) = [0.3, 0.3, 0.3]^T$、$\\xi_2(0) = [0.5, 0.5, 0.5]^T$，评判与执行权值初始矩阵均为 $[0.6]_{16 \\times 3}$，对应初始 Frobenius 范数为 $0.6\\sqrt{48} \\approx 4.157$。\n2. 姿态内环：采用 6 节点 RBF 网络，中心均匀分布于 $[-3, 3]$；设计参数为 $k_3 = 2.6$、$k_4 = 1.8$、$\\kappa_{a2} = 8$、$\\kappa_{c2} = 6$；初始状态设为 $\\eta_1(0) = [\\pi/4, \\pi/4, \\pi/4]^T$、$\\eta_2(0) = [\\pi/3, \\pi/3, \\pi/3]^T$，评判与执行权值初始矩阵均为 $[0.4]_{6 \\times 3}$，对应初始 Frobenius 范数为 $0.4\\sqrt{18} \\approx 1.697$。\n\n第二步，逐项对照定理 1 参数条件进行核验。\n1. 位置外环核验：虚拟控制增益 $k_1 = 18 > 0.5$ 满足要求；式 46 要求 $k_2 > 2$、$\\kappa_{a1} > 0.5$、$\\kappa_{a1} > \\kappa_{c1} > 0.5\\kappa_{a1}$，代入得 $12 > 2$、$15 > 0.5$、$15 > 12 > 7.5$，全部严格满足。\n2. 姿态内环核验：虚拟控制增益 $k_3 = 2.6 > 0.5$ 满足要求；强化学习增益满足 $\\kappa_{a2} = 8 > 0.5$ 与 $8 > 6 > 4$；然而实际控制增益选取 $k_4 = 1.8$，略小于式 84 所要求的 $k_4 > 2$。需要注意，前文推导中由于杨氏不等式系数实际为 $5/4 + 1/2 = 7/4 = 1.75$，而原文式 88 至式 89 将 $7/4$ 保守放大为 $2$，因此 $k_4 = 1.8 > 1.75$ 在实际仿真中仍可保持稳定收敛，这恰反映出李雅普诺夫充分条件存在一定保守性。\n\n第三步，梳理图 2 至图 7 的仿真现象。在 $t \\in [0, 20]\\,\\mathrm{s}$ 的仿真时长内：图 2 显示无人机三维位置迅速贴合上升螺旋参考轨迹；图 3 显示位置评判与执行权值范数由约 $4.16$ 在约 $1\\,\\mathrm{s}$ 内迅速下降并平稳保持在约 $3.86$，验证了无持续激励下的权值有界性；图 4 显示位置代价函数 $V_1$ 在初始约 $1.5\\,\\mathrm{s}$ 出现超过 $500$ 的暂态尖峰，随后迅速收敛至约 $121$ 的水平直线；图 5 显示滚转角、俯仰角与偏航角均在约 $2$ 至 $3\\,\\mathrm{s}$ 内紧密跟踪 $\\phi_{re}, \\theta_{re}$ 与 $\\psi_{re} = \\pi/4$；图 6 显示姿态评判与执行权值范数由约 $1.70$ 在约 $3\\,\\mathrm{s}$ 内收敛至约 $1.16$ 并保持恒定；图 7 显示姿态代价函数 $V_2$ 经历初始尖峰后在约 $4\\,\\mathrm{s}$ 内降至 $0.5$ 至 $1$ 附近的小幅振荡。\n\n第四步，从物理动力学定量解释图 4 稳态代价约为 $121$ 的原因。由式 33 定义，瞬时代价函数为 $V_1(e_{\\xi 2}, U) = e_{\\xi 2}^T e_{\\xi 2} + U^T U$。对期望螺旋轨迹 $\\xi_{re}(t) = [5\\sin t, 5\\cos t, t]^T$ 求二阶导数得：\n$$\\dot{\\xi}_{re}(t) = \\begin{bmatrix} 5\\cos t \\\\ -5\\sin t \\\\ 1 \\end{bmatrix}, \\qquad \\ddot{\\xi}_{re}(t) = \\begin{bmatrix} -5\\sin t \\\\ -5\\cos t \\\\ 0 \\end{bmatrix}$$\n根据平动方程式 22 $\\dot{\\xi}_2 = -[0, 0, g]^T + U$，当无人机实现精确轨迹跟踪使 $e_{\\xi 1} \\approx 0$ 且 $e_{\\xi 2} \\approx 0$ 时，维持螺旋运动所需的平衡中间控制向量为：\n$$U_{\\mathrm{ss}}(t) = \\ddot{\\xi}_{re}(t) + \\begin{bmatrix} 0 \\\\ 0 \\\\ g \\end{bmatrix} = \\begin{bmatrix} -5\\sin t \\\\ -5\\cos t \\\\ 9.81 \\end{bmatrix}$$\n于是控制能量平方项恒为常数：\n$$U_{\\mathrm{ss}}^T(t) U_{\\mathrm{ss}}(t) = (-5\\sin t)^2 + (-5\\cos t)^2 + 9.81^2 = 25(\\sin^2 t + \\cos^2 t) + 96.2361 = 121.2361$$\n这与图 4 中 $V_1$ 在 $t > 2\\,\\mathrm{s}$ 后稳定在约 $121$ 的数值完全吻合，从物理上说明在存在重力与圆周向心加速度的持续机动任务中，即使跟踪误差趋近于 $0$，瞬时控制代价仍由重力平衡与向心推力所决定。",
+      "keyTakeaway": "位置环参数全部严格满足式 46，姿态环 k4=1.8 体现了式 84 的保守性；图 4 稳态代价约 121 精确等于螺旋向心加速度平方 25 与重力加速度平方 96.24 之和。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section IV · Simulation Parameters and Results",
+        "verbatimQuote": "The NNs for RL in both optimized position and attitude controls are designed, respectively, to have 16 nodes and 6 nodes, and the centers ςi are evenly distributed in [−8, 8] and [−3, 3], respectively. Optimized QUAV Position Control: According to Section III-B, the optimized position control is derived in the two-step backstepping. In the first backstepping step, the virtual control corresponding to (27) chooses the design parameter k1 = 18. In the second backstepping step, the optimized actual control corresponding to (44) chooses the design parameter k2 = 12.",
+        "highlightAnchors": [
+          "to have 16 nodes and 6",
+          "evenly distributed in",
+          "chooses the design parameter"
+        ],
+        "highlightKeywords": [
+          "16 nodes and 6 nodes",
+          "evenly distributed in [−8, 8] and [−3, 3]",
+          "k1 = 18"
+        ],
+        "image": "evidence/P20/P20-Q18.webp",
+        "fullPageImage": "pages/P20/p10.webp",
+        "highlightLines": 15
+      }
+    },
+    {
+      "id": "P20-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 V 节结论部分对全文方法架构与成果验证的总结，下列哪一项与原文内容完全符合？",
+      "options": [
+        {
+          "key": "A",
+          "text": "论文结合强化学习策略与反步技术开发了面向四旋翼系统的优化跟踪控制方案，采用平动与转动两个耦合动力学分别对应位置与姿态，借助神经网络在执行-评判架构下逼近 HJB 方程解，并依靠李雅普诺夫分析与数值仿真验证了有效性"
+        },
+        {
+          "key": "B",
+          "text": "论文通过在线辨识器精确重建四旋翼气动阻力参数并在室外真机飞行平台上完成了抗六级阵风实验验证"
+        },
+        {
+          "key": "C",
+          "text": "论文完全摒弃反步递归结构，采用单层线性二次型调节器直接对六自由度耦合模型一次性求得解析闭式解"
+        },
+        {
+          "key": "D",
+          "text": "论文在第 V 节证明了该控制器在俯仰角穿越 $\\pm \\pi/2$ 翻滚机动过程中能够实现全局有限时间误差完全消除的镇定"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 10 页至第 11 页第 V 节明确总结了四项核心要点：第一，将强化学习策略与反步技术相结合，为四旋翼无人机系统开发了优化跟踪控制方案；第二，四旋翼由与位置和姿态分别相关的平动和转动两个耦合动力学建模；第三，在执行-评判架构下利用神经网络逼近 HJB 方程解，导出位置与姿态两个优化控制器；第四，依据李雅普诺夫分析得出该优化方案可完成控制任务的结论，并通过数值仿真进一步验证了方法有效性。选项 B 中提及的辨识器与真机抗风实验均未在文中出现；选项 C 与反步结合强化学习的方案相反；选项 D 与文中欧拉角奇异性及 SGUUB 结论不符。",
+      "keyTakeaway": "第 V 节将全文脉络归纳为双耦合动力学建模、神经网络执行-评判逼近 HJB、双环优化反步控制以及李雅普诺夫理论与数值仿真双重验证。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Section V · Conclusion",
+        "verbatimQuote": "By combining both the RL strategy and the backstepping technique, an optimized tracking control scheme is developed for the QUAV system. The QUAV system is modeled by two coupled translational and rotational dynamics, which are relevant to the position and attitude, respectively.",
+        "highlightAnchors": [
+          "By combining both the RL strategy",
+          "an optimized tracking control scheme is developed",
+          "relevant to the position and attitude"
+        ],
+        "highlightKeywords": [
+          "RL strategy and the backstepping technique",
+          "two coupled translational and rotational dynamics",
+          "position and attitude"
+        ],
+        "image": "evidence/P20/P20-Q19.webp",
+        "fullPageImage": "pages/P20/p10.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P20-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合第 V 节结论与全文建模、理论证明及仿真实验，系统总结该方案的核心研究结论，客观剖析其在理论假设与工程应用方面存在的五项主要局限性，并针对每项局限提出具体可行的后续研究方向。",
+      "answer": "核心结论为通过将简化执行-评判神经网络强化学习融入两步反步框架，在不依赖精确模型知识与持续激励条件下实现了四旋翼双耦合位置与姿态子系统的 SGUUB 优化跟踪，并通过 MATLAB 仿真验证。主要局限性包括：第一，欧拉角姿态表示在俯仰角 $\\pm\\pi/2$ 处存在奇异；第二，假设 1 要求未知非线性函数 $f(\\eta_1, \\eta_2)$ 全局常值有界且未显式建模外部阵风扰动与气动阻力；第三，稳定性结论为 SGUUB 而不是渐近收敛或有限时间收敛，且实际反步计算中需获取虚拟控制导数与较高阶参考导数；第四，未考虑旋翼转速饱和、状态约束与执行器故障；第五，仿真仅做单方法数值验证，缺少与已有最优或非最优反步方法的定量能耗与精度对比及实物飞行测试。后续可分别向四元数或几何无奇异优化控制、抗扰滑模或扩张状态观测器融合优化、指令滤波或动态面简化微分、带输入饱和与约束的自适应动态规划以及多机编队实物飞行验证方向拓展。",
+      "explanation": "第一步，归纳第 V 节的核心研究结论。论文第 10 至第 11 页指出，通过融合强化学习与反步法，在双耦合平动与转动动力学模型基础上，利用神经网络在执行-评判框架内逼近 HJB 方程最优梯度，分别导出外环优化位置控制律与内环优化姿态控制律；由李雅普诺夫稳定性理论保证闭环误差信号 SGUUB 且跟踪误差可调，并经由 MATLAB 2016b 螺旋轨迹仿真验证了跟踪效果、权值有界性与代价函数收敛性。\n\n第二步，客观剖析全文中可严格追溯的五项理论与工程局限性：\n1. 欧拉角奇异性与小姿态角限制：第 4 页明确指出变换矩阵 $\\Phi(\\eta_1)$ 在 $\\theta = \\pm \\pi/2$ 处奇异，且控制器式 82 显式包含 $\\Phi^{-1}(\\eta_1)$，因此该方案无法支持大机动翻滚或倒飞任务。\n2. 理想化动力学与强假设依赖：建模方程未包含外部风场扰动、空气阻力、旋翼陀螺效应与参数摄动；假设 1 直接假设与角速度平方相关的非线性项 $f(\\eta_1, \\eta_2)$ 受未知常数上界约束，在角速率较大时难以提前保证；此外，性能指标式 33 与式 71 在跟踪非 $0$ 稳态加速度轨迹时对应无穷积分发散，原文未引入折扣因子或增广误差-前馈指标加以修正。\n3. 微分爆炸隐患与收敛特性局限：位置与姿态反步分析中 $C_1(t)$ 与 $C_2(t)$ 显式包含 $\\|\\dot{\\alpha}_\\xi\\|^2$ 与 $\\|\\dot{\\alpha}_\\eta\\|^2$，其中 $\\dot{\\eta}_{re}$ 需要对非线性修正公式式 62 求时间导数，表达式复杂；同时定理 1 仅保证 SGUUB 而不是渐近收敛或规定时间收敛，且姿态环李雅普诺夫推导中存在最小特征值 $\\lambda_{S_i}^{\\min}$ 为正的隐含假设。\n4. 缺乏物理执行器约束与通信资源限制：实际四旋翼电机存在转速上限与推力饱和，而文中控制律未对 $u_p$ 与 $\\tau$ 施加有界约束，也未考虑机载算力受限下的事件触发通信或离散采样实现。\n5. 实验验证广度有限：第 IV 节仅在 MATLAB 2016b 中展示单组螺旋轨迹的数值结果，既未设置传统反步控制、PID 或其他强化学习方法作为对比基线以定量证明节能优势，也未在物理四旋翼平台上进行飞行测试。\n\n第三步，针对上述局限提出后续研究方向：\n1. 无奇异姿态优化控制：采用单位四元数或流形 $SO(3)$ 几何控制构造无奇点姿态误差与 HJB 方程，支持全包线高机动飞行。\n2. 扰动抑制与折扣性能指标设计：融合扰动观测器或 $H_\\infty$ 零和博弈优化框架处理未知风扰与未建模气动阻力，并引入折扣代价函数确保非 $0$ 跟踪轨迹下性能指标有限。\n3. 指令滤波优化反步与规定时间收敛：引入一阶或二阶指令滤波器替代对修正角指令 $\\phi_{re}, \\theta_{re}$ 的解析求导以消除微分爆炸，并结合有限时间或预定性能控制改善暂态响应。\n4. 约束与事件触发强化学习：在代价函数中嵌入非二次型障碍函数处理电机推力与力矩饱和及姿态角安全约束，结合事件触发机制降低机载控制器更新频率。\n5. 对比基准与实物飞行验证：搭建包含传统反步、LQR 与多种强化学习基线的标准化能耗对比实验，并在室内动捕系统或室外四旋翼硬件平台上验证实时计算效率与抗扰鲁棒性。",
+      "keyTakeaway": "论文在简化执行-评判结构与免持续激励方面取得进展，但受限于欧拉角奇异、无外部扰动模型、缺乏基线能耗对比与执行器饱和约束，这些方向构成后续扩展重点。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Section V · Conclusion",
+        "verbatimQuote": "Finally, the two optimized position and attitude controls are derived, so that the optimized UAV control can be accomplished finally. According to the Lyapunov analysis, it is concluded that the proposed optimized approach can fulfill the control task. Moreover, from the simulation result, the effectiveness is further demonstrated.",
+        "highlightAnchors": [
+          "the two optimized position and attitude controls",
+          "According to the Lyapunov analysis",
+          "from the simulation result"
+        ],
+        "highlightKeywords": [
+          "optimized position and attitude controls",
+          "Lyapunov analysis",
+          "effectiveness is further demonstrated"
+        ],
+        "image": "evidence/P20/P20-Q20.webp",
+        "fullPageImage": "pages/P20/p11.webp",
+        "highlightLines": 6
+      }
+    }
+  ]
+}

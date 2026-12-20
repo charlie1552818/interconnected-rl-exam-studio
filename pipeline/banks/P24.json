@@ -1,0 +1,894 @@
+{
+  "paperId": "P24",
+  "code": "P24",
+  "order": 24,
+  "title": "Data-Driven Decentralized Learning Regulation for Networked Interconnected Systems Using Generalized Fuzzy Hyperbolic Models",
+  "titleZh": "基于广义模糊双曲模型的网络化互联系统数据驱动分散学习调节",
+  "authors": "Jian Liu, Jiachen Ke, Jinliang Liu, Xiangpeng Xie, Engang Tian, and Jie Cao",
+  "year": 2024,
+  "venue": "IEEE Transactions on Fuzzy Systems",
+  "venueShort": "TFS",
+  "volIssuePages": "Vol. 32, No. 10, pp. 5737-5749, October 2024",
+  "doi": "10.1109/TFUZZ.2024.3426510",
+  "url": "https://ieeexplore.ieee.org/document/10595471/",
+  "pdfFilename": "24 Liu et al. - 2024 - TFS - Data-Driven Decentralized Learning Regulation Using Generalized Fuzzy Hyperbolic Models.pdf",
+  "pageCount": 13,
+  "tags": [
+    "网络化互联系统",
+    "广义模糊双曲模型",
+    "数据驱动强化学习",
+    "双阈值自适应事件触发",
+    "不匹配干扰与控制约束",
+    "单评判器神经网络"
+  ],
+  "summaryZh": "该论文针对同时存在控制输入约束、未知系统动态、不匹配非线性互联以及不匹配外部干扰的网络化互联系统，提出了一套基于广义模糊双曲模型的数据驱动分散学习调节框架。作者将原网络化互联系统的分散镇定问题转化为各辅助子系统的最优调节问题，并结合上次触发状态与当前采样状态设计了双阈值函数自适应事件触发机制，构建了事件触发增强型 Hamilton-Jacobi-Isaacs 方程。为消除对漂移矩阵与输入矩阵已知模型的依赖，论文利用广义模糊双曲模型构造在线系统辨识器以同步估计未知漂移动态与未知控制矩阵，随后在单评判器神经网络架构下设计数据驱动分散强化学习算法近似求解 Hamilton-Jacobi-Isaacs 方程。通过三个定理及其完整 Lyapunov 分析，论文证明了闭环互联系统状态、辨识器状态估计误差与权重误差以及评判器权重估计误差均一致最终有界，并在双子系统数值实验中验证了控制收敛性与显著的通信降耗效果。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "神经网络激活函数依赖具体场景、模糊逻辑系统表征能力受限及 T-S 模糊模型参数较多的局限",
+        "广义模糊双曲模型在紧集上的万能逼近性、免精确前件结构设定与少参数低算力优势",
+        "匹配互联标称子系统与不匹配互联辅助子系统两类分散控制问题转化路线",
+        "对比文献 [34][35] 摆脱输入动态依赖、对比文献 [31][32][33] 提出双阈值 DTAETS 以及同时纳入控制约束与不匹配外部干扰的三项核心贡献"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P5",
+      "keyPoints": [
+        "含控制约束集合与不匹配外部干扰及不匹配非线性互联的 NISs 动力学模型式 1",
+        "Assumption 1 原点平衡点与不匹配互联范数上界式 2-3 及 Assumption 2 矩阵有界性、满列秩与正交条件",
+        "辅助子系统式 4 经 Moore-Penrose 伪逆化简为式 5、性能指标函数式 6 与 Remark 1 各组成项物理含义",
+        "Bellman 最优性原理、Hamilton 函数式 8、连续最优控制与最坏干扰律式 10 及连续 HJIE 式 11",
+        "广义模糊双曲规则库 Definition 1、解析形式 Lemma 1 式 19-20、万能逼近 Lemma 2 式 21 与 Remark 3"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P7",
+      "keyPoints": [
+        "传统单阈值 AETS 式 12 与新型双阈值函数自适应事件触发机制 DTAETS 式 13-15",
+        "零阶保持事件触发最优控制律式 16、DTAETS 增强型 HJIE 式 17 与 Remark 2 干扰更新机制差异",
+        "基于设计矩阵与 Kronecker 积增广向量的 GFHMs 辅助辨识器式 22-26、四类参数自适应律式 27 与重构系统式 28",
+        "单评判器神经网络架构式 29-33、近似 Hamilton 函数与残差式 34-35、归一化梯度下降权重更新律式 36 与误差动力学式 37"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4-P7, P9-P12",
+      "keyPoints": [
+        "Assumption 3 梯度有界与控制律 Lipschitz 性质、触发间隔内误差上界推导式 53-54 及 Theorem 1 判据式 18",
+        "Appendix A 完整证明 Theorem 1：构造分块正定矩阵与增广向量并证明全互联系统状态进入最终界集合",
+        "Assumption 4 逼近残差与偏置误差约束及 Appendix B 完整证明 Theorem 2：四类参数误差交叉项精确抵消与辨识器收敛",
+        "Assumption 5 与饱和函数 Taylor 展开余项上界式 38-39 及 Theorem 3 双判据式 40",
+        "Appendix C 双场景完整证明 Theorem 3：触发间隔内连续导数放缩与触发跳变时刻差分负定分析"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P7-P9",
+      "keyPoints": [
+        "双子系统非线性约束不匹配互联仿真模型式 41 及 Assumption 1 与 Assumption 2 的显式参数验证",
+        "性能指标矩阵、DTAETS 权重与双阈值上下界、五维多项式评判器激活函数、20 s 探测噪声及辨识器增益配置",
+        "Figs. 1-5 展示辨识误差收敛至原点、评判器权重收敛定值、控制输入严格满足饱和约束与全系统状态镇定",
+        "Figs. 6-7 双阈值自适应演化至上界及 Table I 对比 TTS、AETS 与 DTAETS 的数据包发送次数与传输率定量结果"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P9",
+      "keyPoints": [
+        "全文从辅助子系统转化、DTAETS 构建、GFHMs 辨识器到单评判器 RL 算法与 UUB 证明的完整技术闭环",
+        "框架所依赖的理论假设与工程部署约束梳理",
+        "开放通信网络环境中网络攻击威胁及面向受约束 NISs 的数据驱动安全控制未来研究方向"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P24-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 I 节引言对常用非线性逼近器的对比分析中，作者选择广义模糊双曲模型 GFHMs 来构建未知系统辨识器，关于 GFHMs 相比神经网络 NN、传统模糊逻辑系统 FLSs 以及 Takagi-Sugeno 模糊模型的特点，下列说法完全准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "NN 的激活函数需针对具体环境恰当选取从而增加实现难度，FLSs 无法表征某些关键动态行为；GFHMs 能在紧集上逼近任意非线性函数，建模时不必指定精确前件结构与对应变量空间，且相比 T-S 模糊模型待调参数更少，能进一步减轻计算压力。"
+        },
+        {
+          "key": "B",
+          "text": "NN 在紧集上不具备万能逼近能力，而 FLSs 的主要缺陷在于必须提前精确获知系统漂移矩阵与控制矩阵；GFHMs 则依赖高维规则库来换取比 T-S 模糊模型更高的精度，但计算负担显著增加。"
+        },
+        {
+          "key": "C",
+          "text": "GFHMs 必须提前精确划分输入变量空间并指定每一条模糊规则的精确前件隶属度参数，其优势仅在于可以直接省去评判器神经网络并直接解析求解 Hamilton-Jacobi-Isaacs 方程。"
+        },
+        {
+          "key": "D",
+          "text": "相比 FLSs 与 NN，GFHMs 仅适用于含匹配互联项的标称子系统建模，无法用于存在不匹配互联项的辅助子系统动力学重构。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "论文第 1 页第 I 节明确逐一对比了 NN、FLSs、T-S 模糊模型与 GFHMs 的建模和计算特性：\n1. 对于神经网络 NN，其激活函数需要根据具体应用环境进行恰当选择，这增加了实际部署与实现的难度；\n2. 对于传统模糊逻辑系统 FLSs，文献 [5] 指出某些关键动态行为超出了 FLSs 的表征能力；\n3. 针对上述局限，GFHMs 作为新型模糊逼近器能够在紧集上有效逼近任意非线性函数，且从建模角度看，GFHMs 不要求指定精确的前件结构与相关变量空间；\n4. 与 Takagi-Sugeno 模糊模型相比，GFHMs 所涉及的可调参数数量相对更少，从而能够进一步减轻建模与参数辨识过程中的计算压力；\n5. 因此选项 A 准确对应原文论述。选项 B 错误地否定了 NN 的逼近能力并颠倒了 GFHMs 的计算负担结论；选项 C 与原文中 GFHMs 不必指定精确前件结构与变量空间的表述正好相反，且后续仍需单评判器神经网络数值求解 HJIE；选项 D 与原文最后明确将 GFHMs 辅助重构模型用于不匹配互联 NISs 的表述相悖。",
+      "keyTakeaway": "GFHMs 兼具紧集上的万能逼近能力、免精确前件结构与变量空间设定以及比 T-S 模糊模型更少的待调参数，因此能显著降低复杂网络化互联系统的在线辨识计算压力。",
+      "evidence": {
+        "page": 1,
+        "locator": "P1 · Section I · Introduction",
+        "verbatimQuote": "the generalized fuzzy hyperbolic models (GFHMs) were proposed as a novel type of fuzzy approximator, which can effectively approximate any nonlinear function over compact sets [6]. From the modeling perspective, it is not essential for GFHMs to assign the accurate premise structure and the relevant variable space. Moreover, the quantity of tuning parameters in GFHMs is comparatively less in contrast to Takagi–Sugeno fuzzy model [7], [8], [9], [10], [11]. It indicates that the involved computational pressure can be further lessened on account of GFHMs.",
+        "highlightAnchors": [
+          "were proposed as a novel type",
+          "not essential for GFHMs to assign the accurate",
+          "involved computational pressure can be further lessened"
+        ],
+        "highlightKeywords": [
+          "approximate any nonlinear function over compact sets",
+          "not essential for GFHMs to assign the accurate premise structure",
+          "quantity of tuning parameters in GFHMs is comparatively less"
+        ],
+        "image": "evidence/P24/P24-Q01.webp",
+        "fullPageImage": "pages/P24/p01.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P24-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "请系统梳理论文第 I 节引言中指出的现有研究三大核心瓶颈，并逐条对照说明作者提出的三项主要技术创新点及其与现有文献 [16]、[19]、[21]、[31]-[36] 的具体区别。",
+      "answer": "论文在引言中针对现有研究的三大瓶颈提出了三项核心创新：\n1. 系统动态辨识方面：突破文献 [34] 与 [35] 中积分强化学习虽去掉漂移动态要求但仍依赖输入动态的限制，利用 GFHMs 辅助辨识器同步估计各辅助子系统的未知漂移动态与未知输入动态，建立完全数据驱动的分散 RL 算法；\n2. 通信事件触发方面：突破文献 [31] 与 [32] 单阈值 AETS 仅利用上次触发数据包易受复杂外部干扰引起冗余发送的缺陷，并相比文献 [33] 进一步简化参数与利用当前误差即时确定阈值，提出融合上次触发信号与当前采样数据的双阈值函数自适应事件触发机制 DTAETS；\n3. 问题建模一般性方面：突破文献 [16]、[19]、[21]、[36] 未综合兼顾控制输入约束与外部不匹配干扰的局限，面向同时含控制输入约束、不匹配外部干扰与不匹配非线性互联的 NISs 设计更具一般性的分散调节方案。",
+      "explanation": "根据论文第 1-2 页第 I 节的系统论述，已有文献的三大瓶颈与作者的三项对应突破可逐条展开如下：\n\n**一、未知系统动态与完全数据驱动学习的瓶颈与突破**\n1. **既有瓶颈**：文献 [34] 和 [35] 采用积分强化学习虽然消除了对系统漂移动态 $l_\\alpha(x_\\alpha)$ 的模型依赖，但其控制策略设计依然要求精确已知系统输入动态矩阵 $C_\\alpha$。此外，传统 NN 存在激活函数选型依赖场景、传统 FLSs 表征能力受限以及 T-S 模糊模型待调参数偏多等问题。\n2. **对应创新**：引入 GFHMs 辅助系统辨识器，同时在线估计每个辅助子系统的未知漂移动态 $l_\\alpha(x_\\alpha)$ 与未知输入控制矩阵 $C_\\alpha$。借助这一同步辨识机制，后续数据驱动分散强化学习算法彻底解除对漂移和输入动态模型的依赖，适用于同时含输入约束、不匹配干扰与不匹配互联的 NISs。\n\n**二、自适应事件触发通信机制的瓶颈与突破**\n1. **既有瓶颈**：传统时间触发 HJIE 方案 [25]、[26] 在每个采样时刻采样并计算控制律，带来大量不必要的计算与网络占用；现有单阈值 AETS 方案如文献 [31] 的反正切动态阈值与文献 [32] 的误差依赖单阈值调节律，在判据右侧仅包含单一阈值函数与上一次触发释放的数据包。实际运行中复杂的外部干扰可能诱发较大测量误差，导致冗余状态数据包被释放进通信网络并劣化调节性能；即便文献 [33] 给出了结构相近的改进 AETS，其参数仍较繁杂。\n2. **对应创新**：构建新型双阈值函数自适应事件触发机制 DTAETS，在触发判据右侧同时引入上一次触发释放状态 $x_\\alpha(t_s^\\alpha)$ 与当前采样状态 $x_\\alpha(t_s^\\alpha + \\bar{l}_\\alpha h)$ 对应的两个自适应阈值函数 $\\eta_{1,\\alpha}$ 与 $\\eta_{2,\\alpha}$。双阈值设计既提升了阈值调节灵活性，又比文献 [31]、[32] 进一步降低了网络带宽占用；相比文献 [33]，两个阈值函数可根据当前误差数据即时确定，同时精简了相关参数，从而有效降低了计算复杂度。\n\n**三、受控互联系统实际物理约束与外部干扰综合建模的瓶颈与突破**\n1. **既有瓶颈**：既有分散控制文献 [16]、[19]、[21]、[36] 虽然保证了互联系统的稳定性，但未能同时、全面地将执行器控制输入饱和约束与不匹配外部干扰纳入统一框架。而实际工业网络化系统中，固有物理执行器饱和特性与复杂外源干扰都会直接危害系统镇定效果。\n2. **对应创新**：将控制输入约束 $|u_{\\alpha\\beta}| \\le \\zeta_\\alpha$、不匹配外源干扰 $h_\\alpha(x_\\alpha)d_\\alpha$ 与不匹配互联项 $\\Delta l_\\alpha(x) = \\lambda_\\alpha(x_\\alpha)\\varphi_\\alpha(x)$ 同时纳入互联系统模型，并通过构造带辅助控制信号 $v_\\alpha$ 的辅助子系统与非二次输入代价项，形成更具一般性的分散学习调节方案。",
+      "keyTakeaway": "引言的三项贡献分别精确对应去模型化辨识、双阈值通信减负以及控制约束与不匹配外扰统一建模三个维度，构成了全文技术方案的顶层设计脉络。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Main Contributions",
+        "verbatimQuote": "The distinguishing features of this article are reﬂected in the following aspects. 1) The integral RL in [34] and [35] has removed the require- ment of drift dynamics. Nevertheless, the devised control strategies in [34] and [35] still depend on the input dynam- ics. To further relax this restriction, we deploy a GFHMs- assisted identiﬁer to simultaneously estimate the unknown drift and input dynamics of each auxiliary subsystem. By virtue of this mechanism, a data-driven decentralized RL algorithm is proposed for the constrained-input NISs with mismatched disturbance and interconnection.",
+        "highlightAnchors": [
+          "The distinguishing features of this article are",
+          "simultaneously estimate the unknown drift and input",
+          "with mismatched disturbance and interconnection"
+        ],
+        "highlightKeywords": [
+          "distinguishing features of this article",
+          "simultaneously estimate the unknown drift and input dynamics",
+          "mismatched disturbance and interconnection"
+        ],
+        "image": "evidence/P24/P24-Q02.webp",
+        "fullPageImage": "pages/P24/p02.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P24-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "考虑论文第 II-A 节给出的含控制约束与不匹配干扰的 NISs 动力学方程 1：$\\dot{x}_\\alpha = l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha + h_\\alpha(x_\\alpha) d_\\alpha + \\Delta l_\\alpha(x)$，以及 Assumption 1 与 Assumption 2。下列关于模型各项已知性与数学条件的描述中，正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "漂移动态 $l_\\alpha(x_\\alpha)$ 与控制矩阵 $C_\\alpha$ 均未知，而干扰动态 $h_\\alpha(x_\\alpha)$ 与互联系数函数 $\\lambda_\\alpha(x_\\alpha)$ 已知且满足 $h_\\alpha(x_\\alpha) \\neq C_\\alpha$、$\\lambda_\\alpha(x_\\alpha) \\neq C_\\alpha$；控制输入满足 $|u_{\\alpha\\beta}| \\le \\zeta_\\alpha$，外扰满足 $d_\\alpha \\in L_2[0,\\infty)$；此外 $C_\\alpha$ 满足 $\\operatorname{rank}(C_\\alpha) = z_\\alpha < n_\\alpha$ 与正交条件 $C_\\alpha^T \\lambda_\\alpha(x_\\alpha) = 0$。"
+        },
+        {
+          "key": "B",
+          "text": "漂移动态 $l_\\alpha(x_\\alpha)$ 未知但控制矩阵 $C_\\alpha$ 必须精确已知且为方阵满足 $\\operatorname{rank}(C_\\alpha) = z_\\alpha = n_\\alpha$；互联项满足匹配条件 $\\lambda_\\alpha(x_\\alpha) = C_\\alpha$，因而无需构造辅助控制信号。"
+        },
+        {
+          "key": "C",
+          "text": "不确定互联函数 $\\varphi_\\alpha(x)$ 仅依赖于局部子系统状态 $x_\\alpha$，其范数界 $\\|\\varphi_\\alpha(x)\\| \\le c_{\\alpha\\alpha} F_\\alpha(x_\\alpha)$ 不含其他子系统状态 $x_r$，且允许 $C_\\alpha^T \\lambda_\\alpha(x_\\alpha)$ 为任意满秩非 $0$ 矩阵。"
+        },
+        {
+          "key": "D",
+          "text": "控制矩阵 $C_\\alpha$、干扰矩阵 $h_\\alpha(x_\\alpha)$ 与互联矩阵 $\\lambda_\\alpha(x_\\alpha)$ 均无须满足有界性假设，只需外扰 $d_\\alpha$ 为常值向量且满足 $F_{\\alpha r}(0) > 0$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对论文第 2-3 页第 II-A 节系统方程 1、Assumption 1 与 Assumption 2：\n1. 在系统方程 1 中，$x_\\alpha \\in \\mathbb{R}^{n_\\alpha}$ 为第 $\\alpha$ 个子系统状态，$u_\\alpha \\in \\aleph_\\alpha = \\{u_\\alpha : |u_{\\alpha\\beta}| \\le \\zeta_\\alpha, \\beta = 1,\\dots,z_\\alpha\\}$ 为受对称界 $\\zeta_\\alpha > 0$ 约束的控制输入；$l_\\alpha(x_\\alpha)$ 与 $C_\\alpha \\in \\mathbb{R}^{n_\\alpha \\times z_\\alpha}$ 分别为未知系统漂移动态与未知控制矩阵；$h_\\alpha(x_\\alpha) \\neq C_\\alpha$ 表示不匹配干扰动态且外扰 $d_\\alpha \\in L_2[0,\\infty)$；\n2. 在 Assumption 1 中，当 $u_\\alpha=0, d_\\alpha=0, \\Delta l_\\alpha(x)=0$ 时原点 $x_\\alpha = 0$ 为平衡点；不匹配非线性互联项分解为 $\\Delta l_\\alpha(x) = \\lambda_\\alpha(x_\\alpha)\\varphi_\\alpha(x)$，其中 $\\lambda_\\alpha(x_\\alpha) \\neq C_\\alpha$ 为已知矩阵函数，$\\varphi_\\alpha(x)$ 为满足 $\\varphi_\\alpha(0) = 0$ 的不确定耦合函数，且受全局状态正定函数上界约束 $\\|\\varphi_\\alpha(x)\\| \\le \\sum_{r=1}^N \\pi_{\\alpha r} F_{\\alpha r}(x_r) \\le \\sum_{r=1}^N c_{\\alpha r} F_r(x_r)$，其中 $F_r(x_r) \\triangleq \\max_{1 \\le \\alpha \\le N}\\{F_{\\alpha r}(x_r)\\}$ 且 $F_{\\alpha r}(0) = 0$；\n3. 在 Assumption 2 中，存在正常数 $D_{C_\\alpha}, D_{\\lambda_\\alpha}, D_{h_\\alpha}$ 使得 $\\|C_\\alpha\\| \\le D_{C_\\alpha}$、$\\|\\lambda_\\alpha(x_\\alpha)\\| \\le D_{\\lambda_\\alpha}$、$\\|h_\\alpha(x_\\alpha)\\| \\le D_{h_\\alpha}$；同时输入矩阵满足列满秩欠驱动条件 $\\operatorname{rank}(C_\\alpha) = z_\\alpha < n_\\alpha$ 与正交条件 $C_\\alpha^T \\lambda_\\alpha(x_\\alpha) = 0$。\n4. 因此选项 A 完全准确，B、C、D 均与系统模型或假设条件相违背。",
+      "keyTakeaway": "模型中 $l_\\alpha(x_\\alpha)$ 与 $C_\\alpha$ 未知而 $h_\\alpha(x_\\alpha)$ 与 $\\lambda_\\alpha(x_\\alpha)$ 已知，Assumption 1 给出耦合互联范数的全局求和上界，Assumption 2 给出范数有界、欠驱动列满秩以及 $C_\\alpha^T \\lambda_\\alpha(x_\\alpha) = 0$ 正交结构。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-A · Assumption 2",
+        "verbatimQuote": "Assumption 2 (see[37]): For ∀xα ∈Rnα (α = 1, 2, . . . , N), there exist positive constants DCα, Dλα, and Dhα such that ||Cα|| ≤DCα, ||λα(xα)|| ≤Dλα, and ||hα(xα)|| ≤Dhα hold. Besides, the input dynamics Cα satisﬁes rank(Cα) = zα < nα and CT α λα(xα) = 0. Focusing on the aforementioned NISs under Assumptions 1 and 2, this article aims to propose a decentralized control scheme such that the entire system state is uniformly ultimately bounded (UUB).",
+        "highlightAnchors": [
+          "there exist positive constants",
+          "Focusing on the aforementioned NISs under Assumptions",
+          "entire system state is uniformly ultimately bounded"
+        ],
+        "highlightKeywords": [
+          "Assumption 2",
+          "Focusing on the aforementioned NISs",
+          "uniformly ultimately bounded (UUB)"
+        ],
+        "image": "evidence/P24/P24-Q03.webp",
+        "fullPageImage": "pages/P24/p03.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P24-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在论文第 II-B 节构造的第 $\\alpha$ 个辅助子系统性能指标函数式 6 中：\n$$J_\\alpha(x_\\alpha) = \\int_t^\\infty \\left[ \\Psi_\\alpha(x_\\alpha(\\iota)) + \\Xi_\\alpha(x_\\alpha(\\iota), u_\\alpha(\\iota), v_\\alpha(\\iota), d_\\alpha(\\iota)) \\right] \\mathrm{d}\\iota$$\n其中 $\\Psi_\\alpha(x_\\alpha) = \\varsigma_\\alpha F_\\alpha^2(x_\\alpha)$，$\\Xi_\\alpha = x_\\alpha^T Q_\\alpha x_\\alpha + \\vartheta_\\alpha(u_\\alpha) + \\delta_\\alpha v_\\alpha^T v_\\alpha - \\gamma_\\alpha^2 d_\\alpha^T d_\\alpha$。结合 Remark 1，下列关于各项设计与作用的表述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "二次项 $x_\\alpha^T Q_\\alpha x_\\alpha$ 反映辅助子系统状态调节代价，$\\Psi_\\alpha(x_\\alpha) = \\varsigma_\\alpha F_\\alpha^2(x_\\alpha)$ 用于补偿不匹配互联耦合项，非二次积分项 $\\vartheta_\\alpha(u_\\alpha) = 2\\zeta_\\alpha \\sum_{\\beta=1}^{z_\\alpha} \\int_0^{u_{\\alpha\\beta}} \\Pi^{-1}(\\chi_\\alpha/\\zeta_\\alpha)\\mathrm{d}\\chi_\\alpha$ 结合双曲正切函数 $\\Pi(\\cdot) = \\tanh(\\cdot)$ 用于处理控制输入约束，$\\delta_\\alpha v_\\alpha^T v_\\alpha$ 与 $-\\gamma_\\alpha^2 d_\\alpha^T d_\\alpha$ 分别对应辅助控制信号代价与外部干扰零和博弈抑制项。"
+        },
+        {
+          "key": "B",
+          "text": "非二次积分项 $\\vartheta_\\alpha(u_\\alpha)$ 中的函数 $\\Pi(\\cdot)$ 必须取为线性恒等函数，使得 $\\vartheta_\\alpha(u_\\alpha)$ 退化为标准二次型 $u_\\alpha^T R_\\alpha u_\\alpha$，从而在任意输入幅值下都不产生饱和。"
+        },
+        {
+          "key": "C",
+          "text": "项 $-\\gamma_\\alpha^2 d_\\alpha^T d_\\alpha$ 带负号是因为需要关于外扰 $d_\\alpha$ 最小化 $J_\\alpha(x_\\alpha)$，即最优值函数定义为 $J_\\alpha^*(x_\\alpha) = \\min_{u_\\alpha, v_\\alpha, d_\\alpha} J_\\alpha(x_\\alpha)$。"
+        },
+        {
+          "key": "D",
+          "text": "$\\Psi_\\alpha(x_\\alpha) = \\varsigma_\\alpha F_\\alpha^2(x_\\alpha)$ 中的标量 $\\varsigma_\\alpha > 0$ 与互联耦合系数 $c_{\\alpha r}$ 无关，仅用于抵消事件触发采样误差 $e_{\\alpha,s}$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "对照论文第 3 页第 II-B 节式 6-7 以及 Remark 1：\n1. $x_\\alpha^T Q_\\alpha x_\\alpha$ 中 $Q_\\alpha > 0$，用于衡量第 $\\alpha$ 个辅助子系统的状态代价；\n2. $\\Psi_\\alpha(x_\\alpha) = \\varsigma_\\alpha F_\\alpha^2(x_\\alpha)$ 直接取自 Assumption 1 中的互联界函数 $F_\\alpha(x_\\alpha)$，并在 Theorem 1 证明中通过选取足够大的 $\\varsigma_\\alpha \\ge \\varsigma_\\alpha^*$ 确保分块矩阵 $\\mathcal{P}$ 正定，从而抑制子系统间的不匹配互联项 $\\Delta l_\\alpha(x)$，而不是用于抵消采样误差 $e_{\\alpha,s}$，因此选项 D 错误；\n3. $\\vartheta_\\alpha(u_\\alpha) = 2\\zeta_\\alpha \\sum_{\\beta=1}^{z_\\alpha} \\int_0^{u_{\\alpha\\beta}} \\Pi^{-1}(\\chi_\\alpha/\\zeta_\\alpha)\\mathrm{d}\\chi_\\alpha$ 中 $\\Pi(\\cdot)$ 选取为双曲正切函数 $\\tanh(\\cdot)$，求驻点后自然得到幅值严格位于 $[-\\zeta_\\alpha, \\zeta_\\alpha]$ 内的有界最优控制律 $u_\\alpha^*$，因而选项 B 错误；\n4. 最优值函数式 7 定义为极小极大零和博弈形式 $J_\\alpha^*(x_\\alpha) = \\min_{u_\\alpha, v_\\alpha} \\max_{d_\\alpha} J_\\alpha(x_\\alpha)$，控制输入 $u_\\alpha$ 与辅助控制 $v_\\alpha$ 最小化代价函数，而外扰 $d_\\alpha$ 最大化代价函数，故 $-\\gamma_\\alpha^2 d_\\alpha^T d_\\alpha$ 带负号使得关于 $d_\\alpha$ 的二阶导数为负定，确保存在唯一极大值点 $d_\\alpha^*$，因而选项 C 错误。\n综上，选项 A 准确完整。",
+      "keyTakeaway": "性能指标函数 6 将状态调节、不匹配互联补偿、非二次双曲正切控制约束、辅助控制惩罚以及 $H_\\infty$ 型零和博弈干扰抑制五类物理需求统一整合进单个局部最优值函数。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Remark 1",
+        "verbatimQuote": "Remark 1: In the performance function Jα(xα) in (6), the utilization of speciﬁc component will be explained as follows. First of all, the term xT αQαxα is employed to reﬂect the αth auxiliary subsystem state. Stimulated by [16], [18], [35], [37], Ψα(xα) and ϑα(uα) are relevant to the interconnection term in NISs (1) and the constrained control input, respectively. In accordance with the impacts of auxiliary control signal and exogenous disturbance, the terms δαvT αvα and −γ2 αdT αdα are also considered in the performance function.",
+        "highlightAnchors": [
+          "will be explained as follows",
+          "relevant to the interconnection term in NISs",
+          "are also considered in the performance function"
+        ],
+        "highlightKeywords": [
+          "Remark 1:",
+          "interconnection term in NISs (1) and the constrained control input",
+          "impacts of auxiliary control signal and exogenous disturbance"
+        ],
+        "image": "evidence/P24/P24-Q04.webp",
+        "fullPageImage": "pages/P24/p03.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P24-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "针对含不匹配非线性互联与控制约束的辅助子系统，完成以下完整推导：\n1. 由一般形式的辅助子系统方程 4 出发，利用 Moore-Penrose 伪逆性质与 Assumption 2 严格推导出化简后的辅助子系统方程 5；\n2. 写出对应性能指标函数 6 的 Hamilton 函数 8；\n3. 根据 Bellman 最优性原理与极小极大驻点条件，严格推导出连续最优控制策略 $u_\\alpha^*(x_\\alpha)$、最优辅助控制策略 $v_\\alpha^*(x_\\alpha)$、最坏外部干扰策略 $d_\\alpha^*(x_\\alpha)$ 式 10，并给出最终的连续 HJIE 式 11，同时验证 $u_\\alpha^*(x_\\alpha)$ 自动满足控制约束集合 $\\aleph_\\alpha$。",
+      "answer": "1. 由 Assumption 2 知 $\\operatorname{rank}(C_\\alpha) = z_\\alpha < n_\\alpha$ 且 $C_\\alpha^T \\lambda_\\alpha(x_\\alpha) = 0$，故列满秩矩阵 $C_\\alpha$ 的 Moore-Penrose 伪逆为 $C_\\alpha^\\dagger = (C_\\alpha^T C_\\alpha)^{-1} C_\\alpha^T$，进而 $C_\\alpha^\\dagger \\lambda_\\alpha(x_\\alpha) = (C_\\alpha^T C_\\alpha)^{-1} C_\\alpha^T \\lambda_\\alpha(x_\\alpha) = 0$，方程 4 化简为 $\\dot{x}_\\alpha = l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha + h_\\alpha(x_\\alpha) d_\\alpha + \\lambda_\\alpha(x_\\alpha) v_\\alpha$；\n2. 最优控制、最优辅助控制与最坏干扰策略分别为：\n$$u_\\alpha^*(x_\\alpha) = -\\zeta_\\alpha \\Pi\\left(\\frac{1}{2\\zeta_\\alpha} C_\\alpha^T \\nabla J_\\alpha^*(x_\\alpha)\\right), \\quad v_\\alpha^*(x_\\alpha) = -\\frac{1}{2\\delta_\\alpha} \\lambda_\\alpha^T(x_\\alpha) \\nabla J_\\alpha^*(x_\\alpha), \\quad d_\\alpha^*(x_\\alpha) = \\frac{1}{2\\gamma_\\alpha^2} h_\\alpha^T(x_\\alpha) \\nabla J_\\alpha^*(x_\\alpha)$$\n由于 $\\Pi(\\cdot) = \\tanh(\\cdot) \\in (-1, 1)$，必有 $|u_{\\alpha\\beta}^*| < \\zeta_\\alpha$，自动满足约束集合 $\\aleph_\\alpha$；\n3. 将三者回代 Hamilton 函数即得连续 HJIE 式 11。",
+      "explanation": "**第一步：辅助子系统方程 4 向方程 5 的严格化简**\n针对原不匹配互联系统式 1，第 $\\alpha$ 个辅助子系统在式 4 中构造为：\n$$\\dot{x}_\\alpha = l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha + h_\\alpha(x_\\alpha) d_\\alpha + \\left(I_{n_\\alpha \\times n_\\alpha} - C_\\alpha C_\\alpha^\\dagger\\right)\\lambda_\\alpha(x_\\alpha) v_\\alpha$$\n其中 $v_\\alpha \\in \\mathbb{R}^{q_\\alpha}$ 为辅助控制信号，$I_{n_\\alpha \\times n_\\alpha} - C_\\alpha C_\\alpha^\\dagger$ 将互联方向投影到 $C_\\alpha$ 列空间的正交补空间。\n根据 Assumption 2，$C_\\alpha \\in \\mathbb{R}^{n_\\alpha \\times z_\\alpha}$ 满足列满秩条件 $\\operatorname{rank}(C_\\alpha) = z_\\alpha < n_\\alpha$，因此方阵 $C_\\alpha^T C_\\alpha \\in \\mathbb{R}^{z_\\alpha \\times z_\\alpha}$ 可逆，其 Moore-Penrose 伪逆具有显式左逆表达式：\n$$C_\\alpha^\\dagger = (C_\\alpha^T C_\\alpha)^{-1} C_\\alpha^T$$\n再次利用 Assumption 2 的正交条件 $C_\\alpha^T \\lambda_\\alpha(x_\\alpha) = 0$，直接计算得：\n$$C_\\alpha^\\dagger \\lambda_\\alpha(x_\\alpha) = (C_\\alpha^T C_\\alpha)^{-1} C_\\alpha^T \\lambda_\\alpha(x_\\alpha) = 0$$\n于是 $\\left(I_{n_\\alpha \\times n_\\alpha} - C_\\alpha C_\\alpha^\\dagger\\right)\\lambda_\\alpha(x_\\alpha) v_\\alpha = \\lambda_\\alpha(x_\\alpha) v_\\alpha$，方程 4 精确化简为式 5：\n$$\\dot{x}_\\alpha = l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha + h_\\alpha(x_\\alpha) d_\\alpha + \\lambda_\\alpha(x_\\alpha) v_\\alpha$$\n\n**第二步：Hamilton 函数 8 的建立**\n对于最优值函数 $J_\\alpha^*(x_\\alpha) = \\min_{u_\\alpha, v_\\alpha} \\max_{d_\\alpha} J_\\alpha(x_\\alpha)$，记梯度 $\\nabla J_\\alpha^*(x_\\alpha) = \\partial J_\\alpha^*(x_\\alpha)/\\partial x_\\alpha$。沿辅助子系统式 5 对 $J_\\alpha(x_\\alpha)$ 求时间微分的负值并与瞬时效用相加，写出 Hamilton 函数式 8：\n$$H(\\nabla J_\\alpha^*(x_\\alpha), x_\\alpha, u_\\alpha, v_\\alpha, d_\\alpha) = (\\nabla J_\\alpha^*(x_\\alpha))^T \\left(l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha + h_\\alpha(x_\\alpha) d_\\alpha + \\lambda_\\alpha(x_\\alpha) v_\\alpha\\right) + \\Psi_\\alpha(x_\\alpha) + x_\\alpha^T Q_\\alpha x_\\alpha + \\vartheta_\\alpha(u_\\alpha) + \\delta_\\alpha v_\\alpha^T v_\\alpha - \\gamma_\\alpha^2 d_\\alpha^T d_\\alpha$$\n其中非二次控制代价为 $\\vartheta_\\alpha(u_\\alpha) = 2\\zeta_\\alpha \\sum_{\\beta=1}^{z_\\alpha} \\int_0^{u_{\\alpha\\beta}} \\Pi^{-1}(\\chi_\\alpha/\\zeta_\\alpha)\\mathrm{d}\\chi_\\alpha$，且 $\\Pi(\\cdot) = \\tanh(\\cdot)$。\n\n**第三步：基于 Bellman 最优性原理的驻点推导与控制约束验证**\n依据 Bellman 最优性原理，鞍点解满足 HJIE 式 9：$\\min_{u_\\alpha, v_\\alpha} \\max_{d_\\alpha} H(\\nabla J_\\alpha^*(x_\\alpha), x_\\alpha, u_\\alpha, v_\\alpha, d_\\alpha) = 0$。对 $H$ 分别关于 $u_\\alpha, v_\\alpha, d_\\alpha$ 求一阶偏导并令其为零：\n1. 关于 $u_\\alpha$ 求偏导，应用变上限积分求导法则 $\\frac{\\partial \\vartheta_\\alpha(u_\\alpha)}{\\partial u_\\alpha} = 2\\zeta_\\alpha \\Pi^{-1}(u_\\alpha/\\zeta_\\alpha)$，得：\n$$\\frac{\\partial H}{\\partial u_\\alpha} = C_\\alpha^T \\nabla J_\\alpha^*(x_\\alpha) + 2\\zeta_\\alpha \\Pi^{-1}\\left(\\frac{u_\\alpha^*}{\\zeta_\\alpha}\\right) = 0$$\n移项并施加奇函数 $\\Pi(\\cdot)$ 得最优受限控制律：\n$$u_\\alpha^*(x_\\alpha) = -\\zeta_\\alpha \\Pi\\left(\\frac{1}{2\\zeta_\\alpha} C_\\alpha^T \\nabla J_\\alpha^*(x_\\alpha)\\right)$$\n进一步检查二阶偏导：对每个分量 $\\beta$，由于 $\\frac{\\mathrm{d}}{\\mathrm{d}u}\\Pi^{-1}(u/\\zeta_\\alpha) = \\frac{1}{\\zeta_\\alpha(1 - (u/\\zeta_\\alpha)^2)} > 0$，Hessian 矩阵严格正定，因此 $u_\\alpha^*$ 为严格极小值点；且由于对任意实数均有 $|\\tanh(\\cdot)| < 1$，每个分量满足 $|u_{\\alpha\\beta}^*| < \\zeta_\\alpha$，自动严格满足控制约束集合 $\\aleph_\\alpha$。\n2. 关于 $v_\\alpha$ 求偏导：\n$$\\frac{\\partial H}{\\partial v_\\alpha} = \\lambda_\\alpha^T(x_\\alpha) \\nabla J_\\alpha^*(x_\\alpha) + 2\\delta_\\alpha v_\\alpha^* = 0 \\implies v_\\alpha^*(x_\\alpha) = -\\frac{1}{2\\delta_\\alpha} \\lambda_\\alpha^T(x_\\alpha) \\nabla J_\\alpha^*(x_\\alpha)$$\n二阶偏导为 $2\\delta_\\alpha I_{q_\\alpha \\times q_\\alpha} > 0$，确为严格极小值点。\n3. 关于 $d_\\alpha$ 求偏导：\n$$\\frac{\\partial H}{\\partial d_\\alpha} = h_\\alpha^T(x_\\alpha) \\nabla J_\\alpha^*(x_\\alpha) - 2\\gamma_\\alpha^2 d_\\alpha^* = 0 \\implies d_\\alpha^*(x_\\alpha) = \\frac{1}{2\\gamma_\\alpha^2} h_\\alpha^T(x_\\alpha) \\nabla J_\\alpha^*(x_\\alpha)$$\n二阶偏导为 $-2\\gamma_\\alpha^2 I_{m_\\alpha \\times m_\\alpha} < 0$，确为严格极大值点即最坏干扰策略。\n\n**第四步：连续时间 HJIE 式 11**\n将最优策略三元组式 10 回代式 8 并令其等于 0，即得到第 $\\alpha$ 个辅助子系统的连续 HJIE 式 11：\n$$(\\nabla J_\\alpha^*(x_\\alpha))^T \\left(l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha^*(x_\\alpha) + h_\\alpha(x_\\alpha) d_\\alpha^*(x_\\alpha) + \\lambda_\\alpha(x_\\alpha) v_\\alpha^*(x_\\alpha)\\right) + x_\\alpha^T Q_\\alpha x_\\alpha + \\vartheta_\\alpha(u_\\alpha^*(x_\\alpha)) + \\Psi_\\alpha(x_\\alpha) + \\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\|^2 - \\gamma_\\alpha^2 \\|d_\\alpha^*(x_\\alpha)\\|^2 = 0$$",
+      "keyTakeaway": "利用 $C_\\alpha$ 满列秩与 $C_\\alpha^T \\lambda_\\alpha(x_\\alpha)=0$ 消去正交投影残项是辅助子系统化简的核心，而双曲正切非二次积分代价使极小化驻点自然内嵌饱和约束。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II-B · Auxiliary Subsystem & Performance Function",
+        "verbatimQuote": "By means of Assumption 2, it can be deduced that C† αλα(xα) = (CT α Cα)−1CT α λα(xα) = 0. Therefore, the αth auxiliary subsystem (4) is rewritten as ˙xα = lα(xα) + Cαuα + hα(xα)dα + λα(xα)vα. (5) For the purpose of achieving the problem conversion, the per- formance function associated with the αth auxiliary subsystem (5) is given by Jα(xα)= \u0003 ∞ t [Ψα(xα(ι))+Ξα(xα(ι), uα(ι), vα(ι), dα(ι))]dι (6) in which Ψα(xα) = ςαF 2 α(xα) and Ξα(xα, uα, vα, dα) = xT αQαxα + ϑα(uα) + δαvT αvα −γ2 αdT αdα. ςα > 0, δα > 0 and γα > 0 are the given parameters.",
+        "highlightAnchors": [
+          "By means of Assumption 2, it can be",
+          "auxiliary subsystem (4) is rewritten as",
+          "For the purpose of achieving the problem conversion"
+        ],
+        "highlightKeywords": [
+          "By means of Assumption 2",
+          "auxiliary subsystem (4) is rewritten as",
+          "For the purpose of achieving the problem conversion"
+        ],
+        "image": "evidence/P24/P24-Q05.webp",
+        "fullPageImage": "pages/P24/p03.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P24-Q06",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 III-A 节给出的广义模糊双曲规则库 Definition 1、广义模糊双曲模型解析结构 Lemma 1、万能逼近性质 Lemma 2 以及 Remark 3，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "若输入 $\\bar{x} = [\\bar{x}_1,\\dots,\\bar{x}_n]^T$ 的第 $\\hbar$ 个分量包含 $\\kappa_\\hbar$ 个平移变换且 $K = \\sum_{\\hbar=1}^n \\kappa_\\hbar$，则规则库包含 $2^K$ 条模糊规则覆盖所有正负子集 $P_{\\hbar j}$ 与 $N_{\\hbar j}$ 组合；在高斯型隶属函数 $\\varpi_{P_l}(\\vec{x}_l) = e^{-(\\vec{x}_l - \\nu_l)^2/2}$ 与 $\\varpi_{N_l}(\\vec{x}_l) = e^{-(\\vec{x}_l + \\nu_l)^2/2}$ 下，系统输出解析表示为 $\\bar{z} = W^T \\tanh(V \\vec{x}) + \\delta$，且论文在 Remark 3 中将内部权重矩阵 $V$ 选为单位矩阵。"
+        },
+        {
+          "key": "B",
+          "text": "规则库中仅包含 $2K$ 条模糊规则，且正负子集隶属函数必须选取三角型隶属函数才能导出双曲正切解析表达式 $\\bar{z} = W^T \\tanh(V \\vec{x}) + \\delta$。"
+        },
+        {
+          "key": "C",
+          "text": "在 Lemma 1 的解析表达式 $\\bar{z} = W^T \\tanh(V \\vec{x}) + \\delta$ 中，偏置 $\\delta$ 恒为零，且论文必须在线同时辨识内部权重矩阵 $V$ 的每一个对角元 $\\nu_l$ 才能保证 Lemma 2 成立。"
+        },
+        {
+          "key": "D",
+          "text": "Lemma 2 仅保证 GFHMs 能够逼近单调递增的一维标量线性函数，对于一般光滑非线性函数 $F(x)$ 无法以任意常数精度 $\\epsilon > 0$ 逼近。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐条核对论文第 4-5 页第 III-A 节的 Definition 1、Lemma 1、Lemma 2 与 Remark 3：\n1. **Definition 1**：对多输入向量 $\\bar{x} = [\\bar{x}_1, \\dots, \\bar{x}_n]^T$ 与单一输出 $\\bar{z}$，每个分量 $\\bar{x}_\\hbar$ 施加 $\\kappa_\\hbar$ 个平移偏置 $\\bar{d}_{\\hbar j}$ 得到广义输入向量 $\\vec{x} = [\\bar{x}_1 - \\bar{d}_{11}, \\dots, \\bar{x}_n - \\bar{d}_{n\\kappa_n}]^T \\in \\mathbb{R}^K$，其中 $K = \\sum_{\\hbar=1}^n \\kappa_\\hbar$。每个平移分量对应含正子集 $P_{\\hbar j}$ 和负子集 $N_{\\hbar j}$ 的模糊集合 $W_{\\hbar j}$，规则库涵盖 $P_{\\hbar j}$ 与 $N_{\\hbar j}$ 的全部组合，共 $2^K$ 条模糊规则，且前件中 $W_{\\hbar j}$ 与后件中 $s_{W_{\\hbar j}}$ 严格一一对应存在。因此选项 B 中称仅含 $2K$ 条规则错误；\n2. **Lemma 1**：记 $\\vec{x}_l = \\bar{x}_\\hbar - \\bar{d}_{\\hbar j}$，当正负子集隶属函数取对称高斯函数式 19：$\\varpi_{P_l}(\\vec{x}_l) = e^{-(\\vec{x}_l - \\nu_l)^2/2}$ 与 $\\varpi_{N_l}(\\vec{x}_l) = e^{-(\\vec{x}_l + \\nu_l)^2/2}$ 时，经中心平均去模糊化可精确化简为双曲正切形式式 20：$\\bar{z} = W^T \\tanh(V \\vec{x}) + \\delta$，其中 $\\delta \\in \\mathbb{R}$ 为偏置，$W \\in \\mathbb{R}^K$ 为权重向量，$V = \\operatorname{diag}\\{\\nu_1, \\dots, \\nu_K\\}$ 为内部权重矩阵。选项 B 称三角型隶属函数错误，选项 C 称偏置恒为 $0$ 的说法错误；\n3. **Lemma 2 与 Remark 3**：对任意未知光滑函数 $F(x)$ 与任意给定常数 $\\epsilon > 0$，GFHMs 集合中均存在模糊函数 $l(x)$ 满足 $|F(x) - l(x)| \\le \\epsilon$，体现出与神经网络同等级的万能逼近能力，故选项 D 错误；且 Remark 3 明确指出在论文中内部权重矩阵 $V$ 直接选为单位矩阵，无需在线估计 $V$，故选项 C 错误、选项 A 完全正确。",
+      "keyTakeaway": "GFHMs 的 $2^K$ 条规则在对称高斯隶属函数下解析等价于仅含 $K$ 维双曲正切基的单层模型 $\\bar{z} = W^T \\tanh(V \\vec{x}) + \\delta$，取 $V = I$ 后只需调节偏置、输出权重与平移中心即可具备光滑函数万能逼近能力。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-A · Lemma 2 & Remark 3",
+        "verbatimQuote": "Lemma 2 (see[6]): Given an unknown smooth function F(x) and any constant ϵ > 0, there exists a fuzzy function l(x) belonging to the set of GFHMs such that the following condition satisﬁes: |F(x) −l(x)| ≤ϵ. (21) Remark 3: In Lemma 1, the detailed deﬁnition of GFHMs is introduced and the inter weight V is chosen as an identity matrix in this article. Moreover, Lemma 2 reveals the universal approximation ability of GFHMs similar to NN structure [41]. Therefore, its weights can be effectively regulated in virtue of several learning techniques. Owing to the abovementioned traits, GFHMs-assisted identiﬁer can be deployed to tackle the unavailability of system dynamics.",
+        "highlightAnchors": [
+          "Given an unknown smooth function",
+          "the inter weight V is chosen as an identity",
+          "tackle the unavailability of system dynamics"
+        ],
+        "highlightKeywords": [
+          "unknown smooth function",
+          "inter weight V is chosen as an identity matrix",
+          "universal approximation ability of GFHMs"
+        ],
+        "image": "evidence/P24/P24-Q06.webp",
+        "fullPageImage": "pages/P24/p05.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P24-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 II-C 节提出的双阈值函数自适应事件触发机制 DTAETS 式 13-15 及 Remark 2，下列分析完全正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "DTAETS 触发判据右侧同时结合上次触发状态二次型 $\\eta_{1,\\alpha} x_\\alpha^T(t_s^\\alpha)\\Theta_\\alpha x_\\alpha(t_s^\\alpha)$ 与当前采样状态二次型 $\\eta_{2,\\alpha} x_\\alpha^T(t_s^\\alpha + \\bar{l}_\\alpha h)\\Theta_\\alpha x_\\alpha(t_s^\\alpha + \\bar{l}_\\alpha h)$；两个指数型阈值函数随加权误差 $e_{\\alpha,s}^T \\Theta_\\alpha e_{\\alpha,s}$ 增大而从上界 $\\overline{\\eta}_{\\xi,\\alpha}$ 单调递减趋向下界 $\\underline{\\eta}_{\\xi,\\alpha}$；上界满足 $\\overline{\\eta}_{1,\\alpha} < \\lambda_{\\min}(\\Theta_\\alpha)/(2\\lambda_{\\max}(\\Theta_\\alpha))$；同时 Remark 2 指出 $u_\\alpha^*$ 与 $v_\\alpha^*$ 仅在事件触发时刻更新，而最坏干扰 $d_\\alpha^*$ 在每个采样时刻确定。"
+        },
+        {
+          "key": "B",
+          "text": "当加权测量误差 $e_{\\alpha,s}^T \\Theta_\\alpha e_{\\alpha,s}$ 增大时，两个阈值函数 $\\eta_{1,\\alpha}$ 与 $\\eta_{2,\\alpha}$ 会单调增大并趋向上界 $\\overline{\\eta}_{\\xi,\\alpha}$，以在状态剧烈变化时强制抑制数据包发送。"
+        },
+        {
+          "key": "C",
+          "text": "为了最大化减少计算量，论文与文献 [34] 一样采用事件触发方式更新最坏干扰策略 $d_\\alpha^*(x_{\\alpha,s})$，而将控制输入 $u_\\alpha^*(x_\\alpha)$ 保持在每个采样周期连续更新。"
+        },
+        {
+          "key": "D",
+          "text": "DTAETS 要求两个阈值上界满足 $\\overline{\\eta}_{1,\\alpha} > \\lambda_{\\max}(\\Theta_\\alpha)/\\lambda_{\\min}(\\Theta_\\alpha)$，且采样周期 $h$ 趋于 $0$ 时触发序列 $t_{s+1}^\\alpha$ 与传统单阈值 AETS 式 12 完全恒等。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐条核对论文第 3-4 页第 II-C 节式 12-16 与 Remark 2：\n1. **DTAETS 触发判据式 13**：定义测量误差 $e_{\\alpha,s} = x_\\alpha(t_s^\\alpha) - x_\\alpha(t_s^\\alpha + \\bar{l}_\\alpha h)$，当且仅当\n$$e_{\\alpha,s}^T \\Theta_\\alpha e_{\\alpha,s} > \\eta_{1,\\alpha}(t_s^\\alpha + \\bar{l}_\\alpha h) x_\\alpha^T(t_s^\\alpha)\\Theta_\\alpha x_\\alpha(t_s^\\alpha) + \\eta_{2,\\alpha}(t_s^\\alpha + \\bar{l}_\\alpha h) x_\\alpha^T(t_s^\\alpha + \\bar{l}_\\alpha h)\\Theta_\\alpha x_\\alpha(t_s^\\alpha + \\bar{l}_\\alpha h)$$\n时才释放当前数据包并更新触发时刻 $t_{s+1}^\\alpha = t_s^\\alpha + \\min_{\\bar{l}_\\alpha \\ge 1}\\{\\bar{l}_\\alpha h \\mid \\bar{l}_\\alpha \\text{ 满足式 13}\\}$。由于 $\\bar{l}_\\alpha \\ge 1$ 且周期 $h > 0$，相邻两次触发间隔至少为 $h$，自然避免 Zeno 现象；\n2. **双阈值自适应演化律式 14**：\n$$\\eta_{\\xi,\\alpha}(t_s^\\alpha + \\bar{l}_\\alpha h) = \\underline{\\eta}_{\\xi,\\alpha} + (\\overline{\\eta}_{\\xi,\\alpha} - \\underline{\\eta}_{\\xi,\\alpha}) e^{-\\epsilon_{\\xi,\\alpha} e_{\\alpha,s}^T \\Theta_\\alpha e_{\\alpha,s}}, \\quad \\xi = 1, 2$$\n当测量误差 $e_{\\alpha,s}^T \\Theta_\\alpha e_{\\alpha,s}$ 增大时，指数因子 $e^{-\\epsilon_{\\xi,\\alpha} e_{\\alpha,s}^T \\Theta_\\alpha e_{\\alpha,s}}$ 单调减小，因此 $\\eta_{\\xi,\\alpha}$ 从上界 $\\overline{\\eta}_{\\xi,\\alpha}$ 单调下降趋近下界 $\\underline{\\eta}_{\\xi,\\alpha}$，提高触发灵敏度以及时纠偏；当系统趋稳、$e_{\\alpha,s}$ 趋近于 0 时，指数因子趋近 1，阈值收敛到上界 $\\overline{\\eta}_{\\xi,\\alpha}$ 以减少不必要通信。故选项 B 方向写反；\n3. **上界约束**：文中明确要求 $\\overline{\\eta}_{1,\\alpha} < \\lambda_{\\min}(\\Theta_\\alpha)/(2\\lambda_{\\max}(\\Theta_\\alpha))$，这一条件直接保证后续式 54 中分母 $\\lambda_{\\min}(\\Theta_\\alpha) - 2\\overline{\\eta}_{1,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha) > 0$，故选项 D 错误；\n4. **Remark 2 更新规则差异**：最优控制策略 $u_\\alpha^*(x_{\\alpha,s})$ 与辅助控制策略 $v_\\alpha^*(x_{\\alpha,s})$ 经零阶保持在每个事件触发时刻更新；而相比文献 [34] 对最坏干扰采用事件触发更新的做法，作者出于更贴近实际对抗的考量，借鉴文献 [38] 让最坏干扰策略 $d_\\alpha^*(x_\\alpha)$ 在每个采样时刻即时确定，故选项 C 错误、选项 A 正确。",
+      "keyTakeaway": "DTAETS 同时加权上次触发状态与当前采样状态，误差大时压低双阈值以保性能、误差小时抬升双阈值至上界以省带宽，同时将控制律事件触发更新与最坏干扰逐采样更新区分处理。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-C · DTAETS Mechanism",
+        "verbatimQuote": "we endeavor to combine the data packets at the last triggered time and the current sampling time. Toward this end, a novel DTAETS is proposed to regulate the signal transmission with the following triggered condition: eT α,sΘαeα,s > η1,α(tα s + ¯lαh)xT α(tα s )Θαxα(tα s ) + η2,α(tα s + ¯lαh)xT α(tα s + ¯lαh)Θαxα(tα s + ¯lαh) (13) where η1,α(tα s + ¯lαh) and η2,α(tα s + ¯lαh) represent the dual adaptive threshold functions.",
+        "highlightAnchors": [
+          "combine the data packets at the last triggered time",
+          "a novel DTAETS is proposed to regulate",
+          "represent the dual adaptive threshold functions"
+        ],
+        "highlightKeywords": [
+          "combine the data packets at the last triggered time and the current sampling time",
+          "novel DTAETS is proposed to regulate the signal transmission",
+          "dual adaptive threshold functions"
+        ],
+        "image": "evidence/P24/P24-Q07.webp",
+        "fullPageImage": "pages/P24/p04.webp",
+        "highlightLines": 20
+      }
+    },
+    {
+      "id": "P24-Q08",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "针对辅助子系统式 5 中漂移动态 $l_\\alpha(x_\\alpha)$ 与输入控制矩阵 $C_\\alpha$ 均未知的难题，请完整给出论文第 III-B 与 III-C 节中 GFHMs 辅助在线系统辨识器的构建流程：\n1. 引入设计矩阵 $G_\\alpha$ 将式 5 改写为等价形式 22，并说明如何利用 $n_\\alpha$ 个具有相同前件结构 $\\{k, \\dots, k\\}$ 的 GFHMs 以及 Kronecker 积增广向量 $X_{m\\alpha}$、$X_\\alpha$ 写出分块向量形式 24；\n2. 写出在线状态估计辨识器动态方程 25 以及状态估计误差 $e_{G,\\alpha} = x_\\alpha - \\hat{x}_\\alpha$ 的误差动力学方程 26；\n3. 列出四类估计参数 $\\hat{B}_\\alpha, \\hat{W}_{\\alpha j}, \\hat{C}_\\alpha, \\hat{D}_{\\alpha j}$ 的自适应更新律式 27 与参数收敛后的重构子系统动力学式 28，并说明矩阵 $G_\\alpha$ 的核心设计作用。",
+      "answer": "1. 引入设计矩阵 $G_\\alpha$ 令 $F_{G_\\alpha}(x_\\alpha) = l_\\alpha(x_\\alpha) - G_\\alpha x_\\alpha$，定义 $X_{m\\alpha} = x_\\alpha \\otimes I_k \\in \\mathbb{R}^{k n_\\alpha}$ 与 $X_\\alpha = [X_{m\\alpha}^T, \\dots, X_{m\\alpha}^T]^T \\in \\mathbb{R}^{k n_\\alpha^2}$，利用分块对角权重 $W_\\alpha^* = \\operatorname{diag}\\{W_{\\alpha 1}^*, \\dots, W_{\\alpha n_\\alpha}^*\\}$ 得到式 24：\n$$\\dot{x}_\\alpha = B_\\alpha^* + (W_\\alpha^*)^T \\tanh(X_\\alpha - D_\\alpha^*) + \\varepsilon_\\alpha + G_\\alpha x_\\alpha + C_\\alpha u_\\alpha + h_\\alpha(x_\\alpha) d_\\alpha + \\lambda_\\alpha(x_\\alpha) v_\\alpha$$\n2. 辨识器动力学式 25 为 $\\dot{\\hat{x}}_\\alpha = \\hat{B}_\\alpha + \\hat{W}_\\alpha^T \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha) + G_\\alpha \\hat{x}_\\alpha + \\hat{C}_\\alpha u_\\alpha + h_\\alpha(\\hat{x}_\\alpha) d_\\alpha + \\lambda_\\alpha(\\hat{x}_\\alpha) v_\\alpha$，相减得误差方程 26；\n3. 四类参数自适应律式 27 为 $\\dot{\\hat{B}}_\\alpha = \\varrho_\\alpha^1 e_{G,\\alpha}$、$\\dot{\\hat{W}}_{\\alpha j} = \\varrho_{\\alpha j}^2 e_{G,\\alpha j} \\tanh(\\hat{X}_{m\\alpha} - \\hat{D}_{\\alpha j})$、$\\dot{\\hat{C}}_\\alpha = e_{G,\\alpha} u_\\alpha^T \\varrho_\\alpha^3$、$\\dot{\\hat{D}}_{\\alpha j} = -\\varrho_{\\alpha j}^4 (e_{G,\\alpha} \\otimes I_k)$；设计矩阵 $G_\\alpha$ 的核心作用在于为误差系统引入可控的负定线性阻尼项，确保稳定性矩阵 $\\Delta_{1,\\alpha} < 0$。",
+      "explanation": "论文第 5-6 页第 III-B 与 III-C 节的 GFHMs 辅助辨识器完整构建步骤如下：\n\n**第一步：引入设计矩阵 $G_\\alpha$ 与 GFHMs 分块重构式 22-24**\n将第 $\\alpha$ 个辅助子系统式 5 加减 $G_\\alpha x_\\alpha$，改写为等价形式式 22：\n$$\\dot{x}_\\alpha = F_{G_\\alpha}(x_\\alpha) + G_\\alpha x_\\alpha + C_\\alpha u_\\alpha + h_\\alpha(x_\\alpha) d_\\alpha + \\lambda_\\alpha(x_\\alpha) v_\\alpha$$\n其中 $F_{G_\\alpha}(x_\\alpha) = l_\\alpha(x_\\alpha) - G_\\alpha x_\\alpha$，$G_\\alpha = [G_{\\alpha 1}^T, \\dots, G_{\\alpha n_\\alpha}^T]^T \\in \\mathbb{R}^{n_\\alpha \\times n_\\alpha}$ 为待设计的定常矩阵。\n为逼近 $F_{G_\\alpha}(x_\\alpha)$ 的 $n_\\alpha$ 个标量分量，对每个分量配置相同前件变换数结构 $\\{k, \\dots, k\\}$ 的 GFHM，并在 Remark 3 中取内部权重 $V = I$。记 $I_k \\in \\mathbb{R}^k$ 为全 1 列向量，构造单分量共享的增广状态向量 $X_{m\\alpha} = x_\\alpha \\otimes I_k \\in \\mathbb{R}^{k n_\\alpha}$，则第 $j$ 个状态分量满足式 23：\n$$\\dot{x}_{\\alpha j} = b_{\\alpha j}^* + (W_{\\alpha j}^*)^T \\tanh(X_{m\\alpha} - D_{\\alpha j}^*) + G_{\\alpha j} x_\\alpha + \\varepsilon_{\\alpha j} + C_{\\alpha j} u_\\alpha + h_{\\alpha j}(x_\\alpha) d_\\alpha + \\lambda_{\\alpha j}(x_\\alpha) v_\\alpha, \\quad j = 1, \\dots, n_\\alpha$$\n其中 $b_{\\alpha j}^* \\in \\mathbb{R}$ 为理想偏置，$W_{\\alpha j}^*, D_{\\alpha j}^* \\in \\mathbb{R}^{k n_\\alpha}$ 分别为理想权重与平移偏置向量，$\\varepsilon_{\\alpha j} \\in \\mathbb{R}$ 为 GFHM 逼近残差。\n将 $n_\\alpha$ 份 $X_{m\\alpha}$ 纵向堆叠构成全局增广状态向量 $X_\\alpha \\triangleq [X_{m\\alpha}^T, \\dots, X_{m\\alpha}^T]^T \\in \\mathbb{R}^{k n_\\alpha^2}$，并定义分块对角权重矩阵 $W_\\alpha^* = \\operatorname{diag}\\{W_{\\alpha 1}^*, \\dots, W_{\\alpha n_\\alpha}^*\\} \\in \\mathbb{R}^{k n_\\alpha^2 \\times n_\\alpha}$、向量 $B_\\alpha^* = [b_{\\alpha 1}^*, \\dots, b_{\\alpha n_\\alpha}^*]^T \\in \\mathbb{R}^{n_\\alpha}$、$D_\\alpha^* = [(D_{\\alpha 1}^*)^T, \\dots, (D_{\\alpha n_\\alpha}^*)^T]^T \\in \\mathbb{R}^{k n_\\alpha^2}$ 以及 $\\varepsilon_\\alpha = [\\varepsilon_{\\alpha 1}, \\dots, \\varepsilon_{\\alpha n_\\alpha}]^T \\in \\mathbb{R}^{n_\\alpha}$，从而将 $n_\\alpha$ 个方程紧凑写成向量形式式 24：\n$$\\dot{x}_\\alpha = B_\\alpha^* + (W_\\alpha^*)^T \\tanh(X_\\alpha - D_\\alpha^*) + \\varepsilon_\\alpha + G_\\alpha x_\\alpha + C_\\alpha u_\\alpha + h_\\alpha(x_\\alpha) d_\\alpha + \\lambda_\\alpha(x_\\alpha) v_\\alpha$$\n\n**第二步：构造在线辨识器式 25 与误差动力学式 26**\n记状态估计为 $\\hat{x}_\\alpha$，对应的增广估计向量为 $\\hat{X}_{m\\alpha} = \\hat{x}_\\alpha \\otimes I_k$、$\\hat{X}_\\alpha = [\\hat{X}_{m\\alpha}^T, \\dots, \\hat{X}_{m\\alpha}^T]^T \\in \\mathbb{R}^{k n_\\alpha^2}$；用在线估计值 $\\hat{B}_\\alpha, \\hat{W}_\\alpha, \\hat{D}_\\alpha, \\hat{C}_\\alpha$ 替换理想参数，建立辨识器动力学方程 25：\n$$\\dot{\\hat{x}}_\\alpha = \\hat{B}_\\alpha + \\hat{W}_\\alpha^T \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha) + G_\\alpha \\hat{x}_\\alpha + \\hat{C}_\\alpha u_\\alpha + h_\\alpha(\\hat{x}_\\alpha) d_\\alpha + \\lambda_\\alpha(\\hat{x}_\\alpha) v_\\alpha$$\n定义状态估计误差 $e_{G,\\alpha} = x_\\alpha - \\hat{x}_\\alpha$，参数估计误差 $\\tilde{B}_\\alpha = B_\\alpha^* - \\hat{B}_\\alpha$、$\\tilde{W}_\\alpha = W_\\alpha^* - \\hat{W}_\\alpha$、$\\tilde{C}_\\alpha = C_\\alpha - \\hat{C}_\\alpha$、$\\tilde{D}_\\alpha = D_\\alpha^* - \\hat{D}_\\alpha$，增广状态误差 $\\tilde{X}_\\alpha = X_\\alpha - \\hat{X}_\\alpha$，以及函数差 $\\bar{h}_\\alpha(x_\\alpha, \\hat{x}_\\alpha) = h_\\alpha(x_\\alpha) - h_\\alpha(\\hat{x}_\\alpha)$、$\\bar{\\lambda}_\\alpha(x_\\alpha, \\hat{x}_\\alpha) = \\lambda_\\alpha(x_\\alpha) - \\lambda_\\alpha(\\hat{x}_\\alpha)$。将式 24 减去式 25，并加减中间项 $(W_\\alpha^*)^T \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha)$，得到状态估计误差动力学方程 26：\n$$\\dot{e}_{G,\\alpha} = \\tilde{B}_\\alpha + \\tilde{W}_\\alpha^T \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha) + \\tilde{C}_\\alpha u_\\alpha + G_\\alpha e_{G,\\alpha} + (W_\\alpha^*)^T [\\tanh(X_\\alpha - D_\\alpha^*) - \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha)] + \\bar{h}_\\alpha(x_\\alpha, \\hat{x}_\\alpha) d_\\alpha + \\bar{\\lambda}_\\alpha(x_\\alpha, \\hat{x}_\\alpha) v_\\alpha + \\varepsilon_\\alpha$$\n\n**第三步：参数自适应律式 27、重构动力学式 28 与 $G_\\alpha$ 的作用**\n在 Theorem 2 中，四类估计参数的自适应更新律式 27 设计为：\n$$\\dot{\\hat{B}}_\\alpha = \\varrho_\\alpha^1 e_{G,\\alpha}, \\quad \\dot{\\hat{W}}_{\\alpha j} = \\varrho_{\\alpha j}^2 e_{G,\\alpha j} \\tanh(\\hat{X}_{m\\alpha} - \\hat{D}_{\\alpha j}), \\quad \\dot{\\hat{C}}_\\alpha = e_{G,\\alpha} u_\\alpha^T \\varrho_\\alpha^3, \\quad \\dot{\\hat{D}}_{\\alpha j} = -\\varrho_{\\alpha j}^4 (e_{G,\\alpha} \\otimes I_k)$$\n其中 $\\varrho_\\alpha^1, \\varrho_{\\alpha j}^2, \\varrho_{\\alpha j}^4 > 0$ 为正标量，$\\varrho_\\alpha^3 \\in \\mathbb{R}^{z_\\alpha \\times z_\\alpha}$ 为正定矩阵，$j = 1, \\dots, n_\\alpha$。\n当辨识器运行至参数收敛为 $\\bar{B}_\\alpha, \\bar{W}_\\alpha, \\bar{D}_\\alpha, \\bar{C}_\\alpha$ 后，即得到用于后续 RL 求解的重构辅助子系统式 28：\n$$\\dot{x}_\\alpha = \\hat{l}_\\alpha(x_\\alpha) + \\bar{C}_\\alpha u_\\alpha + h_\\alpha(x_\\alpha) d_\\alpha + \\lambda_\\alpha(x_\\alpha) v_\\alpha, \\quad \\hat{l}_\\alpha(x_\\alpha) = \\bar{B}_\\alpha + \\bar{W}_\\alpha^T \\tanh(X_\\alpha - \\bar{D}_\\alpha) + G_\\alpha x_\\alpha$$\n矩阵 $G_\\alpha$ 的核心作用在于：在误差系统式 26 中注入线性反馈项 $G_\\alpha e_{G,\\alpha}$，从而在 Lyapunov 导数系数矩阵 $\\Delta_{1,\\alpha} = \\frac{P_\\alpha}{2} + \\frac{k n_\\alpha(1+\\theta_\\alpha) + 3}{2} I_{n_\\alpha \\times n_\\alpha} + G_\\alpha$ 中可通过选取特征值足够负的 $G_\\alpha$ 严格保证 $\\Delta_{1,\\alpha} < 0$，保证状态估计误差收敛到原点附近可调邻域。",
+      "keyTakeaway": "GFHMs 辨识器通过设计矩阵 $G_\\alpha$ 提供负定稳定性裕度，通过 Kronecker 积构造分块对角结构，实现对未知漂移动态 $l_\\alpha(x_\\alpha)$ 与未知输入矩阵 $C_\\alpha$ 的同步无模型估计。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-B · GFHMs Identifier Design",
+        "verbatimQuote": "Due to the unknown dynamics lα(xα) and Cα, the proposed optimal control policies (16) are inapplicable for αth auxiliary subsystem (5). To cope with this difﬁculty, we will present the GFHMs-assisted identiﬁer structure to approximate the unavail- able dynamics. Apparently, the αth constrained auxiliary subsystem (5) is equivalent to ˙xα = FGα(xα) + Gαxα + Cαuα + hα(xα)dα + λα(xα)vα (22) where FGα(xα) = lα(xα) −Gαxα. Gα = [GT α1, . . . , GT αnα]T denotes a designable matrix with compatible dimensions. In order to approximate the nα elements of FGα(xα), we subsequently adopt the nα GFHMs with the same premise architecture {k, . . . , k}.",
+        "highlightAnchors": [
+          "Due to the unknown dynamics",
+          "denotes a designable matrix with compatible dimensions",
+          "with the same premise architecture"
+        ],
+        "highlightKeywords": [
+          "unknown dynamics",
+          "designable matrix with compatible dimensions",
+          "same premise architecture"
+        ],
+        "image": "evidence/P24/P24-Q08.webp",
+        "fullPageImage": "pages/P24/p05.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P24-Q09",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 IV-A 节提出的单评判器神经网络 Critic-Only NN 数据驱动分散强化学习架构式 29-37，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "该架构仅部署单一评判器神经网络 $\\hat{J}_\\alpha(x_\\alpha) = \\hat{w}_\\alpha^T \\phi_\\alpha(x_\\alpha)$，直接由其梯度 $\\nabla \\hat{J}_\\alpha(x_\\alpha) = \\nabla \\phi_\\alpha^T(x_\\alpha) \\hat{w}_\\alpha$ 计算近似控制律 $\\hat{u}_\\alpha(x_{\\alpha,s})$、近似辅助控制律 $\\hat{v}_\\alpha(x_{\\alpha,s})$ 与近似最坏干扰 $\\hat{d}_\\alpha(x_\\alpha)$；权重更新律采用归一化梯度下降 $\\dot{\\hat{w}}_\\alpha = -\\frac{\\rho_\\alpha \\psi_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} e_{c\\alpha}$ 以最小化 $E_{c\\alpha} = \\frac{1}{2} e_{c\\alpha}^T e_{c\\alpha}$。"
+        },
+        {
+          "key": "B",
+          "text": "该架构必须为每个子系统同时构建独立的评判器网络、执行器网络与干扰网络三套神经网络，并分别设置三组耦合梯度下降学习律才能逼近 HJIE 式 17 的解。"
+        },
+        {
+          "key": "C",
+          "text": "在理想受限控制律式 31 中，逼近误差引起的残差项 $\\varpi_{u_\\alpha^*}(x_{\\alpha,s})$ 为常值全 $0$ 向量，因为双曲正切函数 $\\tanh(\\cdot)$ 对神经元权重误差呈严格线性关系。"
+        },
+        {
+          "key": "D",
+          "text": "权重估计误差动力学式 37 中的回归向量 $\\psi_\\alpha$ 仅包含开环漂移动态 $\\nabla \\phi_\\alpha(x_\\alpha) l_\\alpha(x_\\alpha)$，不包含控制输入项与外部干扰项，且学习率更新分母为 $(1 + \\|e_{c\\alpha}\\|^2)^2$。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项对照论文第 6-7 页第 IV-A 节式 29-37：\n1. 论文采用单评判器神经网络 Critic-Only NN 结构，无需额外建立独立的执行器与干扰神经网络：用 $\\hat{J}_\\alpha(x_\\alpha) = \\hat{w}_\\alpha^T \\phi_\\alpha(x_\\alpha)$ 逼近 $J_\\alpha^*(x_\\alpha)$ 后，直接将 $\\nabla \\hat{J}_\\alpha(x_\\alpha) = \\nabla \\phi_\\alpha^T(x_\\alpha) \\hat{w}_\\alpha$ 代入式 10 与式 16 得到式 33 中的三类近似策略 $\\hat{u}_\\alpha(x_{\\alpha,s}), \\hat{v}_\\alpha(x_{\\alpha,s}), \\hat{d}_\\alpha(x_\\alpha)$。因此选项 B 错误；\n2. 在式 31 中，由中值定理展开双曲正切函数得到 $u_\\alpha^*(x_{\\alpha,s}) = -\\zeta_\\alpha \\Pi(\\mathcal{A}_{\\alpha,1}(x_{\\alpha,s})) + \\varpi_{u_\\alpha^*}(x_{\\alpha,s})$，其中残差项 $\\varpi_{u_\\alpha^*}(x_{\\alpha,s}) = -\\frac{1}{2}(I_{z_\\alpha} - \\tanh^2(\\xi)) C_\\alpha^T \\nabla \\varpi_\\alpha(x_{\\alpha,s})$ 源于神经网络重构误差梯度 $\\nabla \\varpi_\\alpha$ 经非线性函数 $\\tanh$ 传播，并非全 $0$ 向量，因此选项 C 错误；\n3. 式 35 中的回归向量定义为闭环特征梯度 $\\psi_\\alpha = \\nabla \\phi_\\alpha(x_\\alpha)(l_\\alpha(x_\\alpha) + C_\\alpha \\hat{u}_\\alpha(x_{\\alpha,s}) + h_\\alpha(x_\\alpha) \\hat{d}_\\alpha(x_\\alpha) + \\lambda_\\alpha(x_\\alpha) \\hat{v}_\\alpha(x_{\\alpha,s}))$，完整包含漂移、受控输入、最坏干扰与辅助控制四项；归一化梯度下降律式 36 为 $\\dot{\\hat{w}}_\\alpha = -\\frac{\\rho_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} \\frac{\\partial E_{c\\alpha}}{\\partial \\hat{w}_\\alpha} = -\\frac{\\rho_\\alpha \\psi_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} e_{c\\alpha}$，归一化分母为 $(1 + \\psi_\\alpha^T \\psi_\\alpha)^2$，用于避免回归向量范数过大引发梯度发散。因此选项 D 错误、选项 A 完全准确。",
+      "keyTakeaway": "单评判器架构利用辨识出的输入矩阵 $C_\\alpha$ 与已知的 $\\lambda_\\alpha, h_\\alpha$，直接由评判器权重 $\\hat{w}_\\alpha$ 解析导出全部三类策略，并通过 $(1 + \\psi_\\alpha^T \\psi_\\alpha)^2$ 归一化梯度下降稳定训练评判器权重。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV-A · Critic-Only NN & Weight Tuning Rule",
+        "verbatimQuote": "Deﬁne ecα as the approximation error of Hamilton function. Then, it can be derived that ecα = ˆH(∇ˆJα(xα), xα, ˆuα(xα,s), ˆvα(xα,s), ˆdα(xα)) −H(∇J∗ α(xα), xα, u∗ α(xα,s), v∗ α(xα,s), d∗ α(xα)) = ˆwT αψα + Ψα(xα) + xT αQαxα + ϑα(ˆuα(xα,s)) + δα||ˆvα(xα,s)||2 −γ2 α|| ˆdα(xα)||2 (35) with ψα = ∇ϕα(xα)(lα(xα) + Cαˆuα(xα,s) + hα(xα) ˆdα(xα) + λα(xα)ˆvα(xα,s)). In order to attain a sufﬁciently small ecα, the following weight tuning rule is applied to minimize Ecα = 1 2eT cαecα: ˙ˆwα = − ρα (1 + ψTαψα)2 ∂Ecα ∂ˆwα = − ραψα (1 + ψTαψα)2 ecα (36) in which ρα > 0 denotes the learning rate.",
+        "highlightAnchors": [
+          "as the approximation error of Hamilton function",
+          "the following weight tuning rule is applied to",
+          "denotes the learning rate"
+        ],
+        "highlightKeywords": [
+          "approximation error of Hamilton function",
+          "weight tuning rule is applied to minimize",
+          "denotes the learning rate"
+        ],
+        "image": "evidence/P24/P24-Q09.webp",
+        "fullPageImage": "pages/P24/p06.webp",
+        "highlightLines": 30
+      }
+    },
+    {
+      "id": "P24-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "结合第 II-C 节的 DTAETS 零阶保持机制与第 IV-A 节的单评判器神经网络框架，完成以下完整推导：\n1. 写出触发间隔 $t \\in [t_s^\\alpha, t_{s+1}^\\alpha)$ 内的事件触发最优策略式 16 与 DTAETS 增强型 HJIE 式 17；\n2. 基于评判器逼近式 29-32 写出三类近似策略式 33、近似 Hamilton 函数式 34 与 Hamilton 逼近误差 $e_{c\\alpha}$ 式 35；\n3. 由二次目标函数 $E_{c\\alpha} = \\frac{1}{2} e_{c\\alpha}^T e_{c\\alpha}$ 推导归一化梯度下降权重更新律式 36，并进一步严格推导出权重估计误差 $\\tilde{w}_\\alpha = w_\\alpha - \\hat{w}_\\alpha$ 的微分方程 37 以及项 $\\varpi_{H\\alpha}$ 的精确表达式。",
+      "answer": "1. 事件触发策略为 $u_\\alpha^*(x_{\\alpha,s}) = -\\zeta_\\alpha \\Pi(\\frac{1}{2\\zeta_\\alpha} C_\\alpha^T \\nabla J_\\alpha^*(x_{\\alpha,s}))$、$v_\\alpha^*(x_{\\alpha,s}) = -\\frac{1}{2\\delta_\\alpha} \\lambda_\\alpha^T(x_\\alpha) \\nabla J_\\alpha^*(x_{\\alpha,s})$，与 $d_\\alpha^*(x_\\alpha)$ 共同构成 DTAETS 增强型 HJIE 式 17；\n2. 近似 Hamilton 误差为 $e_{c\\alpha} = \\hat{w}_\\alpha^T \\psi_\\alpha + \\Psi_\\alpha(x_\\alpha) + x_\\alpha^T Q_\\alpha x_\\alpha + \\vartheta_\\alpha(\\hat{u}_\\alpha(x_{\\alpha,s})) + \\delta_\\alpha\\|\\hat{v}_\\alpha(x_{\\alpha,s})\\|^2 - \\gamma_\\alpha^2\\|\\hat{d}_\\alpha(x_\\alpha)\\|^2$，其中 $\\psi_\\alpha = \\nabla \\phi_\\alpha(x_\\alpha)(l_\\alpha(x_\\alpha) + C_\\alpha \\hat{u}_\\alpha(x_{\\alpha,s}) + h_\\alpha(x_\\alpha) \\hat{d}_\\alpha(x_\\alpha) + \\lambda_\\alpha(x_\\alpha) \\hat{v}_\\alpha(x_{\\alpha,s}))$；\n3. 权重更新律式 36 为 $\\dot{\\hat{w}}_\\alpha = -\\frac{\\rho_\\alpha \\psi_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} e_{c\\alpha}$；结合 $e_{c\\alpha} = -\\tilde{w}_\\alpha^T \\psi_\\alpha + \\varpi_{H\\alpha}$ 可得误差方程 37：\n$$\\dot{\\tilde{w}}_\\alpha = -\\rho_\\alpha \\frac{\\psi_\\alpha \\psi_\\alpha^T}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} \\tilde{w}_\\alpha + \\frac{\\rho_\\alpha \\psi_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} \\varpi_{H\\alpha}$$\n其中 $\\varpi_{H\\alpha} = -\\nabla \\varpi_\\alpha^T(x_\\alpha)(l_\\alpha(x_\\alpha) + C_\\alpha \\hat{u}_\\alpha(x_{\\alpha,s}) + h_\\alpha(x_\\alpha)\\hat{d}_\\alpha(x_\\alpha) + \\lambda_\\alpha(x_\\alpha)\\hat{v}_\\alpha(x_{\\alpha,s}))$。",
+      "explanation": "**第一步：DTAETS 零阶保持策略式 16 与增强型 HJIE 式 17**\n记最新事件触发状态为 $x_{\\alpha,s} = x_\\alpha(t_s^\\alpha)$。在任意触发间隔 $t \\in [t_s^\\alpha, t_{s+1}^\\alpha)$ 内，通过零阶保持机制将最优控制律与最优辅助控制律保持为触发时刻状态的函数，即式 16：\n$$u_\\alpha^*(x_\\alpha(t)) = u_\\alpha^*(x_{\\alpha,s}) = -\\zeta_\\alpha \\Pi\\left(\\frac{1}{2\\zeta_\\alpha} C_\\alpha^T \\nabla J_\\alpha^*(x_{\\alpha,s})\\right), \\quad v_\\alpha^*(x_\\alpha(t)) = v_\\alpha^*(x_{\\alpha,s}) = -\\frac{1}{2\\delta_\\alpha} \\lambda_\\alpha^T(x_\\alpha) \\nabla J_\\alpha^*(x_{\\alpha,s})$$\n而最坏干扰策略 $d_\\alpha^*(x_\\alpha) = \\frac{1}{2\\gamma_\\alpha^2} h_\\alpha^T(x_\\alpha) \\nabla J_\\alpha^*(x_\\alpha)$ 按 Remark 2 在每个采样时刻实时确定。将三者代入 Hamilton 方程可得 DTAETS 增强型 HJIE 式 17：\n$$(\\nabla J_\\alpha^*(x_\\alpha))^T \\left(l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha^*(x_{\\alpha,s}) + h_\\alpha(x_\\alpha) d_\\alpha^*(x_\\alpha) + \\lambda_\\alpha(x_\\alpha) v_\\alpha^*(x_{\\alpha,s})\\right) + x_\\alpha^T Q_\\alpha x_\\alpha + \\vartheta_\\alpha(u_\\alpha^*(x_{\\alpha,s})) + \\Psi_\\alpha(x_\\alpha) + \\delta_\\alpha \\|v_\\alpha^*(x_{\\alpha,s})\\|^2 - \\gamma_\\alpha^2 \\|d_\\alpha^*(x_\\alpha)\\|^2 = 0$$\n\n**第二步：单评判器近似策略式 33 与近似 Hamilton 残差式 34-35**\n采用单一评判器神经网络重构最优值函数式 29 与梯度式 30：\n$$J_\\alpha^*(x_\\alpha) = w_\\alpha^T \\phi_\\alpha(x_\\alpha) + \\varpi_\\alpha(x_\\alpha), \\quad \\nabla J_\\alpha^*(x_\\alpha) = \\nabla \\phi_\\alpha^T(x_\\alpha) w_\\alpha + \\nabla \\varpi_\\alpha(x_\\alpha)$$\n由于理想权重 $w_\\alpha \\in \\mathbb{R}^{n_\\alpha^c}$ 未知，以在线估计权重 $\\hat{w}_\\alpha$ 替代，得到 $\\hat{J}_\\alpha(x_\\alpha) = \\hat{w}_\\alpha^T \\phi_\\alpha(x_\\alpha)$ 与 $\\nabla \\hat{J}_\\alpha(x_\\alpha) = \\nabla \\phi_\\alpha^T(x_\\alpha) \\hat{w}_\\alpha$，从而构造可实现的近似控制、近似辅助控制与近似最坏干扰式 33：\n$$\\hat{u}_\\alpha(x_{\\alpha,s}) = -\\zeta_\\alpha \\Pi\\left(\\frac{1}{2\\zeta_\\alpha} C_\\alpha^T \\nabla \\phi_\\alpha^T(x_{\\alpha,s}) \\hat{w}_\\alpha\\right), \\quad \\hat{v}_\\alpha(x_{\\alpha,s}) = -\\frac{1}{2\\delta_\\alpha} \\lambda_\\alpha^T(x_{\\alpha,s}) \\nabla \\phi_\\alpha^T(x_{\\alpha,s}) \\hat{w}_\\alpha, \\quad \\hat{d}_\\alpha(x_\\alpha) = \\frac{1}{2\\gamma_\\alpha^2} h_\\alpha^T(x_\\alpha) \\nabla \\phi_\\alpha^T(x_\\alpha) \\hat{w}_\\alpha$$\n将上述近似梯度与策略代入 Hamilton 函数式 8，定义闭环特征回归向量：\n$$\\psi_\\alpha = \\nabla \\phi_\\alpha(x_\\alpha) \\left(l_\\alpha(x_\\alpha) + C_\\alpha \\hat{u}_\\alpha(x_{\\alpha,s}) + h_\\alpha(x_\\alpha) \\hat{d}_\\alpha(x_\\alpha) + \\lambda_\\alpha(x_\\alpha) \\hat{v}_\\alpha(x_{\\alpha,s})\\right)$$\n又因理想 HJIE 满足 $H(\\nabla J_\\alpha^*(x_\\alpha), x_\\alpha, u_\\alpha^*(x_{\\alpha,s}), v_\\alpha^*(x_{\\alpha,s}), d_\\alpha^*(x_\\alpha)) = 0$，故 Hamilton 逼近误差式 35 化简为：\n$$e_{c\\alpha} = \\hat{H} - H = \\hat{w}_\\alpha^T \\psi_\\alpha + \\Psi_\\alpha(x_\\alpha) + x_\\alpha^T Q_\\alpha x_\\alpha + \\vartheta_\\alpha(\\hat{u}_\\alpha(x_{\\alpha,s})) + \\delta_\\alpha \\|\\hat{v}_\\alpha(x_{\\alpha,s})\\|^2 - \\gamma_\\alpha^2 \\|\\hat{d}_\\alpha(x_\\alpha)\\|^2$$\n\n**第三步：归一化梯度下降律式 36 与权重误差动力学式 37 的严格推导**\n定义平方目标函数 $E_{c\\alpha} = \\frac{1}{2} e_{c\\alpha}^T e_{c\\alpha}$。在梯度下降中将 $\\psi_\\alpha$ 视为当前步回归向量，求偏导得 $\\frac{\\partial E_{c\\alpha}}{\\partial \\hat{w}_\\alpha} = \\psi_\\alpha e_{c\\alpha}$，乘以归一化步长因子 $\\frac{\\rho_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2}$ 得式 36：\n$$\\dot{\\hat{w}}_\\alpha = -\\frac{\\rho_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} \\frac{\\partial E_{c\\alpha}}{\\partial \\hat{w}_\\alpha} = -\\frac{\\rho_\\alpha \\psi_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} e_{c\\alpha}$$\n进一步将近似策略对应的精确 Hamilton 关系写出：\n$$0 = H_{\\text{exact}} = (w_\\alpha^T \\nabla \\phi_\\alpha(x_\\alpha) + \\nabla \\varpi_\\alpha^T(x_\\alpha))(l_\\alpha + C_\\alpha \\hat{u}_\\alpha + h_\\alpha \\hat{d}_\\alpha + \\lambda_\\alpha \\hat{v}_\\alpha) + \\Psi_\\alpha + x_\\alpha^T Q_\\alpha x_\\alpha + \\vartheta_\\alpha(\\hat{u}_\\alpha) + \\delta_\\alpha \\|\\hat{v}_\\alpha\\|^2 - \\gamma_\\alpha^2 \\|\\hat{d}_\\alpha\\|^2$$\n记神经网络逼近残差引起的 Hamilton 扰动为：\n$$\\varpi_{H\\alpha} = -\\nabla \\varpi_\\alpha^T(x_\\alpha)\\left(l_\\alpha(x_\\alpha) + C_\\alpha \\hat{u}_\\alpha(x_{\\alpha,s}) + h_\\alpha(x_\\alpha) \\hat{d}_\\alpha(x_\\alpha) + \\lambda_\\alpha(x_\\alpha) \\hat{v}_\\alpha(x_{\\alpha,s})\\right)$$\n于是 $\\Psi_\\alpha + x_\\alpha^T Q_\\alpha x_\\alpha + \\vartheta_\\alpha(\\hat{u}_\\alpha) + \\delta_\\alpha \\|\\hat{v}_\\alpha\\|^2 - \\gamma_\\alpha^2 \\|\\hat{d}_\\alpha\\|^2 = -w_\\alpha^T \\psi_\\alpha + \\varpi_{H\\alpha}$。将其代入 $e_{c\\alpha}$ 得：\n$$e_{c\\alpha} = (\\hat{w}_\\alpha - w_\\alpha)^T \\psi_\\alpha + \\varpi_{H\\alpha} = -\\tilde{w}_\\alpha^T \\psi_\\alpha + \\varpi_{H\\alpha}$$\n由于理想权重 $w_\\alpha$ 为常向量，$\\dot{\\tilde{w}}_\\alpha = -\\dot{\\hat{w}}_\\alpha$，代入式 36 与上式立即推导出式 37：\n$$\\dot{\\tilde{w}}_\\alpha = \\frac{\\rho_\\alpha \\psi_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} (-\\tilde{w}_\\alpha^T \\psi_\\alpha + \\varpi_{H\\alpha}) = -\\rho_\\alpha \\frac{\\psi_\\alpha \\psi_\\alpha^T}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} \\tilde{w}_\\alpha + \\frac{\\rho_\\alpha \\psi_\\alpha}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2} \\varpi_{H\\alpha}$$",
+      "keyTakeaway": "从 $e_{c\\alpha} = -\\tilde{w}_\\alpha^T \\psi_\\alpha + \\varpi_{H\\alpha}$ 到式 37 的线性时变误差动力学转换，把评判器学习收敛性直接转化为半正定矩阵 $\\Phi_\\alpha = \\frac{\\psi_\\alpha \\psi_\\alpha^T}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2}$ 的负反馈耗散问题。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-C · DTAETS-Boosted HJIE & Remark 2",
+        "verbatimQuote": "Remark 2: From the perspective of mitigating the compu- tational and communication burden, the optimal ET control strategies u∗ α(xα,s) and v∗ α(xα,s) in (16) will update at each ET time instant. For the update rule of the worst interference, the ET disturbance policy is utilized in [34] to relieve the computational pressure. Under the more practical consideration, the worst interference strategy d∗ α(xα) can be determined at each sampled time instant similar to [38]. On this basis, the aforementioned DTAETS-boosted HJIE can be formulated for the αth auxiliary subsystem.",
+        "highlightAnchors": [
+          "From the perspective of mitigating the",
+          "will update at each ET time instant",
+          "can be determined at each sampled time instant"
+        ],
+        "highlightKeywords": [
+          "From the perspective of mitigating",
+          "update at each ET time instant",
+          "determined at each sampled time instant"
+        ],
+        "image": "evidence/P24/P24-Q10.webp",
+        "fullPageImage": "pages/P24/p04.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P24-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "在论文第 II-D 节 Theorem 1 与 Appendix A 的证明中，基于 DTAETS 在非触发间隔 $t \\in [t_s^\\alpha, t_{s+1}^\\alpha)$ 内判据式 13 不满足这一事实，可推导出测量误差平方范数 $\\|e_{\\alpha,s}\\|^2$ 关于当前状态平方范数 $\\|x_\\alpha\\|^2$ 的精确上界式 54，进而得到稳定性判据式 18。下列关于式 54 与式 18 的表达式完全正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\|e_{\\alpha,s}\\|^2 \\le \\frac{(2\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})\\lambda_{\\max}(\\Theta_\\alpha)}{\\lambda_{\\min}(\\Theta_\\alpha) - 2\\overline{\\eta}_{1,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha)}\\|x_\\alpha\\|^2$，对应 Theorem 1 判据为 $\\lambda_{\\min}(Q_\\alpha) - \\frac{\\mathcal{K}_{u_\\alpha^*}^2 (2\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})\\lambda_{\\max}(\\Theta_\\alpha)}{\\lambda_{\\min}(\\Theta_\\alpha) - 2\\overline{\\eta}_{1,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha)} > 0$。"
+        },
+        {
+          "key": "B",
+          "text": "$\\|e_{\\alpha,s}\\|^2 \\le \\frac{(\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})\\lambda_{\\min}(\\Theta_\\alpha)}{\\lambda_{\\max}(\\Theta_\\alpha) - \\overline{\\eta}_{1,\\alpha}\\lambda_{\\min}(\\Theta_\\alpha)}\\|x_\\alpha\\|^2$，对应 Theorem 1 判据为 $\\lambda_{\\max}(Q_\\alpha) - \\frac{\\mathcal{K}_{u_\\alpha^*}^2 (\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})\\lambda_{\\min}(\\Theta_\\alpha)}{\\lambda_{\\max}(\\Theta_\\alpha) - \\overline{\\eta}_{1,\\alpha}\\lambda_{\\min}(\\Theta_\\alpha)} > 0$。"
+        },
+        {
+          "key": "C",
+          "text": "$\\|e_{\\alpha,s}\\|^2 \\le \\frac{(2\\underline{\\eta}_{1,\\alpha} + \\underline{\\eta}_{2,\\alpha})\\lambda_{\\max}(\\Theta_\\alpha)}{\\lambda_{\\min}(\\Theta_\\alpha) - 2\\underline{\\eta}_{2,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha)}\\|x_\\alpha\\|^2$，其中起主导分母约束作用的是第二个阈值的下界 $\\underline{\\eta}_{2,\\alpha}$。"
+        },
+        {
+          "key": "D",
+          "text": "$\\|e_{\\alpha,s}\\|^2 \\le \\frac{(2\\overline{\\eta}_{1,\\alpha} + 2\\overline{\\eta}_{2,\\alpha})\\lambda_{\\max}(\\Theta_\\alpha)}{\\lambda_{\\min}(\\Theta_\\alpha)}\\left(\\|x_\\alpha\\|^2 + \\|e_{\\alpha,s}\\|^2\\right)$，因此在 Theorem 1 中无需对 $\\overline{\\eta}_{1,\\alpha}$ 施加任何上界条件。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "严格推导论文第 10 页 Appendix A 的式 53-54 及第 4 页 Theorem 1 式 18：\n1. 在事件触发间隔 $t \\in [t_s^\\alpha, t_{s+1}^\\alpha)$ 内，DTAETS 触发判据式 13 不成立，因此有：\n$$e_{\\alpha,s}^T \\Theta_\\alpha e_{\\alpha,s} \\le \\eta_{1,\\alpha}(t) x_{\\alpha,s}^T \\Theta_\\alpha x_{\\alpha,s} + \\eta_{2,\\alpha}(t) x_\\alpha^T \\Theta_\\alpha x_\\alpha$$\n2. 利用正定矩阵 $\\Theta_\\alpha$ 的瑞利商上下界 $\\lambda_{\\min}(\\Theta_\\alpha)\\|z\\|^2 \\le z^T \\Theta_\\alpha z \\le \\lambda_{\\max}(\\Theta_\\alpha)\\|z\\|^2$ 以及 $\\eta_{1,\\alpha}(t) \\le \\overline{\\eta}_{1,\\alpha}$、$\\eta_{2,\\alpha}(t) \\le \\overline{\\eta}_{2,\\alpha}$，放缩为：\n$$\\lambda_{\\min}(\\Theta_\\alpha)\\|e_{\\alpha,s}\\|^2 \\le \\lambda_{\\max}(\\Theta_\\alpha)\\left(\\overline{\\eta}_{1,\\alpha}\\|x_{\\alpha,s}\\|^2 + \\overline{\\eta}_{2,\\alpha}\\|x_\\alpha\\|^2\\right)$$\n3. 代入恒等式 $x_{\\alpha,s} = e_{\\alpha,s} + x_\\alpha$ 并应用不等式 $\\|e_{\\alpha,s} + x_\\alpha\\|^2 \\le 2\\|e_{\\alpha,s}\\|^2 + 2\\|x_\\alpha\\|^2$，得到式 53：\n$$\\lambda_{\\min}(\\Theta_\\alpha)\\|e_{\\alpha,s}\\|^2 \\le \\lambda_{\\max}(\\Theta_\\alpha)\\left(2\\overline{\\eta}_{1,\\alpha}\\|e_{\\alpha,s}\\|^2 + (2\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})\\|x_\\alpha\\|^2\\right)$$\n4. 移项整理后，正因为式 14 规定了上界条件 $\\overline{\\eta}_{1,\\alpha} < \\frac{\\lambda_{\\min}(\\Theta_\\alpha)}{2\\lambda_{\\max}(\\Theta_\\alpha)}$，左侧系数 $\\lambda_{\\min}(\\Theta_\\alpha) - 2\\overline{\\eta}_{1,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha)$ 严格为正，两边相除即得式 54：\n$$\\|e_{\\alpha,s}\\|^2 \\le \\frac{(2\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})\\lambda_{\\max}(\\Theta_\\alpha)}{\\lambda_{\\min}(\\Theta_\\alpha) - 2\\overline{\\eta}_{1,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha)}\\|x_\\alpha\\|^2$$\n5. 注意系数的差异：上次触发状态 $x_{\\alpha,s}$ 经三角放缩产生因子 2 带来 $2\\overline{\\eta}_{1,\\alpha}$，而当前状态 $x_\\alpha$ 直接出现不乘 2 带来 $\\overline{\\eta}_{2,\\alpha}$，因此分子是 $2\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha}$，分母只含 $2\\overline{\\eta}_{1,\\alpha}$。将其代入式 52 中的 $\\mathcal{K}_{u_\\alpha^*}^2\\|e_{\\alpha,s}\\|^2 - \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2$ 即得 Theorem 1 判据式 18。选项 B 颠倒了最大最小特征值，选项 C 误用下界且把分母错写为 $\\underline{\\eta}_{2,\\alpha}$，选项 D 未解耦右侧 $\\|e_{\\alpha,s}\\|^2$ 且漏掉 $\\overline{\\eta}_{1,\\alpha}$ 上界约束，唯有选项 A 准确无误。",
+      "keyTakeaway": "因为 $x_{\\alpha,s} = e_{\\alpha,s} + x_\\alpha$ 展开后只有 $\\overline{\\eta}_{1,\\alpha}$ 项产生 $2\\overline{\\eta}_{1,\\alpha}\\|e_{\\alpha,s}\\|^2$，故分母仅含 $\\lambda_{\\min}(\\Theta_\\alpha) - 2\\overline{\\eta}_{1,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha)$，分子为 $(2\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})\\lambda_{\\max}(\\Theta_\\alpha)$。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section II-D · Assumption 3 & Theorem 1",
+        "verbatimQuote": "In addition, there exist two positive Lipschitz constants Ku∗α and Kv∗α such that ||u∗ α(xα) −u∗ α(xα,s)|| ≤Ku∗α||eα,s|| and ||v∗ α(xα) − v∗ α(xα,s)|| ≤Kv∗α||eα,s|| hold. Theorem 1: Take account of N constrained-input auxiliary subsystems (5), the associated performance function (6) and the triggered condition of DTAETS (13). Under Assumptions 1–3, the decentralized ET control strategy composed of u∗ α(xα,s) (α = 1, 2, . . . , N) in (16) can actuate the NISs (1) with un- matched disturbance to be UUB if there exist N scalars ς∗ α > 0 such that ςα ≥ς∗ α and the following inequality hold:",
+        "highlightAnchors": [
+          "there exist two positive Lipschitz constants",
+          "Take account of N constrained-input auxiliary",
+          "can actuate the NISs"
+        ],
+        "highlightKeywords": [
+          "two positive Lipschitz constants",
+          "decentralized ET control strategy",
+          "the following inequality hold:"
+        ],
+        "image": "evidence/P24/P24-Q11.webp",
+        "fullPageImage": "pages/P24/p04.webp",
+        "highlightLines": 13
+      }
+    },
+    {
+      "id": "P24-Q12",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "给出论文 Theorem 1 在 Appendix A 中的完整数学证明：假设 Assumptions 1-3 成立，构造全系统 Lyapunov 函数 $L(x) = \\sum_{\\alpha=1}^N J_\\alpha^*(x_\\alpha)$，沿真实闭环不匹配互联系统式 1 求时间导数，逐步完成式 42-56 的全部等式替换、Young 不等式放缩、配凑分块矩阵 $\\mathcal{P}$ 以及 DTAETS 误差代换，证明当 $\\varsigma_\\alpha \\ge \\varsigma_\\alpha^*$ 且满足式 18 时系统状态一致最终有界，并写出精确的最终界集合 $\\mathfrak{J}_\\alpha$。",
+      "answer": "选取全系统 Lyapunov 函数 $L(x) = \\sum_{\\alpha=1}^N J_\\alpha^*(x_\\alpha)$，经由等式 44-46 替换、Assumption 1-3 放缩、配凑 $-\\delta_\\alpha^2\\|v_\\alpha^*(x_\\alpha)\\|^2$ 构造增广向量 $\\varpi$ 与分块矩阵 $\\mathcal{P} = \\begin{bmatrix} \\tilde{\\varsigma} & \\tilde{C}^T \\\\ \\tilde{C} & I_{N\\times N} \\end{bmatrix}$ 并代入 DTAETS 误差界式 54，得到：\n$$\\dot{L}(x) \\le \\sum_{\\alpha=1}^N \\left\\{\\Lambda_{1,\\alpha} - \\Lambda_{2,\\alpha}\\|x_\\alpha\\|^2\\right\\} - \\varpi^T \\mathcal{P} \\varpi$$\n当选取足够大的 $\\varsigma_\\alpha \\ge \\varsigma_\\alpha^*$ 保证 $\\mathcal{P} > 0$ 且式 18 即 $\\Lambda_{2,\\alpha} > 0$ 成立时，只要 $x_\\alpha$ 位于集合\n$$\\mathfrak{J}_\\alpha = \\left\\{x_\\alpha : \\|x_\\alpha\\| \\le \\sqrt{\\frac{\\Lambda_{1,\\alpha}}{\\Lambda_{2,\\alpha}}}\\right\\}$$\n之外即有 $\\dot{L}(x) < 0$，由 Lyapunov 扩展定理知原受约束不匹配互联系统式 1 全局状态一致最终有界。",
+      "explanation": "完整还原论文第 9-10 页 Appendix A 对 Theorem 1 的逐步数学证明：\n\n**第一步：构造全局 Lyapunov 函数并沿真实系统式 1 求导**\n选取全部 $N$ 个辅助子系统最优值函数之和作为原互联系统的候选 Lyapunov 函数式 42：\n$$L(x) = \\sum_{\\alpha=1}^N J_\\alpha^*(x_\\alpha)$$\n注意此处的被控对象是真实互联系统式 1，施加事件触发最优控制 $u_\\alpha^*(x_{\\alpha,s})$ 与最坏干扰 $d_\\alpha^*(x_\\alpha)$，其轨迹为 $\\dot{x}_\\alpha = l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha^*(x_{\\alpha,s}) + h_\\alpha(x_\\alpha) d_\\alpha^*(x_\\alpha) + \\lambda_\\alpha(x_\\alpha)\\varphi_\\alpha(x)$。沿该轨迹对 $L(x)$ 求导并加减连续控制项 $C_\\alpha u_\\alpha^*(x_\\alpha)$，得到式 43：\n$$\\dot{L}(x) = \\sum_{\\alpha=1}^N \\left\\{(\\nabla J_\\alpha^*(x_\\alpha))^T \\left(l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha^*(x_\\alpha) + h_\\alpha(x_\\alpha) d_\\alpha^*(x_\\alpha) + \\lambda_\\alpha(x_\\alpha)\\varphi_\\alpha(x)\\right) + (\\nabla J_\\alpha^*(x_\\alpha))^T C_\\alpha \\left(u_\\alpha^*(x_{\\alpha,s}) - u_\\alpha^*(x_\\alpha)\\right)\\right\\}$$\n\n**第二步：利用最优性条件式 10 与连续 HJIE 式 11 消去未知漂移动态 $l_\\alpha(x_\\alpha)$**\n由式 10 反解出梯度耦合项式 44-45：\n$$(\\nabla J_\\alpha^*(x_\\alpha))^T C_\\alpha = -2\\zeta_\\alpha \\Pi^{-T}(u_\\alpha^*(x_\\alpha)/\\zeta_\\alpha), \\qquad (\\nabla J_\\alpha^*(x_\\alpha))^T \\lambda_\\alpha(x_\\alpha) = -2\\delta_\\alpha (v_\\alpha^*(x_\\alpha))^T$$\n将式 45 代入连续 HJIE 式 11，注意 $(\\nabla J_\\alpha^*(x_\\alpha))^T \\lambda_\\alpha(x_\\alpha) v_\\alpha^*(x_\\alpha) = -2\\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\|^2$，与式 11 中 $+\\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\|^2$ 合并为 $-\\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\|^2$，移项即得关键恒等式 46：\n$$(\\nabla J_\\alpha^*(x_\\alpha))^T \\left(l_\\alpha(x_\\alpha) + C_\\alpha u_\\alpha^*(x_\\alpha) + h_\\alpha(x_\\alpha) d_\\alpha^*(x_\\alpha)\\right) = -\\Psi_\\alpha(x_\\alpha) - x_\\alpha^T Q_\\alpha x_\\alpha - \\vartheta_\\alpha(u_\\alpha^*(x_\\alpha)) + \\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\|^2 + \\gamma_\\alpha^2 \\|d_\\alpha^*(x_\\alpha)\\|^2$$\n将式 44-46 代入式 43，整理得到式 47：\n$$\\dot{L}(x) = \\sum_{\\alpha=1}^N \\left\\{-\\Psi_\\alpha(x_\\alpha) - x_\\alpha^T Q_\\alpha x_\\alpha - 2\\delta_\\alpha (v_\\alpha^*(x_\\alpha))^T \\varphi_\\alpha(x) - \\vartheta_\\alpha(u_\\alpha^*(x_\\alpha)) + \\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\|^2 + \\gamma_\\alpha^2 \\|d_\\alpha^*(x_\\alpha)\\|^2 + 2\\zeta_\\alpha \\Pi^{-T}(u_\\alpha^*(x_\\alpha)/\\zeta_\\alpha)(u_\\alpha^*(x_\\alpha) - u_\\alpha^*(x_{\\alpha,s}))\\right\\}$$\n\n**第三步：逐项放缩互联项、触发误差项与控制/干扰范数项式 48-52**\n1. 互联耦合项：利用 Cauchy-Schwarz 不等式与 Assumption 1 式 3 得式 48：\n$$-2\\delta_\\alpha (v_\\alpha^*(x_\\alpha))^T \\varphi_\\alpha(x) \\le 2\\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\| \\|\\varphi_\\alpha(x)\\| \\le 2\\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\| \\sum_{r=1}^N c_{\\alpha r} F_r(x_r)$$\n2. 事件触发控制误差项：应用 Young 不等式 $2\\tilde{\\alpha}^T \\tilde{\\beta} \\le \\|\\tilde{\\alpha}\\|^2 + \\|\\tilde{\\beta}\\|^2$、式 44、Assumption 2 与 Assumption 3 得式 49：\n$$2\\zeta_\\alpha \\Pi^{-T}(u_\\alpha^*(x_\\alpha)/\\zeta_\\alpha)(u_\\alpha^*(x_\\alpha) - u_\\alpha^*(x_{\\alpha,s})) \\le \\|\\zeta_\\alpha \\Pi^{-1}(u_\\alpha^*(x_\\alpha)/\\zeta_\\alpha)\\|^2 + \\|u_\\alpha^*(x_\\alpha) - u_\\alpha^*(x_{\\alpha,s})\\|^2 \\le \\frac{1}{4} D_{C_\\alpha}^2 \\nabla J_{\\alpha M}^2 + \\mathcal{K}_{u_\\alpha^*}^2 \\|e_{\\alpha,s}\\|^2$$\n3. 辅助控制与最坏干扰范数界：由式 10 及 Assumptions 2-3 直接得式 50-51：\n$$\\|v_\\alpha^*(x_\\alpha)\\|^2 \\le \\frac{1}{4\\delta_\\alpha^2} D_{\\lambda_\\alpha}^2 \\nabla J_{\\alpha M}^2, \\qquad \\|d_\\alpha^*(x_\\alpha)\\|^2 \\le \\frac{1}{4\\gamma_\\alpha^4} D_{h_\\alpha}^2 \\nabla J_{\\alpha M}^2$$\n4. 关键配凑技巧：将式 47 中的 $+\\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\|^2$ 拆分为 $-\\delta_\\alpha^2 \\|v_\\alpha^*(x_\\alpha)\\|^2 + \\delta_\\alpha(1 + \\delta_\\alpha)\\|v_\\alpha^*(x_\\alpha)\\|^2$，对后一项代入式 50 得 $\\frac{1+\\delta_\\alpha}{4\\delta_\\alpha} D_{\\lambda_\\alpha}^2 \\nabla J_{\\alpha M}^2$；对 $+\\gamma_\\alpha^2 \\|d_\\alpha^*(x_\\alpha)\\|^2$ 代入式 51 得 $\\frac{D_{h_\\alpha}^2}{4\\gamma_\\alpha^2} \\nabla J_{\\alpha M}^2$；利用非负性舍去 $-\\vartheta_\\alpha(u_\\alpha^*) \\le 0$ 并由 $-x_\\alpha^T Q_\\alpha x_\\alpha \\le -\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2$，汇总得到式 52：\n$$\\dot{L}(x) \\le -\\sum_{\\alpha=1}^N \\left\\{\\Psi_\\alpha(x_\\alpha) + \\delta_\\alpha^2 \\|v_\\alpha^*(x_\\alpha)\\|^2 - 2\\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\| \\sum_{r=1}^N c_{\\alpha r} F_r(x_r)\\right\\} + \\sum_{\\alpha=1}^N \\left\\{\\mathcal{K}_{u_\\alpha^*}^2 \\|e_{\\alpha,s}\\|^2 - \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\left(\\frac{1}{4} D_{C_\\alpha}^2 + \\frac{1+\\delta_\\alpha}{4\\delta_\\alpha} D_{\\lambda_\\alpha}^2 + \\frac{D_{h_\\alpha}^2}{4\\gamma_\\alpha^2}\\right)\\nabla J_{\\alpha M}^2\\right\\}$$\n\n**第四步：构造增广二次型 $-\\varpi^T \\mathcal{P} \\varpi$ 并代入 DTAETS 误差上界式 54**\n定义增广向量 $\\varpi = [-F_1(x_1), \\dots, -F_N(x_N), \\delta_1\\|v_1^*(x_1)\\|, \\dots, \\delta_N\\|v_N^*(x_N)\\|]^T \\in \\mathbb{R}^{2N}$、对角矩阵 $\\tilde{\\varsigma} = \\operatorname{diag}\\{\\varsigma_1, \\dots, \\varsigma_N\\}$、耦合界矩阵 $\\tilde{C} = [c_{\\alpha r}]_{N\\times N}$ 以及对称分块矩阵：\n$$\\mathcal{P} = \\begin{bmatrix} \\tilde{\\varsigma} & \\tilde{C}^T \\\\ \\tilde{C} & I_{N\\times N} \\end{bmatrix}$$\n直接展开验证可得 $\\varpi^T \\mathcal{P} \\varpi = \\sum_{\\alpha=1}^N \\left\\{\\varsigma_\\alpha F_\\alpha^2(x_\\alpha) + \\delta_\\alpha^2 \\|v_\\alpha^*(x_\\alpha)\\|^2 - 2\\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\| \\sum_{r=1}^N c_{\\alpha r} F_r(x_r)\\right\\}$，恰好与式 52 第一大括号完全一致。\n同时在触发间隔 $t \\in [t_s^\\alpha, t_{s+1}^\\alpha)$ 内由 DTAETS 未触发推得式 53-54：$\\|e_{\\alpha,s}\\|^2 \\le \\frac{(2\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})\\lambda_{\\max}(\\Theta_\\alpha)}{\\lambda_{\\min}(\\Theta_\\alpha) - 2\\overline{\\eta}_{1,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha)}\\|x_\\alpha\\|^2$。代入式 52 得到式 55：\n$$\\dot{L}(x) \\le \\sum_{\\alpha=1}^N \\left\\{\\Lambda_{1,\\alpha} - \\Lambda_{2,\\alpha}\\|x_\\alpha\\|^2\\right\\} - \\varpi^T \\mathcal{P} \\varpi$$\n其中常数项与耗散系数分别为：\n$$\\Lambda_{1,\\alpha} = \\frac{1}{4}\\nabla J_{\\alpha M}^2 \\left(D_{C_\\alpha}^2 + \\frac{1+\\delta_\\alpha}{\\delta_\\alpha} D_{\\lambda_\\alpha}^2 + \\frac{D_{h_\\alpha}^2}{\\gamma_\\alpha^2}\\right), \\qquad \\Lambda_{2,\\alpha} = \\lambda_{\\min}(Q_\\alpha) - \\frac{\\mathcal{K}_{u_\\alpha^*}^2 (2\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})\\lambda_{\\max}(\\Theta_\\alpha)}{\\lambda_{\\min}(\\Theta_\\alpha) - 2\\overline{\\eta}_{1,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha)}$$\n\n**第五步：Schur 补正定性与 UUB 最终界结论**\n由 Schur 补引理，$\\mathcal{P} > 0$ 当且仅当 $\\tilde{\\varsigma} - \\tilde{C}^T \\tilde{C} > 0$，因此总存在 $N$ 个正标量 $\\varsigma_\\alpha^* > 0$，使得当所有 $\\varsigma_\\alpha \\ge \\varsigma_\\alpha^*$ 时 $\\mathcal{P} > 0$ 从而 $-\\varpi^T \\mathcal{P} \\varpi < 0$，此时式 55 简化为式 56：\n$$\\dot{L}(x) \\le \\sum_{\\alpha=1}^N \\left\\{\\Lambda_{1,\\alpha} - \\Lambda_{2,\\alpha}\\|x_\\alpha\\|^2\\right\\}$$\n当判据式 18 即 $\\Lambda_{2,\\alpha} > 0$ 成立时，只要 $x_\\alpha$ 位于紧集\n$$\\mathfrak{J}_\\alpha = \\left\\{x_\\alpha : \\|x_\\alpha\\| \\le \\sqrt{\\frac{\\Lambda_{1,\\alpha}}{\\Lambda_{2,\\alpha}}}\\right\\}$$\n外部，即满足 $\\dot{L}(x) < 0$。依据 Lyapunov 扩展定理 [45]，受约束且存在不匹配互联与外扰的整个 NISs 式 1 一致最终有界，证毕。",
+      "keyTakeaway": "Theorem 1 证明的核心在于将 $+\\delta_\\alpha\\|v_\\alpha^*\\|^2$ 拆凑出 $-\\delta_\\alpha^2\\|v_\\alpha^*\\|^2$ 与互联代价 $\\varsigma_\\alpha F_\\alpha^2(x_\\alpha)$ 组成正定分块矩阵 $\\mathcal{P}$，从而用局部辅助子系统的最优值函数之和直接镇定全局耦合互联系统。",
+      "evidence": {
+        "page": 10,
+        "locator": "P10 · Appendix A · Proof of Theorem 1",
+        "verbatimQuote": "−ϖT Pϖ < 0 holds and condition (55) is expressed as follows: ˙L(x) ≤ N \u0002 α=1 ! Λ1,α −Λ2,α||xα||2\u001b . (56) It is concluded that when inequality (18) satisﬁes, ˙L(x) < 0 if xα is out of the set ℑα described by ℑα = xα : ||xα|| ≤ ( Λ1,α Λ2,α ) . Thus, the UUB stability of the constrained NISs (1) can be guaranteed in light of Lyapunov theorem extension [45], which completes the proof.",
+        "highlightAnchors": [
+          "It is concluded that when inequality",
+          "the UUB stability of the constrained NISs",
+          "which completes the proof"
+        ],
+        "highlightKeywords": [
+          "It is concluded that when inequality (18)",
+          "UUB stability of the constrained NISs (1)",
+          "Lyapunov theorem extension [45]"
+        ],
+        "image": "evidence/P24/P24-Q12.webp",
+        "fullPageImage": "pages/P24/p10.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P24-Q13",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 III-C 节 Assumption 4、Theorem 2 及其在 Appendix B 中的 GFHMs 辨识器收敛性证明，下列判断完全正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "Assumption 4 要求逼近误差满足 $\\|\\varepsilon_\\alpha\\| \\le \\varepsilon_{\\alpha M}$、平移偏置误差满足 $\\tilde{D}_\\alpha^T \\tilde{D}_\\alpha \\le \\theta_\\alpha \\tilde{X}_\\alpha^T \\tilde{X}_\\alpha$、理想权重满足 $(W_\\alpha^*)^T W_\\alpha^* \\le P_\\alpha$；自适应律式 27 中仅 $\\dot{\\hat{D}}_{\\alpha j} = -\\varrho_{\\alpha j}^4 (e_{G,\\alpha} \\otimes I_k)$ 带负号以抵消 $\\dot{L}_{\\alpha 1}$ 中的 $-\\sum_{j=1}^{n_\\alpha}(e_{G,\\alpha} \\otimes I_k)^T \\tilde{D}_{\\alpha j}$；最终当 $\\|e_{G,\\alpha}\\| > \\sqrt{\\Delta_{2,\\alpha}/\\lambda_{\\min}(-\\Delta_{1,\\alpha})}$ 时 $\\dot{L}_\\alpha < 0$。"
+        },
+        {
+          "key": "B",
+          "text": "为了使 $\\dot{L}_{\\alpha 1}$ 与 $\\dot{L}_{\\alpha 2}$ 中的全部参数误差交叉项相消，自适应律式 27 中四类参数更新律 $\\dot{\\hat{B}}_\\alpha, \\dot{\\hat{W}}_{\\alpha j}, \\dot{\\hat{C}}_\\alpha, \\dot{\\hat{D}}_{\\alpha j}$ 均必须统一取正号。"
+        },
+        {
+          "key": "C",
+          "text": "矩阵 $\\Delta_{1,\\alpha} = \\frac{P_\\alpha}{2} + \\frac{k n_\\alpha(1+\\theta_\\alpha)+3}{2} I_{n_\\alpha \\times n_\\alpha} + G_\\alpha$ 必须设计为正定矩阵，且状态估计误差 $e_{G,\\alpha}$ 能够保证全局指数收敛至精确原点而不存在常残差项 $\\Delta_{2,\\alpha}$。"
+        },
+        {
+          "key": "D",
+          "text": "辨识器收敛证明无需依赖 Assumptions 1-3，也不涉及最坏干扰上界式 51 与辅助控制上界式 50。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对论文第 5-6 页第 III-C 节与第 10-11 页 Appendix B：\n1. **Assumption 4 的三条约束**：存在正常数 $\\varepsilon_{\\alpha M} > 0, \\theta_\\alpha > 0$ 与正定矩阵 $P_\\alpha$，满足 $\\|\\varepsilon_\\alpha\\| \\le \\varepsilon_{\\alpha M}$、$\\tilde{D}_\\alpha^T \\tilde{D}_\\alpha \\le \\theta_\\alpha \\tilde{X}_\\alpha^T \\tilde{X}_\\alpha$ 以及 $(W_\\alpha^*)^T W_\\alpha^* \\le P_\\alpha$；\n2. **$\\dot{\\hat{D}}_{\\alpha j}$ 负号来源**：在式 59 中利用 $\\tanh$ 的 1-Lipschitz 性质得到 $\\frac{1}{2}(\\tilde{X}_\\alpha - \\tilde{D}_\\alpha)^T(\\tilde{X}_\\alpha - \\tilde{D}_\\alpha) = \\frac{1}{2}\\tilde{X}_\\alpha^T \\tilde{X}_\\alpha + \\frac{1}{2}\\tilde{D}_\\alpha^T \\tilde{D}_\\alpha - \\tilde{X}_\\alpha^T \\tilde{D}_\\alpha$，其中的交叉项带负号即 $-\\sum_{j=1}^{n_\\alpha}(e_{G,\\alpha} \\otimes I_k)^T \\tilde{D}_{\\alpha j}$。而在 $L_{\\alpha 2}$ 求导时 $\\dot{\\tilde{D}}_{\\alpha j} = -\\dot{\\hat{D}}_{\\alpha j}$，要使 $\\dot{L}_{\\alpha 2}$ 产生正号项 $+\\sum_{j=1}^{n_\\alpha}(e_{G,\\alpha} \\otimes I_k)^T \\tilde{D}_{\\alpha j}$ 与之精确抵消，必须令 $\\dot{\\hat{D}}_{\\alpha j} = -\\varrho_{\\alpha j}^4(e_{G,\\alpha} \\otimes I_k)$ 带负号，其余三项 $\\dot{\\hat{B}}_\\alpha, \\dot{\\hat{W}}_{\\alpha j}, \\dot{\\hat{C}}_\\alpha$ 带正号。因此选项 B 错误；\n3. **负定矩阵 $\\Delta_{1,\\alpha}$ 与常残差 $\\Delta_{2,\\alpha}$**：式 65 为 $\\dot{L}_\\alpha \\le e_{G,\\alpha}^T \\Delta_{1,\\alpha} e_{G,\\alpha} + \\Delta_{2,\\alpha}$，必须选取合适的负定设计矩阵 $G_\\alpha$ 使 $\\Delta_{1,\\alpha} < 0$；且由于存在逼近误差上界 $\\varepsilon_{\\alpha M}$ 以及式 61-62 中利用式 50-51 得到的常数项 $\\frac{D_{h_\\alpha}^4 \\nabla J_{\\alpha M}^2}{2\\gamma_\\alpha^4}$ 与 $\\frac{D_{\\lambda_\\alpha}^4 \\nabla J_{\\alpha M}^2}{2\\delta_\\alpha^2}$，残差 $\\Delta_{2,\\alpha} > 0$，故 $e_{G,\\alpha}$ 收敛到半径为 $\\sqrt{\\Delta_{2,\\alpha}/\\lambda_{\\min}(-\\Delta_{1,\\alpha})}$ 的可调原点邻域，并非精确指数收敛到 0。由此选项 C 与选项 D 均错误，选项 A 准确。",
+      "keyTakeaway": "GFHMs 辨识器自适应律中 $\\dot{\\hat{D}}_{\\alpha j}$ 的负号源于 $-\\tilde{X}_\\alpha^T \\tilde{D}_\\alpha$ 交叉项的符号翻转，而收敛半径 $\\sqrt{\\Delta_{2,\\alpha}/\\lambda_{\\min}(-\\Delta_{1,\\alpha})}$ 可通过调节负定矩阵 $G_\\alpha$ 压缩。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Appendix B · Proof of Theorem 2",
+        "verbatimQuote": "By adopting the weight tuning rules (27), the derivative of Lα2 is presented as follows: ˙Lα2 = nα \u0002 j=1 (eG,α ⊗Ik)T ˜Dαj −eT G,α ˜Bα −eT G,α ˜Cαuα − nα \u0002 j=1 eG,αj ˜ WT αj tanh( ˆXmα −ˆDαj). (64) Furthermore, the following condition can be acquired: ˙Lα ≤eT G,αΔ1,αeG,α + Δ2,α. (65) It is apparently concluded that Δ1,α < 0 can be guaran- teed by selecting appropriate Gα. Thus, ˙Lα < 0 holds when ||eG,α|| > * Δ2,α/λmin(−Δ1,α). In view of Lyapunov ex- tension theorem, the boundedness of ˜Bα, ˜ Wα, ˜Cα, and ˜Dα is ensured.",
+        "highlightAnchors": [
+          "By adopting the weight tuning rules",
+          "It is apparently concluded that",
+          "In view of Lyapunov"
+        ],
+        "highlightKeywords": [
+          "weight tuning rules (27)",
+          "apparently concluded that",
+          "Lyapunov ex- tension theorem"
+        ],
+        "image": "evidence/P24/P24-Q13.webp",
+        "fullPageImage": "pages/P24/p11.webp",
+        "highlightLines": 26
+      }
+    },
+    {
+      "id": "P24-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "给出论文 Theorem 2 在 Appendix B 中的完整数学证明：构造候选 Lyapunov 函数 $L_\\alpha = L_{\\alpha 1} + L_{\\alpha 2}$ 式 57，详细推导：\n1. 证明增广误差范数恒等式 $\\frac{1}{2 k n_\\alpha} \\tilde{X}_\\alpha^T \\tilde{X}_\\alpha = \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha}$；\n2. 沿状态估计误差动力学式 26 计算 $\\dot{L}_{\\alpha 1}$，结合 $\\tanh$ 函数性质、Young 不等式、Assumptions 1-4 及式 50-51 严格推导出式 58-63 以及矩阵 $\\Delta_{1,\\alpha}$ 与常数 $\\Delta_{2,\\alpha}$ 的精确表达式；\n3. 代入自适应更新律式 27 计算 $\\dot{L}_{\\alpha 2}$ 式 64，展示四类参数误差交叉项的精确抵消过程，并由此完成状态估计误差 $e_{G,\\alpha}$ 收敛性与权重估计误差 $\\tilde{B}_\\alpha, \\tilde{W}_\\alpha, \\tilde{C}_\\alpha, \\tilde{D}_\\alpha$ 有界性的最终证明。",
+      "answer": "1. 由 $\\tilde{X}_{m\\alpha} = e_{G,\\alpha} \\otimes I_k$ 知 $\\tilde{X}_{m\\alpha}^T \\tilde{X}_{m\\alpha} = k e_{G,\\alpha}^T e_{G,\\alpha}$，再堆叠 $n_\\alpha$ 份得 $\\tilde{X}_\\alpha^T \\tilde{X}_\\alpha = k n_\\alpha e_{G,\\alpha}^T e_{G,\\alpha}$，从而 $L_{\\alpha 1} = \\frac{1}{2 k n_\\alpha}\\tilde{X}_\\alpha^T \\tilde{X}_\\alpha = \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha}$；\n2. 对 $\\dot{L}_{\\alpha 1}$ 放缩并与自适应律式 27 导出的 $\\dot{L}_{\\alpha 2}$ 相加，全部四类参数误差项精确抵消，得到式 65：\n$$\\dot{L}_\\alpha \\le e_{G,\\alpha}^T \\Delta_{1,\\alpha} e_{G,\\alpha} + \\Delta_{2,\\alpha}$$\n其中 $\\Delta_{1,\\alpha} = \\frac{P_\\alpha}{2} + \\frac{k n_\\alpha(1+\\theta_\\alpha) + 3}{2} I_{n_\\alpha \\times n_\\alpha} + G_\\alpha$，$\\Delta_{2,\\alpha} = \\frac{1}{2}\\varepsilon_{\\alpha M}^2 + \\frac{1}{2\\gamma_\\alpha^4} D_{h_\\alpha}^4 \\nabla J_{\\alpha M}^2 + \\frac{1}{2\\delta_\\alpha^2} D_{\\lambda_\\alpha}^4 \\nabla J_{\\alpha M}^2$；\n3. 选取设计矩阵 $G_\\alpha$ 使 $\\Delta_{1,\\alpha} < 0$，则当 $\\|e_{G,\\alpha}\\| > \\sqrt{\\Delta_{2,\\alpha}/\\lambda_{\\min}(-\\Delta_{1,\\alpha})}$ 时 $\\dot{L}_\\alpha < 0$，由 Lyapunov 扩展定理证明 $e_{G,\\alpha}$ 收敛至可调原点邻域且 $\\tilde{B}_\\alpha, \\tilde{W}_\\alpha, \\tilde{C}_\\alpha, \\tilde{D}_\\alpha$ 均一致有界。",
+      "explanation": "完整呈现论文第 10-11 页 Appendix B 对 Theorem 2 的全部数学推导过程：\n\n**第一步：构造候选 Lyapunov 函数式 57 并验证增广恒等式**\n构造正定 Lyapunov 函数 $L_\\alpha = L_{\\alpha 1} + L_{\\alpha 2}$，其中：\n$$L_{\\alpha 1} = \\frac{1}{2 k n_\\alpha} \\tilde{X}_\\alpha^T \\tilde{X}_\\alpha = \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha}$$\n$$L_{\\alpha 2} = \\frac{1}{2}\\operatorname{tr}\\left(\\tilde{B}_\\alpha (\\varrho_\\alpha^1)^{-1} \\tilde{B}_\\alpha^T\\right) + \\frac{1}{2}\\sum_{j=1}^{n_\\alpha}\\operatorname{tr}\\left(\\tilde{W}_{\\alpha j} (\\varrho_{\\alpha j}^2)^{-1} \\tilde{W}_{\\alpha j}^T\\right) + \\frac{1}{2}\\operatorname{tr}\\left(\\tilde{C}_\\alpha (\\varrho_\\alpha^3)^{-1} \\tilde{C}_\\alpha^T\\right) + \\frac{1}{2}\\sum_{j=1}^{n_\\alpha}\\operatorname{tr}\\left(\\tilde{D}_{\\alpha j} (\\varrho_{\\alpha j}^4)^{-1} \\tilde{D}_{\\alpha j}^T\\right)$$\n验证 $L_{\\alpha 1}$ 的恒等关系：由定义 $\\tilde{X}_{m\\alpha} = X_{m\\alpha} - \\hat{X}_{m\\alpha} = e_{G,\\alpha} \\otimes I_k \\in \\mathbb{R}^{k n_\\alpha}$，依据 Kronecker 积混合乘积性质有：\n$$\\tilde{X}_{m\\alpha}^T \\tilde{X}_{m\\alpha} = (e_{G,\\alpha}^T \\otimes I_k^T)(e_{G,\\alpha} \\otimes I_k) = (e_{G,\\alpha}^T e_{G,\\alpha})(I_k^T I_k) = k e_{G,\\alpha}^T e_{G,\\alpha}$$\n而 $\\tilde{X}_\\alpha$ 由 $n_\\alpha$ 个相同的 $\\tilde{X}_{m\\alpha}$ 纵向拼接而成，故 $\\tilde{X}_\\alpha^T \\tilde{X}_\\alpha = n_\\alpha \\tilde{X}_{m\\alpha}^T \\tilde{X}_{m\\alpha} = k n_\\alpha e_{G,\\alpha}^T e_{G,\\alpha}$，两边除以 $2 k n_\\alpha$ 即证 $L_{\\alpha 1} = \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha}$。\n\n**第二步：沿误差方程 26 求 $\\dot{L}_{\\alpha 1}$ 并逐项放缩式 58-63**\n沿式 26 对 $L_{\\alpha 1} = \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha}$ 求导得式 58：\n$$\\dot{L}_{\\alpha 1} = e_{G,\\alpha}^T \\tilde{B}_\\alpha + e_{G,\\alpha}^T \\tilde{C}_\\alpha u_\\alpha + e_{G,\\alpha}^T G_\\alpha e_{G,\\alpha} + e_{G,\\alpha}^T (W_\\alpha^*)^T [\\tanh(X_\\alpha - D_\\alpha^*) - \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha)] + e_{G,\\alpha}^T \\tilde{W}_\\alpha^T \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha) + e_{G,\\alpha}^T \\varepsilon_\\alpha + e_{G,\\alpha}^T \\bar{h}_\\alpha(x_\\alpha, \\hat{x}_\\alpha) d_\\alpha + e_{G,\\alpha}^T \\bar{\\lambda}_\\alpha(x_\\alpha, \\hat{x}_\\alpha) v_\\alpha$$\n对四个不确定非线性残项逐一放缩：\n1. **$\\tanh$ 差项式 59**：由 Young 不等式 $2\\tilde{\\alpha}^T \\tilde{\\beta} \\le \\tilde{\\alpha}^T \\tilde{\\alpha} + \\tilde{\\beta}^T \\tilde{\\beta}$、Assumption 4 中 $(W_\\alpha^*)^T W_\\alpha^* \\le P_\\alpha$，以及标量函数 $\\tanh(\\cdot)$ 导数满足 $0 < \\operatorname{sech}^2(\\cdot) \\le 1$ 从而全局 1-Lipschitz 即 $|\\tanh(a) - \\tanh(b)| \\le |a - b|$，可得：\n$$e_{G,\\alpha}^T (W_\\alpha^*)^T [\\tanh(X_\\alpha - D_\\alpha^*) - \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha)] \\le \\frac{1}{2} e_{G,\\alpha}^T (W_\\alpha^*)^T W_\\alpha^* e_{G,\\alpha} + \\frac{1}{2} \\|\\tanh(X_\\alpha - D_\\alpha^*) - \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha)\\|^2 \\le \\frac{1}{2} e_{G,\\alpha}^T P_\\alpha e_{G,\\alpha} + \\frac{1}{2}(\\tilde{X}_\\alpha - \\tilde{D}_\\alpha)^T (\\tilde{X}_\\alpha - \\tilde{D}_\\alpha)$$\n展开二次型并代入 Assumption 4 中 $\\tilde{D}_\\alpha^T \\tilde{D}_\\alpha \\le \\theta_\\alpha \\tilde{X}_\\alpha^T \\tilde{X}_\\alpha$：\n$$\\frac{1}{2}(\\tilde{X}_\\alpha - \\tilde{D}_\\alpha)^T (\\tilde{X}_\\alpha - \\tilde{D}_\\alpha) = \\frac{1}{2}\\tilde{X}_\\alpha^T \\tilde{X}_\\alpha + \\frac{1}{2}\\tilde{D}_\\alpha^T \\tilde{D}_\\alpha - \\tilde{X}_\\alpha^T \\tilde{D}_\\alpha \\le \\frac{1 + \\theta_\\alpha}{2}\\tilde{X}_\\alpha^T \\tilde{X}_\\alpha - \\sum_{j=1}^{n_\\alpha}(e_{G,\\alpha} \\otimes I_k)^T \\tilde{D}_{\\alpha j} = \\frac{k n_\\alpha(1 + \\theta_\\alpha)}{2} e_{G,\\alpha}^T e_{G,\\alpha} - \\sum_{j=1}^{n_\\alpha}(e_{G,\\alpha} \\otimes I_k)^T \\tilde{D}_{\\alpha j}$$\n2. **逼近残差项式 60**：由 Young 不等式与 Assumption 4 中 $\\|\\varepsilon_\\alpha\\| \\le \\varepsilon_{\\alpha M}$：\n$$e_{G,\\alpha}^T \\varepsilon_\\alpha \\le \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha} + \\frac{1}{2}\\varepsilon_{\\alpha M}^2$$\n3. **干扰动态差项式 61**：利用 $\\|h_\\alpha(x_\\alpha) - h_\\alpha(\\hat{x}_\\alpha)\\|^2 \\le 2\\|h_\\alpha(x_\\alpha)\\|^2 + 2\\|h_\\alpha(\\hat{x}_\\alpha)\\|^2 \\le 4 D_{h_\\alpha}^2$，依据 Assumption 2，及式 51 中 $\\|d_\\alpha\\|^2 \\le \\frac{1}{4\\gamma_\\alpha^4} D_{h_\\alpha}^2 \\nabla J_{\\alpha M}^2$，得：\n$$e_{G,\\alpha}^T \\bar{h}_\\alpha(x_\\alpha, \\hat{x}_\\alpha) d_\\alpha \\le \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha} + \\frac{1}{2}\\|h_\\alpha(x_\\alpha) - h_\\alpha(\\hat{x}_\\alpha)\\|^2 \\|d_\\alpha\\|^2 \\le \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha} + \\frac{1}{2} \\cdot 4 D_{h_\\alpha}^2 \\cdot \\frac{1}{4\\gamma_\\alpha^4} D_{h_\\alpha}^2 \\nabla J_{\\alpha M}^2 = \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha} + \\frac{1}{2\\gamma_\\alpha^4} D_{h_\\alpha}^4 \\nabla J_{\\alpha M}^2$$\n4. **互联矩阵差项式 62**：同理结合 Assumption 2 中 $\\|\\lambda_\\alpha\\| \\le D_{\\lambda_\\alpha}$ 与式 50 中 $\\|v_\\alpha\\|^2 \\le \\frac{1}{4\\delta_\\alpha^2} D_{\\lambda_\\alpha}^2 \\nabla J_{\\alpha M}^2$：\n$$e_{G,\\alpha}^T \\bar{\\lambda}_\\alpha(x_\\alpha, \\hat{x}_\\alpha) v_\\alpha \\le \\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha} + \\frac{1}{2\\delta_\\alpha^2} D_{\\lambda_\\alpha}^4 \\nabla J_{\\alpha M}^2$$\n同时注意到分块对角结构展开得 $e_{G,\\alpha}^T \\tilde{W}_\\alpha^T \\tanh(\\hat{X}_\\alpha - \\hat{D}_\\alpha) = \\sum_{j=1}^{n_\\alpha} e_{G,\\alpha j} \\tilde{W}_{\\alpha j}^T \\tanh(\\hat{X}_{m\\alpha} - \\hat{D}_{\\alpha j})$。合并三个 $\\frac{1}{2} e_{G,\\alpha}^T e_{G,\\alpha}$ 得 $\\frac{3}{2} e_{G,\\alpha}^T e_{G,\\alpha}$，汇总全部放缩项得到式 63：\n$$\\dot{L}_{\\alpha 1} \\le e_{G,\\alpha}^T \\Delta_{1,\\alpha} e_{G,\\alpha} - \\sum_{j=1}^{n_\\alpha}(e_{G,\\alpha} \\otimes I_k)^T \\tilde{D}_{\\alpha j} + \\sum_{j=1}^{n_\\alpha} e_{G,\\alpha j} \\tilde{W}_{\\alpha j}^T \\tanh(\\hat{X}_{m\\alpha} - \\hat{D}_{\\alpha j}) + e_{G,\\alpha}^T \\tilde{B}_\\alpha + e_{G,\\alpha}^T \\tilde{C}_\\alpha u_\\alpha + \\Delta_{2,\\alpha}$$\n其中：\n$$\\Delta_{1,\\alpha} = \\frac{P_\\alpha}{2} + \\frac{k n_\\alpha(1 + \\theta_\\alpha) + 3}{2} I_{n_\\alpha \\times n_\\alpha} + G_\\alpha, \\qquad \\Delta_{2,\\alpha} = \\frac{1}{2}\\varepsilon_{\\alpha M}^2 + \\frac{1}{2\\gamma_\\alpha^4} D_{h_\\alpha}^4 \\nabla J_{\\alpha M}^2 + \\frac{1}{2\\delta_\\alpha^2} D_{\\lambda_\\alpha}^4 \\nabla J_{\\alpha M}^2$$\n\n**第三步：计算 $\\dot{L}_{\\alpha 2}$ 式 64 并抵消全部参数误差交叉项**\n因理想参数 $B_\\alpha^*, W_\\alpha^*, C_\\alpha, D_\\alpha^*$ 为常量，故 $\\dot{\\tilde{B}}_\\alpha = -\\dot{\\hat{B}}_\\alpha$、$\\dot{\\tilde{W}}_{\\alpha j} = -\\dot{\\hat{W}}_{\\alpha j}$、$\\dot{\\tilde{C}}_\\alpha = -\\dot{\\hat{C}}_\\alpha$、$\\dot{\\tilde{D}}_{\\alpha j} = -\\dot{\\hat{D}}_{\\alpha j}$。将自适应律式 27 代入 $\\dot{L}_{\\alpha 2}$ 并利用迹的循环不变性 $\\operatorname{tr}(A B) = \\operatorname{tr}(B A)$：\n1. $\\operatorname{tr}(\\tilde{B}_\\alpha (\\varrho_\\alpha^1)^{-1} (-\\varrho_\\alpha^1 e_{G,\\alpha})^T) = -e_{G,\\alpha}^T \\tilde{B}_\\alpha$；\n2. $\\sum_{j=1}^{n_\\alpha} \\operatorname{tr}(\\tilde{W}_{\\alpha j} (\\varrho_{\\alpha j}^2)^{-1} (-\\varrho_{\\alpha j}^2 e_{G,\\alpha j} \\tanh(\\hat{X}_{m\\alpha} - \\hat{D}_{\\alpha j}))^T) = -\\sum_{j=1}^{n_\\alpha} e_{G,\\alpha j} \\tilde{W}_{\\alpha j}^T \\tanh(\\hat{X}_{m\\alpha} - \\hat{D}_{\\alpha j})$；\n3. $\\operatorname{tr}(\\tilde{C}_\\alpha (\\varrho_\\alpha^3)^{-1} (-e_{G,\\alpha} u_\\alpha^T \\varrho_\\alpha^3)^T) = -\\operatorname{tr}(\\tilde{C}_\\alpha u_\\alpha e_{G,\\alpha}^T) = -e_{G,\\alpha}^T \\tilde{C}_\\alpha u_\\alpha$；\n4. $\\sum_{j=1}^{n_\\alpha} \\operatorname{tr}(\\tilde{D}_{\\alpha j} (\\varrho_{\\alpha j}^4)^{-1} (+\\varrho_{\\alpha j}^4 (e_{G,\\alpha} \\otimes I_k))^T) = +\\sum_{j=1}^{n_\\alpha} (e_{G,\\alpha} \\otimes I_k)^T \\tilde{D}_{\\alpha j}$。\n四项相加得到式 64：\n$$\\dot{L}_{\\alpha 2} = \\sum_{j=1}^{n_\\alpha}(e_{G,\\alpha} \\otimes I_k)^T \\tilde{D}_{\\alpha j} - e_{G,\\alpha}^T \\tilde{B}_\\alpha - e_{G,\\alpha}^T \\tilde{C}_\\alpha u_\\alpha - \\sum_{j=1}^{n_\\alpha} e_{G,\\alpha j} \\tilde{W}_{\\alpha j}^T \\tanh(\\hat{X}_{m\\alpha} - \\hat{D}_{\\alpha j})$$\n将式 63 与式 64 相加，全部四个含未知参数误差的交叉项逐一完全抵消，留下式 65：\n$$\\dot{L}_\\alpha = \\dot{L}_{\\alpha 1} + \\dot{L}_{\\alpha 2} \\le e_{G,\\alpha}^T \\Delta_{1,\\alpha} e_{G,\\alpha} + \\Delta_{2,\\alpha}$$\n通过合理选取负定矩阵 $G_\\alpha$ 使得 $\\Delta_{1,\\alpha} < 0$，则有 $\\dot{L}_\\alpha \\le -\\lambda_{\\min}(-\\Delta_{1,\\alpha})\\|e_{G,\\alpha}\\|^2 + \\Delta_{2,\\alpha}$。因此只要 $\\|e_{G,\\alpha}\\| > \\sqrt{\\Delta_{2,\\alpha}/\\lambda_{\\min}(-\\Delta_{1,\\alpha})}$ 即满足 $\\dot{L}_\\alpha < 0$。根据 Lyapunov 扩展定理，状态估计误差 $e_{G,\\alpha}$ 收敛到半径可由 $G_\\alpha$ 调节的原点邻域，且四类权重估计误差 $\\tilde{B}_\\alpha, \\tilde{W}_\\alpha, \\tilde{C}_\\alpha, \\tilde{D}_\\alpha$ 均一致有界，证毕。",
+      "keyTakeaway": "Theorem 2 证明结合了 Kronecker 积增广范数恒等式、$\\tanh$ 函数的全局 1-Lipschitz 放缩以及矩阵迹循环不变性下的四重误差精确抵消，展示了设计矩阵 $G_\\alpha$ 对辨识器收敛精度的直接调节机理。",
+      "evidence": {
+        "page": 11,
+        "locator": "P11 · Appendix B · Derivative Bounding of L_alpha1",
+        "verbatimQuote": "Utilizing ||˜α + ˜β||2 ≤2||˜α||2 + 2||˜β||2, Assumption 2 and con- dition (51), it is simple to derive that eT G,α¯hα(xα, ˆxα)dα ≤1 2eT G,αeG,α + 1 2||¯hα(xα, ˆxα)dα||2 ≤1 2eT G,αeG,α + 1 2||hα(xα) −hα(ˆxα)||2||dα||2 ≤1 2eT G,αeG,α + 1 2γ4α D4 hα∇J2 αM. (61) Evidently, it can be obtained from (50) that eT G,α¯λα(xα, ˆxα)vα ≤1 2eT G,αeG,α + 1 2δ2α D4 λα∇J2 αM. (62) Under the combination of (58)–(62), it yields",
+        "highlightAnchors": [
+          "it is simple to derive that",
+          "Evidently, it can be obtained from",
+          "Under the combination of"
+        ],
+        "highlightKeywords": [
+          "Assumption 2",
+          "Evidently, it can be obtained from (50)",
+          "Under the combination of (58)–(62), it yields"
+        ],
+        "image": "evidence/P24/P24-Q14.webp",
+        "fullPageImage": "pages/P24/p11.webp",
+        "highlightLines": 31
+      }
+    },
+    {
+      "id": "P24-Q15",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 2,
+      "stem": "对比论文第 II-D 节 Theorem 1 的稳定性判据式 18 与第 IV-B 节 Theorem 3 的双判据式 40，下列关于 Assumption 5、Taylor 展开余项界式 38-39、Theorem 3 双条件及其双场景证明逻辑的叙述，正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "相比 Theorem 1 式 18，Theorem 3 式 40 第一条状态条件因同时包含近似受限控制误差 $\\|u_\\alpha^*(x_\\alpha) - \\hat{u}_\\alpha(x_{\\alpha,s})\\|^2$ 与近似辅助控制误差 $\\delta_\\alpha\\|v_\\alpha^*(x_\\alpha) - \\hat{v}_\\alpha(x_{\\alpha,s})\\|^2$ 的三角放缩拆分，产生了因子 $2(1 + \\delta_\\alpha)$ 与最大 Lipschitz 常数 $\\mathcal{K}_{\\max} = \\max\\{\\mathcal{K}_{u_\\alpha^*}, \\mathcal{K}_{v_\\alpha^*}\\}$；第二条权重条件要求 $\\frac{\\rho_\\alpha}{2}\\lambda_{\\min}(\\Phi_\\alpha) > \\nabla\\phi_{\\alpha M}^2\\left(\\frac{D_{h_\\alpha}^2}{2\\gamma_\\alpha^2} + \\frac{D_{\\lambda_\\alpha}^2}{\\delta_\\alpha} + 24 D_{C_\\alpha}^2\\right)$；证明需分别验证触发间隔内连续导数 $\\dot{\\mathcal{V}}_\\alpha(t) < 0$ 与触发跳变时刻差分 $\\Delta \\mathcal{V}_\\alpha(t_{s+1}^\\alpha) < 0$。"
+        },
+        {
+          "key": "B",
+          "text": "在 Theorem 3 式 40 中，第二条权重稳定性条件对学习率 $\\rho_\\alpha$ 设置了严格上限，即 $\\rho_\\alpha$ 越小越容易满足 $\\Sigma_{\\alpha,2} > 0$；同时余项 $O_{\\mathcal{A}_\\alpha}$ 满足与权重误差无关的常上界 $O_{\\mathcal{A}_\\alpha} \\le 2\\sqrt{z_\\alpha}$。"
+        },
+        {
+          "key": "C",
+          "text": "在 Theorem 3 的 Appendix C 证明中，由于引入了跳变保持项 $\\mathcal{V}_{\\alpha,2} = J_\\alpha^*(x_{\\alpha,s})$，在触发间隔 $t \\in [t_s^\\alpha, t_{s+1}^\\alpha)$ 内必须计算 $\\dot{\\mathcal{V}}_{\\alpha,2} \\neq 0$，而在触发瞬间 $t = t_{s+1}^\\alpha$ 有 $\\Delta \\mathcal{V}_\\alpha(t_{s+1}^\\alpha) = 0$。"
+        },
+        {
+          "key": "D",
+          "text": "Assumption 5 仅需激活函数梯度有界 $\\|\\nabla \\phi_\\alpha(x_\\alpha)\\| \\le \\nabla \\phi_{\\alpha M}$，无需对神经网络重构误差梯度 $\\nabla \\varpi_\\alpha$、Hamilton 残差 $\\varpi_{H\\alpha}$ 以及饱和控制残差 $\\varpi_{u_\\alpha^*}$ 施加有界假设。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项对照论文第 7 页第 IV-B 节与第 11-12 页 Appendix C：\n1. **Assumption 5 的四项上界**：$\\|\\nabla \\phi_\\alpha(x_\\alpha)\\| \\le \\nabla \\phi_{\\alpha M}$、$\\|\\nabla \\varpi_\\alpha(x_\\alpha)\\| \\le \\nabla \\varpi_{\\alpha M}$、$\\|\\varpi_{H\\alpha}\\| \\le D_{\\varpi_{H\\alpha}}$、$\\|\\varpi_{u_\\alpha^*}(x_\\alpha)\\| \\le D_{\\varpi_{u_\\alpha^*}}$，故选项 D 错误；\n2. **Taylor 展开余项界式 38-39**：对 $\\Upsilon(\\mathcal{A}_{\\alpha,\\mu}(x_\\alpha)) = \\zeta_\\alpha \\tanh(\\mathcal{A}_{\\alpha,\\mu}(x_\\alpha))$ 展开得到高阶余项 $O_{\\mathcal{A}_\\alpha}$，其界式 39 为 $O_{\\mathcal{A}_\\alpha} \\le 2\\sqrt{z_\\alpha} + D_{C_\\alpha} \\nabla \\phi_{\\alpha M} \\|\\tilde{w}_\\alpha\\|$，明确依赖于权重估计误差范数 $\\|\\tilde{w}_\\alpha\\|$；且式 40 第二条条件为 $\\frac{\\rho_\\alpha}{2}\\lambda_{\\min}(\\Phi_\\alpha) - \\nabla \\phi_{\\alpha M}^2(\\frac{D_{h_\\alpha}^2}{2\\gamma_\\alpha^2} + \\frac{D_{\\lambda_\\alpha}^2}{\\delta_\\alpha} + 24 D_{C_\\alpha}^2) > 0$，因此学习率 $\\rho_\\alpha$ 存在严格下限而不是上限，越大越容易满足该不等式。故选项 B 两处均错；\n3. **状态判据多出 $2(1 + \\delta_\\alpha)$ 与 $\\mathcal{K}_{\\max}$ 的机理**：在 Theorem 1 中使用的是精确最优策略，只存在 $u_\\alpha^*$ 的触发误差 $\\mathcal{K}_{u_\\alpha^*}^2 \\|e_{\\alpha,s}\\|^2$；而在 Theorem 3 中使用评判器近似策略 $\\hat{u}_\\alpha(x_{\\alpha,s})$ 与 $\\hat{v}_\\alpha(x_{\\alpha,s})$，在式 74-75 中分别按 $u_\\alpha^*(x_\\alpha) - u_\\alpha^*(x_{\\alpha,s}) + u_\\alpha^*(x_{\\alpha,s}) - \\hat{u}_\\alpha(x_{\\alpha,s})$ 与 $v_\\alpha^*(x_\\alpha) - v_\\alpha^*(x_{\\alpha,s}) + v_\\alpha^*(x_{\\alpha,s}) - \\hat{v}_\\alpha(x_{\\alpha,s})$ 拆分为触发误差加权重逼近误差，平方后利用 $\\|a+b\\|^2 \\le 2\\|a\\|^2 + 2\\|b\\|^2$ 分别产生 $2\\mathcal{K}_{u_\\alpha^*}^2\\|e_{\\alpha,s}\\|^2$ 与 $2\\delta_\\alpha \\mathcal{K}_{v_\\alpha^*}^2\\|e_{\\alpha,s}\\|^2$，合并放缩即得 $2(1 + \\delta_\\alpha)\\mathcal{K}_{\\max}^2\\|e_{\\alpha,s}\\|^2$；\n4. **双场景 Lyapunov 分析**：在触发间隔 Scenario I 中，$x_{\\alpha,s}$ 保持常值，因此 $\\dot{\\mathcal{V}}_{\\alpha,2} = 0$，证明连续导数 $\\dot{\\mathcal{V}}_\\alpha(t) < 0$；在触发跳变瞬间 Scenario II 即 $t = t_{s+1}^\\alpha$，利用左极限单调递减性质与状态有界性证明跳变差分严格负定 $\\Delta \\mathcal{V}_\\alpha(t_{s+1}^\\alpha) < 0$。故选项 C 颠倒了两项性质，选项 A 完全准确。",
+      "keyTakeaway": "Theorem 3 相比 Theorem 1 多出的 $2(1+\\delta_\\alpha)\\mathcal{K}_{\\max}^2$ 与权重判据中的 $24 D_{C_\\alpha}^2$ 分别来自双控制律事件触发与网络误差的三角拆分，以及饱和函数 Taylor 展开余项平方的系数叠加。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV-B · Theorem 3",
+        "verbatimQuote": "As demonstrated in [37], the bound of OAα is described by OAα ≤2√zα + DCα∇ϕαM|| ˜wα||. (39) Theorem 3: Under the consideration of the approximately optimal ET control strategies ˆuα(xα,s) and ˆvα(xα,s) in (33) with the admissible initial values, the approximately worst in- terference ˆdα(xα) in (33), the tuning law of ˆwα in (36), and Assumptions 1–5. If the following conditions are satisﬁed, the state xα in the αth auxiliary subsystem (5) and the weight estimation error ˜wα are assured to be UUB:",
+        "highlightAnchors": [
+          "Under the consideration of the approximately optimal",
+          "with the admissible initial values",
+          "are assured to be UUB"
+        ],
+        "highlightKeywords": [
+          "approximately optimal ET control strategies",
+          "admissible initial values",
+          "assured to be UUB"
+        ],
+        "image": "evidence/P24/P24-Q15.webp",
+        "fullPageImage": "pages/P24/p07.webp",
+        "highlightLines": 7
+      }
+    },
+    {
+      "id": "P24-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "给出论文 Theorem 3 在 Appendix C 中的完整双场景数学证明：\n1. 构造含连续状态、触发保持状态与评判器权重误差的三项 Lyapunov 函数 $\\mathcal{V}_\\alpha(t) = \\mathcal{V}_{\\alpha,1} + \\mathcal{V}_{\\alpha,2} + \\mathcal{V}_{\\alpha,3}$ 式 66；\n2. 在 Scenario I 即触发间隔 $t \\in [t_s^\\alpha, t_{s+1}^\\alpha)$ 内，完整推导 $\\dot{\\mathcal{V}}_{\\alpha,1}$ 的放缩式 67-76，其中需完整推演式 75 利用 Taylor 展开式 38-39 得到系数 $24 D_{C_\\alpha}^2 \\nabla\\phi_{\\alpha M}^2$ 与常数 $64 z_\\alpha$ 的每一步算术过程，以及 $\\dot{\\mathcal{V}}_{\\alpha,3}$ 的放缩式 77，汇总得到式 78 与最终界 $\\Omega_{x_\\alpha}, \\Omega_{\\tilde{w}_\\alpha}$ 式 79；\n3. 在 Scenario II 即触发瞬间 $t = t_{s+1}^\\alpha$，写出差分 $\\Delta \\mathcal{V}_\\alpha(t_{s+1}^\\alpha)$ 式 80 并利用单调性与极限性质式 81-82 证明 $\\Delta \\mathcal{V}_\\alpha(t_{s+1}^\\alpha) < 0$。",
+      "answer": "1. 选取三项 Lyapunov 函数 $\\mathcal{V}_\\alpha(t) = J_\\alpha^*(x_\\alpha) + J_\\alpha^*(x_{\\alpha,s}) + \\frac{1}{2}\\tilde{w}_\\alpha^T \\tilde{w}_\\alpha$，需说明原文式 66 印刷漏写最后一个波浪号为 $w_\\alpha$，而后续式 77、80、82 均严格按 $\\frac{1}{2}\\tilde{w}_\\alpha^T \\tilde{w}_\\alpha$ 演算；\n2. 在 Scenario I 触发间隔内，$\\dot{\\mathcal{V}}_{\\alpha,2} = 0$，合并 $\\dot{\\mathcal{V}}_{\\alpha,1}$ 与 $\\dot{\\mathcal{V}}_{\\alpha,3}$ 放缩得到式 78：\n$$\\dot{\\mathcal{V}}_\\alpha(t) \\le -\\Sigma_{\\alpha,1}\\|x_\\alpha\\|^2 - \\Sigma_{\\alpha,2}\\|\\tilde{w}_\\alpha\\|^2 + \\bar{D}_\\alpha + \\frac{\\rho_\\alpha}{2} D_{\\varpi_{H\\alpha}}^2$$\n在判据式 40 即 $\\Sigma_{\\alpha,1} > 0, \\Sigma_{\\alpha,2} > 0$ 下，只要 $\\|x_\\alpha\\| > \\Omega_{x_\\alpha} \\triangleq \\sqrt{(\\bar{D}_\\alpha + \\frac{\\rho_\\alpha}{2} D_{\\varpi_{H\\alpha}}^2)/\\Sigma_{\\alpha,1}}$ 或 $\\|\\tilde{w}_\\alpha\\| > \\Omega_{\\tilde{w}_\\alpha} \\triangleq \\sqrt{(\\bar{D}_\\alpha + \\frac{\\rho_\\alpha}{2} D_{\\varpi_{H\\alpha}}^2)/\\Sigma_{\\alpha,2}}$，即有 $\\dot{\\mathcal{V}}_\\alpha(t) < 0$；\n3. 在 Scenario II 触发瞬间 $t = t_{s+1}^\\alpha$，由区间内严格单调递减得左极限不等式 82 以及 $J_\\alpha^*(x_{\\alpha,s+1}) \\le J_\\alpha^*(x_{\\alpha,s})$，证得 $\\Delta \\mathcal{V}_\\alpha(t_{s+1}^\\alpha) < 0$，由此保证 $x_\\alpha$ 与 $\\tilde{w}_\\alpha$ 全局 UUB。",
+      "explanation": "完整呈现论文第 11-12 页 Appendix C 对 Theorem 3 的严格推导：\n\n**第一步：候选 Lyapunov 函数式 66**\n为同时刻画连续状态 $x_\\alpha$、零阶保持状态 $x_{\\alpha,s}$ 与评判器权重误差 $\\tilde{w}_\\alpha$，选取混合型 Lyapunov 函数：\n$$\\mathcal{V}_\\alpha(t) = \\underbrace{J_\\alpha^*(x_\\alpha)}_{\\mathcal{V}_{\\alpha,1}} + \\underbrace{J_\\alpha^*(x_{\\alpha,s})}_{\\mathcal{V}_{\\alpha,2}} + \\underbrace{\\frac{1}{2}\\tilde{w}_\\alpha^T \\tilde{w}_\\alpha}_{\\mathcal{V}_{\\alpha,3}}$$\n需要说明的是，原文式 66 在排版中将第三项误印为 $\\frac{1}{2}\\tilde{w}_\\alpha^T w_\\alpha$，但下文式 77 求导以及式 80、82 差分计算均严格按照二次正定项 $\\frac{1}{2}\\tilde{w}_\\alpha^T \\tilde{w}_\\alpha$ 执行。\n\n**第二步：Scenario I 触发间隔 $t \\in [t_s^\\alpha, t_{s+1}^\\alpha)$ 内的连续导数分析**\n在此区间内 $x_{\\alpha,s}$ 恒定，因此 $\\dot{\\mathcal{V}}_{\\alpha,2} = 0$。\n1. **$\\dot{\\mathcal{V}}_{\\alpha,1}$ 的拆分与 Young 不等式放缩式 67-72**：\n沿采用近似策略式 33 的辅助子系统式 5 对 $\\mathcal{V}_{\\alpha,1}$ 求导：\n$$\\dot{\\mathcal{V}}_{\\alpha,1} = (\\nabla J_\\alpha^*(x_\\alpha))^T \\left(l_\\alpha(x_\\alpha) + C_\\alpha \\hat{u}_\\alpha(x_{\\alpha,s}) + h_\\alpha(x_\\alpha) \\hat{d}_\\alpha(x_\\alpha) + \\lambda_\\alpha(x_\\alpha) \\hat{v}_\\alpha(x_{\\alpha,s})\\right)$$\n加减精确连续最优策略 $C_\\alpha u_\\alpha^*(x_\\alpha) + h_\\alpha(x_\\alpha) d_\\alpha^*(x_\\alpha) + \\lambda_\\alpha(x_\\alpha) v_\\alpha^*(x_\\alpha)$，代入恒等式 44-46 与 $(\\nabla J_\\alpha^*)^T h_\\alpha = 2\\gamma_\\alpha^2 (d_\\alpha^*)^T$，同时注意式 46 中 $+\\delta_\\alpha \\|v_\\alpha^*\\|^2$ 与 $(\\nabla J_\\alpha^*)^T \\lambda_\\alpha v_\\alpha^* = -2\\delta_\\alpha \\|v_\\alpha^*\\|^2$ 合并为 $-\\delta_\\alpha \\|v_\\alpha^*\\|^2$，得到式 68：\n$$\\dot{\\mathcal{V}}_{\\alpha,1} = -\\Psi_\\alpha(x_\\alpha) - x_\\alpha^T Q_\\alpha x_\\alpha - \\vartheta_\\alpha(u_\\alpha^*(x_\\alpha)) + \\gamma_\\alpha^2 \\|d_\\alpha^*(x_\\alpha)\\|^2 - \\delta_\\alpha \\|v_\\alpha^*(x_\\alpha)\\|^2 + 2\\gamma_\\alpha^2 (d_\\alpha^*(x_\\alpha))^T [\\hat{d}_\\alpha(x_\\alpha) - d_\\alpha^*(x_\\alpha)] + 2\\zeta_\\alpha \\Pi^{-T}(u_\\alpha^*(x_\\alpha)/\\zeta_\\alpha)[u_\\alpha^*(x_\\alpha) - \\hat{u}_\\alpha(x_{\\alpha,s})] + 2\\delta_\\alpha (v_\\alpha^*(x_\\alpha))^T [v_\\alpha^*(x_\\alpha) - \\hat{v}_\\alpha(x_{\\alpha,s})]$$\n对后三项交叉项依次应用 Young 不等式得式 69-71：\n- $2\\zeta_\\alpha \\Pi^{-T}(u_\\alpha^*/\\zeta_\\alpha)[u_\\alpha^* - \\hat{u}_\\alpha(x_{\\alpha,s})] \\le \\frac{1}{4} D_{C_\\alpha}^2 \\nabla J_{\\alpha M}^2 + \\|u_\\alpha^*(x_\\alpha) - \\hat{u}_\\alpha(x_{\\alpha,s})\\|^2$\n- $2\\gamma_\\alpha^2 (d_\\alpha^*)^T [\\hat{d}_\\alpha - d_\\alpha^*] \\le \\gamma_\\alpha^2 \\|d_\\alpha^*\\|^2 + \\gamma_\\alpha^2 \\|\\hat{d}_\\alpha - d_\\alpha^*\\|^2$\n- $2\\delta_\\alpha (v_\\alpha^*)^T [v_\\alpha^* - \\hat{v}_\\alpha(x_{\\alpha,s})] \\le \\delta_\\alpha \\|v_\\alpha^*\\|^2 + \\delta_\\alpha \\|v_\\alpha^* - \\hat{v}_\\alpha(x_{\\alpha,s})\\|^2$\n可见 $+\\delta_\\alpha \\|v_\\alpha^*\\|^2$ 与式 68 中 $-\\delta_\\alpha \\|v_\\alpha^*\\|^2$ 恰好抵消，两项 $\\gamma_\\alpha^2 \\|d_\\alpha^*\\|^2$ 合并为 $2\\gamma_\\alpha^2 \\|d_\\alpha^*\\|^2 \\le \\frac{1}{2\\gamma_\\alpha^2} D_{h_\\alpha}^2 \\nabla J_{\\alpha M}^2$，此处代入式 51，并舍去负项 $-\\Psi_\\alpha(x_\\alpha) < 0$ 与 $-\\vartheta_\\alpha(u_\\alpha^*) < 0$，得到式 72：\n$$\\dot{\\mathcal{V}}_{\\alpha,1} \\le -x_\\alpha^T Q_\\alpha x_\\alpha + \\delta_\\alpha \\|v_\\alpha^*(x_\\alpha) - \\hat{v}_\\alpha(x_{\\alpha,s})\\|^2 + \\frac{D_{h_\\alpha}^2 \\nabla J_{\\alpha M}^2}{2\\gamma_\\alpha^2} + \\gamma_\\alpha^2 \\|\\hat{d}_\\alpha(x_\\alpha) - d_\\alpha^*(x_\\alpha)\\|^2 + \\frac{1}{4} D_{C_\\alpha}^2 \\nabla J_{\\alpha M}^2 + \\|u_\\alpha^*(x_\\alpha) - \\hat{u}_\\alpha(x_{\\alpha,s})\\|^2$$\n\n2. **三类策略逼近误差的精细放缩式 73-75**：\n- **最坏干扰误差式 73**：由式 31、式 33 及 $\\|a+b\\|^2 \\le 2\\|a\\|^2 + 2\\|b\\|^2$：\n$$\\gamma_\\alpha^2 \\|\\hat{d}_\\alpha(x_\\alpha) - d_\\alpha^*(x_\\alpha)\\|^2 = \\gamma_\\alpha^2 \\left\\|\\frac{1}{2\\gamma_\\alpha^2} h_\\alpha^T(x_\\alpha)(\\nabla\\phi_\\alpha^T(x_\\alpha)\\tilde{w}_\\alpha + \\nabla\\varpi_\\alpha(x_\\alpha))\\right\\|^2 \\le \\frac{D_{h_\\alpha}^2}{2\\gamma_\\alpha^2}\\left(\\nabla\\phi_{\\alpha M}^2 \\|\\tilde{w}_\\alpha\\|^2 + \\nabla\\varpi_{\\alpha M}^2\\right)$$\n- **辅助控制误差式 74**：加减 $v_\\alpha^*(x_{\\alpha,s})$ 并应用 Assumption 3 与式 31、33：\n$$\\delta_\\alpha \\|v_\\alpha^*(x_\\alpha) - \\hat{v}_\\alpha(x_{\\alpha,s})\\|^2 \\le 2\\delta_\\alpha \\mathcal{K}_{v_\\alpha^*}^2 \\|e_{\\alpha,s}\\|^2 + 2\\delta_\\alpha \\|v_\\alpha^*(x_{\\alpha,s}) - \\hat{v}_\\alpha(x_{\\alpha,s})\\|^2 \\le 2\\delta_\\alpha \\mathcal{K}_{v_\\alpha^*}^2 \\|e_{\\alpha,s}\\|^2 + \\frac{D_{\\lambda_\\alpha}^2}{\\delta_\\alpha}\\left(\\nabla\\phi_{\\alpha M}^2 \\|\\tilde{w}_\\alpha\\|^2 + \\nabla\\varpi_{\\alpha M}^2\\right)$$\n- **受限控制误差式 75 与精确系数推演**：加减 $u_\\alpha^*(x_{\\alpha,s})$ 得\n$$\\|u_\\alpha^*(x_\\alpha) - \\hat{u}_\\alpha(x_{\\alpha,s})\\|^2 \\le 2\\mathcal{K}_{u_\\alpha^*}^2 \\|e_{\\alpha,s}\\|^2 + 2\\|u_\\alpha^*(x_{\\alpha,s}) - \\hat{u}_\\alpha(x_{\\alpha,s})\\|^2$$\n由式 31、式 33 与 Taylor 展开式 38：$u_\\alpha^*(x_{\\alpha,s}) - \\hat{u}_\\alpha(x_{\\alpha,s}) = \\varpi_{u_\\alpha^*}(x_{\\alpha,s}) - O_{\\mathcal{A}_\\alpha} - \\frac{1}{2}(I_{z_\\alpha \\times z_\\alpha} - \\epsilon_{\\mathcal{A}_{\\alpha,2}}) C_\\alpha^T \\nabla\\phi_\\alpha^T \\tilde{w}_\\alpha$。连续应用两次 $\\|a+b\\|^2 \\le 2\\|a\\|^2 + 2\\|b\\|^2$：\n$$2\\|u_\\alpha^*(x_{\\alpha,s}) - \\hat{u}_\\alpha(x_{\\alpha,s})\\|^2 \\le 4\\|\\varpi_{u_\\alpha^*}(x_{\\alpha,s})\\|^2 + 4\\left\\|O_{\\mathcal{A}_\\alpha} + \\frac{1}{2}(I_{z_\\alpha \\times z_\\alpha} - \\epsilon_{\\mathcal{A}_{\\alpha,2}}) C_\\alpha^T \\nabla\\phi_\\alpha^T \\tilde{w}_\\alpha\\right\\|^2 \\le 4 D_{\\varpi_{u_\\alpha^*}}^2 + 8\\|O_{\\mathcal{A}_\\alpha}\\|^2 + 2\\|I_{z_\\alpha \\times z_\\alpha} - \\epsilon_{\\mathcal{A}_{\\alpha,2}}\\|^2 D_{C_\\alpha}^2 \\nabla\\phi_{\\alpha M}^2 \\|\\tilde{w}_\\alpha\\|^2$$\n代入式 39 中 $O_{\\mathcal{A}_\\alpha} \\le 2\\sqrt{z_\\alpha} + D_{C_\\alpha} \\nabla\\phi_{\\alpha M}\\|\\tilde{w}_\\alpha\\|$，平方放大得 $\\|O_{\\mathcal{A}_\\alpha}\\|^2 \\le 2(4 z_\\alpha) + 2 D_{C_\\alpha}^2 \\nabla\\phi_{\\alpha M}^2 \\|\\tilde{w}_\\alpha\\|^2 = 8 z_\\alpha + 2 D_{C_\\alpha}^2 \\nabla\\phi_{\\alpha M}^2 \\|\\tilde{w}_\\alpha\\|^2$，乘以系数 8 得 $64 z_\\alpha + 16 D_{C_\\alpha}^2 \\nabla\\phi_{\\alpha M}^2 \\|\\tilde{w}_\\alpha\\|^2$；同时将 $\\|I_{z_\\alpha \\times z_\\alpha} - \\epsilon_{\\mathcal{A}_{\\alpha,2}}\\|^2$ 保守取上界 4 后乘以系数 2 得 $8 D_{C_\\alpha}^2 \\nabla\\phi_{\\alpha M}^2 \\|\\tilde{w}_\\alpha\\|^2$，两项合并 $16 + 8 = 24$，精确得出式 75：\n$$\\|u_\\alpha^*(x_\\alpha) - \\hat{u}_\\alpha(x_{\\alpha,s})\\|^2 \\le 2\\mathcal{K}_{u_\\alpha^*}^2 \\|e_{\\alpha,s}\\|^2 + 24 D_{C_\\alpha}^2 \\nabla\\phi_{\\alpha M}^2 \\|\\tilde{w}_\\alpha\\|^2 + 64 z_\\alpha + 4 D_{\\varpi_{u_\\alpha^*}}^2$$\n将式 54 与式 73-75 代入式 72 并令 $\\mathcal{K}_{\\max} = \\max\\{\\mathcal{K}_{u_\\alpha^*}, \\mathcal{K}_{v_\\alpha^*}\\}$，得到式 76：\n$$\\dot{\\mathcal{V}}_{\\alpha,1} \\le -\\Sigma_{\\alpha,1}\\|x_\\alpha\\|^2 + \\bar{D}_\\alpha + \\nabla\\phi_{\\alpha M}^2\\left(\\frac{D_{h_\\alpha}^2}{2\\gamma_\\alpha^2} + \\frac{D_{\\lambda_\\alpha}^2}{\\delta_\\alpha} + 24 D_{C_\\alpha}^2\\right)\\|\\tilde{w}_\\alpha\\|^2$$\n其中 $\\Sigma_{\\alpha,1} = \\lambda_{\\min}(Q_\\alpha) - 2(1+\\delta_\\alpha)\\frac{\\mathcal{K}_{\\max}^2 \\lambda_{\\max}(\\Theta_\\alpha)(2\\overline{\\eta}_{1,\\alpha} + \\overline{\\eta}_{2,\\alpha})}{\\lambda_{\\min}(\\Theta_\\alpha) - 2\\overline{\\eta}_{1,\\alpha}\\lambda_{\\max}(\\Theta_\\alpha)}$，$\\bar{D}_\\alpha = \\frac{D_{h_\\alpha}^2}{2\\gamma_\\alpha^2}(\\nabla J_{\\alpha M}^2 + \\nabla\\varpi_{\\alpha M}^2) + \\frac{1}{4} D_{C_\\alpha}^2 \\nabla J_{\\alpha M}^2 + \\frac{D_{\\lambda_\\alpha}^2 \\nabla\\varpi_{\\alpha M}^2}{\\delta_\\alpha} + 64 z_\\alpha + 4 D_{\\varpi_{u_\\alpha^*}}^2$。\n\n3. **$\\dot{\\mathcal{V}}_{\\alpha,3}$ 放缩式 77 与总导数式 78-79**：\n沿权重误差动力学式 37 对 $\\mathcal{V}_{\\alpha,3} = \\frac{1}{2}\\tilde{w}_\\alpha^T \\tilde{w}_\\alpha$ 求导，对第二项施加 Young 不等式并利用 $1 + \\psi_\\alpha^T \\psi_\\alpha \\ge 1$ 及 Assumption 5 中 $\\|\\varpi_{H\\alpha}\\| \\le D_{\\varpi_{H\\alpha}}$：\n$$\\dot{\\mathcal{V}}_{\\alpha,3} = -\\rho_\\alpha \\tilde{w}_\\alpha^T \\Phi_\\alpha \\tilde{w}_\\alpha + \\rho_\\alpha \\left(\\frac{\\psi_\\alpha^T \\tilde{w}_\\alpha}{1 + \\psi_\\alpha^T \\psi_\\alpha}\\right)\\left(\\frac{\\varpi_{H\\alpha}}{1 + \\psi_\\alpha^T \\psi_\\alpha}\\right) \\le -\\frac{\\rho_\\alpha}{2}\\tilde{w}_\\alpha^T \\Phi_\\alpha \\tilde{w}_\\alpha + \\frac{\\rho_\\alpha}{2} D_{\\varpi_{H\\alpha}}^2 \\le -\\frac{\\rho_\\alpha}{2}\\lambda_{\\min}(\\Phi_\\alpha)\\|\\tilde{w}_\\alpha\\|^2 + \\frac{\\rho_\\alpha}{2} D_{\\varpi_{H\\alpha}}^2$$\n其中 $\\Phi_\\alpha = \\frac{\\psi_\\alpha \\psi_\\alpha^T}{(1 + \\psi_\\alpha^T \\psi_\\alpha)^2}$ 在满足持续激励条件下具有正最小特征值 $\\lambda_{\\min}(\\Phi_\\alpha) > 0$。将式 76 与式 77 相加得式 78：\n$$\\dot{\\mathcal{V}}_\\alpha(t) \\le -\\Sigma_{\\alpha,1}\\|x_\\alpha\\|^2 - \\Sigma_{\\alpha,2}\\|\\tilde{w}_\\alpha\\|^2 + \\bar{D}_\\alpha + \\frac{\\rho_\\alpha}{2} D_{\\varpi_{H\\alpha}}^2$$\n其中 $\\Sigma_{\\alpha,2} = \\frac{\\rho_\\alpha}{2}\\lambda_{\\min}(\\Phi_\\alpha) - \\nabla\\phi_{\\alpha M}^2\\left(\\frac{D_{h_\\alpha}^2}{2\\gamma_\\alpha^2} + \\frac{D_{\\lambda_\\alpha}^2}{\\delta_\\alpha} + 24 D_{C_\\alpha}^2\\right)$。当判据式 40 满足即 $\\Sigma_{\\alpha,1} > 0, \\Sigma_{\\alpha,2} > 0$ 时，只要满足式 79 中任一条件：\n$$\\|x_\\alpha\\| > \\sqrt{\\frac{\\bar{D}_\\alpha + \\frac{\\rho_\\alpha}{2} D_{\\varpi_{H\\alpha}}^2}{\\Sigma_{\\alpha,1}}} \\triangleq \\Omega_{x_\\alpha} \\quad \\text{或} \\quad \\|\\tilde{w}_\\alpha\\| > \\sqrt{\\frac{\\bar{D}_\\alpha + \\frac{\\rho_\\alpha}{2} D_{\\varpi_{H\\alpha}}^2}{\\Sigma_{\\alpha,2}}} \\triangleq \\Omega_{\\tilde{w}_\\alpha}$$\n即有 $\\dot{\\mathcal{V}}_\\alpha(t) < 0$，保证连续触发间隔内状态 $x_\\alpha$ 与权重误差 $\\tilde{w}_\\alpha$ 均趋向最终界 $\\Omega_{x_\\alpha}$ 与 $\\Omega_{\\tilde{w}_\\alpha}$。\n\n**第三步：Scenario II 触发跳变瞬间 $t = t_{s+1}^\\alpha$ 的差分分析式 80-82**\n在事件触发时刻 $t = t_{s+1}^\\alpha$，记左极限 $x_\\alpha(t_{s+1}^{\\alpha-}) = \\lim_{\\chi \\to 0^-} x_\\alpha(t_{s+1}^\\alpha + \\chi)$ 与 $\\tilde{w}_\\alpha(t_{s+1}^{\\alpha-}) = \\lim_{\\chi \\to 0^-} \\tilde{w}_\\alpha(t_{s+1}^\\alpha + \\chi)$，计算 Lyapunov 函数跳变差分式 80：\n$$\\Delta \\mathcal{V}_\\alpha(t_{s+1}^\\alpha) = J_\\alpha^*(x_\\alpha(t_{s+1}^\\alpha)) - J_\\alpha^*(x_\\alpha(t_{s+1}^{\\alpha-})) + J_\\alpha^*(x_{\\alpha,s+1}) - J_\\alpha^*(x_{\\alpha,s}) + \\frac{1}{2}\\tilde{w}_\\alpha^T(t_{s+1}^\\alpha)\\tilde{w}_\\alpha(t_{s+1}^\\alpha) - \\frac{1}{2}\\tilde{w}_\\alpha^T(t_{s+1}^{\\alpha-})\\tilde{w}_\\alpha(t_{s+1}^{\\alpha-})$$\n由于 Scenario I 已证区间 $[t_s^\\alpha, t_{s+1}^\\alpha)$ 上 $\\dot{\\mathcal{V}}_\\alpha(t) < 0$，$\\mathcal{V}_\\alpha(t)$ 在该区间严格单调递减，即对任意 $\\chi \\in (t_s^\\alpha - t_{s+1}^\\alpha, 0)$ 均有式 81：$\\mathcal{V}_\\alpha(t_{s+1}^\\alpha) < \\mathcal{V}_\\alpha(t_{s+1}^\\alpha + \\chi)$。由极限保序性推出式 82：\n$$J_\\alpha^*(x_\\alpha(t_{s+1}^\\alpha)) + \\frac{1}{2}\\tilde{w}_\\alpha^T(t_{s+1}^\\alpha)\\tilde{w}_\\alpha(t_{s+1}^\\alpha) < J_\\alpha^*(x_\\alpha(t_{s+1}^{\\alpha-})) + \\frac{1}{2}\\tilde{w}_\\alpha^T(t_{s+1}^{\\alpha-})\\tilde{w}_\\alpha(t_{s+1}^{\\alpha-})$$\n同时结合 Scenario I 的单调有界性有 $J_\\alpha^*(x_{\\alpha,s+1}) \\le J_\\alpha^*(x_{\\alpha,s})$。两式相加即证 $\\Delta \\mathcal{V}_\\alpha(t_{s+1}^\\alpha) < 0$。综合 Scenario I 与 Scenario II，第 $\\alpha$ 个辅助子系统状态 $x_\\alpha$ 与评判器权重估计误差 $\\tilde{w}_\\alpha$ 均一致最终有界，证毕。",
+      "keyTakeaway": "Appendix C 通过三项混合 Lyapunov 函数把事件触发采样的脉冲跳变系统解耦为连续流与离散跳变两类场景，完整闭环论证了单评判器数据驱动 RL 算法的 UUB 稳定性。",
+      "evidence": {
+        "page": 12,
+        "locator": "P12 · Appendix C · Scenario II Proof of Theorem 3",
+        "verbatimQuote": "In light of the properties of limits, it is readily derived from expression (81) that J∗ α(xα(tα s+1)) + 1 2 ˜wT α(tα s+1) ˜wα(tα s+1) < J∗ α(xα(tα− s+1)) + 1 2 ˜wT α(tα− s+1) ˜wα(tα− s+1). (82) In Scenario I, the boundedness of xα has been demonstrated, thus, we can obtain J∗ α(xα,s+1) ≤J∗ α(xα,s). Based on the afore- said discussion, ΔVα(tα s+1) < 0 satisﬁes. It indicates that the UUB stability of αth auxiliary subsystem (5) and the weight estimation error ˜wα is assured.",
+        "highlightAnchors": [
+          "In light of the properties of limits",
+          "In Scenario I, the boundedness of",
+          "It indicates that the UUB stability of"
+        ],
+        "highlightKeywords": [
+          "properties of limits",
+          "boundedness of xα has been demonstrated",
+          "UUB stability of αth auxiliary subsystem"
+        ],
+        "image": "evidence/P24/P24-Q16.webp",
+        "fullPageImage": "pages/P24/p12.webp",
+        "highlightLines": 25
+      }
+    },
+    {
+      "id": "P24-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 V 节双子系统数值仿真实验式 41 及算法参数与实验现象，下列描述完全符合原文的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "两子系统的输入约束上界均设为 $\\zeta_1 = \\zeta_2 = 0.08$，设计矩阵取 $G_1 = G_2 = -3 I_{2\\times 2}$，评判器激活函数选为 5 维多项式向量 $\\phi_\\alpha(x_\\alpha) = [x_{\\alpha 1}^3, x_{\\alpha 1}^2 x_{\\alpha 2}, x_{\\alpha 1} x_{\\alpha 2}, x_{\\alpha 1} x_{\\alpha 2}^2, x_{\\alpha 2}^3]^T$，并在前 20 s 向各辅助子系统控制输入注入探测噪声；在探测噪声撤除前，权重收敛为 $\\hat{w}_1 = [0.1763, 0.1405, -0.0332, 0.0484, 0.0415]^T$ 与 $\\hat{w}_2 = [0.0590, 0.0298, 0.0443, 0.0222, 0.0685]^T$。"
+        },
+        {
+          "key": "B",
+          "text": "该仿真无需注入任何探测噪声即可实现评判器权重收敛，且激活函数采用 6 维高斯基函数，输入约束界设为 $\\zeta_1 = 1.0, \\zeta_2 = 1.2$。"
+        },
+        {
+          "key": "C",
+          "text": "根据 Figs. 6-7，两个辅助子系统的双阈值函数在约 10 s 后稳定并最终收敛至各自的下界 $\\underline{\\eta}_{1,\\alpha}$ 与 $\\underline{\\eta}_{2,\\alpha}$。"
+        },
+        {
+          "key": "D",
+          "text": "在 Table I 的通信对比中，DTAETS 的数据包发送次数介于时间触发机制 TTS 与单阈值 AETS 之间，以较高通信代价换取控制稳定性。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对论文第 7-9 页第 V 节仿真设置、Figs. 1-7 与 Table I：\n1. **模型与约束配置**：仿真对象式 41 包含两个二维子系统，输入约束上界为 $\\zeta_1 = \\zeta_2 = 0.08$，辨识器设计矩阵取负定对角阵 $G_1 = G_2 = -3 I_{2\\times 2}$，评判器神经网络激活函数为 5 维多项式向量 $\\phi_\\alpha(x_\\alpha) = [x_{\\alpha 1}^3, x_{\\alpha 1}^2 x_{\\alpha 2}, x_{\\alpha 1} x_{\\alpha 2}, x_{\\alpha 1} x_{\\alpha 2}^2, x_{\\alpha 2}^3]^T$，学习率 $\\rho_1 = 0.38, \\rho_2 = 0.12$，初值 $\\hat{w}_1(0) = 0.034 I_5, \\hat{w}_2(0) = 0.045 I_5$；\n2. **探测噪声与权重收敛**：为满足持续激励条件，实验在前 20 s 向各辅助子系统控制输入加入探测噪声，Fig. 3 表明在探测噪声撤除前，评判器权重已收敛到 $\\hat{w}_1 = [0.1763, 0.1405, -0.0332, 0.0484, 0.0415]^T$ 与 $\\hat{w}_2 = [0.0590, 0.0298, 0.0443, 0.0222, 0.0685]^T$，因此选项 B 错误；\n3. **双阈值演化方向**：第 8 页明确指出，由于双阈值函数在约 10 s 后趋于稳定，后续轨迹略去，且由式 14 可知随状态估计与采样误差趋于零，双阈值函数自适应调节并最终收敛至各自的上界 $\\overline{\\eta}_{1,\\alpha}, \\overline{\\eta}_{2,\\alpha}$，而不是下界，因此选项 C 错误；\n4. **Table I 定量对比**：与文献 [43] 的 TTS 和文献 [31] 的 AETS 相比，DTAETS 的数据包释放次数，即子系统 1 为 185 次、子系统 2 为 85 次，与传输率，即 18.5% 与 8.5%，均为三者最低，因此选项 D 错误、选项 A 完全准确。",
+      "keyTakeaway": "仿真实验通过 20 s 探测噪声确保评判器权重收敛，受限控制输入严格保持在 $[-0.08, 0.08]$ 范围内，且双阈值函数最终收敛至上界并取得三类触发机制中最低的数据包传输率。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section V · Critic Weight Convergence",
+        "verbatimQuote": "and eG,2 can ultimately tend to the zero equilibrium point. Thus, the unknown system dynamics can be approximated by imple- menting the GFHMs-based identiﬁer. Moreover, Fig. 3 displays the weight evolutions of critic-only NN based on the abovemen- tioned approximate parameters. Before the added probing noise is detached, the critic weights ˆw1 and ˆw2 can converge to the ﬁnal values ˆw1 = [0.1763, 0.1405, −0.0332, 0.0484, 0.0415]T and ˆw2 = [0.0590, 0.0298, 0.0443, 0.0222, 0.0685]T .",
+        "highlightAnchors": [
+          "ultimately tend to the zero equilibrium point",
+          "displays the weight evolutions of",
+          "Before the added probing noise is detached"
+        ],
+        "highlightKeywords": [
+          "ultimately tend to the zero equilibrium point",
+          "weight evolutions of critic-only NN",
+          "Before the added probing noise is detached"
+        ],
+        "image": "evidence/P24/P24-Q17.webp",
+        "fullPageImage": "pages/P24/p08.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P24-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "针对论文第 V 节的双子系统数值仿真对象式 41 及其完整实验参数配置，完成以下定量核验与结果分析：\n1. 依据式 41 的系统矩阵与耦合函数，显式验证 Assumption 1，包含 $c_{\\alpha r}$ 与 $F_r(x_r)$ 的合理性，与 Assumption 2，包含列满秩、范数上界与正交性条件；\n2. 依据所选 DTAETS 参数 $\\Theta_1, \\Theta_2$ 与双阈值区间，显式数值核验上界约束条件 $\\overline{\\eta}_{1,\\alpha} < \\lambda_{\\min}(\\Theta_\\alpha)/(2\\lambda_{\\max}(\\Theta_\\alpha))$ 是否满足；\n3. 结合 Figs. 1-7 与 Table I 的全部定量对比数据，从辨识精度、学习收敛、饱和约束、状态镇定以及 TTS [43]、AETS [31] 与 DTAETS 三种触发方案的通信减负比例五个方面进行系统评价。",
+      "answer": "1. 矩阵 $C_1 = [0, 0.9]^T, C_2 = [0, 1.2]^T$ 满足 $\\operatorname{rank}(C_\\alpha) = 1 < 2$；$\\lambda_1 = \\lambda_2 = [1, 0]^T$ 满足 $C_\\alpha^T \\lambda_\\alpha = 0$ 与 $\\lambda_\\alpha \\neq C_\\alpha$；$h_1 = [0.5, 0]^T, h_2 = [0.3, 0]^T$ 满足 $h_\\alpha \\neq C_\\alpha$；耦合函数满足 $|\\varphi_1(x)| \\le \\|x_1\\| + \\|x_2\\|$、$|\\varphi_2(x)| \\le 0.5\\|x_1\\| + 0.5\\|x_2\\|$，精确验证 Assumption 1 与 Assumption 2；\n2. 对子系统 1：$\\overline{\\eta}_{1,1} = 0.025 < \\frac{0.45}{2 \\times 0.75} = 0.30$；对子系统 2：$\\overline{\\eta}_{1,2} = 0.022 < \\frac{0.36}{2 \\times 0.62} \\approx 0.2903$，严格满足上界约束；\n3. Table I 定量结果表明，在 1000 次采样总量下，子系统 1 释放包数由 TTS 的 1000 次与 AETS 的 215 次降至 DTAETS 的 185 次，传输率由 100% 与 21.5% 降至 18.5%；子系统 2 由 1000 次与 106 次降至 85 次，传输率由 100% 与 10.6% 降至 8.5%，相比 TTS 分别节省 81.5% 与 91.5% 通信量，相比单阈值 AETS 进一步削减 13.95% 与 19.81% 数据包发送。",
+      "explanation": "**第一步：仿真对象式 41 对 Assumption 1 与 Assumption 2 的显式验证**\n式 41 给出的两子系统动力学中：\n- 控制输入矩阵：$C_1 = [0, 0.9]^T \\in \\mathbb{R}^{2\\times 1}$，$C_2 = [0, 1.2]^T \\in \\mathbb{R}^{2\\times 1}$；\n- 干扰输入矩阵：$h_1 = [0.5, 0]^T$，$h_2 = [0.3, 0]^T$；\n- 互联通道矩阵：$\\lambda_1 = [1, 0]^T$，$\\lambda_2 = [1, 0]^T$；\n- 漂移函数：$l_1(x_1) = [x_{12} - x_{11},\\; 0.5 x_{11}^2 x_{12} - 0.5(x_{11} + x_{12})]^T$，$l_2(x_2) = [0.5 x_{22},\\; 0.5 x_{21}\\cos^2(x_{22}) - x_{21} - 0.5 x_{22}]^T$；\n- 不确定耦合函数：$\\varphi_1(x) = (x_{11} + x_{22})\\cos(0.5 x_{21})\\sin^2(\\bar{\\lambda}_1 x_{12})$，$\\varphi_2(x) = 0.5(x_{12} + x_{22})\\cos(\\bar{\\lambda}_2 e^{x_{21}^2})$，其中 $\\bar{\\lambda}_1, \\bar{\\lambda}_2 \\in [-1, 1]$ 随机选取。需要留意原文式 41 第二行末尾将 $\\varphi_2(x)$ 误印为 $\\varphi_1(x)$，但紧随其下给出了 $\\varphi_1(x)$ 与 $\\varphi_2(x)$ 的完整定义。\n\n逐项核验假设：\n1. **Assumption 1 验证**：当 $x_1 = 0, x_2 = 0$ 时，$l_1(0) = 0, l_2(0) = 0, \\varphi_1(0) = 0, \\varphi_2(0) = 0$，原点为平衡点。利用 $|\\cos(\\cdot)| \\le 1, |\\sin^2(\\cdot)| \\le 1$ 及 $|x_{\\alpha i}| \\le \\|x_\\alpha\\|$，可得：\n$$|\\varphi_1(x)| \\le |x_{11}| + |x_{22}| \\le 1 \\cdot \\|x_1\\| + 1 \\cdot \\|x_2\\|, \\qquad |\\varphi_2(x)| \\le 0.5|x_{12}| + 0.5|x_{22}| \\le 0.5 \\cdot \\|x_1\\| + 0.5 \\cdot \\|x_2\\|$$\n与文中选取 $F_1(x_1) = \\|x_1\\|, F_2(x_2) = \\|x_2\\|, c_{11} = c_{12} = 1, c_{21} = c_{22} = 0.5$ 完全吻合。\n2. **Assumption 2 验证**：$\\|C_1\\| = 0.9, \\|C_2\\| = 1.2, \\|h_1\\| = 0.5, \\|h_2\\| = 0.3, \\|\\lambda_1\\| = \\|\\lambda_2\\| = 1$ 均为有限正常数；列满秩条件 $\\operatorname{rank}(C_1) = \\operatorname{rank}(C_2) = 1 = z_\\alpha < n_\\alpha = 2$ 成立；正交条件 $C_1^T \\lambda_1 = 0 \\times 1 + 0.9 \\times 0 = 0$、$C_2^T \\lambda_2 = 0 \\times 1 + 1.2 \\times 0 = 0$ 严格成立；且 $h_\\alpha \\neq C_\\alpha, \\lambda_\\alpha \\neq C_\\alpha$ 满足不匹配结构。\n\n**第二步：DTAETS 上界约束的数值核验**\n文中配置 $\\Theta_1 = \\operatorname{diag}\\{0.45, 0.75\\}$、$\\Theta_2 = \\operatorname{diag}\\{0.36, 0.62\\}$，双阈值范围为 $\\eta_{1,1} \\in [0.007, 0.025]$、$\\eta_{2,1} \\in [0.005, 0.015]$、$\\eta_{1,2} \\in [0.006, 0.022]$、$\\eta_{2,2} \\in [0.002, 0.018]$。计算阈值上界约束 $\\overline{\\eta}_{1,\\alpha} < \\frac{\\lambda_{\\min}(\\Theta_\\alpha)}{2\\lambda_{\\max}(\\Theta_\\alpha)}$：\n- 子系统 1：$\\frac{\\lambda_{\\min}(\\Theta_1)}{2\\lambda_{\\max}(\\Theta_1)} = \\frac{0.45}{2 \\times 0.75} = 0.30$，实际 $\\overline{\\eta}_{1,1} = 0.025 < 0.30$，留有充分裕度；\n- 子系统 2：$\\frac{\\lambda_{\\min}(\\Theta_2)}{2\\lambda_{\\max}(\\Theta_2)} = \\frac{0.36}{2 \\times 0.62} \\approx 0.2903$，实际 $\\overline{\\eta}_{1,2} = 0.022 < 0.2903$，同样严格成立。\n\n**第三步：五维定量结果综合评价**\n1. **GFHMs 辨识精度**：在增益 $\\varrho_1^1=1.02, \\varrho_2^1=0.95, \\varrho_{11}^2=1.21, \\varrho_{12}^2=1.48, \\varrho_{21}^2=1.16, \\varrho_{22}^2=1.52, \\varrho_1^3=1.07, \\varrho_2^3=1.05, \\varrho_{11}^4=1.98, \\varrho_{12}^4=1.53, \\varrho_{21}^4=2.03, \\varrho_{22}^4=1.45$ 及 $G_1 = G_2 = -3 I_{2\\times 2}$ 下，Figs. 1-2 显示两子系统状态估计误差 $e_{G,1}$ 与 $e_{G,2}$ 迅速衰减并最终趋于原点，说明未知漂移与输入矩阵被有效辨识；\n2. **单评判器 RL 收敛性**：Fig. 3 显示在前 20 s 探测噪声撤除之前，五维评判器权重 $\\hat{w}_1, \\hat{w}_2$ 稳定收敛至 $[0.1763, 0.1405, -0.0332, 0.0484, 0.0415]^T$ 与 $[0.0590, 0.0298, 0.0443, 0.0222, 0.0685]^T$；\n3. **输入饱和与全局镇定**：Fig. 4 显示两路事件触发控制输入 $\\hat{u}_1(x_{1,s}), \\hat{u}_2(x_{2,s})$ 全程严格保持在 $[-0.08, 0.08]$ 内；Fig. 5 显示初值 $x_1(0) = [1.5, -0.8]^T, x_2(0) = [1.5, 0.8]^T$ 的全部四个状态分量均收敛稳定；\n4. **双阈值自适应行为**：Figs. 6-7 表明两个子系统的双阈值函数在前 10 s 内随状态误差动态回调并最终平稳收敛至各自上界 $\\overline{\\eta}_{1,1}=0.025, \\overline{\\eta}_{2,1}=0.015, \\overline{\\eta}_{1,2}=0.022, \\overline{\\eta}_{2,2}=0.018$；\n5. **Table I 多机制通信定量对比**：在 1000 次总采样点中，子系统 1 的释放数据包与传输率在 TTS [43] 下为 1000 次即 100%，在单阈值 AETS [31] 下为 215 次即 21.5%，在 DTAETS 下进一步降至 185 次即 18.5%；子系统 2 在 TTS 下为 1000 次即 100%，在 AETS 下为 106 次即 10.6%，在 DTAETS 下进一步降至 85 次即 8.5%。相比 TTS 分别降低 81.5% 与 91.5% 的通信传输，相比单阈值 AETS 又额外削减了 13.95% 与 19.81% 的触发次数，验证了 DTAETS 在缓解带宽压力与计算负担方面的显著优势。",
+      "keyTakeaway": "完整参数核验不仅印证了 Assumptions 1-2 与 DTAETS 阈值上界不等式，而且通过 Table I 量化出 DTAETS 将两个子系统的传输率分别压低至 18.5% 与 8.5%，同时优于 TTS 与单阈值 AETS。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Section V · Figs. 6-7 & Table I Comparison",
+        "verbatimQuote": "Since the dual threshold functions have been stable about 10 s, the relevant trajectories are omitted after 10 s. It is not complex to deduce that the dual threshold functions can adap- tively regulate and eventually converge to their upper bounds. To further validate the merit of the proposed DTAETS, the compar- ative results are presented in Table I by utilizing time-triggered scheme (TTS) in [43] and AETS in [31]. Obviously, the released packages and the transmission ratio under DTAETS are both the minimum. Hence, the designed DTAETS can alleviate the network occupancy and computational pressure.",
+        "highlightAnchors": [
+          "the dual threshold functions have been stable about",
+          "eventually converge to their upper bounds",
+          "alleviate the network occupancy and computational pressure"
+        ],
+        "highlightKeywords": [
+          "eventually converge to their upper bounds",
+          "released packages and the transmission ratio under DTAETS are both the minimum",
+          "alleviate the network occupancy and computational pressure"
+        ],
+        "image": "evidence/P24/P24-Q18.webp",
+        "fullPageImage": "pages/P24/p08.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P24-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "在论文第 VI 节结论部分，作者明确指出了开放通信网络中存在的一类实际威胁以及下一步重点探索的研究方向，该未来研究方向是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "鉴于开放通信网络中存在网络攻击，未来将面向受约束网络化互联系统探索数据驱动安全控制方案。"
+        },
+        {
+          "key": "B",
+          "text": "鉴于单评判器网络无法扩展至三维以上系统，未来将放弃 GFHMs 辨识器并退回传统时间触发线性二次调节器设计。"
+        },
+        {
+          "key": "C",
+          "text": "鉴于双阈值事件触发机制会产生无限次 Zeno 触发，未来研究的首要任务是引入集中式通信中心以消除所有局部控制器。"
+        },
+        {
+          "key": "D",
+          "text": "作者声明现有算法已解决开放网络环境中的全部安全与物理约束问题，未在结论中提出任何后续研究方向。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "直接核对论文第 9 页第 VI 节结论末尾两句原文：\n“It should be noted that the cyber attacks exist in the open communication network. Thus, the data-driven security control scheme will be explored for the constrained NISs in the future research.”\n1. 作者明确指出，开放通信网络中客观存在网络攻击威胁，而当前工作主要聚焦于带宽受限下的事件触发通信与未知动态学习，尚未将恶意网络攻击纳入统一防御设计；\n2. 因此，作者明确提出下一步将面向受约束网络化互联系统深入研究数据驱动安全控制方案；\n3. 选项 B、C、D 均与结论原文明显相悖，只有选项 A 准确对应原文。",
+      "keyTakeaway": "论文在结论中明确指出开放通信网络中的网络攻击风险，并将面向受约束 NISs 的数据驱动安全控制列为后续核心研究方向。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VI · Conclusion & Future Research",
+        "verbatimQuote": "the critic-sole NN structure. Then, the UUB stability of auxil- iary subsystems and the weight estimation error is guaranteed. Eventually, the effectiveness of the presented algorithm can be validated via a simulation experiment. It should be noted that the cyber attacks exist in the open communication network. Thus, the data-driven security control scheme will be explored for the constrained NISs in the future research.",
+        "highlightAnchors": [
+          "the weight estimation error is guaranteed",
+          "effectiveness of the presented algorithm can be",
+          "will be explored for the constrained NISs"
+        ],
+        "highlightKeywords": [
+          "critic-sole NN structure",
+          "cyber attacks exist in the open communication network",
+          "data-driven security control scheme"
+        ],
+        "image": "evidence/P24/P24-Q19.webp",
+        "fullPageImage": "pages/P24/p09.webp",
+        "highlightLines": 6
+      }
+    },
+    {
+      "id": "P24-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "请基于第 VI 节结论并结合全文理论推导与仿真验证，完成以下系统性总结与评述：\n1. 按逻辑顺序完整串联全篇论文五段式核心技术闭环；\n2. 从理论假设条件与实际工程部署两个层面，客观剖析该控制框架目前存在的限制与前提依赖；\n3. 结合结论中提出的“面向网络攻击的数据驱动安全控制”展望，指出后续研究在 DTAETS 触发机制、GFHMs 辨识器与单评判器 RL 三个环节需要进一步解决的关键技术问题。",
+      "answer": "1. 全文五段式闭环依次为：将含约束与不匹配干扰的 NISs 分散调节转化为 N 个辅助子系统最优控制与 HJIE 求解；设计融合上次触发与当前采样状态的 DTAETS 构建事件触发增强型 HJIE；用 GFHMs 辅助辨识器在线同步估计未知漂移与输入动态；以单评判器神经网络数据驱动 RL 近似求解 HJIE；通过三项定理保证系统状态、辨识误差与评判器权重误差全部 UUB 并经数值仿真验证；\n2. 现有理论与工程限制包括：需提前满足正交结构 $C_\\alpha^T \\lambda_\\alpha(x_\\alpha)=0$ 及已知 $h_\\alpha(x_\\alpha), \\lambda_\\alpha(x_\\alpha)$，假设全状态可测且依赖外加 20 s 探测噪声满足持续激励条件，离线分步辨识与控制或权重耦合误差未做联合闭环分析，且未建模时延、丢包与恶意网络攻击；\n3. 面向未来数据驱动安全控制，需在 DTAETS 中引入抗 DoS/FDI 攻击的弹性触发与异常检测机制，在 GFHMs 辨识器中增强对篡改量测数据的鲁棒估计能力，并在单评判器 RL 中把攻击信号纳入多博弈 HJIE 框架以保证受攻击下的安全 UUB 稳定性。",
+      "explanation": "**一、全文五段式核心技术闭环梳理**\n根据论文第 9 页第 VI 节结论与前五节内容，全文技术体系由五个前后衔接的环节构成：\n1. **问题转化**：针对含控制输入饱和约束、未知动态与不匹配互联/外扰的 NISs，引入带辅助控制信号的辅助子系统与融合状态调节、互联补偿、非二次饱和控制代价和外扰博弈项的性能指标函数，将原分散镇定问题等价转化为 $N$ 个辅助子系统的 HJIE 求解问题；\n2. **双阈值事件触发机制构建**：同时利用上一次触发状态与当前采样状态设计双指数型阈值函数 DTAETS，在保障调节性能的前提下压缩网络传输与计算负载，并导出零阶保持下的 DTAETS 增强型 HJIE；\n3. **GFHMs 辅助无模型系统辨识**：利用 GFHMs 紧集万能逼近性、免精确前件设定与少参数特性，结合设计矩阵 $G_\\alpha$ 与 Kronecker 积增广表示构造在线辨识器，同步估计未知漂移动态 $l_\\alpha(x_\\alpha)$ 与未知输入矩阵 $C_\\alpha$，消除对系统内部模型的模型依赖；\n4. **单评判器数据驱动分散 RL 求解**：在辨识重构模型基础上，仅用单一评判器神经网络近似最优值函数并解析导出近似受限控制律、近似辅助控制律与近似最坏干扰策略，通过归一化梯度下降更新评判器权重；\n5. **严格稳定性证明与仿真验证**：通过 Theorem 1-3 依次建立理想事件触发闭环全局 UUB、辨识器状态与四类参数误差收敛有界以及单评判器近似闭环在连续流与跳变时刻双场景下的 UUB 稳定性，并由双子系统数值仿真与 Table I 对比得到验证。\n\n**二、现有理论假设与工程实现的客观限制**\n1. **模型结构假设限制**：虽然去除了对 $l_\\alpha(x_\\alpha)$ 与 $C_\\alpha$ 的已知要求，但 Assumption 1-2 仍要求干扰动态 $h_\\alpha(x_\\alpha)$、互联通道矩阵 $\\lambda_\\alpha(x_\\alpha)$ 以及耦合界函数 $F_r(x_r)$ 已知，且要求满足严格正交条件 $C_\\alpha^T \\lambda_\\alpha(x_\\alpha) = 0$ 与 $\\operatorname{rank}(C_\\alpha) = z_\\alpha < n_\\alpha$，在一般非正交或输入矩阵随状态时变 $C_\\alpha(x_\\alpha)$ 的场景中难以直接套用；\n2. **全状态量测与持续激励依赖**：系统默认全部子系统状态 $x_\\alpha$ 直接可测，未涉及部分状态不可测时的观测器设计；同时单评判器权重收敛条件 $\\lambda_{\\min}(\\Phi_\\alpha) > 0$ 在工程实现中仍需人为向控制通道注入长达 20 s 的探测噪声，尚未结合经验回放或并发学习机制来放松持续激励要求；\n3. **两阶段误差解耦近似**：第 III-C 节在辨识器收敛后直接用重构值 $\\hat{l}_\\alpha, \\bar{C}_\\alpha$ 替换真实 $l_\\alpha, C_\\alpha$ 进行第 IV 节分析，未在 Theorem 3 中显式耦合残留辨识误差对评判器学习最终界的影响；\n4. **开放网络非理想与安全缺失**：通信网络仅考虑带宽受限下的周期采样事件触发，尚未处理网络传输时延、随机丢包以及恶意网络攻击。\n\n**三、面向网络攻击的数据驱动安全控制未来拓展路径**\n对应第 VI 节结论明确提出的研究方向，将现有框架向面向网络攻击的数据驱动安全控制拓展，应在以下三个关键环节协同推进：\n1. **安全弹性 DTAETS 设计**：在虚假数据注入攻击 FDI 或拒绝服务攻击 DoS 作用下，当前采样状态 $x_\\alpha(t_s^\\alpha + \\bar{l}_\\alpha h)$ 可能被恶意篡改或阻断；需为双阈值判据增设基于残差核验的异常包过滤机制与 DoS 休眠期恢复补偿策略，防止攻击者诱导高频误触发或长期拒触发；\n2. **抗篡改 GFHMs 辨识器**：当攻击信号混入输入输出量测通道时，常规自适应律式 27 会将攻击偏差误学为系统参数导致权重漂移；需引入鲁棒死区修正、攻击估计补偿或分布式安全观测器，确保 GFHMs 辨识器在受攻击数据下保持有界精度；\n3. **安全博弈型单评判器 RL**：将恶意网络攻击策略与外部自然干扰共同建模为多参与者对抗博弈或切换随机 HJIE，在评判器学习律中融合经验回放以减少在线探测噪声暴露窗口，并建立同时涵盖正常通信区间、攻击中断区间与触发跳变时刻的混合 Lyapunov 稳定性分析。",
+      "keyTakeaway": "全篇工作构建了从不匹配约束互联建模到 GFHMs 辨识、双阈值 DTAETS 与单评判器 RL 的完整数据驱动方案，而解除正交结构限制、免探测噪声学习以及抵御开放网络中的网络攻击是后续核心演进方向。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Section VI · Conclusion",
+        "verbatimQuote": "This article concentrates on the data-driven decentralized controller design for the constrained-input NISs with unknown dynamics. By devising an appropriate performance function, the investigated regulation problem is converted into solv- ing the HJIE for N auxiliary subsystems. On the ground of dual threshold functions, a novel DTAETS is proposed to relieve the computational and communication pressure. Afterwards, the DTAETS-boosted HJIE is constructed for the constrained auxiliary subsystems. With the aim of handling the unavailable system parameters, we present a GFHMs-assisted identiﬁer to approximate the drift and input dynamics. On this basis, a data-driven decentralized RL algorithm is proposed within",
+        "highlightAnchors": [
+          "This article concentrates on the data-driven decentralized",
+          "a novel DTAETS is proposed to relieve",
+          "a data-driven decentralized RL algorithm is proposed"
+        ],
+        "highlightKeywords": [
+          "data-driven decentralized controller design",
+          "novel DTAETS is proposed to relieve the computational and communication pressure",
+          "GFHMs-assisted identiﬁer to approximate the drift and input dynamics"
+        ],
+        "image": "evidence/P24/P24-Q20.webp",
+        "fullPageImage": "pages/P24/p09.webp",
+        "highlightLines": 12
+      }
+    }
+  ]
+}

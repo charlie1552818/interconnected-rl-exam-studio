@@ -1,0 +1,875 @@
+{
+  "paperId": "P14",
+  "code": "P14",
+  "order": 14,
+  "title": "A Decentralized Learning Control Scheme for Constrained Nonlinear Interconnected Systems Based on Dynamic Event-Triggered Mechanism",
+  "titleZh": "基于动态事件触发机制的受约束非线性互联系统分散学习控制方案",
+  "authors": "Jing Wang, Jiacheng Wu, Hao Shen, Jinde Cao, and Leszek Rutkowski",
+  "year": 2023,
+  "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+  "venueShort": "TSMC-S",
+  "volIssuePages": "Vol. 53, No. 8, pp. 4934-4943, August 2023",
+  "doi": "10.1109/TSMC.2023.3257871",
+  "url": "https://ieeexplore.ieee.org/document/10088168/",
+  "pdfFilename": "14 Wang et al. - 2023 - TSMC-S - Decentralized Learning Control Based on Dynamic Event-Triggered Mechanism.pdf",
+  "pageCount": 10,
+  "tags": [
+    "非线性互联系统",
+    "积分强化学习",
+    "动态事件触发机制",
+    "非对称输入约束",
+    "不匹配互联",
+    "评判神经网络"
+  ],
+  "summaryZh": "该论文面向存在部分未知漂移动力学、非对称控制输入饱和、不匹配互联项与外部扰动的连续时间非线性互联系统，构建了基于积分强化学习与动态事件触发机制的分散最优学习控制方案。论文借助 Moore-Penrose 伪逆与正交性条件将原互联子系统转化为含辅助控制输入的隔离辅助子系统，在折扣非二次代价函数中嵌入双曲正切逆函数积分以严格处理非对称执行器限幅，并依托积分 Bellman 方程在策略评估阶段省去系统漂移动力学。在执行阶段，论文仅采用单评判神经网络逼近最优值函数并通过非周期脉冲梯度下降律更新权重，同时引入含内部动态变量的动态事件触发机制，使采样、控制器、扰动策略与评判权重仅在触发时刻同步更新。通过 Lyapunov 稳定性理论，论文严格证明了理想事件触发、静态事件触发神经网络与动态事件触发神经网络三种情形下的闭环信号最终一致有界性，并在二维非线性互联数值系统与三机互联电力系统上验证了动态触发方案相比时间触发与静态事件触发显著降低通信与计算开销的效果。",
+  "sectionCoverage": [
+    {
+      "id": "intro",
+      "name": "引言与研究动机",
+      "pages": "P1-P2",
+      "keyPoints": [
+        "非线性互联系统在计算机网络、电力系统与生物系统中的广泛应用及分散控制思想",
+        "非对称输入饱和约束与非二次双曲正切代价函数相比对称限幅方案的实用价值",
+        "常规 ADP 依赖完全已知模型、辨识网络引入辨识误差与 IRL 免漂移动力学的优势对比",
+        "时间触发 TTM、静态事件触发 SETM 与引入动态变量的动态事件触发 DETM 的演进关系",
+        "引言明确提出的两项研究难题与三项主要学术贡献"
+      ]
+    },
+    {
+      "id": "formulation",
+      "name": "系统建模与核心假设",
+      "pages": "P2-P4",
+      "keyPoints": [
+        "含 N 个连续时间子系统、不匹配互联与外部 L2 扰动的受约束模型式 1 与非对称饱和集式 2",
+        "Assumption 1 平衡点条件与不匹配互联分解及上界函数假设",
+        "Assumption 2 输入矩阵连续可微、满列秩及正交性条件与 Assumption 3 动态矩阵有界性",
+        "Moore-Penrose 伪逆构造辅助子系统式 3 并利用正交性化简为隔离辅助子系统式 4",
+        "Assumption 4 最优策略关于采样误差的 Lipschitz 条件与 Assumption 5 神经逼近策略残差有界性"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "控制器与强化学习算法设计",
+      "pages": "P3-P5",
+      "keyPoints": [
+        "折扣非二次代价函数式 5、非对称输入惩罚积分式 6、HJI 方程式 8 与 Hamilton 函数式 9",
+        "Bellman 极小极大最优性条件式 10 与连续时间最优控制、最坏扰动、辅助策略式 11",
+        "积分强化学习 Bellman 方程式 12-13 与 Remark 1 免漂移动力学策略评估机制",
+        "单评判神经网络式 17-18、中值定理误差展开式 19、执行策略式 21 与脉冲梯度下降权值更新律式 22-23",
+        "静态事件触发阈值式 25-27、内部动态变量微分方程式 28、动态阈值式 29-31 及 Remark 2-3"
+      ]
+    },
+    {
+      "id": "proofs",
+      "name": "引理、定理与完整数学证明",
+      "pages": "P4-P5, P7-P9",
+      "keyPoints": [
+        "Theorem 1 与 Appendix A：理想事件触发策略下原互联系统式 1 的最终一致有界性证明与矩阵正交对角化分析",
+        "Theorem 2 与 Appendix B Case I：脉冲 Lyapunov 函数在连续流区间的导数放缩与状态有界集推导",
+        "Theorem 2 与 Appendix B Case II：触发跳变时刻残差递推、权值误差二次不等式求解与显式收敛半径",
+        "Theorem 3 与 Appendix C：增广 Lyapunov 函数中静态项精确抵消及状态与动态变量联合有界性证明",
+        "Remark 3：基于 Assumptions 2 与 3 保证最小触发间隔严格为正并排除芝诺现象的机制"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "仿真实验与结果分析",
+      "pages": "P5-P7",
+      "keyPoints": [
+        "算例 1 二维非线性互联系统式 32 参数配置、评判权重非周期收敛及非对称输入收敛至非 0 点 1 与 0.5",
+        "算例 1 触发率量化对比、表 I 滤波参数与连接参数双单调灵敏度规律及表 II 三类触发机制四项指标对比",
+        "算例 2 三机互联电力系统状态微分方程、表 III 物理参数、非匹配电功率互联与 6 维二次评判基函数",
+        "算例 2 最小触发间隔 0.01 s 验证无芝诺现象以及开环发散与闭环稳定状态响应对比"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name": "结论与未来展望",
+      "pages": "P7",
+      "keyPoints": [
+        "IRL 去除漂移动力学依赖与 DETM 间歇更新策略及评判权重的总体研究结论",
+        "TEM、SETM 与 DETM 仿真对比所证实的通信传输负担降低效果",
+        "现有方案在模型矩阵已知、正交性、初始容许策略、探测噪声与 UUB 精度方面的理论与工程局限",
+        "将所提分散动态事件触发学习控制方案推广至实际工程系统的未来展望"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P14-Q01",
+      "type": "mcq",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于引言部分对非线性互联系统分散控制、自适应动态规划 ADP、积分强化学习 IRL 以及事件触发机制演进脉络的论述，下列说法完全准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "常规 ADP 方法多依赖系统动态信息完全已知，IRL 借助积分 Bellman 方程可在学习过程中去除对系统漂移动力学的依赖；静态事件触发机制 SETM 的阈值仅与当前状态相关而未计入历史信息，动态事件触发机制 DETM 通过引入动态变量调节阈值，相比 TTM 与 SETM 能够产生更大的触发间隔。"
+        },
+        {
+          "key": "B",
+          "text": "文献 [10] 利用非二次代价函数已完整解决了非对称输入饱和约束问题，而文献 [11] 则通过构造辅助系统将其退化为对称输入限幅问题以便分析。"
+        },
+        {
+          "key": "C",
+          "text": "IRL 方法在积分 Bellman 方程中可同时消除系统漂移动力学 $f_\\alpha$、输入动态 $g_\\alpha$ 与外部扰动矩阵 $h_\\alpha$ 的信息需求，但必须配套使用时间触发机制 TTM 以保证前向学习过程避免维数灾难。"
+        },
+        {
+          "key": "D",
+          "text": "静态事件触发机制 SETM 在每次判断时都会累积全部历史触发信息从而显著增加计算开销，而动态事件触发机制 DETM 仅利用当前状态瞬时值来简化阈值计算。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "在论文第 1 页至第 2 页引言中，作者依次梳理了四条技术主线。第一，Bakule 在文献 [8] 中提出的分散控制将大规模非线性互联系统的整体控制转化为若干隔离孤立子系统的控制问题。第二，针对执行器饱和约束，文献 [10] 采用最优控制与非二次代价函数处理的输入约束是对称的，而 Yang 等人在文献 [11] 中向代价函数引入改进的双曲正切函数以处理非对称输入约束，故选项 B 将文献 [10] 与 [11] 颠倒。第三，常规 ADP 通过前向学习机制避免维数灾难，但文献 [19] 至 [21] 等多数方法假设系统动态信息完全已知；Vrabie 与 Lewis 在文献 [22] 中提出的 IRL 利用积分 Bellman 方程去除了学习过程对漂移动力学的需求，而不是去除输入动态与扰动矩阵，且既有 IRL 文献多基于时间触发机制 TTM 运行，造成冗余控制更新与不必要的数据传输，故选项 C 错误。第四，文献 [25] 至 [29] 的事件触发阈值仅与当前状态有关而不考虑历史数值，属于静态事件触发机制 SETM；Girard 在文献 [30] 中引入动态变量来动态调节触发阈值形成动态事件触发机制 DETM，Mu 等人在文献 [31] 中将其用于最优控制并证实 DETM 相比 TTM 与 SETM 能产生更大的触发间隔，故选项 D 将 SETM 与 DETM 的特性颠倒。因此选项 A 完全正确。",
+      "keyTakeaway": "IRL 通过积分 Bellman 方程免除漂移动力学依赖，DETM 通过动态变量引入历史信息以动态调节阈值，从而比 TTM 与 SETM 产生更大的触发间隔。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Introduction",
+        "verbatimQuote": "Note that the aforementioned literature works mainly focus on the situation, where the event threshold is only related to current states without concerning the previous values, which can be regarded as the static ETM (SETM). In order to further reduce the redundant transmission, Girard [30] proposed a dynamic ETM (DETM) by introducing a dynamic variable to adjust its triggering threshold. Inspired by [30], Mu et al. [31] designed the optimal control policy by employing DETM. Compared with TTM and SETM, DETM can generate larger triggering intervals [31].",
+        "highlightAnchors": [
+          "where the event threshold is only related to current states",
+          "by introducing a dynamic variable to adjust its triggering threshold",
+          "DETM can generate larger triggering intervals"
+        ],
+        "highlightKeywords": [
+          "only related to current states without concerning the previous values",
+          "introducing a dynamic variable to adjust its triggering threshold",
+          "larger triggering intervals"
+        ],
+        "image": "evidence/P14/P14-Q01.webp",
+        "fullPageImage": "pages/P14/p02.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P14-Q02",
+      "type": "solution",
+      "sectionId": "intro",
+      "sectionLabel": "引言与研究动机",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "论文在第 2 页引言结尾明确指出了面向含不匹配互联、非对称输入约束与外部扰动的非线性互联系统设计最优学习控制器时面临的两项核心难题，并归纳了全文的三项主要贡献。请完整阐述这两项核心难题与三项主要贡献，并说明每一项相对于既有文献的具体突破。",
+      "answer": "两项核心难题分别为：第一，系统动态信息难以精确获取，若按文献 [28]、[32]、[33] 构造辨识神经网络会使算法更复杂并引入辨识误差，因此需要在 IRL 框架下直接设计面向多约束非线性互联系统的最优控制算法；第二，鉴于文献 [34] 表明 DETM 能进一步节约通信资源，需要把 DETM 引入非线性互联系统的最优控制分析。三项主要贡献依次为：第一，相比文献 [23]、[35]、[36]，同时将非对称输入约束与不匹配互联纳入非线性互联系统建模与控制，增强了工程实用性；第二，在 IRL 框架下求解受约束非线性互联系统的最优控制问题，在学习过程中避免使用系统漂移动力学，拓展了文献 [28] 与 [37] 的研究；第三，首次面向受约束非线性互联系统设计新型 DETM 以降低通信资源消耗，相比文献 [21] 的时间触发与文献 [38] 的静态事件触发，能够借助动态变量动态调整触发阈值。",
+      "explanation": "第一步梳理引言提出的两项核心研究难题。在将积分强化学习 IRL 与动态事件触发机制 DETM 结合以求解含不匹配互联、非对称输入约束和外部扰动的非线性互联系统最优控制问题时，作者基于既有研究概括了两个关键障碍：\n1. 未知系统动态处理难题：依据文献 [23]，实际系统的完整动力学信息通常难以获得。既有文献 [28]、[32]、[33] 采用的解决思路是额外构建辨识神经网络来逼近未知动态，但这种做法不仅显著提高了算法结构复杂度与计算量，而且不可避免地引入辨识误差，影响后续最优策略求解精度。因此，论文提出的第一个研究问题是在不依赖辨识网络的前提下，直接在 IRL 框架中构建适用于多约束非线性互联系统的最优控制算法。\n2. 通信与计算资源进一步压缩难题：依据文献 [34]，引入内部动态变量的 DETM 相比时间触发与静态事件触发具备更强的通信资源节约能力。但将其融入多子系统、多约束非线性互联系统的分散最优学习与闭环稳定性分析仍缺乏充分结果。因此，论文提出的第二个研究问题是引入 DETM 来分析并设计受约束非线性互联系统的分散最优控制。\n\n第二步逐项展开论文总结的三项主要贡献及其对既有文献的具体拓展：\n1. 多约束与不匹配互联的综合建模：与文献 [23]、[35]、[36] 主要针对单一非线性系统或未同时计及非对称饱和与不匹配互联的情形不同，该论文在非线性互联系统框架下同时考虑非对称执行器输入饱和约束、不匹配互联耦合以及外部扰动，使所提分散控制方案更贴合电力系统等实际物理对象。\n2. 基于 IRL 框架的无漂移动力学学习设计：该论文最具代表性的突破是在 IRL 框架内求解受约束非线性互联系统的分散最优控制问题。依托折扣积分 Bellman 方程，算法在策略评估与评判权重学习阶段完全不需要系统漂移动力学 $f_\\alpha(x_\\alpha)$，避免了文献 [28] 依赖辨识器-评判器结构所带来的网络复杂度与辨识误差，并拓展了文献 [28] 与 [37] 的研究成果。\n3. 面向受约束非线性互联系统的新型 DETM 构造：论文首次尝试为受约束非线性互联系统设计新型动态事件触发机制以削减通信资源占用。与文献 [21] 采用的时间驱动机制 TEM 以及文献 [38] 采用的静态事件触发机制 SETM 相比，所提 DETM 引入了由一阶滤波动力学驱动的动态变量 $T_\\alpha$，能够根据历史触发误差信息动态抬升或调节触发阈值，并实现采样、控制律、扰动策略与评判权重的同步间歇更新。",
+      "keyTakeaway": "论文以 IRL 替代辨识网络消除漂移动力学需求与辨识误差，以新型 DETM 替代 TTM 与 SETM 进一步压缩通信与权重更新开销，并同步处理非对称输入约束与不匹配互联。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section I · Challenges & Contributions",
+        "verbatimQuote": "First, according to [23], system dynamic information is difficult to be obtained. One way is to construct identification NNs [28], [32], [33], which makes the algorithm more complex and will bring identification errors. In view of this fact, can we design an optimal control algorithm for NISs with multiconstraints within the framework of IRL? This article will address this issue. Second, based on the research in [34], DETM is capable of further saving communication resources. Because of this feature, can we introduce DETM to analyze the optimal control problem for NISs? This article will tackle this issue.",
+        "highlightAnchors": [
+          "One way is to construct identification NNs",
+          "makes the algorithm more complex and will bring",
+          "introduce DETM to analyze the optimal control problem"
+        ],
+        "highlightKeywords": [
+          "identification NNs",
+          "within the framework of IRL",
+          "further saving communication resources"
+        ],
+        "image": "evidence/P14/P14-Q02.webp",
+        "fullPageImage": "pages/P14/p02.webp",
+        "highlightLines": 9
+      }
+    },
+    {
+      "id": "P14-Q03",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "考察论文第 II 节建立的连续时间受约束非线性互联系统式 1、非对称饱和集合式 2 以及 Assumption 1 至 Assumption 3，下列说法完全符合原文定义的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "各子系统控制输入满足 $u_{\\min}^\\alpha \\le u_i^\\alpha \\le u_{\\max}^\\alpha$ 且 $|u_{\\min}^\\alpha| \\neq |u_{\\max}^\\alpha|$，外部扰动满足 $w_\\alpha(t) \\in L_2(0, \\infty)$；不匹配互联项满足 $\\Delta_\\alpha(x_\\alpha) = k_\\alpha(x_\\alpha) d_\\alpha(x)$ 且 $k_\\alpha(x_\\alpha) \\neq g_\\alpha(x_\\alpha)$、$g_\\alpha^T(x_\\alpha) k_\\alpha(x_\\alpha) = 0$；同时 $g_\\alpha(x_\\alpha)$ 满列秩即 $\\operatorname{rank}(g_\\alpha(x_\\alpha)) = m_\\alpha < n_\\alpha$ 且 $g_\\alpha, h_\\alpha, k_\\alpha$ 均有已知正范数上界。"
+        },
+        {
+          "key": "B",
+          "text": "不匹配互联项满足 $\\Delta_\\alpha(x_\\alpha) = g_\\alpha(x_\\alpha) d_\\alpha(x)$，其中 $d_\\alpha(x)$ 为已知函数而 $k_\\alpha(x_\\alpha)$ 为未知互联矩阵，且要求输入矩阵满足行满秩条件 $\\operatorname{rank}(g_\\alpha(x_\\alpha)) = n_\\alpha < m_\\alpha$。"
+        },
+        {
+          "key": "C",
+          "text": "Assumption 2 要求对任意 $x_\\alpha \\in \\mathbb{R}^{n_\\alpha}$ 满足 $g_\\alpha^T(x_\\alpha) h_\\alpha(x_\\alpha) = 0$，以使外部扰动通道与控制输入通道严格正交，而 $g_\\alpha(x_\\alpha)$ 与 $k_\\alpha(x_\\alpha)$ 之间不需要满足正交关系。"
+        },
+        {
+          "key": "D",
+          "text": "Assumption 3 要求系统漂移动力学 $f_\\alpha(x_\\alpha)$ 的全局范数上界 $\\varpi_{f\\alpha}$ 为已知正常数，而对 $g_\\alpha(x_\\alpha), h_\\alpha(x_\\alpha), k_\\alpha(x_\\alpha)$ 的范数不作有界性假设。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对第 2 页模型式 1、式 2 及 Assumption 1 至 Assumption 3。第一，第 $\\alpha$ 个子系统动力学式 1 为 $\\dot{x}_\\alpha(t) = f_\\alpha(x_\\alpha(t)) + g_\\alpha(x_\\alpha(t))u_\\alpha(t) + h_\\alpha(x_\\alpha(t))w_\\alpha(t) + \\Delta_\\alpha(x_\\alpha(t))$，其中 $w_\\alpha(t) \\in L_2(0, \\infty)$，控制输入位于非对称饱和集 $\\pounds_\\alpha = \\{u_{\\min}^\\alpha \\le u_i^\\alpha \\le u_{\\max}^\\alpha, |u_{\\min}^\\alpha| \\neq |u_{\\max}^\\alpha|\\}$。其次，Assumption 1 规定当 $u_\\alpha = 0$ 且 $\\Delta_\\alpha(x_\\alpha) = 0$ 时 $x_\\alpha = 0$ 为平衡点，不匹配互联项分解为 $\\Delta_\\alpha(x_\\alpha) = k_\\alpha(x_\\alpha)d_\\alpha(x)$，其中 $k_\\alpha(x_\\alpha)$ 已知且 $k_\\alpha(x_\\alpha) \\neq g_\\alpha(x_\\alpha)$，$d_\\alpha(x)$ 未知但满足上界 $\\|d_\\alpha(x)\\| \\le \\sum_{\\beta=1}^N \\varsigma_{\\alpha\\beta} P_{\\alpha\\beta}(x_\\beta)$ 且 $d_\\alpha(0)=0, P_{\\alpha\\beta}(0)=0$，故选项 B 把匹配与不匹配条件、已知与未知对象及列满秩条件全部弄反。再次，Assumption 2 规定 $g_\\alpha(x_\\alpha)$ 连续可微、列满秩即 $\\operatorname{rank}(g_\\alpha(x_\\alpha)) = m_\\alpha < n_\\alpha$、$g_\\alpha(0) = 0$，且对一切 $x_\\alpha \\in \\mathbb{R}^{n_\\alpha}$ 满足 $g_\\alpha^T(x_\\alpha)k_\\alpha(x_\\alpha) = 0$，正交对象是控制输入矩阵 $g_\\alpha$ 与互联分布矩阵 $k_\\alpha$，而不是 $g_\\alpha$ 与扰动矩阵 $h_\\alpha$，故选项 C 错误。最后，Assumption 3 假定存在已知正常数 $\\varpi_{g\\alpha}, \\varpi_{h\\alpha}, \\varpi_{k\\alpha} > 0$ 使得 $\\|g_\\alpha(x_\\alpha)\\| \\le \\varpi_{g\\alpha}$、$\\|h_\\alpha(x_\\alpha)\\| \\le \\varpi_{h\\alpha}$、$\\|k_\\alpha(x_\\alpha)\\| \\le \\varpi_{k\\alpha}$，并不要求已知 $f_\\alpha$ 的范数上界，故选项 D 错误。因此选项 A 准确无误。",
+      "keyTakeaway": "模型与前三条假设的核心支点是：不匹配互联可分解为已知 $k_\\alpha$ 与有界未知 $d_\\alpha$ 之积，$g_\\alpha$ 满列秩且与 $k_\\alpha$ 严格正交，$g_\\alpha, h_\\alpha, k_\\alpha$ 具有已知正范数上界。",
+      "evidence": {
+        "page": 2,
+        "locator": "P2 · Section II · Assumptions 2–3",
+        "verbatimQuote": "Assumption 2: gα(xα) is continuously differentiable satisfying rank(gα(xα)) = mα < nα and gα(0) = 0. Moreover, for ∀xα ∈Rnα, gT α(xα)kα(xα) = 0 is satisfied. Assumption 3: For ∀xα ∈ Rnα, ∥gα(xα)∥ ≤ ϖgα, ∥hα(xα)∥≤ϖhα, and ∥kα(xα)∥≤ϖkα with ϖgα > 0, ϖhα > 0 and ϖkα > 0 are the known constants.",
+        "highlightAnchors": [
+          "is continuously differentiable satisfying",
+          "is satisfied",
+          "are the known constants"
+        ],
+        "highlightKeywords": [
+          "continuously differentiable",
+          "gT α(xα)kα(xα) = 0",
+          "known constants"
+        ],
+        "image": "evidence/P14/P14-Q03.webp",
+        "fullPageImage": "pages/P14/p02.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P14-Q04",
+      "type": "mcq",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 III 节引入的 Assumption 4 与 Assumption 5 的数学表述及其在定理证明中的具体作用，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "Assumption 4 假定理想最优控制 $u_\\alpha^*$、最坏扰动 $w_\\alpha^*$ 与辅助控制 $v_\\alpha^*$ 关于采样误差 $e_{\\alpha k} = \\tilde{x}_{\\alpha k} - x_\\alpha(t)$ 均满足 Lipschitz 条件，常数分别为 $K_{u^*}, K_{w^*}, K_{v^*} > 0$；Assumption 5 假定评判神经网络重构误差诱发的三类策略误差 $\\epsilon_{u\\alpha}, \\epsilon_{w\\alpha}, \\epsilon_{v\\alpha}$ 均存在正范数上界 $\\varpi_{\\epsilon u\\alpha}, \\varpi_{\\epsilon w\\alpha}, \\varpi_{\\epsilon v\\alpha}$。"
+        },
+        {
+          "key": "B",
+          "text": "Assumption 4 仅针对原系统漂移动力学 $f_\\alpha(x_\\alpha)$ 提出局部 Lipschitz 连续性假设，而不涉及最优策略 $u_\\alpha^*, w_\\alpha^*, v_\\alpha^*$；Assumption 5 则假定神经重构误差 $\\epsilon_\\alpha(x_\\alpha)$ 在整个状态空间恒等于 $0$。"
+        },
+        {
+          "key": "C",
+          "text": "Assumption 4 与 Assumption 5 仅用于 Theorem 1 的理想最优控制稳定性证明，在 Theorem 2 与 Theorem 3 引入评判神经网络后均不再需要。"
+        },
+        {
+          "key": "D",
+          "text": "Assumption 5 假定神经网络激活函数向量 $\\sigma_\\alpha(x_\\alpha)$ 满足一致正定条件 $\\sigma_\\alpha^T \\sigma_\\alpha \\ge \\varpi_{\\sigma} > 0$，以直接替代权重学习律中的持续激励要求。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "核对论文第 4 页关于 Assumption 4 与 Assumption 5 的原文陈述。Assumption 4 指出存在三个正 Lipschitz 常数 $K_{u^*} > 0, K_{w^*} > 0, K_{v^*} > 0$，使得对任意状态 $x_\\alpha$ 与采样状态 $\\tilde{x}_{\\alpha k}$，均有 $\\|u_\\alpha^*(x_\\alpha) - u_\\alpha^*(\\tilde{x}_{\\alpha k})\\| \\le K_{u^*} \\|e_{\\alpha k}\\|$、$\\|w_\\alpha^*(x_\\alpha) - w_\\alpha^*(\\tilde{x}_{\\alpha k})\\| \\le K_{w^*} \\|e_{\\alpha k}\\|$ 与 $\\|v_\\alpha^*(x_\\alpha) - v_\\alpha^*(\\tilde{x}_{\\alpha k})\\| \\le K_{v^*} \\|e_{\\alpha k}\\|$，其作用是在 Theorem 1 至 Theorem 3 的证明中将连续状态与采样状态之间的策略偏差转化为采样误差范数平方 $\\|e_{\\alpha k}\\|^2$，从而与事件触发不等式直接衔接。Assumption 5 则针对第 4 页引入的评判神经网络近似误差展开项 $\\epsilon_{u\\alpha}, \\epsilon_{w\\alpha}, \\epsilon_{v\\alpha}$，假定存在正常数 $\\varpi_{\\epsilon u\\alpha}, \\varpi_{\\epsilon w\\alpha}, \\varpi_{\\epsilon v\\alpha}$ 使得 $\\|\\epsilon_{u\\alpha}(x_\\alpha)\\| \\le \\varpi_{\\epsilon u\\alpha}$、$\\|\\epsilon_{w\\alpha}(x_\\alpha)\\| \\le \\varpi_{\\epsilon w\\alpha}$ 与 $\\|\\epsilon_{v\\alpha}(x_\\alpha)\\| \\le \\varpi_{\\epsilon v\\alpha}$，该假设在 Theorem 2 与 Theorem 3 中用于将神经重构残差归并进常数项 $\\tilde{\\hbar}_{M\\alpha} = \\hbar_{M\\alpha} + 4(\\varpi_{\\epsilon u\\alpha}^2 + \\varpi_{\\epsilon w\\alpha}^2 + \\varpi_{\\epsilon v\\alpha}^2)$。Theorem 1 仅依赖 Assumptions 1 至 4，而 Theorem 2 与 Theorem 3 均在 Assumptions 1 至 5 下成立。故选项 B、C、D 均与原文不符，选项 A 正确。",
+      "keyTakeaway": "Assumption 4 将采样策略偏差放缩为采样误差范数并直接决定触发阈值分母中的 $K_{u^*}, K_{w^*}, K_{\\max}$，Assumption 5 限定神经重构引起的策略误差以支撑评判网络闭环有界性分析。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-C · Assumption 5 & Theorem 2",
+        "verbatimQuote": "Assumption 5: There exist some positive constants ϖϵuα, ϖϵwα and ϖϵvα meeting ∥ϵuα(xα)∥≤ϖϵuα, ∥ϵwα(xα)∥≤ ϖϵwα, and ∥ϵvα(xα)∥≤ϖϵvα. Theorem 2: Consider the αth auxiliary subsystem with the event-triggered control policies and event-triggered disturbance (21) under Assumptions 1–5. If the initial control policies are admissible, tuning rule for ˆWα is set as (23) and triggering condition is (24).",
+        "highlightAnchors": [
+          "There exist some positive constants",
+          "with the event-triggered control policies",
+          "If the initial control policies are admissible"
+        ],
+        "highlightKeywords": [
+          "Assumption 5",
+          "under Assumptions 1–5",
+          "initial control policies are admissible"
+        ],
+        "image": "evidence/P14/P14-Q04.webp",
+        "fullPageImage": "pages/P14/p04.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P14-Q05",
+      "type": "solution",
+      "sectionId": "formulation",
+      "sectionLabel": "系统建模与核心假设",
+      "difficulty": "中等",
+      "points": 10,
+      "stem": "针对含不匹配互联项与外部扰动的连续时间非线性互联子系统式 1，请结合 Assumption 1 与 Assumption 2，写出 Moore-Penrose 伪逆 $g_\\alpha^+(x_\\alpha)$ 的显式表达式，完整推导从原始辅助子系统式 3 化简为隔离辅助子系统式 4 的代数过程，并说明引入辅助控制输入 $v_\\alpha$ 的控制论机理。",
+      "answer": "由 Assumption 2 知 $g_\\alpha(x_\\alpha) \\in \\mathbb{R}^{n_\\alpha \\times m_\\alpha}$ 满列秩即 $\\operatorname{rank}(g_\\alpha(x_\\alpha)) = m_\\alpha < n_\\alpha$，故 $g_\\alpha^T(x_\\alpha) g_\\alpha(x_\\alpha)$ 可逆，其 Moore-Penrose 伪逆为 $g_\\alpha^+(x_\\alpha) = (g_\\alpha^T(x_\\alpha)g_\\alpha(x_\\alpha))^{-1} g_\\alpha^T(x_\\alpha)$。再由正交条件 $g_\\alpha^T(x_\\alpha)k_\\alpha(x_\\alpha) = 0$ 得 $g_\\alpha^+(x_\\alpha)k_\\alpha(x_\\alpha) = 0$，从而投影矩阵 $(I_{n_\\alpha} - g_\\alpha g_\\alpha^+)k_\\alpha = k_\\alpha$，将式 3 严格化简为隔离辅助子系统式 4：$\\dot{x}_\\alpha = f_\\alpha(x_\\alpha) + g_\\alpha(x_\\alpha)u_\\alpha + h_\\alpha(x_\\alpha)w_\\alpha + k_\\alpha(x_\\alpha)v_\\alpha$。引入辅助控制输入 $v_\\alpha$ 的机理在于用可局部设计的辅助通道替代包含其他子系统状态的未知不匹配互联项 $k_\\alpha d_\\alpha(x)$，将大规模耦合镇定转化为各孤立辅助子系统的分散极小极大最优控制问题。",
+      "explanation": "第一步写出原受约束非线性互联系统的第 $\\alpha$ 个子系统动力学式 1：\n$$\\dot{x}_\\alpha(t) = f_\\alpha(x_\\alpha(t)) + g_\\alpha(x_\\alpha(t))u_\\alpha(t) + h_\\alpha(x_\\alpha(t))w_\\alpha(t) + \\Delta_\\alpha(x_\\alpha(t)), \\quad \\alpha = 1, 2, \\dots, N.$$\n由 Assumption 1 可知，不匹配互联项可分解为\n$$\\Delta_\\alpha(x_\\alpha) = k_\\alpha(x_\\alpha)d_\\alpha(x), \\quad k_\\alpha(x_\\alpha) \\neq g_\\alpha(x_\\alpha),$$\n其中 $k_\\alpha(x_\\alpha)$ 已知，而 $d_\\alpha(x)$ 依赖全系统各子系统状态 $x = [x_1^T, \\dots, x_N^T]^T$ 且形式未知，仅满足范数上界 $\\|d_\\alpha(x)\\| \\le \\sum_{\\beta=1}^N \\varsigma_{\\alpha\\beta} P_{\\alpha\\beta}(x_\\beta)$。由于 $k_\\alpha(x_\\alpha)$ 与控制输入矩阵 $g_\\alpha(x_\\alpha)$ 不在同一个列空间中，实际控制输入 $u_\\alpha$ 无法直接抵消互联项 $\\Delta_\\alpha(x_\\alpha)$。\n\n第二步构造第 $\\alpha$ 个辅助子系统式 3。为了在孤立子系统层面处理不匹配通道 $k_\\alpha(x_\\alpha)$，引入辅助控制输入 $v_\\alpha$ 及控制输入列空间的正交补投影算子 $I_{n_\\alpha} - g_\\alpha(x_\\alpha) g_\\alpha^+(x_\\alpha)$，写为式 3：\n$$\\dot{x}_\\alpha = f_\\alpha(x_\\alpha) + h_\\alpha(x_\\alpha)w_\\alpha + g_\\alpha(x_\\alpha)u_\\alpha + \\left(I_{n_\\alpha} - g_\\alpha(x_\\alpha)g_\\alpha^+(x_\\alpha)\\right)k_\\alpha(x_\\alpha)v_\\alpha,$$\n注：原文式 3 中单位矩阵下标写作 $I_{n_i}$，对应第 $\\alpha$ 个子系统状态维度 $n_\\alpha$。此处 $g_\\alpha^+(x_\\alpha)$ 表示 $g_\\alpha(x_\\alpha)$ 的 Moore-Penrose 伪逆。\n\n第三步利用 Assumption 2 完成伪逆展开与式 3 向式 4 的化简。\n1. 由 Assumption 2，$g_\\alpha(x_\\alpha) \\in \\mathbb{R}^{n_\\alpha \\times m_\\alpha}$ 连续可微且满足满列秩条件 $\\operatorname{rank}(g_\\alpha(x_\\alpha)) = m_\\alpha < n_\\alpha$。因此 $m_\\alpha \\times m_\\alpha$ 对称方阵 $g_\\alpha^T(x_\\alpha)g_\\alpha(x_\\alpha)$ 严格正定且可逆，其左伪逆即 Moore-Penrose 伪逆唯一确定为\n$$g_\\alpha^+(x_\\alpha) = \\left(g_\\alpha^T(x_\\alpha)g_\\alpha(x_\\alpha)\\right)^{-1} g_\\alpha^T(x_\\alpha).$$\n2. 将 $g_\\alpha^+(x_\\alpha)$ 右乘 $k_\\alpha(x_\\alpha)$ 可得\n$$g_\\alpha^+(x_\\alpha)k_\\alpha(x_\\alpha) = \\left(g_\\alpha^T(x_\\alpha)g_\\alpha(x_\\alpha)\\right)^{-1} g_\\alpha^T(x_\\alpha)k_\\alpha(x_\\alpha).$$\n3. 再依据 Assumption 2 的全局正交性条件：对一切 $x_\\alpha \\in \\mathbb{R}^{n_\\alpha}$ 均有 $g_\\alpha^T(x_\\alpha)k_\\alpha(x_\\alpha) = 0$，代入上式立即得出\n$$g_\\alpha^+(x_\\alpha)k_\\alpha(x_\\alpha) = 0.$$\n4. 将该结果回代到投影项中：\n$$\\left(I_{n_\\alpha} - g_\\alpha(x_\\alpha)g_\\alpha^+(x_\\alpha)\\right)k_\\alpha(x_\\alpha)v_\\alpha = k_\\alpha(x_\\alpha)v_\\alpha - g_\\alpha(x_\\alpha)\\cdot 0 \\cdot v_\\alpha = k_\\alpha(x_\\alpha)v_\\alpha.$$\n由此得到完全隔离的第 $\\alpha$ 个辅助子系统动力学式 4：\n$$\\dot{x}_\\alpha = f_\\alpha(x_\\alpha) + g_\\alpha(x_\\alpha)u_\\alpha + h_\\alpha(x_\\alpha)w_\\alpha + k_\\alpha(x_\\alpha)v_\\alpha.$$\n\n第四步阐明引入辅助控制输入 $v_\\alpha$ 的控制论机理。式 4 中仅包含局部状态 $x_\\alpha$，不再出现其他子系统状态 $x_\\beta$，从而具备完全分散求解的结构基础。随后在折扣代价函数式 5 中同时加入互联上界惩罚项 $\\Gamma_\\alpha(x_\\alpha) = \\xi_\\alpha P_\\alpha^2(x_\\alpha)$ 与辅助输入二次惩罚项 $\\varrho_\\alpha \\|v_\\alpha\\|^2$。求得最优辅助策略 $v_\\alpha^* = -\\frac{1}{2\\varrho_\\alpha} k_\\alpha^T \\nabla V_\\alpha^*$ 后，尽管 $v_\\alpha^*$ 并不直接施加于真实物理执行器，但在 Theorem 1 对实际互联系统式 1 进行 Lyapunov 求导时，真实不匹配互联项贡献的 $(\\nabla V_\\alpha^*)^T k_\\alpha d_\\alpha(x)$ 恰好可重写为 $-2\\varrho_\\alpha (v_\\alpha^*)^T d_\\alpha(x)$，进而在足够大的互联惩罚权重 $\\xi_\\alpha \\ge \\xi_\\alpha^*$ 与 $0 < \\varrho_\\alpha < 1$ 配合下被二次型 $-\\mathbb{E}^T \\Theta \\mathbb{E}$ 完全支配，实现用局部隔离最优控制器 $u_\\alpha^*$ 分散镇定原不匹配互联系统的目的。",
+      "keyTakeaway": "满列秩保证 Moore-Penrose 伪逆显式存在，正交条件 $g_\\alpha^T k_\\alpha = 0$ 消去投影项得到隔离辅助子系统式 4，使不匹配互联耦合得以通过辅助输入 $v_\\alpha$ 与互联惩罚项 $\\Gamma_\\alpha$ 在局部最优控制框架内间接吸收。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Auxiliary Subsystem Transformation",
+        "verbatimQuote": "where g+ α (xα) is the Moore–Penrose pseudoinverse of gα(xα); vα denotes the auxiliary control input. Considering that gα(xα) is full column rank, we can deduce g+ α (xα) = (gT α(xα)gα(xα))−1gT α(xα) and g+ α (xα)kα(xα) = (gT α(xα)gα(xα))−1gT α(xα)kα(xα). Based on Assumption 2, αth auxiliary subsystem can be transformed as ˙xα = fα(xα) + gα(xα)uα + hα(xα)wα + kα(xα)vα. (4)",
+        "highlightAnchors": [
+          "is the Moore–Penrose pseudoinverse of",
+          "denotes the auxiliary control input",
+          "auxiliary subsystem can be transformed as"
+        ],
+        "highlightKeywords": [
+          "Moore–Penrose pseudoinverse",
+          "full column rank",
+          "Based on Assumption 2"
+        ],
+        "image": "evidence/P14/P14-Q05.webp",
+        "fullPageImage": "pages/P14/p03.webp",
+        "highlightLines": 37
+      }
+    },
+    {
+      "id": "P14-Q06",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 II 节针对隔离辅助子系统式 4 构造的折扣非二次代价函数式 5 至式 6、Hamilton 函数式 9 以及极小极大最优策略式 11，下列说法正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "非对称输入惩罚函数定义为 $R_\\alpha(u_\\alpha) = 2\\delta_\\alpha \\sum_{i=1}^{m_\\alpha} \\int_{\\pi_\\alpha}^{u_{\\alpha i}} \\Upsilon^{-1}(\\delta_\\alpha^{-1}(q_i - \\pi_\\alpha))\\,\\mathrm{d}q_i$，其中 $\\delta_\\alpha = (u_{\\min}^\\alpha - u_{\\max}^\\alpha)/2$、$\\pi_\\alpha = (u_{\\min}^\\alpha + u_{\\max}^\\alpha)/2$、$\\Upsilon(\\cdot) = \\tanh(\\cdot)$；由此导出的最优控制律 $u_\\alpha^*(x_\\alpha) = -\\delta_\\alpha \\tanh(\\frac{1}{2\\delta_\\alpha} g_\\alpha^T(x_\\alpha)\\nabla V_\\alpha^*) + \\Pi_\\alpha$ 恒处于非对称饱和区间内。"
+        },
+        {
+          "key": "B",
+          "text": "在极小极大优化目标 $V_\\alpha^*(x_\\alpha) = \\min_{u_\\alpha, v_\\alpha} \\max_{w_\\alpha} V_\\alpha$ 中，控制输入 $u_\\alpha$ 与外部扰动 $w_\\alpha$ 共同最小化代价函数，而辅助输入 $v_\\alpha$ 负责最大化代价函数，因此最优最坏扰动前带有负号而最优辅助策略前带有正号。"
+        },
+        {
+          "key": "C",
+          "text": "折扣因子 $\\gamma_\\alpha$ 仅用于调节数值积分步长而不进入 Hamilton 函数式 9，因此对应的 HJI 方程式 8 不含 $-\\gamma_\\alpha V_\\alpha^*$ 一项。"
+        },
+        {
+          "key": "D",
+          "text": "代价函数中的辅助输入权重系数 $\\varrho_\\alpha$ 必须满足 $\\varrho_\\alpha > 1$，否则辅助控制律 $v_\\alpha^*(x_\\alpha) = -\\frac{1}{2\\varrho_\\alpha} k_\\alpha^T(x_\\alpha)\\nabla V_\\alpha^*$ 将在原点处发生奇异发散。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项对照第 3 页式 5 至式 11 进行核对。在式 5 与式 6 中，折扣代价函数为 $V_\\alpha(x_\\alpha) = \\int_t^\\infty e^{-\\gamma_\\alpha(\\tau-t)}(\\Gamma_\\alpha(x_\\alpha) + \\Xi_\\alpha(x_\\alpha, u_\\alpha, w_\\alpha, v_\\alpha))\\,\\mathrm{d}\\tau$，其中 $\\Gamma_\\alpha(x_\\alpha) = \\xi_\\alpha P_\\alpha^2(x_\\alpha)$，效用项 $\\Xi_\\alpha = x_\\alpha^T Q_\\alpha x_\\alpha + R_\\alpha(u_\\alpha) - \\psi_\\alpha^2 \\|w_\\alpha\\|^2 + \\varrho_\\alpha \\|v_\\alpha\\|^2$，参数要求满足 $\\xi_\\alpha > 0$ 与 $0 < \\varrho_\\alpha < 1$，并非 $\\varrho_\\alpha > 1$，故选项 D 错误。非对称控制惩罚项式 6 采用有界单调奇函数 $\\Upsilon(\\cdot) = \\tanh(\\cdot)$ 的反函数积分构造，参数中心点为 $\\pi_\\alpha = (u_{\\min}^\\alpha + u_{\\max}^\\alpha)/2$，半宽度参数按原文写作 $\\delta_\\alpha = (u_{\\min}^\\alpha - u_{\\max}^\\alpha)/2$。对折扣目标式 7 沿式 4 求时间导数必然产生 $-\\gamma_\\alpha V_\\alpha^*$ 项并出现在 HJI 方程式 8 与 Hamilton 函数式 9 中，故选项 C 错误。在极小极大问题 $\\min_{u_\\alpha, v_\\alpha} \\max_{w_\\alpha} H = 0$ 中，$u_\\alpha$ 与 $v_\\alpha$ 为最小化参与者，$w_\\alpha$ 为最大化参与者，分别对 $u_\\alpha, w_\\alpha, v_\\alpha$ 求偏导并令其为 $0$ 得式 11：$u_\\alpha^* = -\\delta_\\alpha \\tanh(\\frac{1}{2\\delta_\\alpha}g_\\alpha^T\\nabla V_\\alpha^*) + \\Pi_\\alpha$、$w_\\alpha^* = \\frac{1}{2\\psi_\\alpha^2}h_\\alpha^T\\nabla V_\\alpha^*$、$v_\\alpha^* = -\\frac{1}{2\\varrho_\\alpha}k_\\alpha^T\\nabla V_\\alpha^*$，可见 $w_\\alpha^*$ 为正号而 $v_\\alpha^*$ 为负号，故选项 B 错误。由于 $\\tanh(\\cdot) \\in (-1, 1)$，有 $u_{\\alpha i}^* \\in (\\pi_\\alpha - |\\delta_\\alpha|, \\pi_\\alpha + |\\delta_\\alpha|) = (u_{\\min}^\\alpha, u_{\\max}^\\alpha)$，严格满足非对称限幅约束。因此选项 A 正确。",
+      "keyTakeaway": "非对称惩罚积分项 $R_\\alpha(u_\\alpha)$ 通过偏移中心 $\\pi_\\alpha$ 与缩放参数 $\\delta_\\alpha$ 将最优控制律自动约束在 $(u_{\\min}^\\alpha, u_{\\max}^\\alpha)$ 内，而折扣因子必然在 HJI 方程中引入 $-\\gamma_\\alpha V_\\alpha^*$ 项。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Nonquadratic Cost Function",
+        "verbatimQuote": "where δα = (uα min −uα max)/2, πα = (uα min + uα max)/2 and ϒ(·) denotes a bounded monotonic odd function with ϒ(0) = 0. Without loss of generality, we assume ϒ(·) = tanh(·). Define the optimal value of V∗ α(xα) as",
+        "highlightAnchors": [
+          "denotes a bounded monotonic odd function",
+          "Without loss of generality, we assume",
+          "Define the optimal value of"
+        ],
+        "highlightKeywords": [
+          "bounded monotonic odd function",
+          "Without loss of generality",
+          "optimal value"
+        ],
+        "image": "evidence/P14/P14-Q06.webp",
+        "fullPageImage": "pages/P14/p03.webp",
+        "highlightLines": 12
+      }
+    },
+    {
+      "id": "P14-Q07",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 II 节 Remark 1 的积分强化学习策略迭代思想以及第 III-B 节评判神经网络与权值学习律式 17 至式 23 的结构设计，下列说法完全准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "依托有限时间积分区间 $[t, t+T]$ 上的积分 Bellman 方程式 12，策略迭代在策略评估阶段无需系统漂移动力学 $f_\\alpha(x_\\alpha)$；实现阶段仅构建单评判神经网络估计值函数权值 $\\hat{W}_\\alpha$，进而直接构造事件触发执行控制、扰动与辅助策略式 21，且评判权值采用非周期脉冲律式 23，在触发间隔内保持 $\\dot{\\hat{W}}_\\alpha = 0$，仅在触发时刻 $t_{\\alpha, k+1}$ 执行离散梯度下降跳变更新。"
+        },
+        {
+          "key": "B",
+          "text": "论文同时独立训练评判网络、执行网络、扰动网络与辨识网络四套神经网络权重，并在任意连续时刻利用梯度下降微分方程实时更新全部四套权重。"
+        },
+        {
+          "key": "C",
+          "text": "在权值更新律式 23 中，学习增量 $\\Delta \\hat{W}_\\alpha$ 的归一化分母为 $\\phi_\\alpha^T \\phi_\\alpha$ 而不加常数 $1$，且 $\\phi_\\alpha$ 定义为系统状态差分 $x_\\alpha(t+T) - x_\\alpha(t)$。"
+        },
+        {
+          "key": "D",
+          "text": "Remark 1 指出，相比文献 [32] 与 [39] 的策略迭代方法，积分强化学习无需执行策略更新步骤，仅通过一次离线策略评估即可求得精确解析最优控制律。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对第 3 页 Remark 1 与第 4 页式 17 至式 23。第一，Remark 1 明确说明策略迭代包含策略评估与策略更新两个环节，区别于文献 [32] 与 [39]，该论文引入基于 IRL 的策略迭代方法，从积分方程式 12 可见策略评估阶段完全不出现系统漂移动力学 $f_\\alpha(x_\\alpha)$，但并非省去策略更新，故选项 D 错误。其次，第 III-B 节仅使用单评判神经网络 $\\hat{V}_\\alpha^*(x_\\alpha) = \\hat{W}_\\alpha^T \\sigma_\\alpha(x_\\alpha)$ 估计理想权值 $W_\\alpha$，而式 21 中的事件触发近似最优控制 $\\hat{u}_\\alpha^*(\\tilde{x}_{\\alpha k})$、扰动 $\\hat{w}_\\alpha^*(\\tilde{x}_{\\alpha k})$ 与辅助策略 $\\hat{v}_\\alpha^*(\\tilde{x}_{\\alpha k})$ 均直接由同一套评判权值 $\\hat{W}_\\alpha$ 与已知矩阵 $g_\\alpha, h_\\alpha, k_\\alpha$ 解析计算得出，不需要独立训练四套权重，也无需辨识网络，故选项 B 错误。再次，式 22 与式 23 定义基函数折扣差分为 $\\phi_\\alpha = e^{-\\gamma_\\alpha T}\\sigma_\\alpha(x_\\alpha(t+T)) - \\sigma_\\alpha(x_\\alpha(t))$，效用积分项为 $\\tilde{\\phi}_\\alpha$，最小化目标函数 $J_\\alpha = \\frac{1}{2}\\varepsilon_\\alpha^2$ 所得脉冲权值学习律为：在连续区间 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 保持 $\\dot{\\hat{W}}_\\alpha = 0$，仅在触发时刻 $t = t_{\\alpha, k+1}$ 执行离散更新 $\\hat{W}_\\alpha^+ = \\hat{W}_\\alpha - \\Delta \\hat{W}_\\alpha$，其中 $\\Delta \\hat{W}_\\alpha = c_\\alpha \\frac{\\phi_\\alpha}{(\\phi_\\alpha^T \\phi_\\alpha + 1)^2}(\\hat{W}_\\alpha^T \\phi_\\alpha + \\tilde{\\phi}_\\alpha)$，分母含 $+1$ 平方归一化项且 $\\phi_\\alpha$ 为折扣激活函数差分而不是状态差分，故选项 C 错误。因此选项 A 完全正确。",
+      "keyTakeaway": "该方案采用单评判权重驱动三类事件触发策略，借助 IRL 积分方程免去漂移动力学，并通过非周期脉冲梯度下降律仅在触发瞬间更新评判权重。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Remark 1",
+        "verbatimQuote": "Remark 1: Note that the policy iteration (PI) method containing policy evaluation and policy update can effectively solve the optimal controller. Compared with the PI method used in [32] and [39], in this article, we introduce the PI method based on IRL. From the integral equation (12), one can see that system dynamic information can be avoided in policy evaluation.",
+        "highlightAnchors": [
+          "policy iteration (PI) method containing policy evaluation",
+          "we introduce the PI method based on IRL",
+          "system dynamic information can be avoided in policy evaluation"
+        ],
+        "highlightKeywords": [
+          "policy evaluation and policy update",
+          "PI method based on IRL",
+          "system dynamic information can be avoided"
+        ],
+        "image": "evidence/P14/P14-Q07.webp",
+        "fullPageImage": "pages/P14/p03.webp",
+        "highlightLines": 8
+      }
+    },
+    {
+      "id": "P14-Q08",
+      "type": "mcq",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于论文第 III-D 节由静态事件触发机制 SETM 式 25 至式 27 拓展至动态事件触发机制 DETM 式 28 至式 31 及 Remark 2 的设计细节，下列叙述正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "DETM 引入滤波方程 $\\dot{T}_\\alpha = -v_\\alpha T_\\alpha + \\Im_\\alpha$ 且 $T_\\alpha(0) \\ge 0$、$v_\\alpha > 0$，触发规则为 $t_{k+1} = \\inf\\{t > t_k \\mid T_\\alpha + \\tilde{v}_\\alpha \\Im_\\alpha \\le 0\\}$，其等价阈值 $\\eta_\\alpha^D = \\eta_\\alpha^S + \\frac{T_\\alpha}{\\tilde{v}_\\alpha(4+2\\psi_\\alpha^2)K_{\\max}^2}$ 利用了历史触发信息，允许 $\\Im_\\alpha$ 暂时取负值，并在 $\\tilde{v}_\\alpha \\to \\infty$ 时退化为静态阈值 $\\eta_\\alpha^S$。"
+        },
+        {
+          "key": "B",
+          "text": "在 DETM 中，静态判别量 $\\Im_\\alpha = (1-2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 - (2\\psi_\\alpha^2+4)K_{\\max}^2\\|e_{\\alpha k}\\|^2$ 必须在任意时刻严格保持非负，否则动态变量 $T_\\alpha$ 会立即变为负值并引发闭环发散。"
+        },
+        {
+          "key": "C",
+          "text": "当连接参数 $\\tilde{v}_\\alpha \\to 0^+$ 时，动态阈值 $\\eta_\\alpha^D$ 精确退化为静态阈值 $\\eta_\\alpha^S$；当 $\\tilde{v}_\\alpha \\to \\infty$ 时，系统进入永不触发状态。"
+        },
+        {
+          "key": "D",
+          "text": "滤波常数 $v_\\alpha$ 必须取负数以保证 $T_\\alpha$ 指数增长，从而扩大事件触发间隔并抑制外部扰动。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "对照第 5 页式 25 至式 31 与 Remark 2 逐项检验。在 SETM 式 25 至式 27 中，仅依赖当前状态与采样误差的判别量为 $\\Im_\\alpha = (1-2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 - (2\\psi_\\alpha^2+4)K_{\\max}^2\\|e_{\\alpha k}\\|^2$，当 $\\Im_\\alpha \\le 0$ 即触发事件，等价于 $\\|e_{\\alpha k}\\|^2 \\le \\eta_\\alpha^S = \\frac{(1-2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}{(4+2\\psi_\\alpha^2)K_{\\max}^2}\\|x_\\alpha\\|^2$，其中 $0 < \\bar{\\gamma}_\\alpha < 1/2$。为了利用历史触发信息并减少冗余通信，DETM 式 28 引入内部动态变量 $T_\\alpha$ 满足 $\\dot{T}_\\alpha = -v_\\alpha T_\\alpha + \\Im_\\alpha$，$T_\\alpha(0) = T_\\alpha^0 \\ge 0$，其中滤波常数严格满足 $v_\\alpha > 0$，故选项 D 错误。式 29 给出动态触发规则 $t_{k+1} = \\inf\\{t \\in \\mathbb{Z}^+ \\mid t > t_k \\cap (T_\\alpha + \\tilde{v}_\\alpha \\Im_\\alpha \\le 0)\\}$，展开 $T_\\alpha + \\tilde{v}_\\alpha \\Im_\\alpha \\ge 0$ 可等价写为 $\\|e_{\\alpha k}\\|^2 \\le \\eta_\\alpha^D = \\eta_\\alpha^S + \\frac{T_\\alpha}{\\tilde{v}_\\alpha(4+2\\psi_\\alpha^2)K_{\\max}^2}$。Remark 2 明确指出两点关键性质：第一，由于动态变量 $T_\\alpha \\ge 0$ 提供了正向缓冲，仅要求 $T_\\alpha + \\tilde{v}_\\alpha \\Im_\\alpha \\ge 0$ 即 $\\Im_\\alpha \\ge -T_\\alpha/\\tilde{v}_\\alpha$，因此 $\\Im_\\alpha$ 不必时刻保持非负，故选项 B 错误；第二，当 $\\tilde{v}_\\alpha \\to \\infty$ 时附加项 $\\frac{T_\\alpha}{\\tilde{v}_\\alpha(4+2\\psi_\\alpha^2)K_{\\max}^2} \\to 0$，动态阈值 $\\eta_\\alpha^D$ 精确退化为静态阈值 $\\eta_\\alpha^S$，故选项 C 将极限方向说反。因此选项 A 准确无误。",
+      "keyTakeaway": "DETM 通过正滤波常数 $v_\\alpha > 0$ 驱动的内部动态变量 $T_\\alpha$ 融入历史误差信息，允许 $\\Im_\\alpha$ 暂取负值以抬升阈值，且在 $\\tilde{v}_\\alpha \\to \\infty$ 时精确退化为 SETM。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-D · Remark 2",
+        "verbatimQuote": "Remark 2: It is worth noting that dynamic triggering condition ηD α contains dynamic variable Tα, and parameter ˜vα, which is not involved in static triggering condition ηS α. Moreover, the calculation of ηD α needs previous triggering condition information, which also can make ℑα not keep non-negative. In addition, we can see that when ˜vα →∞, triggering condition ηD α will become ηS α. Furthermore, the influence of ˜vα and vα on triggering results are further studied in the simulation part.",
+        "highlightAnchors": [
+          "contains dynamic variable",
+          "needs previous triggering condition information",
+          "are further studied in the simulation part"
+        ],
+        "highlightKeywords": [
+          "dynamic variable",
+          "previous triggering condition information",
+          "not keep non-negative"
+        ],
+        "image": "evidence/P14/P14-Q08.webp",
+        "fullPageImage": "pages/P14/p05.webp",
+        "highlightLines": 14
+      }
+    },
+    {
+      "id": "P14-Q09",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对第 $\\alpha$ 个隔离辅助子系统式 4 与含非对称输入惩罚的折扣代价函数式 5 至式 6，请完整完成以下推导：第一，沿式 4 对最优值函数 $V_\\alpha^*(x_\\alpha)$ 求导得到 HJI 方程式 8 与 Hamilton 函数式 9；第二，利用 Bellman 极小极大最优性准则式 10 推导最优控制律 $u_\\alpha^*(x_\\alpha)$、最坏外部扰动 $w_\\alpha^*(x_\\alpha)$ 与最优辅助控制 $v_\\alpha^*(x_\\alpha)$ 式 11，并写出 $R_\\alpha(u_\\alpha)$ 的闭式积分与非对称限幅验证；第三，在有限积分时长 $T > 0$ 上推导 IRL 积分 Bellman 方程式 12 与式 13，说明其如何消除对漂移动力学 $f_\\alpha(x_\\alpha)$ 的依赖。",
+      "answer": "第一，沿辅助子系统式 4 对折扣最优值函数式 7 求导，由 Leibniz 法则产生 $-\\gamma_\\alpha V_\\alpha^*$ 项，得 HJI 方程式 8 与 Hamilton 函数式 9：$H(x_\\alpha, \\nabla V_\\alpha^*, u_\\alpha, w_\\alpha, v_\\alpha) = (\\nabla V_\\alpha^*)^T(f_\\alpha + g_\\alpha u_\\alpha + h_\\alpha w_\\alpha + k_\\alpha v_\\alpha) - \\gamma_\\alpha V_\\alpha^* + \\Gamma_\\alpha(x_\\alpha) + x_\\alpha^T Q_\\alpha x_\\alpha - \\psi_\\alpha^2\\|w_\\alpha\\|^2 + R_\\alpha(u_\\alpha) + \\varrho_\\alpha\\|v_\\alpha\\|^2$。第二，由一阶驻点条件 $\\frac{\\partial H}{\\partial u_\\alpha} = 0, \\frac{\\partial H}{\\partial w_\\alpha} = 0, \\frac{\\partial H}{\\partial v_\\alpha} = 0$ 得式 11：$u_\\alpha^* = -\\delta_\\alpha \\tanh(\\frac{1}{2\\delta_\\alpha} g_\\alpha^T \\nabla V_\\alpha^*) + \\Pi_\\alpha$、$w_\\alpha^* = \\frac{1}{2\\psi_\\alpha^2} h_\\alpha^T \\nabla V_\\alpha^*$、$v_\\alpha^* = -\\frac{1}{2\\varrho_\\alpha} k_\\alpha^T \\nabla V_\\alpha^*$，其中 $R_\\alpha(u_\\alpha)$ 的显式闭式为 $\\sum_{i=1}^{m_\\alpha}[2\\delta_\\alpha(u_{\\alpha i}-\\pi_\\alpha)\\tanh^{-1}((u_{\\alpha i}-\\pi_\\alpha)/\\delta_\\alpha) + \\delta_\\alpha^2\\ln(1-(u_{\\alpha i}-\\pi_\\alpha)^2/\\delta_\\alpha^2)]$，且 $|\\tanh(\\cdot)|<1$ 严格保证 $u_{\\alpha i}^* \\in (u_{\\min}^\\alpha, u_{\\max}^\\alpha)$。第三，将式 5 按 $[t, t+T]$ 与 $[t+T, \\infty)$ 拆分得 IRL 积分方程式 12 与最优形式式 13：$e^{-\\gamma_\\alpha T}V_\\alpha^*(x(t+T)) - V_\\alpha^*(x(t)) + \\int_t^{t+T} e^{-\\gamma_\\alpha(\\tau-t)}(\\Gamma_\\alpha + \\Xi_\\alpha(x_\\alpha, u_\\alpha^*, w_\\alpha^*, v_\\alpha^*))\\,\\mathrm{d}\\tau = 0$，方程中仅利用状态轨迹与效用积分而不含 $f_\\alpha(x_\\alpha)$。",
+      "explanation": "第一步推导 HJI 方程式 8 与 Hamilton 函数式 9。考察隔离辅助子系统式 4：\n$$\\dot{x}_\\alpha = f_\\alpha(x_\\alpha) + g_\\alpha(x_\\alpha)u_\\alpha + h_\\alpha(x_\\alpha)w_\\alpha + k_\\alpha(x_\\alpha)v_\\alpha,$$\n以及折扣代价函数式 5：\n$$V_\\alpha(x_\\alpha(t)) = \\int_t^\\infty e^{-\\gamma_\\alpha(\\tau - t)}\\left(\\Gamma_\\alpha(x_\\alpha) + \\Xi_\\alpha(x_\\alpha, u_\\alpha, w_\\alpha, v_\\alpha)\\right)\\mathrm{d}\\tau,$$\n其中 $\\Gamma_\\alpha(x_\\alpha) = \\xi_\\alpha P_\\alpha^2(x_\\alpha)$，$\\Xi_\\alpha(x_\\alpha, u_\\alpha, w_\\alpha, v_\\alpha) = x_\\alpha^T Q_\\alpha x_\\alpha + R_\\alpha(u_\\alpha) - \\psi_\\alpha^2\\|w_\\alpha\\|^2 + \\varrho_\\alpha\\|v_\\alpha\\|^2$。将指数因子拆写为 $e^{\\gamma_\\alpha t}\\int_t^\\infty e^{-\\gamma_\\alpha \\tau}(\\Gamma_\\alpha + \\Xi_\\alpha)\\,\\mathrm{d}\\tau$，对时间 $t$ 求全导数并应用含参变量积分求导法则：\n$$\\frac{\\mathrm{d}V_\\alpha}{\\mathrm{d}t} = (\\nabla V_\\alpha)^T \\dot{x}_\\alpha = \\gamma_\\alpha V_\\alpha(x_\\alpha) - \\Gamma_\\alpha(x_\\alpha) - \\Xi_\\alpha(x_\\alpha, u_\\alpha, w_\\alpha, v_\\alpha).$$\n将辅助子系统动态式 4 代入并针对最优值函数 $V_\\alpha^*(x_\\alpha) = \\min_{u_\\alpha, v_\\alpha}\\max_{w_\\alpha} V_\\alpha(x_\\alpha)$ 移项，即得 HJI 方程式 8：\n$$(\\nabla V_\\alpha^*)^T\\left(f_\\alpha(x_\\alpha) + g_\\alpha(x_\\alpha)u_\\alpha + h_\\alpha(x_\\alpha)w_\\alpha + k_\\alpha(x_\\alpha)v_\\alpha\\right) - \\gamma_\\alpha V_\\alpha^* + \\Gamma_\\alpha(x_\\alpha) + x_\\alpha^T Q_\\alpha x_\\alpha + R_\\alpha(u_\\alpha) - \\psi_\\alpha^2\\|w_\\alpha\\|^2 + \\varrho_\\alpha\\|v_\\alpha\\|^2 = 0.$$\n将左端定义为 Hamilton 函数式 9：\n$$H(x_\\alpha, \\nabla V_\\alpha^*, u_\\alpha, w_\\alpha, v_\\alpha) = (\\nabla V_\\alpha^*)^T(f_\\alpha + g_\\alpha u_\\alpha + h_\\alpha w_\\alpha + k_\\alpha v_\\alpha) - \\gamma_\\alpha V_\\alpha^* + \\Gamma_\\alpha(x_\\alpha) + x_\\alpha^T Q_\\alpha x_\\alpha - \\psi_\\alpha^2\\|w_\\alpha\\|^2 + R_\\alpha(u_\\alpha) + \\varrho_\\alpha\\|v_\\alpha\\|^2.$$\n\n第二步依据 Bellman 最优性准则 $\\min_{u_\\alpha, v_\\alpha}\\max_{w_\\alpha} H(x_\\alpha, \\nabla V_\\alpha^*, u_\\alpha, w_\\alpha, v_\\alpha) = 0$ 推导最优策略式 11 及非对称限幅验证。\n1. 关于控制输入 $u_\\alpha$ 求偏导：由式 6，$R_\\alpha(u_\\alpha) = 2\\delta_\\alpha \\sum_{i=1}^{m_\\alpha} \\int_{\\pi_\\alpha}^{u_{\\alpha i}} \\tanh^{-1}(\\delta_\\alpha^{-1}(q_i - \\pi_\\alpha))\\,\\mathrm{d}q_i$，按变上限积分求导得 $\\frac{\\partial R_\\alpha}{\\partial u_{\\alpha i}} = 2\\delta_\\alpha \\tanh^{-1}(\\delta_\\alpha^{-1}(u_{\\alpha i} - \\pi_\\alpha))$。因此驻点方程 $\\frac{\\partial H}{\\partial u_\\alpha} = 0$ 给出\n$$g_\\alpha^T(x_\\alpha)\\nabla V_\\alpha^* + 2\\delta_\\alpha \\tanh^{-1}\\left(\\delta_\\alpha^{-1}(u_\\alpha^* - \\Pi_\\alpha)\\right) = 0,$$\n其中 $\\Pi_\\alpha = [\\pi_\\alpha, \\pi_\\alpha, \\dots, \\pi_\\alpha]^T \\in \\mathbb{R}^{m_\\alpha}$。两边除以 $2\\delta_\\alpha$ 并取 $\\tanh(\\cdot)$，再利用奇函数性质 $\\tanh(-z) = -\\tanh(z)$，解得\n$$u_\\alpha^*(x_\\alpha) = -\\delta_\\alpha \\tanh\\left(\\frac{1}{2\\delta_\\alpha} g_\\alpha^T(x_\\alpha)\\nabla V_\\alpha^*\\right) + \\Pi_\\alpha.$$\n对 $R_\\alpha(u_\\alpha)$ 逐分量分部积分，令 $s_i = (q_i - \\pi_\\alpha)/\\delta_\\alpha$，利用 $\\int \\tanh^{-1}(s)\\,\\mathrm{d}s = s\\tanh^{-1}(s) + \\frac{1}{2}\\ln(1 - s^2)$ 可得第 7 页算例 2 所用的闭式表达：\n$$R_\\alpha(u_\\alpha) = \\sum_{i=1}^{m_\\alpha}\\left[2\\delta_\\alpha(u_{\\alpha i} - \\pi_\\alpha)\\tanh^{-1}\\left(\\frac{u_{\\alpha i} - \\pi_\\alpha}{\\delta_\\alpha}\\right) + \\delta_\\alpha^2 \\ln\\left(1 - \\frac{(u_{\\alpha i} - \\pi_\\alpha)^2}{\\delta_\\alpha^2}\\right)\\right].$$\n由于 $\\pi_\\alpha = (u_{\\min}^\\alpha + u_{\\max}^\\alpha)/2$、$|\\delta_\\alpha| = (u_{\\max}^\\alpha - u_{\\min}^\\alpha)/2$ 且对任意实数均有 $-1 < \\tanh(\\cdot) < 1$，故每个控制分量恒满足 $u_{\\min}^\\alpha = \\pi_\\alpha - |\\delta_\\alpha| < u_{\\alpha i}^*(x_\\alpha) < \\pi_\\alpha + |\\delta_\\alpha| = u_{\\max}^\\alpha$，自然满足非对称饱和约束式 2，并且因二阶导数 $\\frac{\\partial^2 R_\\alpha}{\\partial u_{\\alpha i}^2} = \\frac{2}{1 - (u_{\\alpha i}-\\pi_\\alpha)^2/\\delta_\\alpha^2} > 0$ 确保 $u_\\alpha^*$ 为严格极小值点。\n2. 关于外部扰动 $w_\\alpha$ 求偏导：$\\frac{\\partial H}{\\partial w_\\alpha} = h_\\alpha^T(x_\\alpha)\\nabla V_\\alpha^* - 2\\psi_\\alpha^2 w_\\alpha = 0$，且海森矩阵 $-2\\psi_\\alpha^2 I < 0$，故唯一极大值点即最坏扰动为\n$$w_\\alpha^*(x_\\alpha) = \\frac{1}{2\\psi_\\alpha^2} h_\\alpha^T(x_\\alpha)\\nabla V_\\alpha^*.$$\n3. 关于辅助控制 $v_\\alpha$ 求偏导：$\\frac{\\partial H}{\\partial v_\\alpha} = k_\\alpha^T(x_\\alpha)\\nabla V_\\alpha^* + 2\\varrho_\\alpha v_\\alpha = 0$，且海森矩阵 $2\\varrho_\\alpha I > 0$，故唯一极小值点即最优辅助策略为\n$$v_\\alpha^*(x_\\alpha) = -\\frac{1}{2\\varrho_\\alpha} k_\\alpha^T(x_\\alpha)\\nabla V_\\alpha^*.$$\n\n第三步推导 IRL 积分 Bellman 方程式 12 与式 13 并阐明其无漂移特性。对任意有限正积分区间时长 $T > 0$，将式 5 的积分域 $[t, \\infty)$ 拆分为 $[t, t+T]$ 与 $[t+T, \\infty)$：\n$$V_\\alpha(x_\\alpha(t)) = \\int_t^{t+T} e^{-\\gamma_\\alpha(\\tau-t)}(\\Gamma_\\alpha + \\Xi_\\alpha)\\,\\mathrm{d}\\tau + e^{-\\gamma_\\alpha T}\\int_{t+T}^\\infty e^{-\\gamma_\\alpha(\\tau-(t+T))}(\\Gamma_\\alpha + \\Xi_\\alpha)\\,\\mathrm{d}\\tau.$$\n注意到第二项积分恰好等于 $V_\\alpha(x_\\alpha(t+T))$，移项后直接得到积分 Bellman 方程式 12：\n$$e^{-\\gamma_\\alpha T}V_\\alpha(x(t+T)) - V_\\alpha(x(t)) + \\int_t^{t+T} e^{-\\gamma_\\alpha(\\tau-t)}\\left(\\Gamma_\\alpha(x_\\alpha) + \\Xi_\\alpha(x_\\alpha, u_\\alpha, w_\\alpha, v_\\alpha)\\right)\\mathrm{d}\\tau = 0.$$\n将最优值函数式 7 与最优策略式 11 代入即得最优积分方程式 13：\n$$e^{-\\gamma_\\alpha T}V_\\alpha^*(x(t+T)) - V_\\alpha^*(x(t)) + \\int_t^{t+T} e^{-\\gamma_\\alpha(\\tau-t)}\\left(\\Gamma_\\alpha(x_\\alpha) + \\Xi_\\alpha(x_\\alpha, u_\\alpha^*, w_\\alpha^*, v_\\alpha^*)\\right)\\mathrm{d}\\tau = 0.$$\n相比微分型 HJI 方程式 8 显式依赖漂移项 $(\\nabla V_\\alpha^*)^T f_\\alpha(x_\\alpha)$，式 12 与式 13 的增量 $e^{-\\gamma_\\alpha T}V_\\alpha(x(t+T)) - V_\\alpha(x(t))$ 直接通过在线量测状态轨线在 $t$ 与 $t+T$ 两时刻的值函数差分来隐式体现系统演化，彻底避免了在策略评估与评判网络学习过程中使用漂移动力学 $f_\\alpha(x_\\alpha)$。",
+      "keyTakeaway": "非对称双曲正切积分惩罚项确保最优控制律严格位于 $(u_{\\min}^\\alpha, u_{\\max}^\\alpha)$ 内，而折扣值函数在 $[t, t+T]$ 上的分段积分分解将微分型 HJI 方程转化为不含漂移动力学 $f_\\alpha$ 的 IRL 积分方程。",
+      "evidence": {
+        "page": 3,
+        "locator": "P3 · Section II · Optimal Policy & IRL Equation",
+        "verbatimQuote": "Many efforts have been developed to design the optimal controller. However, the approximate solution generally can be obtained by TTM and full system dynamics are required. Thus, we will employ the ETM (including SETM and DETM) and IRL method to design the optimal control policy. For an integral time T > 0, one can deduce",
+        "highlightAnchors": [
+          "Many efforts have been developed to design",
+          "full system dynamics are required",
+          "and IRL method to design the optimal control policy"
+        ],
+        "highlightKeywords": [
+          "full system dynamics are required",
+          "SETM and DETM",
+          "IRL method"
+        ],
+        "image": "evidence/P14/P14-Q09.webp",
+        "fullPageImage": "pages/P14/p03.webp",
+        "highlightLines": 11
+      }
+    },
+    {
+      "id": "P14-Q10",
+      "type": "solution",
+      "sectionId": "design",
+      "sectionLabel": "控制器与强化学习算法设计",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "针对论文第 III-B 节与第 III-D 节的神经网络实现与动态触发机制设计，请完整推导以下三部分内容：第一，由最优值函数神经网络表示式 17 出发，结合中值定理推导事件触发理想控制律 $u_\\alpha^*(\\tilde{x}_{\\alpha k})$ 的误差分离形式及残差项 $\\epsilon_{u\\alpha}(\\tilde{x}_{\\alpha k})$；第二，由近似残差式 22 出发，通过最小化目标函数 $J_\\alpha = \\frac{1}{2}\\varepsilon_\\alpha^2$ 推导归一化脉冲梯度下降权值更新律式 23；第三，由 DETM 内部动态变量微分方程式 28 与触发规则式 29 推导动态阈值 $\\eta_\\alpha^D$ 式 30 至式 31，并证明 $T_\\alpha(t) \\ge 0$ 对一切 $t \\ge 0$ 成立。",
+      "answer": "第一，将 $V_\\alpha^*(x_\\alpha) = W_\\alpha^T \\sigma_\\alpha(x_\\alpha) + \\epsilon_\\alpha(x_\\alpha)$ 代入式 15 并对非线性映射 $-\\delta_\\alpha \\tanh(\\cdot)$ 应用微分中值定理，得 $u_\\alpha^*(\\tilde{x}_{\\alpha k}) = -\\delta_\\alpha \\tanh(\\Omega_\\alpha) + \\epsilon_{u\\alpha}(\\tilde{x}_{\\alpha k}) + \\Pi_\\alpha$，其中 $\\Omega_\\alpha = \\frac{1}{2\\delta_\\alpha} g_\\alpha^T(\\tilde{x}_{\\alpha k})\\nabla \\sigma_\\alpha^T(\\tilde{x}_{\\alpha k})W_\\alpha$，$\\epsilon_{u\\alpha}(\\tilde{x}_{\\alpha k}) = -\\frac{1}{2}[I_\\alpha - \\operatorname{diag}(\\tanh^2(O_i(\\tilde{x}_{\\alpha k})))]g_\\alpha^T(\\tilde{x}_{\\alpha k})\\nabla \\epsilon_\\alpha(\\tilde{x}_{\\alpha k})$。第二，在 $J_\\alpha = \\frac{1}{2}\\varepsilon_\\alpha^2 = \\frac{1}{2}(\\hat{W}_\\alpha^T\\phi_\\alpha + \\tilde{\\phi}_\\alpha)^2$ 上取关于 $\\hat{W}_\\alpha$ 的归一化负梯度步长，并在触发间隔保持 $\\dot{\\hat{W}}_\\alpha = 0$，在触发时刻 $t = t_{\\alpha, k+1}$ 执行 $\\hat{W}_\\alpha^+ = \\hat{W}_\\alpha - c_\\alpha \\frac{\\phi_\\alpha}{(\\phi_\\alpha^T\\phi_\\alpha+1)^2}(\\hat{W}_\\alpha^T\\phi_\\alpha + \\tilde{\\phi}_\\alpha)$。第三，不触发区域 $T_\\alpha + \\tilde{v}_\\alpha \\Im_\\alpha \\ge 0$ 等价于 $\\|e_{\\alpha k}\\|^2 \\le \\eta_\\alpha^D = \\frac{(1-2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}{(4+2\\psi_\\alpha^2)K_{\\max}^2}\\|x_\\alpha\\|^2 + \\frac{T_\\alpha}{\\tilde{v}_\\alpha(4+2\\psi_\\alpha^2)K_{\\max}^2}$；同时由 $\\Im_\\alpha \\ge -T_\\alpha/\\tilde{v}_\\alpha$ 得 $\\dot{T}_\\alpha \\ge -(v_\\alpha + \\tilde{v}_\\alpha^{-1})T_\\alpha$，结合 $T_\\alpha(0) \\ge 0$ 与比较原理即得 $T_\\alpha(t) \\ge T_\\alpha(0)e^{-(v_\\alpha + \\tilde{v}_\\alpha^{-1})t} \\ge 0$。",
+      "explanation": "第一步推导理想事件触发策略的中值定理误差分离形式。将最优值函数神经网络表达式 17\n$$V_\\alpha^*(x_\\alpha) = W_\\alpha^T \\sigma_\\alpha(x_\\alpha) + \\epsilon_\\alpha(x_\\alpha)$$\n对状态 $x_\\alpha$ 求梯度并在采样点 $\\tilde{x}_{\\alpha k}$ 处取值，得 $\\nabla V_\\alpha^*(\\tilde{x}_{\\alpha k}) = \\nabla \\sigma_\\alpha^T(\\tilde{x}_{\\alpha k})W_\\alpha + \\nabla \\epsilon_\\alpha(\\tilde{x}_{\\alpha k})$。代入理想事件触发控制律式 15 得式 19：\n$$u_\\alpha^*(\\tilde{x}_{\\alpha k}) = -\\delta_\\alpha \\tanh\\left(\\Omega_\\alpha + \\Delta \\Omega_\\alpha\\right) + \\Pi_\\alpha,$$\n其中定义 $\\Omega_\\alpha = \\frac{1}{2\\delta_\\alpha} g_\\alpha^T(\\tilde{x}_{\\alpha k})\\nabla \\sigma_\\alpha^T(\\tilde{x}_{\\alpha k})W_\\alpha$，$\\Delta \\Omega_\\alpha = \\frac{1}{2\\delta_\\alpha} g_\\alpha^T(\\tilde{x}_{\\alpha k})\\nabla \\epsilon_\\alpha(\\tilde{x}_{\\alpha k})$。利用 $\\frac{\\mathrm{d}}{\\mathrm{d}z}\\tanh(z) = 1 - \\tanh^2(z)$，对向量的每个分量应用 Lagrange 中值定理，存在介于 $\\Omega_{\\alpha i}$ 与 $\\Omega_{\\alpha i} + \\Delta \\Omega_{\\alpha i}$ 之间的中间点 $O_i(\\tilde{x}_{\\alpha k})$ 使得\n$$-\\delta_\\alpha\\left[\\tanh(\\Omega_\\alpha + \\Delta \\Omega_\\alpha) - \\tanh(\\Omega_\\alpha)\\right] = -\\delta_\\alpha \\left[I_\\alpha - \\operatorname{diag}\\left(\\tanh^2(O_i(\\tilde{x}_{\\alpha k}))\\right)\\right]\\Delta \\Omega_\\alpha.$$\n将 $\\Delta \\Omega_\\alpha$ 代入并约去系数 $\\delta_\\alpha$，即可得到\n$$u_\\alpha^*(\\tilde{x}_{\\alpha k}) = -\\delta_\\alpha \\tanh(\\Omega_\\alpha) + \\epsilon_{u\\alpha}(\\tilde{x}_{\\alpha k}) + \\Pi_\\alpha,$$\n其中控制策略重构误差为\n$$\\epsilon_{u\\alpha}(\\tilde{x}_{\\alpha k}) = -\\frac{1}{2}\\left[I_\\alpha - \\operatorname{diag}\\left(\\tanh^2(O_i(\\tilde{x}_{\\alpha k}))\\right)\\right] g_\\alpha^T(\\tilde{x}_{\\alpha k})\\nabla \\epsilon_\\alpha(\\tilde{x}_{\\alpha k}).$$\n同理，由于 $w_\\alpha^*$ 与 $v_\\alpha^*$ 关于 $\\nabla V_\\alpha^*$ 是线性的，直接分离即得\n$$w_\\alpha^*(\\tilde{x}_{\\alpha k}) = \\frac{1}{2\\psi_\\alpha^2} h_\\alpha^T(\\tilde{x}_{\\alpha k})\\nabla \\sigma_\\alpha^T(\\tilde{x}_{\\alpha k})W_\\alpha + \\epsilon_{w\\alpha}(\\tilde{x}_{\\alpha k}), \\quad v_\\alpha^*(\\tilde{x}_{\\alpha k}) = -\\frac{1}{2\\varrho_\\alpha} k_\\alpha^T(\\tilde{x}_{\\alpha k})\\nabla \\sigma_\\alpha^T(\\tilde{x}_{\\alpha k})W_\\alpha + \\epsilon_{v\\alpha}(\\tilde{x}_{\\alpha k}),$$\n其中 $\\epsilon_{w\\alpha}(\\tilde{x}_{\\alpha k}) = \\frac{1}{2\\psi_\\alpha^2}h_\\alpha^T(\\tilde{x}_{\\alpha k})\\nabla \\epsilon_\\alpha(\\tilde{x}_{\\alpha k})$，$\\epsilon_{v\\alpha}(\\tilde{x}_{\\alpha k}) = -\\frac{1}{2\\varrho_\\alpha}k_\\alpha^T(\\tilde{x}_{\\alpha k})\\nabla \\epsilon_\\alpha(\\tilde{x}_{\\alpha k})$。以评判网络权值估计 $\\hat{W}_\\alpha$ 替换 $W_\\alpha$ 并忽略未知误差项，便得到实际执行的事件触发策略式 21。\n\n第二步推导非周期脉冲梯度下降权值更新律式 23。将评判网络 $\\hat{V}_\\alpha^*(x_\\alpha) = \\hat{W}_\\alpha^T \\sigma_\\alpha(x_\\alpha)$ 与事件触发执行策略式 21 代入 IRL 积分方程式 13，定义近似残差式 22：\n$$\\varepsilon_\\alpha = \\hat{W}_\\alpha^T \\phi_\\alpha + \\tilde{\\phi}_\\alpha,$$\n其中 $\\phi_\\alpha = e^{-\\gamma_\\alpha T}\\sigma_\\alpha(x_\\alpha(t+T)) - \\sigma_\\alpha(x_\\alpha(t))$，$\\tilde{\\phi}_\\alpha = \\int_t^{t+T} e^{-\\gamma_\\alpha(\\tau-t)}\\left(\\Gamma_\\alpha(x_\\alpha) + \\Xi_\\alpha(x_\\alpha, \\hat{u}_\\alpha^*(\\tilde{x}_{\\alpha k}), \\hat{w}_\\alpha^*(\\tilde{x}_{\\alpha k}), \\hat{v}_\\alpha^*(\\tilde{x}_{\\alpha k}))\\right)\\mathrm{d}\\tau$。构造平方残差目标函数 $J_\\alpha = \\frac{1}{2}\\varepsilon_\\alpha^2$，计算关于 $\\hat{W}_\\alpha$ 的梯度：\n$$\\frac{\\partial J_\\alpha}{\\partial \\hat{W}_\\alpha} = \\varepsilon_\\alpha \\frac{\\partial \\varepsilon_\\alpha}{\\partial \\hat{W}_\\alpha} = \\phi_\\alpha\\left(\\hat{W}_\\alpha^T \\phi_\\alpha + \\tilde{\\phi}_\\alpha\\right).$$\n为了防止 $\\|\\phi_\\alpha\\|$ 过大引起更新步长发散，引入归一化因子 $(\\phi_\\alpha^T \\phi_\\alpha + 1)^2$ 与正学习率 $c_\\alpha > 0$，得步长增量\n$$\\Delta \\hat{W}_\\alpha = c_\\alpha \\frac{\\phi_\\alpha}{(\\phi_\\alpha^T \\phi_\\alpha + 1)^2}\\left(\\hat{W}_\\alpha^T \\phi_\\alpha + \\tilde{\\phi}_\\alpha\\right).$$\n为避免事件触发间隔内的连续计算，采用脉冲更新结构式 23：在 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 令 $\\dot{\\hat{W}}_\\alpha = 0$，仅在事件触发时刻 $t = t_{\\alpha, k+1}$ 执行离散梯度下降跳变 $\\hat{W}_\\alpha^+ = \\hat{W}_\\alpha - \\Delta \\hat{W}_\\alpha$。\n\n第三步推导 DETM 动态阈值式 30 至式 31 并证明内部动态变量 $T_\\alpha(t)$ 的非负不变性。由式 28 定义静态差分量 $\\Im_\\alpha = (1 - 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 - (2\\psi_\\alpha^2 + 4)K_{\\max}^2\\|e_{\\alpha k}\\|^2$，以及一阶滤波动态\n$$\\dot{T}_\\alpha = -v_\\alpha T_\\alpha + \\Im_\\alpha, \\quad T_\\alpha(0) = T_\\alpha^0 \\ge 0, \\quad v_\\alpha > 0.$$\n按动态触发规则式 29，在相邻两次触发之间即 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 始终满足不触发不等式 $T_\\alpha + \\tilde{v}_\\alpha \\Im_\\alpha \\ge 0$，其中 $\\tilde{v}_\\alpha > 0$。将 $\\Im_\\alpha$ 的定义代入该不等式：\n$$T_\\alpha + \\tilde{v}_\\alpha(1 - 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 - \\tilde{v}_\\alpha(4 + 2\\psi_\\alpha^2)K_{\\max}^2\\|e_{\\alpha k}\\|^2 \\ge 0.$$\n移项并两边同除以正系数 $\\tilde{v}_\\alpha(4 + 2\\psi_\\alpha^2)K_{\\max}^2$，直接得到式 30 至式 31：\n$$\\|e_{\\alpha k}\\|^2 \\le \\eta_\\alpha^D = \\frac{(1 - 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}{(4 + 2\\psi_\\alpha^2)K_{\\max}^2}\\|x_\\alpha\\|^2 + \\frac{T_\\alpha}{\\tilde{v}_\\alpha(4 + 2\\psi_\\alpha^2)K_{\\max}^2}.$$\n最后验证 $T_\\alpha(t) \\ge 0$ 的保持机理：在任意触发间隔 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 内，由 $T_\\alpha + \\tilde{v}_\\alpha \\Im_\\alpha \\ge 0$ 立刻有 $\\Im_\\alpha \\ge -\\frac{1}{\\tilde{v}_\\alpha} T_\\alpha$；将其代入 $\\dot{T}_\\alpha = -v_\\alpha T_\\alpha + \\Im_\\alpha$ 得一阶微分不等式\n$$\\dot{T}_\\alpha \\ge -\\left(v_\\alpha + \\frac{1}{\\tilde{v}_\\alpha}\\right) T_\\alpha.$$\n在初始时刻 $T_\\alpha(0) \\ge 0$ 且事件触发时刻 $T_\\alpha(t)$ 连续无跳变，由一阶微分不等式比较原理可知对任意 $t \\ge 0$ 恒有\n$$T_\\alpha(t) \\ge T_\\alpha(0) e^{-\\left(v_\\alpha + \\frac{1}{\\tilde{v}_\\alpha}\\right)t} \\ge 0.$$\n这一非负性既保证了动态阈值 $\\eta_\\alpha^D \\ge \\eta_\\alpha^S$ 永不低于静态阈值，又确保了 Theorem 3 中增广函数 $V_{\\alpha 2}(x) = V_{\\alpha 1}(x) + T_\\alpha$ 具备严格的正定 Lyapunov 候选资格。",
+      "keyTakeaway": "中值定理将非对称双曲正切逼近误差分离为有界项 $\\epsilon_{u\\alpha}$，归一化脉冲梯度律实现权值仅在触发时刻更新，而不触发不等式 $T_\\alpha + \\tilde{v}_\\alpha \\Im_\\alpha \\ge 0$ 同时导出动态阈值 $\\eta_\\alpha^D$ 与 $T_\\alpha(t) \\ge 0$ 的非负不变性。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-B · Critic Neural Network Approximation",
+        "verbatimQuote": "The following NNs are applied to approximate the optimal value function: V∗ α(xα) = WT α σα(xα) + ϵα(xα) (17) where Wα ∈ Rrα, σα(xα) = [σα1(xα), σα2(xα), . . . , σαrα(xα)]T ∈Rrα, and ϵα(xα) ∈R represent ideal weight vector, the activation function, and the reconstruction error, respectively. rα denotes the number of neurons. Furthermore, to obtain Wα, the following critic NNs are introduced: ˆV∗ α(xα) = ˆWT α σα(xα). (18) Then, the estimation error is defined as ˜Wα = Wα −ˆWα.",
+        "highlightAnchors": [
+          "are applied to approximate the optimal value function",
+          "represent ideal weight vector, the activation function",
+          "the following critic NNs are introduced"
+        ],
+        "highlightKeywords": [
+          "ideal weight vector",
+          "reconstruction error",
+          "critic NNs"
+        ],
+        "image": "evidence/P14/P14-Q10.webp",
+        "fullPageImage": "pages/P14/p04.webp",
+        "highlightLines": 17
+      }
+    },
+    {
+      "id": "P14-Q11",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "关于 Theorem 1 及其 Appendix A 证明中理想事件触发控制律式 15 镇定实际受扰动互联系统式 1 的条件与推导结论，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "在 Assumptions 1 至 4 下，存在 $N$ 个正常数 $\\xi_\\alpha^*$，使得对一切 $\\xi_\\alpha \\ge \\xi_\\alpha^*$，可正交对角化的增广矩阵 $\\Theta$ 满足 $-\\mathbb{E}^T \\Theta \\mathbb{E} < 0$；结合 $0 < \\varrho_\\alpha < 1$ 与静态事件触发不等式 $\\|e_{\\alpha k}\\|^2 \\le \\frac{(1-2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}{4(\\psi_\\alpha^2 K_{w^*}^2 + K_{u^*}^2)}\\|x_\\alpha\\|^2$ 且 $\\bar{\\gamma}_\\alpha \\in (0, 1/2]$，可证原互联系统式 1 在最终一致有界意义下稳定，有界集半径为 $\\sqrt{\\frac{4\\hbar_{M\\alpha}}{(3+2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}}$。"
+        },
+        {
+          "key": "B",
+          "text": "Theorem 1 的触发不等式式 16 分母包含辅助策略的 Lipschitz 常数平方 $K_{v^*}^2$，且所证稳定性为全局指数渐近稳定，状态误差在有限时间内精确收敛至原点 $0$。"
+        },
+        {
+          "key": "C",
+          "text": "在 Appendix A 的放缩过程中，需要选取 $\\varrho_\\alpha > 1$ 以使 $-\\sum_{\\alpha=1}^N \\varrho_\\alpha(1-\\varrho_\\alpha)\\|v_\\alpha^*\\|^2$ 为非正项，否则无法消去不匹配互联交叉项。"
+        },
+        {
+          "key": "D",
+          "text": "Theorem 1 要求全部 $N$ 个子系统的折扣因子满足 $\\gamma_\\alpha = 0$，否则常数项 $\\hbar_{M\\alpha}$ 将趋于无穷大而导致 Lyapunov 导数恒为正。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对第 4 页 Theorem 1 与第 7 页至第 8 页 Appendix A。第一，Theorem 1 面向由 $N$ 个隔离辅助子系统式 4 导出的理想事件触发最优控制策略式 15，证明在 Assumptions 1 至 4 成立时，存在 $N$ 个正常数 $\\xi_\\alpha^*$ 使对任意 $\\xi_\\alpha \\ge \\xi_\\alpha^*$ 且满足触发不等式 16 时，实际互联系统式 1 保持最终一致有界 UUB 稳定。触发不等式 16 的准确形式为 $\\|e_{\\alpha k}\\|^2 \\le \\frac{(1-2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}{4(\\psi_\\alpha^2 K_{w^*}^2 + K_{u^*}^2)}\\|x_\\alpha\\|^2$，其中 $\\bar{\\gamma}_\\alpha \\in (0, 1/2]$。注意到式 16 分母中只含 $K_{w^*}^2$ 与 $K_{u^*}^2$ 而不含 $K_{v^*}^2$，因为实际互联系统式 1 不由辅助输入 $v_\\alpha^*(\\tilde{x}_{\\alpha k})$ 驱动而是受真实不匹配互联 $k_\\alpha d_\\alpha(x)$ 作用；同时由于存在正残差项 $\\hbar_{M\\alpha}$，证明结论是 UUB 而不是渐近收敛至原点，故选项 B 错误。第二，Appendix A 式 34 中配平方后剩余项为 $-\\sum_{\\alpha=1}^N \\varrho_\\alpha(1-\\varrho_\\alpha)\\|v_\\alpha^*\\|^2$，只有当 $0 < \\varrho_\\alpha < 1$ 时该项才非正可舍去，若 $\\varrho_\\alpha > 1$ 则该项变为正值，故选项 C 错误。第三，式 35 中 $\\hbar_{M\\alpha} = \\gamma_\\alpha \\varpi_{V_\\alpha^*} + \\frac{1}{2\\varrho_\\alpha}\\varpi_{k_\\alpha}^2 \\varpi_{V_\\alpha^*}^2 + \\frac{1}{4}\\varpi_{g_\\alpha}^2 \\varpi_{V_\\alpha^*}^2 + \\frac{1}{2\\psi^2}\\varpi_{h_\\alpha}^2 \\varpi_{V_\\alpha^*}^2$ 在 $\\gamma_\\alpha > 0$ 时完全有界，不要求 $\\gamma_\\alpha = 0$，故选项 D 错误。第四，将式 16 代入式 35 后，状态负定系数为 $-\\lambda_{\\min}(Q_\\alpha) + \\frac{1-2\\bar{\\gamma}_\\alpha}{4}\\lambda_{\\min}(Q_\\alpha) = -\\frac{3+2\\bar{\\gamma}_\\alpha}{4}\\lambda_{\\min}(Q_\\alpha)$，与 $+\\hbar_{M\\alpha}$ 联立立即给出有界集 $\\wp_{x_\\alpha} = \\{x_\\alpha : \\|x_\\alpha\\| \\le \\sqrt{\\frac{4\\hbar_{M\\alpha}}{(3+2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}}\\}$。因此选项 A 准确无误。",
+      "keyTakeaway": "Theorem 1 依托 $0 < \\varrho_\\alpha < 1$、增广对称矩阵 $\\Theta$ 正交对角化以及 $\\xi_\\alpha \\ge \\xi_\\alpha^*$，把隔离辅助最优事件触发律成功迁移至真实不匹配互联系统式 1 并确立 UUB 稳定性。",
+      "evidence": {
+        "page": 4,
+        "locator": "P4 · Section III-A · Theorem 1",
+        "verbatimQuote": "Theorem 1: Consider N auxiliary subsystems presented in (4) and corresponding discounted cost function is defined in (5). Let Assumptions 1–4 hold. There exist N positive constants ξ∗ α, α = 1, 2, . . . , N, such that for ∀ξα ≥ξ∗ α, the control policy consisting of N optimal control policy described in (15) can ensure the interconnected system with disturbance presented in (1) to be stable in the sense of uniform ultimate boundedness (UUB) with the triggering condition is set as",
+        "highlightAnchors": [
+          "Consider N auxiliary subsystems presented in",
+          "Let Assumptions 1–4 hold",
+          "stable in the sense of uniform ultimate boundedness"
+        ],
+        "highlightKeywords": [
+          "Assumptions 1–4",
+          "uniform ultimate boundedness (UUB)",
+          "triggering condition"
+        ],
+        "image": "evidence/P14/P14-Q11.webp",
+        "fullPageImage": "pages/P14/p04.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P14-Q12",
+      "type": "mcq",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "进阶",
+      "points": 2,
+      "stem": "综合比较论文中的 Theorem 2、Theorem 3、Appendix B、Appendix C 以及 Remark 3 的稳定性分析结构与结论，下列判断完全正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "Theorem 2 针对混合脉冲系统构造 $V_{\\alpha 1}(x) = V_\\alpha^*(\\tilde{x}_{\\alpha k}) + V_\\alpha^*(x_\\alpha) + \\tilde{W}_\\alpha^T \\tilde{W}_\\alpha$，在连续流区间与离散触发时刻分段证明状态与评判权值估计误差 $\\tilde{W}_\\alpha$ 有界；Theorem 3 进一步构造增广函数 $V_{\\alpha 2}(x) = V_{\\alpha 1}(x) + T_\\alpha$ 证明动态触发下状态、$T_\\alpha$ 与 $\\tilde{W}_\\alpha$ 均 UUB；Remark 3 指出在 Assumptions 2 与 3 下可保证最小触发间隔严格为正，从而排除芝诺现象。"
+        },
+        {
+          "key": "B",
+          "text": "Theorem 2 不需要初始控制策略满足容许性条件，且在连续区间 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 内评判权值误差导数满足 $\\dot{\\Lambda}_{13} < 0$ 从而使 $\\tilde{W}_\\alpha$ 连续指数衰减至 $0$。"
+        },
+        {
+          "key": "C",
+          "text": "Theorem 3 证明中采用静态触发阈值 $\\eta_\\alpha^S$ 强行约束 $\\Im_\\alpha \\ge 0$，而动态变量 $T_\\alpha$ 不进入 Lyapunov 函数 $V_{\\alpha 2}(x)$，因此无需分析 $T_\\alpha$ 的有界集 $\\tilde{\\wp}_2$。"
+        },
+        {
+          "key": "D",
+          "text": "Remark 3 在论文附录中推导了最小事件触发间隔 $\\min\\{\\Delta t_{\\alpha k}\\}$ 的显式解析下界，并指出排除芝诺现象仅依赖 Assumption 1 而不依赖 Assumptions 2 与 3。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对第 4 页至第 5 页与第 8 页至第 9 页原文。第一，Theorem 2 明确要求初始控制策略容许，在 Assumptions 1 至 5 下采用脉冲更新律式 23 与静态触发判据式 24，Appendix B 将闭环视为混合脉冲系统，选取三项 Lyapunov 函数式 36：$V_{\\alpha 1}(x) = V_\\alpha^*(\\tilde{x}_{\\alpha k}) + V_\\alpha^*(x_\\alpha) + \\tilde{W}_\\alpha^T \\tilde{W}_\\alpha$。在连续流区间 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 内，采样状态 $\\tilde{x}_{\\alpha k}$ 与权值 $\\hat{W}_\\alpha$ 保持不变，故 $\\dot{\\Lambda}_{11} = 0$ 且 $\\dot{\\Lambda}_{13} = 0$，并非 $\\dot{\\Lambda}_{13} < 0$，而是在离散触发时刻 $t = t_{\\alpha, k+1}$ 证明差分 $\\Delta V_{\\alpha 1} < 0$ 并给出 $\\|\\tilde{W}_\\alpha\\|$ 的正有界半径，故选项 B 错误。第二，Theorem 3 与 Appendix C 在 Theorem 2 基础上直接构造增广 Lyapunov 函数 $V_{\\alpha 2}(x) = V_{\\alpha 1}(x) + T_\\alpha$，利用 $\\dot{T}_\\alpha = -v_\\alpha T_\\alpha + \\Im_\\alpha$ 与式 39 中的 $-\\Im_\\alpha$ 精确相消，不再要求 $\\Im_\\alpha \\ge 0$，并给出状态有界集 $\\tilde{\\wp}_1$ 与动态变量有界集 $\\tilde{\\wp}_2$，故选项 C 错误。第三，Remark 3 依据文献 [33] 说明正最小采样间隔可排除芝诺现象，并指出在 Assumptions 2 与 3 下可以保证 $\\min\\{\\Delta t_{\\alpha k}\\} > 0$，且明确写明具体证明参见文献 [28] 与 [34]，原文并未在附录中单独推导显式解析下界，也不是仅依赖 Assumption 1，故选项 D 错误。因此选项 A 完全正确。",
+      "keyTakeaway": "Theorem 2 以三项脉冲 Lyapunov 函数分段处理连续流与离散权值跳变，Theorem 3 将动态变量 $T_\\alpha$ 纳入增广 Lyapunov 函数抵消 $\\pm\\Im_\\alpha$，Remark 3 依托 Assumptions 2 与 3 排除芝诺现象。",
+      "evidence": {
+        "page": 5,
+        "locator": "P5 · Section III-D · Theorem 3 & Remark 3",
+        "verbatimQuote": "Theorem 3: For the αth auxiliary subsystem with the dynamic triggering rule (30), on the basis of Theorem 2, the dynamics in (4), dynamic variable Tα and the weight estimation error ˜Wα will be UUB. Proof: See Appendix C. Remark 3: According to [33], the Zeno phenomenon can be avoided when minimum intersample time is positive.",
+        "highlightAnchors": [
+          "with the dynamic triggering rule",
+          "the Zeno phenomenon can be avoided when minimum intersample time is positive",
+          "based on Assumptions 2 and 3"
+        ],
+        "highlightKeywords": [
+          "dynamic triggering rule",
+          "weight estimation error",
+          "Zeno phenomenon can be avoided"
+        ],
+        "image": "evidence/P14/P14-Q12.webp",
+        "fullPageImage": "pages/P14/p05.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P14-Q13",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请完整给出 Theorem 1 的数学证明即 Appendix A：构造全体互联系统的 Lyapunov 函数 $V(x) = \\sum_{\\alpha=1}^N V_\\alpha^*(x_\\alpha)$，沿真实受扰动互联系统式 1 结合理想事件触发策略式 15 求时间导数，逐步推导式 33、运用 Young 不等式与 Assumptions 1、3、4 推导式 34 与式 35，并借助增广矩阵 $\\Theta$ 的正交对角化与事件触发不等式 16 证明状态进入最终一致有界集 $\\wp_{x_\\alpha}$。",
+      "answer": "选取 $V(x) = \\sum_{\\alpha=1}^N V_\\alpha^*(x_\\alpha)$，沿实际互联系统 $\\dot{x}_\\alpha = f_\\alpha + g_\\alpha u_\\alpha^*(\\tilde{x}_{\\alpha k}) + h_\\alpha w_\\alpha^*(\\tilde{x}_{\\alpha k}) + k_\\alpha d_\\alpha(x)$ 求导，用 HJI 方程式 8 消去 $(\\nabla V_\\alpha^*)^T f_\\alpha$ 并用最优律式 11 改写交叉项得式 33；随后对 $\\Lambda_1, \\Lambda_2$ 应用 Young 不等式、对 $\\Lambda_3$ 应用 Assumption 1 并对 $\\Gamma_\\alpha, \\varrho_\\alpha\\|v_\\alpha^*\\|^2$ 配平方得式 34；利用 $0 < \\varrho_\\alpha < 1$、$-R_\\alpha(u_\\alpha^*) \\le 0$、Assumption 3 与 $\\max\\{\\|\\nabla V_\\alpha^*\\|, \\|V_\\alpha^*\\|\\} \\le \\varpi_{V_\\alpha^*}$ 整理得式 35：$\\dot{V}(x) \\le \\sum_{\\alpha=1}^N (\\psi_\\alpha^2 K_{w^*}^2 + K_{u^*}^2)\\|e_{\\alpha k}\\|^2 + \\sum_{\\alpha=1}^N \\hbar_{M\\alpha} - \\sum_{\\alpha=1}^N \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 - \\mathbb{E}^T \\Theta \\mathbb{E}$。由于对称矩阵 $\\Theta$ 可正交对角化，存在 $\\xi_\\alpha^* > 0$ 使 $\\xi_\\alpha \\ge \\xi_\\alpha^*$ 时 $-\\mathbb{E}^T \\Theta \\mathbb{E} < 0$；再代入事件触发不等式 16，可得当 $x_\\alpha \\notin \\wp_{x_\\alpha} = \\{x_\\alpha : \\|x_\\alpha\\| \\le \\sqrt{\\frac{4\\hbar_{M\\alpha}}{(3+2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}}\\}$ 时 $\\dot{V}(x) < 0$，由此证毕原互联系统的最终一致有界稳定性。",
+      "explanation": "第一步构造 Lyapunov 函数并沿实际闭环互联系统求导得到式 33。定义全体系统的 Lyapunov 函数为\n$$V(x) = \\sum_{\\alpha=1}^N V_\\alpha^*(x_\\alpha),$$\n其中 $V_\\alpha^*(x_\\alpha)$ 为第 $\\alpha$ 个隔离辅助子系统的最优值函数式 7。将理想事件触发最优控制 $u_\\alpha^*(\\tilde{x}_{\\alpha k})$ 与事件触发扰动 $w_\\alpha^*(\\tilde{x}_{\\alpha k})$ 代入真实互联系统式 1：\n$$\\dot{x}_\\alpha = f_\\alpha(x_\\alpha) + g_\\alpha(x_\\alpha)u_\\alpha^*(\\tilde{x}_{\\alpha k}) + h_\\alpha(x_\\alpha)w_\\alpha^*(\\tilde{x}_{\\alpha k}) + \\Delta_\\alpha(x_\\alpha), \\quad \\alpha = 1, 2, \\dots, N.$$\n对 $V(x)$ 求时间导数并加减连续时间最优输入项 $g_\\alpha u_\\alpha^*(x_\\alpha) + h_\\alpha w_\\alpha^*(x_\\alpha) + k_\\alpha v_\\alpha^*(x_\\alpha)$：\n$$\\dot{V}(x) = \\sum_{\\alpha=1}^N (\\nabla V_\\alpha^*)^T \\left[f_\\alpha + g_\\alpha u_\\alpha^*(x_\\alpha) + h_\\alpha w_\\alpha^*(x_\\alpha) + k_\\alpha v_\\alpha^*(x_\\alpha)\\right]$$\n$$+ \\sum_{\\alpha=1}^N (\\nabla V_\\alpha^*)^T \\left[g_\\alpha(u_\\alpha^*(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(x_\\alpha)) + h_\\alpha(w_\\alpha^*(\\tilde{x}_{\\alpha k}) - w_\\alpha^*(x_\\alpha)) + k_\\alpha(d_\\alpha(x) - v_\\alpha^*(x_\\alpha))\\right].$$\n由 HJI 方程式 8 在最优策略式 11 处成立可知：\n$$(\\nabla V_\\alpha^*)^T\\left(f_\\alpha + g_\\alpha u_\\alpha^* + h_\\alpha w_\\alpha^* + k_\\alpha v_\\alpha^*\\right) = \\gamma_\\alpha V_\\alpha^* - \\Gamma_\\alpha(x_\\alpha) - x_\\alpha^T Q_\\alpha x_\\alpha - R_\\alpha(u_\\alpha^*) + \\psi_\\alpha^2\\|w_\\alpha^*\\|^2 - \\varrho_\\alpha\\|v_\\alpha^*\\|^2.$$\n同时由最优策略式 11 立刻有恒等式：\n$$(\\nabla V_\\alpha^*)^T h_\\alpha(x_\\alpha) = 2\\psi_\\alpha^2 (w_\\alpha^*(x_\\alpha))^T, \\qquad (\\nabla V_\\alpha^*)^T k_\\alpha(x_\\alpha) = -2\\varrho_\\alpha (v_\\alpha^*(x_\\alpha))^T,$$\n从而 $-(\\nabla V_\\alpha^*)^T k_\\alpha v_\\alpha^* = +2\\varrho_\\alpha\\|v_\\alpha^*\\|^2$，与上式中的 $-\\varrho_\\alpha\\|v_\\alpha^*\\|^2$ 合并为 $+\\varrho_\\alpha\\|v_\\alpha^*\\|^2$。由此严格得到式 33：\n$$\\dot{V}(x) = \\sum_{\\alpha=1}^N \\Big\\{-\\Gamma_\\alpha(x_\\alpha) - x_\\alpha^T Q_\\alpha x_\\alpha - R_\\alpha(u_\\alpha^*) + \\gamma_\\alpha V_\\alpha^* + \\psi_\\alpha^2\\|w_\\alpha^*\\|^2 + \\varrho_\\alpha\\|v_\\alpha^*\\|^2 + \\Lambda_1 + \\Lambda_2 + \\Lambda_3\\Big\\},$$\n其中三项交叉项分别定义为\n$$\\Lambda_1 = (\\nabla V_\\alpha^*)^T g_\\alpha(x_\\alpha)\\left(u_\\alpha^*(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(x_\\alpha)\\right),$$\n$$\\Lambda_2 = 2\\psi_\\alpha^2 (w_\\alpha^*(x_\\alpha))^T\\left(w_\\alpha^*(\\tilde{x}_{\\alpha k}) - w_\\alpha^*(x_\\alpha)\\right),$$\n$$\\Lambda_3 = -2\\varrho_\\alpha (v_\\alpha^*(x_\\alpha))^T d_\\alpha(x).$$\n\n第二步运用 Young 不等式、Assumption 1 与 Assumption 4 推导式 34。逐项放缩 $\\Lambda_1, \\Lambda_2, \\Lambda_3$：\n1. 对 $\\Lambda_1$ 应用 Young 不等式 $a^T b \\le \\frac{1}{4}\\|a\\|^2 + \\|b\\|^2$ 与 Assumption 4：\n$$\\Lambda_1 \\le \\frac{1}{4}\\left\\|(\\nabla V_\\alpha^*)^T g_\\alpha(x_\\alpha)\\right\\|^2 + \\left\\|u_\\alpha^*(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(x_\\alpha)\\right\\|^2 \\le \\frac{1}{4}\\left\\|(\\nabla V_\\alpha^*)^T g_\\alpha(x_\\alpha)\\right\\|^2 + K_{u^*}^2\\|e_{\\alpha k}\\|^2.$$\n2. 对 $\\Lambda_2$ 应用 Young 不等式 $2a^T b \\le \\|a\\|^2 + \\|b\\|^2$ 与 Assumption 4：\n$$\\Lambda_2 \\le \\psi_\\alpha^2\\|w_\\alpha^*(x_\\alpha)\\|^2 + \\psi_\\alpha^2\\left\\|w_\\alpha^*(\\tilde{x}_{\\alpha k}) - w_\\alpha^*(x_\\alpha)\\right\\|^2 \\le \\psi_\\alpha^2\\|w_\\alpha^*(x_\\alpha)\\|^2 + \\psi_\\alpha^2 K_{w^*}^2\\|e_{\\alpha k}\\|^2.$$\n3. 对 $\\Lambda_3$ 应用 Cauchy-Schwarz 不等式与 Assumption 1 中 $\\|d_\\alpha(x)\\| \\le \\sum_{\\beta=1}^N \\varsigma_{\\alpha\\beta} P_\\beta(x_\\beta)$：\n$$\\Lambda_3 \\le 2\\varrho_\\alpha\\|v_\\alpha^*(x_\\alpha)\\|\\sum_{\\beta=1}^N \\varsigma_{\\alpha\\beta} P_\\beta(x_\\beta).$$\n同时对 $+\\varrho_\\alpha\\|v_\\alpha^*\\|^2$ 执行拆项配平：$+\\varrho_\\alpha\\|v_\\alpha^*\\|^2 = -\\varrho_\\alpha^2\\|v_\\alpha^*\\|^2 - \\varrho_\\alpha(1 - \\varrho_\\alpha)\\|v_\\alpha^*\\|^2 + 2\\varrho_\\alpha\\|v_\\alpha^*\\|^2$。将上述各项代回式 33 即得式 34：\n$$\\dot{V}(x) \\le -\\sum_{\\alpha=1}^N \\left\\{\\Gamma_\\alpha(x_\\alpha) - 2\\varrho_\\alpha\\|v_\\alpha^*(x_\\alpha)\\|\\sum_{\\beta=1}^N \\varsigma_{\\alpha\\beta} P_\\beta(x_\\beta) + \\varrho_\\alpha^2\\|v_\\alpha^*\\|^2\\right\\} - \\sum_{\\alpha=1}^N R_\\alpha(u_\\alpha^*) - \\sum_{\\alpha=1}^N \\varrho_\\alpha(1 - \\varrho_\\alpha)\\|v_\\alpha^*\\|^2$$\n$$+ \\sum_{\\alpha=1}^N \\left(2\\psi_\\alpha^2\\|w_\\alpha^*(x_\\alpha)\\|^2 + 2\\varrho_\\alpha\\|v_\\alpha^*\\|^2 + \\gamma_\\alpha V_\\alpha^*\\right) + \\sum_{\\alpha=1}^N\\left(\\psi_\\alpha^2 K_{w^*}^2 + K_{u^*}^2\\right)\\|e_{\\alpha k}\\|^2 - \\sum_{\\alpha=1}^N x_\\alpha^T Q_\\alpha x_\\alpha + \\sum_{\\alpha=1}^N \\frac{1}{4}\\left\\|(\\nabla V_\\alpha^*)^T g_\\alpha(x_\\alpha)\\right\\|^2.$$\n\n第三步合并增广二次型并利用有界常数推导式 35。定义对角矩阵 $\\Delta = \\operatorname{diag}\\{\\xi_1, \\xi_2, \\dots, \\xi_N\\}$、互联增益矩阵 $O = [\\varsigma_{\\alpha\\beta}]_{N\\times N}$ 以及增广向量 $\\mathbb{E} = [P_1(x_1), \\dots, P_N(x_N), \\varrho_1\\|v_1^*\\|, \\dots, \\varrho_N\\|v_N^*\\|]^T$，则式 34 首项大括号可紧致写为 $-\\mathbb{E}^T \\Theta \\mathbb{E}$，其中块对称矩阵 $\\Theta$ 具有结构 $\\Delta$ 与 $I_N$ 位于主对角块、$O$ 与 $O^T$ 位于副对角块，论文原文式 35 记作 $\\Theta = \\begin{bmatrix} \\Delta & O^T \\\\ O & I_N \\end{bmatrix}$，实际交叉项符号为 $-O, -O^T$，二者对应的 Schur 补正定条件均为 $\\Delta - O^T O > 0$。进一步利用如下四条性质：\n1. 由 $0 < \\varrho_\\alpha < 1$，$-\\varrho_\\alpha(1 - \\varrho_\\alpha)\\|v_\\alpha^*\\|^2 \\le 0$；\n2. 由 $R_\\alpha(u_\\alpha^*) \\ge 0$，$-R_\\alpha(u_\\alpha^*) \\le 0$；\n3. 由 $Q_\\alpha > 0$，$-x_\\alpha^T Q_\\alpha x_\\alpha \\le -\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2$；\n4. 记 $\\max\\{\\|\\nabla V_\\alpha^*(x_\\alpha)\\|, \\|V_\\alpha^*(x_\\alpha)\\|\\} \\le \\varpi_{V_\\alpha^*}$，结合式 11 与 Assumption 3 得：\n$$2\\psi_\\alpha^2\\|w_\\alpha^*\\|^2 = 2\\psi_\\alpha^2\\left\\|\\frac{1}{2\\psi_\\alpha^2}h_\\alpha^T\\nabla V_\\alpha^*\\right\\|^2 \\le \\frac{1}{2\\psi_\\alpha^2}\\varpi_{h_\\alpha}^2 \\varpi_{V_\\alpha^*}^2,$$\n$$2\\varrho_\\alpha\\|v_\\alpha^*\\|^2 = 2\\varrho_\\alpha\\left\\|-\\frac{1}{2\\varrho_\\alpha}k_\\alpha^T\\nabla V_\\alpha^*\\right\\|^2 \\le \\frac{1}{2\\varrho_\\alpha}\\varpi_{k_\\alpha}^2 \\varpi_{V_\\alpha^*}^2,$$\n$$\\frac{1}{4}\\left\\|(\\nabla V_\\alpha^*)^T g_\\alpha\\right\\|^2 \\le \\frac{1}{4}\\varpi_{g_\\alpha}^2 \\varpi_{V_\\alpha^*}^2, \\qquad \\gamma_\\alpha V_\\alpha^* \\le \\gamma_\\alpha \\varpi_{V_\\alpha^*}.$$\n定义常数上界 $\\hbar_{M\\alpha} = \\gamma_\\alpha \\varpi_{V_\\alpha^*} + \\frac{1}{2\\varrho_\\alpha}\\varpi_{k_\\alpha}^2 \\varpi_{V_\\alpha^*}^2 + \\frac{1}{4}\\varpi_{g_\\alpha}^2 \\varpi_{V_\\alpha^*}^2 + \\frac{1}{2\\psi_\\alpha^2}\\varpi_{h_\\alpha}^2 \\varpi_{V_\\alpha^*}^2$，代入式 34 即得式 35：\n$$\\dot{V}(x) \\le \\sum_{\\alpha=1}^N \\left(\\psi_\\alpha^2 K_{w^*}^2 + K_{u^*}^2\\right)\\|e_{\\alpha k}\\|^2 + \\sum_{\\alpha=1}^N \\hbar_{M\\alpha} - \\sum_{\\alpha=1}^N \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 - \\mathbb{E}^T \\Theta \\mathbb{E}.$$\n\n第四步应用矩阵正交对角化与事件触发判据式 16 完成 UUB 证明。由于 $\\Theta$ 为实对称矩阵，可正交对角化；当对角权重 $\\xi_\\alpha$ 取足够大以存在正常数 $\\xi_\\alpha^*$ 满足对全部 $\\xi_\\alpha \\ge \\xi_\\alpha^*$ 有 $\\Delta - O^T O > 0$ 时，$\\Theta$ 全部特征值为正，即 $-\\mathbb{E}^T \\Theta \\mathbb{E} < 0$ 对不为 $0$ 的 $\\mathbb{E}$ 恒成立。此时将事件触发不等式 16\n$$\\|e_{\\alpha k}\\|^2 \\le \\frac{(1 - 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}{4(\\psi_\\alpha^2 K_{w^*}^2 + K_{u^*}^2)}\\|x_\\alpha\\|^2, \\quad \\bar{\\gamma}_\\alpha \\in (0, 1/2]$$\n代入式 35，得\n$$\\dot{V}(x) \\le \\sum_{\\alpha=1}^N \\left[-\\lambda_{\\min}(Q_\\alpha) + \\frac{1 - 2\\bar{\\gamma}_\\alpha}{4}\\lambda_{\\min}(Q_\\alpha)\\right]\\|x_\\alpha\\|^2 + \\sum_{\\alpha=1}^N \\hbar_{M\\alpha} = \\sum_{\\alpha=1}^N\\left[-\\frac{3 + 2\\bar{\\gamma}_\\alpha}{4}\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\hbar_{M\\alpha}\\right].$$\n因此，只要状态 $x_\\alpha$ 位于有界集合\n$$\\wp_{x_\\alpha} = \\left\\{x_\\alpha : \\|x_\\alpha\\| \\le \\sqrt{\\frac{4\\hbar_{M\\alpha}}{(3 + 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}}\\right\\}$$\n之外，即有 $\\dot{V}(x) < 0$。根据 Lyapunov 最终一致有界稳定性定理，原互联系统式 1 在理想事件触发控制律式 15 作用下保持 UUB 稳定。",
+      "keyTakeaway": "Theorem 1 证明的核心技巧在于用 HJI 方程消去未知漂移 $f_\\alpha$，用 $0<\\varrho_\\alpha<1$ 拆项配平方构造对称矩阵 $\\Theta$ 吸收不匹配互联，并经由式 16 将采样误差系数归入 $-\\frac{3+2\\bar{\\gamma}_\\alpha}{4}\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2$。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Appendix A · Proof of Theorem 1",
+        "verbatimQuote": "E = [P1(x1), P1(x1), . . . , Pn(xn), ϱ1∥v∗ 1∥, ϱ1∥v∗ 1∥, . . . , ϱn∥v∗ n∥]T and max{∥∇V∗ α(xα)∥, ∥V∗ α(xα)∥} ≤ϖV∗α. Noticing the facts that xT αQαxα ≥λmin(Qα)∥xα∥2 and −Rα(u∗ α) ≤0, the inequality (34) becomes",
+        "highlightAnchors": [
+          "Noticing the facts that",
+          "the inequality (34) becomes",
+          "is orthogonally diagonalizable"
+        ],
+        "highlightKeywords": [
+          "Noticing the facts",
+          "the inequality (34) becomes"
+        ],
+        "image": "evidence/P14/P14-Q13.webp",
+        "fullPageImage": "pages/P14/p08.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P14-Q14",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请完整给出 Theorem 2 在连续流区间 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 内的数学证明即 Appendix B Case I：构造含采样状态、当前状态与评判权值误差的三项脉冲 Lyapunov 函数式 36，说明各分项在连续区间上的时间导数，逐步推导经 Young 不等式放缩的式 37、计入神经网络逼近误差与采样误差拆分的式 38 与式 39，并结合静态触发不等式 24 得出状态最终一致有界集 $\\tilde{\\wp}$。",
+      "answer": "构造脉冲 Lyapunov 函数式 36：$V_{\\alpha 1}(x) = V_\\alpha^*(\\tilde{x}_{\\alpha k}) + V_\\alpha^*(x_\\alpha) + \\tilde{W}_\\alpha^T \\tilde{W}_\\alpha = \\Lambda_{11} + \\Lambda_{12} + \\Lambda_{13}$。在连续流区间 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 上，采样状态与评判权值保持恒定，故 $\\dot{\\Lambda}_{11} = 0$ 且 $\\dot{\\Lambda}_{13} = 0$。沿近似事件触发辅助子系统对 $\\Lambda_{12}$ 求导并运用 HJI 方程式 8、Young 不等式、$-\\Gamma_\\alpha \\le 0$、$-R_\\alpha(u_\\alpha^*) \\le 0$ 以及 $\\varrho_\\alpha(\\|\\hat{v}_\\alpha\\|^2 + 2\\|v_\\alpha^*\\|^2) \\ge 0$ 得式 37：$\\dot{\\Lambda}_{12} \\le -x_\\alpha^T Q_\\alpha x_\\alpha + \\Lambda_{14} + \\Lambda_{15} + \\Lambda_{16} + \\hbar_{M\\alpha}$。再借助 Assumptions 3 至 5 将三类策略总误差拆分为神经逼近误差与采样误差，并利用区间内 $\\tilde{W}_\\alpha$ 恒定及参数拆分 $\\lambda_{\\min}(Q_\\alpha) = 2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha) + (1-2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)$ 得式 38 与式 39；在静态触发不等式 24 下立即证得当 $x_\\alpha \\notin \\tilde{\\wp} = \\{x_\\alpha : \\|x_\\alpha\\| \\le \\sqrt{\\frac{\\tilde{\\hbar}_{M\\alpha}}{2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)}}\\}$ 时 $\\dot{V}_{\\alpha 1}(x) < 0$。",
+      "explanation": "第一步构建脉冲 Lyapunov 候选函数并明确混合系统分段性质。第 $\\alpha$ 个辅助子系统在事件触发学习控制下的动态同时包含保持器采样状态 $\\tilde{x}_{\\alpha k}$、连续演化状态 $x_\\alpha(t)$ 与脉冲更新评判权值 $\\hat{W}_\\alpha$，构成混合脉冲系统，分为连续时间区间 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 与离散触发时刻 $t = t_{\\alpha, k+1}$ 两部分。按式 36 选择三项 Lyapunov 函数：\n$$V_{\\alpha 1}(x) = \\underbrace{V_\\alpha^*(\\tilde{x}_{\\alpha k})}_{\\Lambda_{11}} + \\underbrace{V_\\alpha^*(x_\\alpha)}_{\\Lambda_{12}} + \\underbrace{\\tilde{W}_\\alpha^T \\tilde{W}_\\alpha}_{\\Lambda_{13}}.$$\n\n第二步在连续流区间 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 推导式 37。由于在两次触发事件之间采样状态 $\\tilde{x}_{\\alpha k}$ 恒定且式 23 规定 $\\dot{\\hat{W}}_\\alpha = 0$，即 $\\dot{\\tilde{W}}_\\alpha = -\\dot{\\hat{W}}_\\alpha = 0$，因此立刻有\n$$\\dot{\\Lambda}_{11} = 0, \\qquad \\dot{\\Lambda}_{13} = 0, \\qquad \\dot{V}_{\\alpha 1}(x) = \\dot{\\Lambda}_{12}.$$\n沿由神经网络近似策略式 21 驱动的辅助子系统轨迹\n$$\\dot{x}_\\alpha = f_\\alpha(x_\\alpha) + g_\\alpha(x_\\alpha)\\hat{u}_\\alpha(\\tilde{x}_{\\alpha k}) + h_\\alpha(x_\\alpha)\\hat{w}_\\alpha(\\tilde{x}_{\\alpha k}) + k_\\alpha(x_\\alpha)\\hat{v}_\\alpha(\\tilde{x}_{\\alpha k})$$\n对 $\\Lambda_{12} = V_\\alpha^*(x_\\alpha)$ 求时间导数，加减连续最优策略项并代入 HJI 方程式 8 与 $(\\nabla V_\\alpha^*)^T k_\\alpha = -2\\varrho_\\alpha (v_\\alpha^*)^T$，可得：\n$$\\dot{\\Lambda}_{12} = -\\Gamma_\\alpha(x_\\alpha) - x_\\alpha^T Q_\\alpha x_\\alpha - R_\\alpha(u_\\alpha^*) + \\gamma_\\alpha V_\\alpha^* + \\psi_\\alpha^2\\|w_\\alpha^*\\|^2 + \\varrho_\\alpha\\|v_\\alpha^*(x_\\alpha)\\|^2 - 2\\varrho_\\alpha(v_\\alpha^*(x_\\alpha))^T \\hat{v}_\\alpha(\\tilde{x}_{\\alpha k})$$\n$$+ (\\nabla V_\\alpha^*)^T g_\\alpha(x_\\alpha)\\left(\\hat{u}_\\alpha(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(x_\\alpha)\\right) + (\\nabla V_\\alpha^*)^T h_\\alpha(x_\\alpha)\\left(\\hat{w}_\\alpha(\\tilde{x}_{\\alpha k}) - w_\\alpha^*(x_\\alpha)\\right).$$\n对后两项分别应用 Young 不等式并利用 $(\\nabla V_\\alpha^*)^T h_\\alpha = 2\\psi_\\alpha^2(w_\\alpha^*)^T$：\n$$(\\nabla V_\\alpha^*)^T g_\\alpha\\left(\\hat{u}_\\alpha(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(x_\\alpha)\\right) \\le \\frac{1}{4}\\left\\|(\\nabla V_\\alpha^*)^T g_\\alpha\\right\\|^2 + \\left\\|\\hat{u}_\\alpha(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(x_\\alpha)\\right\\|^2,$$\n$$(\\nabla V_\\alpha^*)^T h_\\alpha\\left(\\hat{w}_\\alpha(\\tilde{x}_{\\alpha k}) - w_\\alpha^*(x_\\alpha)\\right) \\le \\psi_\\alpha^2\\|w_\\alpha^*(x_\\alpha)\\|^2 + \\psi_\\alpha^2\\left\\|\\hat{w}_\\alpha(\\tilde{x}_{\\alpha k}) - w_\\alpha^*(x_\\alpha)\\right\\|^2.$$\n同时对辅助控制交叉项恒等配平：\n$$\\varrho_\\alpha\\|v_\\alpha^*\\|^2 - 2\\varrho_\\alpha(v_\\alpha^*)^T\\hat{v}_\\alpha = \\varrho_\\alpha\\|\\hat{v}_\\alpha - v_\\alpha^*\\|^2 - \\varrho_\\alpha\\|\\hat{v}_\\alpha\\|^2 = \\varrho_\\alpha\\|\\hat{v}_\\alpha - v_\\alpha^*\\|^2 + 2\\varrho_\\alpha\\|v_\\alpha^*\\|^2 - \\varrho_\\alpha\\left(\\|\\hat{v}_\\alpha\\|^2 + 2\\|v_\\alpha^*\\|^2\\right).$$\n利用 $-\\Gamma_\\alpha(x_\\alpha) \\le 0$、$-R_\\alpha(u_\\alpha^*) \\le 0$、$-\\varrho_\\alpha(\\|\\hat{v}_\\alpha\\|^2 + 2\\|v_\\alpha^*\\|^2) \\le 0$ 以及 Appendix A 中相同的常数上界 $\\hbar_{M\\alpha}$，整理即得式 37：\n$$\\dot{\\Lambda}_{12} \\le -x_\\alpha^T Q_\\alpha x_\\alpha + \\underbrace{\\left\\|\\hat{u}_\\alpha(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(x_\\alpha)\\right\\|^2}_{\\Lambda_{14}} + \\underbrace{\\psi_\\alpha^2\\left\\|\\hat{w}_\\alpha(\\tilde{x}_{\\alpha k}) - w_\\alpha^*(x_\\alpha)\\right\\|^2}_{\\Lambda_{15}} + \\underbrace{\\varrho_\\alpha\\left\\|\\hat{v}_\\alpha(\\tilde{x}_{\\alpha k}) - v_\\alpha^*(x_\\alpha)\\right\\|^2}_{\\Lambda_{16}} + \\hbar_{M\\alpha}.$$\n\n第三步利用 Assumptions 3 至 5 拆分 $\\Lambda_{14}, \\Lambda_{15}, \\Lambda_{16}$ 推导式 38 与式 39。以 $\\Lambda_{14}$ 为例插入中间项 $u_\\alpha^*(\\tilde{x}_{\\alpha k})$ 并应用不等式 $\\|a + b\\|^2 \\le 2\\|a\\|^2 + 2\\|b\\|^2$：\n$$\\left\\|\\hat{u}_\\alpha(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(x_\\alpha)\\right\\|^2 \\le 2\\left\\|\\hat{u}_\\alpha(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(\\tilde{x}_{\\alpha k})\\right\\|^2 + 2\\left\\|u_\\alpha^*(\\tilde{x}_{\\alpha k}) - u_\\alpha^*(x_\\alpha)\\right\\|^2.$$\n其中第二项由 Assumption 4 放缩为 $2K_{u^*}^2\\|e_{\\alpha k}\\|^2$；第一项由式 19 与式 21 及 $|\\tanh(\\cdot)| \\le 1$ 结合 Assumption 5 给出与 $\\varpi_{\\epsilon u\\alpha}^2$ 相关的有界项。同理拆分 $\\Lambda_{15}$ 与 $\\Lambda_{16}$，注意到 $0 < \\varrho_\\alpha < 1$、$K_{\\max} = \\max\\{K_{u^*}, K_{w^*}, K_{v^*}\\}$，三项采样误差系数总和满足 $2K_{u^*}^2 + 2\\psi_\\alpha^2 K_{w^*}^2 + 2\\varrho_\\alpha K_{v^*}^2 \\le 2(\\psi_\\alpha^2 + 2)K_{\\max}^2$，且由式 19 与式 21 产生的权值误差二次项由 Assumption 3 放缩为 $\\left(\\frac{\\varpi_{h_\\alpha}^2 \\varpi_{V_\\alpha^*}^2}{\\psi_\\alpha^2} + \\frac{\\varpi_{k_\\alpha}^2 \\varpi_{V_\\alpha^*}^2}{\\varrho_\\alpha^2}\\right)\\|\\tilde{W}_\\alpha\\|^2$，神经逼近误差项由 Assumption 5 合并至 $\\tilde{\\hbar}_{M\\alpha} = \\hbar_{M\\alpha} + 4(\\varpi_{\\epsilon u\\alpha}^2 + \\varpi_{\\epsilon w\\alpha}^2 + \\varpi_{\\epsilon v\\alpha}^2)$，由此得出式 38：\n$$\\dot{V}_{\\alpha 1}(x) \\le -x_\\alpha^T Q_\\alpha x_\\alpha + \\tilde{\\hbar}_{M\\alpha} + 2(\\psi_\\alpha^2 + 2)K_{\\max}^2\\|e_{\\alpha k}\\|^2 + \\left(\\frac{\\varpi_{h_\\alpha}^2 \\varpi_{V_\\alpha^*}^2}{\\psi_\\alpha^2} + \\frac{\\varpi_{k_\\alpha}^2 \\varpi_{V_\\alpha^*}^2}{\\varrho_\\alpha^2}\\right)\\|\\tilde{W}_\\alpha\\|^2.$$\n鉴于在连续流区间 $[t_{\\alpha k}, t_{\\alpha, k+1})$ 内 $\\tilde{W}_\\alpha$ 保持常值不变，将其归并处理并引入设计参数 $\\bar{\\gamma}_\\alpha \\in (0, 1/2)$ 将 $-x_\\alpha^T Q_\\alpha x_\\alpha \\le -\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2$ 拆分为 $-2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 - (1 - 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2$，得到式 39：\n$$\\dot{V}_{\\alpha 1}(x) \\le -2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\tilde{\\hbar}_{M\\alpha} + \\left[2(\\psi_\\alpha^2 + 2)K_{\\max}^2\\|e_{\\alpha k}\\|^2 - (1 - 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2\\right].$$\n\n第四步代入静态事件触发不等式 24 确立连续流有界集。在式 24 即\n$$\\|e_{\\alpha k}\\|^2 \\le \\frac{(1 - 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)}{(4 + 2\\psi_\\alpha^2)K_{\\max}^2}\\|x_\\alpha\\|^2$$\n成立时，式 39 方括号内的整项非正，从而简化为\n$$\\dot{V}_{\\alpha 1}(x) \\le -2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\tilde{\\hbar}_{M\\alpha}.$$\n于是只要状态 $x_\\alpha$ 位于集合\n$$\\tilde{\\wp} = \\left\\{x_\\alpha : \\|x_\\alpha\\| \\le \\sqrt{\\frac{\\tilde{\\hbar}_{M\\alpha}}{2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)}}\\right\\}$$\n之外，即有 $\\dot{V}_{\\alpha 1}(x) < 0$，完成了 Theorem 2 在连续流区间内的有界性证明。",
+      "keyTakeaway": "连续流区间内采样状态与权值导数均为 $0$，将策略总误差按采样误差与神经重构误差拆解后，借助参数 $\\bar{\\gamma}_\\alpha \\in (0, 1/2)$ 拆分 $-x_\\alpha^T Q_\\alpha x_\\alpha$ 恰好分离出静态触发不等式 24 与状态有界集 $\\tilde{\\wp}$。",
+      "evidence": {
+        "page": 8,
+        "locator": "P8 · Appendix B · Proof of Theorem 2 (Case I)",
+        "verbatimQuote": "(38) where ˜ℏMα = ℏMα + 4(ϖ 2 ϵuα + ϖ 2 ϵwα + ϖ 2 ϵvα). Then, in t ∈ [tαk, tαk+1), ˜Wα remains unchanged. Then, we have ˙Vα1(x) ≤−2 ¯γαλmin(Qα)∥xα∥2 + ˜ℏMα +",
+        "highlightAnchors": [
+          "According to Assumption 5, we derive from",
+          "remains unchanged. Then, we have",
+          "which can be expressed as"
+        ],
+        "highlightKeywords": [
+          "remains unchanged",
+          "λmin(Qα)∥xα∥2"
+        ],
+        "image": "evidence/P14/P14-Q14.webp",
+        "fullPageImage": "pages/P14/p08.webp",
+        "highlightLines": 44
+      }
+    },
+    {
+      "id": "P14-Q15",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请完整给出 Theorem 2 在离散触发时刻 $t = t_{\\alpha, k+1}$ 跳变分析的数学证明即 Appendix B Case II：写出 Lyapunov 函数一阶差分 $\\Delta V_{\\alpha 1}(x)$ 式 40 并证明前两项非正；将残差式 22 减去理想积分方程式 20 推导式 42 及残差有界性 $\\|\\Delta \\epsilon_\\alpha\\| \\le 2\\|\\epsilon_\\alpha(x_\\alpha(t))\\|$ 与 $\\tilde{\\varpi}_{\\alpha\\varepsilon}$；推导权值估计误差递推不等式 43 至式 45，最终通过求解二次不等式给出 $\\|\\tilde{W}_\\alpha\\|$ 的显式正收敛半径与 $\\hbar$。",
+      "answer": "在离散触发时刻 $t = t_{\\alpha, k+1}$，由状态连续性 $x_\\alpha^+ = \\lim_{o\\to 0} x_\\alpha(t+o)$ 与 Case I 单调递减性得 $\\Delta V_\\alpha^*(x_\\alpha) \\le 0$ 与 $\\Delta V_\\alpha^*(\\tilde{x}_{\\alpha k}) \\le -\\kappa(\\|\\tilde{x}_{\\alpha, k+1} - \\tilde{x}_{\\alpha k}\\|)$。将式 22 减去式 20 得残差式 42，利用折扣因子与 $\\|\\Delta \\epsilon_\\alpha\\| \\le 2\\|\\epsilon_\\alpha(x_\\alpha(t))\\|$ 确定末两项上界为 $\\tilde{\\varpi}_{\\alpha\\varepsilon}$，结合 $\\|\\phi_\\alpha\\| \\le 2\\varpi_{\\alpha\\sigma}$ 与 $\\varpi_{\\alpha\\phi} = \\lambda_{\\min}(\\frac{\\phi_\\alpha^T\\phi_\\alpha}{(\\phi_\\alpha^T\\phi_\\alpha+1)^2})$ 推得式 45：$\\tilde{W}_\\alpha^+ \\le (1 - c_\\alpha \\varpi_{\\alpha\\phi})\\tilde{W}_\\alpha + 2c_\\alpha \\tilde{\\varpi}_{\\alpha\\varepsilon}\\varpi_{\\alpha\\sigma}$。由此展开 $(\\tilde{W}_\\alpha^+)^T\\tilde{W}_\\alpha^+ - \\tilde{W}_\\alpha^T\\tilde{W}_\\alpha < 0$ 并求解一元二次不等式，得当 $\\|\\tilde{W}_\\alpha\\| > \\frac{2c_\\alpha \\tilde{\\varpi}_{\\alpha\\varepsilon}\\varpi_{\\alpha\\sigma}(1 - c_\\alpha \\varpi_{\\alpha\\phi}) + 2\\sqrt{\\hbar}}{2(1 - (1 - c_\\alpha \\varpi_{\\alpha\\phi})^2)}$ 时第三项严格为负，其中 $\\hbar = c_\\alpha^2 \\tilde{\\varpi}_{\\alpha\\varepsilon}^2 \\varpi_{\\alpha\\sigma}^2(1 - c_\\alpha \\varpi_{\\alpha\\phi})^2 + c_\\alpha^4 \\tilde{\\varpi}_{\\alpha\\varepsilon}^4 \\varpi_{\\alpha\\sigma}^4(1 - (1 - c_\\alpha \\varpi_{\\alpha\\phi})^2)$，从而完成评判权值误差最终一致有界性证明。",
+      "explanation": "第一步写出离散触发时刻 $t = t_{\\alpha, k+1}$ 的 Lyapunov 一阶差分式 40 并判定前两项符号。依据式 36，跳变增量为\n$$\\Delta V_{\\alpha 1}(x) = \\Delta V_\\alpha^*(\\tilde{x}_{\\alpha k}) + \\Delta V_\\alpha^*(x_\\alpha) + \\left[\\left(\\tilde{W}_\\alpha^+\\right)^T \\tilde{W}_\\alpha^+ - \\tilde{W}_\\alpha^T \\tilde{W}_\\alpha\\right],$$\n其中 $\\Delta V_\\alpha^*(x_\\alpha) = V_\\alpha^*(x_\\alpha^+) - V_\\alpha^*(x_\\alpha)$，$\\Delta V_\\alpha^*(\\tilde{x}_{\\alpha k}) = V_\\alpha^*(\\tilde{x}_{\\alpha, k+1}) - V_\\alpha^*(\\tilde{x}_{\\alpha k})$。\n1. 因为系统状态轨迹连续即 $x_\\alpha^+ = \\lim_{o\\to 0} x_\\alpha(t + o)$，且由 Case I 知 $V_\\alpha^*(x_\\alpha)$ 在连续流上递减，所以立即有 $\\Delta V_\\alpha^*(x_\\alpha) \\le 0$。\n2. 在触发时刻采样状态从 $\\tilde{x}_{\\alpha k}$ 更新至 $\\tilde{x}_{\\alpha, k+1}$，同样依托 Case I 中值函数在时间区间 $[t_{\\alpha k}, t_{\\alpha, k+1}]$ 上的严格下降性质，存在 $\\mathcal{K}$ 类函数 $\\kappa(\\cdot)$ 满足\n$$\\Delta V_\\alpha^*(\\tilde{x}_{\\alpha k}) = V_\\alpha^*(\\tilde{x}_{\\alpha, k+1}) - V_\\alpha^*(\\tilde{x}_{\\alpha k}) \\le -\\kappa\\left(\\|\\tilde{x}_{\\alpha, k+1} - \\tilde{x}_{\\alpha k}\\|\\right) \\le 0.$$\n因此判定 $\\Delta V_{\\alpha 1}(x) < 0$ 的关键落在第三项权值误差平方差分 $(\\tilde{W}_\\alpha^+)^T \\tilde{W}_\\alpha^+ - \\tilde{W}_\\alpha^T \\tilde{W}_\\alpha$。\n\n第二步建立权值估计误差跳变方程 41 与残差分解式 42。由 $\\tilde{W}_\\alpha = W_\\alpha - \\hat{W}_\\alpha$ 及式 23 中 $\\hat{W}_\\alpha^+ = \\hat{W}_\\alpha - \\Delta \\hat{W}_\\alpha$，直接得到式 41：\n$$\\tilde{W}_\\alpha^+ = W_\\alpha - \\hat{W}_\\alpha^+ = W_\\alpha - \\hat{W}_\\alpha + \\Delta \\hat{W}_\\alpha = \\tilde{W}_\\alpha + \\Delta \\hat{W}_\\alpha.$$\n将理想权值满足的积分方程式 20\n$$W_\\alpha^T \\phi_\\alpha + e^{-\\gamma_\\alpha T}\\epsilon_\\alpha(x_\\alpha(t+T)) - \\epsilon_\\alpha(x_\\alpha(t)) + \\int_t^{t+T} e^{-\\gamma_\\alpha(\\tau-t)}\\left(\\Gamma_\\alpha(x_\\alpha) + \\Xi_\\alpha(x_\\alpha, u_\\alpha^*(x_\\alpha), w_\\alpha^*(x_\\alpha), v_\\alpha^*(x_\\alpha))\\right)\\mathrm{d}\\tau = 0$$\n从近似残差定义式 22 中减去，利用 $\\hat{W}_\\alpha - W_\\alpha = -\\tilde{W}_\\alpha$ 并消去公共项 $\\Gamma_\\alpha(x_\\alpha)$ 与 $x_\\alpha^T Q_\\alpha x_\\alpha$，得到式 42：\n$$\\varepsilon_\\alpha = -\\tilde{W}_\\alpha^T \\phi_\\alpha + \\Delta \\epsilon_\\alpha + \\int_t^{t+T} e^{-\\gamma_\\alpha(\\tau-t)}\\left[2\\delta_\\alpha\\int_{\\hat{u}_\\alpha^*(\\tilde{x}_{\\alpha k})}^{u_\\alpha^*(x_\\alpha)} \\tanh\\left(\\delta_\\alpha^{-1}(q - \\pi_\\alpha)\\right)\\mathrm{d}q - \\psi_\\alpha^2\\left(\\|w_\\alpha^*(x_\\alpha)\\|^2 - \\|\\hat{w}_\\alpha^*(\\tilde{x}_{\\alpha k})\\|^2\\right) + \\varrho_\\alpha\\left(\\|v_\\alpha^*(x_\\alpha)\\|^2 - \\|\\hat{v}_\\alpha^*(\\tilde{x}_{\\alpha k})\\|^2\\right)\\right]\\mathrm{d}\\tau,$$\n其中 $\\Delta \\epsilon_\\alpha = \\epsilon_\\alpha(x_\\alpha(t)) - e^{-\\gamma_\\alpha T}\\epsilon_\\alpha(x_\\alpha(t+T))$。由三角不等式及 $0 < e^{-\\gamma_\\alpha T} < 1$ 有\n$$\\|\\Delta \\epsilon_\\alpha\\| \\le \\|\\epsilon_\\alpha(x_\\alpha(t))\\| + \\|e^{-\\gamma_\\alpha T}\\epsilon_\\alpha(x_\\alpha(t+T))\\| \\le 2\\|\\epsilon_\\alpha(x_\\alpha(t))\\|.$$\n同时，因折扣因子 $e^{-\\gamma_\\alpha(\\tau-t)}$ 与有限积分时长 $T$ 使式 42 末尾积分项有界，故式 42 后两项之和存在统一正上界 $\\tilde{\\varpi}_{\\alpha\\varepsilon}$。\n\n第三步推导权值误差递推不等式 43 至式 45。将 $\\varepsilon_\\alpha = \\hat{W}_\\alpha^T \\phi_\\alpha + \\tilde{\\phi}_\\alpha$ 代入式 23 的 $\\Delta \\hat{W}_\\alpha = c_\\alpha \\frac{\\phi_\\alpha}{(\\phi_\\alpha^T\\phi_\\alpha + 1)^2} \\varepsilon_\\alpha$，利用上述上界 $\\tilde{\\varpi}_{\\alpha\\varepsilon}$ 得式 43：\n$$\\Delta \\hat{W}_\\alpha \\le -c_\\alpha \\frac{\\phi_\\alpha^T \\phi_\\alpha}{(\\phi_\\alpha^T \\phi_\\alpha + 1)^2}\\tilde{W}_\\alpha + c_\\alpha \\frac{\\phi_\\alpha \\tilde{\\varpi}_{\\alpha\\varepsilon}}{(\\phi_\\alpha^T \\phi_\\alpha + 1)^2}.$$\n将其代回式 41 $\\tilde{W}_\\alpha^+ = \\tilde{W}_\\alpha + \\Delta \\hat{W}_\\alpha$ 得式 44：\n$$\\tilde{W}_\\alpha^+ \\le \\left(1 - c_\\alpha \\frac{\\phi_\\alpha^T \\phi_\\alpha}{(\\phi_\\alpha^T \\phi_\\alpha + 1)^2}\\right)\\tilde{W}_\\alpha + c_\\alpha \\frac{\\phi_\\alpha \\tilde{\\varpi}_{\\alpha\\varepsilon}}{(\\phi_\\alpha^T \\phi_\\alpha + 1)^2}.$$\n注意到 $\\|\\phi_\\alpha\\| = \\|e^{-\\gamma_\\alpha T}\\sigma_\\alpha(x_\\alpha(t+T)) - \\sigma_\\alpha(x_\\alpha(t))\\| \\le 2\\|\\sigma_\\alpha\\| \\le 2\\varpi_{\\alpha\\sigma}$，且 $(\\phi_\\alpha^T \\phi_\\alpha + 1)^2 \\ge 1$，记正下界 $\\varpi_{\\alpha\\phi} = \\lambda_{\\min}\\left(\\frac{\\phi_\\alpha^T \\phi_\\alpha}{(\\phi_\\alpha^T \\phi_\\alpha + 1)^2}\\right)$，便得到式 45：\n$$\\tilde{W}_\\alpha^+ \\le (1 - c_\\alpha \\varpi_{\\alpha\\phi})\\tilde{W}_\\alpha + 2c_\\alpha \\tilde{\\varpi}_{\\alpha\\varepsilon} \\varpi_{\\alpha\\sigma}.$$\n\n第四步求解二次不等式确定 $\\|\\tilde{W}_\\alpha\\|$ 的显式正有界半径。记 $a = 1 - c_\\alpha \\varpi_{\\alpha\\phi}$ 与 $b = 2c_\\alpha \\tilde{\\varpi}_{\\alpha\\varepsilon}\\varpi_{\\alpha\\sigma}$，取式 45 两端平方并与 $\\|\\tilde{W}_\\alpha\\|^2$ 作差：\n$$(\\tilde{W}_\\alpha^+)^T \\tilde{W}_\\alpha^+ - \\tilde{W}_\\alpha^T \\tilde{W}_\\alpha \\le (a^2 - 1)\\|\\tilde{W}_\\alpha\\|^2 + 2ab\\|\\tilde{W}_\\alpha\\| + b^2 = -(1 - a^2)\\|\\tilde{W}_\\alpha\\|^2 + 2ab\\|\\tilde{W}_\\alpha\\| + b^2.$$\n要求右端严格小于 $0$，即等价于关于 $z = \\|\\tilde{W}_\\alpha\\|$ 的一元二次不等式\n$$(1 - a^2) z^2 - 2ab z - b^2 > 0.$$\n按求根公式解出正根，注意到论文在第 9 页将判别式核心项记为\n$$\\hbar = c_\\alpha^2 \\tilde{\\varpi}_{\\alpha\\varepsilon}^2 \\varpi_{\\alpha\\sigma}^2 (1 - c_\\alpha \\varpi_{\\alpha\\phi})^2 + c_\\alpha^4 \\tilde{\\varpi}_{\\alpha\\varepsilon}^4 \\varpi_{\\alpha\\sigma}^4\\left(1 - (1 - c_\\alpha \\varpi_{\\alpha\\phi})^2\\right),$$\n则当 $\\|\\tilde{W}_\\alpha\\|$ 位于正有界半径\n$$\\frac{2c_\\alpha \\tilde{\\varpi}_{\\alpha\\varepsilon} \\varpi_{\\alpha\\sigma}(1 - c_\\alpha \\varpi_{\\alpha\\phi}) + 2\\sqrt{\\hbar}}{2\\left(1 - (1 - c_\\alpha \\varpi_{\\alpha\\phi})^2\\right)}$$\n之外时，有 $(\\tilde{W}_\\alpha^+)^T \\tilde{W}_\\alpha^+ - \\tilde{W}_\\alpha^T \\tilde{W}_\\alpha < 0$，继而 $\\Delta V_{\\alpha 1}(x) < 0$。综合 Case I 与 Case II 可知，辅助子系统状态 $x_\\alpha$ 与评判权值估计误差 $\\tilde{W}_\\alpha$ 均保持最终一致有界，Theorem 2 证毕。",
+      "keyTakeaway": "在离散触发跳变时刻，状态连续性与值函数下降保证前两项差分非正，残差展开式 42 结合压缩因子 $(1 - c_\\alpha \\varpi_{\\alpha\\phi})$ 把权值误差平方差分转化为一元二次不等式，从而显式刻画出 $\\|\\tilde{W}_\\alpha\\|$ 的 UUB 收敛半径。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Appendix B · Proof of Theorem 2 (Case II)",
+        "verbatimQuote": "˜W + 2cα ˜ϖαεϖασ (45) where ϖαϕ = λmin([ϕT αϕα]/[(ϕT αϕα + 1)2]). Based on (41), we have( ˜W+ α )T ˜W+ α − ˜WT α ˜Wα < 0 when ∥˜Wα∥is outside of the following positive boundary: 2cα ˜ϖαεϖασ",
+        "highlightAnchors": [
+          "The discount factor term can make the last term bound",
+          "We can deduce that last two terms",
+          "is outside of the following positive boundary"
+        ],
+        "highlightKeywords": [
+          "λmin",
+          "outside of the following positive boundary"
+        ],
+        "image": "evidence/P14/P14-Q15.webp",
+        "fullPageImage": "pages/P14/p09.webp",
+        "highlightLines": 49
+      }
+    },
+    {
+      "id": "P14-Q16",
+      "type": "solution",
+      "sectionId": "proofs",
+      "sectionLabel": "引理、定理与完整数学证明",
+      "difficulty": "困难",
+      "points": 10,
+      "stem": "请完整给出 Theorem 3 的数学证明即 Appendix C，并结合 Remark 3 分析动态事件触发机制下的芝诺现象排除机理。要求：第一，构造增广 Lyapunov 函数 $V_{\\alpha 2}(x) = V_{\\alpha 1}(x) + T_\\alpha$ 并说明正定性依据；第二，展示连续流区间 $\\dot{V}_{\\alpha 2}(x)$ 中静态判别项 $\\pm \\Im_\\alpha$ 的精确抵消过程，导出状态与动态变量的最终一致有界集 $\\tilde{\\wp}_1, \\tilde{\\wp}_2$ 及触发跳变时刻的差分结论；第三，结合 Assumptions 2 与 3 说明 Remark 3 中最小事件间隔严格为正的排除芝诺机理。",
+      "answer": "第一，在 DETM 规则下由 $\\dot{T}_\\alpha \\ge -(v_\\alpha + \\tilde{v}_\\alpha^{-1})T_\\alpha$ 与 $T_\\alpha(0) \\ge 0$ 保证 $T_\\alpha(t) \\ge 0$，故增广函数 $V_{\\alpha 2}(x) = V_{\\alpha 1}(x) + T_\\alpha$ 非负正定。第二，在连续流区间 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$，将 Theorem 2 式 39 中的 $\\dot{V}_{\\alpha 1}(x) \\le -2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\tilde{\\hbar}_{M\\alpha} - \\Im_\\alpha$ 与式 28 中 $\\dot{T}_\\alpha = -v_\\alpha T_\\alpha + \\Im_\\alpha$ 相加，$\\pm \\Im_\\alpha$ 精确抵消，直接得 $\\dot{V}_{\\alpha 2}(x) \\le -2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\tilde{\\hbar}_{M\\alpha} - v_\\alpha T_\\alpha$；故当 $x_\\alpha \\notin \\tilde{\\wp}_1$ 或 $T_\\alpha \\notin \\tilde{\\wp}_2$ 时 $\\dot{V}_{\\alpha 2}(x) < 0$，附录 C 给出 $\\tilde{\\wp}_1 = \\{x_\\alpha : \\|x_\\alpha\\| \\le \\sqrt{\\frac{\\tilde{\\hbar}_{M\\alpha}}{2\\bar{\\gamma}_\\alpha\\lambda_{\\min}(Q_\\alpha)}}\\}$ 与 $\\tilde{\\wp}_2 = \\{T_\\alpha : \\|T_\\alpha\\| \\le \\sqrt{\\frac{\\tilde{\\hbar}_{M\\alpha}}{v_\\alpha}}\\}$；在触发时刻 $t = t_{\\alpha, k+1}$ 由于 $T_\\alpha$ 连续无跳变即 $\\Delta T_\\alpha = 0$，差分 $\\Delta V_{\\alpha 2} = \\Delta V_{\\alpha 1}$ 直接沿用 Theorem 2 Case II 结论。第三，Remark 3 指出只要最小触发间隔 $\\min\\{\\Delta t_{\\alpha k}\\} > 0$ 即可避免无限次触发累积即芝诺现象，在 Assumptions 2 与 3 保证动态矩阵与信号有界的条件下，系统状态变化率在紧集内有上界，从触发瞬间 $e_{\\alpha k}(t_{\\alpha k})=0$ 增长至动态阈值 $\\eta_\\alpha^D \\ge \\eta_\\alpha^S$ 必耗时严格大于 $0$。",
+      "explanation": "第一步构造增广 Lyapunov 函数并说明其正定性。在 Theorem 2 所用三项脉冲 Lyapunov 函数 $V_{\\alpha 1}(x) = V_\\alpha^*(\\tilde{x}_{\\alpha k}) + V_\\alpha^*(x_\\alpha) + \\tilde{W}_\\alpha^T \\tilde{W}_\\alpha$ 的基础上，Appendix C 引入内部动态变量 $T_\\alpha$ 构造增广 Lyapunov 候选函数：\n$$V_{\\alpha 2}(x) = V_{\\alpha 1}(x) + T_\\alpha.$$\n在动态事件触发规则式 29 下，任意触发间隔内始终满足 $T_\\alpha + \\tilde{v}_\\alpha \\Im_\\alpha \\ge 0$，即 $\\Im_\\alpha \\ge -T_\\alpha / \\tilde{v}_\\alpha$。结合动态方程式 28 $\\dot{T}_\\alpha = -v_\\alpha T_\\alpha + \\Im_\\alpha$ 与非负初值 $T_\\alpha(0) \\ge 0$，有 $\\dot{T}_\\alpha \\ge -(v_\\alpha + \\tilde{v}_\\alpha^{-1})T_\\alpha$，从而对任意 $t \\ge 0$ 恒保持 $T_\\alpha(t) \\ge 0$。这保证了 $V_{\\alpha 2}(x)$ 对状态、采样状态、权值误差与动态变量整体正定有下界。\n\n第二步在连续流区间 $t \\in [t_{\\alpha k}, t_{\\alpha, k+1})$ 推导 $\\dot{V}_{\\alpha 2}(x)$ 并展示 $\\pm \\Im_\\alpha$ 的精确抵消。回顾 Theorem 2 证明中得到的式 39：\n$$\\dot{V}_{\\alpha 1}(x) \\le -2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\tilde{\\hbar}_{M\\alpha} + \\left[2(\\psi_\\alpha^2 + 2)K_{\\max}^2\\|e_{\\alpha k}\\|^2 - (1 - 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2\\right].$$\n对照第 5 页式 28 对静态判别量 $\\Im_\\alpha$ 的定义：\n$$\\Im_\\alpha = (1 - 2\\bar{\\gamma}_\\alpha)\\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 - (2\\psi_\\alpha^2 + 4)K_{\\max}^2\\|e_{\\alpha k}\\|^2,$$\n可见式 39 中的方括号恰好严格等于 $-\\Im_\\alpha$，即\n$$\\dot{V}_{\\alpha 1}(x) \\le -2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\tilde{\\hbar}_{M\\alpha} - \\Im_\\alpha.$$\n将其与内部动态变量微分方程式 28 $\\dot{T}_\\alpha = -v_\\alpha T_\\alpha + \\Im_\\alpha$ 直接相加，不必再像 SETM 那样强迫 $\\Im_\\alpha \\ge 0$，而是实现 $-\\Im_\\alpha$ 与 $+\\Im_\\alpha$ 的恒等精确抵消：\n$$\\dot{V}_{\\alpha 2}(x) = \\dot{V}_{\\alpha 1}(x) + \\dot{T}_\\alpha \\le -2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\tilde{\\hbar}_{M\\alpha} - \\Im_\\alpha - v_\\alpha T_\\alpha + \\Im_\\alpha = -2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)\\|x_\\alpha\\|^2 + \\tilde{\\hbar}_{M\\alpha} - v_\\alpha T_\\alpha.$$\n因为 $v_\\alpha > 0$ 且 $T_\\alpha \\ge 0$，所以当状态 $x_\\alpha$ 或动态变量 $T_\\alpha$ 脱离有界区域时 $\\dot{V}_{\\alpha 2}(x) < 0$。Appendix C 给出的两个最终一致有界集合为\n$$\\tilde{\\wp}_1 = \\left\\{x_\\alpha : \\|x_\\alpha\\| \\le \\sqrt{\\frac{\\tilde{\\hbar}_{M\\alpha}}{2\\bar{\\gamma}_\\alpha \\lambda_{\\min}(Q_\\alpha)}}\\right\\}, \\qquad \\tilde{\\wp}_2 = \\left\\{T_\\alpha : \\|T_\\alpha\\| \\le \\sqrt{\\frac{\\tilde{\\hbar}_{M\\alpha}}{v_\\alpha}}\\right\\}.$$\n注：从线性不等式 $-v_\\alpha T_\\alpha + \\tilde{\\hbar}_{M\\alpha} < 0$ 按代数直接移项对应 $T_\\alpha > \\tilde{\\hbar}_{M\\alpha} / v_\\alpha$，论文 Appendix C 在书写 $\\tilde{\\wp}_2$ 时对标量 $T_\\alpha$ 采用了与 $\\tilde{\\wp}_1$ 对称的根号表达形式，两种写法均表明滤波常数 $v_\\alpha$ 越大、残差上界 $\\tilde{\\hbar}_{M\\alpha}$ 越小，动态变量 $T_\\alpha$ 的稳态有界范围越小。\n\n第三步分析离散触发时刻 $t = t_{\\alpha, k+1}$ 的差分。因为动态变量 $T_\\alpha(t)$ 由连续右端的一阶微分方程式 28 演化且在触发瞬间不做重置跳变，所以 $T_\\alpha^+ = T_\\alpha$，即 $\\Delta T_\\alpha = 0$。于是\n$$\\Delta V_{\\alpha 2}(x) = \\Delta V_{\\alpha 1}(x) + \\Delta T_\\alpha = \\Delta V_{\\alpha 1}(x).$$\n直接沿用 Theorem 2 Appendix B Case II 的全部推导步骤，即知当评判权值估计误差 $\\|\\tilde{W}_\\alpha\\|$ 超出既定正收敛半径时 $\\Delta V_{\\alpha 2}(x) < 0$。联立连续流与离散跳变两部分结论，辅助子系统式 4 的状态 $x_\\alpha$、动态变量 $T_\\alpha$ 与权值估计误差 $\\tilde{W}_\\alpha$ 均保持 UUB 稳定。\n\n第四步结合 Remark 3 阐述芝诺现象排除机理。芝诺现象指有限时间窗口内发生无穷多次事件触发，即最小事件间隔 $\\min\\{\\Delta t_{\\alpha k}\\} = 0$。Remark 3 援引文献 [33] 指出，只要能保证最小采样间隔严格为正即 $\\min\\{\\Delta t_{\\alpha k}\\} > 0$ 即可彻底排除芝诺现象。在该论文框架下，依据 Assumptions 2 与 3，输入矩阵 $g_\\alpha$ 连续可微且 $g_\\alpha, h_\\alpha, k_\\alpha$ 范数一致有界，同时控制输入受双曲正切非对称饱和限幅，闭环状态与权值已证 UUB 有界；由此在两次触发之间，测量误差 $e_{\\alpha k}(t) = \\tilde{x}_{\\alpha k} - x_\\alpha(t)$ 满足 $\\dot{e}_{\\alpha k}(t) = -\\dot{x}_\\alpha(t)$，其范数增长速率被状态范数与有界常量线性控制。由于每次触发瞬间误差被重置为 $e_{\\alpha k}(t_{\\alpha k}) = 0$，而下一次触发要求 $\\|e_{\\alpha k}\\|^2$ 至少增长至动态阈值 $\\eta_\\alpha^D = \\eta_\\alpha^S + \\frac{T_\\alpha}{\\tilde{v}_\\alpha(4+2\\psi_\\alpha^2)K_{\\max}^2} \\ge \\eta_\\alpha^S$，因此由文献 [28] 与 [34] 的标准微分不等式积分方法可确保 $\\min\\{\\Delta t_{\\alpha k}\\} > 0$，且动态正向项 $\\frac{T_\\alpha}{\\tilde{v}_\\alpha(4+2\\psi_\\alpha^2)K_{\\max}^2}$ 进一步增大了实际最小触发间隔。",
+      "keyTakeaway": "Theorem 3 将内部动态变量 $T_\\alpha$ 直接并入 Lyapunov 函数 $V_{\\alpha 2} = V_{\\alpha 1} + T_\\alpha$，令 $\\dot{V}_{\\alpha 1}$ 中的 $-\\Im_\\alpha$ 与 $\\dot{T}_\\alpha$ 中的 $+\\Im_\\alpha$ 精确抵消，彻底放宽了 $\\Im_\\alpha \\ge 0$ 的静态限制；Assumptions 2 与 3 则确保 $\\min\\{\\Delta t_{\\alpha k}\\} > 0$ 以排除芝诺现象。",
+      "evidence": {
+        "page": 9,
+        "locator": "P9 · Appendix C · Proof of Theorem 3",
+        "verbatimQuote": "APPENDIX C PROOF OF THEOREM 3 Design the following Lyapunov function: Vα2(x)= Vα1(x) + Tα. Furthermore, we have ˙Vα2(x) ≤−2 ¯γαλmin(Qα)∥xα∥2 + ˜ℏMα −vαTα. Then, ˙Vα2(x) < 0 holds if either xα /∈˜℘1 or Tα /∈˜℘2 with ˜℘1 and ˜℘2 defined as",
+        "highlightAnchors": [
+          "Design the following Lyapunov function",
+          "Furthermore, we have",
+          "holds if either"
+        ],
+        "highlightKeywords": [
+          "Vα2(x)= Vα1(x) + Tα",
+          "−vαTα"
+        ],
+        "image": "evidence/P14/P14-Q16.webp",
+        "fullPageImage": "pages/P14/p09.webp",
+        "highlightLines": 4
+      }
+    },
+    {
+      "id": "P14-Q17",
+      "type": "mcq",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "中等",
+      "points": 2,
+      "stem": "关于论文第 IV 节算例 1 非线性互联系统式 32 的仿真现象、触发率统计以及表 I 与表 II 的定量对比结果，下列说法完全符合原文的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "控制输入 $u_1(\\tilde{x}_{1k})$ 与 $u_2(\\tilde{x}_{2k})$ 分别收敛至不为 $0$ 的偏移中心 $1$ 与 $0.5$ 且未超出非对称限幅；DETM 将两个子系统的触发率由 SETM 的 $23.75\\%$ 与 $22.25\\%$ 降至 $11.63\\%$ 与 $8.55\\%$；表 I 表明滤波常数 $v_\\alpha$ 增大或连接参数 $\\tilde{v}_\\alpha$ 增大均会使触发率升高；表 II 显示相比 TTM [21] 的 $2000/2000$ 以及 SETM [28] 评判权值仍需更新 $2000/2000$ 次，DETM 的采样、控制器、评判权值与扰动更新次数全部降至 $81/51$。"
+        },
+        {
+          "key": "B",
+          "text": "控制输入 $u_1(\\tilde{x}_{1k})$ 与 $u_2(\\tilde{x}_{2k})$ 最终均收敛至对称平衡点 $0$；表 I 表明增大 $v_\\alpha$ 会使触发率升高，而增大 $\\tilde{v}_\\alpha$ 会通过抬升动态阈值使触发率单调降低。"
+        },
+        {
+          "key": "C",
+          "text": "在表 II 的机制对比中，文献 [28] 的 SETM 方案已经将采样、控制器更新、评判权值更新与扰动更新四项指标全部压缩至 $101/70$，仅略高于 DETM 的 $81/51$。"
+        },
+        {
+          "key": "D",
+          "text": "算例 1 未向系统注入任何探测噪声，且观测到最小事件触发间隔为 $\\min\\{\\Delta t_{\\alpha k}\\} = 0.1\\,\\mathrm{s}$，触发率在 DETM 下高于 SETM。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐项核对第 5 页至第 6 页算例 1 的原文数据与表 I、表 II。第一，算例 1 设定非对称输入参数 $\\delta_1 = 3, \\pi_1 = 1$ 与 $\\delta_2 = 2.5, \\pi_2 = 0.5$，由于最优控制律包含偏移项 $+\\Pi_\\alpha$，第 6 页明确指出图 2b 中控制输入 $u_1(\\tilde{x}_{1k})$ 与 $u_2(\\tilde{x}_{2k})$ 分别收敛至非 $0$ 稳态点 $1$ 与 $0.5$，且始终未超过非对称限幅，故选项 B 中收敛至 $0$ 错误。第二，第 6 页计算得到 SETM 触发率为 $TR_{E1} = (1425/6000)\\times 100\\% = 23.75\\%$ 与子系统 2 的 $22.25\\%$，而 DETM 触发率大幅降至 $TR_{D1} = 11.63\\%$ 与 $TR_{D2} = 8.55\\%$；表 I 遍历 $v_\\alpha \\in \\{0.5, 1, 1.5, 2\\}$ 与 $\\tilde{v}_\\alpha \\in \\{3, 5, 10, 15\\}$，总结出两条单调规律：当 $v_\\alpha$ 增大时滤波作用减弱从而触发率升高，当 $\\tilde{v}_\\alpha$ 增大时式 31 中的附加项 $T_\\alpha / (\\tilde{v}_\\alpha(4+2\\psi_\\alpha^2)K_{\\max}^2)$ 减小导致阈值降低从而触发率同样升高，故选项 B 关于 $\\tilde{v}_\\alpha$ 的单调性说反。第三，核对表 II 数据：TTM [21] 的采样、控制器更新与评判权值更新均为 $2000/2000$，扰动更新未涉及；SETM [28] 虽然将采样与控制器更新降为 $101/70$，但其评判权值更新仍为 $2000/2000$ 且未涉及扰动更新；而所提 DETM 将采样、控制器更新、评判权值更新与扰动更新四项全部统一压缩至 $81/51$，故选项 C 错误。第四，第 5 页明确写明算例 1 在前 $45\\,\\mathrm{s}$ 加入了探测噪声，且第 6 页图 4b 测得最小触发间隔为 $\\min\\{\\Delta t_{\\alpha k}\\} = 0.01\\,\\mathrm{s}$ 而不是 $0.1\\,\\mathrm{s}$，故选项 D 错误。因此选项 A 准确无误。",
+      "keyTakeaway": "算例 1 量化证实了非对称偏移收敛、DETM 触发率较 SETM 减半以上、$v_\\alpha$ 与 $\\tilde{v}_\\alpha$ 增大均推高触发率的双单调规律，以及表 II 中 DETM 将评判权值更新由 SETM [28] 的 $2000/2000$ 同步压缩至 $81/51$ 的核心优势。",
+      "evidence": {
+        "page": 6,
+        "locator": "P6 · Section IV · Example 1 Triggering Analysis",
+        "verbatimQuote": "Second, the triggering rate (TR) can be computed as TRE1 = (1425/6000)×100% = 23.75% and TRE1 = 22.25%. Similarly, for DETM, TRD1 = 11.63% and TRD2 = 8.55%. It is worth noting that DETM can further reduce the transmission burden. In order to study the influence of parameters vα and ˜vα on TR, Table I is presented, in which we can find the following two principles: 1) TR becomes larger when vα increases and 2) TR becomes larger when ˜vα increases.",
+        "highlightAnchors": [
+          "can further reduce the transmission burden",
+          "we can find the following two principles",
+          "TR becomes larger when"
+        ],
+        "highlightKeywords": [
+          "TRD1 = 11.63% and TRD2 = 8.55%",
+          "further reduce the transmission burden",
+          "two principles"
+        ],
+        "image": "evidence/P14/P14-Q17.webp",
+        "fullPageImage": "pages/P14/p06.webp",
+        "highlightLines": 5
+      }
+    },
+    {
+      "id": "P14-Q18",
+      "type": "solution",
+      "sectionId": "simulation",
+      "sectionLabel": "仿真实验与结果分析",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "请综合剖析论文第 IV 节的两个仿真算例即算例 1 二维非线性互联系统与算例 2 三机互联电力系统，完成以下四项分析：第一，写出两个算例的动力学模型并逐一验证 Assumption 1 与 Assumption 2 中不匹配互联界函数及正交条件 $g_\\alpha^T k_\\alpha = 0$ 的满足性；第二，整理表 I 灵敏度结果并从式 28 与式 31 出发解释 $v_\\alpha$ 与 $\\tilde{v}_\\alpha$ 增大均导致触发率上升的数学机理；第三，整理表 II 与表 III 的关键参数及对比数据；第四，归纳算例 2 的代价函数、评判基函数、探测噪声时长、最小触发间隔以及开环与闭环对比结论。",
+      "answer": "第一，算例 1 中 $g_1 = [0, \\sin(x_{12})]^T, g_2 = [0, \\sin(x_{21})\\cos(x_{22})]^T$ 且 $k_1 = k_2 = [1, 0]^T$，算例 2 三机电力系统中 $g_\\alpha = [1/T_{G_\\alpha}, 0, 0]^T$ 且 $k_\\alpha = [0, 0, -K_{E_\\alpha}/T_{E_\\alpha}]^T$，两算例均严格满足 $g_\\alpha^T k_\\alpha = 0$ 与满列秩条件，且 $d_\\alpha$ 与 $\\Delta\\aleph_\\alpha$ 均满足 Assumption 1 范数上界。第二，表 I 中 $v_\\alpha$ 由 $0.5$ 增至 $2$ 或 $\\tilde{v}_\\alpha$ 由 $3$ 增至 $15$ 时，两子系统触发率均由 $16.75\\%/15.58\\%$ 单调升至 $23.43\\%/21.86\\%$，原因分别是 $v_\\alpha$ 增大加速 $T_\\alpha$ 指数衰减即滤波削弱，而 $\\tilde{v}_\\alpha$ 增大直接缩小式 31 中附加阈值项 $T_\\alpha/(\\tilde{v}_\\alpha(4+2\\psi_\\alpha^2)K_{\\max}^2)$。第三，表 II 显示 DETM 将采样、控制器、评判权值与扰动更新统一压缩至 $81/51$，显著优于 TTM [21] 的 $2000/2000$ 与 SETM [28] 的评判权值 $2000/2000$；表 III 给出三台机组差异化的调速器时间常数 $T_{G_\\alpha}$、反馈调节常数 $F_\\alpha$、汽轮机时间常数 $T_{U_\\alpha}$ 及一致的 $K_{T_\\alpha}=1, K_{E_\\alpha}=120, T_{E_\\alpha}=20, \\tau_\\alpha=0.1$。第四，算例 2 采用 6 维二次多项式评判基函数与前 $5\\,\\mathrm{s}$ 探测噪声，验证了最小触发间隔 $\\min\\{\\Delta t_{\\alpha k}\\} = 0.01\\,\\mathrm{s} > 0$ 无芝诺现象，以及开环 $\\hat{u}_\\alpha=0$ 不稳定而闭环近似最优控制稳定的效果。",
+      "explanation": "第一步写出两个算例的被控对象动力学并验证 Assumptions 1 与 2。\n1. 算例 1 数值非线性互联系统式 32 包含两个二维子系统，$x_1 = [x_{11}, x_{12}]^T, x_2 = [x_{21}, x_{22}]^T$：\n$$\\dot{x}_1 = f_1(x_1) + \\begin{bmatrix} 0 \\\\ \\sin(x_{12}) \\end{bmatrix} u_1 + \\begin{bmatrix} 0.1 \\\\ 0 \\end{bmatrix} w_1 + \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} d_1(x),$$\n$$\\dot{x}_2 = f_2(x_2) + \\begin{bmatrix} 0 \\\\ \\sin(x_{21})\\cos(x_{22}) \\end{bmatrix} u_2 + \\begin{bmatrix} 0.1 \\\\ 0 \\end{bmatrix} w_2 + \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} d_2(x),$$\n其中 $f_1(x_1) = [-x_{11}+x_{12}, -0.5(x_{11}+x_{12}) + 0.5x_{11}^2 x_{12}]^T$，$f_2(x_2) = [0.5x_{22}, -x_{21}-0.5x_{22}+0.5x_{21}\\cos^2(x_{22})]^T$，不匹配互联函数为 $d_1(x) = (x_{11}+x_{22})\\sin^2(l_1 x_{12})\\cos(0.5x_{21})$、$d_2(x) = 0.6(x_{12}+x_{22})\\cos(l_1 e^{x_{11}^2})$，未知参数 $l_1, l_2 \\in [-3, 3]$ 随机选取。检验 Assumption 1：因 $|\\sin^2(\\cdot)\\cos(\\cdot)| \\le 1$ 且 $|\\cos(\\cdot)| \\le 1$，有 $|d_1(x)| \\le |x_{11}| + |x_{22}| \\le \\|x_1\\| + \\|x_2\\|$、$|d_2(x)| \\le 0.6(\\|x_1\\| + \\|x_2\\|)$，对应 $\\varsigma_{11}=\\varsigma_{12}=1$、$\\varsigma_{21}=\\varsigma_{22}=0.6$、$P_\\alpha(x_\\alpha)=\\|x_\\alpha\\|$。检验 Assumption 2：由于 $g_1(x_1)$ 与 $g_2(x_2)$ 第一分量均为 $0$ 而 $k_1 = k_2 = [1, 0]^T$ 第二分量为 $0$，恒有 $g_1^T(x_1)k_1 = 0$ 与 $g_2^T(x_2)k_2 = 0$，且 $m_\\alpha = 1 < n_\\alpha = 2$。初态取 $x_1(0) = [0.5, -0.5]^T$、$x_2(0) = [1, -1]^T$，非对称限幅参数 $\\delta_1 = 3, \\pi_1 = 1$、$\\delta_2 = 2.5, \\pi_2 = 0.5$，在前 $45\\,\\mathrm{s}$ 加入探测噪声，非周期更新的 8 维评判权值最终收敛至 $\\hat{W}_1^c = [0.559, 0.254, 0.283, 0.595, 0.404, 0.436, 0.217, 0.449]^T$ 与 $\\hat{W}_2^c = [0.138, 0.381, 0.49, 0.12, 0.527, 0.039, 0.027, -0.185]^T$。\n2. 算例 2 三机互联电力系统 $\\alpha = 1, 2, 3$ 的状态向量为 $x_\\alpha = [\\Delta\\zeta_{f\\alpha}(t), \\Delta\\zeta_{g\\alpha}(t), \\Delta\\zeta_{k\\alpha}(t)]^T$，依次代表调速器阀位增量、发电机输出增量与频率偏差增量，动力学方程为：\n$$\\frac{\\mathrm{d}\\Delta\\zeta_{f\\alpha}(t)}{\\mathrm{d}t} = -\\frac{1}{T_{G_\\alpha}}\\Delta\\zeta_{f\\alpha}(t) + \\frac{1}{T_{G_\\alpha}}u_\\alpha(t) + \\frac{\\Delta\\zeta_{k\\alpha}(t)}{F_\\alpha T_{G_\\alpha}} + \\tau_\\alpha w_\\alpha(t),$$\n$$\\frac{\\mathrm{d}\\Delta\\zeta_{g\\alpha}(t)}{\\mathrm{d}t} = \\frac{K_{T_\\alpha}}{T_{U_\\alpha}}\\Delta\\zeta_{f\\alpha}(t) - \\frac{1}{T_{U_\\alpha}}\\Delta\\zeta_{g\\alpha}(t),$$\n$$\\frac{\\mathrm{d}\\Delta\\zeta_{k\\alpha}(t)}{\\mathrm{d}t} = \\frac{K_{E_\\alpha}}{T_{E_\\alpha}}\\Delta\\zeta_{g\\alpha}(t) - \\frac{1}{T_{E_\\alpha}}\\Delta\\zeta_{k\\alpha}(t) - \\frac{K_{E_\\alpha}}{T_{E_\\alpha}}\\Delta\\aleph_\\alpha(t).$$\n可见控制输入矩阵 $g_\\alpha = [1/T_{G_\\alpha}, 0, 0]^T$、扰动矩阵 $h_\\alpha = [\\tau_\\alpha, 0, 0]^T$、不匹配电功率互联矩阵 $k_\\alpha = [0, 0, -K_{E_\\alpha}/T_{E_\\alpha}]^T$，显然严格满足 $g_\\alpha^T k_\\alpha = 0$ 与 $\\operatorname{rank}(g_\\alpha) = 1 < 3$。电功率互联增量取 $\\Delta\\aleph_\\alpha(t) = \\tilde{\\aleph}_\\alpha(t)\\sin(\\Delta\\zeta_{g\\alpha}(t)\\Delta\\zeta_{k\\alpha}(t))$，其中 $\\tilde{\\aleph}_1 = \\sum_{\\beta=1}^3 l_{1\\beta}\\Delta\\zeta_{f\\beta}$、$\\tilde{\\aleph}_2 = \\sum_{\\beta=1}^3 l_{2\\beta}\\Delta\\zeta_{g\\beta}$、$\\tilde{\\aleph}_3 = \\sum_{\\beta=1}^3 l_{3\\beta}\\Delta\\zeta_{k\\beta}$，随机参数 $l_{i\\beta} \\in [-1, 1]$，故结合 $|\\sin(\\cdot)| \\le 1$ 可取 $P_\\alpha(x_\\alpha) = \\|x_\\alpha\\|$ 与 $\\varsigma_{\\alpha\\alpha} = 1$ 满足 Assumption 1。\n\n第二步分析表 I 参数灵敏度及其数学机理。在算例 1 中，以 $\\tilde{v}_\\alpha \\in \\{3, 5, 10, 15\\}$ 为行、$v_\\alpha \\in \\{0.5, 1, 1.5, 2\\}$ 为列，表 I 给出两子系统触发率 $TR(\\%)$ 的变化范围：当 $\\tilde{v}_\\alpha = 3, v_\\alpha = 0.5$ 时为最低值 $16.75\\% / 15.58\\%$，固定 $\\tilde{v}_\\alpha = 3$ 令 $v_\\alpha$ 增至 $2$ 时单调升至 $22.51\\% / 20.98\\%$；固定 $v_\\alpha = 2$ 令 $\\tilde{v}_\\alpha$ 增至 $15$ 时进一步单调升至最大值 $23.43\\% / 21.86\\%$，且所有行列均呈现一致单调递增趋势。数学机理如下：\n1. 从内部动态方程式 28 $\\dot{T}_\\alpha = -v_\\alpha T_\\alpha + \\Im_\\alpha$ 可见，其积分形式为 $T_\\alpha(t) = e^{-v_\\alpha t}T_\\alpha(0) + \\int_0^t e^{-v_\\alpha(t-\\tau)}\\Im_\\alpha(\\tau)\\,\\mathrm{d}\\tau$。当滤波常数 $v_\\alpha$ 增大时，指数遗忘衰减速率加快，历史正值 $\\Im_\\alpha$ 的滤波记忆效应减弱，致使动态变量 $T_\\alpha(t)$ 整体水平下降，从而动态阈值 $\\eta_\\alpha^D$ 缩小、触发率增大。\n2. 从动态阈值表达式 31 $\\eta_\\alpha^D = \\eta_\\alpha^S + \\frac{T_\\alpha}{\\tilde{v}_\\alpha(4+2\\psi_\\alpha^2)K_{\\max}^2}$ 可见，$\\tilde{v}_\\alpha$ 直接位于附加动态项的分母；当 $\\tilde{v}_\\alpha$ 增大时，附加项严格单调递减并向静态阈值 $\\eta_\\alpha^S$ 逼近，因此触发事件更频繁、触发率升高。\n\n第三步整理表 II 与表 III 的定量数据。\n1. 表 II 对比了算例 1 中三类触发机制在两个子系统上的执行次数：时间触发 TTM [21] 的采样次数、控制器更新次数与评判权值更新次数均为 $2000/2000$；静态事件触发 SETM [28] 的采样与控制器更新降至 $101/70$，但评判权值仍保持连续时间触发式的 $2000/2000$ 次更新，且均未计及扰动策略更新；所提 DETM 将采样次数、控制器更新、评判权值更新与扰动更新四项全部同步压缩至 $81/51$，大幅削减了计算与通信负载。\n2. 表 III 给出了三机互联电力系统的物理参数：三台机组的调速器时间常数分别为 $T_{G_1}=0.08\\,\\mathrm{s}, T_{G_2}=0.1\\,\\mathrm{s}, T_{G_3}=0.2\\,\\mathrm{s}$；反馈调节常数分别为 $F_1=2.5, F_2=2.6, F_3=2.7\\,\\mathrm{Hz/MW}$；汽轮机时间常数分别为 $T_{U_1}=0.1\\,\\mathrm{s}, T_{U_2}=0.2\\,\\mathrm{s}, T_{U_3}=0.3\\,\\mathrm{s}$；三台机组共享的公共参数为汽轮机增益 $K_{T_\\alpha}=1\\,\\mathrm{s}$、发电机增益 $K_{E_\\alpha}=120\\,\\mathrm{Hz/MW}$、发电机时间常数 $T_{E_\\alpha}=20\\,\\mathrm{s}$ 以及外部扰动系数 $\\tau_\\alpha = 0.1\\,\\mathrm{s}$。\n\n第四步总结算例 2 的学习配置与核心仿真结果。代价函数取折扣因子 $0.6$、$\\xi = 4$、$\\varrho = 0.4$、$\\psi = 1$ 及闭式非二次惩罚项 $R_\\alpha(u_\\alpha) = 2\\delta_\\alpha(u_\\alpha - \\pi_\\alpha)\\tanh^{-1}((u_\\alpha-\\pi_\\alpha)/\\delta_\\alpha) + \\delta_\\alpha^2\\ln(1 - (u_\\alpha-\\pi_\\alpha)^2/\\delta_\\alpha^2)$，限幅参数取 $\\delta_1=3, \\pi_1=0, \\delta_2=2.5, \\pi_2=0$。各子系统评判神经网络采用 6 维二次齐次基函数 $\\sigma_\\alpha(x_\\alpha) = [x_{\\alpha 1}^2, x_{\\alpha 2}^2, x_{\\alpha 3}^2, x_{\\alpha 1}x_{\\alpha 2}, x_{\\alpha 1}x_{\\alpha 3}, x_{\\alpha 2}x_{\\alpha 3}]^T$，学习与触发参数取 $c_1=c_2=0.6$、$\\chi_1=\\chi_2=0.35$、$v_1=v_2=0.2$、$K_{\\max}=4.5$、$\\tilde{v}_1=\\tilde{v}_2=1$，并在前 $5\\,\\mathrm{s}$ 加入探测噪声。仿真图 5 证实 DETM 的触发次数显著低于 TEM 与 SETM，且最小触发间隔满足 $\\min\\{\\Delta t_{\\alpha k}\\} = 0.01\\,\\mathrm{s} > 0$，有效排除了芝诺行为；图 6 对比证实当无控制输入即 $\\hat{u}_1 = \\hat{u}_2 = \\hat{u}_3 = 0$ 时三机系统开环失稳发散，而在所提动态事件触发近似最优控制律作用下全部子系统状态均趋于稳定。",
+      "keyTakeaway": "两个算例均严格满足 $g_\\alpha^T k_\\alpha = 0$ 与不匹配互联上界假设；表 I 与表 II 完整揭示了 DETM 参数双单调规律及同步压缩评判权值更新次数的优势，三机电力系统则验证了复杂工业模型下无芝诺现象与开环失稳至闭环镇定的实际效果。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section IV · Example 2 Interconnected Power Systems",
+        "verbatimQuote": "Moreover, the activation functions of critic network are expressed as σ1(x1) = [x2 11, x2 12, x2 13, x11x12, x11x13, x12x13]T, σ2(x2) = [x2 21, x2 22, x2 23, x21x22, x21x23, x22x23]T, and σ3(x3) = [x2 31, x2 32, x2 33, x31x32, x31x33, x32x33]T. The learning and triggering parameters are selected as c1 = c2 = 0.6, χ1 = χ2 = 0.35 v1 = v2 = 0.2, Kmax = 4.5, and ˜v1 = ˜v2 = 1. Moreover, the probing noise is added in the first 5 s. Fig. 5(a) and (b) shows the comparison between TTM, SETM, and DETM",
+        "highlightAnchors": [
+          "the activation functions of critic network are expressed as",
+          "the probing noise is added in the first",
+          "capable of further reducing the computational burden"
+        ],
+        "highlightKeywords": [
+          "activation functions of critic network",
+          "probing noise is added in the first 5 s",
+          "TTM, SETM, and DETM"
+        ],
+        "image": "evidence/P14/P14-Q18.webp",
+        "fullPageImage": "pages/P14/p07.webp",
+        "highlightLines": 20
+      }
+    },
+    {
+      "id": "P14-Q19",
+      "type": "mcq",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "基础",
+      "points": 2,
+      "stem": "关于论文第 V 节 Conclusion 对全文核心工作的总结以及明确提出的未来研究方向，下列说法准确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "全文在 IRL 框架下研究了含非对称输入约束与外部扰动的非线性互联系统分散事件驱动最优控制，相比常规 ADP 在学习阶段去除了对系统漂移动力学的依赖；通过引入 ETM 实现控制策略与评判权重的间歇更新以减轻计算与通信负担；通过引入动态变量构造 DETM 并在仿真中与 TEM、SETM 对比证实其进一步降低了传输负担；未来工作计划将所提方法拓展应用至实际工程系统中。"
+        },
+        {
+          "key": "B",
+          "text": "作者在结论中指出该方案已在真实多机电网硬件平台上完成了闭环现场运行测试，未来将转向纯理论线性系统的时间触发控制研究。"
+        },
+        {
+          "key": "C",
+          "text": "作者在结论中总结该方案仅对控制输入执行事件触发间歇更新，而评判神经网络权重必须保持连续时间周期更新以维持学习精度。"
+        },
+        {
+          "key": "D",
+          "text": "作者在结论中声明未来研究的主要目标是将非对称输入约束放宽为无约束情形，并用集中式辨识神经网络替代分散式 IRL 框架。"
+        }
+      ],
+      "answer": "A",
+      "explanation": "直接对照第 7 页第 V 节 Conclusion 原文核查。第一，作者归纳了全文面向含非对称输入约束与外部扰动的非线性互联系统，在 IRL 框架下完成的分散事件驱动最优控制研究；特别强调与常规 ADP 控制方法不同，采用 IRL 策略在学习过程中去除了对系统漂移动力学的需求。第二，为降低计算与数据传输负担，引入 ETM 使控制策略与评判权重均以间歇方式更新，而不是连续更新评判权重，故选项 C 错误。第三，作者指出通过引入动态变量构造动态触发规则并在仿真部分对比了 TEM、SETM 与 DETM，仿真结果验证 DETM 可进一步降低通信传输负担。第四，结论末尾明确给出的未来展望为努力将所提方法推广至实际系统中，说明当前验证停留在数值仿真与电力系统数学模型仿真阶段，尚未在真实硬件平台完成实测，也没有提出退回集中式辨识网络或无约束线性系统的打算，故选项 B 与选项 D 均与原文相悖。因此选项 A 完全正确。",
+      "keyTakeaway": "结论明确概括了 IRL 免漂移动力学、ETM 同步间歇更新策略与评判权重、DETM 进一步压缩传输负载三大核心成果，并将向实际物理系统推广作为后续研究方向。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section V · Conclusion",
+        "verbatimQuote": "In this study, the issues of decentralized event-driven optimal control for a class of NISs with asymmetric input constraints and external disturbance have been investigated under the framework of IRL. Different from the conventional ADP control method, we have designed a control policy for NISs by using IRL strategy, where the requirement of system drift dynamics during the learning can be removed. Furthermore, in order to reduce computational and data transmission burden, ETM has been introduced, where the control policy and critic weight are intermittently updated.",
+        "highlightAnchors": [
+          "decentralized event-driven optimal control for a class of NISs",
+          "requirement of system drift dynamics during the learning can be removed",
+          "control policy and critic weight are intermittently updated"
+        ],
+        "highlightKeywords": [
+          "asymmetric input constraints and external disturbance",
+          "system drift dynamics during the learning can be removed",
+          "intermittently updated"
+        ],
+        "image": "evidence/P14/P14-Q19.webp",
+        "fullPageImage": "pages/P14/p07.webp",
+        "highlightLines": 10
+      }
+    },
+    {
+      "id": "P14-Q20",
+      "type": "solution",
+      "sectionId": "conclusion",
+      "sectionLabel": "结论与未来展望",
+      "difficulty": "进阶",
+      "points": 10,
+      "stem": "结合第 V 节 Conclusion 与全文理论推导及仿真实现，请系统完成以下三方面论述：第一，梳理该论文从分散建模、无漂移学习到动态事件触发执行的完整技术链路；第二，基于原文假设、定理条件与仿真设定，客观剖析该方案在理论前提与工程落地方面存在的具体局限；第三，结合结论末尾提出的未来研究方向，说明将该方案拓展至实际工程系统时需要重点突破的问题。",
+      "answer": "第一，全文形成了四阶段分散闭环链路：借助 Moore-Penrose 伪逆与正交性将不匹配互联子系统转化为隔离辅助子系统，在折扣非二次代价函数中嵌入双曲正切逆函数积分以保证非对称饱和约束，依托 IRL 积分方程与单评判神经网络去除漂移动力学，并以含滤波动态变量的 DETM 同步驱动采样、控制、扰动策略与评判权重间歇更新。第二，方案存在六类可由原文直接查证的理论与工程局限：依赖已知的输入、扰动与互联分布矩阵 $g_\\alpha, h_\\alpha, k_\\alpha$ 及其全局范数上界，要求苛刻的全局正交性 $g_\\alpha^T k_\\alpha = 0$，依赖已知互联界函数 $P_{\\alpha\\beta}$ 与增益 $\\varsigma_{\\alpha\\beta}$，要求已知初始容许控制策略并需在学习初期人为注入持续探测噪声，闭环仅达成最终一致有界 UUB 而不是渐近收敛至原点，且最小触发间隔的正下界未在文中给出显式解析公式而是援引既有文献。第三，面向结论提出的实际工程系统推广目标，后续需在完全无模型化、松弛正交结构、消除探测噪声与在线无初始容许策略启动、计及通信时滞与丢包以及物理平台实验验证等方面展开深入研究。",
+      "explanation": "第一步系统梳理全文的完整技术闭环。\n1. 分散解耦建模阶段：针对含不匹配互联 $\\Delta_\\alpha = k_\\alpha d_\\alpha(x)$ 与非对称输入饱和 $\\pounds_\\alpha$ 的 $N$ 子系统连续时间非线性互联系统式 1，依托 Assumption 2 的满列秩与正交性条件 $g_\\alpha^T k_\\alpha = 0$，借助 Moore-Penrose 伪逆构造并化简出隔离辅助子系统式 4，将大规模耦合镇定转化为各子系统局部极小极大最优控制问题。\n2. 非对称约束最优控制与无漂移学习阶段：在折扣代价函数式 5 中引入非二次惩罚积分 $R_\\alpha(u_\\alpha)$，使最优控制律式 11 自然受限于 $(u_{\\min}^\\alpha, u_{\\max}^\\alpha)$；通过有限时长积分 Bellman 方程式 12 至式 13 实施 IRL 策略迭代，省去学习阶段对漂移动力学 $f_\\alpha(x_\\alpha)$ 的需求，避免了构造辨识神经网络带来的额外结构复杂度与辨识误差。\n3. 单评判网络与脉冲动态事件触发执行阶段：仅配置单评判神经网络近似最优值函数，直接解析导出事件触发近似最优控制、扰动与辅助策略式 21；引入滤波动态变量 $T_\\alpha$ 构造 DETM 阈值式 31，不仅利用历史触发信息并允许静态判别量 $\\Im_\\alpha$ 暂时取负，而且在触发间隔内令 $\\dot{\\hat{W}}_\\alpha = 0$，仅在触发时刻同步更新采样、控制律、扰动律与评判权重，通过 Theorems 1 至 3 严格确立最终一致有界稳定性。\n\n第二步依据原文各节假设、证明与仿真条件，客观归纳该方案在理论与实现中的六项局限。\n1. 部分模型已知依赖：IRL 虽消除了对漂移动力学 $f_\\alpha(x_\\alpha)$ 的依赖，但事件触发策略式 21 与常数上界构造仍要求精确已知输入矩阵 $g_\\alpha(x_\\alpha)$、扰动矩阵 $h_\\alpha(x_\\alpha)$、互联分布矩阵 $k_\\alpha(x_\\alpha)$ 及其全局范数上界 $\\varpi_{g\\alpha}, \\varpi_{h\\alpha}, \\varpi_{k\\alpha}$ 即 Assumption 3。\n2. 严格正交与互联结构限制：Assumption 2 要求对全部状态严格满足 $g_\\alpha^T(x_\\alpha)k_\\alpha(x_\\alpha) = 0$，且 Assumption 1 要求提前得知不匹配互联的界函数 $P_{\\alpha\\beta}(x_\\beta)$ 与耦合系数 $\\varsigma_{\\alpha\\beta}$ 并据此选取足够大的惩罚权重 $\\xi_\\alpha \\ge \\xi_\\alpha^*$，这在复杂非仿射或强非线性实际机电系统中往往难以直接验证。\n3. 初始容许策略与探测噪声约束：Theorem 2 明确要求初始控制策略必须容许即能够镇定初始系统；同时为保证持续激励以使评判权值收敛，算例 1 与算例 2 分别在前 $45\\,\\mathrm{s}$ 与前 $5\\,\\mathrm{s}$ 额外注入了探测噪声，在安全要求严格的物理设备中在线注入探测信号与获取初始稳定律存在工程风险。\n4. 仅达 UUB 稳定与全状态量测要求：由于存在神经网络重构误差 $\\epsilon_\\alpha$、折扣因子 $\\gamma_\\alpha > 0$ 与外部扰动残差，Theorems 1 至 3 证明的是最终一致有界性而不是渐近收敛至精确平衡点；且策略计算与事件监测均默认各子系统全状态向量 $x_\\alpha(t)$ 直接可测，未设计状态观测器。\n5. 芝诺排除与参数整定依赖：Remark 3 对 $\\min\\{\\Delta t_{\\alpha k}\\} > 0$ 的论证直接援引文献 [28] 与 [34]，未给出针对含非对称约束与脉冲权值更新的显式解析下界；同时触发阈值分母依赖往往难以精确预估的最优策略全局 Lipschitz 常数 $K_{\\max}$。\n6. 仅完成数学模型仿真验证：两个算例包括三机互联电力系统均在理想无时滞、无丢包的数值仿真环境下进行，尚未检验真实通信网络延迟、量测噪声与物理执行器动态的影响。\n\n第三步结合第 V 节末尾提出的将方法拓展至实际工程系统的未来方向，展望具体攻关重点。\n1. 推进完全无模型化与结构松弛：结合离策略 IRL 或数据驱动并发学习技术，逐步摆脱对已知 $g_\\alpha, h_\\alpha, k_\\alpha$、全局正交条件 $g_\\alpha^T k_\\alpha = 0$、初始容许策略以及在线探测噪声的依赖。\n2. 面向实际输出反馈与网络缺陷增强鲁棒性：将状态观测器、量化编码、网络诱导时滞、数据包丢失及执行器故障纳入 DETM 混合脉冲分析框架，并推导含网络缺陷的显式最小触发间隔下界。\n3. 开展真实工程硬件平台闭环验证：围绕多机微电网、机器人集群或多电机协同驱动等实际物理系统建立硬件在环与实物实验平台，验证动态触发参数 $v_\\alpha, \\tilde{v}_\\alpha$ 在真实噪声与计算周期限制下的在线整定策略与节能通信成效。",
+      "keyTakeaway": "论文打通了不匹配互联分散解耦、IRL 无漂移学习与 DETM 同步间歇更新的完整闭环，同时在部分模型矩阵已知、正交性、初始容许策略、探测噪声与实物验证等方面为后续迈向实际工程系统留出了清晰的研究空间。",
+      "evidence": {
+        "page": 7,
+        "locator": "P7 · Section V · Conclusion & Future Work",
+        "verbatimQuote": "compared TEM, SETM, and DETM in the simulation part, where dynamic triggering rule has been designed by introducing a dynamic variable. The simulation results have shown that DETM can further reduce the transmission burden. In the future, we will try to extend the proposed method into practical systems.",
+        "highlightAnchors": [
+          "dynamic triggering rule has been designed by introducing",
+          "DETM can further reduce the transmission burden",
+          "extend the proposed method into practical systems"
+        ],
+        "highlightKeywords": [
+          "dynamic triggering rule",
+          "further reduce the transmission burden",
+          "extend the proposed method into practical systems"
+        ],
+        "image": "evidence/P14/P14-Q20.webp",
+        "fullPageImage": "pages/P14/p07.webp",
+        "highlightLines": 5
+      }
+    }
+  ]
+}
