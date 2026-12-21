@@ -1,14 +1,16 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CloudMoon,
   Keyboard,
   Layers,
   Moon,
   Network,
+  RefreshCw,
   Search,
   Sigma,
   Sun,
   Waves,
+  X,
 } from 'lucide-react';
 import { MockBankView } from './components/MockBankView';
 import { OverviewView } from './components/OverviewView';
@@ -16,14 +18,14 @@ import { ProofTopicsView } from './components/ProofTopicsView';
 import { ReaderSearchView } from './components/ReaderSearchView';
 import { LightboxModal } from './components/LightboxModal';
 import { CommandPalette, ShortcutsModal } from './components/CommandPalette';
-import { ProgressRing } from './components/UiPrimitives';
+import { ProgressRing, ToastNotice } from './components/UiPrimitives';
 import { loadState, saveState } from './utils/storage';
 import {
   THEME_CYCLE,
   THEME_META,
   applyThemeToDom,
-  loadSavedTheme,
-  saveThemeChoice,
+  cycleThemeManually,
+  loadEffectiveTheme,
 } from './utils/themeSchedule';
 
 const NAV_ITEMS = [
@@ -66,7 +68,11 @@ function readInitialView() {
 
 export default function App() {
   const [activeView, setActiveView] = useState(readInitialView);
-  const [theme, setTheme] = useState(loadSavedTheme);
+  const [themeState, setThemeState] = useState(() => loadEffectiveTheme());
+  const theme = themeState.theme;
+  const [globalToast, setGlobalToast] = useState(null);
+  const [swWaitingWorker, setSwWaitingWorker] = useState(null);
+  const [mobileQuizFocus, setMobileQuizFocus] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [state, setState] = useState(loadState);
   const [papers, setPapers] = useState([]);
@@ -88,8 +94,66 @@ export default function App() {
   // Sync theme using exact ds-exam-studio 4-theme token engine
   useEffect(() => {
     applyThemeToDom(theme);
-    saveThemeChoice(theme);
   }, [theme]);
+
+  // Automatic Beijing-time (UTC+8) UI schedule watcher (every 20s + visibility return)
+  useEffect(() => {
+    const syncByBeijingClock = () => {
+      const next = loadEffectiveTheme();
+      setThemeState((prev) => {
+        if (prev.theme !== next.theme) {
+          const root = document.documentElement;
+          root.classList.add('theme-switching');
+          applyThemeToDom(next.theme);
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              root.classList.remove('theme-switching');
+            });
+          });
+          setGlobalToast(
+            `北京时间 ${next.scheduled.timeLabel}（${next.scheduled.slotLabel}），已自动切换至：${THEME_META[next.theme].label}`
+          );
+          window.setTimeout(() => setGlobalToast(null), 3000);
+          return next;
+        }
+        if (
+          prev.isManual !== next.isManual ||
+          prev.scheduled.slotKey !== next.scheduled.slotKey ||
+          prev.scheduled.timeLabel !== next.scheduled.timeLabel
+        ) {
+          return next;
+        }
+        return prev;
+      });
+    };
+
+    const timerId = window.setInterval(syncByBeijingClock, 20000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') syncByBeijingClock();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(timerId);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  // Listen for Service Worker update readiness
+  useEffect(() => {
+    const onSwUpdate = (ev) => {
+      const worker = ev?.detail?.waiting || null;
+      if (worker) setSwWaitingWorker(worker);
+    };
+    window.addEventListener('irl-sw-update', onSwUpdate);
+    return () => window.removeEventListener('irl-sw-update', onSwUpdate);
+  }, []);
+
+  // Reset mobile focus mode when leaving mockbank
+  useEffect(() => {
+    if (activeView !== 'mockbank') {
+      setMobileQuizFocus(false);
+    }
+  }, [activeView]);
 
   useEffect(() => {
     saveState(state);
@@ -188,10 +252,24 @@ export default function App() {
 
   const masteryPct = allQuestions.length ? Math.round((masteredCount / allQuestions.length) * 100) : 0;
 
-  const handleToggleTheme = () => {
-    const next = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
-    setTheme(next);
-  };
+  const handleToggleTheme = useCallback(() => {
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    const next = cycleThemeManually(themeState.theme);
+    applyThemeToDom(next.theme);
+    setThemeState(next);
+    setGlobalToast(
+      next.isManual
+        ? `已手动切换至：${THEME_META[next.theme].label}（当前时段内有效，下一北京时间时段自动恢复）`
+        : `已恢复当前北京时间自动主题：${THEME_META[next.theme].label}`
+    );
+    window.setTimeout(() => setGlobalToast(null), 2600);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+    });
+  }, [themeState.theme]);
 
   const handleJumpPaper = (paperId) => {
     setMockPaperId(paperId);
@@ -205,10 +283,15 @@ export default function App() {
   };
 
   const nextTheme = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
-  const themeTooltip = `当前：${THEME_META[theme].label} · 点击切换至「${THEME_META[nextTheme].short}」`;
+  const themeTooltip = `当前：${THEME_META[theme].label}（${
+    themeState.isManual ? '手动覆盖' : '自动'
+  } · 北京时间 ${themeState.scheduled.timeLabel} ${themeState.scheduled.slotLabel}）· 点击切换至「${
+    THEME_META[nextTheme].short
+  }」`;
 
   return (
-    <div className="app-shell">
+    <div className={mobileQuizFocus ? 'app-shell app-shell--quiz-focus' : 'app-shell'}>
+      <ToastNotice message={globalToast} />
       <a href="#main-workspace" className="skip-link">
         跳到正文工作区
       </a>
@@ -373,6 +456,7 @@ export default function App() {
                   jumpQuestionId={jumpQuestionId}
                   onClearJump={() => setJumpQuestionId('')}
                   onOpenLightbox={setLightbox}
+                  onQuizFocusChange={setMobileQuizFocus}
                 />
               )}
 
@@ -437,6 +521,28 @@ export default function App() {
         onSelectPaper={handleJumpPaper}
         onSelectQuestion={handleJumpQuestion}
       />
+      {swWaitingWorker && (
+        <div className="sw-update-toast no-print" role="status" aria-live="polite">
+          <span>发现新版本内容已就绪</span>
+          <button
+            type="button"
+            className="btn btn--primary btn--xs"
+            onClick={() => swWaitingWorker.postMessage({ type: 'SKIP_WAITING' })}
+          >
+            <RefreshCw size={13} aria-hidden="true" />
+            <span>点击刷新</span>
+          </button>
+          <button
+            type="button"
+            className="icon-btn icon-btn--xs"
+            aria-label="稍后刷新"
+            onClick={() => setSwWaitingWorker(null)}
+          >
+            <X size={14} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </div>
   );

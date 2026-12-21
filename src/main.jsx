@@ -15,3 +15,47 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <App />
   </React.StrictMode>
 );
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+
+    navigator.serviceWorker
+      .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+      .then((reg) => {
+        const notifyUpdate = (waitingWorker) => {
+          window.dispatchEvent(
+            new CustomEvent('irl-sw-update', { detail: { worker: waitingWorker } })
+          );
+        };
+
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          notifyUpdate(reg.waiting);
+        }
+
+        reg.addEventListener('updatefound', () => {
+          const installing = reg.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', () => {
+            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+              notifyUpdate(installing);
+            }
+          });
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            reg.update().catch(() => undefined);
+          }
+        });
+      })
+      .catch(() => {
+        // ignore SW registration failure on restricted origins
+      });
+  });
+}

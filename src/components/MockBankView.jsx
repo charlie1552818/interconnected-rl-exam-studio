@@ -12,14 +12,17 @@ import {
   Eye,
   FileDown,
   FileText,
+  Grid2x2,
   History,
   Layers,
+  Pause,
   Play,
   RotateCcw,
   Search,
   Send,
   Shuffle,
   Star,
+  Timer,
   TrendingUp,
   Upload,
   X,
@@ -31,6 +34,7 @@ import { EvidencePanel } from './EvidencePanel';
 import { AnalyticsDashboard } from './AnalyticsDashboard';
 import {
   EmptyState,
+  MobileSheet,
   PaperCombobox,
   ScrollStrip,
   ToastNotice,
@@ -67,6 +71,13 @@ function shuffleArray(arr, seed = Date.now()) {
   return copy;
 }
 
+function formatCountdown(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
 export function MockBankView({
   papers,
   allQuestions,
@@ -78,6 +89,7 @@ export function MockBankView({
   jumpQuestionId = '',
   onClearJump,
   onOpenLightbox,
+  onQuizFocusChange,
 }) {
   const [subTab, setSubTab] = useState(initialSubTab);
   const [selectedPaperId, setSelectedPaperId] = useState(
@@ -91,6 +103,11 @@ export function MockBankView({
   const [revealedMap, setRevealedMap] = useState({});
   const [showHistoryMap, setShowHistoryMap] = useState({});
   const [toastMsg, setToastMsg] = useState(null);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+
+  const [timerDurationMin, setTimerDurationMin] = useState(90);
+  const [timerRemainingSec, setTimerRemainingSec] = useState(90 * 60);
+  const [timerRunning, setTimerRunning] = useState(false);
 
   const [examPreset, setExamPreset] = useState('balanced');
   const [exam100Ids, setExam100Ids] = useState([]);
@@ -282,6 +299,29 @@ export function MockBankView({
       setCurrentIdx(0);
     }
   }, [filteredQueue.length, currentIdx]);
+
+  useEffect(() => {
+    if (onQuizFocusChange) {
+      onQuizFocusChange(subTab !== 'search' && filteredQueue.length > 0);
+    }
+    return () => {
+      if (onQuizFocusChange) onQuizFocusChange(false);
+    };
+  }, [subTab, filteredQueue.length, onQuizFocusChange]);
+
+  useEffect(() => {
+    if (!timerRunning || state.gradingMode !== 'exam') return undefined;
+    const id = window.setInterval(() => {
+      setTimerRemainingSec((s) => {
+        if (s <= 1) {
+          setTimerRunning(false);
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [timerRunning, state.gradingMode]);
 
   const reinfList = state.reinforcement || [];
   const activeReinfItem = activeReinfUid ? reinfList.find((r) => r.uid === activeReinfUid) : null;
@@ -1002,6 +1042,63 @@ export function MockBankView({
         </section>
       )}
 
+      {/* Exam Mode Countdown Timer Bar */}
+      {subTab !== 'search' && state.gradingMode === 'exam' && (
+        <div className="exam-timer-bar" role="region" aria-label="整卷模考计时器">
+          <div className="exam-timer-bar__left">
+            <Timer size={16} aria-hidden="true" />
+            <strong>整卷模考倒计时</strong>
+            <span
+              className={
+                timerRemainingSec <= 300
+                  ? 'exam-timer-readout exam-timer-readout--warn num'
+                  : 'exam-timer-readout num'
+              }
+            >
+              {formatCountdown(timerRemainingSec)}
+            </span>
+          </div>
+          <div className="btn-group">
+            <select
+              className="select-input"
+              aria-label="选择模考时长"
+              value={timerDurationMin}
+              disabled={timerRunning}
+              onChange={(e) => {
+                const mins = Number(e.target.value);
+                setTimerDurationMin(mins);
+                setTimerRemainingSec(mins * 60);
+              }}
+            >
+              {[30, 60, 90, 120].map((m) => (
+                <option key={m} value={m}>
+                  {m} 分钟
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className={timerRunning ? 'btn btn--secondary btn--sm' : 'btn btn--primary btn--sm'}
+              onClick={() => setTimerRunning((r) => !r)}
+            >
+              {timerRunning ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+              <span>{timerRunning ? '暂停' : '开始计时'}</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn--ghost btn--sm"
+              onClick={() => {
+                setTimerRunning(false);
+                setTimerRemainingSec(timerDurationMin * 60);
+              }}
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              <span>重置</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Permanent Type Filter Bar + Option Shuffle Switch */}
       {subTab !== 'search' && (
         <div className="type-filter-bar" aria-label="题型筛选与选项乱序控制">
@@ -1639,200 +1736,275 @@ export function MockBankView({
           </section>
 
           {/* Exact ds-exam-studio Sticky Right Answer Sheet Rail */}
-          <aside className="quiz-rail desktop-only-rail" aria-label="题号答题卡">
-            <div className="sheet-card">
-              <div className="sheet-card__head">
-                <div>
-                  <strong>答题卡</strong>
-                  <span className="sheet-card__sub num">
-                    {filteredQueue.length} 题
-                    {reinfList.length > 0 ? ` + ${reinfList.length} 强化` : ''} · 第 {activeRound} 轮
-                  </span>
-                </div>
-                <span className="badge badge--accent num">
-                  已做 {queueStats.done}/{filteredQueue.length}
-                </span>
-              </div>
-
-              <div className="sheet-live-acc num" aria-label="实时正确率">
-                <span className="sheet-live-acc__ok">对 {queueStats.correct} 题</span>
-                <span className="sheet-live-acc__sep">·</span>
-                <span className="sheet-live-acc__err">错 {queueStats.wrong} 题</span>
-                {queueStats.fuzzy > 0 && (
-                  <>
-                    <span className="sheet-live-acc__sep">·</span>
-                    <span className="sheet-live-acc__fuzzy">模糊 {queueStats.fuzzy}</span>
-                  </>
-                )}
-                <strong
-                  className={
-                    queueStats.liveAcc === null
-                      ? 'sheet-live-acc__pct'
-                      : queueStats.liveAcc >= 80
-                      ? 'sheet-live-acc__pct sheet-live-acc__pct--good'
-                      : queueStats.liveAcc >= 60
-                      ? 'sheet-live-acc__pct sheet-live-acc__pct--mid'
-                      : 'sheet-live-acc__pct sheet-live-acc__pct--bad'
-                  }
-                >
-                  实时 {queueStats.liveAcc !== null ? `${queueStats.liveAcc}%` : '—'}
-                </strong>
-              </div>
-
-              <div className="sheet-progress">
-                <div className="mini-progress mini-progress--md">
-                  <span className="mini-progress__fill" style={{ width: `${queueStats.totalPct}%` }} />
-                </div>
-                <div className="sheet-progress__meta num">
-                  <span>
-                    选择 {queueStats.mcqDone}/{queueStats.mcqTotal}
-                  </span>
-                  <span>
-                    解答 {queueStats.solDone}/{queueStats.solTotal}
-                  </span>
-                </div>
-              </div>
-
-              <div className="sheet-grid">
-                {filteredQueue.map((q, idx) => {
-                  const a = state.attempts?.[q.id];
-                  const hasDraft = Boolean(state.drafts?.[q.id]?.trim());
-                  const isOk = a?.status === 'correct';
-                  const isWrong = a?.status === 'wrong';
-                  const isFuzzy = a?.status === 'fuzzy';
-                  const isPending = a?.status === 'pending';
-                  const isSubjDone = !isOk && !isWrong && !isFuzzy && !isPending && hasDraft;
-                  const isCur = !activeReinfItem && idx === currentIdx;
-
-                  let cls = 'sheet-cell num';
-                  if (isCur) cls += ' sheet-cell--active';
-                  if (isOk) cls += ' sheet-cell--ok';
-                  else if (isWrong) cls += ' sheet-cell--wrong';
-                  else if (isFuzzy) cls += ' sheet-cell--fuzzy';
-                  else if (isSubjDone) cls += ' sheet-cell--done';
-                  else if (isPending) cls += ' sheet-cell--picked';
-
-                  return (
-                    <button
-                      key={q.id}
-                      type="button"
-                      className={cls}
-                      title={`${q.id} · ${q.sectionLabel}`}
-                      onClick={() => {
-                        setActiveReinfUid(null);
-                        setCurrentIdx(idx);
-                      }}
-                    >
-                      <span className="sheet-cell__num">{idx + 1}</span>
-                      {isOk && <Check size={10} className="sheet-cell__mark" aria-hidden="true" />}
-                      {isWrong && <X size={10} className="sheet-cell__mark" aria-hidden="true" />}
-                      {isFuzzy && <span className="sheet-cell__glyph">~</span>}
-                      {isSubjDone && <span className="sheet-cell__glyph sheet-cell__glyph--done">✎</span>}
-                      {isPending && <span className="sheet-cell__dot" />}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {reinfList.length > 0 && (
-                <div className="sheet-reinforce-block" aria-label="错题强化追加题号">
-                  <div className="sheet-reinforce-block__head">
-                    <span className="sheet-reinforce-block__title num">
-                      <Zap size={12} aria-hidden="true" />
-                      错题强化追加 · {reinfList.length}
+          {(() => {
+            const renderAnswerSheet = (onAfterSelect) => (
+              <div className="sheet-card">
+                <div className="sheet-card__head">
+                  <div>
+                    <strong>答题卡</strong>
+                    <span className="sheet-card__sub num">
+                      {filteredQueue.length} 题
+                      {reinfList.length > 0 ? ` + ${reinfList.length} 强化` : ''} · 第 {activeRound} 轮
                     </span>
-                    <button
-                      type="button"
-                      className="btn btn--ghost btn--xs"
-                      onClick={() => {
-                        setActiveReinfUid(null);
-                        setState((prev) => ({ ...prev, reinforcement: [] }));
-                      }}
-                    >
-                      清空
-                    </button>
                   </div>
-                  <div className="sheet-grid sheet-grid--unbounded">
-                    {reinfList.map((r, idx) => {
-                      const cls = `sheet-cell sheet-cell--reinforce ${
-                        r.kind === 'retry' ? 'sheet-cell--reinf-retry' : 'sheet-cell--reinf-rel'
-                      } ${activeReinfUid === r.uid ? 'sheet-cell--active' : ''} num`;
-                      return (
-                        <button
-                          key={r.uid}
-                          type="button"
-                          className={cls}
-                          title={r.qid}
-                          onClick={() => setActiveReinfUid(r.uid)}
-                        >
-                          <span className="sheet-cell__num">
-                            {r.kind === 'retry' ? `重${idx + 1}` : `关${idx + 1}`}
-                          </span>
-                        </button>
-                      );
-                    })}
+                  <span className="badge badge--accent num">
+                    已做 {queueStats.done}/{filteredQueue.length}
+                  </span>
+                </div>
+
+                <div className="sheet-live-acc num" aria-label="实时正确率">
+                  <span className="sheet-live-acc__ok">对 {queueStats.correct} 题</span>
+                  <span className="sheet-live-acc__sep">·</span>
+                  <span className="sheet-live-acc__err">错 {queueStats.wrong} 题</span>
+                  {queueStats.fuzzy > 0 && (
+                    <>
+                      <span className="sheet-live-acc__sep">·</span>
+                      <span className="sheet-live-acc__fuzzy">模糊 {queueStats.fuzzy}</span>
+                    </>
+                  )}
+                  <strong
+                    className={
+                      queueStats.liveAcc === null
+                        ? 'sheet-live-acc__pct'
+                        : queueStats.liveAcc >= 80
+                        ? 'sheet-live-acc__pct sheet-live-acc__pct--good'
+                        : queueStats.liveAcc >= 60
+                        ? 'sheet-live-acc__pct sheet-live-acc__pct--mid'
+                        : 'sheet-live-acc__pct sheet-live-acc__pct--bad'
+                    }
+                  >
+                    实时 {queueStats.liveAcc !== null ? `${queueStats.liveAcc}%` : '—'}
+                  </strong>
+                </div>
+
+                <div className="sheet-progress">
+                  <div className="mini-progress mini-progress--md">
+                    <span className="mini-progress__fill" style={{ width: `${queueStats.totalPct}%` }} />
+                  </div>
+                  <div className="sheet-progress__meta num">
+                    <span>
+                      选择 {queueStats.mcqDone}/{queueStats.mcqTotal}
+                    </span>
+                    <span>
+                      解答 {queueStats.solDone}/{queueStats.solTotal}
+                    </span>
                   </div>
                 </div>
-              )}
 
-              <div className="sheet-legend" aria-label="答题卡状态图例">
-                <span className="sheet-legend__item">
-                  <span className="sheet-legend__dot sheet-legend__dot--ok">✓</span>正确
-                </span>
-                <span className="sheet-legend__item">
-                  <span className="sheet-legend__dot sheet-legend__dot--wrong">✕</span>错误
-                </span>
-                <span className="sheet-legend__item">
-                  <span className="sheet-legend__dot sheet-legend__dot--fuzzy">~</span>模糊
-                </span>
-                <span className="sheet-legend__item">
-                  <span className="sheet-legend__dot sheet-legend__dot--done">✎</span>草稿
-                </span>
-                <span className="sheet-legend__item">
-                  <span className="sheet-legend__dot sheet-legend__dot--picked">•</span>待交
-                </span>
-                <span className="sheet-legend__item">
-                  <span className="sheet-legend__dot sheet-legend__dot--reinf-retry">重</span>重刷
-                </span>
-                <span className="sheet-legend__item">
-                  <span className="sheet-legend__dot sheet-legend__dot--reinf-rel">关</span>关联
-                </span>
-                <span className="sheet-legend__item">
-                  <span className="sheet-legend__dot sheet-legend__dot--cur" />当前
-                </span>
-              </div>
+                <div className="sheet-grid">
+                  {filteredQueue.map((q, idx) => {
+                    const a = state.attempts?.[q.id];
+                    const hasDraft = Boolean(state.drafts?.[q.id]?.trim());
+                    const isOk = a?.status === 'correct';
+                    const isWrong = a?.status === 'wrong';
+                    const isFuzzy = a?.status === 'fuzzy';
+                    const isPending = a?.status === 'pending';
+                    const isSubjDone = !isOk && !isWrong && !isFuzzy && !isPending && hasDraft;
+                    const isCur = !activeReinfItem && idx === currentIdx;
 
-              <div className="sheet-actions">
-                <button type="button" className="btn btn--primary btn--full" onClick={handleSettleRound}>
-                  <Send size={15} aria-hidden="true" />
-                  <span>{state.gradingMode === 'exam' ? '整卷交卷并计分' : '结算并记入历次正确率'}</span>
-                </button>
-                {queueStats.wrong > 0 && (
+                    let cls = 'sheet-cell num';
+                    if (isCur) cls += ' sheet-cell--active';
+                    if (isOk) cls += ' sheet-cell--ok';
+                    else if (isWrong) cls += ' sheet-cell--wrong';
+                    else if (isFuzzy) cls += ' sheet-cell--fuzzy';
+                    else if (isSubjDone) cls += ' sheet-cell--done';
+                    else if (isPending) cls += ' sheet-cell--picked';
+
+                    return (
+                      <button
+                        key={q.id}
+                        type="button"
+                        className={cls}
+                        title={`${q.id} · ${q.sectionLabel}`}
+                        onClick={() => {
+                          setActiveReinfUid(null);
+                          setCurrentIdx(idx);
+                          if (onAfterSelect) onAfterSelect();
+                        }}
+                      >
+                        <span className="sheet-cell__num">{idx + 1}</span>
+                        {isOk && <Check size={10} className="sheet-cell__mark" aria-hidden="true" />}
+                        {isWrong && <X size={10} className="sheet-cell__mark" aria-hidden="true" />}
+                        {isFuzzy && <span className="sheet-cell__glyph">~</span>}
+                        {isSubjDone && <span className="sheet-cell__glyph sheet-cell__glyph--done">✎</span>}
+                        {isPending && <span className="sheet-cell__dot" />}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {reinfList.length > 0 && (
+                  <div className="sheet-reinforce-block" aria-label="错题强化追加题号">
+                    <div className="sheet-reinforce-block__head">
+                      <span className="sheet-reinforce-block__title num">
+                        <Zap size={12} aria-hidden="true" />
+                        错题强化追加 · {reinfList.length}
+                      </span>
+                      <button
+                        type="button"
+                        className="btn btn--ghost btn--xs"
+                        onClick={() => {
+                          setActiveReinfUid(null);
+                          setState((prev) => ({ ...prev, reinforcement: [] }));
+                        }}
+                      >
+                        清空
+                      </button>
+                    </div>
+                    <div className="sheet-grid sheet-grid--unbounded">
+                      {reinfList.map((r, idx) => {
+                        const cls = `sheet-cell sheet-cell--reinforce ${
+                          r.kind === 'retry' ? 'sheet-cell--reinf-retry' : 'sheet-cell--reinf-rel'
+                        } ${activeReinfUid === r.uid ? 'sheet-cell--active' : ''} num`;
+                        return (
+                          <button
+                            key={r.uid}
+                            type="button"
+                            className={cls}
+                            title={r.qid}
+                            onClick={() => {
+                              setActiveReinfUid(r.uid);
+                              if (onAfterSelect) onAfterSelect();
+                            }}
+                          >
+                            <span className="sheet-cell__num">
+                              {r.kind === 'retry' ? `重${idx + 1}` : `关${idx + 1}`}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                <div className="sheet-legend" aria-label="答题卡状态图例">
+                  <span className="sheet-legend__item">
+                    <span className="sheet-legend__dot sheet-legend__dot--ok">✓</span>正确
+                  </span>
+                  <span className="sheet-legend__item">
+                    <span className="sheet-legend__dot sheet-legend__dot--wrong">✕</span>错误
+                  </span>
+                  <span className="sheet-legend__item">
+                    <span className="sheet-legend__dot sheet-legend__dot--fuzzy">~</span>模糊
+                  </span>
+                  <span className="sheet-legend__item">
+                    <span className="sheet-legend__dot sheet-legend__dot--done">✎</span>草稿
+                  </span>
+                  <span className="sheet-legend__item">
+                    <span className="sheet-legend__dot sheet-legend__dot--picked">•</span>待交
+                  </span>
+                  <span className="sheet-legend__item">
+                    <span className="sheet-legend__dot sheet-legend__dot--reinf-retry">重</span>重刷
+                  </span>
+                  <span className="sheet-legend__item">
+                    <span className="sheet-legend__dot sheet-legend__dot--reinf-rel">关</span>关联
+                  </span>
+                  <span className="sheet-legend__item">
+                    <span className="sheet-legend__dot sheet-legend__dot--cur" />当前
+                  </span>
+                </div>
+
+                <div className="sheet-actions">
                   <button
                     type="button"
-                    className="btn btn--accent-outline btn--full"
+                    className="btn btn--primary btn--full"
                     onClick={() => {
-                      const ids = filteredQueue
-                        .filter((q) => state.attempts?.[q.id]?.status === 'wrong')
-                        .map((q) => q.id);
-                      if (ids.length > 0) {
-                        setAdhocIds(ids);
-                        setCurrentIdx(0);
-                        setActiveReinfUid(null);
-                      }
+                      handleSettleRound();
+                      if (onAfterSelect) onAfterSelect();
                     }}
                   >
-                    <RotateCcw size={14} aria-hidden="true" />
-                    <span>重做错题 {queueStats.wrong} 题</span>
+                    <Send size={15} aria-hidden="true" />
+                    <span>{state.gradingMode === 'exam' ? '整卷交卷并计分' : '结算并记入历次正确率'}</span>
                   </button>
-                )}
-                <button type="button" className="btn btn--secondary btn--full" onClick={handleStartNextRound}>
-                  <Play size={14} aria-hidden="true" />
-                  <span>开第 {activeRound + 1} 轮重刷</span>
-                </button>
+                  {queueStats.wrong > 0 && (
+                    <button
+                      type="button"
+                      className="btn btn--accent-outline btn--full"
+                      onClick={() => {
+                        const ids = filteredQueue
+                          .filter((q) => state.attempts?.[q.id]?.status === 'wrong')
+                          .map((q) => q.id);
+                        if (ids.length > 0) {
+                          setAdhocIds(ids);
+                          setCurrentIdx(0);
+                          setActiveReinfUid(null);
+                          if (onAfterSelect) onAfterSelect();
+                        }
+                      }}
+                    >
+                      <RotateCcw size={14} aria-hidden="true" />
+                      <span>重做错题 {queueStats.wrong} 题</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--full"
+                    onClick={() => {
+                      handleStartNextRound();
+                      if (onAfterSelect) onAfterSelect();
+                    }}
+                  >
+                    <Play size={14} aria-hidden="true" />
+                    <span>开第 {activeRound + 1} 轮重刷</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          </aside>
+            );
+
+            return (
+              <>
+                <aside className="quiz-rail desktop-only-rail" aria-label="题号答题卡">
+                  {renderAnswerSheet()}
+                </aside>
+
+                <div className="mobile-quiz-bar">
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--sm"
+                    disabled={!activeReinfItem && currentIdx <= 0}
+                    onClick={() => {
+                      setActiveReinfUid(null);
+                      setCurrentIdx((i) => Math.max(0, i - 1));
+                    }}
+                  >
+                    <ArrowLeft size={15} aria-hidden="true" />
+                    <span>上一题</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--sm"
+                    onClick={() => setMobileSheetOpen(true)}
+                  >
+                    <Grid2x2 size={15} aria-hidden="true" />
+                    <span className="num">
+                      {activeReinfItem ? '强化题' : `${currentIdx + 1} / ${filteredQueue.length}`} · 答题卡
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    disabled={!activeReinfItem && currentIdx >= filteredQueue.length - 1}
+                    onClick={() => {
+                      if (activeReinfItem) setActiveReinfUid(null);
+                      else setCurrentIdx((i) => Math.min(filteredQueue.length - 1, i + 1));
+                    }}
+                  >
+                    <span>下一题</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </button>
+                </div>
+
+                <MobileSheet
+                  open={mobileSheetOpen}
+                  title={`答题卡（${filteredQueue.length} 题）`}
+                  variant="sheet"
+                  onClose={() => setMobileSheetOpen(false)}
+                >
+                  {renderAnswerSheet(() => setMobileSheetOpen(false))}
+                </MobileSheet>
+              </>
+            );
+          })()}
         </div>
       )}
     </div>

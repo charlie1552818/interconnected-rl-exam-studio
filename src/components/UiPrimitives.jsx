@@ -373,6 +373,46 @@ export function ToggleSwitch({ checked, onChange, label, id }) {
   );
 }
 
+export function MobileSheet({ open, title, onClose, variant = 'drawer', children }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="sheet-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className={variant === 'sheet' ? 'sheet-panel sheet-panel--bottom' : 'sheet-panel sheet-panel--left'}>
+        <header className="sheet-panel__head">
+          <strong>{title}</strong>
+          <button type="button" className="icon-btn" aria-label={`关闭${title}`} onClick={onClose}>
+            <X size={18} aria-hidden="true" />
+          </button>
+        </header>
+        <div className="sheet-panel__body">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 export function ToastNotice({ message }) {
   if (!message) return null;
   return (
