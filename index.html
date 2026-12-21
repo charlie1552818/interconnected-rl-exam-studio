@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="suncoast">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -19,29 +19,96 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('irl-exam-studio-theme-v1');
-          var theme = 'suncoast';
-          if (saved) {
-            var p = JSON.parse(saved);
-            if (p && (p.theme === 'suncoast' || p.theme === 'suncoast-dark' || p.theme === 'light' || p.theme === 'dark')) {
-              theme = p.theme;
+          var now = Date.now();
+          var offset = 8 * 60 * 60 * 1000;
+          var bj = new Date(now + offset);
+          var y = bj.getUTCFullYear();
+          var m = String(bj.getUTCMonth() + 1).padStart(2, '0');
+          var d = String(bj.getUTCDate()).padStart(2, '0');
+          var dateKey = y + '-' + m + '-' + d;
+          var mins = bj.getUTCHours() * 60 + bj.getUTCMinutes();
+          var slotId =
+            mins >= 360 && mins < 750
+              ? 'am'
+              : mins >= 750 && mins < 825
+                ? 'nap'
+                : mins >= 825 && mins < 1080
+                  ? 'pm'
+                  : 'night';
+          var slotDateKey = dateKey;
+          if (slotId === 'night' && mins < 360) {
+            var prev = new Date(now + offset - 24 * 60 * 60 * 1000);
+            slotDateKey =
+              prev.getUTCFullYear() +
+              '-' +
+              String(prev.getUTCMonth() + 1).padStart(2, '0') +
+              '-' +
+              String(prev.getUTCDate()).padStart(2, '0');
+          }
+          var slotKey = slotDateKey + ':' + slotId;
+
+          var amTheme = null;
+          var rawDaily = localStorage.getItem('irl-exam-studio-daily-theme-v1');
+          if (rawDaily) {
+            var parsedDaily = JSON.parse(rawDaily);
+            if (
+              parsedDaily &&
+              parsedDaily.dateKey === dateKey &&
+              (parsedDaily.amTheme === 'suncoast' || parsedDaily.amTheme === 'light')
+            ) {
+              amTheme = parsedDaily.amTheme;
             }
           }
+          if (!amTheme) {
+            amTheme = Math.random() < 0.5 ? 'suncoast' : 'light';
+            localStorage.setItem(
+              'irl-exam-studio-daily-theme-v1',
+              JSON.stringify({ dateKey: dateKey, amTheme: amTheme })
+            );
+          }
+          var pmTheme = amTheme === 'suncoast' ? 'light' : 'suncoast';
+          var theme =
+            slotId === 'am'
+              ? amTheme
+              : slotId === 'nap'
+                ? 'suncoast-dark'
+                : slotId === 'pm'
+                  ? pmTheme
+                  : 'dark';
+
+          var rawManual = localStorage.getItem('irl-exam-studio-theme-v1');
+          if (rawManual && rawManual.charAt(0) === '{') {
+            var parsedManual = JSON.parse(rawManual);
+            if (
+              parsedManual &&
+              parsedManual.mode === 'manual' &&
+              parsedManual.slotKey === slotKey &&
+              (parsedManual.theme === 'suncoast' ||
+                parsedManual.theme === 'suncoast-dark' ||
+                parsedManual.theme === 'light' ||
+                parsedManual.theme === 'dark')
+            ) {
+              theme = parsedManual.theme;
+            }
+          }
+
           document.documentElement.setAttribute('data-theme', theme);
-          var colors = {
-            suncoast: '#FFF6E6',
-            'suncoast-dark': '#141629',
-            light: '#ECE4D2',
-            dark: '#141311'
-          };
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', colors[theme] || '#FFF6E6');
+          if (meta) {
+            var colors = {
+              suncoast: '#FFF6E6',
+              'suncoast-dark': '#141629',
+              light: '#ECE4D2',
+              dark: '#141311',
+            };
+            meta.setAttribute('content', colors[theme] || '#FFF6E6');
+          }
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-BWkpv2u4.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/icons-vendor-DKPl8Amo.js">
-    <link rel="modulepreload" crossorigin href="./assets/react-vendor-s3d6okMI.js">
+    <script type="module" crossorigin src="./assets/index-PJiGzli-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/icons-vendor-BVI9wVlA.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-vendor-BNJykF5M.js">
     <link rel="modulepreload" crossorigin href="./assets/katex-vendor-Dc8nsIP1.js">
     <link rel="stylesheet" crossorigin href="./assets/index-Do6YhK24.css">
   </head>
