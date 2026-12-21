@@ -307,26 +307,34 @@ export default function App() {
             }}
           >
             <span className="brand__mark" aria-hidden="true">
-              {/* Custom Interconnected Nonlinear Systems + RL Loop Vector Mark */}
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="2.5" width="7" height="7" fill="currentColor" />
+                <rect x="14.75" y="14.75" width="6.25" height="6.25" stroke="currentColor" strokeWidth="1.85" />
+                <path d="M9.5 6H17.9V13.85" stroke="currentColor" strokeWidth="1.85" strokeLinecap="square" />
                 <path
-                  d="M7.5 6.5H16.5M6.8 8.5L11 16.5M17.2 8.5L13 16.5"
+                  d="M12.5 3.6L15 6L12.5 8.4"
                   stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
+                  strokeWidth="1.85"
+                  strokeLinecap="butt"
+                  strokeLinejoin="miter"
+                />
+                <path d="M13.85 17.9H6V9.5" stroke="currentColor" strokeWidth="1.85" strokeLinecap="square" />
+                <path
+                  d="M11.5 15.5L9 17.9L11.5 20.3"
+                  stroke="currentColor"
+                  strokeWidth="1.85"
+                  strokeLinecap="butt"
+                  strokeLinejoin="miter"
                 />
                 <path
-                  d="M9.4 11.6a3.4 3.4 0 1 1 5.2 1.2"
-                  stroke="#FFD84D"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
+                  d="M8.6 14.1C11.1 14.1 12.9 9.9 15.4 9.9"
+                  stroke="currentColor"
+                  strokeWidth="1.85"
+                  strokeLinecap="square"
                 />
-                <circle cx="6" cy="6.5" r="2.6" fill="#FFD84D" />
-                <circle cx="18" cy="6.5" r="2.5" fill="currentColor" />
-                <circle cx="12" cy="18" r="2.5" stroke="currentColor" strokeWidth="1.9" />
               </svg>
             </span>
-            <span className="brand__name">强化学习工作台</span>
+            <span className="brand__name">互联非线性系统强化学习</span>
           </a>
 
           <nav className="primary-tabs" role="tablist" aria-label="论文复习工作台主视图">

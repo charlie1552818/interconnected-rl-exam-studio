@@ -1,4 +1,4 @@
-# 互联非线性系统强化学习论文题库工作台
+# 互联非线性系统强化学习
 
 线上地址：https://charlie1552818.github.io/interconnected-rl-exam-studio/?view=mockbank
 
