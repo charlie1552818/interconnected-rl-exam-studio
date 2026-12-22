@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Camera,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -48,6 +49,7 @@ import {
   exportWrongBookMarkdown,
   getShuffledOptions,
 } from '../utils/storage';
+import { captureAndCopyQuestionImage } from '../utils/questionScreenshot';
 
 const SUBTABS = [
   { id: 'paper', label: '按论文套卷刷题' },
@@ -129,11 +131,23 @@ export function MockBankView({
   const [searchPage, setSearchPage] = useState(1);
 
   const importRef = useRef(null);
+  const captureRef = useRef(null);
+  const captureTimerRef = useRef(null);
+  const searchCardRefs = useRef(new Map());
+  const [captureState, setCaptureState] = useState('idle');
+  const [searchCaptureMap, setSearchCaptureMap] = useState({});
 
   const showToast = (msg) => {
     setToastMsg(msg);
     window.setTimeout(() => setToastMsg(null), 2200);
   };
+
+  useEffect(
+    () => () => {
+      if (captureTimerRef.current) window.clearTimeout(captureTimerRef.current);
+    },
+    []
+  );
 
   useEffect(() => {
     if (initialSubTab) setSubTab(initialSubTab);
@@ -345,6 +359,10 @@ export function MockBankView({
 
   const attempt = activeQuestion ? state.attempts?.[activeQuestion.id] : null;
   const isUnlockedRetry = Boolean(activeReinfItem) || subTab === 'due' || subTab === 'wrong';
+
+  useEffect(() => {
+    setCaptureState('idle');
+  }, [activeQuestion?.id]);
   const isLockedInstant =
     !isUnlockedRetry &&
     state.gradingMode === 'instant' &&
@@ -719,6 +737,59 @@ export function MockBankView({
     } catch {
       // ignore
     }
+  };
+
+  const handleCaptureQuestion = () => {
+    const targetEl = captureRef.current;
+    if (!targetEl || !activeQuestion || !activePaper || captureState === 'busy') return;
+    if (captureTimerRef.current) {
+      window.clearTimeout(captureTimerRef.current);
+      captureTimerRef.current = null;
+    }
+    setCaptureState('busy');
+    // Call synchronously inside click handler to preserve ClipboardItem user gesture
+    captureAndCopyQuestionImage(targetEl, {
+      fileName: `${activeQuestion.id}-${activePaper.code}`,
+    })
+      .then((res) => {
+        const nextState = res.method === 'clipboard' ? 'copied' : 'downloaded';
+        setCaptureState(nextState);
+        showToast(
+          res.method === 'clipboard'
+            ? '题目与作答截图已写入剪贴板，可直接 Ctrl+V 粘贴'
+            : '当前环境未开放剪贴板图片写入，已自动下载 PNG 截图'
+        );
+        captureTimerRef.current = window.setTimeout(() => setCaptureState('idle'), 2400);
+      })
+      .catch(() => {
+        setCaptureState('idle');
+        showToast('题目截图生成失败，请稍后重试');
+      });
+  };
+
+  const handleCaptureSearchCard = (q, paper) => {
+    const targetEl = searchCardRefs.current.get(q.id);
+    if (!targetEl || searchCaptureMap[q.id] === 'busy') return;
+    setSearchCaptureMap((prev) => ({ ...prev, [q.id]: 'busy' }));
+    captureAndCopyQuestionImage(targetEl, {
+      fileName: `${q.id}-${paper?.code || q.paperId}`,
+    })
+      .then((res) => {
+        const nextState = res.method === 'clipboard' ? 'copied' : 'downloaded';
+        setSearchCaptureMap((prev) => ({ ...prev, [q.id]: nextState }));
+        showToast(
+          res.method === 'clipboard'
+            ? '题目与作答截图已写入剪贴板，可直接 Ctrl+V 粘贴'
+            : '当前环境未开放剪贴板图片写入，已自动下载 PNG 截图'
+        );
+        window.setTimeout(() => {
+          setSearchCaptureMap((prev) => ({ ...prev, [q.id]: 'idle' }));
+        }, 2200);
+      })
+      .catch(() => {
+        setSearchCaptureMap((prev) => ({ ...prev, [q.id]: 'idle' }));
+        showToast('题目截图生成失败，请稍后重试');
+      });
   };
 
   return (
@@ -1244,8 +1315,18 @@ export function MockBankView({
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {pagedSearch.map((q) => {
               const p = paperMap.get(q.paperId);
+              const qAttempt = state.attempts?.[q.id];
+              const qDraft = (state.drafts?.[q.id] || '').trim();
+              const capSt = searchCaptureMap[q.id] || 'idle';
               return (
-                <div key={q.id} className="role-card role-card--question">
+                <div
+                  key={q.id}
+                  ref={(el) => {
+                    if (el) searchCardRefs.current.set(q.id, el);
+                    else searchCardRefs.current.delete(q.id);
+                  }}
+                  className="role-card role-card--question"
+                >
                   <div className="role-card__meta">
                     <div className="badge-row">
                       <span className="badge badge--ink num">{q.id}</span>
@@ -1256,7 +1337,31 @@ export function MockBankView({
                       <span className="badge badge--warning">{q.type === 'mcq' ? '选择题' : '解答证明题'}</span>
                       <span className="badge num">{q.evidence?.locator}</span>
                     </div>
-                    <div className="btn-group">
+                    <div className="btn-group" data-capture-ignore="true">
+                      <button
+                        type="button"
+                        className={`btn btn--secondary btn--xs capture-copy-btn ${
+                          capSt === 'copied' ? 'capture-copy-btn--done' : ''
+                        }`}
+                        disabled={capSt === 'busy'}
+                        title="截图题目、选项与我的作答并复制到剪贴板，不含解析"
+                        onClick={() => handleCaptureSearchCard(q, p)}
+                      >
+                        {capSt === 'copied' ? (
+                          <Check size={13} aria-hidden="true" />
+                        ) : (
+                          <Camera size={13} aria-hidden="true" />
+                        )}
+                        <span>
+                          {capSt === 'busy'
+                            ? '截图中...'
+                            : capSt === 'copied'
+                            ? '已复制截图'
+                            : capSt === 'downloaded'
+                            ? '已下载'
+                            : '截图复制'}
+                        </span>
+                      </button>
                       {p && (
                         <button
                           type="button"
@@ -1291,7 +1396,60 @@ export function MockBankView({
                     </div>
                   </div>
                   <MathText text={q.stem} />
-                  <div className="section-hint" style={{ marginTop: 8 }}>
+
+                  {q.type === 'mcq' && Array.isArray(q.options) && q.options.length > 0 && (
+                    <div className="capture-only-block capture-inline-options" data-capture-only="true" data-capture-display="flex">
+                      {q.options.map((opt) => {
+                        const chosen =
+                          qAttempt &&
+                          (qAttempt.origSelectedKey === opt.key || qAttempt.selectedKey === opt.key);
+                        return (
+                          <div
+                            key={opt.key}
+                            className={`option-card ${chosen ? 'option-card--selected' : ''}`}
+                          >
+                            <span className="option-card__bubble">{opt.key}</span>
+                            <span className="option-card__text">
+                              <MathText text={opt.text} as="span" />
+                            </span>
+                            {chosen && <span className="capture-chosen-tag">我的作答</span>}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {q.type === 'solution' && (
+                    <div className="capture-only-block capture-inline-draft" data-capture-only="true" data-capture-display="block">
+                      <div className="capture-inline-draft__label">我的作答草稿</div>
+                      <div className="capture-inline-draft__body">
+                        {qDraft || '尚未填写主观题作答内容'}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="capture-only-block capture-attempt-footer" data-capture-only="true" data-capture-display="flex">
+                    <span className="capture-attempt-footer__left">
+                      {q.type === 'mcq'
+                        ? qAttempt?.origSelectedKey || qAttempt?.selectedKey
+                          ? `我的作答：已选 ${qAttempt.origSelectedKey || qAttempt.selectedKey}`
+                          : '我的作答：尚未作答'
+                        : qAttempt?.status === 'correct'
+                        ? '我的自评：已掌握'
+                        : qAttempt?.status === 'fuzzy'
+                        ? '我的自评：有点模糊'
+                        : qAttempt?.status === 'wrong'
+                        ? '我的自评：不会'
+                        : qDraft
+                        ? '我的作答：已填写草稿'
+                        : '我的作答：尚未作答'}
+                    </span>
+                    <span className="capture-attempt-footer__right num">
+                      {q.id} · {p?.code} {p?.venueShort} {p?.year} · 互联非线性系统强化学习
+                    </span>
+                  </div>
+
+                  <div className="section-hint" style={{ marginTop: 8 }} data-capture-ignore="true">
                     原文摘录：{q.evidence?.verbatimQuote?.slice(0, 170)}...
                   </div>
                 </div>
@@ -1353,6 +1511,7 @@ export function MockBankView({
         /* Exact ds-exam-studio Two-Column Quiz Workspace */
         <div className="quiz-layout">
           <section className="quiz-main" aria-label="当前刷题作答区">
+            <div ref={captureRef} className="quiz-capture-scope">
             <header className="quiz-card-head">
               <div className="badge-row">
                 {activeReinfItem && (
@@ -1382,7 +1541,31 @@ export function MockBankView({
                 )}
               </div>
 
-              <div className="btn-group">
+              <div className="btn-group" data-capture-ignore="true">
+                <button
+                  type="button"
+                  className={`btn btn--secondary btn--xs capture-copy-btn ${
+                    captureState === 'copied' ? 'capture-copy-btn--done' : ''
+                  }`}
+                  disabled={captureState === 'busy'}
+                  title="把题干、选项与我的作答截图复制到剪贴板，不含解析"
+                  onClick={handleCaptureQuestion}
+                >
+                  {captureState === 'copied' ? (
+                    <Check size={14} aria-hidden="true" />
+                  ) : (
+                    <Camera size={14} aria-hidden="true" />
+                  )}
+                  <span>
+                    {captureState === 'busy'
+                      ? '截图中...'
+                      : captureState === 'copied'
+                      ? '已复制截图'
+                      : captureState === 'downloaded'
+                      ? '已保存 PNG'
+                      : '截图复制'}
+                  </span>
+                </button>
                 <button
                   type="button"
                   className={state.bookmarks?.[activeQuestion.id] ? 'icon-btn icon-btn--active' : 'icon-btn'}
@@ -1423,6 +1606,7 @@ export function MockBankView({
                       ? '强化追加题'
                       : `原题 · 第 ${currentIdx + 1} / ${filteredQueue.length} 题`}
                   </span>
+                  <span className="badge num">{activeQuestion.id}</span>
                   {activeQuestion.type === 'mcq' && (
                     <span className="badge">
                       <Shuffle size={12} aria-hidden="true" />
@@ -1430,7 +1614,9 @@ export function MockBankView({
                     </span>
                   )}
                 </div>
-                <span className="kbd-tip">快捷键：A–D / 1–4 作答 · ← / → 切题</span>
+                <span className="kbd-tip" data-capture-ignore="true">
+                  快捷键：A–D / 1–4 作答 · ← / → 切题
+                </span>
               </div>
               <MathText text={activeQuestion.stem} />
             </div>
@@ -1446,6 +1632,7 @@ export function MockBankView({
                   const showGraded =
                     (state.gradingMode === 'instant' && attempt && attempt.status !== 'pending') ||
                     Boolean(revealedMap[activeQuestion.id]);
+                  const isPeekOnlyReveal = !attempt && Boolean(revealedMap[activeQuestion.id]) && isCorrectOpt;
 
                   let cls = 'option-card';
                   if (isLockedInstant) cls += ' option-card--locked';
@@ -1460,14 +1647,27 @@ export function MockBankView({
                       className={cls}
                       disabled={isLockedInstant}
                       aria-pressed={isChosen}
+                      data-capture-strip-correct={isPeekOnlyReveal ? 'true' : undefined}
                       onClick={() => handleSelectMcq(opt)}
                     >
                       <span className="option-card__bubble">{opt.displayKey}</span>
                       <span className="option-card__text">
                         <MathText text={opt.text} as="span" />
                       </span>
+                      {isChosen && (
+                        <span
+                          className="capture-only-block capture-chosen-tag"
+                          data-capture-only="true"
+                          data-capture-display="inline-flex"
+                        >
+                          我的作答
+                        </span>
+                      )}
                       {showGraded && isCorrectOpt && (
-                        <span className="option-card__status option-card__status--ok">
+                        <span
+                          className="option-card__status option-card__status--ok"
+                          data-capture-ignore={isPeekOnlyReveal ? 'true' : undefined}
+                        >
                           <CheckCircle2 size={18} aria-hidden="true" />
                         </span>
                       )}
@@ -1481,7 +1681,7 @@ export function MockBankView({
                 })}
 
                 {isLockedInstant && (
-                  <div className="option-lock-bar" role="status">
+                  <div className="option-lock-bar" role="status" data-capture-ignore="true">
                     <span className={attempt.status === 'correct' ? 'badge badge--success' : 'badge badge--error'}>
                       {attempt.status === 'correct'
                         ? `已判正确锁定，选 ${attempt.selectedKey}，原题选项 ${activeQuestion.answer}`
@@ -1495,7 +1695,7 @@ export function MockBankView({
                 )}
 
                 {!isLockedInstant && !revealedMap[activeQuestion.id] && (
-                  <div>
+                  <div data-capture-ignore="true">
                     <button
                       type="button"
                       className="btn btn--ghost btn--sm"
@@ -1511,7 +1711,7 @@ export function MockBankView({
 
                 {((state.gradingMode === 'instant' && attempt && attempt.status !== 'pending') ||
                   revealedMap[activeQuestion.id]) && (
-                  <div className="revealed-answer-bundle">
+                  <div className="revealed-answer-bundle" data-capture-ignore="true">
                     <div className="role-card role-card--answer">
                       <div className="role-card__meta">
                         <span className="badge badge--success">标准答案与辅导解析</span>
@@ -1555,7 +1755,7 @@ export function MockBankView({
                   placeholder="写下你的证明思路、Lyapunov 候选函数或推导步骤，再点击下方按钮核对完整证明..."
                 />
 
-                <div className="practice-draft-actions">
+                <div className="practice-draft-actions" data-capture-ignore="true">
                   <button
                     type="button"
                     className="btn btn--primary btn--sm"
@@ -1591,7 +1791,7 @@ export function MockBankView({
                 </div>
 
                 {revealedMap[activeQuestion.id] && (
-                  <div className="revealed-answer-bundle" style={{ marginTop: 12 }}>
+                  <div className="revealed-answer-bundle" style={{ marginTop: 12 }} data-capture-ignore="true">
                     <div className="role-card role-card--answer">
                       <div className="role-card__meta">
                         <span className="badge badge--success">核心结论与完整数学证明</span>
@@ -1604,6 +1804,33 @@ export function MockBankView({
                 )}
               </div>
             )}
+
+            {/* Capture-only footer rendered exclusively inside exported PNG */}
+            <div
+              className="capture-only-block capture-attempt-footer"
+              data-capture-only="true"
+              data-capture-display="flex"
+            >
+              <span className="capture-attempt-footer__left">
+                {activeQuestion.type === 'mcq'
+                  ? attempt?.selectedKey
+                    ? `我的作答：已选 ${attempt.selectedKey}`
+                    : '我的作答：尚未作答'
+                  : attempt?.status === 'correct'
+                  ? '我的自评：已掌握'
+                  : attempt?.status === 'fuzzy'
+                  ? '我的自评：有点模糊'
+                  : attempt?.status === 'wrong'
+                  ? '我的自评：不会'
+                  : (state.drafts?.[activeQuestion.id] || '').trim()
+                  ? '我的作答：已填写解答草稿'
+                  : '我的作答：尚未填写'}
+              </span>
+              <span className="capture-attempt-footer__right num">
+                {activeQuestion.id} · {activePaper.code} {activePaper.venueShort} {activePaper.year} · 互联非线性系统强化学习
+              </span>
+            </div>
+            </div>
 
             {/* ALWAYS RENDERED BELOW EVERY QUESTION: Highlighted Original PDF Screenshot + Verbatim Quote */}
             <EvidencePanel

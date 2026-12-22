@@ -482,6 +482,7 @@ export default function App() {
                   papers={papers}
                   allQuestions={allQuestions}
                   paperMap={paperMap}
+                  state={state}
                   onJumpQuestion={handleJumpQuestion}
                   onOpenLightbox={setLightbox}
                 />

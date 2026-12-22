@@ -109,6 +109,85 @@
   white-space: nowrap;
 }
 
+/* Question screenshot capture scope (stem + options + user attempt, without explanation) */
+.quiz-capture-scope {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.capture-only-block {
+  display: none;
+}
+
+.capture-copy-btn--done {
+  border-color: var(--color-success) !important;
+  color: var(--color-success) !important;
+  background: var(--color-success-soft) !important;
+}
+
+.capture-chosen-tag {
+  flex-shrink: 0;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--text-12);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.capture-attempt-footer {
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border-strong);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: var(--text-12);
+  color: var(--color-text-2);
+}
+
+.capture-attempt-footer__left {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.capture-attempt-footer__right {
+  color: var(--color-text-3);
+}
+
+.capture-inline-options {
+  margin-top: 12px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.capture-inline-draft {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-input);
+  background: var(--color-surface-2);
+}
+
+.capture-inline-draft__label {
+  font-size: var(--text-12);
+  font-weight: 700;
+  color: var(--color-text-2);
+  margin-bottom: 4px;
+}
+
+.capture-inline-draft__body {
+  font-size: var(--text-14);
+  color: var(--color-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 @media (max-width: 960px) {
   .paper-reader-grid {
     grid-template-columns: 1fr;
