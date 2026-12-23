@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'irl-studio-shell-v3';
-const RUNTIME_CACHE = 'irl-studio-runtime-v3';
+const SHELL_CACHE = 'irl-studio-shell-v4';
+const RUNTIME_CACHE = 'irl-studio-runtime-v4';
 const MAX_RUNTIME_ENTRIES = 64;
 
 const BASE = self.registration.scope;
